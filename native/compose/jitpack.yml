@@ -1,6 +1,0 @@
-# JitPack builds from the repository root. This file is for the mirror repository (und-ui-android),
-# whose root is this directory. See README.md, "Distribution".
-jdk:
-  - openjdk17
-install:
-  - ./gradlew -Pgroup="$GROUP" -Pversion="$VERSION" :und-ui-tokens:publishToMavenLocal :und-ui-compose:publishToMavenLocal -x test -x lint

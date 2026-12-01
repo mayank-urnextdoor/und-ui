@@ -4,9 +4,9 @@ name: compose
 on:
   push:
     branches: [main]
-    paths: ['native/compose/**', 'specs/**', '.github/workflows/compose.yml']
+    paths: ['native/compose/**', 'jitpack.yml', 'specs/**', '.github/workflows/compose.yml']
   pull_request:
-    paths: ['native/compose/**', 'specs/**', '.github/workflows/compose.yml']
+    paths: ['native/compose/**', 'jitpack.yml', 'specs/**', '.github/workflows/compose.yml']
   workflow_dispatch:
 
 permissions:
@@ -43,8 +43,42 @@ jobs:
       - name: Android lint
         if: success() || failure()
         run: ./gradlew lint --stacktrace
-      # What JitPack runs, minus the -P overrides: proves the publications build.
-      - run: ./gradlew :und-ui-tokens:publishToMavenLocal :und-ui-compose:publishToMavenLocal -x test -x lint
+      # Runs the install command from the root jitpack.yml with the values JitPack sets, then
+      # checks the coordinates it documents.
+      - name: JitPack install (simulated)
+        working-directory: .
+        env:
+          GROUP: com.github.mayank-urnextdoor
+          ARTIFACT: und-ui
+          VERSION: android-v0.0.0-ci
+        run: |
+          install=$(yq -r '.install[0]' jitpack.yml)
+          echo "$install"
+          bash -euo pipefail -c "$install"
+          for m in und-ui-tokens und-ui-compose; do
+            dir="$HOME/.m2/repository/com/github/mayank-urnextdoor/und-ui/$m/$VERSION"
+            ls -l "$dir"
+            test -f "$dir/$m-$VERSION.aar"
+            test -f "$dir/$m-$VERSION.pom"
+          done
+      # The Maven Central bundle without signing (no key here): every artifact, sources and
+      # javadoc jar, checksums, and the POM elements Central requires.
+      - name: Maven Central bundle (unsigned dry run)
+        run: |
+          ./gradlew publishAllPublicationsToCentralBundleRepository -x test -x lint
+          version=$(sed -n 's/^version=//p' gradle.properties)
+          base=build/central-bundle/io/github/mayank-urnextdoor
+          for m in und-ui-tokens und-ui-compose; do
+            d="$base/$m/$version"
+            ls -l "$d"
+            for f in "$m-$version.aar" "$m-$version.pom" "$m-$version.module" "$m-$version-sources.jar" "$m-$version-javadoc.jar"; do
+              test -f "$d/$f" && test -f "$d/$f.md5" && test -f "$d/$f.sha1" || { echo "missing $d/$f or its checksums"; exit 1; }
+            done
+            pom="$d/$m-$version.pom"
+            for tag in name description url licenses developers scm connection developerConnection; do
+              grep -q "<$tag>" "$pom" || { echo "$pom lacks <$tag>"; exit 1; }
+            done
+          done
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

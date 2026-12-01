@@ -25,3 +25,7 @@ native/compose/build/
 
 # release and pack-check output (tools/release)
 .artifacts/
+
+# SwiftPM (root Package.swift)
+/.build/
+/.swiftpm/
