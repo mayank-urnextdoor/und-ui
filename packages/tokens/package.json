@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "UND UI design tokens: DTCG 2025.10 source, OKLCH palette and spring generators, and generated CSS, SCSS, JS/TS, JSON, Tailwind v4, Swift, Kotlin (Compose), Dart (Flutter), React Native and Android outputs.",
   "license": "MIT",
+  "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/tokens#readme",
+  "bugs": {
+    "url": "https://github.com/mayank-urnextdoor/und-ui/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
@@ -10,6 +14,7 @@
   "sideEffects": [
     "*.css"
   ],
+  "types": "./dist/js/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/js/index.d.ts",
@@ -74,5 +79,9 @@
   },
   "dependencies": {
     "culori": "^4.0.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

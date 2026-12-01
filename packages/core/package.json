@@ -1,14 +1,28 @@
 {
   "name": "@und-ui/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "UND UI web components: Lit 3 custom elements, the Custom Elements Manifest and shared controllers.",
   "license": "MIT",
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "lit",
+    "design-system",
+    "ui",
+    "accessibility",
+    "und-ui"
+  ],
+  "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/mayank-urnextdoor/und-ui/issues"
+  },
   "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
     "directory": "packages/core"
   },
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -248,7 +262,10 @@
   ],
   "files": [
     "dist",
-    "custom-elements.json"
+    "custom-elements.json",
+    "src",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "node scripts/sync-light-styles.mjs --check && tsc -p tsconfig.build.json && cem analyze --config custom-elements-manifest.config.mjs",
@@ -273,5 +290,9 @@
     "playwright": "^1.65.1",
     "size-limit": "^14.3.0",
     "vitest": "^4.1.12"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Email-safe UND UI: table-based, inline-styled button and card HTML plus class CSS for inliners, built from @und-ui/tokens with hex colours and px lengths only.",
   "license": "MIT",
+  "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/email#readme",
+  "bugs": {
+    "url": "https://github.com/mayank-urnextdoor/und-ui/issues"
+  },
   "type": "module",
   "repository": {
     "type": "git",
@@ -18,6 +22,7 @@
   "engines": {
     "node": ">=22.12.0"
   },
+  "types": "./src/index.d.ts",
   "exports": {
     ".": {
       "types": "./src/index.d.ts",
@@ -46,5 +51,9 @@
     "@und-ui/tokens": "workspace:^",
     "typescript": "~6.0.3",
     "vitest": "^4.1.12"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

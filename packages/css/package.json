@@ -1,8 +1,20 @@
 {
   "name": "@und-ui/css",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "UND UI CSS-only layer: @layer und.* stylesheets and .und-* classes for server-rendered HTML, plus :not(:defined) styles for the web components.",
   "license": "MIT",
+  "keywords": [
+    "css",
+    "cascade-layers",
+    "design-system",
+    "server-rendered",
+    "ui",
+    "und-ui"
+  ],
+  "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/css#readme",
+  "bugs": {
+    "url": "https://github.com/mayank-urnextdoor/und-ui/issues"
+  },
   "type": "module",
   "repository": {
     "type": "git",
@@ -17,7 +29,9 @@
   },
   "style": "./dist/und.css",
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": [
     "*.css"
@@ -46,5 +60,9 @@
     "playwright": "^1.65.1",
     "size-limit": "^14.3.0",
     "vitest": "^4.1.12"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }
