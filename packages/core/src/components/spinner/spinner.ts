@@ -7,8 +7,8 @@ export type SpinnerSize = 'sm' | 'md' | 'lg';
  * An indeterminate loading indicator. It is a polite status (`role="status"`)
  * named by `label` ("Loading" by default; localize it). Inside something that
  * already announces its busy state, such as a loading button, set
- * `decorative`. Under reduced motion it keeps turning, at half speed, because
- * it carries state.
+ * `decorative`. Under reduced motion it stops turning and pulses
+ * its opacity instead.
  *
  * @summary Shows that something is loading.
  * @tag und-spinner
@@ -66,10 +66,16 @@ export class UndSpinner extends UndElement {
         }
       }
 
+      @keyframes und-spinner-pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        /* The motion tokens already halve the speed; this is the fallback. */
+        /* No rotation: a slow opacity pulse still shows that work is going on. */
         .spinner {
-          animation-duration: var(--und-motion-spinner, 1600ms);
+          animation: und-spinner-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
         }
       }
 

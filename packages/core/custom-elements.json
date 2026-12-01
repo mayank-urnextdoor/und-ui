@@ -2009,7 +2009,7 @@
               "name": "media"
             },
             {
-              "description": "Heading text.",
+              "description": "Heading text. Use a `span`: a slotted `h1` to `h6` is used as the heading as it is (its own level), and the card adds no heading role then.",
               "name": "heading"
             },
             {
@@ -2089,6 +2089,26 @@
               },
               "default": "'media heading body footer'",
               "description": "Slots with content; all are assumed filled until the client checks."
+            },
+            {
+              "kind": "field",
+              "name": "#nativeHeading",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "True when a heading element (h1 to h6) is slotted: it supplies the role itself."
+            },
+            {
+              "kind": "method",
+              "name": "#checkNativeHeading",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             },
             {
               "kind": "field",
@@ -8475,6 +8495,10 @@
           "name": "UndLink",
           "cssProperties": [
             {
+              "description": "Underline offset for Indic scripts (hi, mr, bn, ta and others).",
+              "name": "--und-link-underline-offset-indic"
+            },
+            {
               "description": "Text color.",
               "name": "--und-link-color"
             },
@@ -13457,7 +13481,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "An indeterminate loading indicator. It is a polite status (`role=\"status\"`)\nnamed by `label` (\"Loading\" by default; localize it). Inside something that\nalready announces its busy state, such as a loading button, set\n`decorative`. Under reduced motion it keeps turning, at half speed, because\nit carries state.",
+          "description": "An indeterminate loading indicator. It is a polite status (`role=\"status\"`)\nnamed by `label` (\"Loading\" by default; localize it). Inside something that\nalready announces its busy state, such as a loading button, set\n`decorative`. Under reduced motion it stops turning and pulses\nits opacity instead.",
           "name": "UndSpinner",
           "cssProperties": [
             {
