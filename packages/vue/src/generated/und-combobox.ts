@@ -1,0 +1,72 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { defineComponent, h, type PropType } from 'vue';
+import '@und-ui/core/combobox.js';
+import type { UndCombobox as UndComboboxElement } from '@und-ui/core';
+
+/** A text input with a filtered list of suggestions. */
+export const UndCombobox = defineComponent({
+  name: 'UndCombobox',
+  props: {
+    /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
+    value: { type: String as PropType<UndComboboxElement['value']>, default: undefined },
+    /** Accessible name when there is no `<label for>` pointing at the element. */
+    label: { type: String as PropType<UndComboboxElement['label']>, default: undefined },
+    /** Placeholder text of the input. */
+    placeholder: { type: String as PropType<UndComboboxElement['placeholder']>, default: undefined },
+    /** Form field name. */
+    name: { type: String as PropType<UndComboboxElement['name']>, default: undefined },
+    /** Size of the control. */
+    size: { type: String as PropType<UndComboboxElement['size']>, default: undefined },
+    /** Disables the control. */
+    disabled: { type: Boolean as PropType<UndComboboxElement['disabled']>, default: undefined },
+    /** Requires a non-empty value. */
+    required: { type: Boolean as PropType<UndComboboxElement['required']>, default: undefined },
+    /** Whether the listbox is open. */
+    open: { type: Boolean as PropType<UndComboboxElement['open']>, default: undefined },
+    /** How typed text filters the options. `none` shows every option, for filtering on the server through `und-search`. */
+    filter: { type: String as PropType<UndComboboxElement['filter']>, default: undefined },
+    /** Accept free text as the value instead of only listed options. */
+    allowCustomValue: { type: Boolean as PropType<UndComboboxElement['allowCustomValue']>, default: undefined },
+    /** Shows a loading state in the popup (sets `aria-busy` on the listbox). */
+    loading: { type: Boolean as PropType<UndComboboxElement['loading']>, default: undefined },
+    /** Delay in ms before `und-search` fires after typing (0 fires at once). */
+    debounce: { type: Number as PropType<UndComboboxElement['debounce']>, default: undefined },
+    /** Text shown (and announced) when no option matches. */
+    noResultsText: { type: String as PropType<UndComboboxElement['noResultsText']>, default: undefined },
+    /** Text shown while `loading`. */
+    loadingText: { type: String as PropType<UndComboboxElement['loadingText']>, default: undefined },
+    /** Options as data. When set, light-DOM options are ignored. */
+    options: { type: null as unknown as PropType<UndComboboxElement['options']>, default: undefined },
+    /** The text currently in the input. */
+    inputValue: { type: String as PropType<UndComboboxElement['inputValue']>, default: undefined },
+    /** Builds the polite announcement for the number of visible options. Override it to localise. */
+    resultsMessage: { type: null as unknown as PropType<UndComboboxElement['resultsMessage']>, default: undefined },
+  },
+  emits: {
+    'change': (_event: Event) => true,
+    'input': (_event: Event) => true,
+    'und-search': (_event: CustomEvent<unknown>) => true,
+    'und-open-change': (_event: CustomEvent<unknown>) => true,
+  },
+  setup(props, { slots, emit }) {
+    return () => {
+      // Only defined props are forwarded, so element defaults still apply.
+      const defined = Object.fromEntries(
+        Object.entries(props).filter(([, value]) => value !== undefined),
+      );
+      return h(
+        'und-combobox',
+        {
+          ...defined,
+        onChange: (event: Event) => emit('change', event),
+        onInput: (event: Event) => emit('input', event),
+        onUndSearch: (event: CustomEvent<unknown>) => emit('und-search', event),
+        onUndOpenChange: (event: CustomEvent<unknown>) => emit('und-open-change', event),
+        },
+        slots.default?.(),
+      );
+    };
+  },
+});

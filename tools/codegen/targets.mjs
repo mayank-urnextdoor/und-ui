@@ -90,7 +90,9 @@ function vueRuntimeType(type) {
   if (parts.every((part) => part === 'string' || part === 'undefined' || /^'.*'$/.test(part))) {
     return 'String';
   }
-  return 'null';
+  // Any type (objects, arrays, functions): `null` needs a cast through
+  // `unknown` before TypeScript accepts it as a PropType.
+  return 'null as unknown';
 }
 
 /** @param {Component[]} components */
