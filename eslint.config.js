@@ -37,6 +37,8 @@ export default defineConfig(
     '**/.turbo/**',
     '**/coverage/**',
     '**/src/generated/**',
+    // Byte-exact generator output snapshots; checked by the tokens tests, not linted.
+    'packages/tokens/test/__snapshots__/**',
     'native/**',
   ]),
   js.configs.recommended,
