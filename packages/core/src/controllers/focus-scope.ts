@@ -87,8 +87,6 @@ export class FocusScopeController implements ReactiveController {
     if ((this.#options.restoreFocus ?? true) && previous?.isConnected) previous.focus();
   }
 
-  hostConnected(): void {}
-
   hostDisconnected(): void {
     this.deactivate();
   }

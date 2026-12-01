@@ -50,7 +50,7 @@ describe('@und-ui/css .und-button', () => {
     expect(publicProperties(buttonCss)).toEqual(publicProperties(componentStyles));
   });
 
-  const cases: Array<{ variant: string; tone: string; size: string }> = [];
+  const cases: { variant: string; tone: string; size: string }[] = [];
   for (const variant of ['solid', 'soft', 'outline', 'ghost', 'link']) {
     for (const tone of ['neutral', 'primary', 'danger', 'success', 'warning']) {
       cases.push({ variant, tone, size: 'md' });

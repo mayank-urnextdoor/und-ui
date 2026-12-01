@@ -29,7 +29,7 @@ beforeAll(() => {
 });
 
 afterAll(() => {
-  for (const name of trapped) delete (globalThis as Record<string, unknown>)[name];
+  for (const name of trapped) Reflect.deleteProperty(globalThis, name);
 });
 
 describe('SSR (@lit-labs/ssr)', () => {

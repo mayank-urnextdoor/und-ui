@@ -1,0 +1,80 @@
+// @ts-check
+import js from '@eslint/js';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import lit from 'eslint-plugin-lit';
+import wc from 'eslint-plugin-wc';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
+
+/**
+ * Security policy (research 03 §6.4): no HTML-string sinks. Lit templates are
+ * auto-escaped; anything else needs a reviewed exception.
+ */
+const noHtmlSinks = [
+  {
+    selector: "AssignmentExpression[left.property.name=/^(innerHTML|outerHTML)$/]",
+    message: 'Do not assign HTML strings. Use Lit templates or DOM APIs.',
+  },
+  {
+    selector: "CallExpression[callee.property.name='insertAdjacentHTML']",
+    message: 'insertAdjacentHTML is an HTML-string sink. Use Lit templates or DOM APIs.',
+  },
+  {
+    selector: "CallExpression[callee.object.name='document'][callee.property.name=/^(write|writeln)$/]",
+    message: 'document.write is banned.',
+  },
+  {
+    selector: "ImportDeclaration[source.value=/unsafe-html|unsafe-svg/]",
+    message: 'unsafeHTML/unsafeSVG need a security review; do not use them in components.',
+  },
+];
+
+export default defineConfig(
+  globalIgnores([
+    '**/dist/**',
+    '**/node_modules/**',
+    '**/.turbo/**',
+    '**/coverage/**',
+    '**/src/generated/**',
+    'native/**',
+  ]),
+  js.configs.recommended,
+  tseslint.configs.strict,
+  tseslint.configs.stylistic,
+  {
+    linterOptions: { reportUnusedDisableDirectives: 'error' },
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: 'module',
+      globals: { ...globals.browser },
+    },
+    rules: {
+      'no-eval': 'error',
+      'no-implied-eval': 'error',
+      'no-new-func': 'error',
+      'no-restricted-syntax': ['error', ...noHtmlSinks],
+      '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    },
+  },
+  {
+    files: ['packages/core/src/**/*.ts'],
+    extends: [lit.configs['flat/recommended'], wc.configs['flat/recommended']],
+    rules: {
+      // UndElement.define() registers elements; the guard lives there.
+      'wc/guard-define-call': 'off',
+      // Components are hand-written with explicit property declarations.
+      'lit/no-classfield-shadowing': 'error',
+    },
+  },
+  {
+    files: ['**/test/**/*.{ts,tsx}', 'tests/src/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-non-null-assertion': 'off',
+    },
+  },
+  {
+    files: ['**/*.{js,mjs,cjs}', '**/*.config.ts', 'tools/**', '**/scripts/**'],
+    languageOptions: { globals: { ...globals.node } },
+  },
+);

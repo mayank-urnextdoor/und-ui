@@ -35,5 +35,4 @@ export class IdController implements ReactiveController {
     return `${this.id}-${suffix}`;
   }
 
-  hostConnected(): void {}
 }

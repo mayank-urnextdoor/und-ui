@@ -12,7 +12,7 @@ export type DismissReason = 'escape' | 'outside-pointer';
 export interface DismissableLayerOptions {
   onDismiss: (reason: DismissReason, event: Event) => void;
   /** Extra elements that count as "inside" (for example the trigger). */
-  getInsideElements?: () => Array<Element | null | undefined>;
+  getInsideElements?: () => (Element | null | undefined)[];
   /** Dismiss on outside pointer-down (default `true`). */
   dismissOnOutsidePointer?: boolean;
 }
@@ -57,8 +57,6 @@ export class DismissableLayerController implements ReactiveController {
     document.removeEventListener('keydown', this.#onKeydown, true);
     document.removeEventListener('pointerdown', this.#onPointerDown, true);
   }
-
-  hostConnected(): void {}
 
   hostDisconnected(): void {
     this.deactivate();

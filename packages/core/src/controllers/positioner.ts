@@ -87,8 +87,6 @@ export class PositionerController implements ReactiveController {
     this.#mode = undefined;
   }
 
-  hostConnected(): void {}
-
   hostDisconnected(): void {
     this.stop();
   }

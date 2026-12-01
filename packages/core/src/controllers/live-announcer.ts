@@ -93,5 +93,4 @@ export class LiveAnnouncerController implements ReactiveController {
     return announce(message, options);
   }
 
-  hostConnected(): void {}
 }
