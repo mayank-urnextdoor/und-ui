@@ -17,11 +17,16 @@
     "./setup": {
       "types": "./dist/setup.d.ts",
       "default": "./dist/setup.js"
+    },
+    "./static-server": {
+      "types": "./dist/static-server.d.ts",
+      "default": "./dist/static-server.js"
     }
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node csp/run.mjs"
   },
   "dependencies": {
     "axe-core": "^4.14.1",
@@ -30,6 +35,7 @@
   "devDependencies": {
     "@vitest/browser-playwright": "^4.1.12",
     "playwright": "^1.65.1",
+    "rolldown": "^1.3.4",
     "vitest": "^4.1.12"
   }
 }
