@@ -178,14 +178,15 @@ export class UndButton extends UndElement {
   declare pressed: boolean;
 
   /**
-   * Renders a native link (`<a href>`) styled as a button. `javascript:`,
-   * `data:` and `vbscript:` URLs are rejected.
+   * Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and
+   * relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).
    * @attr href
    */
   declare href: string | undefined;
 
   /**
-   * Link target (link mode). `_blank` adds `rel="noopener noreferrer"`.
+   * Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds
+   * `rel="noopener noreferrer"`.
    * @attr target
    */
   declare target: string | undefined;
