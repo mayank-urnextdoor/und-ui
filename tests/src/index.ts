@@ -12,6 +12,7 @@ export * from './media.js';
 declare module 'vitest/browser' {
   interface BrowserCommands {
     undAriaSnapshot: (selector: string) => Promise<string>;
+    undAccessibleDescription: (selector: string) => Promise<string>;
     undEmulateMedia: (options: UndMediaOptions) => Promise<void>;
   }
 }

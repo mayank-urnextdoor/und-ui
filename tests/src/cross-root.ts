@@ -126,3 +126,8 @@ export async function expectRoleAndName(
     throw new Error(`Expected ${role} "${name}" in the accessibility tree, got:\n${snapshot}`);
   }
 }
+
+/** The engine-computed accessible description of `element`. */
+export function accessibleDescription(element: Element): Promise<string> {
+  return commands.undAccessibleDescription(selectorFor(element));
+}
