@@ -1,0 +1,281 @@
+{
+  "typeface": {
+    "$type": "fontFamily",
+    "$description": "Semantic font roles; themes repoint these.",
+    "body": { "$value": "{font.sans}" },
+    "heading": { "$value": "{font.sans}" },
+    "display": { "$value": "{font.display}" },
+    "code": { "$value": "{font.mono}" }
+  },
+  "text": {
+    "$description": "Type scale (report 2.3). Web sizes are fluid clamp() between 360px and 1440px viewports; native sizes live in $extensions.",
+    "display-2xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.display}",
+        "fontSize": { "value": 4.5, "unit": "rem" },
+        "fontWeight": "{font-weight.display}",
+        "letterSpacing": { "value": -1.8, "unit": "px" },
+        "lineHeight": 1.05
+      },
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "fluid": { "minPx": 44, "maxPx": 72, "minViewportPx": 360, "maxViewportPx": 1440 },
+          "letterSpacingEm": -0.025,
+          "lineHeightIndic": 1.3,
+          "ios": { "textStyle": "largeTitle", "size": 48, "weight": "semibold" },
+          "android": { "textStyle": "displayLarge", "size": 57, "lineHeight": 64 }
+        }
+      }
+    },
+    "display-xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.display}",
+        "fontSize": { "value": 3.5, "unit": "rem" },
+        "fontWeight": "{font-weight.display}",
+        "letterSpacing": { "value": -1.232, "unit": "px" },
+        "lineHeight": 1.08
+      },
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "fluid": { "minPx": 36, "maxPx": 56, "minViewportPx": 360, "maxViewportPx": 1440 },
+          "letterSpacingEm": -0.022,
+          "lineHeightIndic": 1.32,
+          "ios": { "textStyle": "largeTitle", "size": 40, "weight": "semibold" },
+          "android": { "textStyle": "displayMedium", "size": 45, "lineHeight": 52 }
+        }
+      }
+    },
+    "display-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.display}",
+        "fontSize": { "value": 2.75, "unit": "rem" },
+        "fontWeight": "{font-weight.semibold}",
+        "letterSpacing": { "value": -0.88, "unit": "px" },
+        "lineHeight": 1.12
+      },
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "fluid": { "minPx": 30, "maxPx": 44, "minViewportPx": 360, "maxViewportPx": 1440 },
+          "letterSpacingEm": -0.02,
+          "lineHeightIndic": 1.35,
+          "ios": { "textStyle": "largeTitle", "size": 34, "weight": "semibold" },
+          "android": { "textStyle": "displaySmall", "size": 36, "lineHeight": 44 }
+        }
+      }
+    },
+    "heading-xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.heading}",
+        "fontSize": { "value": 2.125, "unit": "rem" },
+        "fontWeight": "{font-weight.semibold}",
+        "letterSpacing": { "value": -0.51, "unit": "px" },
+        "lineHeight": 1.18
+      },
+      "$description": "h1",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "fluid": { "minPx": 26, "maxPx": 34, "minViewportPx": 360, "maxViewportPx": 1440 },
+          "letterSpacingEm": -0.015,
+          "lineHeightIndic": 1.4,
+          "ios": { "textStyle": "title", "size": 28, "weight": "semibold" },
+          "android": { "textStyle": "headlineMedium", "size": 28, "lineHeight": 36 }
+        }
+      }
+    },
+    "heading-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.heading}",
+        "fontSize": { "value": 1.75, "unit": "rem" },
+        "fontWeight": "{font-weight.semibold}",
+        "letterSpacing": { "value": -0.28, "unit": "px" },
+        "lineHeight": 1.25
+      },
+      "$description": "h2",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "fluid": { "minPx": 22, "maxPx": 28, "minViewportPx": 360, "maxViewportPx": 1440 },
+          "letterSpacingEm": -0.01,
+          "lineHeightIndic": 1.45,
+          "ios": { "textStyle": "title2", "size": 22, "weight": "semibold" },
+          "android": { "textStyle": "headlineSmall", "size": 24, "lineHeight": 32 }
+        }
+      }
+    },
+    "heading-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.heading}",
+        "fontSize": { "value": 1.375, "unit": "rem" },
+        "fontWeight": "{font-weight.semibold}",
+        "letterSpacing": { "value": -0.11, "unit": "px" },
+        "lineHeight": 1.3
+      },
+      "$description": "h3",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "fluid": { "minPx": 19, "maxPx": 22, "minViewportPx": 360, "maxViewportPx": 1440 },
+          "letterSpacingEm": -0.005,
+          "lineHeightIndic": 1.5,
+          "ios": { "textStyle": "title3", "size": 20, "weight": "semibold" },
+          "android": { "textStyle": "titleLarge", "size": 22, "lineHeight": 28 }
+        }
+      }
+    },
+    "heading-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.heading}",
+        "fontSize": { "value": 1.125, "unit": "rem" },
+        "fontWeight": "{font-weight.semibold}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": 1.35
+      },
+      "$description": "h4",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "fluid": { "minPx": 17, "maxPx": 18, "minViewportPx": 360, "maxViewportPx": 1440 },
+          "letterSpacingEm": 0,
+          "lineHeightIndic": 1.55,
+          "ios": { "textStyle": "headline", "size": 17, "weight": "semibold" },
+          "android": { "textStyle": "titleMedium", "size": 16, "lineHeight": 24 }
+        }
+      }
+    },
+    "body-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.body}",
+        "fontSize": { "value": 1.125, "unit": "rem" },
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": 1.55
+      },
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "fluid": { "minPx": 17, "maxPx": 18, "minViewportPx": 360, "maxViewportPx": 1440 },
+          "letterSpacingEm": 0,
+          "lineHeightIndic": 1.8,
+          "ios": { "textStyle": "body", "size": 19, "weight": "regular" },
+          "android": { "textStyle": "bodyLarge", "size": 18, "lineHeight": 28 }
+        }
+      }
+    },
+    "body-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.body}",
+        "fontSize": { "value": 1, "unit": "rem" },
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": 1.5
+      },
+      "$description": "Default body text.",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "letterSpacingEm": 0,
+          "lineHeightIndic": 1.75,
+          "ios": { "textStyle": "body", "size": 17, "weight": "regular" },
+          "android": { "textStyle": "bodyLarge", "size": 16, "lineHeight": 24 }
+        }
+      }
+    },
+    "body-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.body}",
+        "fontSize": { "value": 0.875, "unit": "rem" },
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": 1.45
+      },
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "letterSpacingEm": 0,
+          "lineHeightIndic": 1.7,
+          "ios": { "textStyle": "callout", "size": 16, "weight": "regular" },
+          "android": { "textStyle": "bodyMedium", "size": 14, "lineHeight": 20 }
+        }
+      }
+    },
+    "label-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.body}",
+        "fontSize": { "value": 0.875, "unit": "rem" },
+        "fontWeight": "{font-weight.medium}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": 1.25
+      },
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "letterSpacingEm": 0,
+          "lineHeightIndic": 1.5,
+          "ios": { "textStyle": "subheadline", "size": 15, "weight": "medium" },
+          "android": { "textStyle": "labelLarge", "size": 14, "lineHeight": 20 }
+        }
+      }
+    },
+    "label-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.body}",
+        "fontSize": { "value": 0.75, "unit": "rem" },
+        "fontWeight": "{font-weight.medium}",
+        "letterSpacing": { "value": 0.12, "unit": "px" },
+        "lineHeight": 1.25
+      },
+      "$description": "Minimum Indic size is 12px.",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "letterSpacingEm": 0.01,
+          "lineHeightIndic": 1.5,
+          "ios": { "textStyle": "caption2", "size": 11, "weight": "medium" },
+          "android": { "textStyle": "labelMedium", "size": 12, "lineHeight": 16 }
+        }
+      }
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.body}",
+        "fontSize": { "value": 0.75, "unit": "rem" },
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": 1.35
+      },
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "letterSpacingEm": 0,
+          "lineHeightIndic": 1.6,
+          "ios": { "textStyle": "caption", "size": 12, "weight": "regular" },
+          "android": { "textStyle": "bodySmall", "size": 12, "lineHeight": 16 }
+        }
+      }
+    },
+    "code": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.code}",
+        "fontSize": { "value": 0.92, "unit": "rem" },
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": 1.55
+      },
+      "$description": "Inline and block code. Web size is 0.92em of the surrounding text.",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "fontSizeEm": 0.92,
+          "letterSpacingEm": 0,
+          "lineHeightIndic": 1.55,
+          "ios": { "textStyle": "callout", "size": 15, "weight": "regular" },
+          "android": { "textStyle": "bodyMedium", "size": 14, "lineHeight": 20 }
+        }
+      }
+    }
+  }
+}

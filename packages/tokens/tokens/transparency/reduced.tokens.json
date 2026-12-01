@@ -1,0 +1,30 @@
+{
+  "$description": "Reduced transparency (report 3.6): materials resolve to opaque bg.surface with a border.default border.",
+  "material": {
+    "thin": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "regular": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "thick": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "chrome": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 },
+      "highlight": { "$type": "color", "$value": "{color.transparent}" }
+    }
+  }
+}

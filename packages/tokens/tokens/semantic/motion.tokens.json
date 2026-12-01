@@ -1,0 +1,111 @@
+{
+  "motion": {
+    "$description": "Semantic motion aliases (report 4.2 and 4.5). Exits run at about 70% of the entrance.",
+    "tempo": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Theme tempo, clamped to tempo.min..tempo.max. CSS: --und-motion-tempo."
+    },
+    "focus": {
+      "$type": "duration",
+      "$value": "{duration.instant}",
+      "$description": "Focus rings appear immediately. Never animate focus in."
+    },
+    "press": { "$type": "duration", "$value": "{duration.micro}" },
+    "hover": { "$type": "duration", "$value": "{duration.fast-min}" },
+    "hover-out": { "$type": "duration", "$value": "{duration.fast}" },
+    "tooltip-enter": { "$type": "duration", "$value": "{duration.fast}" },
+    "tooltip-exit": { "$type": "duration", "$value": "{duration.instant}" },
+    "menu-enter": { "$type": "duration", "$value": "{duration.fast-max}" },
+    "menu-exit": { "$type": "duration", "$value": "{duration.micro}" },
+    "dialog-enter": { "$type": "duration", "$value": "{duration.medium-min}" },
+    "dialog-exit": {
+      "$type": "duration",
+      "$value": { "value": 217, "unit": "ms" },
+      "$description": "70% of dialog-enter."
+    },
+    "sheet-enter": {
+      "$type": "duration",
+      "$value": "{duration.medium}",
+      "$description": "Time-based fallback when not using spring.gentle."
+    },
+    "sheet-exit": {
+      "$type": "duration",
+      "$value": { "value": 287, "unit": "ms" },
+      "$description": "70% of sheet-enter."
+    },
+    "toast-enter": { "$type": "duration", "$value": "{duration.medium-min}" },
+    "toast-exit": { "$type": "duration", "$value": { "value": 217, "unit": "ms" } },
+    "scrim": { "$type": "duration", "$value": "{duration.fast}" },
+    "page": {
+      "$type": "duration",
+      "$value": "{duration.medium-max}",
+      "$description": "Route or shared-element transitions."
+    },
+    "page-exit": { "$type": "duration", "$value": { "value": 385, "unit": "ms" } },
+    "reveal": { "$type": "duration", "$value": "{duration.slow-min}" },
+    "celebrate": { "$type": "duration", "$value": "{duration.slow}" },
+    "crossfade": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "Opacity cross-fade used when spatial motion is removed."
+    },
+    "crossfade-touch": {
+      "$type": "duration",
+      "$value": { "value": 200, "unit": "ms" },
+      "$description": "Reduced motion on coarse pointers: opacity only, capped at 200ms, never scaled by tempo.",
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "spinner": {
+      "$type": "duration",
+      "$value": { "value": 800, "unit": "ms" },
+      "$description": "One spinner turn (linear).",
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "shimmer": {
+      "$type": "duration",
+      "$value": { "value": 1600, "unit": "ms" },
+      "$description": "Skeleton shimmer loop (linear).",
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "tooltip-delay": {
+      "$type": "duration",
+      "$value": { "value": 500, "unit": "ms" },
+      "$description": "Open delay.",
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "tooltip-delay-toolbar": {
+      "$type": "duration",
+      "$value": { "value": 700, "unit": "ms" },
+      "$description": "Open delay for icon-only toolbars.",
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "tooltip-skip": {
+      "$type": "duration",
+      "$value": { "value": 300, "unit": "ms" },
+      "$description": "Skip-delay window.",
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "$description": "Theme character sets enter and move; exit is fixed.",
+      "enter": { "$value": "{ease.enter}" },
+      "exit": { "$value": "{ease.exit}" },
+      "move": { "$value": "{ease.move}" },
+      "emphasized": { "$value": "{ease.emphasized}" }
+    },
+    "spatial": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Multiplier for translate/scale distances; 0 under reduced motion."
+    },
+    "loop": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "1 = decorative loops may run; 0 = stop shimmer, marquee, auto-advance."
+    },
+    "press-scale": { "$type": "number", "$value": 0.97, "$description": "Buttons." },
+    "press-scale-card": { "$type": "number", "$value": 0.98, "$description": "Cards." },
+    "drag-scale": { "$type": "number", "$value": 1.02 }
+  }
+}

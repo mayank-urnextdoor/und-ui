@@ -1,0 +1,52 @@
+{
+  "$description": "Bridge for the names read by the v0 components in @und-ui/core and @und-ui/css (und-button). Each name aliases the semantic layer. The button uses one tone both as a fill (with on-tone text) and as text on the page, so tones map to step 11 and on-tones to bg.canvas, which keeps both uses at WCAG AA in every theme and mode. New code should read the semantic names (accent.solid, accent.fg, status.*, focus.*). CSS and JS only; native outputs expose semantic roles.",
+  "color": {
+    "$type": "color",
+    "accent": { "$value": "{scale.accent.11}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } },
+    "on-accent": { "$value": "{bg.canvas}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } },
+    "neutral": {
+      "$root": { "$value": "{scale.neutral.12}", "$description": "--und-color-neutral (the color.neutral group is the neutral scale).", "$extensions": { "com.urnextdoor.und": { "bridge": true } } }
+    },
+    "on-neutral": { "$value": "{bg.canvas}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } },
+    "success": { "$value": "{status.success.fg}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } },
+    "on-success": { "$value": "{bg.canvas}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } },
+    "warning": { "$value": "{status.warning.fg}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } },
+    "on-warning": { "$value": "{bg.canvas}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } },
+    "danger": { "$value": "{status.danger.fg}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } },
+    "on-danger": { "$value": "{bg.canvas}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } }
+  },
+  "radius": {
+    "control": { "$type": "dimension", "$value": "{shape.control}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } }
+  },
+  "border-width": {
+    "$root": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}",
+      "$description": "--und-border-width",
+      "$extensions": { "com.urnextdoor.und": { "bridge": true } }
+    }
+  },
+  "focus": {
+    "ring-color": { "$type": "color", "$value": "{focus.ring}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } },
+    "ring-width": { "$type": "dimension", "$value": "{focus.width}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } },
+    "ring-offset": { "$type": "dimension", "$value": "{focus.offset}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } }
+  },
+  "target": {
+    "min-coarse": { "$type": "dimension", "$value": "{size.target.touch}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } }
+  },
+  "duration": {
+    "spin": { "$type": "duration", "$value": "{motion.spinner}", "$extensions": { "com.urnextdoor.und": { "bridge": true } } }
+  },
+  "disabled-opacity": {
+    "$type": "number",
+    "$value": 0.55,
+    "$description": "Used by the v0 button. The design language prefers explicit disabled colours (fg.disabled) over opacity.",
+    "$extensions": { "com.urnextdoor.und": { "bridge": true } }
+  },
+  "line-height-body": {
+    "$type": "number",
+    "$value": 1.5,
+    "$description": "Body line height; the Indic :lang() block switches it to text.body-md's Indic value.",
+    "$extensions": { "com.urnextdoor.und": { "bridge": true } }
+  }
+}

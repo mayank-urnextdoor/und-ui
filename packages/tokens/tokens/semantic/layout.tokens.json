@@ -1,0 +1,84 @@
+{
+  "control": {
+    "height": {
+      "$type": "dimension",
+      "xs": { "$value": "{size.control.xs}" },
+      "sm": { "$value": "{size.control.sm}" },
+      "md": { "$value": "{size.control.md}" },
+      "lg": { "$value": "{size.control.lg}" },
+      "xl": { "$value": "{size.control.xl}" }
+    },
+    "padding-x": { "$type": "dimension", "$value": "{space.3}" },
+    "gap": { "$type": "dimension", "$value": "{space.2}" }
+  },
+  "density": {
+    "scale": { "$type": "number", "$value": 1, "$description": "Padding multiplier for the active density." }
+  },
+  "target": {
+    "min": {
+      "$type": "dimension",
+      "$value": "{size.target.fine}",
+      "$description": "Minimum hit area for the active density."
+    }
+  },
+  "gap": {
+    "$type": "dimension",
+    "inline": {
+      "xs": { "$value": "{space.1}" },
+      "sm": { "$value": "{space.2}" },
+      "md": { "$value": "{space.3}" },
+      "lg": { "$value": "{space.4}" }
+    },
+    "stack": {
+      "sm": { "$value": "{space.2}" },
+      "md": { "$value": "{space.4}" },
+      "lg": { "$value": "{space.6}" },
+      "xl": { "$value": "{space.8}" }
+    }
+  },
+  "inset": {
+    "$type": "dimension",
+    "control-x": { "$value": "{space.3}" },
+    "card": { "$value": "{space.4}", "$description": "Mobile." },
+    "card-lg": { "$value": "{space.6}", "$description": "Desktop." }
+  },
+  "shape": {
+    "$type": "dimension",
+    "$description": "Component radius mapping (report 3.3).",
+    "control": { "$value": "{radius.md}", "$description": "Buttons and inputs." },
+    "card": { "$value": "{radius.xl}" },
+    "dialog": { "$value": "{radius.2xl}", "$description": "Dialogs and sheets." },
+    "popover": { "$value": "{radius.lg}" },
+    "chip": { "$value": "{radius.full}", "$description": "Chips and avatars." }
+  },
+  "focus": {
+    "width": { "$type": "dimension", "$value": "{border-width.thick}" },
+    "offset": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } }
+  },
+  "elevation": {
+    "outline-width": {
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" },
+      "$description": "Extra outline on elevated surfaces; 1px under contrast more."
+    }
+  },
+  "material": {
+    "$description": "Glass geometry (report 3.6).",
+    "thin": {
+      "blur": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1.6 }
+    },
+    "regular": {
+      "blur": { "$type": "dimension", "$value": { "value": 20, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1.8 }
+    },
+    "thick": {
+      "blur": { "$type": "dimension", "$value": { "value": 32, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1.8 }
+    },
+    "chrome": {
+      "blur": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 2 }
+    }
+  }
+}

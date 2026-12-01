@@ -1,0 +1,44 @@
+/**
+ * Contract with the rest of the monorepo: every --und-* custom property that
+ * @und-ui/core, @und-ui/css and @und-ui/tailwind read must be declared by
+ * dist/css/tokens.css. Component hook properties (--und-<component>-*) are
+ * optional overrides with fallbacks and are excluded. Skipped outside the monorepo.
+ */
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { ROOT } from './helpers.js';
+
+const PACKAGES = join(ROOT, '..');
+const CONSUMERS = ['core/src', 'css/src', 'tailwind']
+  .map((p) => join(PACKAGES, p))
+  .filter((p) => existsSync(p));
+const COMPONENT_HOOKS = /^--und-(button|input|dialog|tabs|card|badge|switch|checkbox|avatar)-/;
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((f) => {
+    if (f === 'node_modules' || f === 'dist') return [];
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? walk(p) : /\.(css|ts)$/.test(f) ? [p] : [];
+  });
+}
+
+describe.runIf(CONSUMERS.length > 0 && existsSync(join(ROOT, 'dist/css/tokens.css')))(
+  'monorepo consumers',
+  () => {
+    it('every token variable read by core, css and tailwind is declared', () => {
+      const css = readFileSync(join(ROOT, 'dist/css/tokens.css'), 'utf8');
+      const declared = new Set([...css.matchAll(/^\s+(--und-[\w-]+):/gm)].map((m) => m[1]));
+      const used = new Set<string>();
+      for (const dir of CONSUMERS) {
+        for (const file of walk(dir)) {
+          for (const m of readFileSync(file, 'utf8').matchAll(/var\((--und-[\w-]+)/g))
+            used.add(m[1]!);
+        }
+      }
+      const missing = [...used].filter((u) => !COMPONENT_HOOKS.test(u) && !declared.has(u)).sort();
+      expect(used.size).toBeGreaterThan(10);
+      expect(missing).toEqual([]);
+    });
+  },
+);

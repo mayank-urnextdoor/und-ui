@@ -1,0 +1,46 @@
+{
+  "$description": "Contrast \"more\" (report 1.8): prefers-contrast: more, iOS Increase Contrast, Android high-contrast text.",
+  "fg": {
+    "$type": "color",
+    "muted": { "$value": "{scale.neutral.12}" },
+    "subtle": { "$value": "{scale.neutral.11}" }
+  },
+  "border": {
+    "$type": "color",
+    "subtle": { "$value": "{scale.neutral.8}" },
+    "default": { "$value": "{scale.neutral.9}" },
+    "control": { "$value": "{scale.neutral.11}" },
+    "control-hover": { "$value": "{scale.neutral.12}" }
+  },
+  "accent": { "fg": { "$type": "color", "$value": "{scale.accent-text.12}" } },
+  "link": { "default": { "$type": "color", "$value": "{scale.accent-text.12}" } },
+  "focus": { "width": { "$type": "dimension", "$value": "{border-width.heavy}" } },
+  "elevation": { "outline-width": { "$type": "dimension", "$value": "{border-width.thin}" } },
+  "material": {
+    "thin": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.strong}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "regular": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.strong}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "thick": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.strong}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "chrome": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.strong}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 },
+      "highlight": { "$type": "color", "$value": "{color.transparent}" }
+    }
+  }
+}

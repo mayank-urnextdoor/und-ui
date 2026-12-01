@@ -1,0 +1,119 @@
+{
+  "$description": "Reduced motion (report 4.6). Themes and characters cannot loosen these rules. Values are never scaled by tempo.",
+  "motion": {
+    "press": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "hover": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "hover-out": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "tooltip-enter": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "tooltip-exit": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "menu-enter": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "menu-exit": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "dialog-enter": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "dialog-exit": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "sheet-enter": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "sheet-exit": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "toast-enter": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "toast-exit": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "scrim": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "page": {
+      "$type": "duration",
+      "$value": { "value": 150, "unit": "ms" },
+      "$description": "Large transitions become a 150ms cross-fade, never instant.",
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "page-exit": {
+      "$type": "duration",
+      "$value": { "value": 150, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "reveal": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "celebrate": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "crossfade": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$description": "Fine pointer: instant. CSS switches to crossfade-touch (200ms) on coarse pointers.",
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "spinner": {
+      "$type": "duration",
+      "$value": { "value": 1600, "unit": "ms" },
+      "$description": "Spinners keep turning at half speed.",
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "shimmer": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$description": "Loops stop.",
+      "$extensions": { "com.urnextdoor.und": { "tempo": false } }
+    },
+    "spatial": { "$type": "number", "$value": 0 },
+    "loop": { "$type": "number", "$value": 0 },
+    "press-scale": { "$type": "number", "$value": 1 },
+    "press-scale-card": { "$type": "number", "$value": 1 },
+    "drag-scale": { "$type": "number", "$value": 1 }
+  }
+}

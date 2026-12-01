@@ -1,0 +1,83 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "UND UI tokens",
+  "version": "2025.10",
+  "description": "Resolution order: base, mode, theme, contrast, density, transparency, motion. Theme overrides are mode- and contrast-independent; Raat (dark-only) pulls in the dark mode sources itself; Sutra pulls in compact density as its default.",
+  "sets": {
+    "base": {
+      "description": "Primitives and the semantic layer.",
+      "sources": [
+        { "$ref": "primitives/dimension.tokens.json" },
+        { "$ref": "primitives/typography.tokens.json" },
+        { "$ref": "primitives/motion.tokens.json" },
+        { "$ref": "primitives/spring.tokens.json" },
+        { "$ref": "semantic/scale.tokens.json" },
+        { "$ref": "semantic/color.tokens.json" },
+        { "$ref": "semantic/layout.tokens.json" },
+        { "$ref": "semantic/typography.tokens.json" },
+        { "$ref": "semantic/motion.tokens.json" },
+        { "$ref": "semantic/bridge.tokens.json" }
+      ]
+    }
+  },
+  "modifiers": {
+    "mode": {
+      "description": "Colour scheme.",
+      "contexts": {
+        "light": [{ "$ref": "primitives/color.light.tokens.json" }, { "$ref": "modes/light.tokens.json" }],
+        "dark": [{ "$ref": "primitives/color.dark.tokens.json" }, { "$ref": "modes/dark.tokens.json" }]
+      },
+      "default": "light"
+    },
+    "theme": {
+      "description": "The six UND UI themes.",
+      "contexts": {
+        "ujala": [{ "$ref": "themes/ujala.tokens.json" }],
+        "kesar": [{ "$ref": "themes/kesar.tokens.json" }],
+        "neem": [{ "$ref": "themes/neem.tokens.json" }],
+        "mitti": [{ "$ref": "themes/mitti.tokens.json" }],
+        "raat": [
+          { "$ref": "primitives/color.dark.tokens.json" },
+          { "$ref": "modes/dark.tokens.json" },
+          { "$ref": "themes/raat.tokens.json" }
+        ],
+        "sutra": [{ "$ref": "themes/sutra.tokens.json" }, { "$ref": "density/compact.tokens.json" }]
+      },
+      "default": "ujala"
+    },
+    "contrast": {
+      "description": "prefers-contrast: more / Increase Contrast.",
+      "contexts": { "standard": [], "more": [{ "$ref": "contrast/more.tokens.json" }] },
+      "default": "standard"
+    },
+    "density": {
+      "description": "auto keeps the theme default (comfortable, or compact for Sutra).",
+      "contexts": {
+        "auto": [],
+        "comfortable": [{ "$ref": "density/comfortable.tokens.json" }],
+        "compact": [{ "$ref": "density/compact.tokens.json" }],
+        "touch": [{ "$ref": "density/touch.tokens.json" }]
+      },
+      "default": "auto"
+    },
+    "transparency": {
+      "description": "prefers-reduced-transparency / Reduce Transparency.",
+      "contexts": { "full": [], "reduced": [{ "$ref": "transparency/reduced.tokens.json" }] },
+      "default": "full"
+    },
+    "motion": {
+      "description": "prefers-reduced-motion / Reduce Motion.",
+      "contexts": { "full": [], "reduced": [{ "$ref": "motion/reduced.tokens.json" }] },
+      "default": "full"
+    }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/base" },
+    { "$ref": "#/modifiers/mode" },
+    { "$ref": "#/modifiers/theme" },
+    { "$ref": "#/modifiers/contrast" },
+    { "$ref": "#/modifiers/density" },
+    { "$ref": "#/modifiers/transparency" },
+    { "$ref": "#/modifiers/motion" }
+  ]
+}
