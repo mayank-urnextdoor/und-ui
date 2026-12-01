@@ -14,7 +14,7 @@ import type { UndBreadcrumbItem as UndBreadcrumbItemElement } from '@und-ui/core
 export class UndBreadcrumbItem {
   readonly #el: UndBreadcrumbItemElement = inject<ElementRef<UndBreadcrumbItemElement>>(ElementRef).nativeElement;
 
-  /** Link target. Without it the item renders as plain text. */
+  /** Link target. Without it the item renders as plain text. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`). */
   @Input()
   set href(value: UndBreadcrumbItemElement['href']) {
     this.#el.href = value;

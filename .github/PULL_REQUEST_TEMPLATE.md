@@ -21,7 +21,7 @@ Required for any component marked stable. An evidence link (test, report or scre
 - [ ] Wrappers generated and smoke-tested in React 19, Vue 3, Angular (current LTS), Svelte 5. Angular `ControlValueAccessor` for inputs
 - [ ] SSR: renders via Lit SSR / DSD without errors. No hydration mismatch. No `window` access at module scope
 - [ ] Bundle size within budget (size-limit passes); tree-shakeable entry point
-- [ ] No `innerHTML`/`unsafeHTML` of external content. Passes under strict CSP + Trusted Types fixture
+- [ ] No `innerHTML`/`unsafeHTML` of external content, no `style` attribute bindings (dynamic styles go through the CSSOM), no `eval`/`new Function`. Rendered and exercised in the strict CSP + Trusted Types suite (`tests/csp`, `trusted-types lit-html`; see SECURITY.md)
 - [ ] Zero console errors and warnings in all engines; dev-mode warnings for misuse
 
 **Accessibility (automated)**

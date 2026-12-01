@@ -13,9 +13,9 @@ export const UndCard = defineComponent({
     variant: { type: String as PropType<UndCardElement['variant']>, default: undefined },
     /** Level of the heading (1 to 6), so the card fits the page outline. */
     headingLevel: { type: Number as PropType<UndCardElement['headingLevel']>, default: undefined },
-    /** Makes the card interactive: the heading becomes a link whose hit area covers the card. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+    /** Makes the card interactive: the heading becomes a link whose hit area covers the card. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
     href: { type: String as PropType<UndCardElement['href']>, default: undefined },
-    /** Link target (with `href`). `_blank` adds `rel="noopener noreferrer"`. */
+    /** Link target (with `href`). Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
     target: { type: String as PropType<UndCardElement['target']>, default: undefined },
     /** Link relationship (with `href`). */
     rel: { type: String as PropType<UndCardElement['rel']>, default: undefined },

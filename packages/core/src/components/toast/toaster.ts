@@ -2,14 +2,20 @@ import { html, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
 import { containsComposed, deepActiveElement, isServer } from '../../utils/ssr-safe.js';
-import { defaultRole, setAria, syncLabel } from '../../internal/overlay.js';
+import {
+  defaultRole,
+  isModalOpen,
+  onModalChange,
+  setAria,
+  syncLabel,
+} from '../../internal/overlay.js';
 import { UndToast, type ToastPriority, type ToastTone } from './toast.js';
 import { toasterStyles } from './toast.styles.js';
 
 export type ToasterPlacement =
   'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end';
 
-type PauseReason = 'hover' | 'focus' | 'window';
+type PauseReason = 'hover' | 'focus' | 'window' | 'modal';
 
 /** True when `event` matches a hotkey such as `F8` or `Alt+T`. */
 function matchesHotkey(event: KeyboardEvent, hotkey: string): boolean {
@@ -34,6 +40,10 @@ function matchesHotkey(event: KeyboardEvent, hotkey: string): boolean {
  * newest toast; Escape or closing the last toast returns focus to where it
  * was. Hovering or focusing the region, or leaving the window, pauses every
  * toast's timer (WCAG 2.2.1).
+ *
+ * While a modal dialog is open the page behind it is inert, so the region
+ * stays hidden (toasts queue with their timers paused) and reappears above
+ * everything once the modal closes.
  *
  * Each new toast is announced once through the shared, pre-rendered live
  * region, so announcements work across shadow roots.
@@ -75,6 +85,7 @@ export class UndToaster extends UndElement {
   #pauses = new Set<PauseReason>();
   #seen = new WeakSet<UndToast>();
   #returnFocus: HTMLElement | null = null;
+  #unsubscribeModal: (() => void) | undefined;
 
   constructor() {
     super();
@@ -105,6 +116,7 @@ export class UndToaster extends UndElement {
     document.addEventListener('keydown', this.#onDocumentKeydown, true);
     window.addEventListener('blur', this.#onWindowBlur);
     window.addEventListener('focus', this.#onWindowFocus);
+    this.#unsubscribeModal ??= onModalChange(this.#onModalChange);
   }
 
   override disconnectedCallback(): void {
@@ -117,6 +129,8 @@ export class UndToaster extends UndElement {
     document.removeEventListener('keydown', this.#onDocumentKeydown, true);
     window.removeEventListener('blur', this.#onWindowBlur);
     window.removeEventListener('focus', this.#onWindowFocus);
+    this.#unsubscribeModal?.();
+    this.#unsubscribeModal = undefined;
   }
 
   protected override updated(changed: PropertyValues<this>): void {
@@ -152,14 +166,21 @@ export class UndToaster extends UndElement {
 
   #syncVisibility(): void {
     const hasToasts = [...this.children].some((child) => child instanceof UndToast);
+    // Shown while a modal is open, the region would paint above the modal
+    // yet be inert, and clicks would fall through to the dialog. Queue the
+    // toasts instead, with their timers paused, until the modal closes.
+    const blocked = hasToasts && isModalOpen();
+    this.#setPaused('modal', blocked);
     const showing = this.matches(':popover-open');
     try {
-      if (hasToasts && !showing) this.showPopover();
-      else if (!hasToasts && showing) this.hidePopover();
+      if (hasToasts && !blocked && !showing) this.showPopover();
+      else if ((!hasToasts || blocked) && showing) this.hidePopover();
     } catch {
       // Not in a document yet.
     }
   }
+
+  #onModalChange = (): void => this.#syncVisibility();
 
   #onDismiss = (event: Event): void => {
     const toast = event.target;

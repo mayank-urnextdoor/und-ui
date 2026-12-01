@@ -9,7 +9,7 @@ import type { UndAvatar as UndAvatarElement } from '@und-ui/core';
 export const UndAvatar = defineComponent({
   name: 'UndAvatar',
   props: {
-    /** Image URL. Loaded lazily; on error the initials are shown. */
+    /** Image URL. Loaded lazily; on error the initials are shown. Only http(s), blob, `data:image/...` and relative URLs are loaded (see `setAllowedUrlSchemes()`). */
     src: { type: String as PropType<UndAvatarElement['src']>, default: undefined },
     /** Name of the person or entity: the accessible name and the source of the initials. */
     name: { type: String as PropType<UndAvatarElement['name']>, default: undefined },
