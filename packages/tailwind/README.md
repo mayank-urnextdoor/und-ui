@@ -36,18 +36,17 @@ it.
 
 ## Utilities from the token mapping
 
-| Group     | Examples                                                                                                                                                              |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Colour    | `bg-bg-surface`, `text-fg-muted`, `border-border-control`, `bg-accent-solid`, `text-accent-on-solid`, `text-status-danger-fg`, primitive scales such as `bg-indigo-9` |
-| Spacing   | `p-4` is 1rem: Tailwind's `--spacing` is the UND 4px base                                                                                                             |
-| Radius    | `rounded-control`, `rounded-card`, `rounded-dialog`, plus `rounded-sm` to `rounded-3xl`                                                                               |
-| Elevation | `shadow-0` to `shadow-5`                                                                                                                                              |
-| Type      | `font-sans`, `font-heading`, `font-display`, `font-mono`, `text-body-md` (fluid size, line height, tracking and weight)                                               |
-| Motion    | `ease-enter`, `ease-exit`, `ease-move`, `ease-spring-snappy`                                                                                                          |
-| Compat    | `bg-und-accent` and `rounded-und-control` from the 0.0.0 placeholder still work                                                                                       |
+| Group     | Examples                                                                                                                                                           |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Colour    | `bg-bg-surface`, `text-fg-muted`, `border-border-control`, `bg-accent-solid`, `text-fg-on-accent`, `text-status-danger-fg`, primitive scales such as `bg-indigo-9` |
+| Spacing   | `p-4` is 1rem: Tailwind's `--spacing` is the UND 4px base                                                                                                          |
+| Radius    | `rounded-control`, `rounded-card`, `rounded-dialog`, plus `rounded-sm` to `rounded-3xl`                                                                            |
+| Elevation | `shadow-0` to `shadow-5`                                                                                                                                           |
+| Type      | `font-sans`, `font-heading`, `font-display`, `font-mono`, `text-body-md` (fluid size, line height, tracking and weight)                                            |
+| Motion    | `ease-enter`, `ease-exit`, `ease-move`, `ease-spring-snappy`                                                                                                       |
+| Compat    | `bg-und-accent` and `rounded-und-control` from the 0.0.0 placeholder still work                                                                                    |
 
-`text-accent-on-solid` is added by this package (`src/extras.css`) until the tokens Tailwind format
-maps it. See the [`@und-ui/tokens` README](../tokens/README.md#tailwind-v4) for the full list.
+See the [`@und-ui/tokens` README](../tokens/README.md#tailwind-v4) for the full list.
 
 ## Variants
 
@@ -91,7 +90,7 @@ Utilities work with every variant: `hover:und-surface-raised`, `md:und-spring-ge
 
 ```html
 <button
-  class="und-focus-ring und-press rounded-control bg-accent-solid px-4 py-2 text-accent-on-solid hover:bg-accent-solid-hover"
+  class="und-focus-ring und-press rounded-control bg-accent-solid px-4 py-2 text-fg-on-accent hover:bg-accent-solid-hover"
 >
   Join
 </button>

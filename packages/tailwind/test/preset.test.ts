@@ -66,11 +66,9 @@ describe('@und-ui/tailwind', () => {
     expect(ruleFor(out, '.ease-spring-snappy')).toContain('var(--und-spring-snappy)');
   });
 
-  it('adds text-accent-on-solid for content on bg-accent-solid', async () => {
-    const out = await build(`@import '@und-ui/tailwind/theme.css';`, ['text-accent-on-solid']);
-    expect(ruleFor(out, '.text-accent-on-solid')).toContain(
-      'color: var(--und-scale-accent-contrast)',
-    );
+  it('text-fg-on-accent is the readable colour on bg-accent-solid', async () => {
+    const out = await build(`@import '@und-ui/tailwind/theme.css';`, ['text-fg-on-accent']);
+    expect(ruleFor(out, '.text-fg-on-accent')).toContain('color: var(--und-fg-on-accent)');
   });
 
   it('keeps the 0.0.0 placeholder names working', async () => {

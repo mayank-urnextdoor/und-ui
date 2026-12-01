@@ -10,5 +10,4 @@
 @import '@und-ui/tokens/tailwind';
 @import './src/variants.css';
 @import './src/utilities.css';
-@import './src/extras.css';
 @import './src/compat.css';
