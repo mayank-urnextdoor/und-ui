@@ -4,4 +4,6 @@ packages:
   - tests
   - tools
 allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
   rs-module-lexer: false

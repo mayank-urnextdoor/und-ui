@@ -75,6 +75,14 @@ export default defineConfig(
     },
   },
   {
+    // Token generator: indexes fixed-length tuples (12 scale steps, RGB triples) under
+    // noUncheckedIndexedAccess; lengths are asserted by the palette and DTCG tests.
+    files: ['packages/tokens/src/**/*.ts', 'packages/tokens/scripts/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-non-null-assertion': 'off',
+    },
+  },
+  {
     files: ['**/*.{js,mjs,cjs}', '**/*.config.ts', 'tools/**', '**/scripts/**'],
     languageOptions: { globals: { ...globals.node } },
   },
