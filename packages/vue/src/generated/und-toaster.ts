@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/toaster.js';
 import type { UndToaster as UndToasterElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** The region that shows toast notifications. */
 export const UndToaster = defineComponent({
   name: 'UndToaster',
   props: {
+    ...nativeListenerProps,
     /** Corner or edge of the viewport where toasts appear. */
     placement: { type: String as PropType<UndToasterElement['placement']>, default: undefined },
     /** Accessible name of the region. */

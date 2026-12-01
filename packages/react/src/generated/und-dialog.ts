@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/dialog.js';
 import type { UndDialog as UndDialogElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
 
 export interface UndDialogProps
   extends Omit<HTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'label' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
@@ -29,11 +30,11 @@ export interface UndDialogProps
   /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
   returnValue?: UndDialogElement['returnValue'];
   /** The user asked to open or close the dialog (Escape, backdrop, close button, invoker command, `method="dialog"` form). Cancelable: call `preventDefault()` to keep the current state. */
-  onUndOpenChange?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+  onUndOpenChange?: (event: UndEvent<CustomEvent<{ open: boolean; reason: string }>, UndDialogElement>) => void;
   /** The dialog opened and its entry animation finished. */
-  onUndAfterOpen?: (event: CustomEvent<undefined>) => void;
+  onUndAfterOpen?: (event: UndEvent<CustomEvent<undefined>, UndDialogElement>) => void;
   /** The dialog closed and its exit animation finished. */
-  onUndAfterClose?: (event: CustomEvent<undefined>) => void;
+  onUndAfterClose?: (event: UndEvent<CustomEvent<undefined>, UndDialogElement>) => void;
   ref?: Ref<UndDialogElement>;
 }
 

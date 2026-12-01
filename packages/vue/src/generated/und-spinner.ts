@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/spinner.js';
 import type { UndSpinner as UndSpinnerElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Shows that something is loading. */
 export const UndSpinner = defineComponent({
   name: 'UndSpinner',
   props: {
+    ...nativeListenerProps,
     /** Size of the spinner. */
     size: { type: String as PropType<UndSpinnerElement['size']>, default: undefined },
     /** Accessible name. Localize it. */

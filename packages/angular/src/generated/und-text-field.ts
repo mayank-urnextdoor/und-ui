@@ -1,11 +1,14 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
 import '@und-ui/core/text-field.js';
 import type { UndTextField as UndTextFieldElement } from '@und-ui/core';
 
-/** A labelled single-line text input with description and error. */
+/** A labelled single-line text input with description and error.
+ *
+ * Native events (`input`, `change`) are not outputs: bind them on the
+ * element as usual, for example `(input)="..."`. */
 @Component({
   selector: 'und-text-field',
   template: '<ng-content></ng-content>',
@@ -210,20 +213,5 @@ export class UndTextField {
   }
   get name(): UndTextFieldElement['name'] {
     return this.#el.name;
-  }
-
-  /** Native `input` from the inner `<input>`, bubbling through the host. `event.isComposing` is true during IME composition. */
-  @Output() readonly input = new EventEmitter<InputEvent>();
-  /** Native `change`: fires when the value is committed, never in the middle of IME composition. */
-  @Output() readonly change = new EventEmitter<Event>();
-
-  constructor() {
-    const zone = inject(NgZone);
-    this.#el.addEventListener('input', (event) =>
-      zone.run(() => this.input.emit(event as InputEvent)),
-    );
-    this.#el.addEventListener('change', (event) =>
-      zone.run(() => this.change.emit(event as Event)),
-    );
   }
 }

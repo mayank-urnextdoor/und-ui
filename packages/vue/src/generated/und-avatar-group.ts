@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/avatar-group.js';
 import type { UndAvatarGroup as UndAvatarGroupElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Overlapping avatars with an overflow counter. */
 export const UndAvatarGroup = defineComponent({
   name: 'UndAvatarGroup',
   props: {
+    ...nativeListenerProps,
     /** Accessible name of the group, such as "Project members". */
     label: { type: String as PropType<UndAvatarGroupElement['label']>, default: undefined },
     /** Maximum number of avatars shown before the "+N" counter. */

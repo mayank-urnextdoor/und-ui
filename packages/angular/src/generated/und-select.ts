@@ -5,7 +5,10 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Event
 import '@und-ui/core/select.js';
 import type { UndSelect as UndSelectElement } from '@und-ui/core';
 
-/** Chooses one option from a list. */
+/** Chooses one option from a list.
+ *
+ * Native events (`input`, `change`) are not outputs: bind them on the
+ * element as usual, for example `(input)="..."`. */
 @Component({
   selector: 'und-select',
   template: '<ng-content></ng-content>',
@@ -95,21 +98,11 @@ export class UndSelect {
     return this.#el.value;
   }
 
-  /** The user picked a different option (custom mode). */
-  @Output() readonly input = new EventEmitter<Event>();
-  /** The user picked a different option (custom mode; in native mode the native `change` bubbles from the select). */
-  @Output() readonly change = new EventEmitter<Event>();
   /** The custom listbox opened or closed. */
   @Output() readonly undOpenChange = new EventEmitter<CustomEvent<unknown>>();
 
   constructor() {
     const zone = inject(NgZone);
-    this.#el.addEventListener('input', (event) =>
-      zone.run(() => this.input.emit(event as Event)),
-    );
-    this.#el.addEventListener('change', (event) =>
-      zone.run(() => this.change.emit(event as Event)),
-    );
     this.#el.addEventListener('und-open-change', (event) =>
       zone.run(() => this.undOpenChange.emit(event as CustomEvent<unknown>)),
     );

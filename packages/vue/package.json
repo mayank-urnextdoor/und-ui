@@ -37,7 +37,9 @@
   "sideEffects": false,
   "scripts": {
     "build": "node ../../tools/codegen/wrappers.mjs --target vue && tsc -p tsconfig.build.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit && vue-tsc -p test/strict/tsconfig.json",
+    "test": "vitest run",
+    "test:chromium": "vitest run"
   },
   "dependencies": {
     "@und-ui/core": "workspace:*"
@@ -46,7 +48,12 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "vue": "^3.5.46"
+    "@und-ui/test-utils": "workspace:*",
+    "@vitest/browser-playwright": "^4.1.12",
+    "playwright": "^1.65.1",
+    "vitest": "^4.1.12",
+    "vue": "^3.5.46",
+    "vue-tsc": "^3.3.14"
   },
   "publishConfig": {
     "access": "public",

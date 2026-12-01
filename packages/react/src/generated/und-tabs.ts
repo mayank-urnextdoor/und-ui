@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/tabs.js';
 import type { UndTabs as UndTabsElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
 
 export interface UndTabsProps
   extends Omit<HTMLAttributes<UndTabsElement>, 'value' | 'orientation' | 'activation' | 'label' | 'onUndChange'> {
@@ -17,7 +18,7 @@ export interface UndTabsProps
   /** Accessible name of the tab list. */
   label?: UndTabsElement['label'];
   /** The user selected another tab. */
-  onUndChange?: (event: CustomEvent<unknown>) => void;
+  onUndChange?: (event: UndEvent<CustomEvent<unknown>, UndTabsElement>) => void;
   ref?: Ref<UndTabsElement>;
 }
 

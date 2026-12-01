@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/accordion.js';
 import type { UndAccordion as UndAccordionElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Stacked headers that show and hide sections of content. */
 export const UndAccordion = defineComponent({
   name: 'UndAccordion',
   props: {
+    ...nativeListenerProps,
     /** `single` keeps at most one item open; `multiple` lets items open independently. */
     type: { type: String as PropType<UndAccordionElement['type']>, default: undefined },
   },

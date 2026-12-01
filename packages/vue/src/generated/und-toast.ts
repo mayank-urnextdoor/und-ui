@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/toast.js';
 import type { UndToast as UndToastElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A brief notification. */
 export const UndToast = defineComponent({
   name: 'UndToast',
   props: {
+    ...nativeListenerProps,
     /** The title. */
     label: { type: String as PropType<UndToastElement['label']>, default: undefined },
     /** Color intent. */

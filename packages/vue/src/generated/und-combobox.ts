@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/combobox.js';
 import type { UndCombobox as UndComboboxElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A text input with a filtered list of suggestions. */
 export const UndCombobox = defineComponent({
   name: 'UndCombobox',
   props: {
+    ...nativeListenerProps,
     /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
     value: { type: String as PropType<UndComboboxElement['value']>, default: undefined },
     /** Accessible name when there is no `<label for>` pointing at the element. */

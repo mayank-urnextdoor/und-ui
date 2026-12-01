@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/form-field.js';
 import type { UndFormField as UndFormFieldElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Label, description and error wiring for any form control. */
 export const UndFormField = defineComponent({
   name: 'UndFormField',
   props: {
+    ...nativeListenerProps,
     /** Visible label text. */
     label: { type: String as PropType<UndFormFieldElement['label']>, default: undefined },
     /** Help text under the label, referenced by `aria-describedby`. */

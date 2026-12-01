@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/avatar.js';
 import type { UndAvatar as UndAvatarElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Picture, initials or icon for a person. */
 export const UndAvatar = defineComponent({
   name: 'UndAvatar',
   props: {
+    ...nativeListenerProps,
     /** Image URL. Loaded lazily; on error the initials are shown. Only http(s), blob, `data:image/...` and relative URLs are loaded (see `setAllowedUrlSchemes()`). */
     src: { type: String as PropType<UndAvatarElement['src']>, default: undefined },
     /** Name of the person or entity: the accessible name and the source of the initials. */

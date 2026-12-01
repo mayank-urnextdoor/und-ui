@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/button.js';
 import type { UndButton as UndButtonElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Triggers an action, submits a form, or navigates (with `href`). */
 export const UndButton = defineComponent({
   name: 'UndButton',
   props: {
+    ...nativeListenerProps,
     /** Visual style. */
     variant: { type: String as PropType<UndButtonElement['variant']>, default: undefined },
     /** Color intent. */

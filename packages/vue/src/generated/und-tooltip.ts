@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/tooltip.js';
 import type { UndTooltip as UndTooltipElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A text hint shown on hover and keyboard focus. */
 export const UndTooltip = defineComponent({
   name: 'UndTooltip',
   props: {
+    ...nativeListenerProps,
     /** Whether the tooltip is visible. Set it to show or hide the tooltip from code. */
     open: { type: Boolean as PropType<UndTooltipElement['open']>, default: undefined },
     /** Id of the trigger element, in the same tree as the tooltip. Defaults to the previous sibling element. */

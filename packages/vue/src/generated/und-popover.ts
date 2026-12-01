@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/popover.js';
 import type { UndPopover as UndPopoverElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A floating panel anchored to a trigger. */
 export const UndPopover = defineComponent({
   name: 'UndPopover',
   props: {
+    ...nativeListenerProps,
     /** Whether the popover is open. Mirrors the native popover state. */
     open: { type: Boolean as PropType<UndPopoverElement['open']>, default: undefined },
     /** Preferred side and alignment relative to the trigger. It flips when there is not enough room. `-start`/`-end` follow the text direction. */

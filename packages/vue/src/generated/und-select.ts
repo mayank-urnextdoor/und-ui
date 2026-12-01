@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/select.js';
 import type { UndSelect as UndSelectElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Chooses one option from a list. */
 export const UndSelect = defineComponent({
   name: 'UndSelect',
   props: {
+    ...nativeListenerProps,
     /** `auto` chooses per browser; `native` always keeps the native select; `custom` always renders the ARIA listbox. */
     mode: { type: String as PropType<UndSelectElement['mode']>, default: undefined },
     /** Size of the control. */
