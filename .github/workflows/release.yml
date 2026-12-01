@@ -159,7 +159,8 @@ jobs:
             file=$(ls und-ui-"$short"-[0-9]*.tgz)
             name="@und-ui/$short"
             version=$(tar -xzOf "$file" package/package.json | node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(0, "utf8")).version)')
-            if npm view "$name@$version" version >/dev/null 2>&1; then
+            # Prints the version only when it is already published (404 otherwise).
+            if [ -n "$(npm view "$name@$version" version 2>/dev/null)" ]; then
               echo "$name@$version is already on npm, skipping"
               continue
             fi
