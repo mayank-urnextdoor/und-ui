@@ -185,13 +185,6 @@ describe('PositionerController', () => {
     expect(toPositionArea('left-end')).toBe('left span-top');
   });
 
-  it('mirrors -start and -end on the top and bottom sides in RTL', () => {
-    expect(toPositionArea('bottom-start', 'rtl')).toBe('bottom span-left');
-    expect(toPositionArea('top-end', 'rtl')).toBe('top span-right');
-    expect(toPositionArea('left-start', 'rtl')).toBe('left span-bottom');
-    expect(toPositionArea('bottom', 'rtl')).toBe('bottom');
-  });
-
   it('does not start the lazy fallback after stop()', async () => {
     const layer = await fixture<TestLayer>(
       html`<test-layer>
@@ -212,24 +205,27 @@ describe('PositionerController', () => {
     expect(floating.style.position).toBe('');
   });
 
-  it('falls back to Floating UI when CSS anchoring lands away from the anchor', async () => {
-    if (!supportsAnchorPositioning()) return;
+  it('uses Floating UI for right-to-left contexts in auto mode', async () => {
     const layer = await fixture<TestLayer>(
-      html`<test-layer>
+      html`<test-layer dir="rtl">
         <button type="button" id="anchor" style="margin:40px">Anchor</button>
         <div id="floating" style="width:80px;height:20px">Floating</div>
       </test-layer>`,
     );
-    const floating = layer.querySelector<HTMLElement>('#floating')!;
     const positioner = new PositionerController(layer, {
       getAnchor: () => layer.querySelector('#anchor'),
-      getFloating: () => floating,
-      placement: 'bottom',
+      getFloating: () => layer.querySelector('#floating'),
+      placement: 'bottom-start',
+      getDirection: () => 'rtl',
     });
-    // Simulate an engine that misplaces the box: push it far off the anchor.
-    floating.style.setProperty('translate', '600px 0');
     await positioner.start();
     expect(positioner.mode).toBe('js');
+    const anchor = layer.querySelector('#anchor')!.getBoundingClientRect();
+    await vi.waitFor(() => {
+      const floating = layer.querySelector('#floating')!.getBoundingClientRect();
+      // -start aligns with the inline start, which is the right edge in RTL.
+      expect(Math.abs(floating.right - anchor.right)).toBeLessThan(2);
+    });
     positioner.stop();
   });
 
