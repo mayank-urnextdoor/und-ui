@@ -186,7 +186,15 @@ function managerCommands(pm) {
     case 'yarn-classic':
       return {
         ok: available('corepack'),
-        install: ['corepack', YARN_CLASSIC, 'install', '--non-interactive', '--no-progress'],
+        install: [
+          'corepack',
+          YARN_CLASSIC,
+          'install',
+          '--non-interactive',
+          '--no-progress',
+          '--network-concurrency',
+          '4',
+        ],
         exec: (bin) => ['corepack', YARN_CLASSIC, 'run', ...bin],
       };
     case 'yarn-berry':
