@@ -147,10 +147,14 @@ export const THEMES: readonly ThemeDefinition[] = [
     },
     focus: 'neutral',
     overrides: {
-      // Neutral-12 solid: black buttons in light mode, white in dark mode.
-      'accent.solid': '{scale.neutral.12}',
-      'accent.solid-hover': '{scale.neutral.11}',
-      'fg.on-accent': '{scale.neutral.1}',
+      // Neutral-12 solid: black buttons in light mode, white in dark mode. The solid
+      // band of the accent scale (9, 10, their alpha twins and the on-solid contrast)
+      // is repointed, so accent.solid, fg.on-accent and scale.accent.contrast agree.
+      'scale.accent.9': '{color.gray.12}',
+      'scale.accent.10': '{color.gray.11}',
+      'scale.accent.a9': '{color.gray.a12}',
+      'scale.accent.a10': '{color.gray.a11}',
+      'scale.accent.contrast': '{color.gray.1}',
       // v0 component bridge: black/white tone instead of grey step 11.
       'color.accent': '{scale.neutral.12}',
     },

@@ -70,6 +70,46 @@
       "types": "./dist/visually-hidden.d.ts",
       "default": "./dist/visually-hidden.js"
     },
+    "./icon-button.js": {
+      "types": "./dist/icon-button.d.ts",
+      "default": "./dist/icon-button.js"
+    },
+    "./link.js": {
+      "types": "./dist/link.d.ts",
+      "default": "./dist/link.js"
+    },
+    "./divider.js": {
+      "types": "./dist/divider.d.ts",
+      "default": "./dist/divider.js"
+    },
+    "./badge.js": {
+      "types": "./dist/badge.d.ts",
+      "default": "./dist/badge.js"
+    },
+    "./spinner.js": {
+      "types": "./dist/spinner.d.ts",
+      "default": "./dist/spinner.js"
+    },
+    "./progress.js": {
+      "types": "./dist/progress.d.ts",
+      "default": "./dist/progress.js"
+    },
+    "./skeleton.js": {
+      "types": "./dist/skeleton.d.ts",
+      "default": "./dist/skeleton.js"
+    },
+    "./avatar.js": {
+      "types": "./dist/avatar.d.ts",
+      "default": "./dist/avatar.js"
+    },
+    "./avatar-group.js": {
+      "types": "./dist/avatar-group.d.ts",
+      "default": "./dist/avatar-group.js"
+    },
+    "./card.js": {
+      "types": "./dist/card.d.ts",
+      "default": "./dist/card.js"
+    },
     "./base/*": {
       "types": "./dist/base/*.d.ts",
       "default": "./dist/base/*.js"
@@ -99,7 +139,17 @@
     "./dist/toast.js",
     "./dist/toaster.js",
     "./dist/tooltip.js",
-    "./dist/visually-hidden.js"
+    "./dist/visually-hidden.js",
+    "./dist/icon-button.js",
+    "./dist/link.js",
+    "./dist/divider.js",
+    "./dist/badge.js",
+    "./dist/spinner.js",
+    "./dist/progress.js",
+    "./dist/skeleton.js",
+    "./dist/avatar.js",
+    "./dist/avatar-group.js",
+    "./dist/card.js"
   ],
   "files": [
     "dist",

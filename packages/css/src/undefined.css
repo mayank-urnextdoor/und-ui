@@ -47,4 +47,77 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+
+  und-icon-button:not(:defined) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    vertical-align: middle;
+  }
+
+  und-icon-button[size='sm']:not(:defined) {
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+
+  und-icon-button[size='lg']:not(:defined) {
+    inline-size: 3rem;
+    block-size: 3rem;
+  }
+
+  und-divider:not(:defined) {
+    display: block;
+    min-block-size: 1px;
+    margin-block: 1rem;
+  }
+
+  und-badge:not(:defined) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.5rem;
+    padding-inline: 0.5rem;
+    font-size: 0.8125rem;
+    vertical-align: middle;
+  }
+
+  und-spinner:not(:defined) {
+    display: inline-block;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    vertical-align: middle;
+  }
+
+  und-progress:not(:defined) {
+    display: block;
+    block-size: 0.5rem;
+  }
+
+  und-progress[variant='circular']:not(:defined) {
+    display: inline-block;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+
+  und-skeleton:not(:defined) {
+    display: block;
+    min-block-size: 1lh;
+  }
+
+  und-avatar:not(:defined) {
+    display: inline-block;
+    inline-size: 2rem;
+    block-size: 2rem;
+    overflow: hidden;
+    vertical-align: middle;
+  }
+
+  und-avatar-group:not(:defined) {
+    display: inline-flex;
+  }
+
+  und-card:not(:defined) {
+    display: block;
+  }
 }

@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: badge
+name: Badge
+tag: und-badge
+specVersion: 0.1.0
+summary: Static status, count or category label.
+status:
+  web: experimental
+  css: experimental
+  flutter: experimental
+  swiftui: experimental
+  compose: experimental
+  react-native: experimental
+anatomy: [container, dot, label]
+
+props:
+  tone:
+    type: enum
+    values: [neutral, primary, info, success, warning, danger]
+    default: neutral
+    attribute: tone
+    description: Color intent.
+  variant:
+    type: enum
+    values: [solid, soft, outline]
+    default: soft
+    attribute: variant
+    description: Visual style.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Size of the badge.
+  dot:
+    type: boolean
+    default: false
+    attribute: dot
+    description: Shows a decorative status dot before the text.
+
+slots:
+  default: Badge text.
+
+states: [enabled]
+
+tokens:
+  container.background.soft: status.<tone>.bg
+  container.background.solid: status.<tone>.solid
+  container.foreground.soft: status.<tone>.fg
+  container.foreground.solid: status.<tone>.on-solid
+  container.border.outline: status.<tone>.border
+  container.radius: shape.chip
+
+a11y:
+  role: none (static text)
+  name: n/a (the text is content)
+  keyboard: []
+  notes:
+    - Not interactive. Removable items need a tag or chip component.
+    - Count badges on icons need their meaning in the parent's accessible name ("3 unread notifications").
+    - Color is never the only signal; the text carries the meaning.
+    - unicode-bidi plaintext isolates user-generated text.
+
+platforms:
+  web:
+    element: und-badge
+    cssClass: .und-badge
+  flutter:
+    mapping: UndBadge text container with tokens; no semantics of its own.
+  swiftui:
+    mapping: Text with a capsule background (UndBadgeStyle).
+  compose:
+    mapping: UndBadge Box and Text with tokens.
+  react-native:
+    mapping: View and Text with tokens.

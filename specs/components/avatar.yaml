@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: avatar
+name: Avatar
+tag: und-avatar
+specVersion: 0.1.0
+summary: Picture, initials or icon for a person.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [container, image, initials, icon, status]
+
+props:
+  src:
+    type: string
+    attribute: src
+    description: Image URL, loaded lazily. On error the initials are shown.
+  name:
+    type: string
+    attribute: name
+    description: Name of the person or entity; the accessible name and the source of grapheme-safe initials (Intl.Segmenter).
+  size:
+    type: enum
+    values: [xs, sm, md, lg, xl]
+    default: md
+    attribute: size
+    description: Diameter (20, 24, 32, 40 or 56 px).
+  shape:
+    type: enum
+    values: [circle, square]
+    default: circle
+    attribute: shape
+    description: Corner style.
+  status:
+    type: enum
+    values: [online, away, busy, offline]
+    attribute: status
+    description: Presence indicator, also added to the accessible name.
+  statusLabel:
+    type: string
+    attribute: status-label
+    description: Spoken text for the status. Localize it.
+  decorative:
+    type: boolean
+    default: false
+    attribute: decorative
+    description: Hides the avatar from assistive technology when a visible name sits next to it.
+  loading:
+    type: enum
+    values: [lazy, eager]
+    default: lazy
+    attribute: loading
+    description: Image loading strategy.
+    platforms: [web, css]
+  referrerPolicy:
+    type: string
+    attribute: referrerpolicy
+    description: Referrer policy of the image request.
+    platforms: [web, css]
+
+states: [enabled]
+
+tokens:
+  container.size.md: size.avatar-md
+  container.radius: shape.chip
+  fallback.background: accent.bg
+  fallback.foreground: accent.fg
+  status.online: status.success.solid
+  status.away: status.warning.solid
+  status.busy: status.danger.solid
+  ring: bg.canvas
+
+a11y:
+  role: img (none when decorative)
+  name: The name, plus the status ("Asha Rao, online").
+  keyboard: []
+  notes:
+    - The <img> has alt="" because the container carries the name.
+    - Initials use grapheme clusters, so Devanagari vowel signs, conjuncts and emoji are never split.
+    - Status is never color only; it is part of the name.
+
+platforms:
+  web:
+    element: und-avatar
+    cssClass: .und-avatar
+    notes: und-avatar-group is the companion element.
+  flutter:
+    mapping: UndAvatar with an image error fallback to grapheme-safe initials; Semantics(image, label).
+  swiftui:
+    mapping: AsyncImage with an initials fallback and accessibilityLabel.
+  compose:
+    mapping: UndAvatar painter with an initials fallback; semantics contentDescription.
+  react-native:
+    mapping: Image onError fallback to initials Text; accessibilityRole image.

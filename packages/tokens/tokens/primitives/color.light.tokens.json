@@ -143,7 +143,7 @@
       },
       "contrast": {
         "$value": { "colorSpace": "oklch", "components": [0.265, 0.014, 275], "hex": "#23252c" },
-        "$description": "Text on steps 9-10: light-mode step 12 (dark text), same in both modes.",
+        "$description": "Text on step 9 (light): light-mode step 12 (dark text).",
         "$extensions": { "com.urnextdoor.und": { "srgbChroma": 0.014, "p3": [0.1387, 0.1441, 0.1708] } }
       }
     },
@@ -1551,7 +1551,7 @@
       },
       "contrast": {
         "$value": { "colorSpace": "oklch", "components": [0.265, 0.009, 60], "hex": "#292421" },
-        "$description": "Text on steps 9-10: light-mode step 12 (dark text), same in both modes.",
+        "$description": "Text on step 9 (light): light-mode step 12 (dark text).",
         "$extensions": { "com.urnextdoor.und": { "srgbChroma": 0.009, "p3": [0.1564, 0.1428, 0.1306] } }
       }
     },
@@ -1673,7 +1673,7 @@
       },
       "contrast": {
         "$value": { "colorSpace": "oklch", "components": [0.265, 0.009, 150], "hex": "#222623" },
-        "$description": "Text on steps 9-10: light-mode step 12 (dark text), same in both modes.",
+        "$description": "Text on step 9 (light): light-mode step 12 (dark text).",
         "$extensions": { "com.urnextdoor.und": { "srgbChroma": 0.009, "p3": [0.1374, 0.1504, 0.1379] } }
       }
     },
@@ -1810,7 +1810,7 @@
       },
       "contrast": {
         "$value": { "colorSpace": "oklch", "components": [0.265, 0.012, 70], "hex": "#29241f" },
-        "$description": "Text on steps 9-10: light-mode step 12 (dark text), same in both modes.",
+        "$description": "Text on step 9 (light): light-mode step 12 (dark text).",
         "$extensions": { "com.urnextdoor.und": { "srgbChroma": 0.012, "p3": [0.158, 0.143, 0.124] } }
       }
     },
@@ -1947,7 +1947,7 @@
       },
       "contrast": {
         "$value": { "colorSpace": "oklch", "components": [0.265, 0.012, 270], "hex": "#23252b" },
-        "$description": "Text on steps 9-10: light-mode step 12 (dark text), same in both modes.",
+        "$description": "Text on step 9 (light): light-mode step 12 (dark text).",
         "$extensions": { "com.urnextdoor.und": { "srgbChroma": 0.012, "p3": [0.1382, 0.145, 0.1674] } }
       }
     },
@@ -2069,7 +2069,7 @@
       },
       "contrast": {
         "$value": { "colorSpace": "oklch", "components": [0.265, 0.002, 275], "hex": "#252526" },
-        "$description": "Text on steps 9-10: light-mode step 12 (dark text), same in both modes.",
+        "$description": "Text on step 9 (light): light-mode step 12 (dark text).",
         "$extensions": { "com.urnextdoor.und": { "srgbChroma": 0.002, "p3": [0.1446, 0.1454, 0.1492] } }
       }
     }

@@ -1,0 +1,74 @@
+/*
+ * .und-skeleton: the CSS-only twin of <und-skeleton>. One element per shape
+ * or text line; hide them from assistive technology and mark the loading
+ * region busy.
+ *
+ *   <div aria-busy="true">
+ *     <span class="und-visually-hidden">Loading...</span>
+ *     <span class="und-skeleton" aria-hidden="true"></span>
+ *     <span class="und-skeleton und-skeleton--short" aria-hidden="true"></span>
+ *   </div>
+ *
+ * Modifiers: shape (--circle, --rect; a text line is the default), --short
+ * (a shorter last line). The shimmer stops under reduced motion.
+ */
+@layer und.components {
+  .und-skeleton {
+    --_base: var(--und-skeleton-color, var(--und-bg-muted, #f1f2f6));
+    --_shine: var(--und-skeleton-highlight, var(--und-bg-subtle, #f9f9fb));
+
+    display: block;
+    block-size: 1em;
+    margin-block: calc((1lh - 1em) / 2);
+    border-radius: var(--und-skeleton-radius, var(--und-radius-sm, 4px));
+    background: linear-gradient(90deg, var(--_base) 30%, var(--_shine) 50%, var(--_base) 70%) 0 0 /
+      300% 100% var(--_base);
+    animation: und-skeleton-shimmer var(--und-motion-shimmer, 1600ms) linear infinite;
+  }
+
+  .und-skeleton:dir(rtl) {
+    animation-direction: reverse;
+  }
+
+  .und-skeleton--short {
+    inline-size: 60%;
+  }
+
+  .und-skeleton--rect,
+  .und-skeleton--circle {
+    inline-size: var(--und-skeleton-width, 100%);
+    block-size: var(--und-skeleton-height, 6rem);
+    margin-block: 0;
+  }
+
+  .und-skeleton--circle {
+    display: inline-block;
+    inline-size: var(--und-skeleton-width, 2.5rem);
+    block-size: var(--und-skeleton-height, 2.5rem);
+    border-radius: 50%;
+    vertical-align: middle;
+  }
+
+  @keyframes und-skeleton-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .und-skeleton {
+      animation: none;
+      background: var(--_base);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-skeleton {
+      border: 1px solid GrayText;
+    }
+  }
+}

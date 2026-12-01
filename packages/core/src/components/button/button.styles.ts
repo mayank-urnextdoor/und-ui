@@ -1,10 +1,15 @@
 import { css } from 'lit';
 
 /**
- * Shadow styles for `und-button`. Every value reads a `--und-*` custom
- * property with a literal fallback, so the component is usable before the
- * token package exists. `@und-ui/css` (`.und-button`) reads the same
+ * Shadow styles for `und-button`. Colors read the semantic tokens (accent,
+ * status, bg and fg roles) with literal fallbacks (the Ujala light values),
+ * so the component works before
+ * `@und-ui/tokens` is loaded. `@und-ui/css` (`.und-button`) reads the same
  * properties; a test keeps the two property lists in sync.
+ *
+ * Internals: every tone fills the `--_t-*` slots; the button hook properties
+ * override them; variants then pick which slot paints the background, text
+ * and border.
  */
 export const buttonStyles = css`
   @layer und.components {
@@ -22,12 +27,26 @@ export const buttonStyles = css`
     }
 
     .button {
-      --_tone: var(--und-button-tone, var(--und-color-accent, #1f4fd1));
-      --_on-tone: var(--und-button-on-tone, var(--und-color-on-accent, #fff));
-      --_bg: var(--_tone);
-      --_fg: var(--_on-tone);
-      --_border: var(--_tone);
-      --_height: var(--und-button-height, 2.5rem);
+      --_t-solid: var(--und-accent-solid, #504bf2);
+      --_t-solid-hover: var(--und-accent-solid-hover, #473de4);
+      --_t-on: var(--und-fg-on-accent, #fff);
+      --_t-text: var(--und-accent-fg, #4b4dd5);
+      --_t-subtle: var(--und-accent-bg, #eff2fe);
+      --_t-subtle-hover: var(--und-accent-bg-hover, #e5eafc);
+      --_t-border: var(--und-accent-border, #bcc7f9);
+      --_solid: var(--und-button-tone, var(--_t-solid));
+      --_solid-hover: var(--und-button-tone-hover, var(--_t-solid-hover));
+      --_on: var(--und-button-on-tone, var(--_t-on));
+      --_text: var(--und-button-tone-text, var(--_t-text));
+      --_subtle: var(--und-button-tone-subtle, var(--_t-subtle));
+      --_subtle-hover: var(--und-button-tone-subtle-hover, var(--_t-subtle-hover));
+      --_tone-border: var(--und-button-tone-border, var(--_t-border));
+      --_bg: var(--_solid);
+      --_bg-hover: var(--_solid-hover);
+      --_fg: var(--_on);
+      --_border: var(--_solid);
+      --_border-hover: var(--_solid-hover);
+      --_height: var(--und-button-height, var(--und-control-height-md, 2.5rem));
 
       box-sizing: border-box;
       display: inline-flex;
@@ -36,13 +55,13 @@ export const buttonStyles = css`
       align-items: center;
       justify-content: center;
       min-block-size: var(--_height);
-      min-inline-size: var(--und-target-min, 24px);
+      min-inline-size: var(--und-size-target-fine, 24px);
       margin: 0;
       padding-block: 0;
       padding-inline: var(--und-button-padding-inline, 1rem);
-      border: var(--und-border-width, 1px) solid var(--_border);
-      border-radius: var(--und-button-radius, var(--und-radius-control, 0.375rem));
-      background: var(--_bg);
+      border: var(--und-border-width-thin, 1px) solid var(--_border);
+      border-radius: var(--und-button-radius, var(--und-shape-control, 0.375rem));
+      background-color: var(--_bg);
       color: var(--_fg);
       font: inherit;
       font-size: var(--und-button-font-size, 1rem);
@@ -54,72 +73,113 @@ export const buttonStyles = css`
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       transition:
-        background-color var(--und-duration-fast, 120ms) ease,
-        border-color var(--und-duration-fast, 120ms) ease,
-        color var(--und-duration-fast, 120ms) ease;
+        background-color var(--und-motion-hover, 130ms) var(--und-motion-ease-enter, ease),
+        border-color var(--und-motion-hover, 130ms) var(--und-motion-ease-enter, ease),
+        color var(--und-motion-hover, 130ms) var(--und-motion-ease-enter, ease),
+        transform var(--und-motion-press, 90ms) var(--und-motion-ease-enter, ease);
     }
 
-    .button:hover {
-      --_bg: color-mix(in srgb, var(--_tone) 85%, #000);
-      --_border: color-mix(in srgb, var(--_tone) 85%, #000);
+    .button:not(:where(:disabled, [aria-disabled='true'])):hover {
+      background-color: var(--_bg-hover);
+      border-color: var(--_border-hover);
+    }
+
+    .button:not(:where(:disabled, [aria-disabled='true'])):active {
+      transform: scale(var(--und-motion-press-scale, 0.97));
     }
 
     .button:focus-visible {
-      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-      outline-offset: var(--und-focus-ring-offset, 2px);
+      outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
+      outline-offset: var(--und-focus-offset, 2px);
     }
 
-    /* Tones */
+    /* Tones (primary is the default above) */
     :host([tone='neutral']) .button {
-      --_tone: var(--und-color-neutral, #3d434b);
-      --_on-tone: var(--und-color-on-neutral, #fff);
+      --_t-solid: var(--und-bg-inverse, #23252c);
+      --_t-solid-hover: color-mix(
+        in oklab,
+        var(--und-bg-inverse, #23252c) 85%,
+        var(--und-bg-canvas, #fcfdfe)
+      );
+      --_t-on: var(--und-fg-inverse, #fcfdfe);
+      --_t-text: var(--und-fg-default, #23252c);
+      --_t-subtle: var(--und-bg-muted, #f1f2f6);
+      --_t-subtle-hover: var(--und-bg-muted-hover, #e9eaef);
+      --_t-border: var(--und-border-default, #c8c9d1);
     }
 
     :host([tone='danger']) .button {
-      --_tone: var(--und-color-danger, #b3261e);
-      --_on-tone: var(--und-color-on-danger, #fff);
+      --_t-solid: var(--und-status-danger-solid, #dd1d2c);
+      --_t-solid-hover: var(--und-status-danger-solid-hover, #cd0221);
+      --_t-on: var(--und-status-danger-on-solid, #fff);
+      --_t-text: var(--und-status-danger-fg, #b81e27);
+      --_t-subtle: var(--und-status-danger-bg, #fdefed);
+      --_t-subtle-hover: var(--und-status-danger-bg-hover, #fae5e2);
+      --_t-border: var(--und-status-danger-border, #f2bab4);
     }
 
     :host([tone='success']) .button {
-      --_tone: var(--und-color-success, #1b6e35);
-      --_on-tone: var(--und-color-on-success, #fff);
+      --_t-solid: var(--und-status-success-solid, #018241);
+      --_t-solid-hover: var(--und-status-success-solid-hover, #037439);
+      --_t-on: var(--und-status-success-on-solid, #fff);
+      --_t-text: var(--und-status-success-fg, #03793c);
+      --_t-subtle: var(--und-status-success-bg, #edf5ef);
+      --_t-subtle-hover: var(--und-status-success-bg-hover, #e2eee5);
+      --_t-border: var(--und-status-success-border, #b4d3bb);
     }
 
     :host([tone='warning']) .button {
-      --_tone: var(--und-color-warning, #7a4f00);
-      --_on-tone: var(--und-color-on-warning, #fff);
+      --_t-solid: var(--und-status-warning-solid, #f9b306);
+      --_t-solid-hover: var(--und-status-warning-solid-hover, #e9a703);
+      --_t-on: var(--und-status-warning-on-solid, #332201);
+      --_t-text: var(--und-status-warning-fg, #835d02);
+      --_t-subtle: var(--und-status-warning-bg, #f7f2ea);
+      --_t-subtle-hover: var(--und-status-warning-bg-hover, #f1e9dd);
+      --_t-border: var(--und-status-warning-border, #dcc7a5);
     }
 
-    /* Variants */
+    /* Disabled (native or disabled-focusable); loading keeps its colors. */
+    .button:disabled,
+    .button[aria-disabled='true']:not([aria-busy='true']) {
+      --_solid: var(--und-bg-muted, #f1f2f6);
+      --_solid-hover: var(--und-bg-muted, #f1f2f6);
+      --_on: var(--und-fg-disabled, #b2b4bd);
+      --_text: var(--und-fg-disabled, #b2b4bd);
+      --_subtle: var(--und-bg-muted, #f1f2f6);
+      --_tone-border: var(--und-border-subtle, #d6d8dd);
+
+      cursor: not-allowed;
+    }
+
+    /* Variants (solid is the default above) */
     :host([variant='soft']) .button {
-      --_bg: color-mix(in srgb, var(--_tone) 12%, transparent);
-      --_fg: var(--_tone);
+      --_bg: var(--_subtle);
+      --_bg-hover: var(--_subtle-hover);
+      --_fg: var(--_text);
       --_border: transparent;
+      --_border-hover: transparent;
     }
 
     :host([variant='outline']) .button {
       --_bg: transparent;
-      --_fg: var(--_tone);
+      --_bg-hover: var(--_subtle);
+      --_fg: var(--_text);
+      --_border: var(--_tone-border);
+      --_border-hover: var(--_tone-border);
     }
 
     :host([variant='ghost']) .button,
     :host([variant='link']) .button {
       --_bg: transparent;
-      --_fg: var(--_tone);
+      --_bg-hover: var(--_subtle);
+      --_fg: var(--_text);
       --_border: transparent;
-    }
-
-    :host([variant='soft']) .button:hover,
-    :host([variant='outline']) .button:hover,
-    :host([variant='ghost']) .button:hover {
-      --_bg: color-mix(in srgb, var(--_tone) 18%, transparent);
-    }
-
-    :host([variant='outline']) .button:hover {
-      --_border: var(--_tone);
+      --_border-hover: transparent;
     }
 
     :host([variant='link']) .button {
+      --_bg-hover: transparent;
+
       min-block-size: 0;
       padding-inline: 0;
       text-decoration: underline;
@@ -127,35 +187,34 @@ export const buttonStyles = css`
     }
 
     :host([variant='link']) .button:hover {
-      --_bg: transparent;
-      --_border: transparent;
-
       text-decoration-thickness: 2px;
+    }
+
+    /* Toggle buttons: pressed fills with the tone and sinks (a non-color cue).
+       :host raises specificity above the variant rules. */
+    :host .button[aria-pressed='true'] {
+      --_bg: var(--_solid-hover);
+      --_bg-hover: var(--_solid-hover);
+      --_fg: var(--_on);
+      --_border: var(--_solid-hover);
+      --_border-hover: var(--_solid-hover);
+
+      box-shadow: inset 0 2px 4px rgb(0 0 0 / 30%);
     }
 
     /* Sizes */
     :host([size='sm']) .button {
-      --_height: var(--und-button-height-sm, 2rem);
+      --_height: var(--und-button-height-sm, var(--und-control-height-sm, 2rem));
 
       padding-inline: var(--und-button-padding-inline-sm, 0.75rem);
       font-size: var(--und-button-font-size-sm, 0.875rem);
     }
 
     :host([size='lg']) .button {
-      --_height: var(--und-button-height-lg, 3rem);
+      --_height: var(--und-button-height-lg, var(--und-control-height-lg, 3rem));
 
       padding-inline: var(--und-button-padding-inline-lg, 1.25rem);
       font-size: var(--und-button-font-size-lg, 1.125rem);
-    }
-
-    /* States */
-    .button:disabled,
-    .button[aria-disabled='true'] {
-      cursor: not-allowed;
-    }
-
-    .button:disabled {
-      opacity: var(--und-disabled-opacity, 0.55);
     }
 
     .button[aria-busy='true'] {
@@ -168,7 +227,7 @@ export const buttonStyles = css`
       border: 2px solid currentcolor;
       border-inline-end-color: transparent;
       border-radius: 50%;
-      animation: und-button-spin var(--und-duration-spin, 800ms) linear infinite;
+      animation: und-button-spin var(--und-motion-spinner, 800ms) linear infinite;
     }
 
     @keyframes und-button-spin {
@@ -182,14 +241,19 @@ export const buttonStyles = css`
         transition: none;
       }
 
+      .button:not(:where(:disabled, [aria-disabled='true'])):active {
+        transform: none;
+      }
+
+      /* The motion tokens already halve the spinner speed; this is the fallback. */
       .spinner {
-        animation-duration: 2400ms;
+        animation-duration: var(--und-motion-spinner, 1600ms);
       }
     }
 
     @media (pointer: coarse) {
       .button {
-        min-block-size: max(var(--_height), var(--und-target-min-coarse, 44px));
+        min-block-size: max(var(--_height), var(--und-size-target-touch, 44px));
       }
     }
 
@@ -202,10 +266,18 @@ export const buttonStyles = css`
         outline-color: Highlight;
       }
 
-      .button:disabled {
+      .button:disabled,
+      .button[aria-disabled='true']:not([aria-busy='true']) {
         border-color: GrayText;
         color: GrayText;
-        opacity: 1;
+      }
+
+      .button[aria-pressed='true'],
+      .button[aria-pressed='true']:hover {
+        forced-color-adjust: none;
+        border-color: Highlight;
+        background-color: Highlight;
+        color: HighlightText;
       }
     }
   }

@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: card
+name: Card
+tag: und-card
+specVersion: 0.1.0
+summary: Groups related content and actions on a surface.
+status:
+  web: experimental
+  css: experimental
+  flutter: experimental
+  swiftui: experimental
+  compose: experimental
+  react-native: experimental
+anatomy: [container, media, heading, body, footer]
+
+props:
+  variant:
+    type: enum
+    values: [elevated, outlined, filled]
+    default: elevated
+    attribute: variant
+    description: Surface style.
+  headingLevel:
+    type: number
+    default: 3
+    attribute: heading-level
+    description: Level of the heading (1 to 6), so the card fits the page outline. Never hardcoded.
+  href:
+    type: string
+    attribute: href
+    description: Makes the card interactive with the block-link pattern; the heading is the one real link and its hit area covers the card. Unsafe URLs are rejected.
+  target:
+    type: string
+    attribute: target
+    description: Link target; _blank adds rel="noopener noreferrer".
+    platforms: [web, css]
+  rel:
+    type: string
+    attribute: rel
+    description: Link relationship.
+    platforms: [web, css]
+
+slots:
+  default: Body content.
+  media: Image or video at the top.
+  heading: Heading text.
+  footer: Actions and meta information; they stay clickable above the stretched link.
+
+states: [enabled, hovered, focused]
+
+tokens:
+  container.background: bg.surface
+  container.backgroundFilled: bg.subtle
+  container.border: border.subtle
+  container.shadow: shadow.1
+  container.radius: shape.card
+  container.padding: inset.card
+  focusRing.color: focus.ring
+
+a11y:
+  role: none (the heading inside has role heading with aria-level)
+  name: n/a; with href the link is named by the heading text.
+  keyboard:
+    - key: Enter
+      action: Follow the card link (with href)
+  notes:
+    - Never make the whole card a button that contains other controls.
+    - With href, the focus ring is drawn around the whole card.
+    - Empty sections collapse, so a card without media or footer has no stray spacing.
+
+platforms:
+  web:
+    element: und-card
+    cssClass: .und-card
+    notes: The CSS twin uses a real heading element (.und-card__heading) and .und-card__link for the block link.
+  flutter:
+    mapping: UndCard surface with Semantics(header) on the title.
+  swiftui:
+    mapping: A VStack on a card background with the isHeader trait on the title.
+  compose:
+    mapping: UndCard surface with heading semantics on the title; only the title link is clickable.
+  react-native:
+    mapping: A View surface; Text with accessibilityRole header; a Pressable link on the title.

@@ -18,3 +18,11 @@
 @import url('./components/popover.css');
 @import url('./components/tooltip.css');
 @import url('./components/visually-hidden.css');
+@import url('./components/link.css');
+@import url('./components/divider.css');
+@import url('./components/badge.css');
+@import url('./components/spinner.css');
+@import url('./components/progress.css');
+@import url('./components/skeleton.css');
+@import url('./components/avatar.css');
+@import url('./components/card.css');

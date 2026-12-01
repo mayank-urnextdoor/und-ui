@@ -15,10 +15,18 @@ export const undAriaSnapshot: BrowserCommand<[selector: string]> = async (contex
   return context.iframe.locator(selector).ariaSnapshot();
 };
 
-/** Media emulation for the test page (for example `{ reducedMotion: 'reduce' }`). */
-export const undEmulateMedia: BrowserCommand<
-  [options: { reducedMotion?: 'reduce' | 'no-preference' | null }]
-> = async (context, options) => {
+/** Media features that `undEmulateMedia` can switch (Playwright `page.emulateMedia`). */
+export interface UndMediaOptions {
+  reducedMotion?: 'reduce' | 'no-preference' | null;
+  forcedColors?: 'active' | 'none' | null;
+  colorScheme?: 'light' | 'dark' | 'no-preference' | null;
+}
+
+/** Emulates media features for the test page; pass `null` to reset one. */
+export const undEmulateMedia: BrowserCommand<[options: UndMediaOptions]> = async (
+  context,
+  options,
+) => {
   if (context.provider.name !== 'playwright') {
     throw new Error('undEmulateMedia requires the Playwright browser provider');
   }

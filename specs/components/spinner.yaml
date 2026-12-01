@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: spinner
+name: Spinner
+tag: und-spinner
+specVersion: 0.1.0
+summary: Shows that something is loading.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [track, arc]
+
+props:
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Diameter (16, 20 or 24 px).
+  label:
+    type: string
+    default: Loading
+    attribute: label
+    description: Accessible name. Localize it.
+  decorative:
+    type: boolean
+    default: false
+    attribute: decorative
+    description: Hides the spinner from assistive technology where the busy state is already exposed (a loading button, an aria-busy region).
+
+states: [loading]
+
+tokens:
+  arc.color: accent.solid
+  track.color: bg.muted
+  duration: motion.spinner
+
+a11y:
+  role: status (none when decorative)
+  name: The label prop ("Loading" by default).
+  keyboard: []
+  notes:
+    - Under reduced motion it keeps turning at half speed, because it carries state (design language 4.6).
+    - Forced colors draw the arc in CanvasText on a GrayText track.
+
+platforms:
+  web:
+    element: und-spinner
+    cssClass: .und-spinner
+  flutter:
+    mapping: A ring painter with Semantics(label); ExcludeSemantics when decorative.
+  swiftui:
+    mapping: ProgressView() with the UND tint and accessibilityLabel.
+  compose:
+    mapping: A canvas ring with semantics contentDescription.
+  react-native:
+    mapping: ActivityIndicator with accessibilityLabel.

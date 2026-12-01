@@ -76,6 +76,12 @@ export interface AlphaColor {
   hex8: string;
 }
 
+export interface OnSolid {
+  kind: 'white' | 'dark';
+  hex: string;
+  fitted: FittedColor;
+}
+
 export interface GeneratedStep {
   step: Step;
   light: FittedColor;
@@ -87,7 +93,13 @@ export interface GeneratedScale {
   steps: GeneratedStep[];
   alpha: Record<Mode, AlphaColor[]>;
   /** Text colour for step 9/10 solids. Same in both modes. */
-  onSolid: { kind: 'white' | 'dark'; hex: string; fitted: FittedColor };
+  onSolid: OnSolid;
+  /**
+   * The `color.<scale>.contrast` token per mode. Chromatic scales use `onSolid` in both
+   * modes (step 9 is shared). Neutral scales solve step 9 per mode, so the readable text
+   * differs: dark text on the light-mode step 9, white on the dark-mode step 9.
+   */
+  onSolidByMode: Record<Mode, OnSolid>;
   /** Notes about solver decisions (for docs and the report). */
   notes: string[];
 }
@@ -191,9 +203,9 @@ export function generateScale(spec: ScaleSpec): GeneratedScale {
   const light9 = perMode.light[8]!.hex;
   const whiteOk = wcagContrast(WHITE_HEX, light9) >= 4.5;
   const darkText = perMode.light[11]!;
-  const onSolid = whiteOk
-    ? { kind: 'white' as const, hex: WHITE_HEX, fitted: fitColor({ l: 1, c: 0, h: 0 }) }
-    : { kind: 'dark' as const, hex: darkText.hex, fitted: darkText };
+  const white: OnSolid = { kind: 'white', hex: WHITE_HEX, fitted: fitColor({ l: 1, c: 0, h: 0 }) };
+  const dark: OnSolid = { kind: 'dark', hex: darkText.hex, fitted: darkText };
+  const onSolid = whiteOk ? white : dark;
 
   // Step 10 (solid hover) must keep on-solid text at >= 4.5:1. If the recipe
   // direction breaks that, the hover moves the other way (away from the text).
@@ -220,7 +232,17 @@ export function generateScale(spec: ScaleSpec): GeneratedScale {
     dark: perMode.dark.map((c) => solveAlpha(c.hex, ALPHA_BACKDROP.dark)),
   };
 
-  return { spec, steps, alpha, onSolid, notes };
+  const onSolidByMode = {} as Record<Mode, OnSolid>;
+  for (const mode of MODES) {
+    if (spec.kind === 'chromatic') onSolidByMode[mode] = onSolid;
+    else {
+      const s9 = perMode[mode][8]!.hex;
+      onSolidByMode[mode] =
+        wcagContrast(WHITE_HEX, s9) >= wcagContrast(dark.hex, s9) ? white : dark;
+    }
+  }
+
+  return { spec, steps, alpha, onSolid, onSolidByMode, notes };
 }
 
 /** Convenience: the sRGB hex of a step in a mode. */
