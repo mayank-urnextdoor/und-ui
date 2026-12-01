@@ -121,3 +121,126 @@
     display: block;
   }
 }
+
+/*
+ * No-JS readability (see docs/no-js.md).
+ *
+ * Without JavaScript an <und-*> field cannot build its native input, so
+ * the rules below do two things:
+ *   1. Show the text that lives in attributes (label, description, error)
+ *      so the page stays readable.
+ *   2. Lay out a native <input>, <select> or <textarea> that the author
+ *      nested inside the element, so it stays visible and usable.
+ * Pseudo-element text is a visual aid. It is not a programmatic name: give
+ * a nested control its own aria-label, or use the .und-* classes.
+ */
+@layer und.base {
+  und-text-field:not(:defined),
+  und-textarea:not(:defined),
+  und-form-field:not(:defined),
+  und-radio-group:not(:defined),
+  und-slider:not(:defined) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--und-field-gap, 0.375rem);
+  }
+
+  /* Label text from the attribute, unless the author wrote a <label>. */
+  und-text-field:not(:defined)[label]:not(:has(> label))::before,
+  und-textarea:not(:defined)[label]:not(:has(> label))::before,
+  und-form-field:not(:defined)[label]:not(:has(> label, > [slot='label']))::before,
+  und-radio-group:not(:defined)[label]::before,
+  und-slider:not(:defined)[label]::before,
+  und-combobox:not(:defined)[label]::before,
+  und-checkbox:not(:defined)[label]::before,
+  und-switch:not(:defined)[label]::before {
+    content: attr(label);
+    display: block;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  und-text-field:not(:defined)[description]:not([error])::after,
+  und-textarea:not(:defined)[description]:not([error])::after,
+  und-form-field:not(:defined)[description]:not([error])::after,
+  und-radio-group:not(:defined)[description]:not([error])::after,
+  und-slider:not(:defined)[description]:not([error])::after,
+  und-checkbox:not(:defined)[description]:not([error])::after,
+  und-switch:not(:defined)[description]:not([error])::after {
+    content: attr(description);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  und-text-field:not(:defined)[error]::after,
+  und-textarea:not(:defined)[error]::after,
+  und-form-field:not(:defined)[error]::after,
+  und-radio-group:not(:defined)[error]::after,
+  und-slider:not(:defined)[error]::after,
+  und-checkbox:not(:defined)[error]::after,
+  und-switch:not(:defined)[error]::after {
+    content: 'Error: ' attr(error);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  /* Nested native controls fill the width, like the upgraded field. */
+  und-text-field:not(:defined) > input,
+  und-textarea:not(:defined) > textarea,
+  und-form-field:not(:defined) > :is(input, select, textarea) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 2.5rem;
+  }
+
+  /* Checkbox and switch: the nested input sits left of the label. */
+  und-checkbox:not(:defined):has(> input),
+  und-switch:not(:defined):has(> input) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.125rem 0.5rem;
+    align-items: center;
+    padding-inline-start: 0;
+  }
+
+  und-checkbox:not(:defined):has(> input) > input,
+  und-switch:not(:defined):has(> input) > input {
+    grid-row: 1;
+    grid-column: 1;
+    margin: 0;
+  }
+
+  und-checkbox:not(:defined):has(> input)::before,
+  und-switch:not(:defined):has(> input)::before {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  und-checkbox:not(:defined):has(> input)::after,
+  und-switch:not(:defined):has(> input)::after {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  /* A progress bar shows its label and value as text. */
+  und-progress:not(:defined)[label] {
+    block-size: auto;
+    min-block-size: 0.5rem;
+  }
+
+  und-progress:not(:defined)[label]::before {
+    content: attr(label);
+  }
+
+  und-progress:not(:defined)[label][value]::before {
+    content: attr(label) ': ' attr(value) '%';
+  }
+
+  /* Links cannot work without JS; they look like links but are not. */
+  und-link:not(:defined)[href],
+  und-breadcrumb-item:not(:defined)[href] {
+    color: var(--und-color-link, #0b57d0);
+    text-decoration: underline;
+  }
+}
