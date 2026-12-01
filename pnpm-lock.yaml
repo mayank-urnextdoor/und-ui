@@ -192,8 +192,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0)
       '@types/node':
-        specifier: ^22.20.7
-        version: 22.20.7
+        specifier: ^26.6.11
+        version: 26.6.11
       eslint:
         specifier: ^10.16.0
         version: 10.16.0
@@ -263,7 +263,7 @@ importers:
         version: 0.11.0
       '@lit-labs/ssr':
         specifier: ^4.1.0
-        version: 4.1.0(@types/node@22.20.7)
+        version: 4.1.0(@types/node@26.6.11)
       '@size-limit/preset-small-lib':
         specifier: ^14.3.0
         version: 14.3.0(size-limit@14.3.0)
@@ -272,7 +272,7 @@ importers:
         version: link:../../tests
       '@vitest/browser-playwright':
         specifier: ^4.1.12
-        version: 4.1.12(playwright@1.65.1)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))(vitest@4.1.12)
+        version: 4.1.12(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))(vitest@4.1.12)
       axe-core:
         specifier: ^4.14.1
         version: 4.14.1
@@ -284,7 +284,7 @@ importers:
         version: 14.3.0
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@22.20.7)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.11)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
 
   packages/css:
     devDependencies:
@@ -299,7 +299,7 @@ importers:
         version: link:../../tests
       '@vitest/browser-playwright':
         specifier: ^4.1.12
-        version: 4.1.12(playwright@1.65.1)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))(vitest@4.1.12)
+        version: 4.1.12(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))(vitest@4.1.12)
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -311,7 +311,7 @@ importers:
         version: 14.3.0
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@22.20.7)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.11)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
 
   packages/react:
     dependencies:
@@ -330,7 +330,7 @@ importers:
         version: link:../../tests
       '@vitest/browser-playwright':
         specifier: ^4.1.12
-        version: 4.1.12(playwright@1.65.1)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))(vitest@4.1.12)
+        version: 4.1.12(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))(vitest@4.1.12)
       playwright:
         specifier: ^1.65.1
         version: 1.65.1
@@ -342,7 +342,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@22.20.7)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.11)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
 
   packages/solid:
     dependencies:
@@ -392,25 +392,25 @@ importers:
     devDependencies:
       '@vitest/browser-playwright':
         specifier: ^4.1.12
-        version: 4.1.12(playwright@1.65.1)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))(vitest@4.1.12)
+        version: 4.1.12(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))(vitest@4.1.12)
       playwright:
         specifier: ^1.65.1
         version: 1.65.1
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@22.20.7)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.11)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
 
   tools:
     devDependencies:
       '@types/node':
-        specifier: ^22.20.7
-        version: 22.20.7
+        specifier: ^26.6.11
+        version: 26.6.11
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@22.20.7)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.11)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -1117,8 +1117,8 @@ packages:
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
-  '@types/node@22.20.7':
-    resolution: {integrity: sha512-F/Mcc4pD3YwXQCG50hb8BjB5RmrOere6hge7n2XHf0V8tpkZOVEjwYv9Ql7n0MpMn8Bv7+q12P9w6UHsBm0Sfw==}
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
@@ -2311,8 +2311,8 @@ packages:
     resolution: {integrity: sha512-VAH4IvQ7BDFYglMd7BPRDfLgxZZX4O4TFcRDA6EN5X7erNJJq+McIEp8np9aVtxrCJ6qx4GTYVfOWNjcqwZgRw==}
     engines: {node: '>=8'}
 
-  undici-types@6.21.0:
-    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
   update-browserslist-db@1.4.0:
     resolution: {integrity: sha512-WPJuOnjI9FWDct4fB+ej4Mz8opLaw5CDcZ2t44tFZ0vIQVYWzBhWR3mkixuUj/A7+vY4V9+ApOZ2YYLwdgq46w==}
@@ -2904,7 +2904,7 @@ snapshots:
 
   '@lit-labs/ssr-dom-shim@1.6.0': {}
 
-  '@lit-labs/ssr@4.1.0(@types/node@22.20.7)':
+  '@lit-labs/ssr@4.1.0(@types/node@26.6.11)':
     dependencies:
       '@lit-labs/ssr-client': 1.1.8
       '@lit-labs/ssr-dom-shim': 1.6.0
@@ -2917,7 +2917,7 @@ snapshots:
       node-fetch: 3.3.2
       parse5: 7.3.0
     optionalDependencies:
-      '@types/node': 22.20.7
+      '@types/node': 26.6.11
 
   '@lit/reactive-element@2.1.2':
     dependencies:
@@ -3150,9 +3150,9 @@ snapshots:
 
   '@types/json-schema@7.0.15': {}
 
-  '@types/node@22.20.7':
+  '@types/node@26.6.11':
     dependencies:
-      undici-types: 6.21.0
+      undici-types: 8.9.0
 
   '@types/react-dom@19.3.0(@types/react@19.3.3)':
     dependencies:
@@ -3259,29 +3259,29 @@ snapshots:
       '@typescript-eslint/types': 8.74.0
       eslint-visitor-keys: 5.0.1
 
-  '@vitest/browser-playwright@4.1.12(playwright@1.65.1)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))(vitest@4.1.12)':
+  '@vitest/browser-playwright@4.1.12(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))(vitest@4.1.12)':
     dependencies:
-      '@vitest/browser': 4.1.12(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))(vitest@4.1.12)
-      '@vitest/mocker': 4.1.12(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))
+      '@vitest/browser': 4.1.12(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))(vitest@4.1.12)
+      '@vitest/mocker': 4.1.12(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
       playwright: 1.65.1
       tinyrainbow: 3.2.0
-      vitest: 4.1.12(@types/node@22.20.7)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))
+      vitest: 4.1.12(@types/node@26.6.11)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
     transitivePeerDependencies:
       - bufferutil
       - msw
       - utf-8-validate
       - vite
 
-  '@vitest/browser@4.1.12(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))(vitest@4.1.12)':
+  '@vitest/browser@4.1.12(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))(vitest@4.1.12)':
     dependencies:
       '@blazediff/core': 1.9.1
-      '@vitest/mocker': 4.1.12(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))
+      '@vitest/mocker': 4.1.12(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
       '@vitest/utils': 4.1.12
       magic-string: 0.30.21
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 4.1.12(@types/node@22.20.7)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))
+      vitest: 4.1.12(@types/node@26.6.11)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
       ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
@@ -3298,13 +3298,13 @@ snapshots:
       chai: 6.3.0
       tinyrainbow: 3.2.0
 
-  '@vitest/mocker@4.1.12(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))':
+  '@vitest/mocker@4.1.12(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.4.0(@types/node@22.20.7)(yaml@2.9.1)
+      vite: 8.4.0(@types/node@26.6.11)(yaml@2.9.1)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -4336,7 +4336,7 @@ snapshots:
 
   typical@4.0.0: {}
 
-  undici-types@6.21.0: {}
+  undici-types@8.9.0: {}
 
   update-browserslist-db@1.4.0(browserslist@4.29.6):
     dependencies:
@@ -4352,7 +4352,7 @@ snapshots:
 
   verkit@0.5.0: {}
 
-  vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1):
+  vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -4360,15 +4360,15 @@ snapshots:
       rolldown: 1.3.4
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 22.20.7
+      '@types/node': 26.6.11
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
       yaml: 2.9.1
 
-  vitest@4.1.12(@types/node@22.20.7)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1)):
+  vitest@4.1.12(@types/node@26.6.11)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))
+      '@vitest/mocker': 4.1.12(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -4385,11 +4385,11 @@ snapshots:
       tinyexec: 1.4.0
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.0
-      vite: 8.4.0(@types/node@22.20.7)(yaml@2.9.1)
+      vite: 8.4.0(@types/node@26.6.11)(yaml@2.9.1)
       why-is-node-running: 2.3.0
     optionalDependencies:
-      '@types/node': 22.20.7
-      '@vitest/browser-playwright': 4.1.12(playwright@1.65.1)(vite@8.4.0(@types/node@22.20.7)(yaml@2.9.1))(vitest@4.1.12)
+      '@types/node': 26.6.11
+      '@vitest/browser-playwright': 4.1.12(playwright@1.65.1)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))(vitest@4.1.12)
     transitivePeerDependencies:
       - msw
 
