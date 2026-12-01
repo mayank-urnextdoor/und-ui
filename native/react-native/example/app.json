@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "UND UI",
+    "slug": "und-ui-react-native-example",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["ios", "android", "web"],
+    "ios": { "supportsTablet": true },
+    "android": {},
+    "web": { "bundler": "metro" }
+  }
+}
