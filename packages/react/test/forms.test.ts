@@ -8,7 +8,7 @@ import { act, createElement, useState, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { UndCheckbox, UndSlider, UndTextField } from '../src/index.js';
+import { UndCheckbox, UndSlider, UndSwitch, UndTextField } from '../src/index.js';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -37,8 +37,8 @@ describe('@und-ui/react form controls', () => {
       return createElement(UndTextField, {
         label: 'City',
         value,
-        onInput: (event: InputEvent) => {
-          const next = (event.currentTarget as HTMLElement & { value: string }).value;
+        onInput: (event) => {
+          const next = event.currentTarget.value;
           seen.push(next);
           setValue(next.toUpperCase());
         },
@@ -84,5 +84,76 @@ describe('@und-ui/react form controls', () => {
     const el = host.querySelector('und-slider')!;
     await el.updateComplete;
     expect(el.querySelector('input')!.getAttribute('aria-valuetext')).toBe('₹5,000');
+  });
+
+  it('keeps a controlled switch on when the handler rejects the change', async () => {
+    const onChange = vi.fn();
+    const host = await mount(createElement(UndSwitch, { label: 'Lock', checked: true, onChange }));
+    const el = host.querySelector('und-switch')!;
+    await el.updateComplete;
+    for (let i = 0; i < 2; i++) {
+      await act(async () => {
+        await userEvent.click(el.querySelector('input')!);
+      });
+      await el.updateComplete;
+      expect(el.checked).toBe(true);
+      expect(el.querySelector('input')!.checked).toBe(true);
+    }
+    expect(onChange).toHaveBeenCalledTimes(2);
+  });
+
+  it('follows React state when a controlled switch accepts the change', async () => {
+    const states: boolean[] = [];
+    function Settings(): ReactElement {
+      const [on, setOn] = useState(true);
+      states.push(on);
+      return createElement(UndSwitch, {
+        label: 'Wi-Fi',
+        checked: on,
+        onChange: (event) => setOn(event.currentTarget.checked),
+      });
+    }
+    const host = await mount(createElement(Settings));
+    const el = host.querySelector('und-switch')!;
+    await el.updateComplete;
+    for (const expected of [false, true, false]) {
+      await act(async () => {
+        await userEvent.click(el.querySelector('input')!);
+      });
+      await el.updateComplete;
+      expect(states.at(-1)).toBe(expected);
+      expect(el.checked).toBe(expected);
+      expect(el.querySelector('input')!.checked).toBe(expected);
+    }
+  });
+
+  it('undoes typing into a controlled text field whose state does not change', async () => {
+    const onInput = vi.fn();
+    const host = await mount(createElement(UndTextField, { label: 'PIN', value: '1234', onInput }));
+    const el = host.querySelector('und-text-field')!;
+    await el.updateComplete;
+    const input = el.querySelector('input')!;
+    input.focus();
+    await act(async () => {
+      await userEvent.keyboard('5');
+    });
+    await el.updateComplete;
+    expect(onInput).toHaveBeenCalledTimes(1);
+    expect(el.value).toBe('1234');
+    expect(input.value).toBe('1234');
+  });
+
+  it('leaves an uncontrolled switch alone and still forwards a ref', async () => {
+    let refEl: HTMLElement | null = null;
+    const host = await mount(
+      createElement(UndSwitch, { label: 'Free', ref: (node) => void (refEl = node) }),
+    );
+    const el = host.querySelector('und-switch')!;
+    await el.updateComplete;
+    expect(refEl).toBe(el);
+    await act(async () => {
+      await userEvent.click(el.querySelector('input')!);
+    });
+    expect(el.checked).toBe(true);
   });
 });

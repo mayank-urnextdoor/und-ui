@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/tab-panel.js';
 import type { UndTabPanel as UndTabPanelElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** The content of a tab. */
 export const UndTabPanel = defineComponent({
   name: 'UndTabPanel',
   props: {
+    ...nativeListenerProps,
     /** Matches the `value` of the tab that controls this panel. Defaults to the panel's position. */
     value: { type: String as PropType<UndTabPanelElement['value']>, default: undefined },
   },

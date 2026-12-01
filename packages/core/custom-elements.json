@@ -5259,6 +5259,12 @@
             },
             {
               "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "description": "Wraps Tab and Shift+Tab explicitly at the first and last tabbable. Native\nmodal focus handling is not reliable: Firefox skips the shadow close\nbutton going forwards and leaves to the browser UI, and WebKit stops on\nthe `<dialog>` itself."
+            },
+            {
+              "kind": "field",
               "name": "#onCancel",
               "privacy": "private"
             },
@@ -6157,6 +6163,16 @@
               "name": "#onSubmit",
               "privacy": "private",
               "description": "`<form method=\"dialog\">` only reaches a light-DOM `<dialog>` ancestor; emulate it.",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "description": "Wraps Tab and Shift+Tab explicitly at the first and last tabbable. Native\nmodal focus handling is not reliable: Firefox skips the shadow close\nbutton going forwards and leaves to the browser UI, and WebKit stops on\nthe `<dialog>` itself.",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -18175,6 +18191,50 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "#reserveScrollSpace",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "show",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "WCAG 2.4.11: browsers scroll a focused element to the viewport edge, where\nthe toasts sit. While they show, reserve their block size on the root as\nscroll padding (so focus scrolls clear of them) and as padding (so the\nlast elements of the page can scroll clear too), then restore both."
+            },
+            {
+              "kind": "field",
+              "name": "#spaceObserver",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#spaceEdge",
+              "privacy": "private",
+              "type": {
+                "text": "'start' | 'end' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#spaceBefore",
+              "privacy": "private",
+              "type": {
+                "text": "[string, string][]"
+              },
+              "default": "[]"
             },
             {
               "kind": "field",

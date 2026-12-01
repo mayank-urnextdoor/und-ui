@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/alert.js';
 import type { UndAlert as UndAlertElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
 
 export interface UndAlertProps
   extends Omit<HTMLAttributes<UndAlertElement>, 'tone' | 'live' | 'dismissible' | 'dismissLabel' | 'onUndDismiss'> {
@@ -17,7 +18,7 @@ export interface UndAlertProps
   /** Accessible name of the dismiss button (localise it). */
   dismissLabel?: UndAlertElement['dismissLabel'];
   /** Before the alert hides after the dismiss button is pressed. Cancelable: call `preventDefault()` to keep it visible. */
-  onUndDismiss?: (event: CustomEvent<unknown>) => void;
+  onUndDismiss?: (event: UndEvent<CustomEvent<unknown>, UndAlertElement>) => void;
   ref?: Ref<UndAlertElement>;
 }
 

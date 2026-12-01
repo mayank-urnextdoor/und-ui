@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/text-field.js';
 import type { UndTextField as UndTextFieldElement } from '@und-ui/core';
+import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndTextFieldProps
   extends Omit<HTMLAttributes<UndTextFieldElement>, 'type' | 'value' | 'defaultValue' | 'size' | 'readOnly' | 'placeholder' | 'autocomplete' | 'inputMode' | 'enterKeyHint' | 'minLength' | 'maxLength' | 'pattern' | 'min' | 'max' | 'step' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'onInput' | 'onChange'> {
@@ -53,18 +54,24 @@ export interface UndTextFieldProps
   /** Name submitted with the form data. */
   name?: UndTextFieldElement['name'];
   /** Native `input` from the inner `<input>`, bubbling through the host. `event.isComposing` is true during IME composition. */
-  onInput?: (event: InputEvent) => void;
+  onInput?: (event: UndEvent<InputEvent, UndTextFieldElement>) => void;
   /** Native `change`: fires when the value is committed, never in the middle of IME composition. */
-  onChange?: (event: Event) => void;
+  onChange?: (event: UndEvent<Event, UndTextFieldElement>) => void;
   ref?: Ref<UndTextFieldElement>;
 }
 
 /** A labelled single-line text input with description and error. */
 export function UndTextField(props: UndTextFieldProps): ReactElement {
-  const { onInput, onChange, ...rest } = props;
+  const { onInput, onChange, ref, ...rest } = props;
+  // Controlled when `value` is set: a change the handler rejects is undone.
+  const controlled = useControlledProp<UndTextFieldElement, 'value'>('value', props.value, ref);
   return createElement('und-text-field', {
     ...rest,
-    'oninput': onInput,
+    ref: controlled.ref,
+    'oninput': (event: UndEvent<InputEvent, UndTextFieldElement>) => {
+      onInput?.(event);
+      controlled.settle();
+    },
     'onchange': onChange,
   });
 }

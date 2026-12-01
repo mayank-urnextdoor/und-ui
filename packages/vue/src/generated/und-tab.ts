@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/tab.js';
 import type { UndTab as UndTabElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A tab in a tab list. */
 export const UndTab = defineComponent({
   name: 'UndTab',
   props: {
+    ...nativeListenerProps,
     /** Identifies the tab and its panel (the `und-tab-panel` with the same value). Defaults to the tab's position. */
     value: { type: String as PropType<UndTabElement['value']>, default: undefined },
     /** Disables the tab. Arrow keys skip it and it cannot be selected. */

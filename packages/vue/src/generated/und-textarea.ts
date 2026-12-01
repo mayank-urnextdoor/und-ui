@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/textarea.js';
 import type { UndTextarea as UndTextareaElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A labelled multi-line text input that can grow with its content. */
 export const UndTextarea = defineComponent({
   name: 'UndTextarea',
   props: {
+    ...nativeListenerProps,
     /** Current value. The initial value is also the default restored by a form reset, as on a native textarea. */
     value: { type: String as PropType<UndTextareaElement['value']>, default: undefined },
     /** Value restored on form reset (defaults to the initial `value`). */

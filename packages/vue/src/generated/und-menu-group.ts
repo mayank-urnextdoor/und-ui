@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/menu-group.js';
 import type { UndMenuGroup as UndMenuGroupElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A labelled group of menu items. */
 export const UndMenuGroup = defineComponent({
   name: 'UndMenuGroup',
   props: {
+    ...nativeListenerProps,
     /** The group label, shown above the items and used as the group's name. */
     label: { type: String as PropType<UndMenuGroupElement['label']>, default: undefined },
   },

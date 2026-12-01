@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/checkbox.js';
 import type { UndCheckbox as UndCheckboxElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A checkbox with label, description, error and an indeterminate state. */
 export const UndCheckbox = defineComponent({
   name: 'UndCheckbox',
   props: {
+    ...nativeListenerProps,
     /** Mixed state (`aria-checked="mixed"`), for a parent of partly checked children. Cleared when the user toggles the checkbox. */
     indeterminate: { type: Boolean as PropType<UndCheckboxElement['indeterminate']>, default: undefined },
     /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */

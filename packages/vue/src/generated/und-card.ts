@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/card.js';
 import type { UndCard as UndCardElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Groups related content and actions on a surface. */
 export const UndCard = defineComponent({
   name: 'UndCard',
   props: {
+    ...nativeListenerProps,
     /** Surface style. */
     variant: { type: String as PropType<UndCardElement['variant']>, default: undefined },
     /** Level of the heading (1 to 6), so the card fits the page outline. */

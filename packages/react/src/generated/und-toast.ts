@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/toast.js';
 import type { UndToast as UndToastElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
 
 export interface UndToastProps
   extends Omit<HTMLAttributes<UndToastElement>, 'label' | 'tone' | 'duration' | 'priority' | 'dismissible' | 'closeLabel' | 'onUndDismiss'> {
@@ -21,7 +22,7 @@ export interface UndToastProps
   /** Accessible name of the close button. */
   closeLabel?: UndToastElement['closeLabel'];
   /** The toast is closing (`timeout`, `close-button`, `escape`, `swipe` or `programmatic`). It is removed after its exit animation. */
-  onUndDismiss?: (event: CustomEvent<{ reason: string }>) => void;
+  onUndDismiss?: (event: UndEvent<CustomEvent<{ reason: string }>, UndToastElement>) => void;
   ref?: Ref<UndToastElement>;
 }
 

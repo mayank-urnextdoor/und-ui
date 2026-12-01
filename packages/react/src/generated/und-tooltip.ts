@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/tooltip.js';
 import type { UndTooltip as UndTooltipElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
 
 export interface UndTooltipProps
   extends Omit<HTMLAttributes<UndTooltipElement>, 'open' | 'htmlFor' | 'placement' | 'offset' | 'openDelay' | 'closeDelay' | 'disabled' | 'onUndOpenChange'> {
@@ -23,7 +24,7 @@ export interface UndTooltipProps
   /** Stops the tooltip from showing. */
   disabled?: UndTooltipElement['disabled'];
   /** The tooltip was shown or hidden. */
-  onUndOpenChange?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+  onUndOpenChange?: (event: UndEvent<CustomEvent<{ open: boolean; reason: string }>, UndTooltipElement>) => void;
   ref?: Ref<UndTooltipElement>;
 }
 

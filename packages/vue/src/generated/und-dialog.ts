@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/dialog.js';
 import type { UndDialog as UndDialogElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A modal or non-modal dialog window. */
 export const UndDialog = defineComponent({
   name: 'UndDialog',
   props: {
+    ...nativeListenerProps,
     /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
     open: { type: Boolean as PropType<UndDialogElement['open']>, default: undefined },
     /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */

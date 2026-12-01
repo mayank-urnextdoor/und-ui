@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/menu.js';
 import type { UndMenu as UndMenuElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
 
 export interface UndMenuProps
   extends Omit<HTMLAttributes<UndMenuElement>, 'open' | 'placement' | 'label' | 'onUndOpenChange' | 'onUndSelect'> {
@@ -15,9 +16,9 @@ export interface UndMenuProps
   /** Accessible name of the menu. Defaults to the trigger's name. */
   label?: UndMenuElement['label'];
   /** The menu opened or closed. */
-  onUndOpenChange?: (event: CustomEvent<{ open: boolean }>) => void;
+  onUndOpenChange?: (event: UndEvent<CustomEvent<{ open: boolean }>, UndMenuElement>) => void;
   /** An item was chosen (dispatched on the item, bubbles). Cancelable: `preventDefault()` keeps the menu open. */
-  onUndSelect?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
+  onUndSelect?: (event: UndEvent<CustomEvent<{ value: string; checked: boolean }>, UndMenuElement>) => void;
   ref?: Ref<UndMenuElement>;
 }
 

@@ -4,7 +4,7 @@ Thanks for helping. UND UI is pre-alpha, so expect APIs and tooling to change.
 
 ## Setup
 
-Requirements: Node 22.12 or newer, Git, and pnpm through Corepack.
+Requirements: Node 22.12 or newer, Git, and pnpm through Corepack. `package.json` pins the pnpm version, and `corepack enable` is what makes that pinned version run.
 
 ```sh
 corepack enable
@@ -12,6 +12,8 @@ pnpm install
 pnpm --filter @und-ui/core exec playwright install chromium firefox webkit
 pnpm build
 ```
+
+Times on a normal laptop: `pnpm install` takes about 3 to 10 minutes and a cold `pnpm build` about 4 minutes (the tokens package is the slowest part). `pnpm install` ends with "Packages awaiting approval: @solidjs/web, solid-js". This is expected. You do not need to approve them for building or testing, so do not run `pnpm approve`.
 
 ## Commands
 

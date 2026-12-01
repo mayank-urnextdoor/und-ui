@@ -52,8 +52,9 @@ const entries = [
     ignore: lazy,
     gzip: true,
     // Research 03 asks for 10 kB. The security fixes (URL scheme allowlist,
-    // invoker fallback loader) add about 0.6 kB; trim back in the size pass.
-    limit: '10.5 kB',
+    // invoker fallback loader) add about 0.6 kB, and the positioner's viewport-overflow
+    // handover to Floating UI about 0.17 kB; trim back in the size pass.
+    limit: '10.7 kB',
   },
   {
     name: 'und-button (excl. runtime)',
@@ -362,7 +363,7 @@ const entries = [
     // Phase D overlays near 32 kB, Phase C forms (with their light-DOM CSS) at ~41.3 kB,
     // Phase E/F (select, combobox, alert, accordion, tabs, breadcrumb, pagination,
     // table) at ~54.9 kB.
-    limit: '56 kB',
+    limit: '56.3 kB',
   },
 ];
 

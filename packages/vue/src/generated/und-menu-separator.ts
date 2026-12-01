@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/menu-separator.js';
 import type { UndMenuSeparator as UndMenuSeparatorElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A divider between menu items. */
 export const UndMenuSeparator = defineComponent({
   name: 'UndMenuSeparator',
   props: {
+    ...nativeListenerProps,
   },
   emits: {
   },
