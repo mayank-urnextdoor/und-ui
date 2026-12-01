@@ -45,6 +45,9 @@ jobs:
       - run: flutter test
       - run: flutter test
         working-directory: native/flutter/example
+      # The same validation pub.dev runs on upload; release-native.yml publishes on flutter-v* tags.
+      - name: pub.dev dry run (no warnings allowed)
+        run: flutter pub publish --dry-run
 
   build-example:
     needs: analyze-test
