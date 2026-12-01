@@ -166,11 +166,15 @@ declare module 'svelte/elements' {
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
-    'und-combobox': Omit<SvelteHTMLAttributes<UndComboboxElement>, 'value' | 'label' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'filter' | 'allowCustomValue' | 'allow-custom-value' | 'loading' | 'debounce' | 'noResultsText' | 'no-results-text' | 'loadingText' | 'loading-text' | 'options' | 'inputValue' | 'resultsMessage'> & {
+    'und-combobox': Omit<SvelteHTMLAttributes<UndComboboxElement>, 'value' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'filter' | 'allowCustomValue' | 'allow-custom-value' | 'loading' | 'debounce' | 'noResultsText' | 'no-results-text' | 'loadingText' | 'loading-text' | 'options' | 'inputValue' | 'resultsMessage'> & {
       /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
       value?: UndComboboxElement['value'];
-      /** Accessible name when there is no `<label for>` pointing at the element. */
+      /** Visible label text, shown above the input as on `und-text-field`. It is also the accessible name; a `<label for>`, `aria-labelledby` or `aria-label` on the element works too. */
       label?: UndComboboxElement['label'];
+      /** Help text under the label, announced as the input's description. */
+      description?: UndComboboxElement['description'];
+      /** Error message. Marks the input invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+      error?: UndComboboxElement['error'];
       /** Placeholder text of the input. */
       placeholder?: UndComboboxElement['placeholder'];
       /** Form field name. */
@@ -477,13 +481,17 @@ declare module 'svelte/elements' {
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
-    'und-select': Omit<SvelteHTMLAttributes<UndSelectElement>, 'mode' | 'size' | 'label' | 'placeholder' | 'name' | 'disabled' | 'required' | 'open' | 'value'> & {
+    'und-select': Omit<SvelteHTMLAttributes<UndSelectElement>, 'mode' | 'size' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'disabled' | 'required' | 'open' | 'value'> & {
       /** `auto` chooses per browser; `native` always keeps the native select; `custom` always renders the ARIA listbox. */
       mode?: UndSelectElement['mode'];
       /** Size of the control. */
       size?: UndSelectElement['size'];
-      /** Accessible name when there is no `<label>` for the inner select. */
+      /** Visible label text, shown above the select as on `und-text-field`. It is also the accessible name; a `<label for>` on the inner select, `aria-labelledby` or `aria-label` works too. */
       label?: UndSelectElement['label'];
+      /** Help text under the label, announced as the select's description. */
+      description?: UndSelectElement['description'];
+      /** Error message. Marks the select invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+      error?: UndSelectElement['error'];
       /** Text shown in the custom trigger while the value is empty. */
       placeholder?: UndSelectElement['placeholder'];
       /** Form field name in custom mode. Defaults to the inner select's `name`. */

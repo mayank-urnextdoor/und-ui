@@ -102,18 +102,19 @@ export function renderLabel(
     indicator.setAttribute('aria-hidden', 'true');
     label.append(indicator);
   }
-  indicator.textContent = strings[marker];
+  if (indicator.textContent !== strings[marker]) indicator.textContent = strings[marker];
 }
 
 /** Writes an error message with its visually hidden prefix; hides it when empty. */
 export function renderError(error: HTMLElement, message: string): void {
-  error.hidden = !message;
+  if (error.hidden !== !message) error.hidden = !message;
   let prefix = error.querySelector<HTMLElement>(':scope > .und-field__error-prefix');
   if (!prefix) {
     prefix = createPart('span', 'und-field__error-prefix', 'error-prefix');
     error.prepend(prefix);
   }
-  prefix.textContent = `${strings.errorPrefix} `;
+  const prefixText = `${strings.errorPrefix} `;
+  if (prefix.textContent !== prefixText) prefix.textContent = prefixText;
   let text = prefix.nextSibling;
   if (!(text instanceof Text)) {
     text = document.createTextNode('');

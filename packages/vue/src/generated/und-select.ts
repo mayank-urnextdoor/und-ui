@@ -15,8 +15,12 @@ export const UndSelect = defineComponent({
     mode: { type: String as PropType<UndSelectElement['mode']>, default: undefined },
     /** Size of the control. */
     size: { type: String as PropType<UndSelectElement['size']>, default: undefined },
-    /** Accessible name when there is no `<label>` for the inner select. */
+    /** Visible label text, shown above the select as on `und-text-field`. It is also the accessible name; a `<label for>` on the inner select, `aria-labelledby` or `aria-label` works too. */
     label: { type: String as PropType<UndSelectElement['label']>, default: undefined },
+    /** Help text under the label, announced as the select's description. */
+    description: { type: String as PropType<UndSelectElement['description']>, default: undefined },
+    /** Error message. Marks the select invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+    error: { type: String as PropType<UndSelectElement['error']>, default: undefined },
     /** Text shown in the custom trigger while the value is empty. */
     placeholder: { type: String as PropType<UndSelectElement['placeholder']>, default: undefined },
     /** Form field name in custom mode. Defaults to the inner select's `name`. */

@@ -349,7 +349,7 @@ export type UndControlErrorMessages =
  * `[error]="name.invalid && name.touched ? 'Enter your name' : ''"`.
  */
 @Directive({
-  selector: 'und-checkbox[undControlError], und-radio-group[undControlError], und-slider[undControlError], und-switch[undControlError], und-text-field[undControlError], und-textarea[undControlError]',
+  selector: 'und-checkbox[undControlError], und-combobox[undControlError], und-radio-group[undControlError], und-select[undControlError], und-slider[undControlError], und-switch[undControlError], und-text-field[undControlError], und-textarea[undControlError]',
 })
 export class UndControlError implements DoCheck {
   /** The message(s) to show; keys without a message fall back to "Invalid value". */

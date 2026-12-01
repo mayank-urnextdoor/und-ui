@@ -3957,6 +3957,18 @@
             {
               "description": "`<option>` and `<optgroup>` elements, or a `<datalist>` with them.",
               "name": ""
+            },
+            {
+              "description": "The visible label (created from the `label` property).",
+              "name": "label"
+            },
+            {
+              "description": "The description (created from the `description` property).",
+              "name": "description"
+            },
+            {
+              "description": "The error message (created from the `error` property).",
+              "name": "error"
             }
           ],
           "members": [
@@ -4014,8 +4026,28 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name when there is no `<label for>` pointing at the element.",
+              "description": "Visible label text, shown above the input as on `und-text-field`. It is\nalso the accessible name; a `<label for>`, `aria-labelledby` or\n`aria-label` on the element works too.",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the input's description.",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the input invalid (`aria-invalid`, a custom\nvalidity error) and shows the message, prefixed with a visually hidden\n\"Error:\". A native \"required\" message also shows after a failed submit.",
+              "attribute": "error"
             },
             {
               "kind": "field",
@@ -4248,6 +4280,40 @@
             },
             {
               "kind": "field",
+              "name": "#describedText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#nativeError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#parts",
+              "privacy": "private",
+              "type": {
+                "text": "HostFieldParts | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#refObserver",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#observer",
               "privacy": "private",
               "type": {
@@ -4359,6 +4425,30 @@
               }
             },
             {
+              "kind": "field",
+              "name": "#shownError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "description": "The error shown: the `error` property, or a native message after a failed submit.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#invalid",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "#labelFor",
               "privacy": "private",
@@ -4386,6 +4476,17 @@
                 }
               },
               "description": "Options visible for the current query."
+            },
+            {
+              "kind": "method",
+              "name": "#syncParts",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Label, description and error as light-DOM parts, created on first use."
             },
             {
               "kind": "method",
@@ -4586,9 +4687,27 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name when there is no `<label for>` pointing at the element.",
+              "description": "Visible label text, shown above the input as on `und-text-field`. It is\nalso the accessible name; a `<label for>`, `aria-labelledby` or\n`aria-label` on the element works too.",
               "fieldName": "label",
               "attribute": "label"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the input's description.",
+              "fieldName": "description",
+              "attribute": "description"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the input invalid (`aria-invalid`, a custom\nvalidity error) and shows the message, prefixed with a visually hidden\n\"Error:\". A native \"required\" message also shows after a failed submit.",
+              "fieldName": "error",
+              "attribute": "error"
             },
             {
               "name": "placeholder",
@@ -8927,7 +9046,7 @@
             {
               "name": "labels",
               "type": {
-                "text": "Iterable<HTMLLabelElement>"
+                "text": "Iterable<Element>"
               }
             },
             {
@@ -11651,6 +11770,18 @@
             {
               "description": "A native `<select>` with `<option>` and `<optgroup>` children.",
               "name": ""
+            },
+            {
+              "description": "The visible label (created from the `label` property).",
+              "name": "label"
+            },
+            {
+              "description": "The description (created from the `description` property).",
+              "name": "description"
+            },
+            {
+              "description": "The error message (created from the `error` property).",
+              "name": "error"
             }
           ],
           "members": [
@@ -11712,8 +11843,28 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name when there is no `<label>` for the inner select.",
+              "description": "Visible label text, shown above the select as on `und-text-field`. It is\nalso the accessible name; a `<label for>` on the inner select,\n`aria-labelledby` or `aria-label` works too.",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the select's description.",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the select invalid (`aria-invalid`, a custom\nvalidity error) and shows the message, prefixed with a visually hidden\n\"Error:\". A native \"required\" message also shows after a failed submit.",
+              "attribute": "error"
             },
             {
               "kind": "field",
@@ -11846,6 +11997,67 @@
             },
             {
               "kind": "field",
+              "name": "#describedText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#nativeError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#pendingValue",
+              "privacy": "private",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#parts",
+              "privacy": "private",
+              "type": {
+                "text": "HostFieldParts | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#ownDescribedBy",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#ownInvalid",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#refObserver",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#formDisabled",
               "privacy": "private",
               "type": {
@@ -11905,6 +12117,17 @@
                 "text": "string"
               },
               "description": "The current value: the `value` of the selected option."
+            },
+            {
+              "kind": "method",
+              "name": "#applyPending",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Applies a value set before its option existed; `true` when applied."
             },
             {
               "kind": "field",
@@ -12002,6 +12225,49 @@
                 }
               },
               "description": "Re-reads the inner select and applies the mode to it."
+            },
+            {
+              "kind": "field",
+              "name": "#shownError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "description": "The error shown: the `error` property, or a native message after a failed submit.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncParts",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "select",
+                  "type": {
+                    "text": "HTMLSelectElement"
+                  }
+                }
+              ],
+              "description": "Label, description and error as light-DOM parts (created on first use)\nwired to the inner select, plus the text mirrored onto the custom trigger,\nwhich cannot reference light-DOM ids from its shadow root."
+            },
+            {
+              "kind": "field",
+              "name": "#invalid",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
             },
             {
               "kind": "method",
@@ -12148,9 +12414,27 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name when there is no `<label>` for the inner select.",
+              "description": "Visible label text, shown above the select as on `und-text-field`. It is\nalso the accessible name; a `<label for>` on the inner select,\n`aria-labelledby` or `aria-label` works too.",
               "fieldName": "label",
               "attribute": "label"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the select's description.",
+              "fieldName": "description",
+              "attribute": "description"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the select invalid (`aria-invalid`, a custom\nvalidity error) and shows the message, prefixed with a visually hidden\n\"Error:\". A native \"required\" message also shows after a failed submit.",
+              "fieldName": "error",
+              "attribute": "error"
             },
             {
               "name": "placeholder",
@@ -12227,6 +12511,142 @@
           "declaration": {
             "name": "UndSelect",
             "module": "src/components/select/select.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/shared/field-parts.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createHostParts",
+          "return": {
+            "type": {
+              "text": "HostFieldParts"
+            }
+          },
+          "parameters": [
+            {
+              "name": "host",
+              "type": {
+                "text": "HTMLElement"
+              }
+            }
+          ],
+          "description": "Creates the three parts in `host` (label and description first, error last)."
+        },
+        {
+          "kind": "function",
+          "name": "syncHostParts",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "parts",
+              "type": {
+                "text": "HostFieldParts"
+              }
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "HostFieldState"
+              }
+            }
+          ],
+          "description": "Writes the state into the parts. Every write is skipped when unchanged."
+        },
+        {
+          "kind": "function",
+          "name": "idrefTargets",
+          "return": {
+            "type": {
+              "text": "HTMLElement[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "host",
+              "type": {
+                "text": "Element"
+              }
+            },
+            {
+              "name": "ids",
+              "type": {
+                "text": "string | null | undefined"
+              }
+            }
+          ],
+          "description": "Elements that the space-separated `ids` name, resolved in the root of `host`."
+        },
+        {
+          "kind": "function",
+          "name": "watchTargets",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "observer",
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "name": "host",
+              "type": {
+                "text": "Element"
+              }
+            },
+            {
+              "name": "targets",
+              "type": {
+                "text": "readonly Element[]"
+              }
+            }
+          ],
+          "description": "Watches `targets` that live outside `host` (the host's own observer already\ncovers its subtree), so mirrored text follows edits to a label or hint."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "createHostParts",
+          "declaration": {
+            "name": "createHostParts",
+            "module": "src/components/shared/field-parts.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "syncHostParts",
+          "declaration": {
+            "name": "syncHostParts",
+            "module": "src/components/shared/field-parts.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "idrefTargets",
+          "declaration": {
+            "name": "idrefTargets",
+            "module": "src/components/shared/field-parts.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "watchTargets",
+          "declaration": {
+            "name": "watchTargets",
+            "module": "src/components/shared/field-parts.ts"
           }
         }
       ]

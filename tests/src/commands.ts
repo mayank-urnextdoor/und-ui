@@ -15,6 +15,32 @@ export const undAriaSnapshot: BrowserCommand<[selector: string]> = async (contex
   return context.iframe.locator(selector).ariaSnapshot();
 };
 
+/**
+ * The accessible description of the element matching `selector`, as the engine
+ * computes it (Playwright's matcher backend; ARIA snapshots omit it).
+ */
+export const undAccessibleDescription: BrowserCommand<[selector: string]> = async (
+  context,
+  selector,
+) => {
+  if (context.provider.name !== 'playwright') {
+    throw new Error('undAccessibleDescription requires the Playwright browser provider');
+  }
+  const locator = context.iframe.locator(selector) as unknown as {
+    _expect: (
+      expression: string,
+      options: Record<string, unknown>,
+    ) => Promise<{ received?: { value?: string } | string }>;
+  };
+  const result = await locator._expect('to.have.accessible.description', {
+    expectedText: [{ string: 'E000-no-such-description' }],
+    isNot: false,
+    timeout: 1,
+  });
+  const received = result.received;
+  return (typeof received === 'string' ? received : received?.value) ?? '';
+};
+
 /** Media features that `undEmulateMedia` can switch (Playwright `page.emulateMedia`). */
 export interface UndMediaOptions {
   reducedMotion?: 'reduce' | 'no-preference' | null;
@@ -33,4 +59,4 @@ export const undEmulateMedia: BrowserCommand<[options: UndMediaOptions]> = async
   await context.page.emulateMedia(options);
 };
 
-export const undCommands = { undAriaSnapshot, undEmulateMedia };
+export const undCommands = { undAriaSnapshot, undAccessibleDescription, undEmulateMedia };

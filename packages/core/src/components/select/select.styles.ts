@@ -12,7 +12,9 @@ export const selectStyles = [
   css`
     @layer und.components {
       :host {
-        display: inline-block;
+        display: inline-flex;
+        flex-direction: column;
+        gap: var(--und-field-gap, 0.375rem);
         max-inline-size: 100%;
         vertical-align: middle;
       }
@@ -114,6 +116,13 @@ export const selectStyles = [
           opacity: 1;
         }
       }
+    }
+  `,
+  // Unlayered, so it wins over the shared popup rule: never taller than the
+  // viewport (WCAG 1.4.10 at 400% zoom); the popup scrolls inside.
+  css`
+    .popup {
+      max-block-size: min(var(--und-listbox-max-height, 18rem), calc(100dvh - 1rem));
     }
   `,
 ];

@@ -34,7 +34,15 @@ props:
   label:
     type: string
     attribute: label
-    description: Accessible name when no label element points at the inner select.
+    description: Visible label shown above the select (also the accessible name); a label element for the inner select, aria-labelledby or aria-label also work.
+  description:
+    type: string
+    attribute: description
+    description: Help text under the label, exposed as the control's accessible description.
+  error:
+    type: string
+    attribute: error
+    description: Error message. Marks the control invalid (aria-invalid, custom validity) and shows the message with a visually hidden "Error:" prefix.
   placeholder:
     type: string
     attribute: placeholder
@@ -90,7 +98,8 @@ tokens:
 
 a11y:
   role: combobox (custom mode, select-only) owning a listbox; native select in native mode
-  name: Label element for the inner select (mirrored onto the custom trigger), the label prop, or aria-label on the host.
+  name: aria-labelledby on the host, the label prop, a label element for the inner select (mirrored onto the custom trigger), or aria-label on the host.
+  description: The description and error props, and the aria-describedby of the inner select or the host, mirrored onto the custom trigger together with aria-invalid.
   keyboard:
     - key: Down Arrow / Up Arrow / Enter / Space (closed)
       action: Open the listbox on the selected option

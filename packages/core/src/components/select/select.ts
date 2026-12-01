@@ -1,5 +1,6 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
+import { createId } from '../../controllers/id.js';
 import { DismissableLayerController } from '../../controllers/dismissable-layer.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
 import { PositionerController } from '../../controllers/positioner.js';
@@ -18,6 +19,15 @@ import {
   valueMissingMessage,
   type ListboxOption,
 } from '../listbox/listbox.js';
+import { idList } from '../form-field/field-base.js';
+import { fieldStyles } from '../form-field/form-field.styles.js';
+import {
+  createHostParts,
+  idrefTargets,
+  syncHostParts,
+  watchTargets,
+  type HostFieldParts,
+} from '../shared/field-parts.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
 import { selectLightStyles, selectStyles } from './select.styles.js';
 
@@ -52,6 +62,9 @@ export interface SelectOpenChangeDetail {
  * @tag und-select
  *
  * @slot - A native `<select>` with `<option>` and `<optgroup>` children.
+ * @slot label - The visible label (created from the `label` property).
+ * @slot description - The description (created from the `description` property).
+ * @slot error - The error message (created from the `error` property).
  *
  * @csspart trigger - The custom-mode combobox trigger.
  * @csspart value - The selected option text in the trigger.
@@ -91,6 +104,8 @@ export class UndSelect extends UndElement {
     mode: { reflect: true },
     size: { reflect: true },
     label: {},
+    description: {},
+    error: {},
     placeholder: {},
     name: { reflect: true },
     disabled: { type: Boolean, reflect: true },
@@ -112,10 +127,26 @@ export class UndSelect extends UndElement {
   declare size: SelectSize;
 
   /**
-   * Accessible name when there is no `<label>` for the inner select.
+   * Visible label text, shown above the select as on `und-text-field`. It is
+   * also the accessible name; a `<label for>` on the inner select,
+   * `aria-labelledby` or `aria-label` works too.
    * @attr label
    */
   declare label: string | undefined;
+
+  /**
+   * Help text under the label, announced as the select's description.
+   * @attr description
+   */
+  declare description: string | undefined;
+
+  /**
+   * Error message. Marks the select invalid (`aria-invalid`, a custom
+   * validity error) and shows the message, prefixed with a visually hidden
+   * "Error:". A native "required" message also shows after a failed submit.
+   * @attr error
+   */
+  declare error: string | undefined;
 
   /**
    * Text shown in the custom trigger while the value is empty.
@@ -167,6 +198,13 @@ export class UndSelect extends UndElement {
   #selectedIndex = -1;
   #resolved: 'native' | 'custom' = 'native';
   #labelText = '';
+  #describedText = '';
+  #nativeError = '';
+  #pendingValue: string | null = null;
+  #parts: HostFieldParts | undefined;
+  #ownDescribedBy = '';
+  #ownInvalid = false;
+  #refObserver: MutationObserver | undefined;
   #formDisabled = false;
   #observer: MutationObserver | undefined;
   #syncing = false;
@@ -213,13 +251,26 @@ export class UndSelect extends UndElement {
 
   /** The current value: the `value` of the selected option. */
   get value(): string {
-    return this.#select?.value ?? '';
+    return this.#select?.value ?? this.#pendingValue ?? '';
   }
 
   set value(value: string) {
-    if (!this.#select) return;
-    this.#select.value = value;
-    this.#sync();
+    // Set before the <select> child exists (a framework writing a form
+    // control's initial value): keep it and apply it once the option arrives.
+    this.#pendingValue = value;
+    if (this.#select && this.#applyPending()) this.#sync();
+  }
+
+  /** Applies a value set before its option existed; `true` when applied. */
+  #applyPending(): boolean {
+    const select = this.#select;
+    const value = this.#pendingValue;
+    if (!select || value === null || ![...select.options].some((o) => o.value === value)) {
+      return false;
+    }
+    this.#pendingValue = null;
+    select.value = value;
+    return true;
   }
 
   /** Index of the selected option, or -1. */
@@ -252,6 +303,9 @@ export class UndSelect extends UndElement {
   override connectedCallback(): void {
     super.connectedCallback();
     adoptLightStyles(this, selectLightStyles);
+    adoptLightStyles(this, fieldStyles);
+    this.#refObserver ??= new MutationObserver(() => this.#sync());
+    this.addEventListener('invalid', this.#onInvalid, true);
     this.#observer ??= new MutationObserver(() => this.#sync());
     this.#observer.observe(this, {
       childList: true,
@@ -267,6 +321,8 @@ export class UndSelect extends UndElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.#observer?.disconnect();
+    this.#refObserver?.disconnect();
+    this.removeEventListener('invalid', this.#onInvalid, true);
     this.#restoreSelect();
     this.#select = null;
   }
@@ -280,6 +336,8 @@ export class UndSelect extends UndElement {
   /** @internal */
   formResetCallback(): void {
     // The inner select is reset by the same form reset.
+    this.#nativeError = '';
+    this.#pendingValue = null;
     queueMicrotask(() => this.#sync());
   }
 
@@ -318,6 +376,7 @@ export class UndSelect extends UndElement {
         if (select) this.#original = { disabled: select.disabled, required: select.required };
         else warnOnce('select:no-select', '<und-select> needs a native <select> child.');
       }
+      this.#applyPending();
       this.#resolved = this.#resolveMode();
       if (select) {
         const custom = this.#resolved === 'custom';
@@ -331,11 +390,7 @@ export class UndSelect extends UndElement {
         if (custom && !this.name && select.name) this.name = select.name;
         this.#options = readOptions(select.options);
         this.#selectedIndex = select.selectedIndex;
-        this.#labelText =
-          this.label ||
-          labelsText([...select.labels, ...hostLabels(this)], this) ||
-          this.getAttribute('aria-label') ||
-          '';
+        this.#syncParts(select);
       }
       this.requestUpdate();
     } finally {
@@ -346,6 +401,86 @@ export class UndSelect extends UndElement {
     }
   }
 
+  /** The error shown: the `error` property, or a native message after a failed submit. */
+  get #shownError(): string {
+    return this.error || (this.label || this.description ? this.#nativeError : '');
+  }
+
+  #onInvalid = (event: Event): void => {
+    if (this.error) return;
+    const select = this.#select;
+    this.#nativeError =
+      (event.target === this ? this.internals.validationMessage : select?.validationMessage) ?? '';
+    this.#sync();
+  };
+
+  /**
+   * Label, description and error as light-DOM parts (created on first use)
+   * wired to the inner select, plus the text mirrored onto the custom trigger,
+   * which cannot reference light-DOM ids from its shadow root.
+   */
+  #syncParts(select: HTMLSelectElement): void {
+    if (this.#nativeError && select.value) this.#nativeError = '';
+    if (!this.#parts && (this.label || this.description || this.error || this.#nativeError)) {
+      this.#parts = createHostParts(this);
+    }
+    const parts = this.#parts;
+    const error = this.#shownError;
+    if (parts) {
+      select.id ||= createId('und-select');
+      syncHostParts(parts, {
+        label: this.label,
+        description: this.description,
+        error,
+        marker: this.required || this.#original.required ? 'required' : undefined,
+        forId: select.id,
+      });
+      // Keep the author's and und-form-field's ids; add ours.
+      const own = idList(this.description ? parts.description.id : '', error ? parts.error.id : '');
+      const others = idList(select.getAttribute('aria-describedby')).split(' ');
+      const kept = others.filter((id) => id && !this.#ownDescribedBy.split(' ').includes(id));
+      const next = idList(...kept, own);
+      this.#ownDescribedBy = own;
+      if (next !== (select.getAttribute('aria-describedby') ?? '')) {
+        if (next) select.setAttribute('aria-describedby', next);
+        else select.removeAttribute('aria-describedby');
+      }
+      if (error) {
+        select.setAttribute('aria-invalid', 'true');
+        this.#ownInvalid = true;
+      } else if (this.#ownInvalid) {
+        select.removeAttribute('aria-invalid');
+        this.#ownInvalid = false;
+      }
+    }
+    select.setCustomValidity(this.error ?? '');
+
+    const labelledBy = idrefTargets(this, this.getAttribute('aria-labelledby'));
+    const describedBy = [
+      ...idrefTargets(this, select.getAttribute('aria-describedby')),
+      ...idrefTargets(this, this.getAttribute('aria-describedby')),
+    ].filter((el, i, all) => all.indexOf(el) === i);
+    this.#labelText =
+      labelsText(labelledBy, this) ||
+      this.label ||
+      labelsText([...select.labels, ...hostLabels(this)], this) ||
+      this.getAttribute('aria-label') ||
+      '';
+    this.#describedText = labelsText(describedBy, select);
+    if (this.#refObserver) {
+      watchTargets(this.#refObserver, this, [...labelledBy, ...describedBy, ...hostLabels(this)]);
+    }
+  }
+
+  get #invalid(): boolean {
+    return Boolean(
+      this.error ||
+      this.#nativeError ||
+      this.#select?.getAttribute('aria-invalid') === 'true' ||
+      this.getAttribute('aria-invalid') === 'true',
+    );
+  }
+
   #restoreSelect(): void {
     const select = this.#select;
     if (!select) return;
@@ -354,7 +489,17 @@ export class UndSelect extends UndElement {
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
-    if (changed.has('mode') || changed.has('disabled') || changed.has('required')) this.#sync();
+    if (
+      changed.has('mode') ||
+      changed.has('disabled') ||
+      changed.has('required') ||
+      changed.has('label') ||
+      changed.has('description') ||
+      changed.has('error')
+    ) {
+      this.#syncing = false;
+      this.#sync();
+    }
     if (changed.has('open')) this.#typeahead.reset();
     if (changed.has('open') && !this.open) this.active = -1;
     if (changed.has('open') && this.open) {
@@ -380,7 +525,9 @@ export class UndSelect extends UndElement {
       const value = select.selectedIndex >= 0 ? select.value : null;
       this.internals.setFormValue(value);
       const missing = (this.required || this.#original.required) && !select.value;
-      if (missing) {
+      if (this.error) {
+        this.internals.setValidity({ customError: true }, this.error, this.#trigger() ?? undefined);
+      } else if (missing) {
         this.internals.setValidity(
           { valueMissing: true },
           valueMissingMessage('select'),
@@ -425,6 +572,7 @@ export class UndSelect extends UndElement {
     if (!select || !option || option.disabled) return;
     if (select.selectedIndex === index) return;
     select.selectedIndex = index;
+    this.#pendingValue = null;
     this.#sync();
     this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
     this.dispatchEvent(new Event('change', { bubbles: true }));
@@ -535,13 +683,19 @@ export class UndSelect extends UndElement {
   };
 
   protected override render(): TemplateResult {
-    if (this.#resolved !== 'custom') return html`<slot></slot>`;
+    if (this.#resolved !== 'custom') {
+      return html`<slot name="label"></slot>
+        <slot name="description"></slot>
+        <slot></slot>
+        <slot name="error"></slot>`;
+    }
     const disabled = this.#isDisabled;
     const selected = this.#options[this.#selectedIndex];
     const empty = !selected || selected.value === '';
     const placeholder = empty && this.placeholder;
     const name = this.#labelText;
-    return html`<div
+    return html`<slot name="label"></slot><slot name="description"></slot>
+      <div
         id="trigger"
         part="trigger"
         class="trigger"
@@ -551,6 +705,8 @@ export class UndSelect extends UndElement {
         aria-expanded=${this.open ? 'true' : 'false'}
         aria-controls="listbox"
         aria-label=${name || nothing}
+        aria-describedby=${this.#describedText ? 'description' : nothing}
+        aria-invalid=${this.#invalid ? 'true' : nothing}
         aria-activedescendant=${this.open && this.active >= 0 ? optionId(this.active) : nothing}
         aria-disabled=${disabled ? 'true' : nothing}
         aria-required=${this.required || this.#original.required ? 'true' : nothing}
@@ -562,6 +718,7 @@ export class UndSelect extends UndElement {
           >${placeholder ? this.placeholder : (selected?.label ?? '')}</span
         ><span class="chevron" aria-hidden="true"></span>
       </div>
+      <span id="description" hidden>${this.#describedText}</span>
       <div
         id="listbox"
         part="listbox"
@@ -578,7 +735,8 @@ export class UndSelect extends UndElement {
           active: this.active,
           isSelected: (_option, index) => index === this.#selectedIndex,
         })}
-      </div>`;
+      </div>
+      <slot name="error"></slot>`;
   }
 }
 

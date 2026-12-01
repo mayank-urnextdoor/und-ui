@@ -13,7 +13,7 @@ type Validatable = HTMLElement & {
   setCustomValidity?: (message: string) => void;
 };
 
-const CONTROL_SELECTOR = `:is(input:not([type="hidden"]), select, textarea, [data-und-control]):not([${PART_ATTRIBUTE}])`;
+const CONTROL_SELECTOR = `:is(input:not([type="hidden"]), select, textarea, und-combobox, [data-und-control]):not([${PART_ATTRIBUTE}])`;
 const LABELABLE = new Set(['input', 'select', 'textarea', 'meter', 'output', 'progress']);
 
 /**

@@ -24,7 +24,15 @@ props:
   label:
     type: string
     attribute: label
-    description: Accessible name when no label element points at the element.
+    description: Visible label shown above the input (also the accessible name); a label element, aria-labelledby or aria-label also work.
+  description:
+    type: string
+    attribute: description
+    description: Help text under the label, exposed as the control's accessible description.
+  error:
+    type: string
+    attribute: error
+    description: Error message. Marks the control invalid (aria-invalid, custom validity) and shows the message with a visually hidden "Error:" prefix.
   placeholder:
     type: string
     attribute: placeholder
@@ -124,7 +132,8 @@ tokens:
 
 a11y:
   role: combobox (input) controlling a listbox
-  name: Label element pointing at the host (mirrored onto the input; native through referenceTarget where supported), the label prop, or aria-label on the host.
+  name: aria-labelledby on the host, the label prop, a label element pointing at the host, or aria-label on the host (text mirrored onto the input).
+  description: The description and error props, and the text of elements named by aria-describedby on the host (for example the hint and error of und-form-field), mirrored onto the input; aria-invalid is set from the error, a failed required check or aria-invalid on the host.
   keyboard:
     - key: Down Arrow
       action: Open (highlighting the selected or first option) / next option, wrapping
