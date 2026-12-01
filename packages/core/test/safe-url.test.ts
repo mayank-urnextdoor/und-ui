@@ -108,7 +108,15 @@ describe('safeImageSrc', () => {
 
 describe('linkRel', () => {
   it('adds noopener noreferrer for any target that can open a new context', () => {
-    for (const target of ['_blank', '_BLANK', ' _Blank ', ' _self', '_top ', 'preview', '_unknown']) {
+    for (const target of [
+      '_blank',
+      '_BLANK',
+      ' _Blank ',
+      ' _self',
+      '_top ',
+      'preview',
+      '_unknown',
+    ]) {
       expect(opensNewContext(target), target).toBe(true);
       expect(linkRel(target, undefined), target).toBe('noopener noreferrer');
     }
