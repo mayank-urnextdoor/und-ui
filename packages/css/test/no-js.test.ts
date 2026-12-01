@@ -52,7 +52,8 @@ function mount(markup: string): HTMLElement {
   const container = document.createElement('div');
   container.setAttribute('data-und-fixture', '');
   container.style.cssText = 'font: 16px/1.5 system-ui, sans-serif; background: #fff';
-  container.innerHTML = markup;
+  const parsed = new DOMParser().parseFromString(markup, 'text/html');
+  container.append(...document.adoptNode(parsed.body).childNodes);
   document.body.append(container);
   containers.push(container);
   return container;
