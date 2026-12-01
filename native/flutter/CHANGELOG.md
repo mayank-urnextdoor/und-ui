@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-dev.1 (unreleased)
+## 0.1.0
 
 - First version of `und_ui`, built on widgets only (no Material or Cupertino).
 - `UndTheme` InheritedWidget, `UndThemeScope` and `AnimatedUndTheme`, covering the six UND themes
