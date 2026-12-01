@@ -129,10 +129,6 @@ export const dialogStyles = css`
       line-height: 1.4;
     }
 
-    .title:focus {
-      outline: none;
-    }
-
     .description {
       margin: 0;
       padding-block-start: var(--und-space-2, 0.5rem);

@@ -14,4 +14,7 @@
 @import url('./base.css');
 @import url('./undefined.css');
 @import url('./components/button.css');
+@import url('./components/dialog.css');
+@import url('./components/popover.css');
+@import url('./components/tooltip.css');
 @import url('./components/visually-hidden.css');
