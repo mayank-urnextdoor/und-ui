@@ -17,7 +17,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 # native toolchains (placeholders today)
-native/flutter/.dart_tool/
+**/.dart_tool/
 native/flutter/build/
 native/swift/.build/
 native/compose/.gradle/
