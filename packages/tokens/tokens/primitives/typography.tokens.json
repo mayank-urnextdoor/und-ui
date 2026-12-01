@@ -5,7 +5,9 @@
     "sans": {
       "$value": [
         "Inter",
+        "Inter Fallback",
         "Noto Sans Devanagari",
+        "Noto Sans Devanagari Fallback",
         "Noto Sans",
         "system-ui",
         "-apple-system",
@@ -22,7 +24,9 @@
     "display": {
       "$value": [
         "Inter",
+        "Inter Fallback",
         "Noto Sans Devanagari",
+        "Noto Sans Devanagari Fallback",
         "Noto Sans",
         "system-ui",
         "-apple-system",
@@ -37,7 +41,16 @@
       "$description": "Inter Display via the opsz axis."
     },
     "mono": {
-      "$value": ["Geist Mono", "ui-monospace", "SF Mono", "Cascadia Code", "Menlo", "Consolas", "monospace"]
+      "$value": [
+        "Geist Mono",
+        "Geist Mono Fallback",
+        "ui-monospace",
+        "SF Mono",
+        "Cascadia Code",
+        "Menlo",
+        "Consolas",
+        "monospace"
+      ]
     },
     "serif": {
       "$value": ["Noto Serif", "Noto Serif Devanagari", "Georgia", "Nirmala UI", "serif"],
@@ -46,9 +59,12 @@
     "anek": {
       "$value": [
         "Anek Latin",
+        "Anek Latin Fallback",
         "Anek Devanagari",
         "Inter",
+        "Inter Fallback",
         "Noto Sans Devanagari",
+        "Noto Sans Devanagari Fallback",
         "system-ui",
         "-apple-system",
         "Segoe UI",
@@ -65,6 +81,7 @@
       "$value": [
         "Geist",
         "Noto Sans Devanagari",
+        "Noto Sans Devanagari Fallback",
         "Noto Sans",
         "system-ui",
         "-apple-system",

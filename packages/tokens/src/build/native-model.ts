@@ -157,7 +157,11 @@ export function buildNativeModel(files: TokenFiles, version: string): NativeMode
     const easings = new Map<string, MatEasing>();
     for (const t of c.tokens.values())
       if (t.type === 'cubicBezier') easings.set(t.path, materialize(c, t.path) as MatEasing);
-    const fam = (p: string) => (materialize(c, p) as { families: string[] }).families;
+    // Metric-matched "* Fallback" faces are web-only @font-face rules (local() + size-adjust).
+    const fam = (p: string) =>
+      (materialize(c, p) as { families: string[] }).families.filter(
+        (f) => !f.endsWith(' Fallback'),
+      );
     return {
       def,
       colors,
