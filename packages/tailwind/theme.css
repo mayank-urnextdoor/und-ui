@@ -1,0 +1,21 @@
+/*
+ * @und-ui/tailwind (placeholder).
+ *
+ * Usage with Tailwind CSS v4:
+ *   @import 'tailwindcss';
+ *   @import '@und-ui/tailwind';
+ *
+ * `@theme inline` makes utilities such as bg-und-accent read the live
+ * --und-* custom properties, so themes and modes switch at runtime. The full
+ * mapping is generated from @und-ui/tokens later; these entries only mirror
+ * the fallbacks the components use today.
+ */
+@theme inline {
+  --color-und-accent: var(--und-color-accent, #1f4fd1);
+  --color-und-on-accent: var(--und-color-on-accent, #fff);
+  --color-und-neutral: var(--und-color-neutral, #3d434b);
+  --color-und-danger: var(--und-color-danger, #b3261e);
+  --color-und-success: var(--und-color-success, #1b6e35);
+  --color-und-warning: var(--und-color-warning, #7a4f00);
+  --radius-und-control: var(--und-radius-control, 0.375rem);
+}

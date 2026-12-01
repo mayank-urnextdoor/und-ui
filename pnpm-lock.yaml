@@ -225,6 +225,8 @@ importers:
         specifier: ^8.74.0
         version: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
 
+  apps/docs: {}
+
   packages/angular:
     dependencies:
       '@und-ui/core':
@@ -364,6 +366,10 @@ importers:
       svelte:
         specifier: ^5.59.2
         version: 5.59.2(@typescript-eslint/types@8.74.0)
+
+  packages/tailwind: {}
+
+  packages/tokens: {}
 
   packages/vue:
     dependencies:

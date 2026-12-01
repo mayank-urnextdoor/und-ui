@@ -1,0 +1,17 @@
+{
+  "name": "@und-ui/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "UND UI design tokens (DTCG 2025.10 JSON, built with Style Dictionary v5). Placeholder: tokens land after the design-language work.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
+    "directory": "packages/tokens"
+  },
+  "files": [
+    "src",
+    "dist"
+  ]
+}

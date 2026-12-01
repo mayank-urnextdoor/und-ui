@@ -1,0 +1,22 @@
+{
+  "name": "@und-ui/tailwind",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tailwind CSS v4 preset for UND UI: maps --und-* design tokens into @theme. Placeholder until @und-ui/tokens ships.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
+    "directory": "packages/tailwind"
+  },
+  "exports": {
+    ".": "./theme.css",
+    "./theme.css": "./theme.css",
+    "./package.json": "./package.json"
+  },
+  "style": "./theme.css",
+  "files": [
+    "theme.css"
+  ]
+}

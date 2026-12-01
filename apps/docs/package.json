@@ -1,0 +1,8 @@
+{
+  "name": "@und-ui/docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "UND UI documentation site (placeholder).",
+  "license": "MIT",
+  "type": "module"
+}
