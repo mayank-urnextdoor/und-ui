@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/breadcrumb.js';
 import type { UndBreadcrumb as UndBreadcrumbElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Shows where the current page sits in the site hierarchy. */
 export const UndBreadcrumb = defineComponent({
   name: 'UndBreadcrumb',
   props: {
+    ...nativeListenerProps,
     /** Accessible name of the navigation landmark (localise it). */
     label: { type: String as PropType<UndBreadcrumbElement['label']>, default: undefined },
   },

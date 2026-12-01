@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/link.js';
 import type { UndLink as UndLinkElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Navigates to another page or resource. */
 export const UndLink = defineComponent({
   name: 'UndLink',
   props: {
+    ...nativeListenerProps,
     /** Destination URL. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
     href: { type: String as PropType<UndLinkElement['href']>, default: undefined },
     /** Browsing context. Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`; `_blank` also adds an icon and a "(opens in new tab)" note for assistive technology. */

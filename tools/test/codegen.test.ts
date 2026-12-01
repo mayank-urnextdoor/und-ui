@@ -93,6 +93,14 @@ describe('framework generators', () => {
       "onUndChange: (event: CustomEvent<{ checked: boolean }>) => emit('und-change', event)",
     );
     expect(file).toContain('checked: { type: Boolean');
+    expect(file).toContain('...nativeListenerProps,');
+    expect(vue(components)['native-listeners.ts']).toContain('onClick: listener<MouseEvent>()');
+  });
+
+  it('vue refuses an event that clashes with a native listener prop', () => {
+    const [c] = components;
+    const clash = { name: 'click', type: 'MouseEvent', handler: 'Click', description: '' };
+    expect(() => vue([{ ...c!, events: [clash] }])).toThrow(/clashes/);
   });
 
   it('angular emits through an @Output inside the zone', () => {

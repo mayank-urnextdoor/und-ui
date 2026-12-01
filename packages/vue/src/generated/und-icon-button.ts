@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/icon-button.js';
 import type { UndIconButton as UndIconButtonElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** An icon-only button with a required accessible label. */
 export const UndIconButton = defineComponent({
   name: 'UndIconButton',
   props: {
+    ...nativeListenerProps,
     /** Visual style. */
     variant: { type: String as PropType<UndIconButtonElement['variant']>, default: undefined },
     /** Color intent. */

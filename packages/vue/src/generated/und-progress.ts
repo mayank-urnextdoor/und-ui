@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/progress.js';
 import type { UndProgress as UndProgressElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Determinate or indeterminate progress, as a bar or a ring. */
 export const UndProgress = defineComponent({
   name: 'UndProgress',
   props: {
+    ...nativeListenerProps,
     /** Current value, from 0 to `max`. Leave it unset for an indeterminate indicator. */
     value: { type: Number as PropType<UndProgressElement['value']>, default: undefined },
     /** Value at completion. */

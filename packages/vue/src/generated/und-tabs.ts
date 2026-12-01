@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/tabs.js';
 import type { UndTabs as UndTabsElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Switches between panels of related content. */
 export const UndTabs = defineComponent({
   name: 'UndTabs',
   props: {
+    ...nativeListenerProps,
     /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */
     value: { type: String as PropType<UndTabsElement['value']>, default: undefined },
     /** Layout and arrow-key axis of the tab list. */

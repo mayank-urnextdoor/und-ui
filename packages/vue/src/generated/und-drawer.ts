@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/drawer.js';
 import type { UndDrawer as UndDrawerElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A dialog that slides in from an edge of the screen. */
 export const UndDrawer = defineComponent({
   name: 'UndDrawer',
   props: {
+    ...nativeListenerProps,
     /** The edge the drawer is attached to. `start` and `end` follow the text direction. */
     placement: { type: String as PropType<UndDrawerElement['placement']>, default: undefined },
     /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */

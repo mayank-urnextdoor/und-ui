@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/pagination.js';
 import type { UndPagination as UndPaginationElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Moves between the pages of a long list. */
 export const UndPagination = defineComponent({
   name: 'UndPagination',
   props: {
+    ...nativeListenerProps,
     /** The current page (1-based). */
     page: { type: Number as PropType<UndPaginationElement['page']>, default: undefined },
     /** Number of pages. */

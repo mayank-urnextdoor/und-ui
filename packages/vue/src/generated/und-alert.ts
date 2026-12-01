@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/alert.js';
 import type { UndAlert as UndAlertElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Shows a short, important message in context. */
 export const UndAlert = defineComponent({
   name: 'UndAlert',
   props: {
+    ...nativeListenerProps,
     /** Color intent and default icon. */
     tone: { type: String as PropType<UndAlertElement['tone']>, default: undefined },
     /** Live region behaviour. `off` (default) for content present on load; `polite` (role `status`) or `assertive` (role `alert`) for messages that appear or change while the user works. */

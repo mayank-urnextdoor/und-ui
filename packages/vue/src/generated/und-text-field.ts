@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/text-field.js';
 import type { UndTextField as UndTextFieldElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A labelled single-line text input with description and error. */
 export const UndTextField = defineComponent({
   name: 'UndTextField',
   props: {
+    ...nativeListenerProps,
     /** Input type. */
     type: { type: String as PropType<UndTextFieldElement['type']>, default: undefined },
     /** Current value. The `value` attribute also sets the default value that a form reset restores, as on a native input. */

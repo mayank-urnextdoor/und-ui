@@ -277,11 +277,59 @@ const vuePropType = (type, tsType) => {
   return `${runtime}${runtime === 'null' ? ' as unknown' : ''} as PropType<${tsType}>`;
 };
 
+/**
+ * Native DOM listeners declared as optional props on every Vue wrapper, so
+ * `@click` type-checks under `vueCompilerOptions.strictTemplates` even when the
+ * wrapper declares its own `emits`. Declared listener props are forwarded to
+ * the element with the other defined props.
+ */
+const VUE_NATIVE_LISTENERS = /** @type {const} */ ([
+  ['click', 'MouseEvent'],
+  ['dblclick', 'MouseEvent'],
+  ['contextmenu', 'MouseEvent'],
+  ['mouseenter', 'MouseEvent'],
+  ['mouseleave', 'MouseEvent'],
+  ['pointerdown', 'PointerEvent'],
+  ['pointerup', 'PointerEvent'],
+  ['pointerenter', 'PointerEvent'],
+  ['pointerleave', 'PointerEvent'],
+  ['focus', 'FocusEvent'],
+  ['blur', 'FocusEvent'],
+  ['focusin', 'FocusEvent'],
+  ['focusout', 'FocusEvent'],
+  ['keydown', 'KeyboardEvent'],
+  ['keyup', 'KeyboardEvent'],
+]);
+
+const VUE_SHARED = `${HEADER}
+import type { PropType } from 'vue';
+
+const listener = <E extends Event>() => ({
+  type: null as unknown as PropType<(event: E) => void>,
+  default: undefined,
+});
+
+/**
+ * Native DOM listeners (\`@click\`, \`@focus\`, \`@keydown\`, ...) typed as optional
+ * props, so they type-check with \`strictTemplates\`. They are forwarded to the
+ * element as ordinary listeners.
+ */
+export const nativeListenerProps = {
+${VUE_NATIVE_LISTENERS.map(([name, type]) => `  on${name[0]?.toUpperCase()}${name.slice(1)}: listener<${type}>(),`).join('\n')}
+};
+`;
+
 /** @param {Component[]} components */
 export function vue(components) {
   /** @type {Record<string, string>} */
   const files = {};
   for (const c of components) {
+    const clash = c.events.find((e) => VUE_NATIVE_LISTENERS.some(([name]) => name === e.name));
+    if (clash) {
+      throw new Error(
+        `${c.tagName} declares a \`${clash.name}\` event, which clashes with the native listener props of the Vue wrappers.`,
+      );
+    }
     const props = c.props
       .map(
         (p) =>
@@ -323,10 +371,12 @@ ${
 import { defineComponent, h, type PropType } from 'vue';
 import '${c.entry}';
 ${importElementTypes([c])}
+import { nativeListenerProps } from './native-listeners.js';
 
 ${doc(c.summary, '')}export const ${c.className} = defineComponent({
   name: '${c.className}',
   props: {
+    ...nativeListenerProps,
 ${props}${modelProp}  },
   emits: {
 ${emits}${modelEmit}  },
@@ -348,6 +398,7 @@ ${listeners}${modelListeners}        },
 });
 `;
   }
+  files['native-listeners.ts'] = VUE_SHARED;
   files['index.ts'] = `${HEADER}
 import type { App, Plugin } from 'vue';
 ${components.map((c) => `import { ${c.className} } from './${c.tagName}.js';`).join('\n')}
