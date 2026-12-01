@@ -1,0 +1,112 @@
+/*
+ * .und-accordion: the CSS-only twin of <und-accordion>, on native
+ * <details>/<summary>. Give every item the same name for an exclusive
+ * (single) accordion; leave name off to let items open independently.
+ *
+ *   <div class="und-accordion">
+ *     <details name="faq" open><summary>Shipping</summary><p>…</p></details>
+ *     <details name="faq"><summary>Returns</summary><p>…</p></details>
+ *   </div>
+ *
+ * <und-accordion> adopts the same declarations for its light-DOM children;
+ * a test keeps the custom property lists identical and compares styles.
+ */
+@layer und.components {
+  .und-accordion > details {
+    border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
+    color: var(--und-fg-default, #1b1d22);
+  }
+
+  .und-accordion > details[open] {
+    padding-block-end: var(--und-accordion-panel-padding, 1rem);
+  }
+
+  .und-accordion > details > summary {
+    box-sizing: border-box;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--und-accordion-trigger-height, 3rem);
+    padding-block: 0.5rem;
+    padding-inline: 0;
+    font-weight: var(--und-accordion-font-weight, 600);
+    line-height: 1.5;
+    list-style: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .und-accordion > details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .und-accordion > details > summary::after {
+    flex: none;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    margin-inline-end: 0.25em;
+    border-block-end: 2px solid currentcolor;
+    border-inline-end: 2px solid currentcolor;
+    content: '';
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--und-duration-fast, 120ms) ease;
+  }
+
+  .und-accordion > details > summary:dir(rtl)::after {
+    transform: translateY(-25%) rotate(-45deg);
+  }
+
+  .und-accordion > details[open] > summary::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+
+  .und-accordion > details[open] > summary:dir(rtl)::after {
+    transform: translateY(25%) rotate(-225deg);
+  }
+
+  .und-accordion > details > summary:hover {
+    color: var(--und-accent-fg, #3f3ac0);
+  }
+
+  .und-accordion > details > summary:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: var(--und-focus-ring-offset, 2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .und-accordion > details > summary::after {
+      transition: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .und-accordion > details > summary {
+      min-block-size: max(
+        var(--und-accordion-trigger-height, 3rem),
+        var(--und-target-min-coarse, 44px)
+      );
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-accordion > details {
+      border-color: CanvasText;
+    }
+
+    .und-accordion > details > summary {
+      color: ButtonText;
+    }
+
+    .und-accordion > details > summary:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
+
+/* Before upgrade the native <details> children already work; reserve the block. */
+@layer und.base {
+  und-accordion:not(:defined) {
+    display: block;
+  }
+}

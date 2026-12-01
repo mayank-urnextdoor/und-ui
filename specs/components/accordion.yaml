@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: accordion
+name: Accordion
+tag: und-accordion
+specVersion: 0.1.0
+summary: Stacked headers that show and hide sections of content.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/accordion/
+anatomy: [item, header, chevron, panel, focusRing]
+
+props:
+  type:
+    type: enum
+    values: [single, multiple]
+    default: multiple
+    attribute: type
+    description: single keeps at most one item open (shared details name); multiple lets items open independently.
+
+slots:
+  default: Native details elements, each starting with a summary.
+
+states: [enabled, hovered, focused, expanded]
+
+tokens:
+  item.border: border.subtle
+  header.foreground: fg.default
+  header.foreground.hover: accent.fg
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: none on the host; each item keeps native details/summary disclosure semantics
+  name: Each header is named by its summary content.
+  keyboard:
+    - key: Enter / Space
+      action: Toggles the focused item (native summary behaviour).
+    - key: Tab
+      action: Moves to the next focusable element, including open content.
+    - key: Down Arrow / Up Arrow
+      action: Next / previous header, wrapping.
+    - key: Home / End
+      action: First / last header.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - Built on native details and summary, so it works without JavaScript and closed content is found by find-in-page where engines support it.
+    - Single mode uses the native exclusive accordion (details name) with a toggle-event fallback for engines without it; an author-provided name is kept.
+    - Light-DOM styles are adopted into the containing tree once, in @layer und.components.
+    - Headings inside summary are not added automatically; authors can place a heading element in the summary.
+
+platforms:
+  web:
+    element: und-accordion
+    cssClass: .und-accordion
+    notes: Progressive enhancement over native details/summary; the CSS twin is the same styling on a wrapper class.
+  flutter:
+    mapping: ExpansionTile-like widget on widgets.dart with Semantics expanded state.
+  swiftui:
+    mapping: DisclosureGroup per item.
+  compose:
+    mapping: Column of clickable headers with expand/collapse semantics (stateDescription, Role.Button).
+  react-native:
+    mapping: Pressable headers with accessibilityState expanded.
