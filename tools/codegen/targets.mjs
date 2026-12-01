@@ -451,13 +451,24 @@ export function angular(components) {
 `;
       })
       .join('\n');
-    const outputs = c.events
+    // Native events (`input`, `change`) bubble through the host, so Angular's
+    // `(input)` already binds them; an @Output of the same name would make
+    // every handler run twice.
+    const native = c.events.filter((e) => NATIVE_EVENTS.has(e.name));
+    const custom = c.events.filter((e) => !NATIVE_EVENTS.has(e.name));
+    const nativeDoc = native.length
+      ? `\n *\n * Native events (${native.map((e) => `\`${e.name}\``).join(', ')}) are not outputs: bind them on the\n * element as usual, for example \`(${native[0]?.name})="..."\`.`
+      : '';
+    const summary = c.summary
+      ? `/** ${c.summary.replace(/\*\//g, '*\\/').replace(/\s*\n\s*/g, ' ')}${nativeDoc} */\n`
+      : '';
+    const outputs = custom
       .map(
         (e) =>
           `${doc(e.description || `Emits on \`${e.name}\`.`)}  @Output() readonly ${e.handler[0]?.toLowerCase()}${e.handler.slice(1)} = new EventEmitter<${e.type}>();\n`,
       )
       .join('');
-    const listen = c.events
+    const listen = custom
       .map(
         (e) =>
           `    this.#el.addEventListener('${e.name}', (event) =>
@@ -470,9 +481,9 @@ export function angular(components) {
       'ChangeDetectionStrategy',
       'Component',
       'ElementRef',
-      ...(c.events.length > 0 ? ['EventEmitter'] : []),
+      ...(custom.length > 0 ? ['EventEmitter'] : []),
       'Input',
-      ...(c.events.length > 0 ? ['NgZone', 'Output'] : []),
+      ...(custom.length > 0 ? ['NgZone', 'Output'] : []),
       'inject',
     ];
     files[`${c.tagName}.ts`] = `${HEADER}
@@ -480,7 +491,7 @@ import { ${coreImports.join(', ')} } from '@angular/core';
 import '${c.entry}';
 ${importElementTypes([c])}
 
-${doc(c.summary, '')}@Component({
+${summary}@Component({
   selector: '${c.tagName}',
   template: '<ng-content></ng-content>',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,11 +1,14 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
 import '@und-ui/core/switch.js';
 import type { UndSwitch as UndSwitchElement } from '@und-ui/core';
 
-/** An on/off switch with label, description and error. */
+/** An on/off switch with label, description and error.
+ *
+ * Native events (`input`, `change`) are not outputs: bind them on the
+ * element as usual, for example `(input)="..."`. */
 @Component({
   selector: 'und-switch',
   template: '<ng-content></ng-content>',
@@ -102,20 +105,5 @@ export class UndSwitch {
   }
   get name(): UndSwitchElement['name'] {
     return this.#el.name;
-  }
-
-  /** Native `input` from the inner switch input. */
-  @Output() readonly input = new EventEmitter<InputEvent>();
-  /** Native `change` after the user toggles the switch. */
-  @Output() readonly change = new EventEmitter<Event>();
-
-  constructor() {
-    const zone = inject(NgZone);
-    this.#el.addEventListener('input', (event) =>
-      zone.run(() => this.input.emit(event as InputEvent)),
-    );
-    this.#el.addEventListener('change', (event) =>
-      zone.run(() => this.change.emit(event as Event)),
-    );
   }
 }

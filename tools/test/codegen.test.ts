@@ -209,6 +209,13 @@ describe('two-way binding (form controls)', () => {
     expect(angular([{ ...field, model: undefined }])['forms.ts']).toBeUndefined();
   });
 
+  it('Angular: no @Output for native events, so (input) runs once', () => {
+    const out = angular([field])['und-text-field.ts']!;
+    expect(out).not.toContain('@Output');
+    expect(out).not.toContain('addEventListener');
+    expect(out).toContain('Native events (`input`, `change`) are not outputs');
+  });
+
   it('React: form controls are controlled through useControlledProp', () => {
     const out = react([field])['und-text-field.ts']!;
     expect(out).toContain("useControlledProp<UndTextFieldElement, 'value'>(");
