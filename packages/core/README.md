@@ -48,11 +48,11 @@ runtime, so you can call `UndButton.define()` yourself.
 | `@und-ui/core/controllers/*`, `utils/*` | Shared Lit controllers and helpers                 |
 | `@und-ui/core/custom-elements.json`     | The Custom Elements Manifest (public API contract) |
 
-Pair it with [`@und-ui/css`](../css) for the `:not(:defined)` styles and the CSS-only layer, and
-with [`@und-ui/tokens`](../tokens) for the `--und-*` custom properties.
+Pair it with [`@und-ui/css`](https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/css) for the `:not(:defined)` styles and the CSS-only layer, and
+with [`@und-ui/tokens`](https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/tokens) for the `--und-*` custom properties.
 
-Framework wrappers: [`@und-ui/react`](../react), [`@und-ui/vue`](../vue),
-[`@und-ui/angular`](../angular), [`@und-ui/svelte`](../svelte), [`@und-ui/solid`](../solid).
+Framework wrappers: [`@und-ui/react`](https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/react), [`@und-ui/vue`](https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/vue),
+[`@und-ui/angular`](https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/angular), [`@und-ui/svelte`](https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/svelte), [`@und-ui/solid`](https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/solid).
 
 ## License
 

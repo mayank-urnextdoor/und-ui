@@ -2,7 +2,7 @@
 
 The JavaScript-free layer of **UND UI**: `.und-*` classes in `@layer und.*` cascade layers for
 server-rendered HTML (PHP, Django, Rails, Laravel, static sites), plus the `:not(:defined)` styles
-that keep the [`@und-ui/core`](../core) web components readable before JavaScript upgrades them.
+that keep the [`@und-ui/core`](https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/core) web components readable before JavaScript upgrades them.
 Both read the same `--und-*` custom properties, so they look the same.
 
 **Status: pre-alpha.** Class names will change.
