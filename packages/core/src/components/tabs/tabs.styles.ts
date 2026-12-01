@@ -49,6 +49,12 @@ export const tabsStyles = css`
       border-block-end-width: 0;
       border-inline-end: var(--und-tabs-indicator-width, 2px) solid var(--_indicator);
     }
+
+    @media (forced-colors: active) {
+      :host([orientation='vertical']) ::slotted(und-tab[selected]) {
+        border-inline-end-width: calc(var(--und-tabs-indicator-width, 2px) * 2);
+      }
+    }
   }
 `;
 
@@ -120,12 +126,16 @@ export const tabStyles = css`
 
     @media (forced-colors: active) {
       :host {
+        --_indicator: Canvas;
+
         color: ButtonText;
       }
 
+      /* Selected is not colour alone: a double-width indicator. */
       :host([selected]) {
         --_indicator: Highlight;
 
+        border-block-end-width: calc(var(--und-tabs-indicator-width, 2px) * 2);
         color: ButtonText;
       }
 

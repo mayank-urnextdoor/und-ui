@@ -22,7 +22,7 @@ export const checkboxStyles = css`
     .und-checkbox__control {
       display: inline-grid;
       place-items: center;
-      min-block-size: 1lh;
+      min-block-size: max(1lh, var(--und-target-min, 24px));
       min-inline-size: var(--und-target-min, 24px);
     }
 
@@ -137,6 +137,27 @@ export const checkboxStyles = css`
 
       .und-checkbox:has(.und-checkbox__input:disabled) {
         opacity: 1;
+      }
+    }
+  }
+
+  @layer und.components {
+    /* Coarse pointers: the row and the hit area of the input reach the touch
+     target size. The input's own ::before is part of the input for hit testing. */
+    @media (pointer: coarse) {
+      .und-checkbox__control {
+        min-block-size: max(1lh, var(--und-target-min-coarse, 44px));
+        min-inline-size: var(--und-target-min-coarse, 44px);
+      }
+
+      .und-checkbox__input {
+        position: relative;
+      }
+
+      .und-checkbox__input::before {
+        content: '';
+        position: absolute;
+        inset: calc((100% - var(--und-target-min-coarse, 44px)) / 2);
       }
     }
   }

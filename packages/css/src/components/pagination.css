@@ -117,6 +117,12 @@
       color: ButtonText;
     }
 
+    /* The ellipsis is plain text, not a control: no link color, no box. */
+    .und-pagination__item.und-pagination__gap {
+      border-color: Canvas;
+      color: CanvasText;
+    }
+
     .und-pagination__item[aria-current='page'] {
       border-color: Highlight;
       background: Highlight;

@@ -122,5 +122,15 @@
     .und-badge__dot {
       background-color: CanvasText;
     }
+
+    .und-badge--solid {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+      color: Canvas;
+    }
+
+    .und-badge--solid .und-badge__dot {
+      background-color: Canvas;
+    }
   }
 }
