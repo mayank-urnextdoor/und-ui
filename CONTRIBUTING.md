@@ -9,7 +9,7 @@ Requirements: Node 22.12 or newer, Git, and pnpm through Corepack.
 ```sh
 corepack enable
 pnpm install
-pnpm exec playwright install chromium firefox webkit
+pnpm --filter @und-ui/core exec playwright install chromium firefox webkit
 pnpm build
 ```
 
@@ -18,7 +18,7 @@ pnpm build
 | Command              | What it does                                                                          |
 | -------------------- | ------------------------------------------------------------------------------------- |
 | `pnpm build`         | Builds every package through Turborepo (core, then CEM, then generated wrappers, CSS) |
-| `pnpm lint`          | ESLint (flat config, Lit and WC rules), Stylelint, Prettier check                     |
+| `pnpm lint`          | ESLint (flat config, Lit and WC rules), Stylelint, spec validation                    |
 | `pnpm typecheck`     | TypeScript strict across all packages                                                 |
 | `pnpm test`          | Vitest browser mode on Chromium, Firefox and WebKit, plus Node SSR and codegen tests  |
 | `pnpm test:chromium` | Browser tests on Chromium only (fast local loop)                                      |

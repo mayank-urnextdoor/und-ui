@@ -53,9 +53,9 @@ Requires Node 22.12 or newer and pnpm (via `corepack enable`).
 
 ```sh
 pnpm install
-pnpm exec playwright install chromium firefox webkit
+pnpm --filter @und-ui/core exec playwright install chromium firefox webkit
 pnpm build       # turbo: core -> CEM -> wrappers, css
-pnpm lint        # ESLint, Stylelint, Prettier check
+pnpm lint        # ESLint, Stylelint, spec validation
 pnpm typecheck
 pnpm test        # Vitest browser mode on Chromium, Firefox and WebKit, plus SSR
 pnpm size        # size-limit budgets
