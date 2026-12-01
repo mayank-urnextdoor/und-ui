@@ -96,10 +96,11 @@ const SAME_CONTEXT_TARGETS = new Set(['', '_self', '_parent', '_top']);
 /**
  * True when a link with this `target` can open a new browsing context: any
  * target other than `_self`, `_parent` or `_top` (keywords compared
- * case-insensitively, as browsers do), including named windows.
+ * case-insensitively, as browsers do), including named windows. The value is
+ * not trimmed: browsers treat `" _self"` as a window name, which opens one.
  */
 export function opensNewContext(target: string | null | undefined): boolean {
-  return !SAME_CONTEXT_TARGETS.has((target ?? '').trim().toLowerCase());
+  return !SAME_CONTEXT_TARGETS.has((target ?? '').toLowerCase());
 }
 
 /**
