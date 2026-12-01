@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: drawer
+name: Drawer
+tag: und-drawer
+specVersion: 0.1.0
+summary: A dialog that slides in from an edge of the screen (start and end follow the text direction).
+status:
+  web: experimental
+  css: planned
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+anatomy: [backdrop, panel, header, title, description, body, footer, closeButton]
+
+props:
+  placement:
+    type: enum
+    values: [start, end, top, bottom]
+    default: end
+    attribute: placement
+    description: The edge the drawer is attached to; start and end are logical and flip in RTL.
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the dialog is open. Setting it does not fire und-open-change.
+  modal:
+    type: boolean
+    default: true
+    attribute: modal
+    description: Modal dialogs make the page inert and lock scrolling. modal="false" gives a non-modal dialog.
+  variant:
+    type: enum
+    values: [default, alert]
+    default: default
+    attribute: variant
+    description: alert renders role=alertdialog, with no close button and no backdrop dismissal.
+  size:
+    type: enum
+    values: [sm, md, lg, full]
+    default: md
+    attribute: size
+    description: Preferred width.
+  closedBy:
+    type: enum
+    values: [any, closerequest, none]
+    attribute: closedby
+    description: Which user actions close the dialog. Defaults to any, or closerequest for the alert variant.
+  label:
+    type: string
+    attribute: label
+    description: The title; it names the dialog.
+  initialFocus:
+    type: string
+    attribute: initial-focus
+    description: Selector of the element to focus on open (default autofocus, then the first focusable element).
+    platforms: [web]
+  closeLabel:
+    type: string
+    default: Close
+    attribute: close-label
+    description: Accessible name of the close button.
+  noCloseButton:
+    type: boolean
+    default: false
+    attribute: no-close-button
+    description: Hides the close button.
+
+events:
+  - name: und-open-change
+    description: The user asked to open or close the dialog (escape, backdrop, outside, close-button, command, form).
+    cancelable: true
+    detail: '{ open: boolean; reason: string }'
+  - name: und-after-open
+    description: Opened, entry animation finished.
+  - name: und-after-close
+    description: Closed, exit animation finished.
+
+slots:
+  default: Body.
+  label: Rich title.
+  description: Short description, announced with the title.
+  footer: Actions.
+
+states: [open]
+
+tokens:
+  panel.background: bg.raised
+  panel.radius: shape.dialog
+  panel.shadow: shadow.4
+  backdrop.color: bg.overlay
+  motion.enter: spring.gentle
+  motion.exit: motion.sheet-exit
+  motion.scrim: motion.scrim
+
+a11y:
+  role: dialog (alertdialog for variant=alert)
+  name: The title (label attribute or label slot), via aria-labelledby inside the same shadow root.
+  description: The description slot, via aria-describedby.
+  keyboard:
+    - key: Tab / Shift+Tab
+      action: Move between focusable elements inside the modal dialog (the page behind is inert).
+    - key: Escape
+      action: Close (unless closedby="none").
+  notes:
+    - Initial focus goes to initial-focus, then [autofocus], then the first focusable element in the content; focus returns to the opener on close.
+    - Open declaratively with <button commandfor="id" command="--und-open">; the invoker commands polyfill loads only where unsupported.
+    - Nested layers (popover, menu, tooltip, nested dialog) close one at a time on Escape.
+
+platforms:
+  web:
+    element: und-drawer
+    notes: Extends und-dialog (same keyboard, focus and dismissal); logical insets for placement.
+  flutter:
+    mapping: showModalBottomSheet / Drawer.
+  swiftui:
+    mapping: .sheet with presentation detents.
+  compose:
+    mapping: ModalBottomSheet / ModalNavigationDrawer.
+  react-native:
+    mapping: Modal with a slide animation.

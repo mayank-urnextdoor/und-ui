@@ -8,10 +8,10 @@ summary: Groups related content and actions on a surface.
 status:
   web: experimental
   css: experimental
-  flutter: planned
-  swiftui: planned
-  compose: planned
-  react-native: planned
+  flutter: experimental
+  swiftui: experimental
+  compose: experimental
+  react-native: experimental
 anatomy: [container, media, heading, body, footer]
 
 props:

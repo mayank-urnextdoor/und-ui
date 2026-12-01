@@ -57,6 +57,38 @@ describe('SSR (@lit-labs/ssr)', () => {
     expect(touchedByUnd).toEqual([]);
   });
 
+  it('renders the overlays without browser globals', async () => {
+    const { render } = await import('@lit-labs/ssr');
+    const { collectResult } = await import('@lit-labs/ssr/lib/render-result.js');
+    const { html } = await import('lit');
+    await import('../../src/all.js');
+
+    const output = await collectResult(
+      render(
+        html`<und-dialog label="Edit" open><p>Body</p></und-dialog>
+          <und-drawer placement="start" label="Filters"></und-drawer>
+          <button popovertarget="p">More</button>
+          <und-popover id="p" label="More"><p>Text</p></und-popover>
+          <button id="t">Save</button>
+          <und-tooltip for="t">Saves a draft</und-tooltip>
+          <und-menu>
+            <button slot="trigger">File</button>
+            <und-menu-group label="Sort">
+              <und-menu-item type="radio" checked>Name</und-menu-item>
+            </und-menu-group>
+            <und-menu-separator></und-menu-separator>
+          </und-menu>
+          <und-toaster><und-toast label="Saved">Done</und-toast></und-toaster>`,
+      ),
+    );
+
+    expect(output).toMatch(/<dialog[^>]*part="dialog"/);
+    expect(output).toContain('role="menu"');
+    expect(output).toContain('Saves a draft');
+    expect(output).toContain('Done');
+    expect(touchedByUnd).toEqual([]);
+  });
+
   it('renders the light-DOM-first form controls without browser globals', async () => {
     const { render } = await import('@lit-labs/ssr');
     const { collectResult } = await import('@lit-labs/ssr/lib/render-result.js');

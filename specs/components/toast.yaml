@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: toast
+name: Toast
+tag: und-toast
+specVersion: 0.1.0
+summary: A brief, non-blocking notification shown in an und-toaster.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [icon, title, description, actions, closeButton]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: The title.
+  tone:
+    type: enum
+    values: [neutral, info, success, warning, danger]
+    default: neutral
+    attribute: tone
+    description: Color intent.
+  duration:
+    type: number
+    attribute: duration
+    description: Auto-dismiss time in ms (0 keeps it). Default 5000, or 0 when the toast has an action.
+  priority:
+    type: enum
+    values: [polite, assertive]
+    default: polite
+    attribute: priority
+    description: assertive interrupts the screen reader; reserve it for errors.
+  dismissible:
+    type: boolean
+    default: true
+    attribute: dismissible
+    description: Shows the close button; dismissible="false" hides it (Escape and swipe still work).
+  closeLabel:
+    type: string
+    default: Close
+    attribute: close-label
+    description: Accessible name of the close button.
+
+events:
+  - name: und-dismiss
+    description: The toast is closing (timeout, close-button, escape, swipe, action or programmatic); it is removed after the exit animation.
+    detail: '{ reason: string }'
+
+slots:
+  default: Message.
+  label: Rich title.
+  icon: Icon.
+  action: Action buttons.
+
+states: [enabled, focused]
+
+tokens:
+  container.background: bg.raised
+  container.shadow: shadow.4
+  accent.success: status.success.solid
+  accent.danger: status.danger.solid
+  motion.enter: motion.toast-enter
+  motion.exit: motion.toast-exit
+
+a11y:
+  role: group (inside the toaster region)
+  name: The title.
+  keyboard:
+    - key: Escape (on a toast)
+      action: Dismiss it; focus moves to the next toast, or back to where it was.
+  announce:
+    appear: Title and message, once, through the shared pre-rendered live region (polite, or assertive for priority=assertive).
+  notes:
+    - WCAG 2.2.1 - pauses while hovered or focused and while the window is in the background; toasts with an action do not auto-dismiss by default.
+    - WCAG 2.5.7 - swipe to dismiss always has the close button or Escape as an alternative.
+
+platforms:
+  web:
+    element: und-toast
+    notes: The imperative toast({ label, description, tone, action }) creates it in the first und-toaster.
+  flutter:
+    mapping: ScaffoldMessenger SnackBar.
+  swiftui:
+    mapping: Overlay with AccessibilityNotification.Announcement.
+  compose:
+    mapping: SnackbarHost with SnackbarHostState.
+  react-native:
+    mapping: Animated overlay with AccessibilityInfo.announceForAccessibility.

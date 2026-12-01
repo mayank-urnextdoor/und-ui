@@ -137,9 +137,8 @@
         }
       },
       "contrast": {
-        "$value": { "colorSpace": "oklch", "components": [0.265, 0.014, 275], "hex": "#23252c" },
-        "$description": "Text on steps 9-10: light-mode step 12 (dark text), same in both modes.",
-        "$extensions": { "com.urnextdoor.und": { "srgbChroma": 0.014, "p3": [0.1387, 0.1441, 0.1708] } }
+        "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+        "$description": "Text on step 9 (dark): white."
       }
     },
     "indigo": {
@@ -1450,9 +1449,8 @@
         "$value": { "colorSpace": "srgb", "components": [1, 0.9686, 0.9529], "alpha": 0.95, "hex": "#fff7f3" }
       },
       "contrast": {
-        "$value": { "colorSpace": "oklch", "components": [0.265, 0.009, 60], "hex": "#292421" },
-        "$description": "Text on steps 9-10: light-mode step 12 (dark text), same in both modes.",
-        "$extensions": { "com.urnextdoor.und": { "srgbChroma": 0.009, "p3": [0.1564, 0.1428, 0.1306] } }
+        "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+        "$description": "Text on step 9 (dark): white."
       }
     },
     "sage": {
@@ -1582,9 +1580,8 @@
         }
       },
       "contrast": {
-        "$value": { "colorSpace": "oklch", "components": [0.265, 0.009, 150], "hex": "#222623" },
-        "$description": "Text on steps 9-10: light-mode step 12 (dark text), same in both modes.",
-        "$extensions": { "com.urnextdoor.und": { "srgbChroma": 0.009, "p3": [0.1374, 0.1504, 0.1379] } }
+        "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+        "$description": "Text on step 9 (dark): white."
       }
     },
     "sand": {
@@ -1719,9 +1716,8 @@
         "$value": { "colorSpace": "srgb", "components": [1, 0.9725, 0.9412], "alpha": 0.95, "hex": "#fff8f0" }
       },
       "contrast": {
-        "$value": { "colorSpace": "oklch", "components": [0.265, 0.012, 70], "hex": "#29241f" },
-        "$description": "Text on steps 9-10: light-mode step 12 (dark text), same in both modes.",
-        "$extensions": { "com.urnextdoor.und": { "srgbChroma": 0.012, "p3": [0.158, 0.143, 0.124] } }
+        "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+        "$description": "Text on step 9 (dark): white."
       }
     },
     "midnight": {
@@ -1856,9 +1852,8 @@
         "$value": { "colorSpace": "srgb", "components": [0.949, 0.9686, 1], "alpha": 0.961, "hex": "#f2f7ff" }
       },
       "contrast": {
-        "$value": { "colorSpace": "oklch", "components": [0.265, 0.012, 270], "hex": "#23252b" },
-        "$description": "Text on steps 9-10: light-mode step 12 (dark text), same in both modes.",
-        "$extensions": { "com.urnextdoor.und": { "srgbChroma": 0.012, "p3": [0.1382, 0.145, 0.1674] } }
+        "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+        "$description": "Text on step 9 (dark): white."
       }
     },
     "gray": {
@@ -1998,9 +1993,8 @@
         }
       },
       "contrast": {
-        "$value": { "colorSpace": "oklch", "components": [0.265, 0.002, 275], "hex": "#252526" },
-        "$description": "Text on steps 9-10: light-mode step 12 (dark text), same in both modes.",
-        "$extensions": { "com.urnextdoor.und": { "srgbChroma": 0.002, "p3": [0.1446, 0.1454, 0.1492] } }
+        "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+        "$description": "Text on step 9 (dark): white."
       }
     }
   }

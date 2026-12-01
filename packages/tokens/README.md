@@ -283,13 +283,13 @@ The v0 components in `@und-ui/core` and `@und-ui/css` (`und-button`) read an old
 
 ## Contrast (WCAG 2.2 AA, enforced)
 
-`pnpm test` and `pnpm contrast` check 100–104 documented pairs in each of the 22 contexts:
+`pnpm test` and `pnpm contrast` check 104–108 documented pairs in each of the 22 contexts:
 
-| Kind       | Threshold | Pairs                                                                                                                                                                                                                                                         |
-| ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Text       | 4.5:1     | `fg.default` and `fg.muted` on every surface; `fg.on-accent` on solid and solid-hover; `accent.fg` and links on surfaces and on `accent.bg`; status fg, fg-strong and on-solid; `fg.default` on every glass material over pure black and pure white backdrops |
-| Large text | 3:1       | `fg.subtle`                                                                                                                                                                                                                                                   |
-| UI / focus | 3:1       | `border.control` and `focus.ring` on canvas, surface, subtle, raised and muted; danger-solid border; check mark on accent solid                                                                                                                               |
+| Kind       | Threshold | Pairs                                                                                                                                                                                                                                                                                                                                            |
+| ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Text       | 4.5:1     | `fg.default` and `fg.muted` on every surface; `fg.on-accent` and `scale.accent.contrast` on the accent solid band (steps 9 and 10, `accent.solid`, `accent.solid-hover`); `accent.fg` and links on surfaces and on `accent.bg`; status fg, fg-strong and on-solid; `fg.default` on every glass material over pure black and pure white backdrops |
+| Large text | 3:1       | `fg.subtle`                                                                                                                                                                                                                                                                                                                                      |
+| UI / focus | 3:1       | `border.control` and `focus.ring` on canvas, surface, subtle, raised and muted; danger-solid border; check mark on accent solid                                                                                                                                                                                                                  |
 
 **Results**: every pair passes AA in every theme, mode and contrast context.
 

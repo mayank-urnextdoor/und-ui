@@ -1,6 +1,7 @@
 // Size budgets (minified + gzip, ESM), measured with size-limit (rolldown).
 // Research 03 §6.3: shared runtime ≤ 10 kB counted once; leaf components
-// ≤ 2 kB; form-level components ≤ 4 kB. Per-component entries exclude the
+// ≤ 2 kB; form-level components ≤ 4 kB; overlays ≤ 6 kB (each overlay is held
+// below that, with headroom). Per-component entries exclude the
 // shared runtime (Lit + UndElement + controllers + utils), which is counted
 // in the "core runtime" entry. Lazy fallbacks (Floating UI, the invokers
 // polyfill) load only in browsers that need them and are not counted.
@@ -143,6 +144,60 @@ export default [
     limit: '2.5 kB',
   },
   {
+    name: 'und-dialog (excl. runtime)',
+    path: 'dist/dialog.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '4.5 kB',
+  },
+  {
+    name: 'und-drawer (incl. und-dialog) (excl. runtime)',
+    path: 'dist/drawer.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '5 kB',
+  },
+  {
+    name: 'und-popover (excl. runtime)',
+    path: 'dist/popover.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '3 kB',
+  },
+  {
+    name: 'und-tooltip (excl. runtime)',
+    path: 'dist/tooltip.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '3 kB',
+  },
+  {
+    name: 'und-menu (incl. item, group, separator) (excl. runtime)',
+    path: 'dist/menu.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '5.5 kB',
+  },
+  {
+    name: 'und-toast (incl. und-toaster) (excl. runtime)',
+    path: 'dist/toast.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '5.5 kB',
+  },
+  {
     name: 'und-form-field + error summary (excl. runtime)',
     path: 'dist/form-field.js',
     import: '*',
@@ -212,7 +267,7 @@ export default [
     ignore: lazy,
     gzip: true,
     // Grows with every component; Phase B (button family + 9 primitives) lands at ~17.7 kB,
-    // Phase C (7 form controls with their light-DOM CSS) at ~28.3 kB.
-    limit: '29 kB',
+    // Phase D overlays near 32 kB, Phase C forms (with their light-DOM CSS) at ~41.3 kB.
+    limit: '42 kB',
   },
 ];

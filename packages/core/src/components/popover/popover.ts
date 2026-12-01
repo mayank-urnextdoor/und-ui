@@ -1,0 +1,298 @@
+import { html, type PropertyValues, type TemplateResult } from 'lit';
+import { UndElement, warnOnce } from '../../base/UndElement.js';
+import { DismissableLayerController } from '../../controllers/dismissable-layer.js';
+import { LocaleDirController } from '../../controllers/locale-dir.js';
+import { PositionerController } from '../../controllers/positioner.js';
+import { containsComposed, deepActiveElement, isServer } from '../../utils/ssr-safe.js';
+import {
+  animationsSettled,
+  ariaTargetOf,
+  byIdInScope,
+  commandOf,
+  defaultRole,
+  syncLabel,
+} from '../../internal/overlay.js';
+import { popoverStyles } from './popover.styles.js';
+
+/** Side, plus an optional `-start`/`-end` alignment (logical in RTL). */
+export type PopoverPlacement =
+  | 'top'
+  | 'top-start'
+  | 'top-end'
+  | 'bottom'
+  | 'bottom-start'
+  | 'bottom-end'
+  | 'left'
+  | 'left-start'
+  | 'left-end'
+  | 'right'
+  | 'right-start'
+  | 'right-end';
+export type PopoverMode = 'auto' | 'manual';
+
+type ToggleEventLike = Event & { newState?: string; source?: Element | null };
+
+/**
+ * A non-modal floating panel anchored to a trigger, built on the Popover API:
+ * the host itself is the popover, so it renders in the top layer, and native
+ * invokers work with no script:
+ * `<button popovertarget="p">` or `<button commandfor="p" command="toggle-popover">`.
+ * The `for` attribute links any button (including `und-button`) as the
+ * trigger instead. Placement uses CSS anchor positioning where supported, with
+ * a lazily loaded Floating UI fallback.
+ *
+ * In `auto` mode the browser closes it on Escape and outside clicks, and opening
+ * another auto popover closes it (unless nested). It is exposed as a non-modal
+ * `dialog`; give it a name with `label`.
+ *
+ * @summary A floating panel anchored to a trigger.
+ * @tag und-popover
+ *
+ * @slot - The popover content.
+ *
+ * @cssprop [--und-popover-max-width] - Maximum inline size.
+ * @cssprop [--und-popover-radius] - Corner radius.
+ *
+ * @cssstate open - The popover is open.
+ *
+ * @fires {CustomEvent<{ open: boolean; reason: string }>} und-open-change - The popover is about to open or close. Cancelable only when opening.
+ * @fires {CustomEvent<undefined>} und-after-open - The popover opened and its entry animation finished.
+ * @fires {CustomEvent<undefined>} und-after-close - The popover closed and its exit animation finished.
+ */
+export class UndPopover extends UndElement {
+  static override tagName = 'und-popover';
+  static override styles = popoverStyles;
+
+  static override properties = {
+    open: { type: Boolean, reflect: true },
+    placement: { reflect: true },
+    offset: { type: Number },
+    htmlFor: { attribute: 'for' },
+    mode: { reflect: true },
+    label: {},
+  };
+
+  /**
+   * Whether the popover is open. Mirrors the native popover state.
+   * @attr open
+   */
+  declare open: boolean;
+
+  /**
+   * Preferred side and alignment relative to the trigger. It flips when there
+   * is not enough room. `-start`/`-end` follow the text direction.
+   * @attr placement
+   */
+  declare placement: PopoverPlacement;
+
+  /**
+   * Gap between the trigger and the popover, in pixels.
+   * @attr offset
+   */
+  declare offset: number;
+
+  /**
+   * Id of the trigger in the same tree. The trigger becomes a native popover
+   * invoker (it toggles the popover and exposes `aria-expanded`). Without it,
+   * the first `[popovertarget]` or `[commandfor]` pointing at the popover is used.
+   * @attr for
+   */
+  declare htmlFor: string | undefined;
+
+  /**
+   * `auto` (default): light dismiss (Escape, outside click) and one auto
+   * popover open at a time. `manual`: only explicit actions open and close it.
+   * @attr mode
+   */
+  declare mode: PopoverMode;
+
+  /**
+   * Accessible name of the popover (it is exposed as a non-modal dialog).
+   * @attr label
+   */
+  declare label: string | undefined;
+
+  #locale = new LocaleDirController(this);
+  #trigger: Element | null = null;
+  #invoker: Element | null = null;
+
+  #programmatic = false;
+
+  // Getters keep placement and offset live: the positioner reads them on start.
+  #positioner = ((host: UndPopover) =>
+    new PositionerController(host, {
+      getAnchor: () => host.#anchor(),
+      getFloating: () => host,
+      getDirection: () => host.#locale.dir,
+      get placement() {
+        return host.placement;
+      },
+      get offset() {
+        return host.offset;
+      },
+    }))(this);
+
+  #layer = new DismissableLayerController(this, {
+    onDismiss: () => this.#dismiss(),
+    // The browser's light dismiss handles outside clicks for auto popovers.
+    dismissOnOutsidePointer: false,
+  });
+
+  constructor() {
+    super();
+    this.open = false;
+    this.placement = 'bottom';
+    this.offset = 8;
+    this.mode = 'auto';
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    if (isServer) return;
+    defaultRole(this, 'dialog');
+    this.addEventListener('beforetoggle', this.#onBeforeToggle);
+    this.addEventListener('toggle', this.#onToggle);
+    this.addEventListener('command', this.#onCommand);
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.removeEventListener('beforetoggle', this.#onBeforeToggle);
+    this.removeEventListener('toggle', this.#onToggle);
+    this.removeEventListener('command', this.#onCommand);
+    this.#unlinkTrigger();
+  }
+
+  /** Opens the popover. */
+  show(): void {
+    this.open = true;
+  }
+
+  /** Closes the popover. */
+  hide(): void {
+    this.open = false;
+  }
+
+  /** Toggles the popover. */
+  toggle(): void {
+    this.open = !this.open;
+  }
+
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('mode') && !isServer) this.popover = this.mode === 'manual' ? 'manual' : 'auto';
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    if (changed.has('htmlFor')) this.#linkTrigger();
+    if (changed.has('label')) syncLabel(this, this.label, changed.get('label'));
+    if (changed.has('placement') && this.open) void this.#positioner.start();
+    if (changed.has('open')) {
+      const showing = this.matches(':popover-open');
+      this.#programmatic = true;
+      try {
+        if (this.open && !showing) this.showPopover();
+        else if (!this.open && showing) this.hidePopover();
+      } catch {
+        // Not connected yet (or the document is not active): stay closed.
+        this.open = this.matches(':popover-open');
+      } finally {
+        this.#programmatic = false;
+      }
+    }
+  }
+
+  protected override firstUpdated(): void {
+    const named =
+      this.label || this.hasAttribute('aria-label') || this.hasAttribute('aria-labelledby');
+    if (!named) {
+      warnOnce('popover-label', '<und-popover> needs a `label` (it is exposed as a dialog).');
+    }
+  }
+
+  #linkTrigger(): void {
+    this.#unlinkTrigger();
+    const trigger = byIdInScope(this, this.htmlFor);
+    if (!trigger) return;
+    this.#trigger = trigger;
+    const control = ariaTargetOf(trigger) as Partial<HTMLButtonElement>;
+    if ('popoverTargetElement' in control) control.popoverTargetElement = this;
+  }
+
+  #unlinkTrigger(): void {
+    if (!this.#trigger) return;
+    const control = ariaTargetOf(this.#trigger) as Partial<HTMLButtonElement>;
+    if (control.popoverTargetElement === this) control.popoverTargetElement = null;
+    this.#trigger = null;
+  }
+
+  /** The element the popover is anchored to. */
+  #anchor(): Element | null {
+    if (this.#trigger) return this.#trigger;
+    if (this.#invoker) return this.#invoker;
+    if (!this.id) return null;
+    const root = this.getRootNode() as Document | ShadowRoot;
+    const selector = `[popovertarget="${CSS.escape(this.id)}"], [commandfor="${CSS.escape(this.id)}"]`;
+    return root.querySelector(selector);
+  }
+
+  #dismiss(): void {
+    const focusInside = containsComposed(this, deepActiveElement());
+    // A user dismissal: hide natively so `und-open-change` fires.
+    if (this.matches(':popover-open')) this.hidePopover();
+    const anchor = this.#anchor();
+    if (focusInside && anchor instanceof HTMLElement) anchor.focus();
+  }
+
+  #onCommand = (event: Event): void => {
+    // Native toggle-popover/show-popover/hide-popover already act on the host.
+    const command = commandOf(event);
+    if (command === '--und-open') this.open = true;
+    else if (command === '--und-close') this.open = false;
+    else if (command === '--und-toggle') this.open = !this.open;
+  };
+
+  #onBeforeToggle = (event: Event): void => {
+    const { newState, source } = event as ToggleEventLike;
+    const opening = newState === 'open';
+    if (opening && source) this.#invoker = source;
+    if (this.#programmatic) return;
+    const allowed = this.emit(
+      'und-open-change',
+      { open: opening, reason: opening ? 'toggle' : 'dismiss' },
+      { cancelable: opening },
+    );
+    if (!allowed && opening) event.preventDefault();
+  };
+
+  #onToggle = (event: Event): void => {
+    const open = (event as ToggleEventLike).newState === 'open';
+    // A stale toggle event (the state changed again since) is ignored.
+    if (open !== this.matches(':popover-open')) return;
+    this.open = open;
+    this.setCustomState('open', open);
+    if (open) {
+      void this.#positioner.start();
+      if (this.mode !== 'manual') this.#layer.activate();
+      void animationsSettled(this).then(() => {
+        if (this.open) this.emit('und-after-open');
+      });
+    } else {
+      this.#positioner.stop();
+      this.#layer.deactivate();
+      this.#invoker = null;
+      void animationsSettled(this).then(() => {
+        if (!this.open) this.emit('und-after-close');
+      });
+    }
+  };
+
+  protected override render(): TemplateResult {
+    return html`<slot></slot>`;
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'und-popover': UndPopover;
+  }
+}

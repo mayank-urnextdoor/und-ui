@@ -8,7 +8,7 @@ summary: An icon-only button with a required accessible label.
 status:
   web: experimental
   css: experimental
-  flutter: planned
+  flutter: experimental
   swiftui: planned
   compose: planned
   react-native: planned

@@ -1,0 +1,403 @@
+import { html, nothing, type CSSResultGroup, type PropertyValues, type TemplateResult } from 'lit';
+import { UndElement } from '../../base/UndElement.js';
+import { DismissableLayerController } from '../../controllers/dismissable-layer.js';
+import { getTabbables } from '../../controllers/focus-scope.js';
+import { containsComposed, deepActiveElement, isServer } from '../../utils/ssr-safe.js';
+import { animationsSettled, commandOf, defaultTrue, lockScroll } from '../../internal/overlay.js';
+import { dialogStyles } from './dialog.styles.js';
+
+export type DialogVariant = 'default' | 'alert';
+export type DialogSize = 'sm' | 'md' | 'lg' | 'full';
+export type DialogClosedBy = 'any' | 'closerequest' | 'none';
+export type DialogChangeReason =
+  'escape' | 'backdrop' | 'outside' | 'close-button' | 'command' | 'form';
+
+export interface DialogOpenChangeDetail {
+  open: boolean;
+  reason: DialogChangeReason;
+}
+
+const OPEN_COMMANDS = new Set(['--und-open', 'show-modal']);
+const CLOSE_COMMANDS = new Set(['--und-close', 'close', 'request-close']);
+
+/**
+ * A dialog built on the native `<dialog>` element: `showModal()` puts it in the
+ * top layer, makes the rest of the page inert and traps focus natively.
+ * `variant="alert"` exposes `role="alertdialog"` for confirmations.
+ *
+ * Open it with the `open` property, `show()`, or declaratively from any button:
+ * `<button commandfor="my-dialog" command="--und-open">`. Invoker commands are
+ * polyfilled automatically where unsupported.
+ *
+ * @summary A modal or non-modal dialog window.
+ * @tag und-dialog
+ *
+ * @slot - The dialog body.
+ * @slot label - The title (overrides the `label` attribute).
+ * @slot description - A short description, announced with the title.
+ * @slot footer - Actions, aligned to the inline end.
+ *
+ * @csspart dialog - The native `<dialog>` element (the panel).
+ * @csspart header - Wraps the title and the close button.
+ * @csspart title - The title heading.
+ * @csspart description - Wraps the description slot.
+ * @csspart body - The scrollable body.
+ * @csspart footer - Wraps the footer slot.
+ * @csspart close-button - The close button.
+ *
+ * @cssprop [--und-dialog-width] - Preferred inline size (overrides `size`).
+ * @cssprop [--und-dialog-radius] - Corner radius.
+ *
+ * @cssstate open - The dialog is open.
+ *
+ * @fires {CustomEvent<{ open: boolean; reason: string }>} und-open-change - The user asked to open or close the dialog (Escape, backdrop, close button, invoker command, `method="dialog"` form). Cancelable: call `preventDefault()` to keep the current state.
+ * @fires {CustomEvent<undefined>} und-after-open - The dialog opened and its entry animation finished.
+ * @fires {CustomEvent<undefined>} und-after-close - The dialog closed and its exit animation finished.
+ */
+export class UndDialog extends UndElement {
+  static override tagName = 'und-dialog';
+  static override styles: CSSResultGroup = dialogStyles;
+
+  static override properties = {
+    open: { type: Boolean, reflect: true },
+    modal: { converter: defaultTrue },
+    variant: { reflect: true },
+    size: { reflect: true },
+    closedBy: { attribute: 'closedby' },
+    label: {},
+    initialFocus: { attribute: 'initial-focus' },
+    closeLabel: { attribute: 'close-label' },
+    noCloseButton: { type: Boolean, attribute: 'no-close-button' },
+  };
+
+  /**
+   * Whether the dialog is open. Setting it opens or closes the dialog without
+   * firing `und-open-change`.
+   * @attr open
+   */
+  declare open: boolean;
+
+  /**
+   * Modal (default): the page behind is inert and scrolling is locked. Set
+   * `modal="false"` for a non-modal dialog that leaves the page usable.
+   * @attr modal
+   */
+  declare modal: boolean;
+
+  /**
+   * `alert` renders an alert dialog (`role="alertdialog"`) for confirmations:
+   * no close button, and the backdrop does not dismiss it.
+   * @attr variant
+   */
+  declare variant: DialogVariant;
+
+  /**
+   * Preferred width.
+   * @attr size
+   */
+  declare size: DialogSize;
+
+  /**
+   * Which user actions close the dialog, as on the native attribute: `any`
+   * (Escape, backdrop click or outside click), `closerequest` (Escape only) or
+   * `none`. Defaults to `any`, or `closerequest` for `variant="alert"`.
+   * @attr closedby
+   */
+  declare closedBy: DialogClosedBy | undefined;
+
+  /**
+   * The title, rendered as the heading that names the dialog. Use the `label`
+   * slot for rich content.
+   * @attr label
+   */
+  declare label: string | undefined;
+
+  /**
+   * CSS selector (inside the dialog content) of the element to focus on open.
+   * Defaults to an `[autofocus]` element, then the first focusable element.
+   * @attr initial-focus
+   */
+  declare initialFocus: string | undefined;
+
+  /**
+   * Accessible name of the close button.
+   * @attr close-label
+   */
+  declare closeLabel: string;
+
+  /**
+   * Hides the close button. Make sure another way to close remains.
+   * @attr no-close-button
+   */
+  declare noCloseButton: boolean;
+
+  /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
+  returnValue = '';
+
+  #layer: DismissableLayerController;
+
+  #previousFocus: HTMLElement | null = null;
+  /** The button that opened the dialog through an invoker command. */
+  #invoker: HTMLElement | null = null;
+  #unlockScroll: (() => void) | undefined;
+  #pointerDownOnBackdrop = false;
+  #hasDescription = false;
+  #hasFooter = false;
+
+  constructor() {
+    super();
+    // eslint-disable-next-line @typescript-eslint/no-this-alias -- read lazily by the getter below
+    const host = this;
+    this.#layer = new DismissableLayerController(this, {
+      onDismiss: (reason) => {
+        if (reason === 'escape') {
+          if (this.#closedBy !== 'none') this.#requestOpen(false, 'escape');
+        } else if (this.#closedBy === 'any') {
+          this.#requestOpen(false, 'outside');
+        }
+      },
+      // Modal dialogs make the page inert; their backdrop click is handled below.
+      get dismissOnOutsidePointer() {
+        return !host.modal;
+      },
+    });
+    this.open = false;
+    this.modal = true;
+    this.variant = 'default';
+    this.size = 'md';
+    this.closeLabel = 'Close';
+    this.noCloseButton = false;
+  }
+
+  get #closedBy(): DialogClosedBy {
+    return this.closedBy ?? (this.variant === 'alert' ? 'closerequest' : 'any');
+  }
+
+  /** The native `<dialog>` in the shadow root. */
+  protected get dialog(): HTMLDialogElement | null {
+    return this.renderRoot.querySelector('dialog');
+  }
+
+  /** Opens the dialog (no `und-open-change`). */
+  show(): void {
+    this.open = true;
+  }
+
+  /** Closes the dialog, optionally setting `returnValue` (no `und-open-change`). */
+  close(returnValue?: string): void {
+    if (returnValue !== undefined) this.returnValue = returnValue;
+    this.open = false;
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    if (isServer) return;
+    this.addEventListener('command', this.#onCommand);
+    this.addEventListener('submit', this.#onSubmit);
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.removeEventListener('command', this.#onCommand);
+    this.removeEventListener('submit', this.#onSubmit);
+    this.#unlockScroll?.();
+    this.#unlockScroll = undefined;
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    if (changed.has('open')) void this.#syncOpen();
+  }
+
+  /** Asks to change the open state on behalf of the user. */
+  #requestOpen(open: boolean, reason: DialogChangeReason): void {
+    if (open === this.open) return;
+    const allowed = this.emit<DialogOpenChangeDetail>(
+      'und-open-change',
+      { open, reason },
+      { cancelable: true },
+    );
+    if (allowed) this.open = open;
+  }
+
+  async #syncOpen(): Promise<void> {
+    const dialog = this.dialog;
+    if (!dialog) return;
+    if (this.open && !dialog.open) {
+      // Safari does not focus buttons on click: fall back to the invoker.
+      const active = deepActiveElement();
+      this.#previousFocus =
+        active instanceof HTMLElement && active !== document.body ? active : this.#invoker;
+      this.#invoker = null;
+      if (this.modal && dialog.isConnected) {
+        dialog.showModal();
+        this.#unlockScroll ??= lockScroll();
+      } else {
+        dialog.show();
+      }
+      this.#layer.activate();
+      this.setCustomState('open', true);
+      this.#focusInitial(dialog);
+      await animationsSettled(dialog);
+      if (this.open) this.emit('und-after-open');
+    } else if (!this.open && dialog.open) {
+      dialog.close(this.returnValue);
+      this.#afterClose();
+      await animationsSettled(dialog);
+      if (!this.open) this.emit('und-after-close');
+    }
+  }
+
+  #afterClose(): void {
+    this.#layer.deactivate();
+    this.#unlockScroll?.();
+    this.#unlockScroll = undefined;
+    this.setCustomState('open', false);
+    const previous = this.#previousFocus;
+    this.#previousFocus = null;
+    const active = deepActiveElement();
+    const lost = !active || active === document.body || containsComposed(this, active);
+    if (previous?.isConnected && lost) previous.focus();
+  }
+
+  #focusInitial(dialog: HTMLDialogElement): void {
+    const selector = this.initialFocus;
+    let target =
+      (selector ? this.querySelector<HTMLElement>(selector) : null) ??
+      this.querySelector<HTMLElement>('[autofocus]');
+    if (!target) {
+      const close = this.renderRoot.querySelector('.close');
+      const tabbables = getTabbables(dialog);
+      target = tabbables.find((el) => el !== close) ?? tabbables[0] ?? null;
+    }
+    (target ?? this.renderRoot.querySelector<HTMLElement>('#title'))?.focus();
+  }
+
+  #onCommand = (event: Event): void => {
+    const command = commandOf(event);
+    const source = (event as Event & { source?: Element | null }).source;
+    const opening = OPEN_COMMANDS.has(command) || (command === '--und-toggle' && !this.open);
+    if (opening && source instanceof HTMLElement) this.#invoker = source;
+    if (OPEN_COMMANDS.has(command)) this.#requestOpen(true, 'command');
+    else if (CLOSE_COMMANDS.has(command)) this.#requestOpen(false, 'command');
+    else if (command === '--und-toggle') this.#requestOpen(!this.open, 'command');
+  };
+
+  /** `<form method="dialog">` only reaches a light-DOM `<dialog>` ancestor; emulate it. */
+  #onSubmit = (event: SubmitEvent): void => {
+    const form = event.target;
+    if (event.defaultPrevented) return;
+    if (!(form instanceof HTMLFormElement) || form.method !== 'dialog') return;
+    if (form.closest(this.localName) !== this) return;
+    event.preventDefault();
+    const submitter = event.submitter as HTMLButtonElement | null;
+    const previous = this.returnValue;
+    this.returnValue = submitter?.value ?? '';
+    this.#requestOpen(false, 'form');
+    if (this.open) this.returnValue = previous;
+  };
+
+  #onCancel = (event: Event): void => {
+    // Escape is handled by the dismissable layer (which also suppresses this
+    // event). Other close requests, such as the Android back gesture, land here.
+    event.preventDefault();
+    if (this.#layer.isTopLayer && this.#closedBy !== 'none') this.#requestOpen(false, 'escape');
+  };
+
+  #onClose = (): void => {
+    // Closed by something other than this component (for example a light-DOM
+    // `<form method="dialog">` inside a slotted native dialog): sync state.
+    // The event is dispatched asynchronously: after a quick reopen, a stale
+    // close event must not close the dialog again.
+    if (this.open && !this.dialog?.open) {
+      this.open = false;
+      this.#afterClose();
+    }
+  };
+
+  #isOnBackdrop(event: MouseEvent): boolean {
+    const dialog = this.dialog;
+    if (!dialog || event.target !== dialog) return false;
+    const rect = dialog.getBoundingClientRect();
+    return (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    );
+  }
+
+  #onPointerDown = (event: PointerEvent): void => {
+    this.#pointerDownOnBackdrop = this.#isOnBackdrop(event);
+  };
+
+  #onClick = (event: MouseEvent): void => {
+    const onBackdrop = this.#pointerDownOnBackdrop && this.#isOnBackdrop(event);
+    this.#pointerDownOnBackdrop = false;
+    if (onBackdrop && this.modal && this.#closedBy === 'any') this.#requestOpen(false, 'backdrop');
+  };
+
+  #onSlotChange = (event: Event): void => {
+    const slot = event.target as HTMLSlotElement;
+    const filled = slot
+      .assignedNodes({ flatten: true })
+      .some((node) => node.nodeType === Node.ELEMENT_NODE || node.textContent?.trim());
+    if (slot.name === 'description') this.#hasDescription = filled;
+    else if (slot.name === 'footer') this.#hasFooter = filled;
+    this.requestUpdate();
+  };
+
+  /** The close button; `variant="alert"` and `no-close-button` omit it. */
+  protected renderCloseButton(): TemplateResult | typeof nothing {
+    if (this.noCloseButton || this.variant === 'alert') return nothing;
+    return html`<button
+      type="button"
+      part="close-button"
+      class="close"
+      aria-label=${this.closeLabel}
+      @click=${() => this.#requestOpen(false, 'close-button')}
+    >
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path
+          d="M5 5l10 10M15 5L5 15"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>`;
+  }
+
+  protected override render(): TemplateResult {
+    return html`<dialog
+      part="dialog"
+      class="dialog"
+      role=${this.variant === 'alert' ? 'alertdialog' : nothing}
+      aria-labelledby="title"
+      aria-describedby=${this.#hasDescription ? 'description' : nothing}
+      @cancel=${this.#onCancel}
+      @close=${this.#onClose}
+      @pointerdown=${this.#onPointerDown}
+      @click=${this.#onClick}
+    >
+      <div part="header" class="header">
+        <h2 id="title" part="title" class="title" tabindex="-1">
+          <slot name="label">${this.label}</slot>
+        </h2>
+        ${this.renderCloseButton()}
+      </div>
+      <div id="description" part="description" class="description" ?hidden=${!this.#hasDescription}>
+        <slot name="description" @slotchange=${this.#onSlotChange}></slot>
+      </div>
+      <div part="body" class="body"><slot></slot></div>
+      <div part="footer" class="footer" ?hidden=${!this.#hasFooter}>
+        <slot name="footer" @slotchange=${this.#onSlotChange}></slot>
+      </div>
+    </dialog>`;
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'und-dialog': UndDialog;
+  }
+}

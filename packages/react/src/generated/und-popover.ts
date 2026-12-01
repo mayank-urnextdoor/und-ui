@@ -1,0 +1,41 @@
+'use client';
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
+import '@und-ui/core/popover.js';
+import type { UndPopover as UndPopoverElement } from '@und-ui/core';
+
+export interface UndPopoverProps
+  extends Omit<HTMLAttributes<UndPopoverElement>, 'open' | 'placement' | 'offset' | 'htmlFor' | 'mode' | 'label' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  /** Whether the popover is open. Mirrors the native popover state. */
+  open?: UndPopoverElement['open'];
+  /** Preferred side and alignment relative to the trigger. It flips when there is not enough room. `-start`/`-end` follow the text direction. */
+  placement?: UndPopoverElement['placement'];
+  /** Gap between the trigger and the popover, in pixels. */
+  offset?: UndPopoverElement['offset'];
+  /** Id of the trigger in the same tree. The trigger becomes a native popover invoker (it toggles the popover and exposes `aria-expanded`). Without it, the first `[popovertarget]` or `[commandfor]` pointing at the popover is used. */
+  htmlFor?: UndPopoverElement['htmlFor'];
+  /** `auto` (default): light dismiss (Escape, outside click) and one auto popover open at a time. `manual`: only explicit actions open and close it. */
+  mode?: UndPopoverElement['mode'];
+  /** Accessible name of the popover (it is exposed as a non-modal dialog). */
+  label?: UndPopoverElement['label'];
+  /** The popover is about to open or close. Cancelable only when opening. */
+  onUndOpenChange?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+  /** The popover opened and its entry animation finished. */
+  onUndAfterOpen?: (event: CustomEvent<undefined>) => void;
+  /** The popover closed and its exit animation finished. */
+  onUndAfterClose?: (event: CustomEvent<undefined>) => void;
+  ref?: Ref<UndPopoverElement>;
+}
+
+/** A floating panel anchored to a trigger. */
+export function UndPopover(props: UndPopoverProps): ReactElement {
+  const { onUndOpenChange, onUndAfterOpen, onUndAfterClose, ...rest } = props;
+  return createElement('und-popover', {
+    ...rest,
+    'onund-open-change': onUndOpenChange,
+    'onund-after-open': onUndAfterOpen,
+    'onund-after-close': onUndAfterClose,
+  });
+}

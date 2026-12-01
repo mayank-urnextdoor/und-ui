@@ -26,6 +26,16 @@
     padding-inline: 1.25rem;
   }
 
+  /* Overlays stay hidden until they upgrade; a menu keeps only its trigger. */
+  und-dialog:not(:defined),
+  und-drawer:not(:defined),
+  und-popover:not(:defined),
+  und-tooltip:not(:defined),
+  und-toaster:not(:defined),
+  und-menu:not(:defined) > :not([slot='trigger']) {
+    display: none;
+  }
+
   und-visually-hidden:not(:defined) {
     position: absolute;
     inline-size: 1px;
