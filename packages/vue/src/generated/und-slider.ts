@@ -28,9 +28,9 @@ export const UndSlider = defineComponent({
     /** Accessible name suffix of the end thumb in range mode. */
     endLabel: { type: String as PropType<UndSliderElement['endLabel']>, default: undefined },
     /** `Intl.NumberFormat` options for `aria-valuetext`, in the element's language, for example `{ style: 'currency', currency: 'INR' }` gives "₹1,50,000" in `en-IN`. */
-    formatOptions: { type: null as PropType<UndSliderElement['formatOptions']>, default: undefined },
+    formatOptions: { type: null as unknown as PropType<UndSliderElement['formatOptions']>, default: undefined },
     /** Custom `aria-valuetext` formatter; wins over `formatOptions`. */
-    valueText: { type: null as PropType<UndSliderElement['valueText']>, default: undefined },
+    valueText: { type: null as unknown as PropType<UndSliderElement['valueText']>, default: undefined },
     /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
     label: { type: String as PropType<UndSliderElement['label']>, default: undefined },
     /** Help text under the label, referenced by `aria-describedby`. */
@@ -46,7 +46,7 @@ export const UndSlider = defineComponent({
     /** Name submitted with the form data. */
     name: { type: String as PropType<UndSliderElement['name']>, default: undefined },
     /** `v-model` value, bound to `value`. */
-    modelValue: { type: null as PropType<UndSliderElement['value']>, default: undefined },
+    modelValue: { type: Number as PropType<UndSliderElement['value']>, default: undefined },
   },
   emits: {
     'input': (_event: InputEvent) => true,

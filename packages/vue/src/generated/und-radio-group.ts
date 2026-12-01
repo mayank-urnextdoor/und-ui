@@ -28,7 +28,7 @@ export const UndRadioGroup = defineComponent({
     /** Layout of the options. Arrow keys work in both directions either way. */
     orientation: { type: String as PropType<UndRadioGroupElement['orientation']>, default: undefined },
     /** `v-model` value, bound to `value`. */
-    modelValue: { type: null as PropType<UndRadioGroupElement['value']>, default: undefined },
+    modelValue: { type: String as PropType<UndRadioGroupElement['value']>, default: undefined },
   },
   emits: {
     'input': (_event: InputEvent) => true,

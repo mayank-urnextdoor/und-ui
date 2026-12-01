@@ -44,7 +44,7 @@ export const UndTextarea = defineComponent({
     /** Name submitted with the form data. */
     name: { type: String as PropType<UndTextareaElement['name']>, default: undefined },
     /** `v-model` value, bound to `value`. */
-    modelValue: { type: null as PropType<UndTextareaElement['value']>, default: undefined },
+    modelValue: { type: String as PropType<UndTextareaElement['value']>, default: undefined },
   },
   emits: {
     'input': (_event: InputEvent) => true,

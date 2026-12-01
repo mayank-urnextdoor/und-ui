@@ -12,7 +12,7 @@ export const UndSwitch = defineComponent({
     /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
     checked: { type: Boolean as PropType<UndSwitchElement['checked']>, default: undefined },
     /** Checked state restored on form reset (defaults to the initial `checked`). */
-    defaultChecked: { type: null as PropType<UndSwitchElement['defaultChecked']>, default: undefined },
+    defaultChecked: { type: Boolean as PropType<UndSwitchElement['defaultChecked']>, default: undefined },
     /** Value submitted with `name` when checked. */
     value: { type: String as PropType<UndSwitchElement['value']>, default: undefined },
     /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */

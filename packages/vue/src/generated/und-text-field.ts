@@ -54,7 +54,7 @@ export const UndTextField = defineComponent({
     /** Name submitted with the form data. */
     name: { type: String as PropType<UndTextFieldElement['name']>, default: undefined },
     /** `v-model` value, bound to `value`. */
-    modelValue: { type: null as PropType<UndTextFieldElement['value']>, default: undefined },
+    modelValue: { type: String as PropType<UndTextFieldElement['value']>, default: undefined },
   },
   emits: {
     'input': (_event: InputEvent) => true,

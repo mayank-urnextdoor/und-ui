@@ -84,7 +84,7 @@ ${components.map((c) => `export * from './${c.tagName}.js';`).join('\n')}
 
 /** @param {string} type */
 function vueRuntimeType(type) {
-  if (type === 'boolean') return 'Boolean';
+  if (type === 'boolean' || type === 'boolean | undefined') return 'Boolean';
   if (type === 'number' || type === 'number | undefined') return 'Number';
   const parts = type.split('|').map((part) => part.trim());
   if (parts.every((part) => part === 'string' || part === 'undefined' || /^'.*'$/.test(part))) {
@@ -92,6 +92,17 @@ function vueRuntimeType(type) {
   }
   return 'null';
 }
+
+/**
+ * Vue runtime prop type with its TypeScript type; `null` (any) needs a cast
+ * through `unknown` for object and function types.
+ * @param {string} type
+ * @param {string} tsType
+ */
+const vuePropType = (type, tsType) => {
+  const runtime = vueRuntimeType(type);
+  return `${runtime}${runtime === 'null' ? ' as unknown' : ''} as PropType<${tsType}>`;
+};
 
 /** @param {Component[]} components */
 export function vue(components) {
@@ -101,7 +112,7 @@ export function vue(components) {
     const props = c.props
       .map(
         (p) =>
-          `${doc(p.description, '    ')}    ${p.name}: { type: ${vueRuntimeType(p.type)} as PropType<${propType(c, p)}>, default: undefined },\n`,
+          `${doc(p.description, '    ')}    ${p.name}: { type: ${vuePropType(p.type, propType(c, p))}, default: undefined },\n`,
       )
       .join('');
     const emits = c.events.map((e) => `    '${e.name}': (_event: ${e.type}) => true,\n`).join('');
@@ -129,7 +140,7 @@ ${
         : '';
     const modelProp = model
       ? `    /** \`v-model\` value, bound to \`${model.prop}\`. */
-    modelValue: { type: ${model.isBoolean ? 'Boolean' : 'null'} as PropType<${elementAlias(c)}['${model.prop}']>, default: undefined },
+    modelValue: { type: ${vuePropType(c.props.find((p) => p.name === model.prop)?.type ?? 'unknown', `${elementAlias(c)}['${model.prop}']`)}, default: undefined },
 `
       : '';
     const modelEmit = model
