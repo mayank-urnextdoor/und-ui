@@ -137,13 +137,24 @@
 
   @media (forced-colors: active) {
     .und-tabs__tab {
+      --_indicator: Canvas;
+
       color: ButtonText;
     }
 
+    /* Selected is not colour alone: a double-width indicator. */
     .und-tabs__tab[aria-selected='true'] {
       --_indicator: Highlight;
 
       color: ButtonText;
+    }
+
+    .und-tabs:not(.und-tabs--vertical) .und-tabs__tab[aria-selected='true'] {
+      border-block-end-width: calc(var(--und-tabs-indicator-width, 2px) * 2);
+    }
+
+    .und-tabs--vertical .und-tabs__tab[aria-selected='true'] {
+      border-inline-end-width: calc(var(--und-tabs-indicator-width, 2px) * 2);
     }
 
     .und-tabs__tab:focus-visible,
