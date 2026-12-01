@@ -38,7 +38,7 @@ Out of scope: vulnerabilities in applications that use UND UI, unless caused by 
 - No `style` attributes: components set dynamic values (progress width, slider fill, positions) through the CSSOM (`element.style.setProperty`), which `style-src` does not restrict. Component styles use constructable stylesheets (`adoptedStyleSheets`).
 - URLs are checked against an allowlist before they reach an `href` or `src`. Links accept `http:`, `https:`, `mailto:`, `tel:`, relative URLs and fragments; `und-avatar` images accept `http:`, `https:`, `blob:`, `data:image/...` and relative URLs. Other schemes need an explicit opt-in with `setAllowedUrlSchemes()` (exported from `@und-ui/core/runtime.js`); `javascript:` and `vbscript:` can never be allowed.
 - Links with any `target` other than `_self`, `_parent` or `_top` (compared case-insensitively) get `rel="noopener noreferrer"`.
-- Supply chain: minimal runtime dependencies (Lit, plus Floating UI loaded lazily only where CSS anchor positioning is missing), GitHub Actions pinned to commit SHAs with read-only default permissions, Dependabot with a 7-day cooldown for npm, GitHub Actions, Gradle, pub and Swift, and hash-pinned Python tooling. Provenance, signed tags and SBOMs are planned for releases.
+- Supply chain: minimal runtime dependencies (Lit, plus Floating UI loaded lazily only where CSS anchor positioning is missing), GitHub Actions pinned to commit SHAs with read-only default permissions, Dependabot with a 7-day cooldown for npm, GitHub Actions, Gradle, pub, Swift and pip, hash-pinned Python tooling and a checksum-pinned Gradle wrapper in every Gradle project. Provenance, signed tags and SBOMs are planned for releases.
 
 ### Content Security Policy and Trusted Types
 
