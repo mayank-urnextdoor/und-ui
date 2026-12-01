@@ -1,0 +1,215 @@
+name: release-native
+
+# Publishes the native packages when their release tag is pushed. Each platform has its own tag,
+# so platforms version independently (docs/install-native.md, "Version tags"):
+#
+#   flutter-v<version>         und_ui to pub.dev (OIDC, no stored secret)  needs vars.PUB_PUBLISH == 'true'
+#   android-v<version>         und-ui-compose and und-ui-tokens to Maven Central   needs vars.MAVEN_CENTRAL_PUBLISH == 'true'
+#   <version> (plain semver)   SwiftPM release: verified here, nothing to upload (SwiftPM reads git tags)
+#
+# JitPack needs no job: it builds a tag the first time someone requests it (jitpack.yml).
+# Registries reject a version that already exists, so re-running a job cannot overwrite a release.
+on:
+  push:
+    tags:
+      - 'flutter-v[0-9]+.[0-9]+.[0-9]+*'
+      - 'android-v[0-9]+.[0-9]+.[0-9]+*'
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions: {}
+
+concurrency:
+  group: release-native-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # ---------------------------------------------------------------- Flutter (pub.dev)
+  flutter-check:
+    name: Flutter tag matches pubspec version
+    if: startsWith(github.ref_name, 'flutter-v') && vars.PUB_PUBLISH == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare tag and pubspec.yaml version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(awk '$1 == "version:" {print $2}' native/flutter/pubspec.yaml)
+          if [ "flutter-v$version" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match native/flutter/pubspec.yaml version $version"
+            exit 1
+          fi
+
+  # pub.dev automated publishing: pub.dev checks the OIDC token (repository, tag pattern
+  # flutter-v{{version}}, and the pub.dev environment if required on its Admin tab).
+  pub-dev:
+    name: Publish und_ui to pub.dev
+    needs: flutter-check
+    if: startsWith(github.ref_name, 'flutter-v') && vars.PUB_PUBLISH == 'true'
+    permissions:
+      id-token: write # OIDC token for pub.dev; the reusable workflow's jobs ask for nothing else
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+    with:
+      working-directory: native/flutter
+      environment: pub.dev
+      use-flutter: true
+
+  # ---------------------------------------------------------------- Android (Maven Central)
+  maven-central:
+    name: Publish und-ui-compose and und-ui-tokens to Maven Central
+    if: startsWith(github.ref_name, 'android-v') && vars.MAVEN_CENTRAL_PUBLISH == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: maven-central
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: native/compose
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      # No Gradle cache in a release job, so nothing a pull request wrote can reach the artifacts.
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          validate-wrappers: true
+          cache-disabled: true
+      - name: Tag matches gradle.properties version
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties)
+          if [ "android-v$version" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match native/compose/gradle.properties version $version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Required secrets are set
+        env:
+          SIGNING_KEY: ${{ secrets.MAVEN_CENTRAL_SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.MAVEN_CENTRAL_SIGNING_PASSWORD }}
+          CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+        run: |
+          missing=0
+          for name in SIGNING_KEY SIGNING_PASSWORD CENTRAL_USERNAME CENTRAL_PASSWORD; do
+            if [ -z "${!name}" ]; then echo "::error::Secret for $name is not set"; missing=1; fi
+          done
+          exit "$missing"
+      - name: Tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+      - name: Build the signed bundle
+        env:
+          SIGNING_KEY: ${{ secrets.MAVEN_CENTRAL_SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.MAVEN_CENTRAL_SIGNING_PASSWORD }}
+        run: ./gradlew publishAllPublicationsToCentralBundleRepository -x test -x lint --stacktrace
+      - name: Check signatures and checksums, then zip
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          cd build/central-bundle
+          # Gradle's maven-metadata.xml files are not part of a Central bundle.
+          find . -name 'maven-metadata.xml*' -delete
+          fail=0
+          for m in und-ui-tokens und-ui-compose; do
+            d="io/github/mayank-urnextdoor/$m/$VERSION"
+            for f in "$m-$VERSION.aar" "$m-$VERSION.pom" "$m-$VERSION.module" "$m-$VERSION-sources.jar" "$m-$VERSION-javadoc.jar"; do
+              for ext in "" .asc .md5 .sha1; do
+                [ -f "$d/$f$ext" ] || { echo "::error::missing $d/$f$ext"; fail=1; }
+              done
+            done
+          done
+          [ "$fail" = 0 ]
+          find . -type f | sort
+          zip -qr "$RUNNER_TEMP/central-bundle.zip" .
+      - name: Upload to the Central Portal
+        id: upload
+        env:
+          CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          # USER_MANAGED (default): validated, then the owner clicks Publish on central.sonatype.com.
+          # Set the repository variable MAVEN_CENTRAL_PUBLISHING_TYPE to AUTOMATIC to skip that.
+          PUBLISHING_TYPE: ${{ vars.MAVEN_CENTRAL_PUBLISHING_TYPE }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          case "${PUBLISHING_TYPE:-USER_MANAGED}" in
+            USER_MANAGED|AUTOMATIC) type="${PUBLISHING_TYPE:-USER_MANAGED}" ;;
+            *) echo "::error::MAVEN_CENTRAL_PUBLISHING_TYPE must be USER_MANAGED or AUTOMATIC"; exit 1 ;;
+          esac
+          token=$(printf '%s:%s' "$CENTRAL_USERNAME" "$CENTRAL_PASSWORD" | base64 -w0)
+          echo "::add-mask::$token"
+          id=$(curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer $token" \
+            -F "bundle=@$RUNNER_TEMP/central-bundle.zip;type=application/octet-stream" \
+            "https://central.sonatype.com/api/v1/publisher/upload?name=und-ui-android-$VERSION&publishingType=$type")
+          echo "Deployment $id ($type)"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - name: Wait for Central validation
+        env:
+          CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          DEPLOYMENT_ID: ${{ steps.upload.outputs.id }}
+        run: |
+          token=$(printf '%s:%s' "$CENTRAL_USERNAME" "$CENTRAL_PASSWORD" | base64 -w0)
+          echo "::add-mask::$token"
+          for _ in $(seq 1 60); do
+            status=$(curl --fail-with-body -sS -X POST -H "Authorization: Bearer $token" \
+              "https://central.sonatype.com/api/v1/publisher/status?id=$DEPLOYMENT_ID")
+            state=$(jq -r '.deploymentState' <<<"$status")
+            echo "state: $state"
+            case "$state" in
+              VALIDATED) echo "Validated. Publish it at https://central.sonatype.com/publishing/deployments"; exit 0 ;;
+              PUBLISHING|PUBLISHED) exit 0 ;;
+              FAILED) jq '.errors' <<<"$status"; exit 1 ;;
+            esac
+            sleep 20
+          done
+          echo "::error::Timed out waiting for validation; check the Central Portal"
+          exit 1
+
+  # ---------------------------------------------------------------- Swift (SwiftPM)
+  # SwiftPM has no registry upload: a version is a git tag. This job checks that the release is
+  # resolvable the way the docs describe it.
+  swift-verify:
+    name: Verify SwiftPM release tag
+    if: ${{ !startsWith(github.ref_name, 'flutter-v') && !startsWith(github.ref_name, 'android-v') }}
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Swift 6 toolchains read only the X.Y.Z@swift-6 tags when any exist, which hides other
+      # semver-looking tags (such as npm's vX.Y.Z) from SwiftPM. Every Swift release needs both.
+      - name: X.Y.Z@swift-6 tag exists on the same commit
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          want=$(git rev-parse HEAD)
+          # An annotated tag is listed twice; the ^{} line is the commit it points to.
+          got=$(git ls-remote --tags origin | awk -v t="refs/tags/$TAG@swift-6" \
+            '$2 == t {plain = $1} $2 == t "^{}" {peeled = $1} END {print (peeled != "" ? peeled : plain)}')
+          if [ "$got" != "$want" ]; then
+            echo "::error::Push the tag $TAG@swift-6 on $want too (git tag $TAG@swift-6 $TAG^{} && git push origin $TAG@swift-6)"
+            exit 1
+          fi
+      - run: swift --version
+      - run: swift build --build-tests
+      - run: swift test
