@@ -1,6 +1,7 @@
 # und_ui (Flutter)
 
-**Status: 0.1.0-dev.** Not published to pub.dev. Install it from git (see below).
+**Status: 0.1.0 preview.** Ready for pub.dev but not published yet. Install it from git (see
+below). All install routes: [`docs/install-native.md`](../../docs/install-native.md).
 
 UND UI widgets for Flutter. The package imports only `package:flutter/widgets.dart`, so it has no
 Material or Cupertino dependency. That keeps it clear of the Material/Cupertino split out of the
@@ -16,21 +17,17 @@ SDK and keeps the UND look the same on Android, iOS, web, Windows, macOS and Lin
   for keyboard focus, a hit target of at least 44 x 44, RTL support, and text that scales with
   the user's setting without clamping.
 
-## Install (git dependency)
+## Install
 
-The package lives in `native/flutter` of the monorepo:
+**From pub.dev** (once published):
 
-```yaml
-dependencies:
-  und_ui:
-    git:
-      url: https://github.com/mayank-urnextdoor/und-ui.git
-      path: native/flutter
-      ref: main # or a commit SHA
+```sh
+flutter pub add und_ui
 ```
 
-Once `flutter-v*` tags exist, consumers on Dart 3.9 or later can track versions instead. Note that
-`tag_pattern` cannot be combined with `ref`:
+**From git.** The package lives in `native/flutter` of the monorepo. Releases are tagged
+`flutter-v<version>`, so on Dart 3.9 or later pub can pick versions from the tags. `tag_pattern`
+cannot be combined with `ref`:
 
 ```yaml
 dependencies:
@@ -40,6 +37,17 @@ dependencies:
       path: native/flutter
       tag_pattern: flutter-v{{version}}
     version: ^0.1.0
+```
+
+Or pin a branch, tag or commit with `ref`:
+
+```yaml
+dependencies:
+  und_ui:
+    git:
+      url: https://github.com/mayank-urnextdoor/und-ui.git
+      path: native/flutter
+      ref: flutter-v0.1.0 # or main, or a commit SHA
 ```
 
 Requirements: Flutter 3.47 or later, Dart 3.9 or later.

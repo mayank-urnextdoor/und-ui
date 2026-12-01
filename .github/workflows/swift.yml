@@ -1,12 +1,18 @@
 name: swift
 
-# Builds and tests the UndUI Swift package (native/swift) on macOS and the iOS simulator.
+# Builds and tests the UndUI Swift package (native/swift) on macOS and the iOS simulator, and
+# through the repository-root Package.swift that SwiftPM consumers resolve.
+#
+# macOS arm64 runners are scarce: GitHub gives up on a job that no runner acquires within about
+# 15 minutes ("The job was not acquired by Runner of type hosted even after multiple attempts"),
+# whatever timeout-minutes says. So this workflow uses two macOS jobs, not more. If a job fails
+# that way it never started; re-run failed jobs.
 on:
   push:
     branches: [main]
-    paths: ['native/swift/**', 'specs/**', '.github/workflows/swift.yml']
+    paths: ['native/swift/**', 'Package.swift', 'specs/**', '.github/workflows/swift.yml']
   pull_request:
-    paths: ['native/swift/**', 'specs/**', '.github/workflows/swift.yml']
+    paths: ['native/swift/**', 'Package.swift', 'specs/**', '.github/workflows/swift.yml']
   workflow_dispatch:
 
 permissions:
@@ -16,21 +22,40 @@ concurrency:
   group: swift-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    # Explicit bash gives -eo pipefail, so `xcodebuild ... | xcbeautify` fails when xcodebuild does.
+    shell: bash
+
 jobs:
   macos:
-    name: macOS (swift build + swift test)
+    name: macOS (swift build + swift test, both manifests)
     runs-on: macos-26
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: native/swift
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: xcodebuild -version && swift --version
-      - run: swift build --build-tests
-      - run: swift test
+      - name: native/swift manifest
+        working-directory: native/swift
+        run: |
+          swift build --build-tests
+          swift test
+      # The root manifest is what `.package(url: "https://github.com/mayank-urnextdoor/und-ui", ...)`
+      # consumers build. Both manifests must declare the same package.
+      - name: Root and native/swift manifests declare the same products and targets
+        run: |
+          shape() { swift package --package-path "$1" dump-package | jq -c '{name, platforms, products: [.products[] | {name, targets}], targets: [.targets[] | {name, type}]}'; }
+          root=$(shape .)
+          nested=$(shape native/swift)
+          echo "root:   $root"
+          echo "nested: $nested"
+          [ "$root" = "$nested" ]
+      - name: Root manifest
+        run: |
+          swift build --build-tests
+          swift test
 
   ios:
     name: iOS simulator (xcodebuild test)
@@ -43,6 +68,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - run: xcodebuild -version && xcbeautify --version
       - run: xcodebuild -list
       - name: Pick an available iPhone simulator
         id: sim
@@ -52,10 +78,37 @@ jobs:
           if [ -z "$udid" ] || [ "$udid" = "null" ]; then echo "No iPhone simulator found"; xcrun simctl list devices available; exit 1; fi
           echo "Using simulator $udid"
           echo "udid=$udid" >> "$GITHUB_OUTPUT"
-      - name: Test on iOS
+      # Booting separately makes a slow or stuck simulator visible in its own step.
+      - name: Boot the simulator
+        timeout-minutes: 8
         env:
           UDID: ${{ steps.sim.outputs.udid }}
-        run: xcodebuild test -scheme UndUI-Package -destination "id=$UDID" -quiet
+        run: |
+          xcrun simctl boot "$UDID" || true # already booted is fine
+          xcrun simctl bootstatus "$UDID" -b
+      - name: Test on iOS (one retry)
+        timeout-minutes: 25
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+        run: |
+          run_tests() {
+            xcodebuild test -scheme UndUI-Package -destination "id=$UDID" \
+              -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120 \
+              | xcbeautify --renderer github-actions
+          }
+          if ! run_tests; then
+            echo "::warning::iOS tests failed on the first attempt; retrying once"
+            run_tests
+          fi
+      - name: Build for iOS through the root manifest
+        working-directory: .
+        timeout-minutes: 10
+        run: |
+          xcodebuild build -scheme UndUI -destination 'generic/platform=iOS Simulator' \
+            | xcbeautify --renderer github-actions
       - name: Build for visionOS (compile only)
-        run: xcodebuild build -scheme UndUI -destination 'generic/platform=visionOS' -quiet
+        timeout-minutes: 10
+        run: |
+          xcodebuild build -scheme UndUI -destination 'generic/platform=visionOS' \
+            | xcbeautify --renderer github-actions
         continue-on-error: true

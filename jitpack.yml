@@ -1,0 +1,14 @@
+# JitPack (https://jitpack.io) builds UND UI for Jetpack Compose from any tag or commit of this
+# repository. No account is needed. JitPack reads this file from the repository root, so the
+# install step changes into native/compose, the Gradle project.
+#
+# Both modules are published under the group com.github.<user>.<repo> that JitPack expects for
+# multi-module builds ($GROUP is com.github.mayank-urnextdoor, $ARTIFACT is und-ui) and the
+# version JitPack is building ($VERSION, the requested tag or commit):
+#   com.github.mayank-urnextdoor.und-ui:und-ui-compose:android-v0.1.0
+#   com.github.mayank-urnextdoor.und-ui:und-ui-tokens:android-v0.1.0
+# See docs/install-native.md.
+jdk:
+  - openjdk17
+install:
+  - cd native/compose && ./gradlew --no-daemon -Pgroup="$GROUP.$ARTIFACT" -Pversion="$VERSION" :und-ui-tokens:publishToMavenLocal :und-ui-compose:publishToMavenLocal -x test -x lint
