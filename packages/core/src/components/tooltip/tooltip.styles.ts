@@ -3,8 +3,10 @@ import { css } from 'lit';
 /**
  * Shadow styles for `und-tooltip`. The host is the bubble (a manual popover in
  * the top layer). `@und-ui/css` (`.und-tooltip`) reads the same custom
- * properties. Motion (research 02): fade in at `motion.tooltip-enter`, exit
- * instantly (`motion.tooltip-exit`).
+ * properties. Motion (research 02): fade in at `motion.tooltip-enter` and
+ * exit instantly. The fade is a keyframe animation rather than a
+ * `@starting-style` transition: Firefox does not start that transition after a
+ * programmatic `showPopover()` until something else restyles the page.
  */
 export const tooltipStyles = css`
   @layer und.components {
@@ -27,32 +29,25 @@ export const tooltipStyles = css`
       line-height: 1.4;
       overflow-wrap: break-word;
       pointer-events: auto;
-      opacity: 0;
-      transition:
-        opacity var(--und-motion-tooltip-exit, 0ms) linear,
-        display var(--und-motion-tooltip-exit, 0ms) allow-discrete,
-        overlay var(--und-motion-tooltip-exit, 0ms) allow-discrete;
     }
 
     :host(:not([popover])) {
       display: none;
     }
 
-    :host(:popover-open) {
-      opacity: 1;
-      transition: opacity var(--und-motion-tooltip-enter, 175ms) linear;
+    :host([open]) {
+      animation: und-tooltip-in var(--und-motion-tooltip-enter, 175ms) linear;
     }
 
-    @starting-style {
-      :host(:popover-open) {
+    @keyframes und-tooltip-in {
+      from {
         opacity: 0;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      :host,
-      :host(:popover-open) {
-        transition-duration: var(--und-motion-crossfade, 0ms);
+      :host([open]) {
+        animation-duration: var(--und-motion-crossfade, 0ms);
       }
     }
 

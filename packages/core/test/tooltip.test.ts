@@ -49,8 +49,8 @@ describe('und-tooltip', () => {
     wrapper.querySelector<HTMLButtonElement>('#before')!.focus();
     await userEvent.keyboard('{Tab}');
     expect(isOpen(tooltip)).toBe(true);
-    // Check contrast after the fade-in, not mid-transition.
-    await vi.waitFor(() => expect(getComputedStyle(tooltip).opacity).toBe('1'));
+    // Check contrast after the fade-in, not mid-animation.
+    await vi.waitFor(() => expect(tooltip.getAnimations()).toHaveLength(0));
     await expectNoAxeViolations(wrapper);
     await userEvent.keyboard('{Tab}');
     expect(isOpen(tooltip)).toBe(false);
@@ -169,8 +169,8 @@ describe('und-tooltip', () => {
     const tooltip = wrapper.querySelector<UndTooltip>('und-tooltip')!;
     tooltip.open = true;
     await tooltip.updateComplete;
-    expect(getComputedStyle(tooltip).transitionDuration).toBe('0.175s');
+    expect(getComputedStyle(tooltip).animationDuration).toBe('0.175s');
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
-    expect(getComputedStyle(tooltip).transitionDuration).toBe('0s');
+    await vi.waitFor(() => expect(getComputedStyle(tooltip).animationDuration).toBe('0s'));
   });
 });
