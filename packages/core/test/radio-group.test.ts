@@ -199,7 +199,7 @@ describe('und-radio-group', () => {
     expect(Math.abs(a.getBoundingClientRect().top - b.getBoundingClientRect().top)).toBeLessThan(2);
     expect(group.getAttribute('aria-orientation')).toBe('horizontal');
     await emulateMedia({ reducedMotion: 'reduce' });
-    expect(getComputedStyle(a.input!).transitionDuration).toBe('0s');
+    await vi.waitFor(() => expect(getComputedStyle(a.input!).transitionDuration).toBe('0s'));
     await emulateMedia({ forcedColors: 'active' });
     if (matchMedia('(forced-colors: active)').matches) {
       expect(getComputedStyle(a.input!).borderTopColor).toBe(systemColor('Highlight'));

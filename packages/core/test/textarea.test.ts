@@ -9,7 +9,7 @@ import {
   resetMedia,
 } from '@und-ui/test-utils';
 import { html } from 'lit';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import '../src/textarea.js';
 import type { UndTextarea } from '../src/textarea.js';
@@ -115,7 +115,7 @@ describe('und-textarea', () => {
     const el = await fixture<UndTextarea>(html`<und-textarea label="Media"></und-textarea>`);
     const area = areaOf(el);
     await emulateMedia({ reducedMotion: 'reduce' });
-    expect(getComputedStyle(area).transitionDuration).toBe('0s');
+    await vi.waitFor(() => expect(getComputedStyle(area).transitionDuration).toBe('0s'));
     await emulateMedia({ forcedColors: 'active' });
     if (matchMedia('(forced-colors: active)').matches) {
       expect(getComputedStyle(area).borderTopColor).toBe(systemColor('CanvasText'));

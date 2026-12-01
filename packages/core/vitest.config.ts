@@ -6,6 +6,9 @@ const engines = ['chromium', 'firefox', 'webkit'] as const;
 
 export default defineConfig({
   test: {
+    // Three engines start at once; give loaded hosts time to connect each
+    // browser session (read from the root config, not the project).
+    browser: { connectTimeout: 180_000 },
     projects: [
       {
         test: {
@@ -27,8 +30,6 @@ export default defineConfig({
             provider: playwright(),
             commands: undCommands,
             screenshotFailures: false,
-            // Three engines start at once; give slow CI hosts time to connect.
-            connectTimeout: 180_000,
             instances: engines.map((browser) => ({ browser, name: browser })),
           },
         },

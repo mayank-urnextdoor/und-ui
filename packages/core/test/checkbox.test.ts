@@ -131,7 +131,7 @@ describe('und-checkbox', () => {
     );
     const input = inputOf(el);
     await emulateMedia({ reducedMotion: 'reduce' });
-    expect(getComputedStyle(input).transitionDuration).toBe('0s');
+    await vi.waitFor(() => expect(getComputedStyle(input).transitionDuration).toBe('0s'));
     await emulateMedia({ forcedColors: 'active' });
     if (matchMedia('(forced-colors: active)').matches) {
       expect(getComputedStyle(input).backgroundColor).toBe(systemColor('Highlight'));

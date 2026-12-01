@@ -248,7 +248,7 @@ describe('und-text-field', () => {
     const el = await fixture<UndTextField>(html`<und-text-field label="Media"></und-text-field>`);
     const box = el.querySelector<HTMLElement>('.und-text-field')!;
     await emulateMedia({ reducedMotion: 'reduce' });
-    expect(getComputedStyle(box).transitionDuration).toBe('0s');
+    await vi.waitFor(() => expect(getComputedStyle(box).transitionDuration).toBe('0s'));
     await emulateMedia({ forcedColors: 'active' });
     if (matchMedia('(forced-colors: active)').matches) {
       expect(getComputedStyle(box).borderTopColor).toBe(systemColor('CanvasText'));

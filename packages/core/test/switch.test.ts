@@ -99,7 +99,7 @@ describe('und-switch', () => {
     const el = await fixture<UndSwitch>(html`<und-switch label="Media" checked></und-switch>`);
     const thumb = el.querySelector('.und-switch__thumb')!;
     await emulateMedia({ reducedMotion: 'reduce' });
-    expect(getComputedStyle(thumb).transitionDuration).toBe('0s');
+    await vi.waitFor(() => expect(getComputedStyle(thumb).transitionDuration).toBe('0s'));
     await emulateMedia({ forcedColors: 'active' });
     if (matchMedia('(forced-colors: active)').matches) {
       expect(getComputedStyle(inputOf(el)).backgroundColor).toBe(systemColor('Highlight'));
