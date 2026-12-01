@@ -106,6 +106,13 @@ describe('@und-ui/email', () => {
         /unknown theme/,
       );
     });
+
+    it('treats inherited property names as unknown themes', () => {
+      for (const theme of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
+        // @ts-expect-error -- testing runtime validation
+        expect(() => emailTokens(theme), theme).toThrow(/unknown theme/);
+      }
+    });
   });
 
   describe('card()', () => {
