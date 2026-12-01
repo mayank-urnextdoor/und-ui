@@ -4,6 +4,9 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
+    // Firefox sessions time out when a dozen test files open pages at once
+    // (more so when turbo runs packages in parallel); two per engine is stable.
+    maxWorkers: 2,
     include: ['test/**/*.test.ts'],
     setupFiles: ['@und-ui/test-utils/setup'],
     browser: {
@@ -12,6 +15,8 @@ export default defineConfig({
       provider: playwright(),
       commands: undCommands,
       screenshotFailures: false,
+      // Firefox can take over a minute to start while other engines launch.
+      connectTimeout: 180_000,
       instances: (['chromium', 'firefox', 'webkit'] as const).map((browser) => ({
         browser,
         name: browser,
