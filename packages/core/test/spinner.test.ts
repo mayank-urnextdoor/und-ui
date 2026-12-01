@@ -6,7 +6,7 @@ import {
   fixture,
 } from '@und-ui/test-utils';
 import { html } from 'lit';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands, server } from 'vitest/browser';
 import '../src/spinner.js';
 import type { UndSpinner } from '../src/spinner.js';
@@ -54,8 +54,8 @@ describe('und-spinner', () => {
     const el = await fixture<UndSpinner>(html`<und-spinner></und-spinner>`);
     expect(getComputedStyle(ring(el)).animationDuration).toBe('0.8s');
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
+    await vi.waitFor(() => expect(getComputedStyle(ring(el)).animationDuration).toBe('1.6s'));
     expect(getComputedStyle(ring(el)).animationName).toBe('und-spinner-spin');
-    expect(getComputedStyle(ring(el)).animationDuration).toBe('1.6s');
   });
 
   it.runIf(server.browser === 'chromium')('uses system colors in forced colors', async () => {
@@ -64,8 +64,10 @@ describe('und-spinner', () => {
     );
     await commands.undEmulateMedia({ forcedColors: 'active' });
     const el = wrapper.querySelector<UndSpinner>('und-spinner')!;
-    expect(getComputedStyle(ring(el)).borderTopColor).toBe(
-      getComputedStyle(wrapper.querySelector('#ref')!).color,
+    await vi.waitFor(() =>
+      expect(getComputedStyle(ring(el)).borderTopColor).toBe(
+        getComputedStyle(wrapper.querySelector('#ref')!).color,
+      ),
     );
   });
 });

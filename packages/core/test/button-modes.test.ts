@@ -243,7 +243,9 @@ describe('und-button styling', () => {
     const el = await fixture<UndButton>(html`<und-button>Save</und-button>`);
     expect(getComputedStyle(control(el)).transitionDuration).not.toMatch(/^0s(, 0s)*$/);
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
-    expect(getComputedStyle(control(el)).transitionDuration).toMatch(/^0s(, 0s)*$/);
+    await vi.waitFor(() =>
+      expect(getComputedStyle(control(el)).transitionDuration).toMatch(/^0s(, 0s)*$/),
+    );
   });
 
   it.runIf(server.browser === 'chromium')(

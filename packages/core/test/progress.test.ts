@@ -112,7 +112,7 @@ describe('und-progress', () => {
     const el = await fixture<UndProgress>(html`<und-progress label="L" value="10"></und-progress>`);
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
     const indicator = el.shadowRoot!.querySelector<HTMLElement>('[part="indicator"]')!;
-    expect(getComputedStyle(indicator).transitionDuration).toBe('0s');
+    await vi.waitFor(() => expect(getComputedStyle(indicator).transitionDuration).toBe('0s'));
   });
 
   it('warns when the label is missing', async () => {

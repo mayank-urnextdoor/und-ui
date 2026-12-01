@@ -1,6 +1,6 @@
 import { ariaSnapshot, cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html } from 'lit';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands } from 'vitest/browser';
 import '../src/skeleton.js';
 import type { UndSkeleton } from '../src/skeleton.js';
@@ -66,6 +66,6 @@ describe('und-skeleton', () => {
     const el = await fixture<UndSkeleton>(html`<und-skeleton></und-skeleton>`);
     expect(getComputedStyle(bones(el)[0]!).animationName).toBe('und-skeleton-shimmer');
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
-    expect(getComputedStyle(bones(el)[0]!).animationName).toBe('none');
+    await vi.waitFor(() => expect(getComputedStyle(bones(el)[0]!).animationName).toBe('none'));
   });
 });

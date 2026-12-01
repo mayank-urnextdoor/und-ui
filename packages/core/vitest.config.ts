@@ -6,6 +6,9 @@ const engines = ['chromium', 'firefox', 'webkit'] as const;
 
 export default defineConfig({
   test: {
+    // Firefox can take more than the default 60 s to attach a session when
+    // many test files start at once on a loaded machine (CI or parallel runs).
+    browser: { connectTimeout: 300_000 },
     projects: [
       {
         test: {
