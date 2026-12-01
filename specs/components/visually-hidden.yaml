@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: visually-hidden
+name: Visually hidden
+tag: und-visually-hidden
+specVersion: 0.1.0
+summary: Hides content visually while keeping it available to assistive technology.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [container]
+
+props:
+  focusable:
+    type: boolean
+    default: false
+    attribute: focusable
+    description: Shows the content while something inside it has focus (skip links).
+
+slots:
+  default: Content for assistive technology.
+
+states: [enabled, focused]
+
+a11y:
+  role: none (content keeps its own semantics)
+  name: n/a
+  keyboard: []
+  notes:
+    - Uses the clip pattern (clip-path inset(50%), 1px box), not display none or visibility hidden.
+
+platforms:
+  web:
+    element: und-visually-hidden
+    cssClass: .und-visually-hidden
+  flutter:
+    mapping: Semantics with an invisible child (ExcludeSemantics is the opposite).
+  swiftui:
+    mapping: accessibilityLabel / accessibilityElement on a hidden view.
+  compose:
+    mapping: "Modifier.semantics { contentDescription } on an invisible node."
+  react-native:
+    mapping: accessibilityLabel on the owning element; no visual node.

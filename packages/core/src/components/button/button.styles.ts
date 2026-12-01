@@ -120,7 +120,7 @@ export const buttonStyles = css`
     }
 
     :host([variant='link']) .button {
-      min-block-size: auto;
+      min-block-size: 0;
       padding-inline: 0;
       text-decoration: underline;
       text-underline-offset: 0.2em;

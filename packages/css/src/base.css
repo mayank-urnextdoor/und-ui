@@ -1,0 +1,15 @@
+/*
+ * Opt-in classless styles, scoped to .und-prose so they never leak into an
+ * application by accident. Placeholder: real typography comes with tokens.
+ */
+@layer und.base {
+  .und-prose {
+    line-height: var(--und-line-height-body, 1.5);
+    overflow-wrap: break-word;
+  }
+
+  .und-prose :focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: var(--und-focus-ring-offset, 2px);
+  }
+}

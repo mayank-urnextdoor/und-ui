@@ -1,0 +1,207 @@
+/*
+ * .und-button: the CSS-only twin of <und-button>, for <button> and <a>.
+ *
+ *   <button class="und-button und-button--outline und-button--danger">Delete</button>
+ *
+ * Modifiers: variant (--soft, --outline, --ghost, --link), tone (--neutral,
+ * --danger, --success, --warning; primary is the default), size (--sm, --lg),
+ * --full-width. Loading: aria-busy="true" + aria-disabled="true" and a
+ * <span class="und-button__spinner" aria-hidden="true"></span>.
+ *
+ * It reads the same --und-* custom properties as the component; a test keeps
+ * the two lists identical and compares computed styles.
+ */
+@layer und.components {
+  .und-button {
+    --_tone: var(--und-button-tone, var(--und-color-accent, #1f4fd1));
+    --_on-tone: var(--und-button-on-tone, var(--und-color-on-accent, #fff));
+    --_bg: var(--_tone);
+    --_fg: var(--_on-tone);
+    --_border: var(--_tone);
+    --_height: var(--und-button-height, 2.5rem);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    gap: var(--und-button-gap, 0.5em);
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--_height);
+    min-inline-size: var(--und-target-min, 24px);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--und-button-padding-inline, 1rem);
+    border: var(--und-border-width, 1px) solid var(--_border);
+    border-radius: var(--und-button-radius, var(--und-radius-control, 0.375rem));
+    background: var(--_bg);
+    color: var(--_fg);
+    font: inherit;
+    font-size: var(--und-button-font-size, 1rem);
+    font-weight: var(--und-button-font-weight, 600);
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--und-duration-fast, 120ms) ease,
+      border-color var(--und-duration-fast, 120ms) ease,
+      color var(--und-duration-fast, 120ms) ease;
+  }
+
+  .und-button:hover {
+    --_bg: color-mix(in srgb, var(--_tone) 85%, #000);
+    --_border: color-mix(in srgb, var(--_tone) 85%, #000);
+  }
+
+  .und-button:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: var(--und-focus-ring-offset, 2px);
+  }
+
+  .und-button--full-width {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  /* Tones */
+  .und-button--neutral {
+    --_tone: var(--und-color-neutral, #3d434b);
+    --_on-tone: var(--und-color-on-neutral, #fff);
+  }
+
+  .und-button--danger {
+    --_tone: var(--und-color-danger, #b3261e);
+    --_on-tone: var(--und-color-on-danger, #fff);
+  }
+
+  .und-button--success {
+    --_tone: var(--und-color-success, #1b6e35);
+    --_on-tone: var(--und-color-on-success, #fff);
+  }
+
+  .und-button--warning {
+    --_tone: var(--und-color-warning, #7a4f00);
+    --_on-tone: var(--und-color-on-warning, #fff);
+  }
+
+  /* Variants */
+  .und-button--soft {
+    --_bg: color-mix(in srgb, var(--_tone) 12%, transparent);
+    --_fg: var(--_tone);
+    --_border: transparent;
+  }
+
+  .und-button--outline {
+    --_bg: transparent;
+    --_fg: var(--_tone);
+  }
+
+  .und-button--ghost,
+  .und-button--link {
+    --_bg: transparent;
+    --_fg: var(--_tone);
+    --_border: transparent;
+  }
+
+  .und-button--soft:hover,
+  .und-button--outline:hover,
+  .und-button--ghost:hover {
+    --_bg: color-mix(in srgb, var(--_tone) 18%, transparent);
+  }
+
+  .und-button--outline:hover {
+    --_border: var(--_tone);
+  }
+
+  .und-button--link {
+    min-block-size: 0;
+    padding-inline: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .und-button--link:hover {
+    --_bg: transparent;
+    --_border: transparent;
+
+    text-decoration-thickness: 2px;
+  }
+
+  /* Sizes */
+  .und-button--sm {
+    --_height: var(--und-button-height-sm, 2rem);
+
+    padding-inline: var(--und-button-padding-inline-sm, 0.75rem);
+    font-size: var(--und-button-font-size-sm, 0.875rem);
+  }
+
+  .und-button--lg {
+    --_height: var(--und-button-height-lg, 3rem);
+
+    padding-inline: var(--und-button-padding-inline-lg, 1.25rem);
+    font-size: var(--und-button-font-size-lg, 1.125rem);
+  }
+
+  /* States */
+  .und-button:disabled,
+  .und-button[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  .und-button:disabled {
+    opacity: var(--und-disabled-opacity, 0.55);
+  }
+
+  .und-button[aria-busy='true'] {
+    cursor: progress;
+  }
+
+  .und-button__spinner {
+    inline-size: 1em;
+    block-size: 1em;
+    border: 2px solid currentcolor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: und-button-spin var(--und-duration-spin, 800ms) linear infinite;
+  }
+
+  @keyframes und-button-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .und-button {
+      transition: none;
+    }
+
+    .und-button__spinner {
+      animation-duration: 2400ms;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .und-button {
+      min-block-size: max(var(--_height), var(--und-target-min-coarse, 44px));
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-button {
+      border-color: ButtonText;
+    }
+
+    .und-button:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .und-button:disabled {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

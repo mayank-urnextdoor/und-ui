@@ -1,0 +1,49 @@
+{
+  "name": "@und-ui/css",
+  "version": "0.0.0",
+  "description": "UND UI CSS-only layer: @layer und.* stylesheets and .und-* classes for server-rendered HTML, plus :not(:defined) styles for the web components.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
+    "directory": "packages/css"
+  },
+  "exports": {
+    ".": "./dist/und.css",
+    "./und.css": "./dist/und.css",
+    "./*.css": "./dist/*.css",
+    "./package.json": "./package.json"
+  },
+  "style": "./dist/und.css",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "size": "size-limit"
+  },
+  "size-limit": [
+    {
+      "name": "@und-ui/css (all layers)",
+      "path": "dist/und.css",
+      "gzip": true,
+      "limit": "25 kB"
+    }
+  ],
+  "devDependencies": {
+    "@size-limit/file": "^14.3.0",
+    "@und-ui/core": "workspace:*",
+    "@und-ui/test-utils": "workspace:*",
+    "@vitest/browser-playwright": "^4.1.12",
+    "lit": "^3.3.3",
+    "playwright": "^1.65.1",
+    "size-limit": "^14.3.0",
+    "vitest": "^4.1.12"
+  }
+}

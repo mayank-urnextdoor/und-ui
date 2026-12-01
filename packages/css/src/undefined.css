@@ -1,0 +1,40 @@
+/*
+ * Styles for <und-*> elements before they upgrade (no JS, old browsers, or
+ * while the module loads). They reserve the final layout so nothing shifts,
+ * and keep the light-DOM content readable.
+ */
+@layer und.base {
+  und-button:not(:defined) {
+    display: inline-flex;
+    gap: 0.5em;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2.5rem;
+    padding-inline: 1rem;
+    border: 1px solid transparent;
+    vertical-align: middle;
+    font-weight: 600;
+  }
+
+  und-button[size='sm']:not(:defined) {
+    min-block-size: 2rem;
+    padding-inline: 0.75rem;
+  }
+
+  und-button[size='lg']:not(:defined) {
+    min-block-size: 3rem;
+    padding-inline: 1.25rem;
+  }
+
+  und-visually-hidden:not(:defined) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: button
+name: Button
+tag: und-button
+specVersion: 0.1.0
+summary: Triggers an action or submits a form.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/button/
+anatomy: [container, label, startIcon, endIcon, spinner, focusRing]
+
+props:
+  variant:
+    type: enum
+    values: [solid, soft, outline, ghost, link]
+    default: solid
+    attribute: variant
+    description: Visual style.
+  tone:
+    type: enum
+    values: [neutral, primary, danger, success, warning]
+    default: primary
+    attribute: tone
+    description: Color intent.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Size of the button.
+  type:
+    type: enum
+    values: [button, submit, reset]
+    default: button
+    attribute: type
+    description: Behaviour inside a form.
+    platforms: [web, css]
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the button and removes it from the tab order.
+  loading:
+    type: boolean
+    default: false
+    attribute: loading
+    description: Shows a spinner, exposes busy state and blocks activation while keeping focus.
+  loadingLabel:
+    type: string
+    attribute: loading-label
+    description: Text announced politely when loading starts.
+  label:
+    type: string
+    attribute: label
+    description: Accessible name for icon-only buttons.
+  name:
+    type: string
+    attribute: name
+    description: Name submitted with the form data.
+    platforms: [web, css]
+  value:
+    type: string
+    attribute: value
+    description: Value submitted with the name.
+    platforms: [web, css]
+  fullWidth:
+    type: boolean
+    default: false
+    attribute: full-width
+    description: Stretches to the inline size of the container.
+
+events:
+  - name: click
+    description: Native click; not fired while disabled or loading.
+
+slots:
+  default: Label text.
+  start: Leading icon.
+  end: Trailing icon.
+
+states: [enabled, hovered, focused, pressed, disabled, loading]
+
+tokens:
+  container.background.solid: color.accent
+  container.foreground.solid: color.on-accent
+  container.radius: radius.control
+  container.minHeight.md: size.control.md
+  focusRing.width: focus-ring.width
+  focusRing.offset: focus-ring.offset
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: button
+  name: Slotted label text, or the label prop for icon-only buttons (required then).
+  keyboard:
+    - key: Enter
+      action: Activate
+    - key: Space
+      action: Activate (on key up)
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+    ios: 44pt
+    android: 48dp
+  announce:
+    loading: aria-busy on the control plus the loading label in a polite live region.
+  notes:
+    - Never remove focus while loading.
+    - Use a link, not a button, for navigation.
+
+platforms:
+  web:
+    element: und-button
+    cssClass: .und-button
+    notes: Native button in shadow DOM with delegated focus; form submit/reset through ElementInternals.
+  flutter:
+    mapping: "UndButton widget on widgets.dart primitives (Semantics with button: true)."
+  swiftui:
+    mapping: UndButtonStyle applied to SwiftUI Button.
+  compose:
+    mapping: UndButton composable on foundation clickable with Role.Button.
+  react-native:
+    mapping: UndButton on Pressable with accessibilityRole button.

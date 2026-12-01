@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mayank-urnextdoor/und-ui/specs/schema/component.schema.json",
+  "title": "UND UI component spec",
+  "description": "Platform-neutral contract for one component: anatomy, API, states, accessibility and the mapping to every platform. Web props must match the Custom Elements Manifest (checked by tools/validate-specs.mjs).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "tag", "summary", "status", "anatomy", "props", "states", "a11y", "platforms"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "tag": { "type": "string", "pattern": "^und-[a-z0-9-]+$" },
+    "summary": { "type": "string", "minLength": 1 },
+    "specVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["web"],
+      "properties": {
+        "web": { "$ref": "#/$defs/status" },
+        "css": { "$ref": "#/$defs/status" },
+        "flutter": { "$ref": "#/$defs/status" },
+        "swiftui": { "$ref": "#/$defs/status" },
+        "compose": { "$ref": "#/$defs/status" },
+        "react-native": { "$ref": "#/$defs/status" }
+      }
+    },
+    "apg": { "type": "string", "format": "uri" },
+    "anatomy": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" }
+    },
+    "props": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
+      "additionalProperties": { "$ref": "#/$defs/prop" }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^(und-[a-z-]+|click|input|change|focus|blur)$" },
+          "description": { "type": "string" },
+          "cancelable": { "type": "boolean" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "slots": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "enabled",
+          "hovered",
+          "focused",
+          "pressed",
+          "disabled",
+          "loading",
+          "readonly",
+          "invalid",
+          "selected",
+          "checked",
+          "indeterminate",
+          "expanded",
+          "open"
+        ]
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "description": "Component token -> semantic token (DTCG path). Placeholder until @und-ui/tokens lands.",
+      "additionalProperties": { "type": "string" }
+    },
+    "a11y": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "name", "keyboard"],
+      "properties": {
+        "role": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "keyboard": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "action"],
+            "properties": {
+              "key": { "type": "string" },
+              "action": { "type": "string" }
+            }
+          }
+        },
+        "minTarget": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "announce": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "platforms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["web"],
+      "properties": {
+        "web": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["element"],
+          "properties": {
+            "element": { "type": "string" },
+            "cssClass": { "type": "string", "pattern": "^\\.und-[a-z-]+$" },
+            "notes": { "type": "string" }
+          }
+        },
+        "flutter": { "$ref": "#/$defs/platformMapping" },
+        "swiftui": { "$ref": "#/$defs/platformMapping" },
+        "compose": { "$ref": "#/$defs/platformMapping" },
+        "react-native": { "$ref": "#/$defs/platformMapping" }
+      }
+    }
+  },
+  "$defs": {
+    "status": { "enum": ["planned", "experimental", "beta", "stable", "deprecated", "n/a"] },
+    "prop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "description"],
+      "properties": {
+        "type": { "enum": ["enum", "boolean", "string", "number"] },
+        "values": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "default": { "type": ["string", "boolean", "number"] },
+        "attribute": { "type": ["string", "null"], "description": "Web attribute name; null when property-only." },
+        "description": { "type": "string" },
+        "platforms": {
+          "type": "array",
+          "items": { "enum": ["web", "css", "flutter", "swiftui", "compose", "react-native"] },
+          "description": "Limit the prop to some platforms (default: all)."
+        }
+      },
+      "if": { "properties": { "type": { "const": "enum" } } },
+      "then": { "required": ["values"] }
+    },
+    "platformMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mapping"],
+      "properties": {
+        "mapping": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}
