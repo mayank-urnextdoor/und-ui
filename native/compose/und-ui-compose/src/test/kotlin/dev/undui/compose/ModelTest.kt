@@ -46,6 +46,10 @@ class ModelTest {
         return (maxOf(la, lb) + 0.05f) / (minOf(la, lb) + 0.05f)
     }
 
+    /** Modes a theme actually ships: dark-only themes have no validated light colours. */
+    private fun modes(name: UndThemeName): List<Boolean> =
+        if (UndThemeSpec.of(name).darkOnly) listOf(true) else listOf(false, true)
+
     @Test
     fun sixThemesAndOnlyRaatIsDarkOnly() {
         assertEquals(6, UndThemeName.entries.size)
@@ -71,7 +75,7 @@ class ModelTest {
     @Test
     fun bodyTextClearsAaInEveryTheme() {
         for (name in UndThemeName.entries) {
-            for (dark in listOf(false, true)) {
+            for (dark in modes(name)) {
                 for (more in listOf(false, true)) {
                     val colors = UndColors.of(name, dark, more)
                     for (surface in listOf(colors.bgCanvas, colors.bgSurface, colors.bgSubtle)) {
@@ -112,7 +116,7 @@ class ModelTest {
     @Test
     fun solidButtonsClearAaInEveryTheme() {
         for (name in UndThemeName.entries) {
-            for (dark in listOf(false, true)) {
+            for (dark in modes(name)) {
                 val colors = UndColors.of(name, dark)
                 for (tone in listOf(UndTone.Primary, UndTone.Danger)) {
                     val b = UndButtonColors.resolve(colors, UndButtonVariant.Solid, tone, UndInteraction())

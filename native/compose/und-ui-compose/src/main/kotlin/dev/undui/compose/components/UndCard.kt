@@ -21,7 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
@@ -80,7 +81,7 @@ data class UndCardColors(val background: Color, val border: Color) {
  * - A static card is a traversal group; its children stay separate TalkBack nodes.
  * - With [onClick], the whole card is one button (children merge into its label). Don't put
  *   other buttons inside an interactive card.
- * - Padding is 16 dp, or 24 dp on screens 768 dp wide or more, unless you pass [padding].
+ * - Padding is 16 dp, or 24 dp in windows 768 dp wide or more, unless you pass [padding].
  */
 @Composable
 fun UndCard(
@@ -113,7 +114,10 @@ fun UndCard(
     )
     val radius = theme.spec.radii.xl
     val shape = RoundedCornerShape(radius)
-    val wide = LocalConfiguration.current.screenWidthDp.dp >= UndBreakpoint.md
+    val windowWidth = with(LocalDensity.current) {
+        LocalWindowInfo.current.containerSize.width.toDp()
+    }
+    val wide = windowWidth >= UndBreakpoint.md
     val insets = padding ?: if (wide) UndSpacing.s6 else UndSpacing.s4
 
     val behaviour = if (onClick != null) {
