@@ -22,3 +22,7 @@ native/flutter/build/
 native/swift/.build/
 native/compose/.gradle/
 native/compose/build/
+
+# SwiftPM (root Package.swift)
+/.build/
+/.swiftpm/
