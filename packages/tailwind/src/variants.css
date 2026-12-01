@@ -1,0 +1,149 @@
+/*
+ * Variants that follow the UND UI attribute contract as well as the OS setting.
+ *
+ * The token CSS switches values on data-und-* attributes first and falls back to
+ * the matching media query only where no explicit attribute is set (or it is set
+ * to "auto" or "system"). These variants use the same rule, so a utility such as
+ * dark:bg-black agrees with the colours the tokens resolve to.
+ *
+ * The Tailwind built-ins dark, contrast-more, motion-reduce and motion-safe are
+ * redefined here; the und-* variants are additions. The tokens preset already
+ * ships und-dark, und-more, und-compact and theme-<name>.
+ */
+
+/* stylelint-disable at-rule-no-unknown, nesting-selector-no-missing-scoping-root -- Tailwind v4 @custom-variant and @slot; Tailwind supplies the & root */
+
+@custom-variant dark {
+  &:where(
+    [data-und-mode='dark'],
+    [data-und-mode='dark'] *,
+    [data-und-theme='raat'],
+    [data-und-theme='raat'] *
+  ) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(
+      :not(
+        [data-und-mode]:not([data-und-mode='system']),
+        [data-und-mode]:not([data-und-mode='system']) *
+      )
+    ) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant und-light {
+  &:where([data-und-mode='light'], [data-und-mode='light'] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: light) {
+    &:where(
+      :not(
+        [data-und-mode]:not([data-und-mode='system']),
+        [data-und-mode]:not([data-und-mode='system']) *,
+        [data-und-theme='raat'],
+        [data-und-theme='raat'] *
+      )
+    ) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant contrast-more {
+  &:where([data-und-contrast='more'], [data-und-contrast='more'] *) {
+    @slot;
+  }
+
+  @media (prefers-contrast: more) {
+    &:where(
+      :not(
+        [data-und-contrast]:not([data-und-contrast='auto']),
+        [data-und-contrast]:not([data-und-contrast='auto']) *
+      )
+    ) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant motion-reduce {
+  &:where([data-und-motion='reduced'], [data-und-motion='reduced'] *) {
+    @slot;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:where(
+      :not(
+        [data-und-motion]:not([data-und-motion='auto']),
+        [data-und-motion]:not([data-und-motion='auto']) *
+      )
+    ) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:not([data-und-motion='reduced'], [data-und-motion='reduced'] *)) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant und-reduced-transparency {
+  &:where(
+    [data-und-transparency='reduced'],
+    [data-und-transparency='reduced'] *,
+    [data-und-glass='off'],
+    [data-und-glass='off'] *
+  ) {
+    @slot;
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    &:where(
+      :not(
+        [data-und-transparency]:not([data-und-transparency='auto']),
+        [data-und-transparency]:not([data-und-transparency='auto']) *
+      )
+    ) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant und-touch {
+  &:where([data-und-density='touch'], [data-und-density='touch'] *) {
+    @slot;
+  }
+
+  @media (pointer: coarse) {
+    &:where(
+      :not(
+        [data-und-density]:not([data-und-density='auto']),
+        [data-und-density]:not([data-und-density='auto']) *
+      )
+    ) {
+      @slot;
+    }
+  }
+}
+
+/* Indic scripts: the same language list the tokens use for Indic line heights. */
+@custom-variant und-indic {
+  &:where(:lang(hi, mr, ne, sa, bn, gu, pa, ta, te, kn, ml, or, as, kok, mai)) {
+    @slot;
+  }
+}
+
+@custom-variant und-rtl {
+  &:where(:dir(rtl)) {
+    @slot;
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "@und-ui/email",
+  "version": "0.1.0",
+  "description": "Email-safe UND UI: table-based, inline-styled button and card HTML plus class CSS for inliners, built from @und-ui/tokens with hex colours and px lengths only.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
+    "directory": "packages/email"
+  },
+  "keywords": [
+    "email",
+    "html-email",
+    "design-tokens",
+    "und-ui"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./tokens": "./dist/tokens.js",
+    "./*.css": "./dist/*.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "src",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@und-ui/tokens": "workspace:^",
+    "typescript": "~6.0.3",
+    "vitest": "^4.1.12"
+  }
+}

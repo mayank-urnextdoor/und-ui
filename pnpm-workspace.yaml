@@ -3,6 +3,7 @@ packages:
   - apps/*
   - tests
   - tools
+  - native/react-native
 allowBuilds:
   '@parcel/watcher': false
   esbuild: false

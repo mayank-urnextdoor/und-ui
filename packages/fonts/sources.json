@@ -1,0 +1,342 @@
+{
+  "$comment": "Upstream font files, pinned to one google/fonts commit. sha256 is the SHA-256 of the downloaded file; scripts/fetch.mjs refuses anything that does not match. Ranges follow the Google Fonts CSS API split (verify before changing). pin fixes an axis (a number) or narrows it (a [min, max] pair); Anek keeps weights 500-700, enough for headings, to stay within the Indic budget.",
+  "upstream": {
+    "repository": "https://github.com/google/fonts",
+    "commit": "3be84ecb1cb6f259e6766badc72d86fcb28f5232",
+    "rawBase": "https://raw.githubusercontent.com/google/fonts/3be84ecb1cb6f259e6766badc72d86fcb28f5232/"
+  },
+  "ranges": {
+    "latin": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20B9, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "latin-ext": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20B8, U+20BA-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "cyrillic-ext": "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+    "cyrillic": "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116",
+    "greek-ext": "U+1F00-1FFF",
+    "greek": "U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF",
+    "vietnamese": "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303, U+0309, U+0323, U+1EA0-1EF9, U+20AB",
+    "devanagari": "U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09",
+    "bengali": "U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+25CC, U+A8F1",
+    "gujarati": "U+0951-0952, U+0964-0965, U+0A80-0AFF, U+200C-200D, U+25CC, U+A830-A839",
+    "gurmukhi": "U+0951-0952, U+0964-0965, U+0A01-0A76, U+200C-200D, U+25CC, U+262C, U+A830-A839",
+    "kannada": "U+0951-0952, U+0964-0965, U+0C80-0CF3, U+1CD0, U+1CD2-1CD3, U+1CDA, U+1CF2, U+1CF4, U+200C-200D, U+25CC, U+A830-A835",
+    "malayalam": "U+0307, U+0323, U+0951-0952, U+0964-0965, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC, U+A830-A832",
+    "oriya": "U+0951-0952, U+0964-0965, U+0B01-0B77, U+1CDA, U+1CF2, U+200C-200D, U+25CC",
+    "tamil": "U+0964-0965, U+0B82-0BFA, U+200C-200D, U+25CC",
+    "telugu": "U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC",
+    "arabic": "U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC",
+    "hebrew": "U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CB-25CC, U+FB1D-FB4F"
+  },
+  "families": [
+    {
+      "id": "inter",
+      "family": "Inter",
+      "role": "UI sans (Latin, Greek, Cyrillic, Vietnamese)",
+      "source": {
+        "path": "ofl/inter/Inter[opsz,wght].ttf",
+        "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+      },
+      "license": {
+        "path": "ofl/inter/OFL.txt",
+        "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+      },
+      "pin": {},
+      "display": "swap",
+      "subsets": [
+        "latin",
+        "latin-ext",
+        "cyrillic-ext",
+        "cyrillic",
+        "greek-ext",
+        "greek",
+        "vietnamese"
+      ],
+      "fallback": {
+        "local": ["Arial", "Helvetica Neue", "Helvetica"],
+        "metrics": "arial",
+        "sample": "latin"
+      }
+    },
+    {
+      "id": "noto-sans-devanagari",
+      "family": "Noto Sans Devanagari",
+      "role": "Default Indic face (Hindi, Marathi, Nepali, Sanskrit and more)",
+      "source": {
+        "path": "ofl/notosansdevanagari/NotoSansDevanagari[wdth,wght].ttf",
+        "sha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e"
+      },
+      "license": {
+        "path": "ofl/notosansdevanagari/OFL.txt",
+        "sha256": "a216f6f8d85c7228093e0ee5e258d9d377e6671f68acb4db1930b29583d0f331"
+      },
+      "pin": {
+        "wdth": 100
+      },
+      "display": "swap",
+      "sizeAdjust": "106%",
+      "subsets": ["devanagari"],
+      "fallback": {
+        "local": ["Nirmala UI", "Kohinoor Devanagari", "Mangal"],
+        "metrics": "nirmala-ui",
+        "sample": "devanagari"
+      }
+    },
+    {
+      "id": "noto-sans-bengali",
+      "family": "Noto Sans Bengali",
+      "role": "Bengali and Assamese",
+      "source": {
+        "path": "ofl/notosansbengali/NotoSansBengali[wdth,wght].ttf",
+        "sha256": "dcd42978094e584a849c84a51450eeac40c8826057d566ea6d4b9627a403a05a"
+      },
+      "license": {
+        "path": "ofl/notosansbengali/OFL.txt",
+        "sha256": "754f0e221aa7d5a915489f3bf1f20fe53ddc35ab2834a4d91656d78f9622de70"
+      },
+      "pin": {
+        "wdth": 100
+      },
+      "display": "swap",
+      "sizeAdjust": "106%",
+      "subsets": ["bengali"]
+    },
+    {
+      "id": "noto-sans-gujarati",
+      "family": "Noto Sans Gujarati",
+      "role": "Gujarati",
+      "source": {
+        "path": "ofl/notosansgujarati/NotoSansGujarati[wdth,wght].ttf",
+        "sha256": "9901d8552f1dd5d2c50dbd4caa6f6e174e74e8264f06594ab259ae6e7b1ac428"
+      },
+      "license": {
+        "path": "ofl/notosansgujarati/OFL.txt",
+        "sha256": "c0b88977aa18b5e4fd05d646d560da89fde61b6581fa4507cb00dd90bd1bf7d4"
+      },
+      "pin": {
+        "wdth": 100
+      },
+      "display": "swap",
+      "sizeAdjust": "106%",
+      "subsets": ["gujarati"]
+    },
+    {
+      "id": "noto-sans-gurmukhi",
+      "family": "Noto Sans Gurmukhi",
+      "role": "Punjabi (Gurmukhi)",
+      "source": {
+        "path": "ofl/notosansgurmukhi/NotoSansGurmukhi[wdth,wght].ttf",
+        "sha256": "1e6f728fa620e566f842d81e220265813faa12771214765d289c98e035adc5f2"
+      },
+      "license": {
+        "path": "ofl/notosansgurmukhi/OFL.txt",
+        "sha256": "3f7451b7e2c8381be0c5712f7b0dd5c2d75fe787ae16a99f18b7fa45627a0fde"
+      },
+      "pin": {
+        "wdth": 100
+      },
+      "display": "swap",
+      "sizeAdjust": "106%",
+      "subsets": ["gurmukhi"]
+    },
+    {
+      "id": "noto-sans-kannada",
+      "family": "Noto Sans Kannada",
+      "role": "Kannada",
+      "source": {
+        "path": "ofl/notosanskannada/NotoSansKannada[wdth,wght].ttf",
+        "sha256": "cca4f3b3a8cb12fb261f1b43baf5d2f7f59d90fe123d41f0065ed3a183997ec9"
+      },
+      "license": {
+        "path": "ofl/notosanskannada/OFL.txt",
+        "sha256": "9d49a4e56df9b36403b139f48bf07fd87cc5e716cb3203c54b04b674adb16238"
+      },
+      "pin": {
+        "wdth": 100
+      },
+      "display": "swap",
+      "sizeAdjust": "106%",
+      "subsets": ["kannada"]
+    },
+    {
+      "id": "noto-sans-malayalam",
+      "family": "Noto Sans Malayalam",
+      "role": "Malayalam",
+      "source": {
+        "path": "ofl/notosansmalayalam/NotoSansMalayalam[wdth,wght].ttf",
+        "sha256": "312e0e7c3cc15fa09eb42a8f749eeb246b593ed420e3c81aafe8d910c3a6fb56"
+      },
+      "license": {
+        "path": "ofl/notosansmalayalam/OFL.txt",
+        "sha256": "1df18163a0bf60f02131401ba1609df90051f40c4047684dda1c8a2e9586f7f2"
+      },
+      "pin": {
+        "wdth": 100
+      },
+      "display": "swap",
+      "sizeAdjust": "106%",
+      "subsets": ["malayalam"]
+    },
+    {
+      "id": "noto-sans-oriya",
+      "family": "Noto Sans Oriya",
+      "role": "Odia",
+      "source": {
+        "path": "ofl/notosansoriya/NotoSansOriya[wdth,wght].ttf",
+        "sha256": "910342275d619081b896b4ed25fd9ad6ff320c25591b810de1fcc4beb153ba82"
+      },
+      "license": {
+        "path": "ofl/notosansoriya/OFL.txt",
+        "sha256": "c90ff15ade263a49148e35af34e9c177c6d56881e81260b29f10123e9e227eca"
+      },
+      "pin": {
+        "wdth": 100
+      },
+      "display": "swap",
+      "sizeAdjust": "106%",
+      "subsets": ["oriya"]
+    },
+    {
+      "id": "noto-sans-tamil",
+      "family": "Noto Sans Tamil",
+      "role": "Tamil",
+      "source": {
+        "path": "ofl/notosanstamil/NotoSansTamil[wdth,wght].ttf",
+        "sha256": "aa3a9b321f4b0bb2c40203ffbde9af89713227866e0e13f76e5b9eeea727cf88"
+      },
+      "license": {
+        "path": "ofl/notosanstamil/OFL.txt",
+        "sha256": "f8ff8ce7d0a81bf8d5e121c635ef027250c531f2fd37d5988b8dd6e45f19d7f1"
+      },
+      "pin": {
+        "wdth": 100
+      },
+      "display": "swap",
+      "sizeAdjust": "106%",
+      "subsets": ["tamil"]
+    },
+    {
+      "id": "noto-sans-telugu",
+      "family": "Noto Sans Telugu",
+      "role": "Telugu",
+      "source": {
+        "path": "ofl/notosanstelugu/NotoSansTelugu[wdth,wght].ttf",
+        "sha256": "e618af7bf999df192ed4f388eba2e563f2b5015034e9cbb317b5bd793bd7334d"
+      },
+      "license": {
+        "path": "ofl/notosanstelugu/OFL.txt",
+        "sha256": "481c72a8f1b4f645a7e6b10326be41b2da2c15cb470ff48a07fab773eed00102"
+      },
+      "pin": {
+        "wdth": 100
+      },
+      "display": "swap",
+      "sizeAdjust": "106%",
+      "subsets": ["telugu"]
+    },
+    {
+      "id": "noto-sans-arabic",
+      "family": "Noto Sans Arabic",
+      "role": "Arabic script, including Urdu (RTL)",
+      "source": {
+        "path": "ofl/notosansarabic/NotoSansArabic[wdth,wght].ttf",
+        "sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e"
+      },
+      "license": {
+        "path": "ofl/notosansarabic/OFL.txt",
+        "sha256": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96"
+      },
+      "pin": {
+        "wdth": 100
+      },
+      "display": "swap",
+      "subsets": ["arabic"]
+    },
+    {
+      "id": "noto-sans-hebrew",
+      "family": "Noto Sans Hebrew",
+      "role": "Hebrew (RTL)",
+      "source": {
+        "path": "ofl/notosanshebrew/NotoSansHebrew[wdth,wght].ttf",
+        "sha256": "7ef36a2c3593758cdb622e1bdef4f84523e92fbc3ccc667438dd80ff54c2de88"
+      },
+      "license": {
+        "path": "ofl/notosanshebrew/OFL.txt",
+        "sha256": "9b9fe028b5ba74d231659a1bbaf0ed09b11e759d1ca6a070999e16d151616b47"
+      },
+      "pin": {
+        "wdth": 100
+      },
+      "display": "swap",
+      "subsets": ["hebrew"]
+    },
+    {
+      "id": "anek-latin",
+      "family": "Anek Latin",
+      "role": "Display face for the Kesar theme (Latin)",
+      "source": {
+        "path": "ofl/aneklatin/AnekLatin[wdth,wght].ttf",
+        "sha256": "ef7077abf2166add6ab6a64b4a4a4407859bf4f9e5b9058b51ac01ada136b295"
+      },
+      "license": {
+        "path": "ofl/aneklatin/OFL.txt",
+        "sha256": "de62be758bba267e653a5f457dfebb4680957e2c343eb3e7de15aff4746bed05"
+      },
+      "pin": {
+        "wdth": 100,
+        "wght": [500, 700]
+      },
+      "display": "optional",
+      "subsets": ["latin", "latin-ext"],
+      "fallback": {
+        "local": ["Arial", "Helvetica Neue", "Helvetica"],
+        "metrics": "arial",
+        "sample": "latin"
+      }
+    },
+    {
+      "id": "anek-devanagari",
+      "family": "Anek Devanagari",
+      "role": "Display face for the Kesar theme (Devanagari)",
+      "source": {
+        "path": "ofl/anekdevanagari/AnekDevanagari[wdth,wght].ttf",
+        "sha256": "b88cf0ff5705599b2f16fce4ba9ce2029f76106dd24f0419976c417d89f20888"
+      },
+      "license": {
+        "path": "ofl/anekdevanagari/OFL.txt",
+        "sha256": "de62be758bba267e653a5f457dfebb4680957e2c343eb3e7de15aff4746bed05"
+      },
+      "pin": {
+        "wdth": 100,
+        "wght": [500, 700]
+      },
+      "display": "optional",
+      "subsets": ["devanagari"]
+    },
+    {
+      "id": "geist-mono",
+      "family": "Geist Mono",
+      "role": "Code",
+      "source": {
+        "path": "ofl/geistmono/GeistMono[wght].ttf",
+        "sha256": "d00e590b8eb3a59acc329b2d044fd143ae935090b7da33199ebee27cc7de8196"
+      },
+      "license": {
+        "path": "ofl/geistmono/OFL.txt",
+        "sha256": "1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f"
+      },
+      "pin": {},
+      "display": "swap",
+      "subsets": ["latin", "latin-ext", "cyrillic"],
+      "fallback": {
+        "local": ["Courier New", "Courier"],
+        "metrics": "courier-new",
+        "sample": "latin"
+      }
+    }
+  ],
+  "budgets": {
+    "$comment": "Bytes per WOFF2 file (design-language 2.4: <=120 KB Latin, <=220 KB per Indic script) and for the whole files/ directory.",
+    "latin": 122880,
+    "indic": 225280,
+    "other": 225280,
+    "total": 4194304
+  }
+}

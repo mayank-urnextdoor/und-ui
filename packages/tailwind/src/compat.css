@@ -1,0 +1,14 @@
+/*
+ * Names from the 0.0.0 placeholder preset (bg-und-accent, rounded-und-control),
+ * kept so early adopters do not break. Prefer the token preset names
+ * (bg-accent-solid, rounded-control).
+ */
+@theme inline {
+  --color-und-accent: var(--und-color-accent);
+  --color-und-on-accent: var(--und-color-on-accent);
+  --color-und-neutral: var(--und-color-neutral);
+  --color-und-danger: var(--und-color-danger);
+  --color-und-success: var(--und-color-success);
+  --color-und-warning: var(--und-color-warning);
+  --radius-und-control: var(--und-radius-control);
+}
