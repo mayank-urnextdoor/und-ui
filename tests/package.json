@@ -1,0 +1,31 @@
+{
+  "name": "@und-ui/test-utils",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared test utilities for UND UI: fixtures, axe-core checks, cross-root accessibility helpers and Vitest browser commands.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./commands": {
+      "types": "./dist/commands.d.ts",
+      "default": "./dist/commands.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "axe-core": "^4.14.1",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@vitest/browser-playwright": "^4.1.12",
+    "playwright": "^1.65.1",
+    "vitest": "^4.1.12"
+  }
+}

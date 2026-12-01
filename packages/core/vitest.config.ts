@@ -1,0 +1,36 @@
+import { playwright } from '@vitest/browser-playwright';
+import { undCommands } from '@und-ui/test-utils/commands';
+import { defineConfig } from 'vitest/config';
+
+const engines = ['chromium', 'firefox', 'webkit'] as const;
+
+export default defineConfig({
+  test: {
+    projects: [
+      {
+        test: {
+          name: 'ssr',
+          include: ['test/ssr/**/*.test.ts'],
+          environment: 'node',
+          testTimeout: 30_000,
+        },
+      },
+      {
+        test: {
+          name: 'browser',
+          include: ['test/**/*.test.ts'],
+          exclude: ['test/ssr/**'],
+          setupFiles: ['./test/setup.ts'],
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright(),
+            commands: undCommands,
+            screenshotFailures: false,
+            instances: engines.map((browser) => ({ browser, name: browser })),
+          },
+        },
+      },
+    ],
+  },
+});

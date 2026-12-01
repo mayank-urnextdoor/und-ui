@@ -2,3 +2,5 @@ packages:
   - packages/*
   - apps/*
   - tests
+allowBuilds:
+  rs-module-lexer: false

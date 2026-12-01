@@ -1,0 +1,498 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/components/visually-hidden/visually-hidden.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Hides content visually while keeping it available to assistive technology\n(the standard clip pattern). Content stays in the light DOM, so it is read\nand translated even before the element upgrades.",
+          "name": "UndVisuallyHidden",
+          "slots": [
+            {
+              "description": "Content for assistive technology.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-visually-hidden'"
+            },
+            {
+              "kind": "field",
+              "name": "focusable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Show the content while something inside it has focus (skip links).",
+              "attribute": "focusable",
+              "default": "false",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "focusable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Show the content while something inside it has focus (skip links).",
+              "fieldName": "focusable",
+              "attribute": "focusable",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-visually-hidden",
+          "customElement": true,
+          "summary": "Screen-reader-only content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndVisuallyHidden",
+          "declaration": {
+            "name": "UndVisuallyHidden",
+            "module": "src/components/visually-hidden/visually-hidden.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/button/button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A button with native `<button>` semantics. The real `<button>` lives in the\nshadow root (focus is delegated to it); the host is form-associated, so\n`type=\"submit\"` and `type=\"reset\"` act on the owning form through\n`ElementInternals`.",
+          "name": "UndButton",
+          "cssProperties": [
+            {
+              "description": "Main color of the button tone.",
+              "name": "--und-button-tone"
+            },
+            {
+              "description": "Text color on the tone color (solid variant).",
+              "name": "--und-button-on-tone"
+            },
+            {
+              "description": "Minimum block size (md).",
+              "name": "--und-button-height"
+            },
+            {
+              "description": "Inline padding (md).",
+              "name": "--und-button-padding-inline"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-button-radius"
+            },
+            {
+              "description": "Gap between icon slots and label.",
+              "name": "--und-button-gap"
+            },
+            {
+              "description": "Font size (md).",
+              "name": "--und-button-font-size"
+            },
+            {
+              "description": "Font weight.",
+              "name": "--und-button-font-weight"
+            },
+            {
+              "description": "Focus ring color.",
+              "name": "--und-focus-ring-color"
+            },
+            {
+              "description": "Focus ring width.",
+              "name": "--und-focus-ring-width"
+            },
+            {
+              "description": "Focus ring offset.",
+              "name": "--und-focus-ring-offset"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<button>` element.",
+              "name": "base"
+            },
+            {
+              "description": "The loading indicator.",
+              "name": "spinner"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The button label.",
+              "name": ""
+            },
+            {
+              "description": "Content before the label, such as an icon.",
+              "name": "start"
+            },
+            {
+              "description": "Content after the label, such as an icon.",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-button'"
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "referenceTarget",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'control'"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'solid' | 'soft' | 'outline' | 'ghost' | 'link'"
+              },
+              "description": "Visual style.",
+              "attribute": "variant",
+              "default": "'solid'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'neutral' | 'primary' | 'danger' | 'success' | 'warning'"
+              },
+              "description": "Color intent.",
+              "attribute": "tone",
+              "default": "'primary'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the button.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "description": "Behaviour inside a form, as on a native button.",
+              "attribute": "type",
+              "default": "'button'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the button. It is removed from the tab order, as natively. For a\nfocusable \"disabled with explanation\" button, use `loading` or wait for\nthe planned `disabled-focusable` option.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
+              "attribute": "loading",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loadingLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text announced through a polite live region when `loading` turns on.",
+              "attribute": "loading-label"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner button). Prefer visible text when you can.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data when this button submits the form.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value submitted with `name` when this button submits the form.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "fullWidth",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stretches the button to the inline size of its container.",
+              "attribute": "full-width",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form the button is associated with, if any.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Activates the button as a user click would (respects disabled and loading)."
+            },
+            {
+              "kind": "method",
+              "name": "#control",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLButtonElement | null"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#handleClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#submit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'solid' | 'soft' | 'outline' | 'ghost' | 'link'"
+              },
+              "description": "Visual style.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'solid'"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'primary' | 'danger' | 'success' | 'warning'"
+              },
+              "description": "Color intent.",
+              "fieldName": "tone",
+              "attribute": "tone",
+              "default": "'primary'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the button.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "description": "Behaviour inside a form, as on a native button.",
+              "fieldName": "type",
+              "attribute": "type",
+              "default": "'button'"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the button. It is removed from the tab order, as natively. For a\nfocusable \"disabled with explanation\" button, use `loading` or wait for\nthe planned `disabled-focusable` option.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
+              "fieldName": "loading",
+              "attribute": "loading",
+              "default": "false"
+            },
+            {
+              "name": "loading-label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text announced through a polite live region when `loading` turns on.",
+              "fieldName": "loadingLabel",
+              "attribute": "loading-label"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner button). Prefer visible text when you can.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data when this button submits the form.",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value submitted with `name` when this button submits the form.",
+              "fieldName": "value",
+              "attribute": "value"
+            },
+            {
+              "name": "full-width",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stretches the button to the inline size of its container.",
+              "fieldName": "fullWidth",
+              "attribute": "full-width",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-button",
+          "customElement": true,
+          "summary": "Triggers an action or submits a form."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndButton",
+          "declaration": {
+            "name": "UndButton",
+            "module": "src/components/button/button.ts"
+          }
+        }
+      ]
+    }
+  ]
+}

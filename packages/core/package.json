@@ -1,0 +1,80 @@
+{
+  "name": "@und-ui/core",
+  "version": "0.0.0",
+  "description": "UND UI web components: Lit 3 custom elements, the Custom Elements Manifest and shared controllers.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
+    "directory": "packages/core"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./runtime.js": {
+      "types": "./dist/runtime.d.ts",
+      "default": "./dist/runtime.js"
+    },
+    "./all.js": {
+      "types": "./dist/all.d.ts",
+      "default": "./dist/all.js"
+    },
+    "./button.js": {
+      "types": "./dist/button.d.ts",
+      "default": "./dist/button.js"
+    },
+    "./visually-hidden.js": {
+      "types": "./dist/visually-hidden.d.ts",
+      "default": "./dist/visually-hidden.js"
+    },
+    "./base/*": {
+      "types": "./dist/base/*.d.ts",
+      "default": "./dist/base/*.js"
+    },
+    "./controllers/*": {
+      "types": "./dist/controllers/*.d.ts",
+      "default": "./dist/controllers/*.js"
+    },
+    "./utils/*": {
+      "types": "./dist/utils/*.d.ts",
+      "default": "./dist/utils/*.js"
+    },
+    "./custom-elements.json": "./custom-elements.json",
+    "./package.json": "./package.json"
+  },
+  "customElements": "custom-elements.json",
+  "sideEffects": [
+    "./dist/all.js",
+    "./dist/button.js",
+    "./dist/visually-hidden.js"
+  ],
+  "files": [
+    "dist",
+    "custom-elements.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cem analyze --config custom-elements-manifest.config.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "size": "size-limit"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.0",
+    "invokers-polyfill": "^1.0.5",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@lit-labs/ssr": "^4.1.0",
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@und-ui/test-utils": "workspace:*",
+    "@vitest/browser-playwright": "^4.1.12",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.65.1",
+    "size-limit": "^14.3.0",
+    "vitest": "^4.1.12"
+  }
+}
