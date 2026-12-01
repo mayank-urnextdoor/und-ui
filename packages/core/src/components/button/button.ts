@@ -1,4 +1,5 @@
 import { html, nothing, type CSSResultGroup, type PropertyValues, type TemplateResult } from 'lit';
+import { installInvokerCommands, setCommandForElement } from '../../utils/invoker-commands.js';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
 import { linkRel, safeHref } from '../../utils/safe-url.js';
@@ -50,6 +51,12 @@ export interface PressedChangeDetail {
  */
 export class UndButton extends UndElement {
   static override tagName = 'und-button';
+
+  /** Registers the element and the invoker commands fallback where it is needed. */
+  static override define(this: typeof UndElement, tagName?: string): void {
+    super.define(tagName);
+    void installInvokerCommands();
+  }
   static formAssociated = true;
   static override shadowRootOptions: ShadowRootInit = {
     ...UndElement.shadowRootOptions,
@@ -171,14 +178,15 @@ export class UndButton extends UndElement {
   declare pressed: boolean;
 
   /**
-   * Renders a native link (`<a href>`) styled as a button. `javascript:`,
-   * `data:` and `vbscript:` URLs are rejected.
+   * Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and
+   * relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).
    * @attr href
    */
   declare href: string | undefined;
 
   /**
-   * Link target (link mode). `_blank` adds `rel="noopener noreferrer"`.
+   * Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds
+   * `rel="noopener noreferrer"`.
    * @attr target
    */
   declare target: string | undefined;
@@ -273,18 +281,17 @@ export class UndButton extends UndElement {
   /**
    * `commandfor` is an id reference and cannot cross into the shadow root, so
    * the inner button gets its target element through `commandForElement`
-   * (native, or the lazily loaded polyfill).
+   * (native, or the fallback's own record where unsupported).
    */
   #linkCommandTarget(): void {
-    const control = this.#control() as
-      (HTMLElement & { commandForElement?: Element | null }) | null;
-    if (control?.localName !== 'button' || !('commandForElement' in control)) return;
+    const control = this.#control();
+    if (!(control instanceof HTMLButtonElement)) return;
     const root = this.getRootNode() as Partial<Document | ShadowRoot>;
     const target =
       this.command && this.commandFor && !this.#blocked
         ? (root.getElementById?.(this.commandFor) ?? null)
         : null;
-    if (control.commandForElement !== target) control.commandForElement = target;
+    setCommandForElement(control, target);
   }
 
   #handleClick = (event: MouseEvent): void => {

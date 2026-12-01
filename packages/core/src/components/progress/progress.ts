@@ -1,6 +1,5 @@
 import { css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
-import { styleMap } from 'lit/directives/style-map.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
 
 export type ProgressVariant = 'linear' | 'circular';
@@ -248,6 +247,21 @@ export class UndProgress extends UndElement {
     }
   }
 
+  /**
+   * The bar width is set through the CSSOM, not a `style` attribute: a strict
+   * `style-src` CSP (no `'unsafe-inline'`) blocks style attributes written by
+   * the template, which would leave the bar empty.
+   */
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated(changed);
+    const bar = this.renderRoot.querySelector<HTMLElement>('.bar');
+    if (!bar) return;
+    const current = this.#current;
+    const max = this.max > 0 ? this.max : 100;
+    if (current === undefined) bar.style.removeProperty('--_value');
+    else bar.style.setProperty('--_value', `${(current / max) * 100}%`);
+  }
+
   /** The value clamped to 0..max, or `undefined` when indeterminate. */
   get #current(): number | undefined {
     const { value } = this;
@@ -291,11 +305,7 @@ export class UndProgress extends UndElement {
               }
             ></circle>
           </svg>`
-        : html`<span
-            part="indicator"
-            class="bar"
-            style=${styleMap({ '--_value': determinate ? `${fraction * 100}%` : undefined })}
-          ></span>`;
+        : html`<span part="indicator" class="bar"></span>`;
     return html`<div
       part="base"
       class="${this.variant === 'circular' ? 'circular' : 'track'} ${classes}"

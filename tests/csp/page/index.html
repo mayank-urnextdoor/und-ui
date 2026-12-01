@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>UND UI under a strict CSP</title>
+    <script src="/probe.js"></script>
+    <script type="module" src="/bundle/entry.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Strict CSP and Trusted Types</h1>
+
+      <section aria-label="Dialogs">
+        <und-button id="open-dialog" command="--und-open" commandfor="dialog"
+          >Open dialog</und-button
+        >
+        <und-dialog id="dialog" label="Strict dialog">
+          <p>Dialog body.</p>
+          <und-button id="close-dialog" slot="footer" command="--und-close" commandfor="dialog"
+            >Done</und-button
+          >
+        </und-dialog>
+
+        <und-button id="open-native" command="show-modal" commandfor="native-dialog"
+          >Open native dialog</und-button
+        >
+        <dialog id="native-dialog" aria-label="Native dialog">
+          <button type="button" id="close-native" command="close" commandfor="native-dialog">
+            Close
+          </button>
+        </dialog>
+
+        <und-button id="open-drawer" command="--und-toggle" commandfor="drawer"
+          >Open drawer</und-button
+        >
+        <und-drawer id="drawer" label="Strict drawer"><p>Drawer body.</p></und-drawer>
+      </section>
+
+      <section aria-label="Popups">
+        <und-button id="popover-trigger">Details</und-button>
+        <und-popover id="popover" for="popover-trigger" label="Details">Popover text.</und-popover>
+
+        <und-menu id="menu">
+          <button slot="trigger" type="button" id="menu-trigger">File</button>
+          <und-menu-item value="new">New</und-menu-item>
+          <und-menu-item value="open">Open</und-menu-item>
+        </und-menu>
+
+        <und-button id="tooltip-trigger">Save</und-button>
+        <und-tooltip for="tooltip-trigger" open-delay="0" close-delay="0"
+          >Saves a draft</und-tooltip
+        >
+
+        <und-button id="toast-trigger">Notify</und-button>
+      </section>
+
+      <section aria-label="Forms">
+        <und-progress id="progress" label="Upload" value="50"></und-progress>
+        <und-progress label="Sync" variant="circular" value="25"></und-progress>
+        <und-slider id="slider" label="Volume" value="40"></und-slider>
+        <label for="city">City</label>
+        <und-select id="select" mode="custom">
+          <select id="city" name="city">
+            <option value="agra">Agra</option>
+            <option value="bhopal" selected>Bhopal</option>
+            <option value="delhi">Delhi</option>
+          </select>
+        </und-select>
+        <und-combobox id="combobox" label="Town" name="town">
+          <option value="agra">Agra</option>
+          <option value="bhopal">Bhopal</option>
+          <option value="delhi">Delhi</option>
+        </und-combobox>
+        <und-text-field label="Name" name="name"></und-text-field>
+        <und-checkbox label="Remember me"></und-checkbox>
+        <und-switch label="Dark mode"></und-switch>
+      </section>
+
+      <section aria-label="Content">
+        <und-link href="/elsewhere" target="_blank">Elsewhere</und-link>
+        <und-card href="/card"><span slot="heading">Card</span>Body</und-card>
+        <und-avatar name="Asha Rao"></und-avatar>
+        <und-badge>New</und-badge>
+        <und-alert><span slot="title">Saved</span>Your profile was updated.</und-alert>
+        <und-tabs label="Account">
+          <und-tab value="profile">Profile</und-tab>
+          <und-tab value="billing">Billing</und-tab>
+          <und-tab-panel value="profile">Profile panel</und-tab-panel>
+          <und-tab-panel value="billing">Billing panel</und-tab-panel>
+        </und-tabs>
+        <und-table>
+          <table>
+            <caption>
+              Members
+            </caption>
+            <thead>
+              <tr>
+                <th>Name</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Asha</td>
+              </tr>
+            </tbody>
+          </table>
+        </und-table>
+        <und-accordion>
+          <details>
+            <summary>Section</summary>
+            Accordion body.
+          </details>
+        </und-accordion>
+        <und-breadcrumb label="Path">
+          <und-breadcrumb-item href="/">Home</und-breadcrumb-item>
+          <und-breadcrumb-item>Here</und-breadcrumb-item>
+        </und-breadcrumb>
+        <und-pagination total="5" page="2" href-template="?page={page}"></und-pagination>
+        <und-spinner></und-spinner>
+        <und-skeleton lines="2"></und-skeleton>
+      </section>
+    </main>
+  </body>
+</html>

@@ -140,7 +140,7 @@ export class UndButton {
     return this.#el.pressed;
   }
 
-  /** Renders a native link (`<a href>`) styled as a button. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+  /** Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
   @Input()
   set href(value: UndButtonElement['href']) {
     this.#el.href = value;
@@ -149,7 +149,7 @@ export class UndButton {
     return this.#el.href;
   }
 
-  /** Link target (link mode). `_blank` adds `rel="noopener noreferrer"`. */
+  /** Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
   @Input()
   set target(value: UndButtonElement['target']) {
     this.#el.target = value;

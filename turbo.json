@@ -18,6 +18,11 @@
       "dependsOn": ["build", "@und-ui/core#test"],
       "outputs": []
     },
+    "@und-ui/test-utils#test": {
+      "dependsOn": ["build", "@und-ui/core#build"],
+      "inputs": ["$TURBO_DEFAULT$", "../packages/core/dist/**"],
+      "outputs": []
+    },
     "size": {
       "dependsOn": ["build"],
       "outputs": []

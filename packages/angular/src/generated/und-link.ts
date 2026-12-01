@@ -14,7 +14,7 @@ import type { UndLink as UndLinkElement } from '@und-ui/core';
 export class UndLink {
   readonly #el: UndLinkElement = inject<ElementRef<UndLinkElement>>(ElementRef).nativeElement;
 
-  /** Destination URL. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+  /** Destination URL. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
   @Input()
   set href(value: UndLinkElement['href']) {
     this.#el.href = value;
@@ -23,7 +23,7 @@ export class UndLink {
     return this.#el.href;
   }
 
-  /** Browsing context. `_blank` adds `rel="noopener noreferrer"`, an icon and a "(opens in new tab)" note for assistive technology. */
+  /** Browsing context. Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`; `_blank` also adds an icon and a "(opens in new tab)" note for assistive technology. */
   @Input()
   set target(value: UndLinkElement['target']) {
     this.#el.target = value;

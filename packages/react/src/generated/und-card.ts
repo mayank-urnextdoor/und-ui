@@ -12,9 +12,9 @@ export interface UndCardProps
   variant?: UndCardElement['variant'];
   /** Level of the heading (1 to 6), so the card fits the page outline. */
   headingLevel?: UndCardElement['headingLevel'];
-  /** Makes the card interactive: the heading becomes a link whose hit area covers the card. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+  /** Makes the card interactive: the heading becomes a link whose hit area covers the card. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
   href?: UndCardElement['href'];
-  /** Link target (with `href`). `_blank` adds `rel="noopener noreferrer"`. */
+  /** Link target (with `href`). Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
   target?: UndCardElement['target'];
   /** Link relationship (with `href`). */
   rel?: UndCardElement['rel'];

@@ -1,6 +1,7 @@
 import { html, nothing, svg, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
+import { safeHref } from '../../utils/safe-url.js';
 import { deepActiveElement } from '../../utils/ssr-safe.js';
 import { paginationStyles } from './pagination.styles.js';
 
@@ -130,7 +131,8 @@ export class UndPagination extends UndElement {
 
   /**
    * URL pattern for page links; `{page}` is replaced by the page number (for
-   * example `?page={page}`). Without it, pages are buttons.
+   * example `?page={page}`). Without it, pages are buttons. Only http(s),
+   * mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`).
    * @attr href-template
    */
   declare hrefTemplate: string | undefined;
@@ -230,7 +232,7 @@ export class UndPagination extends UndElement {
     return html`<a
       part=${part}
       class="item"
-      href=${this.hrefTemplate.replaceAll('{page}', String(target))}
+      href=${safeHref(this.hrefTemplate.replaceAll('{page}', String(target))) ?? nothing}
       aria-label=${label}
       aria-current=${current ? 'page' : nothing}
       @click=${onClick}

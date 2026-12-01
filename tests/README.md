@@ -12,3 +12,11 @@ Shared test utilities (private workspace package).
 - `@und-ui/test-utils/commands`: register `undCommands` in a Vitest browser config.
 - `@und-ui/test-utils/setup`: `setupFiles` entry that fails a test on any console warning or
   error.
+- `@und-ui/test-utils/static-server`: `startStaticServer()`, a small Node static server that sends
+  fixed headers (Vitest browser mode cannot set a CSP on its pages).
+- `csp/run.mjs` (`pnpm test` here): the strict CSP + Trusted Types suite. It bundles
+  `@und-ui/core/all.js`, serves `csp/page` with
+  `default-src 'self'; script-src 'self'; style-src 'self'; require-trusted-types-for 'script'; trusted-types lit-html`,
+  exercises the overlays, progress, slider, toast, select and combobox in Chromium, Firefox and
+  WebKit (plus a Chromium pass with native invoker commands stubbed out), and fails on any CSP
+  violation or console error.

@@ -14,7 +14,7 @@ import type { UndAvatar as UndAvatarElement } from '@und-ui/core';
 export class UndAvatar {
   readonly #el: UndAvatarElement = inject<ElementRef<UndAvatarElement>>(ElementRef).nativeElement;
 
-  /** Image URL. Loaded lazily; on error the initials are shown. */
+  /** Image URL. Loaded lazily; on error the initials are shown. Only http(s), blob, `data:image/...` and relative URLs are loaded (see `setAllowedUrlSchemes()`). */
   @Input()
   set src(value: UndAvatarElement['src']) {
     this.#el.src = value;

@@ -25,7 +25,7 @@ declare module 'svelte/elements' {
       'onund-dismiss'?: (event: CustomEvent<unknown>) => void;
     };
     'und-avatar': Omit<HTMLAttributes<UndAvatarElement>, 'src' | 'name' | 'size' | 'shape' | 'status' | 'statusLabel' | 'status-label' | 'decorative' | 'loading' | 'referrerPolicy' | 'referrerpolicy'> & {
-      /** Image URL. Loaded lazily; on error the initials are shown. */
+      /** Image URL. Loaded lazily; on error the initials are shown. Only http(s), blob, `data:image/...` and relative URLs are loaded (see `setAllowedUrlSchemes()`). */
       src?: UndAvatarElement['src'];
       /** Name of the person or entity: the accessible name and the source of the initials. */
       name?: UndAvatarElement['name'];
@@ -72,7 +72,7 @@ declare module 'svelte/elements' {
       label?: UndBreadcrumbElement['label'];
     };
     'und-breadcrumb-item': Omit<HTMLAttributes<UndBreadcrumbItemElement>, 'href' | 'current'> & {
-      /** Link target. Without it the item renders as plain text. */
+      /** Link target. Without it the item renders as plain text. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`). */
       href?: UndBreadcrumbItemElement['href'];
       /** Marks this item as the current page. By default the last item is current. */
       current?: UndBreadcrumbItemElement['current'];
@@ -106,9 +106,9 @@ declare module 'svelte/elements' {
       toggle?: UndButtonElement['toggle'];
       /** Pressed state of a toggle button. Setting it also exposes `aria-pressed`. */
       pressed?: UndButtonElement['pressed'];
-      /** Renders a native link (`<a href>`) styled as a button. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+      /** Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
       href?: UndButtonElement['href'];
-      /** Link target (link mode). `_blank` adds `rel="noopener noreferrer"`. */
+      /** Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
       target?: UndButtonElement['target'];
       /** Link relationship (link mode). */
       rel?: UndButtonElement['rel'];
@@ -129,9 +129,9 @@ declare module 'svelte/elements' {
       variant?: UndCardElement['variant'];
       /** Level of the heading (1 to 6), so the card fits the page outline. */
       headingLevel?: UndCardElement['headingLevel'];
-      /** Makes the card interactive: the heading becomes a link whose hit area covers the card. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+      /** Makes the card interactive: the heading becomes a link whose hit area covers the card. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
       href?: UndCardElement['href'];
-      /** Link target (with `href`). `_blank` adds `rel="noopener noreferrer"`. */
+      /** Link target (with `href`). Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
       target?: UndCardElement['target'];
       /** Link relationship (with `href`). */
       rel?: UndCardElement['rel'];
@@ -314,9 +314,9 @@ declare module 'svelte/elements' {
       toggle?: UndIconButtonElement['toggle'];
       /** Pressed state of a toggle button. Setting it also exposes `aria-pressed`. */
       pressed?: UndIconButtonElement['pressed'];
-      /** Renders a native link (`<a href>`) styled as a button. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+      /** Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
       href?: UndIconButtonElement['href'];
-      /** Link target (link mode). `_blank` adds `rel="noopener noreferrer"`. */
+      /** Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
       target?: UndIconButtonElement['target'];
       /** Link relationship (link mode). */
       rel?: UndIconButtonElement['rel'];
@@ -333,9 +333,9 @@ declare module 'svelte/elements' {
       'onund-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
     };
     'und-link': Omit<HTMLAttributes<UndLinkElement>, 'href' | 'target' | 'rel' | 'download' | 'variant' | 'underline' | 'newTabLabel' | 'new-tab-label'> & {
-      /** Destination URL. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+      /** Destination URL. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
       href?: UndLinkElement['href'];
-      /** Browsing context. `_blank` adds `rel="noopener noreferrer"`, an icon and a "(opens in new tab)" note for assistive technology. */
+      /** Browsing context. Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`; `_blank` also adds an icon and a "(opens in new tab)" note for assistive technology. */
       target?: UndLinkElement['target'];
       /** Link relationship tokens. */
       rel?: UndLinkElement['rel'];
@@ -389,7 +389,7 @@ declare module 'svelte/elements' {
       siblings?: UndPaginationElement['siblings'];
       /** Pages always shown at the start and the end. */
       boundaries?: UndPaginationElement['boundaries'];
-      /** URL pattern for page links; `{page}` is replaced by the page number (for example `?page={page}`). Without it, pages are buttons. */
+      /** URL pattern for page links; `{page}` is replaced by the page number (for example `?page={page}`). Without it, pages are buttons. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`). */
       hrefTemplate?: UndPaginationElement['hrefTemplate'];
       /** Accessible name of the navigation landmark (localise it). */
       label?: UndPaginationElement['label'];

@@ -9,9 +9,9 @@ import type { UndLink as UndLinkElement } from '@und-ui/core';
 export const UndLink = defineComponent({
   name: 'UndLink',
   props: {
-    /** Destination URL. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+    /** Destination URL. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
     href: { type: String as PropType<UndLinkElement['href']>, default: undefined },
-    /** Browsing context. `_blank` adds `rel="noopener noreferrer"`, an icon and a "(opens in new tab)" note for assistive technology. */
+    /** Browsing context. Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`; `_blank` also adds an icon and a "(opens in new tab)" note for assistive technology. */
     target: { type: String as PropType<UndLinkElement['target']>, default: undefined },
     /** Link relationship tokens. */
     rel: { type: String as PropType<UndLinkElement['rel']>, default: undefined },

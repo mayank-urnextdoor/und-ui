@@ -41,9 +41,19 @@ const strings: FieldStrings = {
   optional: '(optional)',
 };
 
-/** Replaces built-in field strings (for example with a Hindi bundle). */
+const FIELD_STRING_KEYS = Object.keys(strings) as (keyof FieldStrings)[];
+
+/**
+ * Replaces built-in field strings (for example with a Hindi bundle). Only the
+ * known keys (`errorPrefix`, `required`, `optional`) with string values are
+ * read, from the object's own properties; anything else is ignored.
+ */
 export function setFieldStrings(next: Partial<FieldStrings>): void {
-  Object.assign(strings, next);
+  for (const key of FIELD_STRING_KEYS) {
+    if (!Object.hasOwn(next, key)) continue;
+    const value: unknown = next[key];
+    if (typeof value === 'string') strings[key] = value;
+  }
 }
 
 /** The current built-in field strings. */

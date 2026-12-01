@@ -622,7 +622,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Image URL. Loaded lazily; on error the initials are shown.",
+              "description": "Image URL. Loaded lazily; on error the initials are shown. Only http(s),\nblob, `data:image/...` and relative URLs are loaded (see\n`setAllowedUrlSchemes()`).",
               "attribute": "src"
             },
             {
@@ -744,7 +744,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Image URL. Loaded lazily; on error the initials are shown.",
+              "description": "Image URL. Loaded lazily; on error the initials are shown. Only http(s),\nblob, `data:image/...` and relative URLs are loaded (see\n`setAllowedUrlSchemes()`).",
               "fieldName": "src",
               "attribute": "src"
             },
@@ -1148,7 +1148,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target. Without it the item renders as plain text.",
+              "description": "Link target. Without it the item renders as plain text. Only http(s),\nmailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`).",
               "attribute": "href",
               "reflects": true
             },
@@ -1190,7 +1190,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target. Without it the item renders as plain text.",
+              "description": "Link target. Without it the item renders as plain text. Only http(s),\nmailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`).",
               "fieldName": "href",
               "attribute": "href"
             },
@@ -1328,6 +1328,32 @@
               },
               "static": true,
               "default": "'und-button'"
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "typeof UndElement"
+                  }
+                },
+                {
+                  "name": "tagName",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element and the invoker commands fallback where it is needed."
             },
             {
               "kind": "field",
@@ -1525,7 +1551,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. `javascript:`,\n`data:` and `vbscript:` URLs are rejected.",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "attribute": "href"
             },
             {
@@ -1535,7 +1561,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "attribute": "target"
             },
             {
@@ -1652,7 +1678,7 @@
                   "text": "void"
                 }
               },
-              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the lazily loaded polyfill)."
+              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the fallback's own record where unsupported)."
             },
             {
               "kind": "field",
@@ -1851,7 +1877,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. `javascript:`,\n`data:` and `vbscript:` URLs are rejected.",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "fieldName": "href",
               "attribute": "href"
             },
@@ -1860,7 +1886,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "fieldName": "target",
               "attribute": "target"
             },
@@ -2031,7 +2057,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Makes the card interactive: the heading becomes a link whose hit area\ncovers the card. `javascript:`, `data:` and `vbscript:` URLs are rejected.",
+              "description": "Makes the card interactive: the heading becomes a link whose hit area\ncovers the card. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "attribute": "href"
             },
             {
@@ -2041,7 +2067,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (with `href`). `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "description": "Link target (with `href`). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "attribute": "target"
             },
             {
@@ -2115,7 +2141,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Makes the card interactive: the heading becomes a link whose hit area\ncovers the card. `javascript:`, `data:` and `vbscript:` URLs are rejected.",
+              "description": "Makes the card interactive: the heading becomes a link whose hit area\ncovers the card. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "fieldName": "href",
               "attribute": "href"
             },
@@ -2124,7 +2150,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (with `href`). `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "description": "Link target (with `href`). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "fieldName": "target",
               "attribute": "target"
             },
@@ -4774,6 +4800,32 @@
               "default": "'und-dialog'"
             },
             {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "typeof UndElement"
+                  }
+                },
+                {
+                  "name": "tagName",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element and the invoker commands fallback where it is needed."
+            },
+            {
               "kind": "field",
               "name": "open",
               "privacy": "public",
@@ -5539,6 +5591,36 @@
               "attribute": "placement",
               "default": "'end'",
               "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "typeof UndElement"
+                  }
+                },
+                {
+                  "name": "tagName",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element and the invoker commands fallback where it is needed.",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
             },
             {
               "kind": "field",
@@ -6356,7 +6438,7 @@
               }
             }
           ],
-          "description": "Replaces built-in field strings (for example with a Hindi bundle)."
+          "description": "Replaces built-in field strings (for example with a Hindi bundle). Only the\nknown keys (`errorPrefix`, `required`, `optional`) with string values are\nread, from the object's own properties; anything else is ignored."
         },
         {
           "kind": "function",
@@ -7550,6 +7632,36 @@
               }
             },
             {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "typeof UndElement"
+                  }
+                },
+                {
+                  "name": "tagName",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element and the invoker commands fallback where it is needed.",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "formAssociated",
               "type": {
@@ -7781,7 +7893,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. `javascript:`,\n`data:` and `vbscript:` URLs are rejected.",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "attribute": "href",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -7795,7 +7907,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "attribute": "target",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -7960,7 +8072,7 @@
                   "text": "void"
                 }
               },
-              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the lazily loaded polyfill).",
+              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the fallback's own record where unsupported).",
               "inheritedFrom": {
                 "name": "UndButton",
                 "module": "src/components/button/button.ts"
@@ -8250,7 +8362,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. `javascript:`,\n`data:` and `vbscript:` URLs are rejected.",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "fieldName": "href",
               "attribute": "href",
               "inheritedFrom": {
@@ -8263,7 +8375,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "fieldName": "target",
               "attribute": "target",
               "inheritedFrom": {
@@ -8343,7 +8455,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A native link (`<a href>`) with UND styling. Links that open a new tab get\n`rel=\"noopener noreferrer\"`, an external-link icon and a visually hidden\n\"(opens in new tab)\" note in their accessible name. Unsafe URLs\n(`javascript:`, `data:`, `vbscript:`) are rejected.\n\nFor server-rendered pages without JavaScript, use the `.und-link` class from\n`@und-ui/css` on a plain `<a>`.",
+          "description": "A native link (`<a href>`) with UND styling. Links that open a new tab get\n`rel=\"noopener noreferrer\"`, an external-link icon and a visually hidden\n\"(opens in new tab)\" note in their accessible name. Only http(s),\nmailto, tel and relative URLs are linked; opt in to other schemes with\n`setAllowedUrlSchemes()`.\n\nFor server-rendered pages without JavaScript, use the `.und-link` class from\n`@und-ui/css` on a plain `<a>`.",
           "name": "UndLink",
           "cssProperties": [
             {
@@ -8406,7 +8518,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Destination URL. `javascript:`, `data:` and `vbscript:` URLs are rejected.",
+              "description": "Destination URL. Only http(s), mailto, tel and relative URLs are linked\n(opt in to more with `setAllowedUrlSchemes()`).",
               "attribute": "href"
             },
             {
@@ -8416,7 +8528,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Browsing context. `_blank` adds `rel=\"noopener noreferrer\"`, an icon and\na \"(opens in new tab)\" note for assistive technology.",
+              "description": "Browsing context. Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`; `_blank` also adds an icon and\na \"(opens in new tab)\" note for assistive technology.",
               "attribute": "target"
             },
             {
@@ -8480,7 +8592,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Destination URL. `javascript:`, `data:` and `vbscript:` URLs are rejected.",
+              "description": "Destination URL. Only http(s), mailto, tel and relative URLs are linked\n(opt in to more with `setAllowedUrlSchemes()`).",
               "fieldName": "href",
               "attribute": "href"
             },
@@ -8489,7 +8601,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Browsing context. `_blank` adds `rel=\"noopener noreferrer\"`, an icon and\na \"(opens in new tab)\" note for assistive technology.",
+              "description": "Browsing context. Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`; `_blank` also adds an icon and\na \"(opens in new tab)\" note for assistive technology.",
               "fieldName": "target",
               "attribute": "target"
             },
@@ -9854,7 +9966,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "URL pattern for page links; `{page}` is replaced by the page number (for\nexample `?page={page}`). Without it, pages are buttons.",
+              "description": "URL pattern for page links; `{page}` is replaced by the page number (for\nexample `?page={page}`). Without it, pages are buttons. Only http(s),\nmailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`).",
               "attribute": "href-template"
             },
             {
@@ -10040,7 +10152,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "URL pattern for page links; `{page}` is replaced by the page number (for\nexample `?page={page}`). Without it, pages are buttons.",
+              "description": "URL pattern for page links; `{page}` is replaced by the page number (for\nexample `?page={page}`). Without it, pages are buttons. Only http(s),\nmailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`).",
               "fieldName": "hrefTemplate",
               "attribute": "href-template"
             },
@@ -10146,6 +10258,32 @@
               },
               "static": true,
               "default": "'und-popover'"
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "typeof UndElement"
+                  }
+                },
+                {
+                  "name": "tagName",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element and the invoker commands fallback where it is needed."
             },
             {
               "kind": "field",
@@ -17465,7 +17603,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The region that stacks `und-toast` notifications. It is a labelled landmark\n(`role=\"region\"`, \"Notifications\" by default) in the top layer, so landmark\nnavigation finds it, and its hotkey (F8 by default) moves focus to the\nnewest toast; Escape or closing the last toast returns focus to where it\nwas. Hovering or focusing the region, or leaving the window, pauses every\ntoast's timer (WCAG 2.2.1).\n\nEach new toast is announced once through the shared, pre-rendered live\nregion, so announcements work across shadow roots.",
+          "description": "The region that stacks `und-toast` notifications. It is a labelled landmark\n(`role=\"region\"`, \"Notifications\" by default) in the top layer, so landmark\nnavigation finds it, and its hotkey (F8 by default) moves focus to the\nnewest toast; Escape or closing the last toast returns focus to where it\nwas. Hovering or focusing the region, or leaving the window, pauses every\ntoast's timer (WCAG 2.2.1).\n\nWhile a modal dialog is open the page behind it is inert, so the region\nstays hidden (toasts queue with their timers paused) and reappears above\neverything once the modal closes.\n\nEach new toast is announced once through the shared, pre-rendered live\nregion, so announcements work across shadow roots.",
           "name": "UndToaster",
           "slots": [
             {
@@ -17540,6 +17678,14 @@
             },
             {
               "kind": "field",
+              "name": "#unsubscribeModal",
+              "privacy": "private",
+              "type": {
+                "text": "(() => void) | undefined"
+              }
+            },
+            {
+              "kind": "field",
               "name": "toasts",
               "type": {
                 "text": "UndToast[]"
@@ -17585,6 +17731,11 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "field",
+              "name": "#onModalChange",
+              "privacy": "private"
             },
             {
               "kind": "field",

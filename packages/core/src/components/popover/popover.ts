@@ -1,4 +1,5 @@
 import { html, type PropertyValues, type TemplateResult } from 'lit';
+import { installInvokerCommands } from '../../utils/invoker-commands.js';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { DismissableLayerController } from '../../controllers/dismissable-layer.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
@@ -61,6 +62,12 @@ type ToggleEventLike = Event & { newState?: string; source?: Element | null };
  */
 export class UndPopover extends UndElement {
   static override tagName = 'und-popover';
+
+  /** Registers the element and the invoker commands fallback where it is needed. */
+  static override define(this: typeof UndElement, tagName?: string): void {
+    super.define(tagName);
+    void installInvokerCommands();
+  }
   static override styles = popoverStyles;
 
   static override properties = {

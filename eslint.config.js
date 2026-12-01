@@ -68,6 +68,19 @@ export default defineConfig(
       'wc/guard-define-call': 'off',
       // Components are hand-written with explicit property declarations.
       'lit/no-classfield-shadowing': 'error',
+      // A strict style-src CSP blocks style attributes written by templates;
+      // set dynamic values through the CSSOM (element.style.setProperty).
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'lit/directives/style-map.js',
+              message: 'styleMap writes a style attribute (blocked by strict CSP). Use the CSSOM.',
+            },
+          ],
+        },
+      ],
     },
   },
   {

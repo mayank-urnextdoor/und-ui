@@ -187,13 +187,15 @@ export class UndCard extends UndElement {
 
   /**
    * Makes the card interactive: the heading becomes a link whose hit area
-   * covers the card. `javascript:`, `data:` and `vbscript:` URLs are rejected.
+   * covers the card. Only http(s), mailto, tel and
+   * relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).
    * @attr href
    */
   declare href: string | undefined;
 
   /**
-   * Link target (with `href`). `_blank` adds `rel="noopener noreferrer"`.
+   * Link target (with `href`). Any target other than `_self`, `_parent` or `_top` adds
+   * `rel="noopener noreferrer"`.
    * @attr target
    */
   declare target: string | undefined;

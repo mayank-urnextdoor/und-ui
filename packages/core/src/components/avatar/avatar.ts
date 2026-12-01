@@ -1,5 +1,6 @@
 import { css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
+import { safeImageSrc } from '../../utils/safe-url.js';
 
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export type AvatarShape = 'circle' | 'square';
@@ -178,7 +179,9 @@ export class UndAvatar extends UndElement {
   `;
 
   /**
-   * Image URL. Loaded lazily; on error the initials are shown.
+   * Image URL. Loaded lazily; on error the initials are shown. Only http(s),
+   * blob, `data:image/...` and relative URLs are loaded (see
+   * `setAllowedUrlSchemes()`).
    * @attr src
    */
   declare src: string | undefined;
@@ -243,7 +246,12 @@ export class UndAvatar extends UndElement {
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
-    if (changed.has('src')) this.#failed = false;
+    if (changed.has('src')) {
+      this.#failed = false;
+      if (this.src && safeImageSrc(this.src) === undefined) {
+        warnOnce('unsafe-src:und-avatar', '<und-avatar> ignored an unsafe src.');
+      }
+    }
   }
 
   protected override firstUpdated(changed: PropertyValues<this>): void {
@@ -273,11 +281,12 @@ export class UndAvatar extends UndElement {
     const hidden = this.decorative || !label;
     const initials = this.name ? initialsOf(this.name, this.lang || undefined) : '';
     let content: TemplateResult;
-    if (this.src && !this.#failed) {
+    const src = safeImageSrc(this.src);
+    if (src && !this.#failed) {
       content = html`<img
         part="image"
         class="image"
-        src=${this.src}
+        src=${src}
         alt=""
         loading=${this.loading}
         decoding="async"

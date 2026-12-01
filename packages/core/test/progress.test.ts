@@ -59,6 +59,20 @@ describe('und-progress', () => {
     ).toBe('rgb(1, 2, 3)');
   });
 
+  it('sets the fill through the CSSOM and follows value changes (strict CSP safe)', async () => {
+    const el = await fixture<UndProgress>(
+      html`<und-progress label="Upload" value="10"></und-progress>`,
+    );
+    const indicator = el.shadowRoot!.querySelector<HTMLElement>('[part="indicator"]')!;
+    expect(indicator.style.getPropertyValue('--_value')).toBe('10%');
+    el.value = 60;
+    await el.updateComplete;
+    expect(indicator.style.getPropertyValue('--_value')).toBe('60%');
+    el.value = undefined;
+    await el.updateComplete;
+    expect(indicator.style.getPropertyValue('--_value')).toBe('');
+  });
+
   it('omits aria-valuenow when indeterminate and animates', async () => {
     const el = await fixture<UndProgress>(html`<und-progress label="Loading"></und-progress>`);
     expect(bar(el).hasAttribute('aria-valuenow')).toBe(false);

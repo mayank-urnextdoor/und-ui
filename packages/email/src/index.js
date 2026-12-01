@@ -29,7 +29,8 @@ function safeHref(href) {
 
 /** Resolved email values for a theme ("light" by default; "dark" for dark-first templates). */
 export function emailTokens(theme = 'ujala', mode = 'light') {
-  const t = tokens[theme];
+  // Own keys only: a name such as "constructor" or "__proto__" is not a theme.
+  const t = typeof theme === 'string' && Object.hasOwn(tokens, theme) ? tokens[theme] : undefined;
   if (!t) throw new Error(`@und-ui/email: unknown theme "${theme}" (${themes.join(', ')})`);
   return t[mode === 'dark' ? 'dark' : 'light'];
 }

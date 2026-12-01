@@ -14,6 +14,7 @@ import '../src/checkbox.js';
 import '../src/radio-group.js';
 import {
   collectFormErrors,
+  getFieldStrings,
   setFieldStrings,
   validateForm,
   type UndFormField,
@@ -90,6 +91,22 @@ describe('und-form-field', () => {
     );
     expect(el.querySelector('.und-field__indicator')!.textContent).toBe('(आवश्यक)');
     expect(el.querySelector('.und-field__error')!.textContent).toBe('त्रुटि: नाम दर्ज करें');
+  });
+
+  it('setFieldStrings reads only the known string keys', () => {
+    const next = JSON.parse(
+      '{"required":"(must)","__proto__":{"polluted":"yes"},"extra":"x","optional":5}',
+    ) as Record<string, unknown>;
+    setFieldStrings(next as Parameters<typeof setFieldStrings>[0]);
+    const inherited = Object.create({ errorPrefix: 'Inherited:' }) as Record<string, unknown>;
+    setFieldStrings(inherited as Parameters<typeof setFieldStrings>[0]);
+    expect({ ...getFieldStrings() }).toEqual({
+      errorPrefix: 'Error:',
+      required: '(must)',
+      optional: '(optional)',
+    });
+    expect(Object.getPrototypeOf(getFieldStrings())).toBe(Object.prototype);
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
   });
 
   it('has no axe violations', async () => {
