@@ -13,7 +13,8 @@ name: release
 
 on:
   push:
-    tags: ['npm-v*']
+    tags:
+      - 'npm-v[0-9]+.[0-9]+.[0-9]+*'
 
 permissions: {}
 
