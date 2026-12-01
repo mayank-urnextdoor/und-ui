@@ -7,7 +7,7 @@
 import { cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { commands, userEvent } from 'vitest/browser';
 import '@und-ui/core/dialog.js';
 import '@und-ui/core/popover.js';
 import '@und-ui/core/tooltip.js';
@@ -22,14 +22,19 @@ import tooltipStyles from '../../core/src/components/tooltip/tooltip.styles.ts?r
 
 const sheet = new CSSStyleSheet();
 
-beforeAll(() => {
+// Parity is about static styles; motion is tested with the components. Reduced
+// motion makes every duration zero, so nothing waits on an animation timeline
+// (WebKit's stalls when several browser suites run at once).
+beforeAll(async () => {
+  await commands.undEmulateMedia({ reducedMotion: 'reduce' });
   sheet.replaceSync(
     `@layer und.tokens, und.base, und.components, und.utilities;\n${undefinedCss}\n${dialogCss}\n${popoverCss}\n${tooltipCss}`,
   );
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 });
 
-afterAll(() => {
+afterAll(async () => {
+  await commands.undEmulateMedia({ reducedMotion: null });
   document.adoptedStyleSheets = document.adoptedStyleSheets.filter((s) => s !== sheet);
 });
 
