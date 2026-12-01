@@ -15,7 +15,7 @@ It is for teams that ship on more than one stack: a React or Vue app, a server-r
 Most UI libraries pick one platform and one framework. UND UI starts from a shared contract (tokens plus a spec per component) and builds each platform from it.
 
 - **One component set for every framework, and for no framework.** The components are standard web components. React, Vue, Angular, Svelte and Solid wrappers are generated from the same manifest, so they cannot drift apart.
-- **Works without JavaScript.** `@und-ui/css` gives PHP, Django, Rails and static sites the same look with plain HTML classes.
+- **A JavaScript-free route.** `@und-ui/css` gives PHP, Django, Rails and static sites the same look with plain HTML classes. The `<und-*>` elements themselves need JavaScript; see [Without JavaScript](docs/no-js.md).
 - **One token source for web and native.** The same DTCG tokens compile to CSS, Tailwind, Swift, Kotlin, Dart and React Native.
 - **Native packages, not web views.** Flutter, SwiftUI, Jetpack Compose and React Native get real native components (previews today, with 5 to 8 components each).
 - **Accessibility checked by tests.** axe and keyboard tests run in three browser engines. Every documented text and UI colour pair, in all 22 theme, mode and contrast combinations, is checked against WCAG 2.2 AA in CI. There has been no manual screen reader pass yet.
@@ -57,7 +57,7 @@ Competitor cells are our reading of each project's documentation in December 202
 
 - **41 web components** (`und-*` custom elements) built with Lit 3. They work in any framework or with none, and render on the server through Lit SSR.
 - **Form controls that behave like native ones.** The real `<input>`, `<label>`, hint and error live in the light DOM, so autofill, password managers, form reset, constraint validation and IME input work as usual ([ADR 0002](docs/adr/0002-light-dom-first-forms.md)).
-- **A CSS-only layer** (`@und-ui/css`) with `.und-*` classes for pages without JavaScript, plus styles that keep the web components readable before they load.
+- **A CSS-only layer** (`@und-ui/css`) with `.und-*` classes for pages without JavaScript, plus styles that keep the layout and the text of the web components readable before they load. Fields with a nested native `<input>` stay usable; most other elements are text only until they upgrade ([per-component table](docs/no-js.md)).
 - **Generated framework wrappers** for React 19, Vue 3, Angular 21+, Svelte 5 and Solid 2, built from the Custom Elements Manifest. Nobody edits them by hand. The React wrappers are runtime-tested; the others are type-checked.
 - **Design tokens** in DTCG 2025.10 format with six themes, light and dark modes, a "more contrast" variant, three densities, and reduced motion and transparency. They compile to CSS, SCSS, JS/TS, JSON, Tailwind v4, Swift, Kotlin, Dart, React Native and Android XML.
 - **Every documented text and UI colour pair, in all 22 theme, mode and contrast combinations, is checked against WCAG 2.2 AA in CI.**
@@ -149,7 +149,7 @@ export function Save() {
 }
 ```
 
-**Without JavaScript** (PHP, Django, Rails, static HTML), use the classes from `@und-ui/css`:
+**Without JavaScript** (PHP, Django, Rails, static HTML), use the classes from `@und-ui/css` on native elements. `<und-*>` elements do not work without scripts ([what does and does not](docs/no-js.md)):
 
 ```html
 <button class="und-button">Save</button>
@@ -194,7 +194,7 @@ The target is WCAG 2.2 AA. Every web component has axe-core tests, and every int
 - The floor is **Baseline widely available** (the browserslist query `baseline widely available with downstream`), so the support window moves forward on its own ([ADR 0005](docs/adr/0005-browser-support-policy.md)).
 - Newer features (Popover API, CSS anchor positioning, invoker commands, `referenceTarget`) are progressive enhancements with a working fallback.
 - **Internet Explorer is not supported.**
-- Older browsers ignore the module scripts and get readable, unstyled HTML. Native form posts still work.
+- Older browsers ignore the module scripts. The `<und-*>` elements stay as text, and nested native controls still work and post ([details](docs/no-js.md)).
 
 ## Project status
 
@@ -219,15 +219,18 @@ docs/adr                                   architecture decisions
 
 ## Development
 
-Requires Node 22.12 or newer and pnpm (through `corepack enable`).
+Requires Node 22.12 or newer and pnpm 12 (pinned in `package.json`). Run `corepack enable` once so the pinned pnpm is used.
 
 ```sh
+corepack enable
 pnpm install
 pnpm --filter @und-ui/core exec playwright install chromium firefox webkit
 pnpm build       # tokens, core, the manifest, wrappers, css
 pnpm test        # Vitest browser mode on Chromium, Firefox and WebKit, plus SSR
 pnpm check       # format, lint, typecheck, build, manifest drift, tests and size budgets
 ```
+
+Expect a first `pnpm install` of about 3 to 10 minutes and a cold `pnpm build` of about 4 minutes. At the end of `pnpm install`, pnpm lists packages "awaiting approval" (`@solidjs/web` and `solid-js`). You do not need to approve them; building and testing work without it. Leave them alone, and do not run `pnpm approve` for this.
 
 ## Contributing
 
