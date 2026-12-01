@@ -1,6 +1,6 @@
 # und-ui-compose (Jetpack Compose)
 
-**Status: 0.1.0 preview.** Built and tested only in CI (no local JDK). Not tagged yet.
+**Status: 0.1.0 preview.** Built and tested only in CI (no local JDK). Not tagged yet. Install: see [`docs/install-native.md`](../../docs/install-native.md).
 
 UND UI for Jetpack Compose on Android. It is a design system on `compose.foundation` and
 `compose.ui` with a `CompositionLocal` theme generated from `@und-ui/tokens`. There is **no
@@ -118,10 +118,11 @@ CI validates the JAR again with `gradle/actions/setup-gradle` (`validate-wrapper
 
 ## Distribution
 
-There is no Maven Central account yet. The plan, like the Swift package, is a mirror repository,
-`und-ui-android`, whose root is this directory. It does not exist yet.
+Full install instructions are in [`docs/install-native.md`](../../docs/install-native.md).
 
-**JitPack** builds from a tag of the mirror using `jitpack.yml`, which publishes both modules:
+**JitPack** (no account needed) builds from any tag of the monorepo using the root
+[`jitpack.yml`](../../jitpack.yml), which runs this Gradle project and publishes both modules.
+Releases are tagged `android-v<version>`, and the JitPack version is the whole tag:
 
 ```kotlin
 // settings.gradle.kts
@@ -135,31 +136,32 @@ dependencyResolutionManagement {
 
 // build.gradle.kts
 dependencies {
-    implementation("com.github.mayank-urnextdoor.und-ui-android:und-ui-compose:0.1.0")
+    implementation("com.github.mayank-urnextdoor.und-ui:und-ui-compose:android-v0.1.0")
 }
 ```
 
-Release steps for a maintainer, once the mirror exists:
+**Maven Central** (prepared, not yet published): `io.github.mayank-urnextdoor:und-ui-compose` and
+`io.github.mayank-urnextdoor:und-ui-tokens`, version from `gradle.properties`. The root
+`build.gradle.kts` adds the POM metadata Central requires (licence, developers, SCM), a
+placeholder javadoc jar, a local `centralBundle` repository, and signing from the `SIGNING_KEY`
+and `SIGNING_PASSWORD` environment variables (absent locally, so nothing is signed). The
+`maven-central` job in `.github/workflows/release-native.yml` runs on `android-v*` tags when the
+repository variable `MAVEN_CENTRAL_PUBLISH` is `true`.
 
-```sh
-git subtree split --prefix native/compose -b compose-split
-git push git@github.com:mayank-urnextdoor/und-ui-android.git compose-split:main
-git tag 0.1.0 compose-split
-git push git@github.com:mayank-urnextdoor/und-ui-android.git 0.1.0
-```
+To produce the unsigned bundle locally: `./gradlew publishAllPublicationsToCentralBundleRepository`
+(output in `build/central-bundle`).
 
-Not verified yet: JitPack's multi-module coordinates and whether its Android image has
-compileSdk 36. Check the first JitPack build log. A static Maven repository on GitHub Pages is
-the planned second channel.
-
-Until then, use a composite build from a monorepo clone:
+For a composite build from a monorepo clone:
 
 ```kotlin
 // settings.gradle.kts of your app
 includeBuild("path/to/und-ui/native/compose")
 // build.gradle.kts
-dependencies { implementation("dev.undui:und-ui-compose:0.1.0") }
+dependencies { implementation("io.github.mayank-urnextdoor:und-ui-compose:0.1.0") }
 ```
+
+Not verified yet: whether JitPack's Android image builds with compileSdk 36. Check the first
+JitPack build log at `https://jitpack.io/com/github/mayank-urnextdoor/und-ui/<tag>/build.log`.
 
 ## Not in v0.1
 

@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     `maven-publish`
+    signing
 }
 
 android {
@@ -42,18 +43,13 @@ dependencies {
 afterEvaluate {
     publishing {
         publications {
+            // URL, licence, developers and SCM come from the root build.gradle.kts.
             register<MavenPublication>("release") {
                 from(components["release"])
+                artifactId = "und-ui-tokens"
                 pom {
                     name.set("UND UI tokens (Kotlin)")
                     description.set("Generated UND design tokens for Jetpack Compose.")
-                    url.set("https://github.com/mayank-urnextdoor/und-ui")
-                    licenses {
-                        license {
-                            name.set("MIT")
-                            url.set("https://opensource.org/licenses/MIT")
-                        }
-                    }
                 }
             }
         }

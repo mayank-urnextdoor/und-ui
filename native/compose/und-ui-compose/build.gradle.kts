@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     `maven-publish`
+    signing
 }
 
 android {
@@ -66,18 +67,13 @@ dependencies {
 afterEvaluate {
     publishing {
         publications {
+            // URL, licence, developers and SCM come from the root build.gradle.kts.
             register<MavenPublication>("release") {
                 from(components["release"])
+                artifactId = "und-ui-compose"
                 pom {
                     name.set("UND UI for Jetpack Compose")
                     description.set("UND UI theme and components on compose.foundation (no Material).")
-                    url.set("https://github.com/mayank-urnextdoor/und-ui")
-                    licenses {
-                        license {
-                            name.set("MIT")
-                            url.set("https://opensource.org/licenses/MIT")
-                        }
-                    }
                 }
             }
         }
