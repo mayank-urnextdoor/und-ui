@@ -128,9 +128,8 @@ describe('@und-ui/react form controls', () => {
   });
 
   it('undoes typing into a controlled text field whose state does not change', async () => {
-    const host = await mount(
-      createElement(UndTextField, { label: 'PIN', value: '1234', onInput: () => {} }),
-    );
+    const onInput = vi.fn();
+    const host = await mount(createElement(UndTextField, { label: 'PIN', value: '1234', onInput }));
     const el = host.querySelector('und-text-field')!;
     await el.updateComplete;
     const input = el.querySelector('input')!;
@@ -139,6 +138,7 @@ describe('@und-ui/react form controls', () => {
       await userEvent.keyboard('5');
     });
     await el.updateComplete;
+    expect(onInput).toHaveBeenCalledTimes(1);
     expect(el.value).toBe('1234');
     expect(input.value).toBe('1234');
   });
