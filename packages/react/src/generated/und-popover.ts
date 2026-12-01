@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/popover.js';
 import type { UndPopover as UndPopoverElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
 
 export interface UndPopoverProps
   extends Omit<HTMLAttributes<UndPopoverElement>, 'open' | 'placement' | 'offset' | 'htmlFor' | 'mode' | 'label' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
@@ -21,11 +22,11 @@ export interface UndPopoverProps
   /** Accessible name of the popover (it is exposed as a non-modal dialog). */
   label?: UndPopoverElement['label'];
   /** The popover is about to open or close. Cancelable only when opening. */
-  onUndOpenChange?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+  onUndOpenChange?: (event: UndEvent<CustomEvent<{ open: boolean; reason: string }>, UndPopoverElement>) => void;
   /** The popover opened and its entry animation finished. */
-  onUndAfterOpen?: (event: CustomEvent<undefined>) => void;
+  onUndAfterOpen?: (event: UndEvent<CustomEvent<undefined>, UndPopoverElement>) => void;
   /** The popover closed and its exit animation finished. */
-  onUndAfterClose?: (event: CustomEvent<undefined>) => void;
+  onUndAfterClose?: (event: UndEvent<CustomEvent<undefined>, UndPopoverElement>) => void;
   ref?: Ref<UndPopoverElement>;
 }
 

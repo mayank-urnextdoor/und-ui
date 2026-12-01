@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/textarea.js';
 import type { UndTextarea as UndTextareaElement } from '@und-ui/core';
+import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndTextareaProps
   extends Omit<HTMLAttributes<UndTextareaElement>, 'value' | 'defaultValue' | 'rows' | 'autoResize' | 'resize' | 'readOnly' | 'placeholder' | 'autocomplete' | 'minLength' | 'maxLength' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'onInput' | 'onChange'> {
@@ -43,18 +44,24 @@ export interface UndTextareaProps
   /** Name submitted with the form data. */
   name?: UndTextareaElement['name'];
   /** Native `input` from the inner `<textarea>`. `event.isComposing` is true during IME composition. */
-  onInput?: (event: InputEvent) => void;
+  onInput?: (event: UndEvent<InputEvent, UndTextareaElement>) => void;
   /** Native `change`: fires when the value is committed, never in the middle of IME composition. */
-  onChange?: (event: Event) => void;
+  onChange?: (event: UndEvent<Event, UndTextareaElement>) => void;
   ref?: Ref<UndTextareaElement>;
 }
 
 /** A labelled multi-line text input that can grow with its content. */
 export function UndTextarea(props: UndTextareaProps): ReactElement {
-  const { onInput, onChange, ...rest } = props;
+  const { onInput, onChange, ref, ...rest } = props;
+  // Controlled when `value` is set: a change the handler rejects is undone.
+  const controlled = useControlledProp<UndTextareaElement, 'value'>('value', props.value, ref);
   return createElement('und-textarea', {
     ...rest,
-    'oninput': onInput,
+    ref: controlled.ref,
+    'oninput': (event: UndEvent<InputEvent, UndTextareaElement>) => {
+      onInput?.(event);
+      controlled.settle();
+    },
     'onchange': onChange,
   });
 }

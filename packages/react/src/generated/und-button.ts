@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/button.js';
 import type { UndButton as UndButtonElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
 
 export interface UndButtonProps
   extends Omit<HTMLAttributes<UndButtonElement>, 'variant' | 'tone' | 'size' | 'type' | 'disabled' | 'disabledFocusable' | 'loading' | 'loadingLabel' | 'label' | 'name' | 'value' | 'fullWidth' | 'toggle' | 'pressed' | 'href' | 'target' | 'rel' | 'download' | 'command' | 'commandFor' | 'onUndPressedChange'> {
@@ -49,7 +50,7 @@ export interface UndButtonProps
   /** Id of the element that `command` acts on, looked up in the button's own tree (document or shadow root). */
   commandFor?: UndButtonElement['commandFor'];
   /** A toggle button is about to change its pressed state. Cancelable: `preventDefault()` keeps the current state (controlled mode). */
-  onUndPressedChange?: (event: CustomEvent<{ pressed: boolean }>) => void;
+  onUndPressedChange?: (event: UndEvent<CustomEvent<{ pressed: boolean }>, UndButtonElement>) => void;
   ref?: Ref<UndButtonElement>;
 }
 

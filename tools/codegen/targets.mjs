@@ -32,7 +32,116 @@ const importElementTypes = (components) =>
  */
 const propType = (c, p) => `${elementAlias(c)}['${p.name}']`;
 
+/**
+ * Event names the browser itself dispatches on elements. Wrappers must not
+ * re-declare them as framework outputs/emits under the same name, or a
+ * framework that also binds the native event (Angular `(input)`) runs the
+ * handler twice.
+ */
+export const NATIVE_EVENTS = new Set([
+  'beforeinput',
+  'beforetoggle',
+  'blur',
+  'cancel',
+  'change',
+  'click',
+  'close',
+  'compositionend',
+  'compositionstart',
+  'contextmenu',
+  'dblclick',
+  'focus',
+  'focusin',
+  'focusout',
+  'input',
+  'invalid',
+  'keydown',
+  'keyup',
+  'mousedown',
+  'mouseup',
+  'pointerdown',
+  'pointerup',
+  'reset',
+  'scroll',
+  'select',
+  'submit',
+  'toggle',
+]);
+
 // ---------------------------------------------------------------- React 19
+
+const REACT_SHARED = `'use client';
+${HEADER}
+import { useCallback, useLayoutEffect, useRef, type Ref, type RefCallback } from 'react';
+
+/**
+ * A DOM event whose \`currentTarget\` is the UND UI element the handler is on,
+ * so \`event.currentTarget.value\` needs no cast.
+ */
+export type UndEvent<E extends Event, T extends EventTarget> = E & { currentTarget: T };
+
+function assignRef<T>(ref: Ref<T> | undefined, value: T): () => void {
+  if (typeof ref === 'function') {
+    const cleanup = ref(value);
+    return typeof cleanup === 'function' ? cleanup : () => ref(null);
+  }
+  if (ref) {
+    ref.current = value;
+    return () => {
+      ref.current = null;
+    };
+  }
+  return () => {};
+}
+
+/**
+ * @internal Makes \`prop\` controlled, like \`value\` on a React \`<input>\`: after
+ * the handler of a user change has run (\`settle\`) and after every render, the
+ * element is put back to the latest \`value\` prop when they differ. A handler
+ * that rejects the change (does not update state) therefore leaves the element
+ * showing the state. \`undefined\` leaves the element uncontrolled.
+ */
+export function useControlledProp<E extends HTMLElement, K extends keyof E>(
+  prop: K,
+  value: E[K] | undefined,
+  ref: Ref<E> | undefined,
+): { ref: RefCallback<E>; settle: () => void } {
+  const latest = useRef(value);
+  const node = useRef<E | null>(null);
+  const restore = useCallback((): void => {
+    const el = node.current;
+    const current = latest.current;
+    if (el && current !== undefined && el[prop] !== current) el[prop] = current;
+  }, [prop]);
+  useLayoutEffect(() => {
+    latest.current = value;
+    restore();
+  });
+  const refCallback = useCallback(
+    (el: E | null) => {
+      if (!el) return;
+      node.current = el;
+      const release = assignRef(ref, el);
+      return () => {
+        node.current = null;
+        release();
+      };
+    },
+    [ref],
+  );
+  // Called after the user's handler: React flushes the state updates of a
+  // discrete event in a microtask the handler queued, so this one runs after
+  // that render has committed.
+  const settle = useCallback((): void => queueMicrotask(restore), [restore]);
+  return { ref: refCallback, settle };
+}
+`;
+
+/**
+ * @param {import('./manifest.mjs').ComponentEvent} e
+ * @param {Component} c
+ */
+const reactHandler = (e, c) => `(event: UndEvent<${e.type}, ${elementAlias(c)}>) => void`;
 
 /** @param {Component[]} components */
 export function react(components) {
@@ -46,36 +155,100 @@ export function react(components) {
     const events = c.events
       .map(
         (e) =>
-          `${doc(e.description || `Fires on \`${e.name}\`.`)}  on${e.handler}?: (event: ${e.type}) => void;\n`,
+          `${doc(e.description || `Fires on \`${e.name}\`.`)}  on${e.handler}?: ${reactHandler(e, c)};\n`,
       )
       .join('');
-    const destructure = c.events.map((e) => `on${e.handler}`).join(', ');
-    const eventProps = c.events.map((e) => `    'on${e.name}': on${e.handler},\n`).join('');
+    const model = c.model;
+    const destructure = [...c.events.map((e) => `on${e.handler}`), ...(model ? ['ref'] : [])].join(
+      ', ',
+    );
+    const eventProps = c.events
+      .map((e) =>
+        model && e.name === model.event
+          ? `    'on${e.name}': (event: UndEvent<${e.type}, ${elementAlias(c)}>) => {
+      on${e.handler}?.(event);
+      controlled.settle();
+    },\n`
+          : `    'on${e.name}': on${e.handler},\n`,
+      )
+      .join('');
+    const sharedImports = [
+      ...(model ? ['useControlledProp'] : []),
+      ...(c.events.length > 0 ? ['type UndEvent'] : []),
+    ];
+    const body = model
+      ? `  const { ${destructure}, ...rest } = props;
+  // Controlled when \`${model.prop}\` is set: a change the handler rejects is undone.
+  const controlled = useControlledProp<${elementAlias(c)}, '${model.prop}'>('${model.prop}', props.${model.prop}, ref);
+  return createElement('${c.tagName}', {
+    ...rest,
+    ref: controlled.ref,
+${eventProps}  });`
+      : c.events.length > 0
+        ? `  const { ${destructure}, ...rest } = props;
+  return createElement('${c.tagName}', {
+    ...rest,
+${eventProps}  });`
+        : `  return createElement('${c.tagName}', props);`;
     files[`${c.tagName}.ts`] = `'use client';
 ${HEADER}
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '${c.entry}';
 ${importElementTypes([c])}
-
+${sharedImports.length > 0 ? `import { ${sharedImports.join(', ')} } from './shared.js';\n` : ''}
 export interface ${c.className}Props
   extends Omit<HTMLAttributes<${elementAlias(c)}>, ${omitted.map((name) => `'${name}'`).join(' | ') || 'never'}> {
 ${props}${events}  ref?: Ref<${elementAlias(c)}>;
 }
 
 ${doc(c.summary, '')}export function ${c.className}(props: ${c.className}Props): ReactElement {
-${
-  c.events.length > 0
-    ? `  const { ${destructure}, ...rest } = props;
-  return createElement('${c.tagName}', {
-    ...rest,
-${eventProps}  });`
-    : `  return createElement('${c.tagName}', props);`
-}
+${body}
 }
 `;
   }
+  files['shared.ts'] = REACT_SHARED;
+  // Raw `<und-*>` tags in TSX. React 19 sets known properties on custom
+  // elements and listens to `on<exact-event-name>` props; native events keep
+  // React's own synthetic handler types.
+  const intrinsic = components
+    .map((c) => {
+      const handlers = c.events.map((e) => `'on${e.handler}'`);
+      const native = c.events.filter((e) => NATIVE_EVENTS.has(e.name));
+      const custom = c.events.filter((e) => !NATIVE_EVENTS.has(e.name));
+      const base = handlers.length
+        ? `Omit<${c.className}Props, ${handlers.join(' | ')}>`
+        : `${c.className}Props`;
+      const nativePick = native.length
+        ? ` &\n    Pick<HTMLAttributes<${elementAlias(c)}>, ${native.map((e) => `'on${e.handler}'`).join(' | ')}>`
+        : '';
+      const customProps = custom.length
+        ? ` & {\n${custom.map((e) => `${doc(e.description || `Fires on \`${e.name}\`.`, '    ')}    'on${e.name}'?: ${reactHandler(e, c)};\n`).join('')}  }`
+        : '';
+      return `  '${c.tagName}': ${base}${nativePick}${customProps};\n`;
+    })
+    .join('');
+  files['jsx.ts'] = `${HEADER}
+// Types for the raw \`<und-*>\` tags in TSX. The wrappers are still preferred:
+// they map \`onUndOpenChange\` to \`und-open-change\` and support controlled props.
+import type { HTMLAttributes } from 'react';
+${importElementTypes(components)}
+import type { UndEvent } from './shared.js';
+${components.map((c) => `import type { ${c.className}Props } from './${c.tagName}.js';`).join('\n')}
+
+/** Props of every raw \`<und-*>\` tag, merged into \`React.JSX.IntrinsicElements\`. */
+export interface UndIntrinsicElements {
+${intrinsic}}
+
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements extends UndIntrinsicElements {}
+  }
+}
+`;
   files['index.ts'] = `${HEADER}
 ${components.map((c) => `export * from './${c.tagName}.js';`).join('\n')}
+export type { UndEvent } from './shared.js';
+export type { UndIntrinsicElements } from './jsx.js';
 `;
   return files;
 }

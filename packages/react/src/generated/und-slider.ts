@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/slider.js';
 import type { UndSlider as UndSliderElement } from '@und-ui/core';
+import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndSliderProps
   extends Omit<HTMLAttributes<UndSliderElement>, 'value' | 'valueEnd' | 'min' | 'max' | 'step' | 'largeStep' | 'range' | 'startLabel' | 'endLabel' | 'formatOptions' | 'valueText' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'onInput' | 'onChange'> {
@@ -45,18 +46,24 @@ export interface UndSliderProps
   /** Name submitted with the form data. */
   name?: UndSliderElement['name'];
   /** Native `input` from the moving thumb, continuously while it moves. */
-  onInput?: (event: InputEvent) => void;
+  onInput?: (event: UndEvent<InputEvent, UndSliderElement>) => void;
   /** Native `change` when the user commits a value. */
-  onChange?: (event: Event) => void;
+  onChange?: (event: UndEvent<Event, UndSliderElement>) => void;
   ref?: Ref<UndSliderElement>;
 }
 
 /** A slider for a value or a range, with Intl-formatted value text. */
 export function UndSlider(props: UndSliderProps): ReactElement {
-  const { onInput, onChange, ...rest } = props;
+  const { onInput, onChange, ref, ...rest } = props;
+  // Controlled when `value` is set: a change the handler rejects is undone.
+  const controlled = useControlledProp<UndSliderElement, 'value'>('value', props.value, ref);
   return createElement('und-slider', {
     ...rest,
-    'oninput': onInput,
+    ref: controlled.ref,
+    'oninput': (event: UndEvent<InputEvent, UndSliderElement>) => {
+      onInput?.(event);
+      controlled.settle();
+    },
     'onchange': onChange,
   });
 }

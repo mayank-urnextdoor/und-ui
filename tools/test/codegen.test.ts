@@ -72,7 +72,18 @@ describe('framework generators', () => {
     const file = react(components)['und-switch.ts'];
     expect(file).toMatch(/^'use client';/);
     expect(file).toContain("'onund-change': onUndChange");
-    expect(file).toContain('onUndChange?: (event: CustomEvent<{ checked: boolean }>) => void;');
+    expect(file).toContain(
+      'onUndChange?: (event: UndEvent<CustomEvent<{ checked: boolean }>, UndSwitchElement>) => void;',
+    );
+  });
+
+  it('react types raw <und-*> tags with exact event names', () => {
+    const jsx = react(components)['jsx.ts'];
+    expect(jsx).toContain(
+      "'und-switch': Omit<UndSwitchProps, 'onUndChange' | 'onUndBeforeChange'>",
+    );
+    expect(jsx).toContain("'onund-change'?: (event: UndEvent<");
+    expect(jsx).toContain('interface IntrinsicElements extends UndIntrinsicElements {}');
   });
 
   it('vue declares emits and forwards the listener', () => {
@@ -188,5 +199,12 @@ describe('two-way binding (form controls)', () => {
     );
     expect(forms).toContain('this.#el.disabled = disabled;');
     expect(angular([{ ...field, model: undefined }])['forms.ts']).toBeUndefined();
+  });
+
+  it('React: form controls are controlled through useControlledProp', () => {
+    const out = react([field])['und-text-field.ts']!;
+    expect(out).toContain("useControlledProp<UndTextFieldElement, 'value'>(");
+    expect(out).toContain('controlled.settle();');
+    expect(react([field])['shared.ts']).toContain('queueMicrotask(restore)');
   });
 });

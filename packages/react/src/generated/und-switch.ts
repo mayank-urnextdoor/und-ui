@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/switch.js';
 import type { UndSwitch as UndSwitchElement } from '@und-ui/core';
+import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndSwitchProps
   extends Omit<HTMLAttributes<UndSwitchElement>, 'checked' | 'defaultChecked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'onInput' | 'onChange'> {
@@ -29,18 +30,24 @@ export interface UndSwitchProps
   /** Name submitted with the form data. */
   name?: UndSwitchElement['name'];
   /** Native `input` from the inner switch input. */
-  onInput?: (event: InputEvent) => void;
+  onInput?: (event: UndEvent<InputEvent, UndSwitchElement>) => void;
   /** Native `change` after the user toggles the switch. */
-  onChange?: (event: Event) => void;
+  onChange?: (event: UndEvent<Event, UndSwitchElement>) => void;
   ref?: Ref<UndSwitchElement>;
 }
 
 /** An on/off switch with label, description and error. */
 export function UndSwitch(props: UndSwitchProps): ReactElement {
-  const { onInput, onChange, ...rest } = props;
+  const { onInput, onChange, ref, ...rest } = props;
+  // Controlled when `checked` is set: a change the handler rejects is undone.
+  const controlled = useControlledProp<UndSwitchElement, 'checked'>('checked', props.checked, ref);
   return createElement('und-switch', {
     ...rest,
+    ref: controlled.ref,
     'oninput': onInput,
-    'onchange': onChange,
+    'onchange': (event: UndEvent<Event, UndSwitchElement>) => {
+      onChange?.(event);
+      controlled.settle();
+    },
   });
 }
