@@ -1,8 +1,8 @@
 // Size budgets (minified + gzip, ESM), measured with size-limit (rolldown).
 // Research 03 §6.3: shared runtime ≤ 10 kB counted once; leaf components
 // ≤ 2 kB; form-level components ≤ 4 kB; overlays ≤ 6 kB (each overlay is held
-// target (two rendering modes plus the shared listbox, and the field parts and CSS shared with text-field).
-// target (two rendering modes plus the shared listbox). Per-component entries
+// below that, with headroom). und-select and und-combobox exceed the form
+// target (two rendering modes, the shared listbox and the shared field parts). Per-component entries
 // exclude the shared runtime (Lit + UndElement + controllers + utils), which is counted
 // in the "core runtime" entry. The lazy fallbacks (Floating UI, the invoker
 // commands fallback) load only in browsers that need them and are not counted.
