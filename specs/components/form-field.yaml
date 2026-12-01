@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: form-field
+name: Form field
+tag: und-form-field
+specVersion: 0.1.0
+summary: Label, description and error wiring for any form control, plus the error summary pattern.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [label, requiredIndicator, description, control, errorMessage, errorSummary]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: Visible label text (label[for] for labelable controls, aria-labelledby otherwise).
+  description:
+    type: string
+    attribute: description
+    description: Help text, referenced by aria-describedby.
+  error:
+    type: string
+    attribute: error
+    description: Error message; sets aria-invalid and custom validity on the control.
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: Marks the control required and shows a "(required)" marker.
+  optional:
+    type: boolean
+    default: false
+    attribute: optional
+    description: Shows an "(optional)" marker after the label.
+
+slots:
+  default: The control (native input, select, textarea, or an element with data-und-control).
+
+states: [enabled, invalid]
+
+tokens:
+  label.color: fg.default
+  description.color: fg.muted
+  error.color: status.danger.fg
+
+a11y:
+  role: none (the wrapped control keeps its own role)
+  name: The label, via label[for] or aria-labelledby, in the same light-DOM tree as the control.
+  description: Description and error message via aria-describedby; author ids are preserved.
+  keyboard: []
+  announce:
+    error: Error text is prefixed with a visually hidden "Error:" and read on focus through aria-describedby. On submit, validateForm() focuses an error summary (heading plus links) listing every problem.
+  notes:
+    - The required marker is aria-hidden; native required announces "required".
+    - Built-in strings are replaceable with setFieldStrings().
+    - The error summary follows GOV.UK; links move focus to the field and scroll its label into view.
+
+platforms:
+  web:
+    element: und-form-field
+    cssClass: .und-field
+    notes: Light-DOM label, description and error around a consumer control (ADR 0002). Helpers validateForm, collectFormErrors, showErrorSummary.
+  flutter:
+    mapping: 'UndFormField wrapper with Semantics label and hint.'
+  swiftui:
+    mapping: 'LabeledContent with accessibilityHint and an error Text.'
+  compose:
+    mapping: 'UndFormField composable with semantics and error.'
+  react-native:
+    mapping: 'View with accessibilityLabel and accessibilityHint.'
