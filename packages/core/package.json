@@ -268,7 +268,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node scripts/sync-light-styles.mjs --check && tsc -p tsconfig.build.json && cem analyze --config custom-elements-manifest.config.mjs",
+    "build": "node scripts/sync-light-styles.mjs --check && tsc -p tsconfig.build.json && node scripts/minify-css.mjs && cem analyze --config custom-elements-manifest.config.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --project ssr && vitest run --project browser",
     "size": "size-limit",
