@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: table
+name: Table
+tag: und-table
+specVersion: 0.1.0
+summary: A styled native table with responsive overflow and sortable headers.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/table/
+anatomy: [scrollRegion, table, caption, header, headerCell, sortButton, sortIndicator, row, cell]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: Accessible name of the scroll region; defaults to the caption text.
+  density:
+    type: enum
+    values: [comfortable, compact]
+    default: comfortable
+    attribute: density
+    description: Cell spacing.
+  striped:
+    type: boolean
+    default: false
+    attribute: striped
+    description: Shades every other body row.
+  stickyHeader:
+    type: boolean
+    default: false
+    attribute: sticky-header
+    description: Keeps the header row visible while the region scrolls vertically (set --und-table-max-height).
+  sortMessage:
+    type: string
+    default: 'Sorted by {column}, {direction}'
+    attribute: sort-message
+    description: Polite announcement after sorting; {column} and {direction} are replaced.
+  ascendingLabel:
+    type: string
+    default: ascending
+    attribute: ascending-label
+    description: Word used for {direction} when sorting ascending.
+  descendingLabel:
+    type: string
+    default: descending
+    attribute: descending-label
+    description: Word used for {direction} when sorting descending.
+
+events:
+  - name: und-sort
+    description: A sortable header was activated. Cancel it to sort the data yourself; aria-sort and the announcement still update.
+    cancelable: true
+    detail: '{ key: string; direction: "ascending" | "descending"; column: number }'
+
+slots:
+  default: A native table element with a caption (or the label attribute).
+
+states: [enabled, focused, selected]
+
+tokens:
+  table.background: bg.surface
+  table.foreground: fg.default
+  header.background: bg.subtle
+  cell.border: border.subtle
+  header.border: border.default
+  stripe.background: bg.subtle
+  sortButton.hover.background: bg.muted-hover
+  focusRing.width: focus-ring.width
+  focusRing.offset: focus-ring.offset
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: table (native; the wrapper is a named region when it has a name)
+  name: The caption (required, visible or visually hidden); the scroll region uses the label attribute or the caption text.
+  keyboard:
+    - key: Tab
+      action: Moves to the scroll region (only when it overflows, so it can be scrolled with arrow keys) and to sortable header buttons.
+    - key: Enter / Space
+      action: On a sortable header button, sorts ascending, then descending.
+  minTarget:
+    web: 24px (WCAG 2.5.8) for sort buttons
+  announce:
+    sort: '"Sorted by {column}, {direction}" in a polite live region.'
+  notes:
+    - Not a data grid; no arrow-key cell navigation (APG table pattern).
+    - Sortable header = th with aria-sort containing a button; only one header has a non-"none" aria-sort.
+    - Use scope on header cells; the native table stays in light DOM so scope, headers and caption work as written.
+    - Set data-sort-value on cells whose text is not a plain number or word (dates, formatted numbers).
+
+platforms:
+  web:
+    element: und-table
+    cssClass: .und-table
+    notes: Native table in light DOM styled by an adopted light-DOM stylesheet; shadow root holds only the scroll region. CSS-only twin uses .und-table-scroll + .und-table.
+  flutter:
+    mapping: Table / DataTable with Semantics for headers; sort via DataColumn.onSort.
+  swiftui:
+    mapping: SwiftUI Table with sortOrder binding (macOS / iPadOS); list layout on compact widths.
+  compose:
+    mapping: LazyColumn of rows with semantics collectionInfo / collectionItemInfo.
+  react-native:
+    mapping: FlatList rows with accessibilityRole header / text; no native table role.
