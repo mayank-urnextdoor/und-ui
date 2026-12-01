@@ -73,18 +73,28 @@ export function syncLabel(host: Element, label: string | undefined, previous: un
   else if (previous) host.removeAttribute('aria-label');
 }
 
-/** Resolves after the next animation frame. */
-export const nextFrame = (): Promise<void> =>
-  new Promise((resolve) => requestAnimationFrame(() => resolve()));
-
 /**
- * Resolves when every CSS transition and animation on `element` (and its
- * subtree, including `::backdrop`) has finished or been cancelled.
+ * Resolves when the CSS transitions and animations on `element` (and its
+ * subtree, including `::backdrop`) have finished. Infinite animations (a
+ * spinner in a dialog's body) are ignored, and the wait is capped at the
+ * longest remaining duration: frames and animation timelines are throttled in
+ * hidden or busy pages, and the after-open/after-close events must still fire.
  */
 export async function animationsSettled(element: Element): Promise<void> {
-  await nextFrame();
-  const animations = element.getAnimations?.({ subtree: true }) ?? [];
-  await Promise.allSettled(animations.map((animation) => animation.finished));
+  // A task (not a frame) lets the style change that starts the animations land.
+  await new Promise((resolve) => setTimeout(resolve));
+  let longest = 0;
+  const finite = (element.getAnimations?.({ subtree: true }) ?? []).filter((animation) => {
+    const end = Number(animation.effect?.getComputedTiming().endTime ?? 0);
+    if (!Number.isFinite(end)) return false;
+    longest = Math.max(longest, end - Number(animation.currentTime ?? 0));
+    return true;
+  });
+  if (finite.length === 0) return;
+  await Promise.race([
+    Promise.allSettled(finite.map((animation) => animation.finished)),
+    new Promise((resolve) => setTimeout(resolve, longest + 100)),
+  ]);
 }
 
 /**

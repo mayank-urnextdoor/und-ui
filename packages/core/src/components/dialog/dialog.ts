@@ -306,7 +306,9 @@ export class UndDialog extends UndElement {
   #onClose = (): void => {
     // Closed by something other than this component (for example a light-DOM
     // `<form method="dialog">` inside a slotted native dialog): sync state.
-    if (this.open) {
+    // The event is dispatched asynchronously: after a quick reopen, a stale
+    // close event must not close the dialog again.
+    if (this.open && !this.dialog?.open) {
       this.open = false;
       this.#afterClose();
     }
