@@ -1,0 +1,656 @@
+import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
+import { UndElement } from '../../base/UndElement.js';
+import { DismissableLayerController } from '../../controllers/dismissable-layer.js';
+import { announce } from '../../controllers/live-announcer.js';
+import { LocaleDirController } from '../../controllers/locale-dir.js';
+import { PositionerController } from '../../controllers/positioner.js';
+import { containsComposed, isServer } from '../../utils/ssr-safe.js';
+import {
+  indexFromEvent,
+  hostLabels,
+  labelsText,
+  optionId,
+  readOptions,
+  renderOptions,
+  valueMissingMessage,
+  type ListboxOption,
+} from '../listbox/listbox.js';
+import { comboboxStyles } from './combobox.styles.js';
+
+export type { ListboxOption as ComboboxOption } from '../listbox/listbox.js';
+export type ComboboxFilter = 'contains' | 'starts-with' | 'none';
+export type ComboboxSize = 'sm' | 'md' | 'lg';
+
+export interface ComboboxSearchDetail {
+  /** The text typed by the user. */
+  query: string;
+}
+
+export interface ComboboxOpenChangeDetail {
+  open: boolean;
+}
+
+/**
+ * An editable combobox (ARIA 1.2, list autocomplete): a text input that
+ * filters a listbox of suggestions. DOM focus stays in the input and the
+ * highlighted option is conveyed with `aria-activedescendant`, so the input,
+ * the listbox and the options all live in one shadow root.
+ *
+ * Options come from light-DOM `<option>` / `<optgroup>` children (directly or
+ * inside a `<datalist>`) or from the `options` property. For server-side
+ * search, set `filter="none"`, listen for `und-search`, toggle `loading` and
+ * replace the options.
+ *
+ * By default the value must be one of the options (strict): on commit,
+ * unmatched text reverts to the selected option. With `allow-custom-value` the
+ * typed text becomes the value. IME composition never filters, commits or
+ * submits mid-composition.
+ *
+ * @summary A text input with a filtered list of suggestions.
+ * @tag und-combobox
+ *
+ * @slot - `<option>` and `<optgroup>` elements, or a `<datalist>` with them.
+ *
+ * @csspart base - The field box around the input.
+ * @csspart input - The text input (`role="combobox"`).
+ * @csspart toggle - The decorative chevron that opens the list on click.
+ * @csspart popup - The popup that holds the listbox and the status message.
+ * @csspart listbox - The listbox.
+ * @csspart option - Each option.
+ * @csspart group - An option group.
+ * @csspart group-label - The label of an option group.
+ * @csspart message - The "No results" / "Loading" message.
+ *
+ * @cssprop [--und-control-height] - Minimum block size (md).
+ * @cssprop [--und-control-padding-inline] - Inline padding (md).
+ * @cssprop [--und-control-font-size] - Font size (md).
+ * @cssprop [--und-control-min-inline-size] - Minimum inline size.
+ * @cssprop [--und-control-border-color] - Border color.
+ * @cssprop [--und-control-bg] - Background color.
+ * @cssprop [--und-control-radius] - Corner radius.
+ * @cssprop [--und-listbox-max-height] - Maximum block size of the popup.
+ * @cssprop [--und-listbox-radius] - Corner radius of the popup.
+ * @cssprop [--und-focus-ring-color] - Focus ring color.
+ *
+ * @fires input - The text changed (native, from the input) or an option was picked.
+ * @fires change - The value was committed (option picked, or text committed on Enter or blur).
+ * @fires {CustomEvent<ComboboxSearchDetail>} und-search - The user typed; use it to load options asynchronously.
+ * @fires {CustomEvent<ComboboxOpenChangeDetail>} und-open-change - The listbox opened or closed.
+ *
+ * @cssstate open - The listbox is open.
+ */
+export class UndCombobox extends UndElement {
+  static override tagName = 'und-combobox';
+  static formAssociated = true;
+  static override shadowRootOptions: ShadowRootInit = {
+    ...UndElement.shadowRootOptions,
+    delegatesFocus: true,
+  };
+  static override referenceTarget = 'input';
+  static override styles = comboboxStyles;
+
+  static override properties = {
+    value: {},
+    label: {},
+    placeholder: {},
+    name: { reflect: true },
+    size: { reflect: true },
+    disabled: { type: Boolean, reflect: true },
+    required: { type: Boolean, reflect: true },
+    open: { type: Boolean, reflect: true },
+    filter: { reflect: true },
+    allowCustomValue: { type: Boolean, attribute: 'allow-custom-value', reflect: true },
+    loading: { type: Boolean, reflect: true },
+    debounce: { type: Number },
+    noResultsText: { attribute: 'no-results-text' },
+    loadingText: { attribute: 'loading-text' },
+    options: { attribute: false },
+    inputValue: { attribute: false },
+  };
+
+  /**
+   * The committed value: the selected option's `value`, or the typed text
+   * with `allow-custom-value`. The attribute sets the initial (and reset) value.
+   * @attr value
+   */
+  declare value: string;
+
+  /**
+   * Accessible name when there is no `<label for>` pointing at the element.
+   * @attr label
+   */
+  declare label: string | undefined;
+
+  /**
+   * Placeholder text of the input.
+   * @attr placeholder
+   */
+  declare placeholder: string | undefined;
+
+  /**
+   * Form field name.
+   * @attr name
+   */
+  declare name: string | undefined;
+
+  /**
+   * Size of the control.
+   * @attr size
+   */
+  declare size: ComboboxSize;
+
+  /**
+   * Disables the control.
+   * @attr disabled
+   */
+  declare disabled: boolean;
+
+  /**
+   * Requires a non-empty value.
+   * @attr required
+   */
+  declare required: boolean;
+
+  /**
+   * Whether the listbox is open.
+   * @attr open
+   */
+  declare open: boolean;
+
+  /**
+   * How typed text filters the options. `none` shows every option, for
+   * filtering on the server through `und-search`.
+   * @attr filter
+   */
+  declare filter: ComboboxFilter;
+
+  /**
+   * Accept free text as the value instead of only listed options.
+   * @attr allow-custom-value
+   */
+  declare allowCustomValue: boolean;
+
+  /**
+   * Shows a loading state in the popup (sets `aria-busy` on the listbox).
+   * @attr loading
+   */
+  declare loading: boolean;
+
+  /**
+   * Delay in ms before `und-search` fires after typing (0 fires at once).
+   * @attr debounce
+   */
+  declare debounce: number;
+
+  /**
+   * Text shown (and announced) when no option matches.
+   * @attr no-results-text
+   */
+  declare noResultsText: string;
+
+  /**
+   * Text shown while `loading`.
+   * @attr loading-text
+   */
+  declare loadingText: string;
+
+  /** Options as data. When set, light-DOM options are ignored. */
+  declare options: ListboxOption[] | undefined;
+
+  /** The text currently in the input. */
+  declare inputValue: string;
+
+  #active = -1;
+
+  /** Position of the highlighted option in the visible list, or -1. */
+  protected get active(): number {
+    return this.#active;
+  }
+
+  protected set active(value: number) {
+    const old = this.#active;
+    if (old === value) return;
+    this.#active = value;
+    this.requestUpdate('active', old);
+  }
+
+  /**
+   * Builds the polite announcement for the number of visible options.
+   * Override it to localise.
+   */
+  resultsMessage: (count: number) => string = (count) =>
+    `${count} ${count === 1 ? 'result' : 'results'} available`;
+
+  #lightOptions: ListboxOption[] = [];
+  /** Text typed since the list was last reset; `null` shows every option. */
+  #query: string | null = null;
+  #composing = false;
+  #formDisabled = false;
+  #labelText = '';
+  #observer: MutationObserver | undefined;
+  #searchTimer: ReturnType<typeof setTimeout> | undefined;
+  #announceTimer: ReturnType<typeof setTimeout> | undefined;
+
+  readonly #locale = new LocaleDirController(this);
+
+  readonly #layer = new DismissableLayerController(this, {
+    onDismiss: () => {
+      this.open = false;
+    },
+  });
+
+  readonly #positioner = new PositionerController(this, {
+    getAnchor: () => this.renderRoot.querySelector('.field'),
+    getFloating: () => this.renderRoot.querySelector<HTMLElement>('#popup'),
+    placement: 'bottom-start',
+    offset: 4,
+  });
+
+  constructor() {
+    super();
+    this.value = '';
+    this.inputValue = '';
+    this.size = 'md';
+    this.disabled = false;
+    this.required = false;
+    this.open = false;
+    this.filter = 'contains';
+    this.allowCustomValue = false;
+    this.loading = false;
+    this.debounce = 0;
+    this.noResultsText = 'No results';
+    this.loadingText = 'Loading…';
+  }
+
+  /** The owning form, if any. */
+  get form(): HTMLFormElement | null {
+    return isServer ? null : this.internals.form;
+  }
+
+  /** Checks validity without reporting it. */
+  checkValidity(): boolean {
+    return this.internals.checkValidity();
+  }
+
+  /** Checks validity and shows the browser's message when invalid. */
+  reportValidity(): boolean {
+    return this.internals.reportValidity();
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.#observer ??= new MutationObserver(() => this.#readLight());
+    this.#observer.observe(this, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['value', 'label', 'disabled', 'aria-label'],
+      characterData: true,
+    });
+    this.#readLight();
+    queueMicrotask(() => this.#readLight());
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#observer?.disconnect();
+    clearTimeout(this.#searchTimer);
+    clearTimeout(this.#announceTimer);
+  }
+
+  /** @internal */
+  formDisabledCallback(disabled: boolean): void {
+    this.#formDisabled = disabled;
+    this.requestUpdate();
+  }
+
+  /** @internal */
+  formResetCallback(): void {
+    this.#query = null;
+    this.open = false;
+    this.value = this.getAttribute('value') ?? '';
+    this.inputValue = this.#labelFor(this.value);
+  }
+
+  /** @internal */
+  formStateRestoreCallback(state: string | File | FormData | null): void {
+    if (typeof state === 'string') this.value = state;
+  }
+
+  get #isDisabled(): boolean {
+    return this.disabled || this.#formDisabled;
+  }
+
+  get #all(): ListboxOption[] {
+    return this.options ?? this.#lightOptions;
+  }
+
+  #input(): HTMLInputElement | null {
+    return this.renderRoot.querySelector<HTMLInputElement>('#input');
+  }
+
+  #readLight(): void {
+    if (isServer) return;
+    this.#lightOptions = readOptions(
+      this.querySelectorAll<HTMLOptionElement>(
+        ':scope > option, :scope > optgroup > option, :scope > datalist > option, :scope > datalist > optgroup > option',
+      ),
+    );
+    this.#labelText =
+      this.label || labelsText(hostLabels(this), this) || this.getAttribute('aria-label') || '';
+    if (this.#query === null) this.inputValue = this.#labelFor(this.value);
+    this.requestUpdate();
+  }
+
+  #labelFor(value: string): string {
+    if (!value) return '';
+    return this.#all.find((option) => option.value === value)?.label ?? value;
+  }
+
+  /** Options visible for the current query. */
+  #visible(): ListboxOption[] {
+    const options = this.#all;
+    const query = this.#query;
+    if (!query || this.filter === 'none') return options;
+    const locale = this.#locale.lang || undefined;
+    const needle = query.toLocaleLowerCase(locale);
+    return options.filter((option) => {
+      const label = option.label.toLocaleLowerCase(locale);
+      return this.filter === 'starts-with' ? label.startsWith(needle) : label.includes(needle);
+    });
+  }
+
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('label')) this.#labelText = this.label || this.#labelText;
+    if (changed.has('value') && this.#query === null) this.inputValue = this.#labelFor(this.value);
+    if (changed.has('open')) {
+      if (this.open && this.#isDisabled) this.open = false;
+      if (!this.open) {
+        this.active = -1;
+        this.#query = null;
+      }
+    }
+  }
+
+  protected override updated(changed: PropertyValues): void {
+    this.setCustomState('open', this.open);
+    if (!isServer) {
+      this.internals.setFormValue(this.value);
+      if (this.required && !this.value) {
+        this.internals.setValidity(
+          { valueMissing: true },
+          valueMissingMessage('input'),
+          this.#input() ?? undefined,
+        );
+      } else {
+        this.internals.setValidity({});
+      }
+    }
+    if (changed.has('open')) {
+      const popup = this.renderRoot.querySelector<HTMLElement>('#popup');
+      const field = this.renderRoot.querySelector<HTMLElement>('.field');
+      if (this.open && popup && field) {
+        popup.style.minInlineSize = `${field.offsetWidth}px`;
+        if (!popup.matches(':popover-open')) popup.showPopover();
+        void this.#positioner.start();
+        this.#layer.activate();
+      } else {
+        this.#layer.deactivate();
+        this.#positioner.stop();
+        if (popup?.matches(':popover-open')) popup.hidePopover();
+      }
+      if (changed.get('open') !== undefined) {
+        this.emit<ComboboxOpenChangeDetail>('und-open-change', { open: this.open });
+      }
+    }
+    if (this.open && changed.has('active') && this.active >= 0) {
+      this.renderRoot
+        .querySelector(`#${optionId(this.active)}`)
+        ?.scrollIntoView?.({ block: 'nearest' });
+    }
+  }
+
+  #setValue(value: string): void {
+    if (value === this.value) return;
+    this.value = value;
+    this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  /** Picks an option as the user. */
+  #pick(option: ListboxOption | undefined): void {
+    if (!option || option.disabled) return;
+    this.#query = null;
+    this.inputValue = option.label;
+    this.open = false;
+    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    this.#setValue(option.value);
+  }
+
+  /** Commits the typed text (Enter without a highlighted option, blur). */
+  #commitText(): void {
+    const text = this.inputValue;
+    const locale = this.#locale.lang || undefined;
+    const lower = text.trim().toLocaleLowerCase(locale);
+    const match = this.#all.find(
+      (option) => !option.disabled && option.label.toLocaleLowerCase(locale) === lower,
+    );
+    this.#query = null;
+    if (match) {
+      this.inputValue = match.label;
+      this.#setValue(match.value);
+    } else if (!lower) {
+      this.#setValue('');
+    } else if (this.allowCustomValue) {
+      this.#setValue(text);
+    } else {
+      this.inputValue = this.#labelFor(this.value);
+    }
+  }
+
+  #onQuery(): void {
+    this.#query = this.inputValue;
+    this.active = -1;
+    if (!this.#isDisabled) this.open = true;
+    clearTimeout(this.#searchTimer);
+    const query = this.inputValue;
+    const search = (): void => {
+      this.emit<ComboboxSearchDetail>('und-search', { query });
+    };
+    if (this.debounce > 0) this.#searchTimer = setTimeout(search, this.debounce);
+    else search();
+    clearTimeout(this.#announceTimer);
+    this.#announceTimer = setTimeout(() => {
+      if (!this.open || this.loading) return;
+      const count = this.#visible().length;
+      void announce(count === 0 ? this.noResultsText : this.resultsMessage(count));
+    }, 500);
+  }
+
+  #onInput = (event: InputEvent): void => {
+    this.inputValue = (event.target as HTMLInputElement).value;
+    if (event.isComposing || this.#composing) return;
+    this.#onQuery();
+  };
+
+  #onCompositionStart = (): void => {
+    this.#composing = true;
+  };
+
+  #onCompositionEnd = (event: CompositionEvent): void => {
+    this.#composing = false;
+    this.inputValue = (event.target as HTMLInputElement).value;
+    this.#onQuery();
+  };
+
+  #openAt(edge: 1 | -1): void {
+    const visible = this.#visible();
+    const selected = visible.findIndex((option) => option.value === this.value && this.value);
+    this.open = true;
+    this.active = selected >= 0 ? selected : this.#step(visible, edge === 1 ? -1 : 0, edge);
+  }
+
+  /** Next enabled position from `from`, wrapping around. */
+  #step(visible: ListboxOption[], from: number, step: 1 | -1): number {
+    const count = visible.length;
+    for (let i = 1; i <= count; i += 1) {
+      const index = (((from + step * i) % count) + count) % count;
+      if (!visible[index]?.disabled) return index;
+    }
+    return -1;
+  }
+
+  #onKeydown = (event: KeyboardEvent): void => {
+    // IME: keys that confirm or navigate a composition belong to the IME.
+    if (event.isComposing || event.keyCode === 229 || this.#isDisabled) return;
+    const visible = this.#visible();
+    switch (event.key) {
+      case 'ArrowDown':
+        event.preventDefault();
+        if (!this.open && event.altKey) this.open = true;
+        else if (!this.open) this.#openAt(1);
+        else if (!event.altKey) this.active = this.#step(visible, this.active, 1);
+        break;
+      case 'ArrowUp':
+        event.preventDefault();
+        if (event.altKey) this.open = false;
+        else if (!this.open) this.#openAt(-1);
+        else this.active = this.#step(visible, this.active < 0 ? 0 : this.active, -1);
+        break;
+      case 'Enter':
+        if (this.open && this.active >= 0) {
+          event.preventDefault();
+          this.#pick(visible[this.active]);
+        } else {
+          if (this.open) event.preventDefault();
+          this.open = false;
+          this.#commitText();
+          // Implicit submission, as for a native text input in the form.
+          if (!event.defaultPrevented) this.internals.form?.requestSubmit();
+        }
+        break;
+      case 'Escape':
+        // The dismissable layer closes an open list; a second Escape clears.
+        if (!this.open && this.inputValue) {
+          event.preventDefault();
+          this.inputValue = '';
+          this.#query = null;
+          this.#setValue('');
+        }
+        break;
+      case 'Home':
+      case 'End':
+      case 'ArrowLeft':
+      case 'ArrowRight':
+        // Caret keys edit the text; they return "focus" to the input.
+        this.active = -1;
+        break;
+      default:
+    }
+  };
+
+  #onFocusOut = (event: FocusEvent): void => {
+    const next = event.relatedTarget;
+    if (next instanceof Node && containsComposed(this, next)) return;
+    this.open = false;
+    this.#commitText();
+  };
+
+  #onToggleClick = (): void => {
+    if (this.#isDisabled) return;
+    if (this.open) this.open = false;
+    else this.#openAt(1);
+    this.#input()?.focus();
+  };
+
+  #onPopupMouseDown = (event: MouseEvent): void => {
+    // Keep DOM focus in the input.
+    event.preventDefault();
+  };
+
+  #onPopupPointerMove = (event: PointerEvent): void => {
+    const index = indexFromEvent(event);
+    if (index !== -1 && !this.#visible()[index]?.disabled) this.active = index;
+  };
+
+  #onPopupClick = (event: MouseEvent): void => {
+    const index = indexFromEvent(event);
+    if (index === -1) return;
+    this.#pick(this.#visible()[index]);
+    this.#input()?.focus();
+  };
+
+  protected override render(): TemplateResult {
+    const disabled = this.#isDisabled;
+    const visible = this.#visible();
+    const name = this.#labelText || nothing;
+    const message = this.loading
+      ? this.loadingText
+      : visible.length === 0
+        ? this.noResultsText
+        : '';
+    return html`<div part="base" class="field" ?data-disabled=${disabled}>
+        <input
+          id="input"
+          part="input"
+          class="input"
+          type="text"
+          role="combobox"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-autocomplete="list"
+          aria-expanded=${this.open ? 'true' : 'false'}
+          aria-controls="listbox"
+          aria-activedescendant=${this.open && this.active >= 0 ? optionId(this.active) : nothing}
+          aria-label=${name}
+          placeholder=${this.placeholder || nothing}
+          ?disabled=${disabled}
+          ?required=${this.required}
+          .value=${this.inputValue}
+          @input=${this.#onInput}
+          @compositionstart=${this.#onCompositionStart}
+          @compositionend=${this.#onCompositionEnd}
+          @keydown=${this.#onKeydown}
+          @focusout=${this.#onFocusOut}
+        />
+        ${this.loading ? html`<span class="spinner" aria-hidden="true"></span>` : nothing}
+        <span
+          part="toggle"
+          class="toggle"
+          aria-hidden="true"
+          @mousedown=${this.#onPopupMouseDown}
+          @click=${this.#onToggleClick}
+        ></span>
+      </div>
+      <div
+        id="popup"
+        part="popup"
+        class="popup"
+        popover="manual"
+        @mousedown=${this.#onPopupMouseDown}
+        @pointermove=${this.#onPopupPointerMove}
+        @click=${this.#onPopupClick}
+      >
+        <div
+          id="listbox"
+          part="listbox"
+          role="listbox"
+          aria-label=${name}
+          aria-busy=${this.loading ? 'true' : nothing}
+          ?hidden=${visible.length === 0}
+        >
+          ${renderOptions(visible, {
+            active: this.active,
+            isSelected: (option) => option.value === this.value && this.value !== '',
+          })}
+        </div>
+        ${message ? html`<div part="message" class="message">${message}</div>` : nothing}
+      </div>`;
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'und-combobox': UndCombobox;
+  }
+}
