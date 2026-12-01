@@ -26,6 +26,8 @@
     "codegen": "node tools/codegen/wrappers.mjs",
     "cem:check": "node tools/check-cem-drift.mjs",
     "specs:check": "node tools/validate-specs.mjs",
+    "pack:check": "node tools/release/pack.mjs",
+    "pack:matrix": "node tools/release/install-matrix.mjs",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm cem:check && pnpm test && pnpm size",
     "changeset": "changeset",
     "version-packages": "changeset version"
