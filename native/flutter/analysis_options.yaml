@@ -1,0 +1,33 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  # Vendored, generated token code (see lib/src/tokens/tokens.dart). It is
+  # regenerated from the DTCG tokens, never edited by hand, so it is not linted.
+  exclude:
+    - lib/src/tokens/und_tokens.g.dart
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_dynamic_calls
+    - cancel_subscriptions
+    - directives_ordering
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_final_locals
+    - prefer_single_quotes
+    - public_member_api_docs
+    - sort_child_properties_last
+    - unawaited_futures
+    - use_super_parameters

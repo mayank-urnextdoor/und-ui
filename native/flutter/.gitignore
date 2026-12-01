@@ -1,0 +1,10 @@
+# Flutter / Dart tooling
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+coverage/
+**/failures/
+*.iml
+.idea/
