@@ -1,0 +1,12 @@
+/*
+ * @und-ui/tailwind: Tailwind CSS v4 preset for UND UI.
+ *
+ *   @import 'tailwindcss';
+ *   @import '@und-ui/tailwind';
+ *
+ * Loads the token values (@und-ui/tokens/css), then the theme mapping, variants
+ * and und-* utilities (./theme.css).
+ */
+/* stylelint-disable import-notation -- Tailwind v4 only inlines string @imports, not url() */
+@import '@und-ui/tokens/css';
+@import './theme.css';
