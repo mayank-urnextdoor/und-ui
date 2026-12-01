@@ -8,10 +8,10 @@ summary: Static status, count or category label.
 status:
   web: experimental
   css: experimental
-  flutter: planned
-  swiftui: planned
-  compose: planned
-  react-native: planned
+  flutter: experimental
+  swiftui: experimental
+  compose: experimental
+  react-native: experimental
 anatomy: [container, dot, label]
 
 props:
