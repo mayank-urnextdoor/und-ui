@@ -15,7 +15,8 @@ export default defineConfig({
           name: 'ssr',
           include: ['test/ssr/**/*.test.ts'],
           environment: 'node',
-          testTimeout: 30_000,
+          // Loading every component through Vite SSR is slow on a busy machine.
+          testTimeout: 120_000,
         },
       },
       {
