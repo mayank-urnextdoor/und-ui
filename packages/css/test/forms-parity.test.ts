@@ -7,7 +7,9 @@
 import { cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html, render, type TemplateResult } from 'lit';
 import { afterEach, describe, expect, it } from 'vitest';
-import '@und-ui/core/all.js';
+import '@und-ui/core/text-field.js';
+import '@und-ui/core/checkbox.js';
+import '@und-ui/core/slider.js';
 import type { UndCheckbox, UndSlider, UndTextField } from '@und-ui/core';
 import checkboxCss from '../src/components/checkbox.css?raw';
 import fieldCss from '../src/components/form-field.css?raw';
