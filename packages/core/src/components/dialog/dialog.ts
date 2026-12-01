@@ -4,7 +4,13 @@ import { UndElement } from '../../base/UndElement.js';
 import { DismissableLayerController } from '../../controllers/dismissable-layer.js';
 import { getTabbables } from '../../controllers/focus-scope.js';
 import { containsComposed, deepActiveElement, isServer } from '../../utils/ssr-safe.js';
-import { animationsSettled, commandOf, defaultTrue, lockScroll } from '../../internal/overlay.js';
+import {
+  animationsSettled,
+  commandOf,
+  defaultTrue,
+  lockScroll,
+  trackModal,
+} from '../../internal/overlay.js';
 import { dialogStyles } from './dialog.styles.js';
 
 export type DialogVariant = 'default' | 'alert';
@@ -209,6 +215,7 @@ export class UndDialog extends UndElement {
     this.removeEventListener('submit', this.#onSubmit);
     this.#unlockScroll?.();
     this.#unlockScroll = undefined;
+    trackModal(this, false);
   }
 
   protected override updated(changed: PropertyValues<this>): void {
@@ -238,6 +245,7 @@ export class UndDialog extends UndElement {
       if (this.modal && dialog.isConnected) {
         dialog.showModal();
         this.#unlockScroll ??= lockScroll();
+        trackModal(this, true);
       } else {
         dialog.show();
       }
@@ -255,6 +263,7 @@ export class UndDialog extends UndElement {
   }
 
   #afterClose(): void {
+    trackModal(this, false);
     this.#layer.deactivate();
     this.#unlockScroll?.();
     this.#unlockScroll = undefined;

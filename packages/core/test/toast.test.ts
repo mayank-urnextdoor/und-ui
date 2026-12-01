@@ -4,7 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import { instantMotion } from './motion.js';
 import { destroyLiveRegions } from '../src/controllers/live-announcer.js';
+import '../src/dialog.js';
+import type { UndDialog } from '../src/dialog.js';
 import { toast, type UndToast, type UndToaster } from '../src/toast.js';
+import { containsComposed } from '../src/utils/ssr-safe.js';
 
 beforeEach(instantMotion);
 
@@ -143,5 +146,53 @@ describe('und-toaster and und-toast', () => {
     await vi.waitFor(() => expect(getComputedStyle(el).transitionDuration).toMatch(/^0s(, 0s)*$/));
     expect(toaster.getBoundingClientRect().top).toBe(0);
     await expectNoAxeViolations(toaster);
+  });
+
+  it('keeps toasts hidden and paused behind an open modal, then shows them on top', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div>
+        <und-dialog label="Confirm"><p>Body</p></und-dialog>
+        <und-toaster></und-toaster>
+      </div>`,
+    );
+    const dialog = wrapper.querySelector<UndDialog>('und-dialog')!;
+    const toaster = wrapper.querySelector<UndToaster>('und-toaster')!;
+    toast({ label: 'Before', duration: 0 }, toaster);
+    await vi.waitFor(() => expect(toaster.matches(':popover-open')).toBe(true));
+
+    // Opening a modal hides the region (it would be inert above the modal).
+    dialog.open = true;
+    await vi.waitFor(() => expect(toaster.matches(':popover-open')).toBe(false));
+    const queued = toast({ label: 'Saved', duration: 150 }, toaster);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(queued.isConnected).toBe(true);
+    expect(toaster.matches(':popover-open')).toBe(false);
+
+    // Closing it re-shows the region at the top of the top layer. (Keep the
+    // pointer off the region so hover does not pause the timer.)
+    await userEvent.unhover(toaster);
+    dialog.open = false;
+    await vi.waitFor(() => expect(toaster.matches(':popover-open')).toBe(true));
+    const rect = queued.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    expect(containsComposed(toaster, hit)).toBe(true);
+    await gone(queued);
+  });
+
+  it('queues toasts raised while a light-DOM modal dialog is open', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div>
+        <dialog aria-label="Native"><button type="button">OK</button></dialog>
+        <und-toaster></und-toaster>
+      </div>`,
+    );
+    const dialog = wrapper.querySelector('dialog')!;
+    const toaster = wrapper.querySelector<UndToaster>('und-toaster')!;
+    dialog.showModal();
+    toast({ label: 'Queued', duration: 0 }, toaster);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(toaster.matches(':popover-open')).toBe(false);
+    dialog.close();
+    await vi.waitFor(() => expect(toaster.matches(':popover-open')).toBe(true));
   });
 });
