@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: breadcrumb
+name: Breadcrumb
+tag: und-breadcrumb
+specVersion: 0.1.0
+summary: Shows where the current page sits in the site hierarchy.
+status:
+  web: experimental
+  css: experimental
+  flutter: n/a
+  swiftui: n/a
+  compose: n/a
+  react-native: n/a
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/
+anatomy: [landmark, list, item, link, currentPage, separator]
+
+props:
+  label:
+    type: string
+    default: Breadcrumb
+    attribute: label
+    description: Accessible name of the navigation landmark (localisable).
+
+slots:
+  default: und-breadcrumb-item elements, from the root to the current page.
+
+states: [enabled]
+
+tokens:
+  link.foreground: accent.fg
+  separator.foreground: fg.muted
+  current.foreground: fg.default
+
+a11y:
+  role: navigation landmark containing a list; items are listitem
+  name: label prop (default "Breadcrumb")
+  keyboard:
+    - key: Tab
+      action: Moves through the links (no keyboard handling of its own)
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - The last und-breadcrumb-item (or the one with the current attribute) is the current page; it renders as text with aria-current="page".
+    - 'und-breadcrumb-item attributes: href (link target) and current (marks the current page).'
+    - Separators are decorative (aria-hidden SVG or CSS borders) and mirror in RTL.
+
+platforms:
+  web:
+    element: und-breadcrumb
+    cssClass: .und-breadcrumb
+    notes: Shadow nav and ol; und-breadcrumb-item children carry role listitem and render the link in their shadow root.

@@ -1,0 +1,111 @@
+/*
+ * .und-breadcrumb: the CSS-only twin of <und-breadcrumb>.
+ *
+ *   <nav class="und-breadcrumb" aria-label="Breadcrumb">
+ *     <ol class="und-breadcrumb__list">
+ *       <li class="und-breadcrumb__item"><a class="und-breadcrumb__link" href="/">Home</a></li>
+ *       <li class="und-breadcrumb__item"><span class="und-breadcrumb__current" aria-current="page">Docs</span></li>
+ *     </ol>
+ *   </nav>
+ *
+ * Separators are drawn with CSS borders (no generated text), so assistive
+ * technology does not read them, and they mirror in RTL.
+ */
+@layer und.components {
+  .und-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--und-breadcrumb-gap, 0.25rem);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--und-fg-muted, #4a5059);
+    font-size: var(--und-breadcrumb-font-size, 0.875rem);
+    line-height: 1.5;
+  }
+
+  .und-breadcrumb__item {
+    display: inline-flex;
+    gap: var(--und-breadcrumb-gap, 0.25rem);
+    align-items: center;
+  }
+
+  .und-breadcrumb__item:not(:last-child)::after {
+    content: '';
+    box-sizing: border-box;
+    inline-size: 0.4em;
+    block-size: 0.4em;
+    margin-inline: 0.3em;
+    border-block-start: 1.5px solid currentcolor;
+    border-inline-end: 1.5px solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .und-breadcrumb__item:not(:last-child):dir(rtl)::after {
+    transform: rotate(-45deg);
+  }
+
+  .und-breadcrumb__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--und-target-min, 24px);
+    border-radius: 2px;
+    color: var(--und-accent-fg, #1f4fd1);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .und-breadcrumb__link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .und-breadcrumb__link:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: var(--und-focus-ring-offset, 2px);
+  }
+
+  .und-breadcrumb__current {
+    color: var(--und-fg-default, #1a1d21);
+    font-weight: var(--und-breadcrumb-current-font-weight, 600);
+  }
+
+  @media (pointer: coarse) {
+    .und-breadcrumb__link {
+      min-block-size: var(--und-target-min-coarse, 44px);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-breadcrumb__link {
+      color: LinkText;
+    }
+
+    .und-breadcrumb__link:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .und-breadcrumb__current,
+    .und-breadcrumb__item::after {
+      color: CanvasText;
+    }
+  }
+}
+
+/* <und-breadcrumb> before it upgrades: one line of items, no layout shift. */
+@layer und.base {
+  und-breadcrumb:not(:defined) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    align-items: center;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  und-breadcrumb-item:not(:defined) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 24px;
+  }
+}
