@@ -15,4 +15,14 @@ export const undAriaSnapshot: BrowserCommand<[selector: string]> = async (contex
   return context.iframe.locator(selector).ariaSnapshot();
 };
 
-export const undCommands = { undAriaSnapshot };
+/** Media emulation for the test page (for example `{ reducedMotion: 'reduce' }`). */
+export const undEmulateMedia: BrowserCommand<
+  [options: { reducedMotion?: 'reduce' | 'no-preference' | null }]
+> = async (context, options) => {
+  if (context.provider.name !== 'playwright') {
+    throw new Error('undEmulateMedia requires the Playwright browser provider');
+  }
+  await context.page.emulateMedia(options);
+};
+
+export const undCommands = { undAriaSnapshot, undEmulateMedia };

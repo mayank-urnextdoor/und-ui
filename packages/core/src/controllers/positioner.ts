@@ -21,6 +21,12 @@ export interface PositionerOptions {
   offset?: number;
   /** `auto` (default) picks CSS anchor positioning when possible. */
   strategy?: PositionStrategy;
+  /**
+   * Text direction. In RTL, `-start`/`-end` alignments on the top and bottom
+   * sides follow the inline direction (default `ltr`). Floating UI reads the
+   * direction itself, so this only affects CSS anchor positioning.
+   */
+  getDirection?: () => 'ltr' | 'rtl';
 }
 
 let anchorCounter = 0;
@@ -35,10 +41,15 @@ const SPAN: Record<'start' | 'end', Record<Side, string>> = {
   end: { top: 'span-left', bottom: 'span-left', left: 'span-top', right: 'span-top' },
 };
 
-/** Maps a placement to a `position-area` value. */
-export function toPositionArea(placement: Placement): string {
+/**
+ * Maps a placement to a `position-area` value. In RTL, `start`/`end` on the
+ * top and bottom sides swap, so `bottom-start` aligns with the inline start.
+ */
+export function toPositionArea(placement: Placement, dir: 'ltr' | 'rtl' = 'ltr'): string {
   const [side, align] = placement.split('-') as [Side, 'start' | 'end' | undefined];
-  return align ? `${side} ${SPAN[align][side]}` : side;
+  if (!align) return side;
+  const flip = dir === 'rtl' && (side === 'top' || side === 'bottom');
+  return `${side} ${SPAN[flip ? (align === 'start' ? 'end' : 'start') : align][side]}`;
 }
 
 const MARGIN_PROPERTY: Record<Side, string> = {
@@ -54,6 +65,8 @@ export class PositionerController implements ReactiveController {
   readonly #options: PositionerOptions;
   #mode: 'css' | 'js' | undefined;
   #cleanup: (() => void) | undefined;
+  /** Bumped by every start/stop, so a stale lazy import cannot start positioning. */
+  #generation = 0;
 
   constructor(host: Host, options: PositionerOptions) {
     this.#options = options;
@@ -76,12 +89,17 @@ export class PositionerController implements ReactiveController {
     const sameScope = anchor.getRootNode() === floating.getRootNode();
     const useCss =
       strategy === 'css' || (strategy === 'auto' && sameScope && supportsAnchorPositioning());
-    if (useCss && anchor instanceof HTMLElement) this.#startCss(anchor, floating);
-    else await this.#startJs(anchor, floating);
+    if (useCss && anchor instanceof HTMLElement) {
+      this.#startCss(anchor, floating);
+      if (strategy === 'auto') await this.#verifyCss(anchor, floating);
+    } else {
+      await this.#startJs(anchor, floating);
+    }
   }
 
   /** Stops positioning and removes inline styles it added. */
   stop(): void {
+    this.#generation += 1;
     this.#cleanup?.();
     this.#cleanup = undefined;
     this.#mode = undefined;
@@ -89,6 +107,27 @@ export class PositionerController implements ReactiveController {
 
   hostDisconnected(): void {
     this.stop();
+  }
+
+  /**
+   * Engines still disagree on parts of anchor positioning (Firefox places
+   * spanning `position-area` boxes wrongly inside right-to-left containers).
+   * After one frame, a floating box that does not line up with its anchor
+   * on the cross axis switches to the Floating UI fallback.
+   */
+  async #verifyCss(anchor: HTMLElement, floating: HTMLElement): Promise<void> {
+    const generation = this.#generation;
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    if (generation !== this.#generation || !floating.isConnected) return;
+    const a = anchor.getBoundingClientRect();
+    const f = floating.getBoundingClientRect();
+    const vertical = /^(top|bottom)/.test(this.#options.placement ?? 'bottom');
+    const aligned = vertical
+      ? f.left < a.right && f.right > a.left
+      : f.top < a.bottom && f.bottom > a.top;
+    if (aligned) return;
+    this.stop();
+    await this.#startJs(anchor, floating);
   }
 
   #startCss(anchor: HTMLElement, floating: HTMLElement): void {
@@ -100,7 +139,10 @@ export class PositionerController implements ReactiveController {
     floating.style.setProperty('position', 'fixed');
     floating.style.setProperty('inset', 'auto');
     floating.style.setProperty('position-anchor', name);
-    floating.style.setProperty('position-area', toPositionArea(placement));
+    floating.style.setProperty(
+      'position-area',
+      toPositionArea(placement, this.#options.getDirection?.()),
+    );
     floating.style.setProperty('position-try-fallbacks', 'flip-block, flip-inline');
     floating.style.setProperty(MARGIN_PROPERTY[side], `${this.#options.offset ?? 8}px`);
     this.#mode = 'css';
@@ -120,7 +162,10 @@ export class PositionerController implements ReactiveController {
   }
 
   async #startJs(anchor: Element, floating: HTMLElement): Promise<void> {
+    const generation = this.#generation;
     const { autoUpdate, computePosition, flip, offset, shift } = await import('@floating-ui/dom');
+    // stop() (or a newer start()) ran while the module loaded.
+    if (generation !== this.#generation) return;
     const placement = this.#options.placement ?? 'bottom';
     floating.style.setProperty('position', 'fixed');
     const update = (): void => {

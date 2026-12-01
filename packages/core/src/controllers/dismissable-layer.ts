@@ -3,6 +3,10 @@
  * Escape or a pointer-down outside dismisses the top-most active layer only,
  * so nested overlays close one at a time. Escape is ignored during IME
  * composition.
+ *
+ * The handled Escape keydown is also default-prevented. Browsers skip their own
+ * close request (a modal `<dialog>`'s `cancel`, an auto popover's light
+ * dismiss) for a cancelled Escape, so a popover inside a dialog closes alone.
  */
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
 import { containsComposed, isServer } from '../utils/ssr-safe.js';
@@ -65,6 +69,7 @@ export class DismissableLayerController implements ReactiveController {
   #onKeydown = (event: KeyboardEvent): void => {
     if (event.key !== 'Escape' || event.isComposing || !this.isTopLayer) return;
     event.stopPropagation();
+    event.preventDefault();
     this.#options.onDismiss('escape', event);
   };
 

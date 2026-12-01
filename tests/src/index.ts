@@ -9,5 +9,6 @@ export * from './fixture.js';
 declare module 'vitest/browser' {
   interface BrowserCommands {
     undAriaSnapshot: (selector: string) => Promise<string>;
+    undEmulateMedia: (options: { reducedMotion?: 'reduce' | 'no-preference' | null }) => Promise<void>;
   }
 }

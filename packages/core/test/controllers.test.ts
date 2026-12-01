@@ -134,6 +134,23 @@ describe('DismissableLayerController and FocusScopeController', () => {
     layer.layer.deactivate();
   });
 
+  it('marks the handled Escape as default-prevented', async () => {
+    const layer = await fixture<TestLayer>(
+      html`<test-layer><button type="button">Inside</button></test-layer>`,
+    );
+    let prevented: boolean | undefined;
+    const button = layer.querySelector('button')!;
+    button.addEventListener('keydown', (event) => (prevented = event.defaultPrevented));
+    layer.layer.activate();
+    button.focus();
+    const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    button.dispatchEvent(event);
+    layer.layer.deactivate();
+    expect(event.defaultPrevented).toBe(true);
+    // The layer handles Escape in the capture phase and stops it there.
+    expect(prevented).toBeUndefined();
+  });
+
   it('traps Tab inside and restores focus on deactivate', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div>
@@ -166,6 +183,54 @@ describe('PositionerController', () => {
     expect(toPositionArea('bottom')).toBe('bottom');
     expect(toPositionArea('bottom-start')).toBe('bottom span-right');
     expect(toPositionArea('left-end')).toBe('left span-top');
+  });
+
+  it('mirrors -start and -end on the top and bottom sides in RTL', () => {
+    expect(toPositionArea('bottom-start', 'rtl')).toBe('bottom span-left');
+    expect(toPositionArea('top-end', 'rtl')).toBe('top span-right');
+    expect(toPositionArea('left-start', 'rtl')).toBe('left span-bottom');
+    expect(toPositionArea('bottom', 'rtl')).toBe('bottom');
+  });
+
+  it('does not start the lazy fallback after stop()', async () => {
+    const layer = await fixture<TestLayer>(
+      html`<test-layer>
+        <button type="button" id="anchor">Anchor</button>
+        <div id="floating">Floating</div>
+      </test-layer>`,
+    );
+    const floating = layer.querySelector<HTMLElement>('#floating')!;
+    const positioner = new PositionerController(layer, {
+      getAnchor: () => layer.querySelector('#anchor'),
+      getFloating: () => floating,
+      strategy: 'js',
+    });
+    const started = positioner.start();
+    positioner.stop();
+    await started;
+    expect(positioner.mode).toBeUndefined();
+    expect(floating.style.position).toBe('');
+  });
+
+  it('falls back to Floating UI when CSS anchoring lands away from the anchor', async () => {
+    if (!supportsAnchorPositioning()) return;
+    const layer = await fixture<TestLayer>(
+      html`<test-layer>
+        <button type="button" id="anchor" style="margin:40px">Anchor</button>
+        <div id="floating" style="width:80px;height:20px">Floating</div>
+      </test-layer>`,
+    );
+    const floating = layer.querySelector<HTMLElement>('#floating')!;
+    const positioner = new PositionerController(layer, {
+      getAnchor: () => layer.querySelector('#anchor'),
+      getFloating: () => floating,
+      placement: 'bottom',
+    });
+    // Simulate an engine that misplaces the box: push it far off the anchor.
+    floating.style.setProperty('translate', '600px 0');
+    await positioner.start();
+    expect(positioner.mode).toBe('js');
+    positioner.stop();
   });
 
   it.each(['css', 'js'] as const)(
