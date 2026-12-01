@@ -4,6 +4,573 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/components/accordion/accordion.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An accordion built on native `<details>` and `<summary>` children, so it\nworks before JavaScript loads, is found by find-in-page, and keeps native\ndisclosure semantics. `type=\"single\"` gives every item the same `name`\n(the native exclusive accordion) and closes siblings in engines without\nit. Up and Down move between headers, Home and End jump to the ends.",
+          "name": "UndAccordion",
+          "cssProperties": [
+            {
+              "description": "Minimum block size of a header.",
+              "name": "--und-accordion-trigger-height"
+            },
+            {
+              "description": "Font weight of headers.",
+              "name": "--und-accordion-font-weight"
+            },
+            {
+              "description": "Space below open content.",
+              "name": "--und-accordion-panel-padding"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`<details>` elements, each starting with a `<summary>`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-accordion'"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'single' | 'multiple'"
+              },
+              "description": "`single` keeps at most one item open; `multiple` lets items open\nindependently.",
+              "attribute": "type",
+              "default": "'multiple'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#name",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#items",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLDetailsElement[]"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sync",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onToggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "'single' | 'multiple'"
+              },
+              "description": "`single` keeps at most one item open; `multiple` lets items open\nindependently.",
+              "fieldName": "type",
+              "attribute": "type",
+              "default": "'multiple'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-accordion",
+          "customElement": true,
+          "summary": "Stacked headers that show and hide sections of content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndAccordion",
+          "declaration": {
+            "name": "UndAccordion",
+            "module": "src/components/accordion/accordion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/alert/alert.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An inline message with a tone (info, success, warning, danger, neutral).\nStatic content is not announced; set `live` to make an alert that is\ninserted or changed later announce itself (`polite` maps to role `status`,\n`assertive` to role `alert`). The tone icon is decorative, so the text must\ncarry the meaning; color is never the only signal.",
+          "name": "UndAlert",
+          "cssProperties": [
+            {
+              "description": "Gap between icon, content and dismiss button.",
+              "name": "--und-alert-gap"
+            },
+            {
+              "description": "Block padding.",
+              "name": "--und-alert-padding-block"
+            },
+            {
+              "description": "Inline padding.",
+              "name": "--und-alert-padding-inline"
+            },
+            {
+              "description": "Width of the inline-start tone border.",
+              "name": "--und-alert-accent-width"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-alert-radius"
+            },
+            {
+              "description": "Font size.",
+              "name": "--und-alert-font-size"
+            },
+            {
+              "description": "Font weight of the title.",
+              "name": "--und-alert-title-font-weight"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The alert container.",
+              "name": "base"
+            },
+            {
+              "description": "The icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "The title wrapper.",
+              "name": "title"
+            },
+            {
+              "description": "The dismiss button.",
+              "name": "dismiss"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The message.",
+              "name": ""
+            },
+            {
+              "description": "A short heading for the message.",
+              "name": "title"
+            },
+            {
+              "description": "Replaces the default tone icon (decorative).",
+              "name": "icon"
+            },
+            {
+              "description": "Buttons or links related to the message.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-alert'"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'info' | 'success' | 'warning' | 'danger' | 'neutral'"
+              },
+              "description": "Color intent and default icon.",
+              "attribute": "tone",
+              "default": "'info'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "live",
+              "privacy": "public",
+              "type": {
+                "text": "'off' | 'polite' | 'assertive'"
+              },
+              "description": "Live region behaviour. `off` (default) for content present on load;\n`polite` (role `status`) or `assertive` (role `alert`) for messages that\nappear or change while the user works.",
+              "attribute": "live",
+              "default": "'off'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a dismiss button. Pressing it fires `und-dismiss` and hides the alert.",
+              "attribute": "dismissible",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dismissLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the dismiss button (localise it).",
+              "attribute": "dismiss-label",
+              "default": "'Dismiss'"
+            },
+            {
+              "kind": "field",
+              "name": "#hasActions",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#ownsRole",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "dismiss",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Hides the alert as the dismiss button does (fires `und-dismiss`)."
+            },
+            {
+              "kind": "field",
+              "name": "#onActionsChange",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<AlertDismissDetail>"
+              },
+              "description": "Before the alert hides after the dismiss button is pressed. Cancelable: call `preventDefault()` to keep it visible.",
+              "name": "und-dismiss"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "'info' | 'success' | 'warning' | 'danger' | 'neutral'"
+              },
+              "description": "Color intent and default icon.",
+              "fieldName": "tone",
+              "attribute": "tone",
+              "default": "'info'"
+            },
+            {
+              "name": "live",
+              "type": {
+                "text": "'off' | 'polite' | 'assertive'"
+              },
+              "description": "Live region behaviour. `off` (default) for content present on load;\n`polite` (role `status`) or `assertive` (role `alert`) for messages that\nappear or change while the user works.",
+              "fieldName": "live",
+              "attribute": "live",
+              "default": "'off'"
+            },
+            {
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a dismiss button. Pressing it fires `und-dismiss` and hides the alert.",
+              "fieldName": "dismissible",
+              "attribute": "dismissible",
+              "default": "false"
+            },
+            {
+              "name": "dismiss-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the dismiss button (localise it).",
+              "fieldName": "dismissLabel",
+              "attribute": "dismiss-label",
+              "default": "'Dismiss'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-alert",
+          "customElement": true,
+          "summary": "Shows a short, important message in context."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndAlert",
+          "declaration": {
+            "name": "UndAlert",
+            "module": "src/components/alert/alert.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/breadcrumb/breadcrumb.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A breadcrumb trail: a navigation landmark named by `label` around an\nordered list of `und-breadcrumb-item` children. The last item (or\nthe one with `current`) is the current page.",
+          "name": "UndBreadcrumb",
+          "cssProperties": [
+            {
+              "description": "Gap between items and separators.",
+              "name": "--und-breadcrumb-gap"
+            },
+            {
+              "description": "Font size.",
+              "name": "--und-breadcrumb-font-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<nav>` landmark.",
+              "name": "nav"
+            },
+            {
+              "description": "The `<ol>` list.",
+              "name": "list"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`und-breadcrumb-item` elements, from the root to the current page.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-breadcrumb'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark (localise it).",
+              "attribute": "label",
+              "default": "'Breadcrumb'"
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark (localise it).",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Breadcrumb'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-breadcrumb",
+          "customElement": true,
+          "summary": "Shows where the current page sits in the site hierarchy."
+        },
+        {
+          "kind": "class",
+          "description": "One step in an `und-breadcrumb` trail: a link, or plain text for the\ncurrent page (exposed with `aria-current=\"page\"`).",
+          "name": "UndBreadcrumbItem",
+          "cssProperties": [
+            {
+              "description": "Gap between the label and the separator.",
+              "name": "--und-breadcrumb-gap"
+            },
+            {
+              "description": "Font weight of the current page.",
+              "name": "--und-breadcrumb-current-font-weight"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<a>` element.",
+              "name": "link"
+            },
+            {
+              "description": "The current-page text.",
+              "name": "current"
+            },
+            {
+              "description": "The decorative separator after the item.",
+              "name": "separator"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The step label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-breadcrumb-item'"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target. Without it the item renders as plain text.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks this item as the current page. By default the last item is current.",
+              "attribute": "current",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "#siblings",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element[]"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isCurrentPage",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True when this item represents the current page.",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target. Without it the item renders as plain text.",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks this item as the current page. By default the last item is current.",
+              "fieldName": "current",
+              "attribute": "current",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-breadcrumb-item",
+          "customElement": true,
+          "summary": "A breadcrumb step."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndBreadcrumb",
+          "declaration": {
+            "name": "UndBreadcrumb",
+            "module": "src/components/breadcrumb/breadcrumb.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndBreadcrumbItem",
+          "declaration": {
+            "name": "UndBreadcrumbItem",
+            "module": "src/components/breadcrumb/breadcrumb.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/button/button.ts",
       "declarations": [
         {
@@ -421,6 +988,3140 @@
           "declaration": {
             "name": "UndButton",
             "module": "src/components/button/button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/combobox/combobox.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An editable combobox (ARIA 1.2, list autocomplete): a text input that\nfilters a listbox of suggestions. DOM focus stays in the input and the\nhighlighted option is conveyed with `aria-activedescendant`, so the input,\nthe listbox and the options all live in one shadow root.\n\nOptions come from light-DOM `<option>` / `<optgroup>` children (directly or\ninside a `<datalist>`) or from the `options` property. For server-side\nsearch, set `filter=\"none\"`, listen for `und-search`, toggle `loading` and\nreplace the options.\n\nBy default the value must be one of the options (strict): on commit,\nunmatched text reverts to the selected option. With `allow-custom-value` the\ntyped text becomes the value. IME composition never filters, commits or\nsubmits mid-composition.",
+          "name": "UndCombobox",
+          "cssProperties": [
+            {
+              "description": "Minimum block size (md).",
+              "name": "--und-control-height"
+            },
+            {
+              "description": "Inline padding (md).",
+              "name": "--und-control-padding-inline"
+            },
+            {
+              "description": "Font size (md).",
+              "name": "--und-control-font-size"
+            },
+            {
+              "description": "Minimum inline size.",
+              "name": "--und-control-min-inline-size"
+            },
+            {
+              "description": "Border color.",
+              "name": "--und-control-border-color"
+            },
+            {
+              "description": "Background color.",
+              "name": "--und-control-bg"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-control-radius"
+            },
+            {
+              "description": "Maximum block size of the popup.",
+              "name": "--und-listbox-max-height"
+            },
+            {
+              "description": "Corner radius of the popup.",
+              "name": "--und-listbox-radius"
+            },
+            {
+              "description": "Focus ring color.",
+              "name": "--und-focus-ring-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The field box around the input.",
+              "name": "base"
+            },
+            {
+              "description": "The text input (`role=\"combobox\"`).",
+              "name": "input"
+            },
+            {
+              "description": "The decorative chevron that opens the list on click.",
+              "name": "toggle"
+            },
+            {
+              "description": "The popup that holds the listbox and the status message.",
+              "name": "popup"
+            },
+            {
+              "description": "The listbox.",
+              "name": "listbox"
+            },
+            {
+              "description": "Each option.",
+              "name": "option"
+            },
+            {
+              "description": "An option group.",
+              "name": "group"
+            },
+            {
+              "description": "The label of an option group.",
+              "name": "group-label"
+            },
+            {
+              "description": "The \"No results\" / \"Loading\" message.",
+              "name": "message"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`<option>` and `<optgroup>` elements, or a `<datalist>` with them.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-combobox'"
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "referenceTarget",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'input'"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The committed value: the selected option's `value`, or the typed text\nwith `allow-custom-value`. The attribute sets the initial (and reset) value.",
+              "attribute": "value",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name when there is no `<label for>` pointing at the element.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder text of the input.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the control.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a non-empty value.",
+              "attribute": "required",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the listbox is open.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "filter",
+              "privacy": "public",
+              "type": {
+                "text": "'contains' | 'starts-with' | 'none'"
+              },
+              "description": "How typed text filters the options. `none` shows every option, for\nfiltering on the server through `und-search`.",
+              "attribute": "filter",
+              "default": "'contains'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "allowCustomValue",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Accept free text as the value instead of only listed options.",
+              "attribute": "allow-custom-value",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a loading state in the popup (sets `aria-busy` on the listbox).",
+              "attribute": "loading",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "debounce",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay in ms before `und-search` fires after typing (0 fires at once).",
+              "attribute": "debounce",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "noResultsText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown (and announced) when no option matches.",
+              "attribute": "no-results-text",
+              "default": "'No results'"
+            },
+            {
+              "kind": "field",
+              "name": "loadingText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown while `loading`.",
+              "attribute": "loading-text",
+              "default": "'Loading…'"
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "privacy": "public",
+              "type": {
+                "text": "ListboxOption[] | undefined"
+              },
+              "description": "Options as data. When set, light-DOM options are ignored."
+            },
+            {
+              "kind": "field",
+              "name": "inputValue",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text currently in the input.",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "protected",
+              "description": "Position of the highlighted option in the visible list, or -1."
+            },
+            {
+              "kind": "field",
+              "name": "resultsMessage",
+              "type": {
+                "text": "(count: number) => string"
+              },
+              "description": "Builds the polite announcement for the number of visible options.\nOverride it to localise."
+            },
+            {
+              "kind": "field",
+              "name": "#lightOptions",
+              "privacy": "private",
+              "type": {
+                "text": "ListboxOption[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#query",
+              "privacy": "private",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Text typed since the list was last reset; `null` shows every option."
+            },
+            {
+              "kind": "field",
+              "name": "#composing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#labelText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#searchTimer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#announceTimer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DismissableLayerController(this, { onDismiss: () => { this.open = false; }, })"
+            },
+            {
+              "kind": "field",
+              "name": "#positioner",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new PositionerController(this, { getAnchor: () => this.renderRoot.querySelector('.field'), getFloating: () => this.renderRoot.querySelector<HTMLElement>('#popup'), placement: 'bottom-start', offset: 4, })"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The owning form, if any.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Checks validity without reporting it."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Checks validity and shows the browser's message when invalid."
+            },
+            {
+              "kind": "field",
+              "name": "#isDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#all",
+              "privacy": "private",
+              "type": {
+                "text": "ListboxOption[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#input",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLInputElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#readLight",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#labelFor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#visible",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ListboxOption[]"
+                }
+              },
+              "description": "Options visible for the current query."
+            },
+            {
+              "kind": "method",
+              "name": "#setValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#pick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "option",
+                  "type": {
+                    "text": "ListboxOption | undefined"
+                  }
+                }
+              ],
+              "description": "Picks an option as the user."
+            },
+            {
+              "kind": "method",
+              "name": "#commitText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Commits the typed text (Enter without a highlighted option, blur)."
+            },
+            {
+              "kind": "method",
+              "name": "#onQuery",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onCompositionStart",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onCompositionEnd",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#openAt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "edge",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#step",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "visible",
+                  "type": {
+                    "text": "ListboxOption[]"
+                  }
+                },
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ],
+              "description": "Next enabled position from `from`, wrapping around."
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onToggleClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPopupMouseDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPopupPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPopupClick",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The value was committed (option picked, or text committed on Enter or blur)."
+            },
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The text changed (native, from the input) or an option was picked."
+            },
+            {
+              "type": {
+                "text": "CustomEvent<ComboboxSearchDetail>"
+              },
+              "description": "The user typed; use it to load options asynchronously.",
+              "name": "und-search"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<ComboboxOpenChangeDetail>"
+              },
+              "description": "The listbox opened or closed.",
+              "name": "und-open-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The committed value: the selected option's `value`, or the typed text\nwith `allow-custom-value`. The attribute sets the initial (and reset) value.",
+              "fieldName": "value",
+              "attribute": "value",
+              "default": "''"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name when there is no `<label for>` pointing at the element.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder text of the input.",
+              "fieldName": "placeholder",
+              "attribute": "placeholder"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name.",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the control.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a non-empty value.",
+              "fieldName": "required",
+              "attribute": "required",
+              "default": "false"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the listbox is open.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            },
+            {
+              "name": "filter",
+              "type": {
+                "text": "'contains' | 'starts-with' | 'none'"
+              },
+              "description": "How typed text filters the options. `none` shows every option, for\nfiltering on the server through `und-search`.",
+              "fieldName": "filter",
+              "attribute": "filter",
+              "default": "'contains'"
+            },
+            {
+              "name": "allow-custom-value",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Accept free text as the value instead of only listed options.",
+              "fieldName": "allowCustomValue",
+              "attribute": "allow-custom-value",
+              "default": "false"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a loading state in the popup (sets `aria-busy` on the listbox).",
+              "fieldName": "loading",
+              "attribute": "loading",
+              "default": "false"
+            },
+            {
+              "name": "debounce",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay in ms before `und-search` fires after typing (0 fires at once).",
+              "fieldName": "debounce",
+              "attribute": "debounce",
+              "default": "0"
+            },
+            {
+              "name": "no-results-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown (and announced) when no option matches.",
+              "fieldName": "noResultsText",
+              "attribute": "no-results-text",
+              "default": "'No results'"
+            },
+            {
+              "name": "loading-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown while `loading`.",
+              "fieldName": "loadingText",
+              "attribute": "loading-text",
+              "default": "'Loading…'"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The listbox is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-combobox",
+          "customElement": true,
+          "summary": "A text input with a filtered list of suggestions."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ComboboxOption",
+          "declaration": {
+            "name": "ListboxOption",
+            "module": "../listbox/listbox.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndCombobox",
+          "declaration": {
+            "name": "UndCombobox",
+            "module": "src/components/combobox/combobox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/listbox/listbox.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "readOptions",
+          "return": {
+            "type": {
+              "text": "ListboxOption[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "text": "Iterable<HTMLOptionElement>"
+              }
+            }
+          ],
+          "description": "Converts native `<option>` elements (in document order) to listbox options."
+        },
+        {
+          "kind": "function",
+          "name": "optionId",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Id of the rendered option at `index`."
+        },
+        {
+          "kind": "function",
+          "name": "nextEnabled",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "text": "ListboxOption[]"
+              }
+            },
+            {
+              "name": "from",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Index of the next enabled option from `from` in direction `step`, without\nwrapping. `from = -1` with a positive step starts at the first option."
+        },
+        {
+          "kind": "function",
+          "name": "edgeEnabled",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "text": "ListboxOption[]"
+              }
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "1 | -1"
+              }
+            }
+          ],
+          "description": "First (`step` 1) or last (`step` -1) enabled option."
+        },
+        {
+          "kind": "function",
+          "name": "jumpEnabled",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "text": "ListboxOption[]"
+              }
+            },
+            {
+              "name": "from",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Moves `count` enabled options from `from`, stopping at the ends (PageUp/PageDown)."
+        },
+        {
+          "kind": "function",
+          "name": "renderOptions",
+          "return": {
+            "type": {
+              "text": "TemplateResult[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "text": "ListboxOption[]"
+              }
+            },
+            {
+              "name": "{ active, isSelected, indexOf = (_option, position) => position }",
+              "type": {
+                "text": "RenderOptionsInit"
+              }
+            }
+          ],
+          "description": "Renders options as `role=\"option\"` elements, wrapping consecutive options\nthat share a group label in `role=\"group\"`."
+        },
+        {
+          "kind": "function",
+          "name": "indexFromEvent",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "event",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "description": "The option index carried by an event target inside a rendered listbox."
+        },
+        {
+          "kind": "function",
+          "name": "valueMissingMessage",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "kind",
+              "type": {
+                "text": "'select' | 'input'"
+              }
+            }
+          ],
+          "description": "The browser's own localised \"value missing\" message for a control type, so\ncustom controls report the same text as native ones."
+        },
+        {
+          "kind": "function",
+          "name": "hostLabels",
+          "return": {
+            "type": {
+              "text": "HTMLLabelElement[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "host",
+              "type": {
+                "text": "HTMLElement"
+              }
+            }
+          ],
+          "description": "Labels that point at `host` itself: `<label for>` its id in the same tree,\nor a wrapping `<label>`. (`ElementInternals.labels` is not reliable for\nform-associated custom elements in every engine.)"
+        },
+        {
+          "kind": "function",
+          "name": "labelsText",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "labels",
+              "type": {
+                "text": "Iterable<HTMLLabelElement>"
+              }
+            },
+            {
+              "name": "exclude",
+              "type": {
+                "text": "Node"
+              }
+            }
+          ],
+          "description": "Text of `labels`, ignoring text inside `exclude` (a wrapping label also\ncontains the control and its options)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "readOptions",
+          "declaration": {
+            "name": "readOptions",
+            "module": "src/components/listbox/listbox.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "optionId",
+          "declaration": {
+            "name": "optionId",
+            "module": "src/components/listbox/listbox.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "nextEnabled",
+          "declaration": {
+            "name": "nextEnabled",
+            "module": "src/components/listbox/listbox.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "edgeEnabled",
+          "declaration": {
+            "name": "edgeEnabled",
+            "module": "src/components/listbox/listbox.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "jumpEnabled",
+          "declaration": {
+            "name": "jumpEnabled",
+            "module": "src/components/listbox/listbox.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "renderOptions",
+          "declaration": {
+            "name": "renderOptions",
+            "module": "src/components/listbox/listbox.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "indexFromEvent",
+          "declaration": {
+            "name": "indexFromEvent",
+            "module": "src/components/listbox/listbox.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "valueMissingMessage",
+          "declaration": {
+            "name": "valueMissingMessage",
+            "module": "src/components/listbox/listbox.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hostLabels",
+          "declaration": {
+            "name": "hostLabels",
+            "module": "src/components/listbox/listbox.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "labelsText",
+          "declaration": {
+            "name": "labelsText",
+            "module": "src/components/listbox/listbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/pagination/pagination.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "paginationItems",
+          "return": {
+            "type": {
+              "text": "PaginationItem[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "siblings",
+              "default": "1"
+            },
+            {
+              "name": "boundaries",
+              "default": "1"
+            }
+          ],
+          "description": "Pages to show: the first and last `boundaries` pages, `siblings` pages on\neach side of the current one, and `'gap'` for elided runs. The item count\nstays constant while the current page moves, so the control does not jump."
+        },
+        {
+          "kind": "class",
+          "description": "Pagination for a list split into pages. With `href-template` every page is\na real link (shareable, crawlable); without it the pages are buttons and the\ncomponent updates `page` itself. Either way `und-page-change` fires first\nand can be canceled (for client-side routing).",
+          "name": "UndPagination",
+          "cssProperties": [
+            {
+              "description": "Gap between items.",
+              "name": "--und-pagination-gap"
+            },
+            {
+              "description": "Minimum inline and block size of each item.",
+              "name": "--und-pagination-item-size"
+            },
+            {
+              "description": "Corner radius of each item.",
+              "name": "--und-pagination-radius"
+            },
+            {
+              "description": "Font size.",
+              "name": "--und-pagination-font-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<nav>` landmark.",
+              "name": "nav"
+            },
+            {
+              "description": "The `<ul>` list.",
+              "name": "list"
+            },
+            {
+              "description": "Each page link or button.",
+              "name": "page"
+            },
+            {
+              "description": "The previous-page control.",
+              "name": "previous"
+            },
+            {
+              "description": "The next-page control.",
+              "name": "next"
+            },
+            {
+              "description": "The ellipsis between page runs (hidden from assistive technology).",
+              "name": "gap"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-pagination'"
+            },
+            {
+              "kind": "field",
+              "name": "page",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The current page (1-based).",
+              "attribute": "page",
+              "default": "1",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of pages.",
+              "attribute": "total",
+              "default": "1",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "siblings",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown on each side of the current page.",
+              "attribute": "siblings",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "boundaries",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages always shown at the start and the end.",
+              "attribute": "boundaries",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "hrefTemplate",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "URL pattern for page links; `{page}` is replaced by the page number (for\nexample `?page={page}`). Without it, pages are buttons.",
+              "attribute": "href-template"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark (localise it).",
+              "attribute": "label",
+              "default": "'Pagination'"
+            },
+            {
+              "kind": "field",
+              "name": "previousLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the previous-page control (localise it).",
+              "attribute": "previous-label",
+              "default": "'Previous page'"
+            },
+            {
+              "kind": "field",
+              "name": "nextLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the next-page control (localise it).",
+              "attribute": "next-label",
+              "default": "'Next page'"
+            },
+            {
+              "kind": "field",
+              "name": "pageLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of each page; `{page}` is replaced by the formatted number.",
+              "attribute": "page-label",
+              "default": "'Page {page}'"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#refocus",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "#format",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "n",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#go",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#control",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "content",
+                  "type": {
+                    "text": "TemplateResult | string"
+                  }
+                },
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "ControlOptions"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<PageChangeDetail>"
+              },
+              "description": "Before the page changes. Cancelable: call `preventDefault()` to handle navigation yourself.",
+              "name": "und-page-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The current page (1-based).",
+              "fieldName": "page",
+              "attribute": "page",
+              "default": "1"
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of pages.",
+              "fieldName": "total",
+              "attribute": "total",
+              "default": "1"
+            },
+            {
+              "name": "siblings",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages shown on each side of the current page.",
+              "fieldName": "siblings",
+              "attribute": "siblings",
+              "default": "1"
+            },
+            {
+              "name": "boundaries",
+              "type": {
+                "text": "number"
+              },
+              "description": "Pages always shown at the start and the end.",
+              "fieldName": "boundaries",
+              "attribute": "boundaries",
+              "default": "1"
+            },
+            {
+              "name": "href-template",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "URL pattern for page links; `{page}` is replaced by the page number (for\nexample `?page={page}`). Without it, pages are buttons.",
+              "fieldName": "hrefTemplate",
+              "attribute": "href-template"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark (localise it).",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Pagination'"
+            },
+            {
+              "name": "previous-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the previous-page control (localise it).",
+              "fieldName": "previousLabel",
+              "attribute": "previous-label",
+              "default": "'Previous page'"
+            },
+            {
+              "name": "next-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the next-page control (localise it).",
+              "fieldName": "nextLabel",
+              "attribute": "next-label",
+              "default": "'Next page'"
+            },
+            {
+              "name": "page-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of each page; `{page}` is replaced by the formatted number.",
+              "fieldName": "pageLabel",
+              "attribute": "page-label",
+              "default": "'Page {page}'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-pagination",
+          "customElement": true,
+          "summary": "Moves between the pages of a long list."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "paginationItems",
+          "declaration": {
+            "name": "paginationItems",
+            "module": "src/components/pagination/pagination.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndPagination",
+          "declaration": {
+            "name": "UndPagination",
+            "module": "src/components/pagination/pagination.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/select/select.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A single-choice select, built as progressive enhancement over a native\n`<select>` in the light DOM. Without JavaScript (or before upgrade) the\nnative select works and submits as usual.\n\n- `native` mode keeps the native select as the control. Where customizable\n  select is supported (`appearance: base-select`) its button, picker and\n  options are styled; elsewhere it keeps the platform popup.\n- `custom` mode renders an ARIA 1.2 select-only combobox with a listbox\n  popup in the shadow root, built from the native options. The native\n  select stays in the DOM as the value store and is disabled so it does not\n  submit twice; the host submits through `ElementInternals`.\n- `auto` (default) picks `native` where `appearance: base-select` is\n  supported or the pointer is coarse (touch keeps the platform picker), and\n  `custom` elsewhere.\n\nLabel it like a native select: `<label for>` pointing at the inner\n`<select>` id (its text is mirrored onto the custom trigger), the `label`\nattribute, or `aria-label` on the host.",
+          "name": "UndSelect",
+          "cssProperties": [
+            {
+              "description": "Minimum block size (md).",
+              "name": "--und-control-height"
+            },
+            {
+              "description": "Inline padding (md).",
+              "name": "--und-control-padding-inline"
+            },
+            {
+              "description": "Font size (md).",
+              "name": "--und-control-font-size"
+            },
+            {
+              "description": "Minimum inline size.",
+              "name": "--und-control-min-inline-size"
+            },
+            {
+              "description": "Border color.",
+              "name": "--und-control-border-color"
+            },
+            {
+              "description": "Background color.",
+              "name": "--und-control-bg"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-control-radius"
+            },
+            {
+              "description": "Maximum block size of the popup.",
+              "name": "--und-listbox-max-height"
+            },
+            {
+              "description": "Corner radius of the popup.",
+              "name": "--und-listbox-radius"
+            },
+            {
+              "description": "Focus ring color.",
+              "name": "--und-focus-ring-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The custom-mode combobox trigger.",
+              "name": "trigger"
+            },
+            {
+              "description": "The selected option text in the trigger.",
+              "name": "value"
+            },
+            {
+              "description": "The custom-mode listbox popup.",
+              "name": "listbox"
+            },
+            {
+              "description": "Each option in the listbox.",
+              "name": "option"
+            },
+            {
+              "description": "An option group.",
+              "name": "group"
+            },
+            {
+              "description": "The label of an option group.",
+              "name": "group-label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A native `<select>` with `<option>` and `<optgroup>` children.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-select'"
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "mode",
+              "privacy": "public",
+              "type": {
+                "text": "'auto' | 'native' | 'custom'"
+              },
+              "description": "`auto` chooses per browser; `native` always keeps the native select;\n`custom` always renders the ARIA listbox.",
+              "attribute": "mode",
+              "default": "'auto'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the control.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name when there is no `<label>` for the inner select.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown in the custom trigger while the value is empty.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name in custom mode. Defaults to the inner select's `name`.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a non-empty value (the inner select's `required` also counts).",
+              "attribute": "required",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the custom listbox is open.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "protected",
+              "description": "Index of the visually focused option while open."
+            },
+            {
+              "kind": "field",
+              "name": "#select",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLSelectElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#original",
+              "privacy": "private",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ disabled: false, required: false }"
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "ListboxOption[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#selectedIndex",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "#resolved",
+              "privacy": "private",
+              "type": {
+                "text": "'native' | 'custom'"
+              },
+              "default": "'native'"
+            },
+            {
+              "kind": "field",
+              "name": "#labelText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#syncing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DismissableLayerController(this, { onDismiss: () => { this.open = false; }, })"
+            },
+            {
+              "kind": "field",
+              "name": "#positioner",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new PositionerController(this, { getAnchor: () => this.#trigger(), getFloating: () => this.#listbox(), placement: 'bottom-start', offset: 4, })"
+            },
+            {
+              "kind": "field",
+              "name": "#typeahead",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new TypeaheadController(this, { listen: false, getItems: () => [...this.renderRoot.querySelectorAll<HTMLElement>('[role=\"option\"]')], getActiveIndex: () => (this.open ? this.active : this.#selectedIndex), getLabel: (item) => { const option = this.#options[Number(item.dataset['index'])]; return option && !option.disabled ? option.label : ''; }, getLocale: () => this.#locale.lang || undefined, onMatch: (index) => { if (this.open) this.active = index; else this.#commit(index); }, })"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The current value: the `value` of the selected option."
+            },
+            {
+              "kind": "field",
+              "name": "selectedIndex",
+              "type": {
+                "text": "number"
+              },
+              "description": "Index of the selected option, or -1.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "select",
+              "type": {
+                "text": "HTMLSelectElement | null"
+              },
+              "description": "The inner native `<select>`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The owning form, if any.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Checks validity without reporting it (native or custom mode)."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Checks validity and shows the browser's message when invalid."
+            },
+            {
+              "kind": "field",
+              "name": "#isDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#trigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#listbox",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#resolveMode",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "'native' | 'custom'"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Re-reads the inner select and applies the mode to it."
+            },
+            {
+              "kind": "method",
+              "name": "#restoreSelect",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#toggleListbox",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "notify",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Selects the option at `index` as the user, firing `input` and `change`."
+            },
+            {
+              "kind": "method",
+              "name": "#openAt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onTriggerClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onListboxMouseDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onListboxPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onListboxClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The user picked a different option (custom mode)."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The user picked a different option (custom mode; in native mode the native `change` bubbles from the select)."
+            },
+            {
+              "type": {
+                "text": "CustomEvent<SelectOpenChangeDetail>"
+              },
+              "description": "The custom listbox opened or closed.",
+              "name": "und-open-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "mode",
+              "type": {
+                "text": "'auto' | 'native' | 'custom'"
+              },
+              "description": "`auto` chooses per browser; `native` always keeps the native select;\n`custom` always renders the ARIA listbox.",
+              "fieldName": "mode",
+              "attribute": "mode",
+              "default": "'auto'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the control.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name when there is no `<label>` for the inner select.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown in the custom trigger while the value is empty.",
+              "fieldName": "placeholder",
+              "attribute": "placeholder"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name in custom mode. Defaults to the inner select's `name`.",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a non-empty value (the inner select's `required` also counts).",
+              "fieldName": "required",
+              "attribute": "required",
+              "default": "false"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the custom listbox is open.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The custom listbox is open.",
+              "name": "open"
+            },
+            {
+              "description": "The element is in custom mode.",
+              "name": "custom"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-select",
+          "customElement": true,
+          "summary": "Chooses one option from a list."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndSelect",
+          "declaration": {
+            "name": "UndSelect",
+            "module": "src/components/select/select.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/shared/light-styles.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "adoptLightStyles",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "host",
+              "type": {
+                "text": "Element"
+              }
+            },
+            {
+              "name": "styles",
+              "type": {
+                "text": "CSSResult"
+              }
+            }
+          ],
+          "description": "Adopts `styles` into the root node of `host`. Safe to call repeatedly."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "adoptLightStyles",
+          "declaration": {
+            "name": "adoptLightStyles",
+            "module": "src/components/shared/light-styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/table/table.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "column",
+          "type": {
+            "text": "number"
+          },
+          "default": "0"
+        },
+        {
+          "kind": "class",
+          "description": "A styled, semantic data table. The native `<table>` stays in the light DOM\n(so its semantics, `scope`, `headers` and caption work as written); the\nelement adds styles, a horizontally scrollable region that becomes\nkeyboard-focusable when the table overflows, an optional sticky header and\nsortable column headers. It is not a data grid: there is no arrow-key cell\nnavigation.\n\nSortable headers: put a `<button type=\"button\">` inside a\n`<th aria-sort=\"none\">`. Activating it sets `aria-sort` (ascending, then\ndescending), fires `und-sort` and, unless the event is cancelled, reorders\nthe body rows by each cell's `data-sort-value` or text (numbers numerically,\ntext with `Intl.Collator`). The change is announced in a polite live region.",
+          "name": "UndTable",
+          "cssProperties": [
+            {
+              "description": "Maximum block size of the scroll container (use with `sticky-header`).",
+              "name": "--und-table-max-height"
+            },
+            {
+              "description": "Font size of the table.",
+              "name": "--und-table-font-size"
+            },
+            {
+              "description": "Block padding of cells.",
+              "name": "--und-table-cell-padding-block"
+            },
+            {
+              "description": "Inline padding of cells.",
+              "name": "--und-table-cell-padding-inline"
+            },
+            {
+              "description": "Block padding of cells (compact).",
+              "name": "--und-table-cell-padding-block-compact"
+            },
+            {
+              "description": "Inline padding of cells (compact).",
+              "name": "--und-table-cell-padding-inline-compact"
+            },
+            {
+              "description": "Header row background.",
+              "name": "--und-table-header-bg"
+            },
+            {
+              "description": "Background of even body rows (striped).",
+              "name": "--und-table-stripe-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The scroll container (`role=\"region\"` when named).",
+              "name": "scroll"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A native `<table>` (with a `<caption>` or the `label` attribute).",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-table'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the scroll region. Defaults to the caption text.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "'comfortable' | 'compact'"
+              },
+              "description": "Cell spacing.",
+              "attribute": "density",
+              "default": "'comfortable'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "striped",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shades every other body row.",
+              "attribute": "striped",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "stickyHeader",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the header row visible while the region scrolls vertically. Set a\nmaximum height with `--und-table-max-height`.",
+              "attribute": "sticky-header",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sortMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Announcement after sorting; `{column}` and `{direction}` are replaced.",
+              "attribute": "sort-message",
+              "default": "'Sorted by {column}, {direction}'"
+            },
+            {
+              "kind": "field",
+              "name": "ascendingLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Word used for `{direction}` when sorting ascending.",
+              "attribute": "ascending-label",
+              "default": "'ascending'"
+            },
+            {
+              "kind": "field",
+              "name": "descendingLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Word used for `{direction}` when sorting descending.",
+              "attribute": "descending-label",
+              "default": "'descending'"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#scrollable",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#mutations",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "table",
+              "type": {
+                "text": "HTMLTableElement | null"
+              },
+              "description": "The slotted native table.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#observeTable",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#scroll",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#measure",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "The region becomes a tab stop only when it can scroll (WCAG 2.1.1)."
+            },
+            {
+              "kind": "method",
+              "name": "#name",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#sortRows",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "table",
+                  "type": {
+                    "text": "HTMLTableElement"
+                  }
+                },
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "TableSortDirection"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<TableSortDetail>"
+              },
+              "description": "A sortable header was activated. Cancel it to sort the data yourself; `aria-sort` and the announcement still update.",
+              "name": "und-sort"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the scroll region. Defaults to the caption text.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "density",
+              "type": {
+                "text": "'comfortable' | 'compact'"
+              },
+              "description": "Cell spacing.",
+              "fieldName": "density",
+              "attribute": "density",
+              "default": "'comfortable'"
+            },
+            {
+              "name": "striped",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shades every other body row.",
+              "fieldName": "striped",
+              "attribute": "striped",
+              "default": "false"
+            },
+            {
+              "name": "sticky-header",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the header row visible while the region scrolls vertically. Set a\nmaximum height with `--und-table-max-height`.",
+              "fieldName": "stickyHeader",
+              "attribute": "sticky-header",
+              "default": "false"
+            },
+            {
+              "name": "sort-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Announcement after sorting; `{column}` and `{direction}` are replaced.",
+              "fieldName": "sortMessage",
+              "attribute": "sort-message",
+              "default": "'Sorted by {column}, {direction}'"
+            },
+            {
+              "name": "ascending-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Word used for `{direction}` when sorting ascending.",
+              "fieldName": "ascendingLabel",
+              "attribute": "ascending-label",
+              "default": "'ascending'"
+            },
+            {
+              "name": "descending-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Word used for `{direction}` when sorting descending.",
+              "fieldName": "descendingLabel",
+              "attribute": "descending-label",
+              "default": "'descending'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-table",
+          "customElement": true,
+          "summary": "A styled native table with responsive overflow and sortable headers."
+        },
+        {
+          "kind": "variable",
+          "name": "direction",
+          "type": {
+            "text": "TableSortDirection"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndTable",
+          "declaration": {
+            "name": "UndTable",
+            "module": "src/components/table/table.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tabs/tabs.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One tab of an `und-tabs` set. Place it as a direct child of `und-tabs`; it\nmoves itself into the tab list (`slot=\"tab\"`). The parent manages\nselection, the roving tab stop and the link to the matching panel.",
+          "name": "UndTab",
+          "slots": [
+            {
+              "description": "The tab label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-tab'"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifies the tab and its panel (the `und-tab-panel` with the same\nvalue). Defaults to the tab's position.",
+              "attribute": "value",
+              "default": "''",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the tab. Arrow keys skip it and it cannot be selected.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected. Managed by `und-tabs`; set `value` on the\nparent instead.",
+              "attribute": "selected",
+              "default": "false",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifies the tab and its panel (the `und-tab-panel` with the same\nvalue). Defaults to the tab's position.",
+              "fieldName": "value",
+              "attribute": "value",
+              "default": "''"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the tab. Arrow keys skip it and it cannot be selected.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected. Managed by `und-tabs`; set `value` on the\nparent instead.",
+              "fieldName": "selected",
+              "attribute": "selected",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-tab",
+          "customElement": true,
+          "summary": "A tab in a tab list."
+        },
+        {
+          "kind": "class",
+          "description": "A panel of an `und-tabs` set, shown while its tab is selected. Panels are\nin the tab order (`tabindex=\"0\"`) so keyboard users can reach content that\nhas no focusable element.",
+          "name": "UndTabPanel",
+          "slots": [
+            {
+              "description": "Panel content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-tab-panel'"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Matches the `value` of the tab that controls this panel. Defaults to the\npanel's position.",
+              "attribute": "value",
+              "default": "''",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Matches the `value` of the tab that controls this panel. Defaults to the\npanel's position.",
+              "fieldName": "value",
+              "attribute": "value",
+              "default": "''"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-tab-panel",
+          "customElement": true,
+          "summary": "The content of a tab."
+        },
+        {
+          "kind": "class",
+          "description": "Tabs following the APG tabs pattern. `und-tab` and `und-tab-panel` are\nlight-DOM children, so the tab to panel relationships stay in one tree.\nArrow keys move between tabs (mirrored in right-to-left text), Home and End\njump to the ends, and disabled tabs are skipped. With\n`activation=\"automatic\"` a tab is selected when it receives focus; with\n`manual`, Enter or Space selects it.",
+          "name": "UndTabs",
+          "cssProperties": [
+            {
+              "description": "Gap between tabs.",
+              "name": "--und-tabs-gap"
+            },
+            {
+              "description": "Minimum block size of a tab.",
+              "name": "--und-tabs-tab-height"
+            },
+            {
+              "description": "Inline padding of a tab.",
+              "name": "--und-tabs-tab-padding-inline"
+            },
+            {
+              "description": "Font weight of tab labels.",
+              "name": "--und-tabs-font-weight"
+            },
+            {
+              "description": "Thickness of the selected-tab indicator.",
+              "name": "--und-tabs-indicator-width"
+            },
+            {
+              "description": "Color of the selected-tab indicator.",
+              "name": "--und-tabs-indicator-color"
+            },
+            {
+              "description": "Space between the tab list and the panel.",
+              "name": "--und-tabs-panel-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The element with `role=\"tablist\"`.",
+              "name": "tablist"
+            },
+            {
+              "description": "The wrapper around the panels.",
+              "name": "panels"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`und-tab-panel` elements.",
+              "name": ""
+            },
+            {
+              "description": "`und-tab` elements (assigned automatically).",
+              "name": "tab"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-tabs'"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value of the selected tab (its `value`, or its position). Defaults to the\nfirst enabled tab.",
+              "attribute": "value",
+              "default": "''",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Layout and arrow-key axis of the tab list.",
+              "attribute": "orientation",
+              "default": "'horizontal'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "activation",
+              "privacy": "public",
+              "type": {
+                "text": "'automatic' | 'manual'"
+              },
+              "description": "`automatic` selects a tab when it receives focus; `manual` waits for\nEnter or Space.",
+              "attribute": "activation",
+              "default": "'automatic'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the tab list.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "#dir",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#foreignKey",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "True while the current keydown did not come from one of this element's tabs."
+            },
+            {
+              "kind": "field",
+              "name": "#rovingOptions",
+              "privacy": "private",
+              "type": {
+                "text": "RovingTabindexOptions"
+              },
+              "readonly": true,
+              "default": "{ getItems: () => (this.#foreignKey ? [] : this.#tabs()), getDirection: () => this.#dir.dir, onActiveChange: (item) => { if (this.activation !== 'manual') this.#select(item as UndTab); }, }"
+            },
+            {
+              "kind": "method",
+              "name": "#tabs",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UndTab[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#panels",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UndTabPanel[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#ownTab",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UndTab | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "EventTarget | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "tab",
+                  "type": {
+                    "text": "UndTab"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#applyTabStops",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<TabsChangeDetail>"
+              },
+              "description": "The user selected another tab.",
+              "name": "und-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value of the selected tab (its `value`, or its position). Defaults to the\nfirst enabled tab.",
+              "fieldName": "value",
+              "attribute": "value",
+              "default": "''"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Layout and arrow-key axis of the tab list.",
+              "fieldName": "orientation",
+              "attribute": "orientation",
+              "default": "'horizontal'"
+            },
+            {
+              "name": "activation",
+              "type": {
+                "text": "'automatic' | 'manual'"
+              },
+              "description": "`automatic` selects a tab when it receives focus; `manual` waits for\nEnter or Space.",
+              "fieldName": "activation",
+              "attribute": "activation",
+              "default": "'automatic'"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the tab list.",
+              "fieldName": "label",
+              "attribute": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-tabs",
+          "customElement": true,
+          "summary": "Switches between panels of related content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndTab",
+          "declaration": {
+            "name": "UndTab",
+            "module": "src/components/tabs/tabs.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndTabPanel",
+          "declaration": {
+            "name": "UndTabPanel",
+            "module": "src/components/tabs/tabs.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndTabs",
+          "declaration": {
+            "name": "UndTabs",
+            "module": "src/components/tabs/tabs.ts"
           }
         }
       ]

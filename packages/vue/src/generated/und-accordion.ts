@@ -1,0 +1,32 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { defineComponent, h, type PropType } from 'vue';
+import '@und-ui/core/accordion.js';
+import type { UndAccordion as UndAccordionElement } from '@und-ui/core';
+
+/** Stacked headers that show and hide sections of content. */
+export const UndAccordion = defineComponent({
+  name: 'UndAccordion',
+  props: {
+    /** `single` keeps at most one item open; `multiple` lets items open independently. */
+    type: { type: String as PropType<UndAccordionElement['type']>, default: undefined },
+  },
+  emits: {
+  },
+  setup(props, { slots }) {
+    return () => {
+      // Only defined props are forwarded, so element defaults still apply.
+      const defined = Object.fromEntries(
+        Object.entries(props).filter(([, value]) => value !== undefined),
+      );
+      return h(
+        'und-accordion',
+        {
+          ...defined,
+        },
+        slots.default?.(),
+      );
+    };
+  },
+});

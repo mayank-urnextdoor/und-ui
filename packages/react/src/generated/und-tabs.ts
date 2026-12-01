@@ -1,0 +1,31 @@
+'use client';
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
+import '@und-ui/core/tabs.js';
+import type { UndTabs as UndTabsElement } from '@und-ui/core';
+
+export interface UndTabsProps
+  extends Omit<HTMLAttributes<UndTabsElement>, 'value' | 'orientation' | 'activation' | 'label' | 'onUndChange'> {
+  /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */
+  value?: UndTabsElement['value'];
+  /** Layout and arrow-key axis of the tab list. */
+  orientation?: UndTabsElement['orientation'];
+  /** `automatic` selects a tab when it receives focus; `manual` waits for Enter or Space. */
+  activation?: UndTabsElement['activation'];
+  /** Accessible name of the tab list. */
+  label?: UndTabsElement['label'];
+  /** The user selected another tab. */
+  onUndChange?: (event: CustomEvent<unknown>) => void;
+  ref?: Ref<UndTabsElement>;
+}
+
+/** Switches between panels of related content. */
+export function UndTabs(props: UndTabsProps): ReactElement {
+  const { onUndChange, ...rest } = props;
+  return createElement('und-tabs', {
+    ...rest,
+    'onund-change': onUndChange,
+  });
+}

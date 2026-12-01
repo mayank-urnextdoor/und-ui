@@ -30,6 +30,50 @@
       "types": "./dist/visually-hidden.d.ts",
       "default": "./dist/visually-hidden.js"
     },
+    "./select.js": {
+      "types": "./dist/select.d.ts",
+      "default": "./dist/select.js"
+    },
+    "./combobox.js": {
+      "types": "./dist/combobox.d.ts",
+      "default": "./dist/combobox.js"
+    },
+    "./alert.js": {
+      "types": "./dist/alert.d.ts",
+      "default": "./dist/alert.js"
+    },
+    "./accordion.js": {
+      "types": "./dist/accordion.d.ts",
+      "default": "./dist/accordion.js"
+    },
+    "./tabs.js": {
+      "types": "./dist/tabs.d.ts",
+      "default": "./dist/tabs.js"
+    },
+    "./tab.js": {
+      "types": "./dist/tab.d.ts",
+      "default": "./dist/tab.js"
+    },
+    "./tab-panel.js": {
+      "types": "./dist/tab-panel.d.ts",
+      "default": "./dist/tab-panel.js"
+    },
+    "./breadcrumb.js": {
+      "types": "./dist/breadcrumb.d.ts",
+      "default": "./dist/breadcrumb.js"
+    },
+    "./breadcrumb-item.js": {
+      "types": "./dist/breadcrumb-item.d.ts",
+      "default": "./dist/breadcrumb-item.js"
+    },
+    "./pagination.js": {
+      "types": "./dist/pagination.d.ts",
+      "default": "./dist/pagination.js"
+    },
+    "./table.js": {
+      "types": "./dist/table.d.ts",
+      "default": "./dist/table.js"
+    },
     "./base/*": {
       "types": "./dist/base/*.d.ts",
       "default": "./dist/base/*.js"
@@ -49,7 +93,18 @@
   "sideEffects": [
     "./dist/all.js",
     "./dist/button.js",
-    "./dist/visually-hidden.js"
+    "./dist/visually-hidden.js",
+    "./dist/select.js",
+    "./dist/combobox.js",
+    "./dist/alert.js",
+    "./dist/accordion.js",
+    "./dist/tabs.js",
+    "./dist/breadcrumb.js",
+    "./dist/pagination.js",
+    "./dist/table.js",
+    "./dist/tab.js",
+    "./dist/tab-panel.js",
+    "./dist/breadcrumb-item.js"
   ],
   "files": [
     "dist",

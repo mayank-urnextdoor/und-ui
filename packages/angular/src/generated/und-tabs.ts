@@ -1,0 +1,62 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
+import '@und-ui/core/tabs.js';
+import type { UndTabs as UndTabsElement } from '@und-ui/core';
+
+/** Switches between panels of related content. */
+@Component({
+  selector: 'und-tabs',
+  template: '<ng-content></ng-content>',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class UndTabs {
+  readonly #el: UndTabsElement = inject<ElementRef<UndTabsElement>>(ElementRef).nativeElement;
+
+  /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */
+  @Input()
+  set value(value: UndTabsElement['value']) {
+    this.#el.value = value;
+  }
+  get value(): UndTabsElement['value'] {
+    return this.#el.value;
+  }
+
+  /** Layout and arrow-key axis of the tab list. */
+  @Input()
+  set orientation(value: UndTabsElement['orientation']) {
+    this.#el.orientation = value;
+  }
+  get orientation(): UndTabsElement['orientation'] {
+    return this.#el.orientation;
+  }
+
+  /** `automatic` selects a tab when it receives focus; `manual` waits for Enter or Space. */
+  @Input()
+  set activation(value: UndTabsElement['activation']) {
+    this.#el.activation = value;
+  }
+  get activation(): UndTabsElement['activation'] {
+    return this.#el.activation;
+  }
+
+  /** Accessible name of the tab list. */
+  @Input()
+  set label(value: UndTabsElement['label']) {
+    this.#el.label = value;
+  }
+  get label(): UndTabsElement['label'] {
+    return this.#el.label;
+  }
+
+  /** The user selected another tab. */
+  @Output() readonly undChange = new EventEmitter<CustomEvent<unknown>>();
+
+  constructor() {
+    const zone = inject(NgZone);
+    this.#el.addEventListener('und-change', (event) =>
+      zone.run(() => this.undChange.emit(event as CustomEvent<unknown>)),
+    );
+  }
+}

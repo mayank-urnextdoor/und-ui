@@ -1,0 +1,66 @@
+'use client';
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
+import '@und-ui/core/combobox.js';
+import type { UndCombobox as UndComboboxElement } from '@und-ui/core';
+
+export interface UndComboboxProps
+  extends Omit<HTMLAttributes<UndComboboxElement>, 'value' | 'label' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'filter' | 'allowCustomValue' | 'loading' | 'debounce' | 'noResultsText' | 'loadingText' | 'options' | 'inputValue' | 'resultsMessage' | 'onChange' | 'onInput' | 'onUndSearch' | 'onUndOpenChange'> {
+  /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
+  value?: UndComboboxElement['value'];
+  /** Accessible name when there is no `<label for>` pointing at the element. */
+  label?: UndComboboxElement['label'];
+  /** Placeholder text of the input. */
+  placeholder?: UndComboboxElement['placeholder'];
+  /** Form field name. */
+  name?: UndComboboxElement['name'];
+  /** Size of the control. */
+  size?: UndComboboxElement['size'];
+  /** Disables the control. */
+  disabled?: UndComboboxElement['disabled'];
+  /** Requires a non-empty value. */
+  required?: UndComboboxElement['required'];
+  /** Whether the listbox is open. */
+  open?: UndComboboxElement['open'];
+  /** How typed text filters the options. `none` shows every option, for filtering on the server through `und-search`. */
+  filter?: UndComboboxElement['filter'];
+  /** Accept free text as the value instead of only listed options. */
+  allowCustomValue?: UndComboboxElement['allowCustomValue'];
+  /** Shows a loading state in the popup (sets `aria-busy` on the listbox). */
+  loading?: UndComboboxElement['loading'];
+  /** Delay in ms before `und-search` fires after typing (0 fires at once). */
+  debounce?: UndComboboxElement['debounce'];
+  /** Text shown (and announced) when no option matches. */
+  noResultsText?: UndComboboxElement['noResultsText'];
+  /** Text shown while `loading`. */
+  loadingText?: UndComboboxElement['loadingText'];
+  /** Options as data. When set, light-DOM options are ignored. */
+  options?: UndComboboxElement['options'];
+  /** The text currently in the input. */
+  inputValue?: UndComboboxElement['inputValue'];
+  /** Builds the polite announcement for the number of visible options. Override it to localise. */
+  resultsMessage?: UndComboboxElement['resultsMessage'];
+  /** The value was committed (option picked, or text committed on Enter or blur). */
+  onChange?: (event: Event) => void;
+  /** The text changed (native, from the input) or an option was picked. */
+  onInput?: (event: Event) => void;
+  /** The user typed; use it to load options asynchronously. */
+  onUndSearch?: (event: CustomEvent<unknown>) => void;
+  /** The listbox opened or closed. */
+  onUndOpenChange?: (event: CustomEvent<unknown>) => void;
+  ref?: Ref<UndComboboxElement>;
+}
+
+/** A text input with a filtered list of suggestions. */
+export function UndCombobox(props: UndComboboxProps): ReactElement {
+  const { onChange, onInput, onUndSearch, onUndOpenChange, ...rest } = props;
+  return createElement('und-combobox', {
+    ...rest,
+    'onchange': onChange,
+    'oninput': onInput,
+    'onund-search': onUndSearch,
+    'onund-open-change': onUndOpenChange,
+  });
+}

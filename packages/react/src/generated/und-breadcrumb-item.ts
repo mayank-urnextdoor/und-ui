@@ -1,0 +1,21 @@
+'use client';
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
+import '@und-ui/core/breadcrumb-item.js';
+import type { UndBreadcrumbItem as UndBreadcrumbItemElement } from '@und-ui/core';
+
+export interface UndBreadcrumbItemProps
+  extends Omit<HTMLAttributes<UndBreadcrumbItemElement>, 'href' | 'current'> {
+  /** Link target. Without it the item renders as plain text. */
+  href?: UndBreadcrumbItemElement['href'];
+  /** Marks this item as the current page. By default the last item is current. */
+  current?: UndBreadcrumbItemElement['current'];
+  ref?: Ref<UndBreadcrumbItemElement>;
+}
+
+/** A breadcrumb step. */
+export function UndBreadcrumbItem(props: UndBreadcrumbItemProps): ReactElement {
+  return createElement('und-breadcrumb-item', props);
+}

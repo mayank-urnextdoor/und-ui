@@ -15,3 +15,11 @@
 @import url('./undefined.css');
 @import url('./components/button.css');
 @import url('./components/visually-hidden.css');
+@import url('./components/select.css');
+@import url('./components/combobox.css');
+@import url('./components/alert.css');
+@import url('./components/accordion.css');
+@import url('./components/tabs.css');
+@import url('./components/breadcrumb.css');
+@import url('./components/pagination.css');
+@import url('./components/table.css');
