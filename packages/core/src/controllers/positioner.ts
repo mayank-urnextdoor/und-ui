@@ -3,8 +3,8 @@
  *
  * - Native CSS anchor positioning when the browser supports it *and* both
  *   elements share a tree scope (anchor names do not cross shadow roots).
- * - Otherwise `@floating-ui/dom`, imported lazily so browsers with native
- *   support never download it.
+ * - Otherwise `@floating-ui/dom`, imported lazily (with the glue in
+ *   `positioner-floating.ts`) so browsers with native support never download it.
  */
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
 import { isServer, supportsCss } from '../utils/ssr-safe.js';
@@ -161,41 +161,16 @@ export class PositionerController implements ReactiveController {
 
   async #startJs(anchor: Element, floating: HTMLElement): Promise<void> {
     const generation = this.#generation;
-    const { autoUpdate, computePosition, flip, offset, shift } = await import('@floating-ui/dom');
+    // The Floating UI glue loads with Floating UI itself, outside the runtime.
+    const { startFloating } = await import('./positioner-floating.js');
     // stop() (or a newer start()) ran while the module loaded.
     if (generation !== this.#generation) return;
-    const placement = this.#options.placement ?? 'bottom';
-    floating.style.setProperty('position', 'fixed');
-    const gap = (this.#options.offset ?? 8) + 8;
-    const compute = () =>
-      computePosition(anchor, floating, {
-        placement,
-        strategy: 'fixed',
-        middleware: [offset(this.#options.offset ?? 8), flip(), shift({ padding: 8 })],
-      });
-    const update = async (): Promise<void> => {
-      // Pick the side, shrink the box into its free space, then place the
-      // final size (a box placed above is offset by its height).
-      const side = (await compute()).placement;
-      const { top, bottom } = anchor.getBoundingClientRect();
-      const height = document.documentElement.clientHeight;
-      const room = side.startsWith('top')
-        ? top - gap
-        : side.startsWith('b')
-          ? height - bottom - gap
-          : height - 16;
-      floating.style.setProperty('max-block-size', `${Math.max(0, room)}px`);
-      const { x, y } = await compute();
-      if (generation !== this.#generation) return;
-      floating.style.setProperty('left', `${x}px`);
-      floating.style.setProperty('top', `${y}px`);
-    };
-    const stopAutoUpdate = autoUpdate(anchor, floating, () => void update());
+    this.#cleanup = startFloating(
+      anchor,
+      floating,
+      this.#options,
+      () => generation === this.#generation,
+    );
     this.#mode = 'js';
-    this.#cleanup = () => {
-      stopAutoUpdate();
-      for (const property of ['position', 'left', 'top', 'max-block-size'])
-        floating.style.removeProperty(property);
-    };
   }
 }
