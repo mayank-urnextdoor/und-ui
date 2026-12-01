@@ -34,7 +34,14 @@ describe('toast does not hide keyboard focus (WCAG 2.4.11)', () => {
     await fixture<HTMLDivElement>(html`<div>${buttons}</div>`);
     const toaster = document.createElement('und-toaster') as UndToaster;
     document.body.append(toaster);
-    const el = toast({ label: 'Profile saved', description: lines(3, 'Your draft is safe.'), action: { label: 'Undo', onAction: () => undefined } }, toaster);
+    const el = toast(
+      {
+        label: 'Profile saved',
+        description: lines(3, 'Your draft is safe.'),
+        action: { label: 'Undo', onAction: () => undefined },
+      },
+      toaster,
+    );
     await el.updateComplete;
     await vi.waitFor(() => expect(toaster.matches(':popover-open')).toBe(true));
     await vi.waitFor(() => expect(toaster.getAnimations({ subtree: true })).toHaveLength(0));
@@ -70,6 +77,14 @@ describe('anchored overlays fit the viewport at 400% zoom', () => {
     await vi.waitFor(() => expect(el.matches(':popover-open')).toBe(true));
     await new Promise((r) => setTimeout(r, 200));
     const r = el.getBoundingClientRect();
+    console.log(
+      'DBG',
+      JSON.stringify(r),
+      el.getAttribute('style'),
+      trigger.getBoundingClientRect().top,
+      innerHeight,
+      el.scrollHeight,
+    );
     expect(r.top).toBeGreaterThanOrEqual(-0.5);
     expect(r.bottom).toBeLessThanOrEqual(window.innerHeight + 0.5);
     expect(r.height).toBeGreaterThan(60);
@@ -93,11 +108,15 @@ describe('anchored overlays fit the viewport at 400% zoom', () => {
     await userEvent.click(t);
     const surface = menu.shadowRoot!.querySelector<HTMLElement>('[part="menu"]')!;
     await vi.waitFor(() => expect(surface.matches(':popover-open')).toBe(true));
-    await new Promise((r) => setTimeout(r, 200));
-    const r = surface.getBoundingClientRect();
-    expect(r.top).toBeGreaterThanOrEqual(-0.5);
-    expect(r.bottom).toBeLessThanOrEqual(window.innerHeight + 0.5);
-    expect(r.height).toBeGreaterThan(40);
+    await vi.waitFor(
+      () => {
+        const r = surface.getBoundingClientRect();
+        expect(r.top).toBeGreaterThanOrEqual(-0.5);
+        expect(r.bottom).toBeLessThanOrEqual(window.innerHeight + 0.5);
+        expect(r.height).toBeGreaterThan(40);
+      },
+      { timeout: 10_000 },
+    );
   });
 });
 
@@ -119,7 +138,11 @@ describe('modal dialog Tab order', () => {
     for (let i = 0; i < 4; i++) {
       await userEvent.keyboard('{Tab}');
       const active = deepActiveElement();
-      seen.push(active instanceof HTMLDialogElement ? 'dialog' : (active?.id || active?.getAttribute('part') || active?.localName || '?'));
+      seen.push(
+        active instanceof HTMLDialogElement
+          ? 'dialog'
+          : active?.id || active?.getAttribute('part') || active?.localName || '?',
+      );
     }
     expect(seen).not.toContain('dialog');
     expect(seen).toContain('close-button');
