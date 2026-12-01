@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: pagination
+name: Pagination
+tag: und-pagination
+specVersion: 0.1.0
+summary: Moves between the pages of a long list.
+status:
+  web: experimental
+  css: experimental
+  flutter: n/a
+  swiftui: n/a
+  compose: n/a
+  react-native: n/a
+anatomy: [landmark, list, previous, page, currentPage, gap, next]
+
+props:
+  page:
+    type: number
+    default: 1
+    attribute: page
+    description: The current page (1-based).
+  total:
+    type: number
+    default: 1
+    attribute: total
+    description: Number of pages.
+  siblings:
+    type: number
+    default: 1
+    attribute: siblings
+    description: Pages shown on each side of the current page.
+  boundaries:
+    type: number
+    default: 1
+    attribute: boundaries
+    description: Pages always shown at the start and the end.
+  hrefTemplate:
+    type: string
+    attribute: href-template
+    description: URL pattern for page links with {page} replaced; without it pages are buttons.
+  label:
+    type: string
+    default: Pagination
+    attribute: label
+    description: Accessible name of the navigation landmark (localisable).
+  previousLabel:
+    type: string
+    default: Previous page
+    attribute: previous-label
+    description: Accessible name of the previous-page control (localisable).
+  nextLabel:
+    type: string
+    default: Next page
+    attribute: next-label
+    description: Accessible name of the next-page control (localisable).
+  pageLabel:
+    type: string
+    default: Page {page}
+    attribute: page-label
+    description: Accessible name of each page with {page} replaced by the formatted number.
+
+events:
+  - name: und-page-change
+    description: Fired before the page changes. Cancel it to handle navigation yourself (client-side routing).
+    cancelable: true
+    detail: '{ page: number }'
+
+states: [enabled, hovered, focused, disabled, selected]
+
+tokens:
+  item.foreground: fg.default
+  item.background.hover: bg.subtle
+  current.background: accent.bg
+  current.foreground: accent.fg
+  item.radius: radius.control
+
+a11y:
+  role: navigation landmark containing a list of links (href-template) or buttons
+  name: label prop (default "Pagination"); each page is named by page-label ("Page 3")
+  keyboard:
+    - key: Tab
+      action: Moves through the controls
+    - key: Enter (links and buttons) / Space (buttons)
+      action: Go to that page
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - The current page has aria-current="page".
+    - The ellipsis is aria-hidden.
+    - Page numbers are formatted with Intl.NumberFormat for the element's lang (lakh grouping, native digits).
+    - In button mode focus moves to the new current page after a change, so it is never lost on a disabled control.
+
+platforms:
+  web:
+    element: und-pagination
+    cssClass: .und-pagination
+    notes: Links are preferred (shareable, crawlable URLs); buttons when there is no URL per page.
