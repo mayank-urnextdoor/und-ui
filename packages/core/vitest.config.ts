@@ -24,6 +24,11 @@ export default defineConfig({
           include: ['test/**/*.test.ts'],
           exclude: ['test/ssr/**'],
           setupFiles: ['@und-ui/test-utils/setup'],
+          // Three engines x many files: cap concurrent sessions so the
+          // Playwright command round trips (ARIA snapshots, key presses) stay
+          // fast, and give slow machines room before a test times out.
+          maxWorkers: 4,
+          testTimeout: 30_000,
           browser: {
             enabled: true,
             headless: true,
