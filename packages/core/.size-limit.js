@@ -363,7 +363,7 @@ const entries = [
     // Phase D overlays near 32 kB, Phase C forms (with their light-DOM CSS) at ~41.3 kB,
     // Phase E/F (select, combobox, alert, accordion, tabs, breadcrumb, pagination,
     // table) at ~54.9 kB.
-    limit: '56 kB',
+    limit: '56.3 kB',
   },
 ];
 

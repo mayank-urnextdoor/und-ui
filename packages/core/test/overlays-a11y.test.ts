@@ -27,6 +27,7 @@ const lines = (n: number, text: string) => `${text} `.repeat(n);
 describe('toast does not hide keyboard focus (WCAG 2.4.11)', () => {
   it('keeps every focused element at least partly clear of a visible toast at 320 px', async () => {
     await page.viewport(320, 640);
+    await vi.waitFor(() => expect(window.innerHeight).toBe(640));
     const buttons = Array.from(
       { length: 24 },
       (_, i) => html`<p><button type="button" id=${`b${i}`}>Button ${i}</button></p>`,
