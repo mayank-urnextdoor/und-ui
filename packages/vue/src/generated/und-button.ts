@@ -37,9 +37,9 @@ export const UndButton = defineComponent({
     toggle: { type: Boolean as PropType<UndButtonElement['toggle']>, default: undefined },
     /** Pressed state of a toggle button. Setting it also exposes `aria-pressed`. */
     pressed: { type: Boolean as PropType<UndButtonElement['pressed']>, default: undefined },
-    /** Renders a native link (`<a href>`) styled as a button. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+    /** Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
     href: { type: String as PropType<UndButtonElement['href']>, default: undefined },
-    /** Link target (link mode). `_blank` adds `rel="noopener noreferrer"`. */
+    /** Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
     target: { type: String as PropType<UndButtonElement['target']>, default: undefined },
     /** Link relationship (link mode). */
     rel: { type: String as PropType<UndButtonElement['rel']>, default: undefined },

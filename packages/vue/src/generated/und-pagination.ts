@@ -17,7 +17,7 @@ export const UndPagination = defineComponent({
     siblings: { type: Number as PropType<UndPaginationElement['siblings']>, default: undefined },
     /** Pages always shown at the start and the end. */
     boundaries: { type: Number as PropType<UndPaginationElement['boundaries']>, default: undefined },
-    /** URL pattern for page links; `{page}` is replaced by the page number (for example `?page={page}`). Without it, pages are buttons. */
+    /** URL pattern for page links; `{page}` is replaced by the page number (for example `?page={page}`). Without it, pages are buttons. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`). */
     hrefTemplate: { type: String as PropType<UndPaginationElement['hrefTemplate']>, default: undefined },
     /** Accessible name of the navigation landmark (localise it). */
     label: { type: String as PropType<UndPaginationElement['label']>, default: undefined },

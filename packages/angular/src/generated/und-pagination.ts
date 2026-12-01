@@ -50,7 +50,7 @@ export class UndPagination {
     return this.#el.boundaries;
   }
 
-  /** URL pattern for page links; `{page}` is replaced by the page number (for example `?page={page}`). Without it, pages are buttons. */
+  /** URL pattern for page links; `{page}` is replaced by the page number (for example `?page={page}`). Without it, pages are buttons. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`). */
   @Input()
   set hrefTemplate(value: UndPaginationElement['hrefTemplate']) {
     this.#el.hrefTemplate = value;

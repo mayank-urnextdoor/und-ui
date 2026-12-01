@@ -8,9 +8,9 @@ import type { UndLink as UndLinkElement } from '@und-ui/core';
 
 export interface UndLinkProps
   extends Omit<HTMLAttributes<UndLinkElement>, 'href' | 'target' | 'rel' | 'download' | 'variant' | 'underline' | 'newTabLabel'> {
-  /** Destination URL. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+  /** Destination URL. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
   href?: UndLinkElement['href'];
-  /** Browsing context. `_blank` adds `rel="noopener noreferrer"`, an icon and a "(opens in new tab)" note for assistive technology. */
+  /** Browsing context. Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`; `_blank` also adds an icon and a "(opens in new tab)" note for assistive technology. */
   target?: UndLinkElement['target'];
   /** Link relationship tokens. */
   rel?: UndLinkElement['rel'];

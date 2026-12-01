@@ -8,7 +8,7 @@ import type { UndAvatar as UndAvatarElement } from '@und-ui/core';
 
 export interface UndAvatarProps
   extends Omit<HTMLAttributes<UndAvatarElement>, 'src' | 'name' | 'size' | 'shape' | 'status' | 'statusLabel' | 'decorative' | 'loading' | 'referrerPolicy'> {
-  /** Image URL. Loaded lazily; on error the initials are shown. */
+  /** Image URL. Loaded lazily; on error the initials are shown. Only http(s), blob, `data:image/...` and relative URLs are loaded (see `setAllowedUrlSchemes()`). */
   src?: UndAvatarElement['src'];
   /** Name of the person or entity: the accessible name and the source of the initials. */
   name?: UndAvatarElement['name'];
