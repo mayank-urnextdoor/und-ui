@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: avatar-group
+name: Avatar group
+tag: und-avatar-group
+specVersion: 0.1.0
+summary: Overlapping avatars with an overflow counter.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [container, overflow]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: Accessible name of the group ("Project members").
+  max:
+    type: number
+    attribute: max
+    description: Maximum number of avatars shown before the "+N" counter.
+  size:
+    type: enum
+    values: [xs, sm, md, lg, xl]
+    default: md
+    attribute: size
+    description: Size of the counter; match it to the avatars.
+  moreLabel:
+    type: string
+    default: '{count} more'
+    attribute: more-label
+    description: Spoken text of the counter; {count} is replaced by the locale-formatted hidden count.
+
+slots:
+  default: und-avatar elements.
+
+states: [enabled]
+
+tokens:
+  overlap: space.2 (negative)
+  ring: bg.canvas
+  overflow.background: bg.muted
+  overflow.foreground: fg.default
+
+a11y:
+  role: group
+  name: The label prop.
+  keyboard: []
+  notes:
+    - Avatars beyond max get the hidden attribute, so they leave the accessibility tree; the counter says how many.
+    - Overlap uses a logical margin, so the stack mirrors in RTL.
+
+platforms:
+  web:
+    element: und-avatar-group
+    cssClass: .und-avatar-group
+  flutter:
+    mapping: A row of UndAvatar with negative spacing inside Semantics(container, label).
+  swiftui:
+    mapping: HStack with negative spacing and a combined accessibility element.
+  compose:
+    mapping: Row with negative arrangement and merged semantics.
+  react-native:
+    mapping: A View row with negative margins and accessibilityLabel on the container.

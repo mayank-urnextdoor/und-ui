@@ -1,6 +1,7 @@
-import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
-import { UndElement } from '../../base/UndElement.js';
+import { html, nothing, type CSSResultGroup, type PropertyValues, type TemplateResult } from 'lit';
+import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
+import { linkRel, safeHref } from '../../utils/safe-url.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { buttonStyles } from './button.styles.js';
 
@@ -9,33 +10,43 @@ export type ButtonTone = 'neutral' | 'primary' | 'danger' | 'success' | 'warning
 export type ButtonSize = 'sm' | 'md' | 'lg';
 export type ButtonType = 'button' | 'submit' | 'reset';
 
+/** Detail of `und-pressed-change`. */
+export interface PressedChangeDetail {
+  pressed: boolean;
+}
+
 /**
  * A button with native `<button>` semantics. The real `<button>` lives in the
  * shadow root (focus is delegated to it); the host is form-associated, so
  * `type="submit"` and `type="reset"` act on the owning form through
- * `ElementInternals`.
+ * `ElementInternals`. With `href` it renders a native `<a>` instead and has
+ * link semantics.
  *
- * @summary Triggers an action or submits a form.
+ * @summary Triggers an action, submits a form, or navigates (with `href`).
  * @tag und-button
  *
  * @slot - The button label.
  * @slot start - Content before the label, such as an icon.
  * @slot end - Content after the label, such as an icon.
  *
- * @csspart base - The native `<button>` element.
+ * @csspart base - The native `<button>` (or `<a>` in link mode).
  * @csspart spinner - The loading indicator.
  *
- * @cssprop [--und-button-tone] - Main color of the button tone.
- * @cssprop [--und-button-on-tone] - Text color on the tone color (solid variant).
+ * @fires {CustomEvent<{ pressed: boolean }>} und-pressed-change - A toggle button is about to change its pressed state. Cancelable: `preventDefault()` keeps the current state (controlled mode).
+ *
+ * @cssprop [--und-button-tone] - Fill color of the tone (solid variant, pressed toggles).
+ * @cssprop [--und-button-tone-hover] - Fill color on hover.
+ * @cssprop [--und-button-on-tone] - Text color on the fill.
+ * @cssprop [--und-button-tone-text] - Text color of the soft, outline, ghost and link variants.
+ * @cssprop [--und-button-tone-subtle] - Background of the soft variant and hover of outline/ghost.
+ * @cssprop [--und-button-tone-subtle-hover] - Hover background of the soft variant.
+ * @cssprop [--und-button-tone-border] - Border color of the outline variant.
  * @cssprop [--und-button-height] - Minimum block size (md).
  * @cssprop [--und-button-padding-inline] - Inline padding (md).
  * @cssprop [--und-button-radius] - Corner radius.
  * @cssprop [--und-button-gap] - Gap between icon slots and label.
  * @cssprop [--und-button-font-size] - Font size (md).
  * @cssprop [--und-button-font-weight] - Font weight.
- * @cssprop [--und-focus-ring-color] - Focus ring color.
- * @cssprop [--und-focus-ring-width] - Focus ring width.
- * @cssprop [--und-focus-ring-offset] - Focus ring offset.
  */
 export class UndButton extends UndElement {
   static override tagName = 'und-button';
@@ -45,7 +56,7 @@ export class UndButton extends UndElement {
     delegatesFocus: true,
   };
   static override referenceTarget = 'control';
-  static override styles = buttonStyles;
+  static override styles: CSSResultGroup = buttonStyles;
 
   static override properties = {
     variant: { reflect: true },
@@ -53,12 +64,21 @@ export class UndButton extends UndElement {
     size: { reflect: true },
     type: { reflect: true },
     disabled: { type: Boolean, reflect: true },
+    disabledFocusable: { type: Boolean, reflect: true, attribute: 'disabled-focusable' },
     loading: { type: Boolean, reflect: true },
     loadingLabel: { attribute: 'loading-label' },
     label: {},
     name: { reflect: true },
     value: { reflect: true },
     fullWidth: { type: Boolean, reflect: true, attribute: 'full-width' },
+    toggle: { type: Boolean, reflect: true },
+    pressed: { type: Boolean, reflect: true },
+    href: {},
+    target: {},
+    rel: {},
+    download: {},
+    command: {},
+    commandFor: { attribute: 'commandfor' },
   };
 
   /**
@@ -80,18 +100,24 @@ export class UndButton extends UndElement {
   declare size: ButtonSize;
 
   /**
-   * Behaviour inside a form, as on a native button.
+   * Behaviour inside a form, as on a native button. Ignored in link mode.
    * @attr type
    */
   declare type: ButtonType;
 
   /**
-   * Disables the button. It is removed from the tab order, as natively. For a
-   * focusable "disabled with explanation" button, use `loading` or wait for
-   * the planned `disabled-focusable` option.
+   * Disables the button. It is removed from the tab order, as natively.
    * @attr disabled
    */
   declare disabled: boolean;
+
+  /**
+   * Blocks activation but keeps the button in the tab order
+   * (`aria-disabled="true"`), so it can be found and explain why it is
+   * unavailable.
+   * @attr disabled-focusable
+   */
+  declare disabledFocusable: boolean;
 
   /**
    * Shows a spinner, sets `aria-busy` and blocks activation while keeping
@@ -108,7 +134,7 @@ export class UndButton extends UndElement {
 
   /**
    * Accessible name for icon-only buttons (forwarded as `aria-label` to the
-   * inner button). Prefer visible text when you can.
+   * inner control). Prefer visible text when you can.
    * @attr label
    */
   declare label: string | undefined;
@@ -131,6 +157,59 @@ export class UndButton extends UndElement {
    */
   declare fullWidth: boolean;
 
+  /**
+   * Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`
+   * on activation, after a cancelable `und-pressed-change`.
+   * @attr toggle
+   */
+  declare toggle: boolean;
+
+  /**
+   * Pressed state of a toggle button. Setting it also exposes `aria-pressed`.
+   * @attr pressed
+   */
+  declare pressed: boolean;
+
+  /**
+   * Renders a native link (`<a href>`) styled as a button. `javascript:`,
+   * `data:` and `vbscript:` URLs are rejected.
+   * @attr href
+   */
+  declare href: string | undefined;
+
+  /**
+   * Link target (link mode). `_blank` adds `rel="noopener noreferrer"`.
+   * @attr target
+   */
+  declare target: string | undefined;
+
+  /**
+   * Link relationship (link mode).
+   * @attr rel
+   */
+  declare rel: string | undefined;
+
+  /**
+   * Downloads the linked resource, optionally under this file name (link mode).
+   * @attr download
+   */
+  declare download: string | undefined;
+
+  /**
+   * Invoker command run on the `commandfor` element: `show-modal`, `close`,
+   * `request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a
+   * `--custom` command.
+   * @attr command
+   */
+  declare command: string | undefined;
+
+  /**
+   * Id of the element that `command` acts on, looked up in the button's own
+   * tree (document or shadow root).
+   * @attr commandfor
+   */
+  declare commandFor: string | undefined;
+
   #formDisabled = false;
 
   constructor() {
@@ -140,8 +219,11 @@ export class UndButton extends UndElement {
     this.size = 'md';
     this.type = 'button';
     this.disabled = false;
+    this.disabledFocusable = false;
     this.loading = false;
     this.fullWidth = false;
+    this.toggle = false;
+    this.pressed = false;
   }
 
   /** The form the button is associated with, if any. */
@@ -164,22 +246,69 @@ export class UndButton extends UndElement {
     if (changed.has('loading') && this.loading && changed.get('loading') !== undefined) {
       if (this.loadingLabel) void announce(this.loadingLabel);
     }
+    if (changed.has('href') && this.href != null && safeHref(this.href) === undefined) {
+      warnOnce(`unsafe-href:${this.localName}`, `<${this.localName}> ignored an unsafe href.`);
+    }
     this.setCustomState('loading', this.loading);
+    this.setCustomState('pressed', this.#isToggle && this.pressed);
+    this.#linkCommandTarget();
   }
 
-  #control(): HTMLButtonElement | null {
-    return this.renderRoot.querySelector<HTMLButtonElement>('#control');
+  get #isToggle(): boolean {
+    return this.toggle || this.pressed;
+  }
+
+  get #disabled(): boolean {
+    return this.disabled || this.#formDisabled;
+  }
+
+  get #blocked(): boolean {
+    return this.#disabled || this.disabledFocusable || this.loading;
+  }
+
+  #control(): HTMLElement | null {
+    return this.renderRoot.querySelector<HTMLElement>('#control');
+  }
+
+  /**
+   * `commandfor` is an id reference and cannot cross into the shadow root, so
+   * the inner button gets its target element through `commandForElement`
+   * (native, or the lazily loaded polyfill).
+   */
+  #linkCommandTarget(): void {
+    const control = this.#control() as
+      (HTMLElement & { commandForElement?: Element | null }) | null;
+    if (control?.localName !== 'button' || !('commandForElement' in control)) return;
+    const root = this.getRootNode() as Partial<Document | ShadowRoot>;
+    const target =
+      this.command && this.commandFor && !this.#blocked
+        ? (root.getElementById?.(this.commandFor) ?? null)
+        : null;
+    if (control.commandForElement !== target) control.commandForElement = target;
   }
 
   #handleClick = (event: MouseEvent): void => {
-    if (this.disabled || this.#formDisabled || this.loading) {
+    if (this.#blocked) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
     }
-    if (this.type === 'submit') this.#submit();
+    if (this.href !== undefined) return;
+    if (this.#isToggle) this.#flip();
+    if (this.command) this.#linkCommandTarget();
+    else if (this.type === 'submit') this.#submit();
     else if (this.type === 'reset') this.internals.form?.reset();
   };
+
+  #flip(): void {
+    const pressed = !this.pressed;
+    const proceed = this.emit<PressedChangeDetail>(
+      'und-pressed-change',
+      { pressed },
+      { cancelable: true },
+    );
+    if (proceed) this.pressed = pressed;
+  }
 
   #submit(): void {
     const form = this.internals.form;
@@ -202,23 +331,55 @@ export class UndButton extends UndElement {
     }
   }
 
+  #content(): TemplateResult {
+    return html`<slot name="start"></slot><slot></slot><slot name="end"></slot>${
+        this.loading
+          ? html`<span part="spinner" class="spinner" aria-hidden="true"></span>`
+          : nothing
+      }`;
+  }
+
+  #renderLink(): TemplateResult {
+    const disabled = this.#disabled;
+    // Disabled links drop their href (no navigation, no context menu) and
+    // keep link semantics through role="link" + aria-disabled.
+    const href = disabled || this.disabledFocusable ? undefined : safeHref(this.href);
+    const linked = href !== undefined;
+    return html`<a
+      id="control"
+      part="base"
+      class="button"
+      href=${linked ? href : nothing}
+      target=${linked && this.target ? this.target : nothing}
+      rel=${(linked && linkRel(this.target, this.rel)) || nothing}
+      download=${linked && this.download !== undefined ? this.download : nothing}
+      role=${linked ? nothing : 'link'}
+      tabindex=${disabled ? '-1' : linked ? nothing : '0'}
+      aria-disabled=${!linked || this.loading ? 'true' : nothing}
+      aria-busy=${this.loading ? 'true' : nothing}
+      aria-label=${this.label || nothing}
+      @click=${this.#handleClick}
+      >${this.#content()}</a
+    >`;
+  }
+
   protected override render(): TemplateResult {
-    const busy = this.loading;
+    if (this.href !== undefined) return this.#renderLink();
+    const blocked = this.#blocked;
     return html`<button
       id="control"
       part="base"
       class="button"
       type="button"
-      ?disabled=${this.disabled || this.#formDisabled}
-      aria-disabled=${busy ? 'true' : nothing}
-      aria-busy=${busy ? 'true' : nothing}
+      ?disabled=${this.#disabled}
+      command=${(!blocked && this.command) || nothing}
+      aria-disabled=${this.loading || this.disabledFocusable ? 'true' : nothing}
+      aria-busy=${this.loading ? 'true' : nothing}
+      aria-pressed=${this.#isToggle ? String(this.pressed) : nothing}
       aria-label=${this.label || nothing}
       @click=${this.#handleClick}
     >
-      <slot name="start"></slot>
-      <slot></slot>
-      <slot name="end"></slot>
-      ${busy ? html`<span part="spinner" class="spinner" aria-hidden="true"></span>` : nothing}
+      ${this.#content()}
     </button>`;
   }
 }
@@ -226,5 +387,8 @@ export class UndButton extends UndElement {
 declare global {
   interface HTMLElementTagNameMap {
     'und-button': UndButton;
+  }
+  interface HTMLElementEventMap {
+    'und-pressed-change': CustomEvent<PressedChangeDetail>;
   }
 }

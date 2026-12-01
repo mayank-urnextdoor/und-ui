@@ -1,0 +1,122 @@
+/*
+ * .und-card: the CSS-only twin of <und-card>.
+ *
+ *   <article class="und-card">
+ *     <img class="und-card__media" src="/hall.jpg" alt="" />
+ *     <h3 class="und-card__heading"><a class="und-card__link" href="/events/12">Monsoon meetup</a></h3>
+ *     <p class="und-card__body">Saturday, 6 pm at the community hall.</p>
+ *     <div class="und-card__footer"><button class="und-button und-button--outline">RSVP</button></div>
+ *   </article>
+ *
+ * Modifiers: --outlined, --filled (elevated is the default). With
+ * .und-card__link the heading link's hit area covers the card (block-link
+ * pattern); actions in .und-card__footer stay separately clickable. Pick the
+ * heading level that fits your page outline.
+ */
+@layer und.components {
+  .und-card {
+    --_pad: var(--und-card-padding, var(--und-inset-card, 1rem));
+    --_gap: var(--und-gap-stack-sm, 0.5rem);
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--_gap);
+    padding: var(--_pad);
+    overflow: hidden;
+    border: var(--und-border-width-thin, 1px) solid transparent;
+    border-radius: var(--und-card-radius, var(--und-shape-card, 0.75rem));
+    background-color: var(--und-card-bg, var(--und-bg-surface, #fff));
+    box-shadow: var(--und-shadow-1, 0 1px 2px 0 rgb(19 21 31 / 6%), 0 1px 3px 0 rgb(19 21 31 / 8%));
+    color: var(--und-fg-default, #23252c);
+  }
+
+  .und-card--outlined {
+    border-color: var(--und-border-subtle, #d6d8dd);
+    box-shadow: none;
+  }
+
+  .und-card--filled {
+    background-color: var(--und-card-bg, var(--und-bg-subtle, #f9f9fb));
+    box-shadow: none;
+  }
+
+  .und-card__media {
+    display: block;
+    inline-size: calc(100% + 2 * var(--_pad));
+    max-inline-size: none;
+    margin-block: calc(-1 * var(--_pad)) calc(var(--_pad) - var(--_gap));
+    margin-inline: calc(-1 * var(--_pad));
+  }
+
+  .und-card__heading {
+    margin: 0;
+    font-size: var(--und-text-heading-sm-size, 1.125rem);
+    font-weight: var(--und-font-weight-semibold, 600);
+    line-height: 1.4;
+  }
+
+  .und-card__body {
+    flex: 1 1 auto;
+    margin: 0;
+    color: var(--und-fg-muted, #62646e);
+  }
+
+  .und-card__footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--und-gap-inline-sm, 0.5rem);
+    align-items: center;
+    margin-block-start: var(--_gap);
+  }
+
+  .und-card__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .und-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+  }
+
+  .und-card__link:hover {
+    text-decoration: underline;
+  }
+
+  /* The ring is drawn around the whole card (transparent here, so forced-colors mode still paints one). */
+  .und-card__link:focus-visible {
+    outline: var(--und-focus-width, 2px) solid transparent;
+  }
+
+  .und-card:has(.und-card__link:hover) {
+    border-color: var(--und-border-strong, #b2b4bd);
+  }
+
+  .und-card:has(.und-card__link:focus-visible) {
+    outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
+    outline-offset: var(--und-focus-offset, 2px);
+  }
+
+  @supports not selector(:has(*)) {
+    .und-card__link:focus-visible {
+      outline-color: var(--und-focus-ring, #4b4dd5);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-card {
+      border-color: CanvasText;
+    }
+
+    .und-card:has(.und-card__link:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+}

@@ -14,7 +14,7 @@ const CONSUMERS = ['core/src', 'css/src', 'tailwind']
   .map((p) => join(PACKAGES, p))
   .filter((p) => existsSync(p));
 const COMPONENT_HOOKS =
-  /^--und-(button|input|dialog|tabs|card|badge|switch|checkbox|avatar|field|text-field|textarea|radio|radio-group|slider)-/;
+  /^--und-(button|input|dialog|tabs|card|badge|switch|checkbox|avatar|icon-button|link|divider|spinner|progress|skeleton|field|text-field|textarea|radio|radio-group|slider)-/;
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {

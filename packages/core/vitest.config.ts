@@ -6,9 +6,9 @@ const engines = ['chromium', 'firefox', 'webkit'] as const;
 
 export default defineConfig({
   test: {
-    // Three engines start at once; give loaded hosts time to connect each
-    // browser session (read from the root config, not the project).
-    browser: { connectTimeout: 180_000 },
+    // Firefox can take more than the default 60 s to attach a session when
+    // many test files start at once on a loaded machine (CI or parallel runs).
+    browser: { connectTimeout: 300_000 },
     projects: [
       {
         test: {
@@ -24,6 +24,11 @@ export default defineConfig({
           include: ['test/**/*.test.ts'],
           exclude: ['test/ssr/**'],
           setupFiles: ['@und-ui/test-utils/setup'],
+          // Three engines x many files: cap concurrent sessions so the
+          // Playwright command round trips (ARIA snapshots, key presses) stay
+          // fast, and give slow machines room before a test times out.
+          maxWorkers: 3,
+          testTimeout: 30_000,
           browser: {
             enabled: true,
             headless: true,

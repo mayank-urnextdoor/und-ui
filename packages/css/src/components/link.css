@@ -1,0 +1,78 @@
+/*
+ * .und-link: the CSS-only twin of <und-link>, on a plain <a> (crawlable,
+ * works without JavaScript).
+ *
+ *   <a class="und-link" href="/docs">Read the docs</a>
+ *   <a class="und-link und-link--standalone" href="/all">See all</a>
+ *   <a class="und-link" href="https://example.com/" target="_blank" rel="noopener noreferrer">
+ *     Example<span class="und-visually-hidden"> (opens in new tab)</span></a>
+ *
+ * Modifiers: variant (--standalone, --subtle; inline is the default),
+ * underline (--underline-always, --underline-hover). Inline links in body
+ * text should stay underlined (WCAG 1.4.1).
+ */
+@layer und.components {
+  .und-link {
+    --_color: var(--und-link-color, var(--und-link-default, #4b4dd5));
+
+    border-radius: var(--und-radius-xs, 2px);
+    color: var(--_color);
+    font: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .und-link:visited {
+    color: var(--und-link-color-visited, var(--und-link-visited, #a62d72));
+  }
+
+  .und-link:hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .und-link:focus-visible {
+    outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
+    outline-offset: var(--und-focus-offset, 2px);
+  }
+
+  .und-link--standalone {
+    font-weight: var(--und-font-weight-medium, 500);
+    text-decoration-line: none;
+  }
+
+  .und-link--subtle {
+    --_color: var(--und-link-color, inherit);
+
+    text-decoration-line: none;
+  }
+
+  .und-link--standalone:visited,
+  .und-link--subtle:visited {
+    color: var(--_color);
+  }
+
+  .und-link--standalone:hover,
+  .und-link--subtle:hover,
+  .und-link--underline-always,
+  .und-link--underline-always:visited {
+    text-decoration-line: underline;
+  }
+
+  .und-link--underline-hover:not(:hover) {
+    text-decoration-line: none;
+  }
+
+  @media (forced-colors: active) {
+    .und-link,
+    .und-link:visited {
+      color: LinkText;
+    }
+
+    .und-link:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

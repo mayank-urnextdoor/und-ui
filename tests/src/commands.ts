@@ -15,13 +15,14 @@ export const undAriaSnapshot: BrowserCommand<[selector: string]> = async (contex
   return context.iframe.locator(selector).ariaSnapshot();
 };
 
+/** Media features that `undEmulateMedia` can switch (Playwright `page.emulateMedia`). */
 export interface UndMediaOptions {
-  forcedColors?: 'active' | 'none' | null;
   reducedMotion?: 'reduce' | 'no-preference' | null;
+  forcedColors?: 'active' | 'none' | null;
   colorScheme?: 'light' | 'dark' | 'no-preference' | null;
 }
 
-/** Emulates media features (forced colors, reduced motion, color scheme) for the test page. */
+/** Emulates media features for the test page; pass `null` to reset one. */
 export const undEmulateMedia: BrowserCommand<[options: UndMediaOptions]> = async (
   context,
   options,

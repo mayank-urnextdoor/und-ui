@@ -1,0 +1,53 @@
+/*
+ * .und-spinner: the CSS-only twin of <und-spinner>.
+ *
+ *   <span class="und-spinner" role="status" aria-label="Loading"></span>
+ *   <span class="und-spinner und-spinner--sm" aria-hidden="true"></span>  (decorative)
+ *
+ * Modifiers: size (--sm, --lg). Under reduced motion it keeps turning at
+ * half speed, because it carries state.
+ */
+@layer und.components {
+  .und-spinner {
+    --_size: var(--und-spinner-size, var(--und-size-icon-md, 1.25rem));
+
+    box-sizing: border-box;
+    display: inline-block;
+    flex: none;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border: calc(var(--_size) / 8) solid var(--und-spinner-track, var(--und-bg-muted, #f1f2f6));
+    border-block-start-color: var(--und-spinner-color, var(--und-accent-solid, #504bf2));
+    border-radius: 50%;
+    vertical-align: middle;
+    animation: und-spinner-spin var(--und-motion-spinner, 800ms) linear infinite;
+  }
+
+  .und-spinner--sm {
+    --_size: var(--und-spinner-size-sm, var(--und-size-icon-sm, 1rem));
+  }
+
+  .und-spinner--lg {
+    --_size: var(--und-spinner-size-lg, var(--und-size-icon-lg, 1.5rem));
+  }
+
+  @keyframes und-spinner-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* The motion tokens already halve the speed; this is the fallback. */
+    .und-spinner {
+      animation-duration: var(--und-motion-spinner, 1600ms);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-spinner {
+      border-color: GrayText;
+      border-block-start-color: CanvasText;
+    }
+  }
+}
