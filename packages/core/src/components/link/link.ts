@@ -68,6 +68,25 @@ export class UndLink extends UndElement {
       }
 
       /* Indic scripts hang vowel signs and nukta below the baseline: lower the line. */
+      :host(
+          :is(
+            :lang(hi),
+            :lang(mr),
+            :lang(ne),
+            :lang(bn),
+            :lang(gu),
+            :lang(pa),
+            :lang(ta),
+            :lang(te),
+            :lang(kn),
+            :lang(ml),
+            :lang(or),
+            :lang(as),
+            :lang(sa),
+            :lang(kok)
+          )
+        )
+        .link,
       .link:is(
         :lang(hi),
         :lang(mr),
