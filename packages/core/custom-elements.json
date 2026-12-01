@@ -4,75 +4,6 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "src/components/visually-hidden/visually-hidden.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Hides content visually while keeping it available to assistive technology\n(the standard clip pattern). Content stays in the light DOM, so it is read\nand translated even before the element upgrades.",
-          "name": "UndVisuallyHidden",
-          "slots": [
-            {
-              "description": "Content for assistive technology.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "tagName",
-              "type": {
-                "text": "string"
-              },
-              "static": true,
-              "default": "'und-visually-hidden'"
-            },
-            {
-              "kind": "field",
-              "name": "focusable",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Show the content while something inside it has focus (skip links).",
-              "attribute": "focusable",
-              "default": "false",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "focusable",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Show the content while something inside it has focus (skip links).",
-              "fieldName": "focusable",
-              "attribute": "focusable",
-              "default": "false"
-            }
-          ],
-          "superclass": {
-            "name": "UndElement",
-            "module": "/src/base/UndElement.js"
-          },
-          "tagName": "und-visually-hidden",
-          "customElement": true,
-          "summary": "Screen-reader-only content."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "UndVisuallyHidden",
-          "declaration": {
-            "name": "UndVisuallyHidden",
-            "module": "src/components/visually-hidden/visually-hidden.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/components/button/button.ts",
       "declarations": [
         {
@@ -490,6 +421,75 @@
           "declaration": {
             "name": "UndButton",
             "module": "src/components/button/button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/visually-hidden/visually-hidden.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Hides content visually while keeping it available to assistive technology\n(the standard clip pattern). Content stays in the light DOM, so it is read\nand translated even before the element upgrades.",
+          "name": "UndVisuallyHidden",
+          "slots": [
+            {
+              "description": "Content for assistive technology.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-visually-hidden'"
+            },
+            {
+              "kind": "field",
+              "name": "focusable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Show the content while something inside it has focus (skip links).",
+              "attribute": "focusable",
+              "default": "false",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "focusable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Show the content while something inside it has focus (skip links).",
+              "fieldName": "focusable",
+              "attribute": "focusable",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-visually-hidden",
+          "customElement": true,
+          "summary": "Screen-reader-only content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndVisuallyHidden",
+          "declaration": {
+            "name": "UndVisuallyHidden",
+            "module": "src/components/visually-hidden/visually-hidden.ts"
           }
         }
       ]

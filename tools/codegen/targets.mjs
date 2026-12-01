@@ -1,0 +1,323 @@
+// @ts-check
+/**
+ * One generator per framework. Each returns `{ [relativePath]: contents }`
+ * for the package's `src/generated/` directory. Output is deterministic so the
+ * drift check can compare it byte for byte.
+ */
+
+/** @typedef {import('./manifest.mjs').Component} Component */
+/** @typedef {import('./manifest.mjs').ComponentProp} ComponentProp */
+
+export const HEADER = `// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run \`pnpm codegen\` (or \`pnpm build\`) after changing a component.`;
+
+/** @param {string} text */
+const doc = (text, indent = '  ') =>
+  text ? `${indent}/** ${text.replace(/\*\//g, '*\\/').replace(/\s*\n\s*/g, ' ')} */\n` : '';
+
+/** @param {string} name */
+const quoteKey = (name) => (/^[A-Za-z_$][\w$]*$/.test(name) ? name : `'${name}'`);
+
+/** @param {Component} c */
+const elementAlias = (c) => `${c.className}Element`;
+
+/** @param {Component[]} components */
+const importElementTypes = (components) =>
+  `import type { ${components.map((c) => `${c.className} as ${elementAlias(c)}`).join(', ')} } from '@und-ui/core';`;
+
+/**
+ * @param {Component} c
+ * @param {ComponentProp} p
+ */
+const propType = (c, p) => `${elementAlias(c)}['${p.name}']`;
+
+// ---------------------------------------------------------------- React 19
+
+/** @param {Component[]} components */
+export function react(components) {
+  /** @type {Record<string, string>} */
+  const files = {};
+  for (const c of components) {
+    const omitted = [...c.props.map((p) => p.name), ...c.events.map((e) => `on${e.handler}`)];
+    const props = c.props.map((p) => `${doc(p.description)}  ${p.name}?: ${propType(c, p)};\n`).join('');
+    const events = c.events
+      .map((e) => `${doc(e.description || `Fires on \`${e.name}\`.`)}  on${e.handler}?: (event: ${e.type}) => void;\n`)
+      .join('');
+    const destructure = c.events.map((e) => `on${e.handler}`).join(', ');
+    const eventProps = c.events.map((e) => `    'on${e.name}': on${e.handler},\n`).join('');
+    files[`${c.tagName}.ts`] = `'use client';
+${HEADER}
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
+import '${c.entry}';
+${importElementTypes([c])}
+
+export interface ${c.className}Props
+  extends Omit<HTMLAttributes<${elementAlias(c)}>, ${omitted.map((name) => `'${name}'`).join(' | ') || 'never'}> {
+${props}${events}  ref?: Ref<${elementAlias(c)}>;
+}
+
+${doc(c.summary, '')}export function ${c.className}(props: ${c.className}Props): ReactElement {
+${
+  c.events.length > 0
+    ? `  const { ${destructure}, ...rest } = props;
+  return createElement('${c.tagName}', {
+    ...rest,
+${eventProps}  });`
+    : `  return createElement('${c.tagName}', props);`
+}
+}
+`;
+  }
+  files['index.ts'] = `${HEADER}
+${components.map((c) => `export * from './${c.tagName}.js';`).join('\n')}
+`;
+  return files;
+}
+
+// ------------------------------------------------------------------- Vue 3
+
+/** @param {string} type */
+function vueRuntimeType(type) {
+  if (type === 'boolean') return 'Boolean';
+  if (type === 'number' || type === 'number | undefined') return 'Number';
+  const parts = type.split('|').map((part) => part.trim());
+  if (parts.every((part) => part === 'string' || part === 'undefined' || /^'.*'$/.test(part))) {
+    return 'String';
+  }
+  return 'null';
+}
+
+/** @param {Component[]} components */
+export function vue(components) {
+  /** @type {Record<string, string>} */
+  const files = {};
+  for (const c of components) {
+    const props = c.props
+      .map(
+        (p) =>
+          `${doc(p.description, '    ')}    ${p.name}: { type: ${vueRuntimeType(p.type)} as PropType<${propType(c, p)}>, default: undefined },\n`,
+      )
+      .join('');
+    const emits = c.events.map((e) => `    '${e.name}': (_event: ${e.type}) => true,\n`).join('');
+    const listeners = c.events
+      .map((e) => `        on${e.handler}: (event: ${e.type}) => emit('${e.name}', event),\n`)
+      .join('');
+    files[`${c.tagName}.ts`] = `${HEADER}
+import { defineComponent, h, type PropType } from 'vue';
+import '${c.entry}';
+${importElementTypes([c])}
+
+${doc(c.summary, '')}export const ${c.className} = defineComponent({
+  name: '${c.className}',
+  props: {
+${props}  },
+  emits: {
+${emits}  },
+  setup(props, { slots${c.events.length > 0 ? ', emit' : ''} }) {
+    return () => {
+      // Only defined props are forwarded, so element defaults still apply.
+      const defined = Object.fromEntries(
+        Object.entries(props).filter(([, value]) => value !== undefined),
+      );
+      return h(
+        '${c.tagName}',
+        {
+          ...defined,
+${listeners}        },
+        slots.default?.(),
+      );
+    };
+  },
+});
+`;
+  }
+  files['index.ts'] = `${HEADER}
+import type { App, Plugin } from 'vue';
+${components.map((c) => `import { ${c.className} } from './${c.tagName}.js';`).join('\n')}
+
+${components.map((c) => `export { ${c.className} } from './${c.tagName}.js';`).join('\n')}
+
+/** Tag names of every UND UI element. */
+export const undTagNames = [${components.map((c) => `'${c.tagName}'`).join(', ')}] as const;
+
+/**
+ * For \`compilerOptions.isCustomElement\` (Vite: \`vue({ template: { compilerOptions } })\`)
+ * when you use the raw \`<und-*>\` tags in templates.
+ */
+export const isUndCustomElement = (tag: string): boolean => tag.startsWith('und-');
+
+/** Registers every wrapper globally: \`app.use(UndUi)\`. */
+export const UndUi: Plugin = {
+  install(app: App) {
+${components.map((c) => `    app.component('${c.className}', ${c.className});`).join('\n')}
+  },
+};
+
+declare module 'vue' {
+  export interface GlobalComponents {
+${components.map((c) => `    ${c.className}: typeof ${c.className};`).join('\n')}
+  }
+}
+`;
+  return files;
+}
+
+// ----------------------------------------------------------------- Angular
+
+/** @param {Component[]} components */
+export function angular(components) {
+  /** @type {Record<string, string>} */
+  const files = {};
+  for (const c of components) {
+    const inputs = c.props
+      .map((p) => {
+        const options = p.isBoolean ? '{ transform: booleanAttribute }' : '';
+        const valueType = p.isBoolean ? 'boolean' : propType(c, p);
+        return `${doc(p.description)}  @Input(${options})
+  set ${p.name}(value: ${valueType}) {
+    this.#el.${p.name} = value;
+  }
+  get ${p.name}(): ${propType(c, p)} {
+    return this.#el.${p.name};
+  }
+`;
+      })
+      .join('\n');
+    const outputs = c.events
+      .map(
+        (e) =>
+          `${doc(e.description || `Emits on \`${e.name}\`.`)}  @Output() readonly ${e.handler[0]?.toLowerCase()}${e.handler.slice(1)} = new EventEmitter<${e.type}>();\n`,
+      )
+      .join('');
+    const listen = c.events
+      .map(
+        (e) =>
+          `    this.#el.addEventListener('${e.name}', (event) =>
+      zone.run(() => this.${e.handler[0]?.toLowerCase()}${e.handler.slice(1)}.emit(event as ${e.type})),
+    );\n`,
+      )
+      .join('');
+    const coreImports = [
+      ...(c.props.some((p) => p.isBoolean) ? ['booleanAttribute'] : []),
+      'ChangeDetectionStrategy',
+      'Component',
+      'ElementRef',
+      ...(c.events.length > 0 ? ['EventEmitter'] : []),
+      'Input',
+      ...(c.events.length > 0 ? ['NgZone', 'Output'] : []),
+      'inject',
+    ];
+    files[`${c.tagName}.ts`] = `${HEADER}
+import { ${coreImports.join(', ')} } from '@angular/core';
+import '${c.entry}';
+${importElementTypes([c])}
+
+${doc(c.summary, '')}@Component({
+  selector: '${c.tagName}',
+  template: '<ng-content></ng-content>',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ${c.className} {
+  readonly #el: ${elementAlias(c)} = inject<ElementRef<${elementAlias(c)}>>(ElementRef).nativeElement;
+
+${inputs}${outputs ? `\n${outputs}` : ''}${
+      listen
+        ? `
+  constructor() {
+    const zone = inject(NgZone);
+${listen}  }
+`
+        : ''
+    }}
+`;
+  }
+  files['index.ts'] = `${HEADER}
+${components.map((c) => `import { ${c.className} } from './${c.tagName}.js';`).join('\n')}
+
+${components.map((c) => `export { ${c.className} } from './${c.tagName}.js';`).join('\n')}
+
+/** Every UND UI component, for a standalone component's \`imports\`. */
+export const UND_UI_COMPONENTS = [${components.map((c) => c.className).join(', ')}] as const;
+`;
+  return files;
+}
+
+// -------------------------------------------------- Svelte 5 (types only)
+
+/** @param {Component} c */
+function attributeEntries(c) {
+  return c.props
+    .filter((p) => p.attribute && p.attribute !== p.name)
+    .map((p) => `      ${quoteKey(/** @type {string} */ (p.attribute))}?: ${p.isBoolean ? 'boolean' : propType(c, p)};\n`)
+    .join('');
+}
+
+/** @param {Component[]} components */
+export function svelte(components) {
+  const omitted = (/** @type {Component} */ c) =>
+    [...new Set(c.props.flatMap((p) => [p.name, p.attribute ?? p.name]))].map((n) => `'${n}'`).join(' | ') || 'never';
+  const elements = components
+    .map(
+      (c) => `    '${c.tagName}': Omit<HTMLAttributes<${elementAlias(c)}>, ${omitted(c)}> & {
+${c.props.map((p) => `${doc(p.description, '      ')}      ${p.name}?: ${propType(c, p)};\n`).join('')}${attributeEntries(c)}${c.events
+        .map((e) => `      'on${e.name}'?: (event: ${e.type}) => void;\n`)
+        .join('')}    };`,
+    )
+    .join('\n');
+  return {
+    'elements.ts': `${HEADER}
+// Svelte 5 sets props on custom elements as properties when the element
+// defines them, so both camelCase properties and kebab-case attributes are typed.
+import type { HTMLAttributes } from 'svelte/elements';
+${importElementTypes(components)}
+
+declare module 'svelte/elements' {
+  export interface SvelteHTMLElements {
+${elements}
+  }
+}
+
+/** Tag names of every UND UI element. */
+export const undTagNames = [${components.map((c) => `'${c.tagName}'`).join(', ')}] as const;
+`,
+  };
+}
+
+// ---------------------------------------------------- Solid 2 (types only)
+
+/** @param {Component[]} components */
+export function solid(components) {
+  const elements = components
+    .map(
+      (c) => `      '${c.tagName}': JSX.HTMLAttributes<${elementAlias(c)}> & {
+${c.props
+  .map((p) => {
+    const attr = p.attribute ?? p.name;
+    return `${doc(p.description, '        ')}        ${quoteKey(attr)}?: ${p.isBoolean ? 'boolean' : propType(c, p)};\n        'prop:${p.name}'?: ${propType(c, p)};\n`;
+  })
+  .join('')}${c.events.map((e) => `        'on${e.handler[0]}${e.name.slice(1)}'?: (event: ${e.type}) => void;\n`).join('')}      };`,
+    )
+    .join('\n');
+  return {
+    'elements.ts': `${HEADER}
+// Solid 2: plain keys set attributes, \`prop:\` keys set properties, and
+// \`on\` + capitalised event name (\`onUnd-change\`) listens to \`und-change\`.
+import type { JSX } from '@solidjs/web/jsx-runtime';
+${importElementTypes(components)}
+
+declare module '@solidjs/web/jsx-runtime' {
+  namespace JSX {
+    interface IntrinsicElements {
+${elements}
+    }
+  }
+}
+
+/** Tag names of every UND UI element. */
+export const undTagNames = [${components.map((c) => `'${c.tagName}'`).join(', ')}] as const;
+`,
+  };
+}
+
+export const generators = { react, vue, angular, svelte, solid };

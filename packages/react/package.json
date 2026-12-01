@@ -1,0 +1,44 @@
+{
+  "name": "@und-ui/react",
+  "version": "0.0.0",
+  "description": "Generated React 19 wrappers for UND UI web components (typed props and events, 'use client').",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
+    "directory": "packages/react"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node ../../tools/codegen/wrappers.mjs --target react && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@und-ui/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@und-ui/test-utils": "workspace:*",
+    "@vitest/browser-playwright": "^4.1.12",
+    "playwright": "^1.65.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vitest": "^4.1.12"
+  }
+}

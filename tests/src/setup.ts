@@ -1,3 +1,5 @@
+// Vitest setup shared by every UND UI browser test project:
+// `setupFiles: ['@und-ui/test-utils/setup']`.
 import { afterEach, beforeEach, vi, type MockInstance } from 'vitest';
 
 // Lit prints a one-time "dev mode" warning in development builds. Mark it as

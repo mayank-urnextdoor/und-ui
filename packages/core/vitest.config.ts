@@ -20,7 +20,7 @@ export default defineConfig({
           name: 'browser',
           include: ['test/**/*.test.ts'],
           exclude: ['test/ssr/**'],
-          setupFiles: ['./test/setup.ts'],
+          setupFiles: ['@und-ui/test-utils/setup'],
           browser: {
             enabled: true,
             headless: true,

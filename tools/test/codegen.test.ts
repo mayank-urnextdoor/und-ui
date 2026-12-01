@@ -1,0 +1,115 @@
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { getComponents, pascalCase, safeEventType } from '../codegen/manifest.mjs';
+import { angular, react, solid, svelte, vue } from '../codegen/targets.mjs';
+import { run } from '../codegen/wrappers.mjs';
+import { validateSpecs } from '../validate-specs.mjs';
+
+/** A manifest with an event, so event mapping is covered before a real component emits one. */
+const fixture = {
+  schemaVersion: '1.0.0',
+  modules: [
+    {
+      kind: 'javascript-module',
+      path: 'src/components/switch/switch.ts',
+      declarations: [
+        {
+          kind: 'class',
+          name: 'UndSwitch',
+          tagName: 'und-switch',
+          customElement: true,
+          summary: 'A switch.',
+          members: [
+            { kind: 'field', name: 'checked', type: { text: 'boolean' }, description: 'On.' },
+            { kind: 'field', name: 'size', type: { text: "'sm' | 'md'" } },
+            { kind: 'field', name: 'tagName', static: true, type: { text: 'string' } },
+            { kind: 'field', name: 'form', readonly: true },
+            { kind: 'field', name: 'secret', privacy: 'private' },
+          ],
+          attributes: [
+            { name: 'checked', fieldName: 'checked' },
+            { name: 'size', fieldName: 'size' },
+          ],
+          events: [
+            { name: 'und-change', type: { text: 'CustomEvent<{ checked: boolean }>' }, description: 'Toggled.' },
+            { name: 'und-before-change', type: { text: 'CustomEvent<UndChangeDetail>' } },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+const components = getComponents(fixture);
+
+describe('manifest model', () => {
+  it('keeps public writable fields only and maps events', () => {
+    const [component] = components;
+    expect(component?.entry).toBe('@und-ui/core/switch.js');
+    expect(component?.props.map((p) => p.name)).toEqual(['checked', 'size']);
+    expect(component?.events.map((e) => [e.name, e.handler, e.type])).toEqual([
+      ['und-change', 'UndChange', 'CustomEvent<{ checked: boolean }>'],
+      ['und-before-change', 'UndBeforeChange', 'CustomEvent<unknown>'],
+    ]);
+  });
+
+  it('normalises names and unsafe event types', () => {
+    expect(pascalCase('und-value-change')).toBe('UndValueChange');
+    expect(safeEventType('KeyboardEvent')).toBe('KeyboardEvent');
+    expect(safeEventType('CustomEvent')).toBe('CustomEvent<unknown>');
+    expect(safeEventType('MyDetailEvent')).toBe('CustomEvent<unknown>');
+  });
+});
+
+describe('framework generators', () => {
+  it('react maps onUndChange to the exact DOM event name', () => {
+    const file = react(components)['und-switch.ts'];
+    expect(file).toMatch(/^'use client';/);
+    expect(file).toContain("'onund-change': onUndChange");
+    expect(file).toContain('onUndChange?: (event: CustomEvent<{ checked: boolean }>) => void;');
+  });
+
+  it('vue declares emits and forwards the listener', () => {
+    const file = vue(components)['und-switch.ts'];
+    expect(file).toContain("'und-change': (_event: CustomEvent<{ checked: boolean }>) => true");
+    expect(file).toContain("onUndChange: (event: CustomEvent<{ checked: boolean }>) => emit('und-change', event)");
+    expect(file).toContain('checked: { type: Boolean');
+  });
+
+  it('angular emits through an @Output inside the zone', () => {
+    const file = angular(components)['und-switch.ts'];
+    expect(file).toContain('@Output() readonly undChange = new EventEmitter<CustomEvent<{ checked: boolean }>>();');
+    expect(file).toContain('@Input({ transform: booleanAttribute })');
+    expect(file).toContain("addEventListener('und-change'");
+  });
+
+  it('svelte and solid type the event handler props', () => {
+    expect(svelte(components)['elements.ts']).toContain("'onund-change'?: (event:");
+    expect(solid(components)['elements.ts']).toContain("'onUnd-change'?: (event:");
+    expect(solid(components)['elements.ts']).toContain("'prop:checked'?:");
+  });
+
+  it('is deterministic and supports --check against an output directory', () => {
+    const manifestPath = join(mkdtempSync(join(tmpdir(), 'und-cem-')), 'custom-elements.json');
+    const outRoot = mkdtempSync(join(tmpdir(), 'und-out-'));
+    writeFileSync(manifestPath, JSON.stringify(fixture));
+    expect(run({ targets: ['react'], check: true, manifestPath, outRoot }).length).toBeGreaterThan(0);
+    run({ targets: ['react'], check: false, manifestPath, outRoot });
+    expect(run({ targets: ['react'], check: true, manifestPath, outRoot })).toEqual([]);
+    expect(readFileSync(join(outRoot, 'react/src/generated/und-switch.ts'), 'utf8')).toContain('UndSwitch');
+  });
+});
+
+describe('repository state', () => {
+  it('specs validate and match the committed manifest', () => {
+    expect(validateSpecs()).toEqual([]);
+  });
+
+  it('committed wrappers match the committed manifest', () => {
+    expect(run({ targets: ['react', 'vue', 'angular', 'svelte', 'solid'], check: true })).toEqual([]);
+  });
+
+});
+
