@@ -105,9 +105,36 @@ export function vue(components) {
       )
       .join('');
     const emits = c.events.map((e) => `    '${e.name}': (_event: ${e.type}) => true,\n`).join('');
+    const model = c.model;
     const listeners = c.events
+      .filter((e) => !model || e.name !== model.event)
       .map((e) => `        on${e.handler}: (event: ${e.type}) => emit('${e.name}', event),\n`)
       .join('');
+    const modelEvent = model ? c.events.find((e) => e.name === model.event) : undefined;
+    // IME: skip composing input events and commit on compositionend instead.
+    const modelListeners =
+      model && modelEvent
+        ? `        on${modelEvent.handler}: (event: ${modelEvent.type}) => {
+          emit('${modelEvent.name}', event);
+          if ((event as InputEvent).isComposing) return;
+          emit('update:modelValue', (event.currentTarget as ${elementAlias(c)}).${model.prop});
+        },
+${
+  model.event === 'input'
+    ? `        onCompositionend: (event: CompositionEvent) =>
+          emit('update:modelValue', (event.currentTarget as ${elementAlias(c)}).${model.prop}),
+`
+    : ''
+}`
+        : '';
+    const modelProp = model
+      ? `    /** \`v-model\` value, bound to \`${model.prop}\`. */
+    modelValue: { type: ${model.isBoolean ? 'Boolean' : 'null'} as PropType<${elementAlias(c)}['${model.prop}']>, default: undefined },
+`
+      : '';
+    const modelEmit = model
+      ? `    'update:modelValue': (_value: ${elementAlias(c)}['${model.prop}']) => true,\n`
+      : '';
     files[`${c.tagName}.ts`] = `${HEADER}
 import { defineComponent, h, type PropType } from 'vue';
 import '${c.entry}';
@@ -116,20 +143,20 @@ ${importElementTypes([c])}
 ${doc(c.summary, '')}export const ${c.className} = defineComponent({
   name: '${c.className}',
   props: {
-${props}  },
+${props}${modelProp}  },
   emits: {
-${emits}  },
+${emits}${modelEmit}  },
   setup(props, { slots${c.events.length > 0 ? ', emit' : ''} }) {
     return () => {
       // Only defined props are forwarded, so element defaults still apply.
       const defined = Object.fromEntries(
-        Object.entries(props).filter(([, value]) => value !== undefined),
+        Object.entries(props).filter(${model ? "([key, value]) => value !== undefined && key !== 'modelValue'" : '([, value]) => value !== undefined'}),
       );
-      return h(
+${model ? `      if (props.modelValue !== undefined) defined['${model.prop}'] = props.modelValue;\n` : ''}      return h(
         '${c.tagName}',
         {
           ...defined,
-${listeners}        },
+${listeners}${modelListeners}        },
         slots.default?.(),
       );
     };
@@ -237,6 +264,73 @@ ${listen}  }
     }}
 `;
   }
+  const models = components.filter((c) => c.model);
+  if (models.length > 0)
+    files['forms.ts'] = `${HEADER}
+// ControlValueAccessor directives: ngModel, formControl and formControlName on
+// UND UI form controls. Import from \`@und-ui/angular/forms\` (needs @angular/forms).
+import { Directive, ElementRef, forwardRef, inject } from '@angular/core';
+import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
+${importElementTypes(models)}
+${models
+  .map((c) => {
+    const model = /** @type {import('./manifest.mjs').ComponentModel} */ (c.model);
+    const selector = ['ngModel', 'formControl', 'formControlName']
+      .map((attr) => `${c.tagName}[${attr}]`)
+      .join(', ');
+    const empty = model.isBoolean
+      ? 'false'
+      : model.prop === 'value' && c.props.find((p) => p.name === 'value')?.type === 'number'
+        ? '0'
+        : "''";
+    return `
+/** Connects \`<${c.tagName}>\` to Angular forms through \`${model.prop}\`. */
+@Directive({
+  selector: '${selector}',
+  host: {
+    '(${model.event})': 'onUserChange($event)',${model.event === 'input' ? `\n    '(compositionend)': 'onUserChange($event)',` : ''}
+    '(focusout)': 'onTouched()',
+  },
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => ${c.className}ValueAccessor), multi: true },
+  ],
+})
+export class ${c.className}ValueAccessor implements ControlValueAccessor {
+  readonly #el: ${elementAlias(c)} = inject<ElementRef<${elementAlias(c)}>>(ElementRef).nativeElement;
+  #onChange: (value: ${elementAlias(c)}['${model.prop}']) => void = () => {};
+  onTouched: () => void = () => {};
+
+  writeValue(value: ${elementAlias(c)}['${model.prop}'] | null): void {
+    this.#el.${model.prop} = value ?? ${empty};
+  }
+
+  registerOnChange(fn: (value: ${elementAlias(c)}['${model.prop}']) => void): void {
+    this.#onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(${
+    c.props.some((p) => p.name === 'disabled')
+      ? 'disabled: boolean): void {\n    this.#el.disabled = disabled;'
+      : '_disabled: boolean): void {'
+  }
+  }
+
+  /** @internal IME: composing input events are skipped; compositionend commits. */
+  onUserChange(event: Event): void {
+    if ((event as InputEvent).isComposing) return;
+    this.#onChange(this.#el.${model.prop});
+  }
+}
+`;
+  })
+  .join('')}
+/** Every value accessor, for a standalone component's \`imports\`. */
+export const UND_UI_FORMS = [${models.map((c) => `${c.className}ValueAccessor`).join(', ')}] as const;
+`;
   files['index.ts'] = `${HEADER}
 ${components.map((c) => `import { ${c.className} } from './${c.tagName}.js';`).join('\n')}
 
