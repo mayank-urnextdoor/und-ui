@@ -32,13 +32,31 @@ export class UndSelect {
     return this.#el.size;
   }
 
-  /** Accessible name when there is no `<label>` for the inner select. */
+  /** Visible label text, shown above the select as on `und-text-field`. It is also the accessible name; a `<label for>` on the inner select, `aria-labelledby` or `aria-label` works too. */
   @Input()
   set label(value: UndSelectElement['label']) {
     this.#el.label = value;
   }
   get label(): UndSelectElement['label'] {
     return this.#el.label;
+  }
+
+  /** Help text under the label, announced as the select's description. */
+  @Input()
+  set description(value: UndSelectElement['description']) {
+    this.#el.description = value;
+  }
+  get description(): UndSelectElement['description'] {
+    return this.#el.description;
+  }
+
+  /** Error message. Marks the select invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+  @Input()
+  set error(value: UndSelectElement['error']) {
+    this.#el.error = value;
+  }
+  get error(): UndSelectElement['error'] {
+    return this.#el.error;
   }
 
   /** Text shown in the custom trigger while the value is empty. */

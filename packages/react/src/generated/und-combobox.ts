@@ -7,11 +7,15 @@ import '@und-ui/core/combobox.js';
 import type { UndCombobox as UndComboboxElement } from '@und-ui/core';
 
 export interface UndComboboxProps
-  extends Omit<HTMLAttributes<UndComboboxElement>, 'value' | 'label' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'filter' | 'allowCustomValue' | 'loading' | 'debounce' | 'noResultsText' | 'loadingText' | 'options' | 'inputValue' | 'resultsMessage' | 'onChange' | 'onInput' | 'onUndSearch' | 'onUndOpenChange'> {
+  extends Omit<HTMLAttributes<UndComboboxElement>, 'value' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'filter' | 'allowCustomValue' | 'loading' | 'debounce' | 'noResultsText' | 'loadingText' | 'options' | 'inputValue' | 'resultsMessage' | 'onChange' | 'onInput' | 'onUndSearch' | 'onUndOpenChange'> {
   /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
   value?: UndComboboxElement['value'];
-  /** Accessible name when there is no `<label for>` pointing at the element. */
+  /** Visible label text, shown above the input as on `und-text-field`. It is also the accessible name; a `<label for>`, `aria-labelledby` or `aria-label` on the element works too. */
   label?: UndComboboxElement['label'];
+  /** Help text under the label, announced as the input's description. */
+  description?: UndComboboxElement['description'];
+  /** Error message. Marks the input invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+  error?: UndComboboxElement['error'];
   /** Placeholder text of the input. */
   placeholder?: UndComboboxElement['placeholder'];
   /** Form field name. */

@@ -7,13 +7,17 @@ import '@und-ui/core/select.js';
 import type { UndSelect as UndSelectElement } from '@und-ui/core';
 
 export interface UndSelectProps
-  extends Omit<HTMLAttributes<UndSelectElement>, 'mode' | 'size' | 'label' | 'placeholder' | 'name' | 'disabled' | 'required' | 'open' | 'value' | 'onInput' | 'onChange' | 'onUndOpenChange'> {
+  extends Omit<HTMLAttributes<UndSelectElement>, 'mode' | 'size' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'disabled' | 'required' | 'open' | 'value' | 'onInput' | 'onChange' | 'onUndOpenChange'> {
   /** `auto` chooses per browser; `native` always keeps the native select; `custom` always renders the ARIA listbox. */
   mode?: UndSelectElement['mode'];
   /** Size of the control. */
   size?: UndSelectElement['size'];
-  /** Accessible name when there is no `<label>` for the inner select. */
+  /** Visible label text, shown above the select as on `und-text-field`. It is also the accessible name; a `<label for>` on the inner select, `aria-labelledby` or `aria-label` works too. */
   label?: UndSelectElement['label'];
+  /** Help text under the label, announced as the select's description. */
+  description?: UndSelectElement['description'];
+  /** Error message. Marks the select invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+  error?: UndSelectElement['error'];
   /** Text shown in the custom trigger while the value is empty. */
   placeholder?: UndSelectElement['placeholder'];
   /** Form field name in custom mode. Defaults to the inner select's `name`. */

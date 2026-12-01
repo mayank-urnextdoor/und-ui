@@ -23,13 +23,31 @@ export class UndCombobox {
     return this.#el.value;
   }
 
-  /** Accessible name when there is no `<label for>` pointing at the element. */
+  /** Visible label text, shown above the input as on `und-text-field`. It is also the accessible name; a `<label for>`, `aria-labelledby` or `aria-label` on the element works too. */
   @Input()
   set label(value: UndComboboxElement['label']) {
     this.#el.label = value;
   }
   get label(): UndComboboxElement['label'] {
     return this.#el.label;
+  }
+
+  /** Help text under the label, announced as the input's description. */
+  @Input()
+  set description(value: UndComboboxElement['description']) {
+    this.#el.description = value;
+  }
+  get description(): UndComboboxElement['description'] {
+    return this.#el.description;
+  }
+
+  /** Error message. Marks the input invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+  @Input()
+  set error(value: UndComboboxElement['error']) {
+    this.#el.error = value;
+  }
+  get error(): UndComboboxElement['error'] {
+    return this.#el.error;
   }
 
   /** Placeholder text of the input. */

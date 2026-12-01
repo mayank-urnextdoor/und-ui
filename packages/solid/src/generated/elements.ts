@@ -220,9 +220,15 @@ declare module '@solidjs/web/jsx-runtime' {
         /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
         value?: UndComboboxElement['value'];
         'prop:value'?: UndComboboxElement['value'];
-        /** Accessible name when there is no `<label for>` pointing at the element. */
+        /** Visible label text, shown above the input as on `und-text-field`. It is also the accessible name; a `<label for>`, `aria-labelledby` or `aria-label` on the element works too. */
         label?: UndComboboxElement['label'];
         'prop:label'?: UndComboboxElement['label'];
+        /** Help text under the label, announced as the input's description. */
+        description?: UndComboboxElement['description'];
+        'prop:description'?: UndComboboxElement['description'];
+        /** Error message. Marks the input invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+        error?: UndComboboxElement['error'];
+        'prop:error'?: UndComboboxElement['error'];
         /** Placeholder text of the input. */
         placeholder?: UndComboboxElement['placeholder'];
         'prop:placeholder'?: UndComboboxElement['placeholder'];
@@ -628,9 +634,15 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Size of the control. */
         size?: UndSelectElement['size'];
         'prop:size'?: UndSelectElement['size'];
-        /** Accessible name when there is no `<label>` for the inner select. */
+        /** Visible label text, shown above the select as on `und-text-field`. It is also the accessible name; a `<label for>` on the inner select, `aria-labelledby` or `aria-label` works too. */
         label?: UndSelectElement['label'];
         'prop:label'?: UndSelectElement['label'];
+        /** Help text under the label, announced as the select's description. */
+        description?: UndSelectElement['description'];
+        'prop:description'?: UndSelectElement['description'];
+        /** Error message. Marks the select invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+        error?: UndSelectElement['error'];
+        'prop:error'?: UndSelectElement['error'];
         /** Text shown in the custom trigger while the value is empty. */
         placeholder?: UndSelectElement['placeholder'];
         'prop:placeholder'?: UndSelectElement['placeholder'];
