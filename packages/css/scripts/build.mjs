@@ -29,7 +29,8 @@ function inline(file, seen = new Set()) {
   );
 }
 
-rmSync(dist, { recursive: true, force: true });
+// Retries: on Windows a scanner or watcher can briefly lock a just-written file.
+rmSync(dist, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 mkdirSync(dist, { recursive: true });
 cpSync(src, dist, { recursive: true });
 writeFileSync(join(dist, 'und.css'), inline(join(src, 'index.css')));

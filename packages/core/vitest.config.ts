@@ -27,7 +27,7 @@ export default defineConfig({
           // Three engines x many files: cap concurrent sessions so the
           // Playwright command round trips (ARIA snapshots, key presses) stay
           // fast, and give slow machines room before a test times out.
-          maxWorkers: 4,
+          maxWorkers: 3,
           testTimeout: 30_000,
           browser: {
             enabled: true,
