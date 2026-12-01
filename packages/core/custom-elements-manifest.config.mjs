@@ -22,7 +22,10 @@ function expandTypeAliases() {
     analyzePhase({ ts, node }) {
       if (ts.isTypeAliasDeclaration(node) && ts.isUnionTypeNode(node.type)) {
         // Multi-line unions start with a leading `|` (Prettier style): drop it.
-        const text = node.type.getText().replace(/\s+/g, ' ').replace(/^\|\s*/, '');
+        const text = node.type
+          .getText()
+          .replace(/\s+/g, ' ')
+          .replace(/^\|\s*/, '');
         aliases.set(node.name.getText(), text);
       }
     },
