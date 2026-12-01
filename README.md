@@ -37,7 +37,9 @@ native/*       --  real native implementations (no WebViews), sharing tokens and
 | `@und-ui/angular`    | `packages/angular`    | Generated from CEM (standalone directives)              |
 | `@und-ui/svelte`     | `packages/svelte`     | Generated from CEM (Svelte 5 types)                     |
 | `@und-ui/solid`      | `packages/solid`      | Generated from CEM (Solid JSX types)                    |
-| `@und-ui/tailwind`   | `packages/tailwind`   | Placeholder (Tailwind v4 `@theme` preset)               |
+| `@und-ui/tailwind`   | `packages/tailwind`   | Tailwind v4 preset: token `@theme`, variants, `und-*`   |
+| `@und-ui/fonts`      | `packages/fonts`      | Self-hosted OFL fonts (Inter, Noto Indic, Anek, Geist)  |
+| `@und-ui/email`      | `packages/email`      | Email-safe table button and card (hex, px, inline)      |
 | `@und-ui/test-utils` | `tests/`              | Private shared test utilities                           |
 | Flutter              | `native/flutter`      | Placeholder                                             |
 | SwiftUI              | `native/swift`        | Placeholder                                             |
