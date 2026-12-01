@@ -236,6 +236,12 @@ export const buttonStyles = css`
       }
     }
 
+    @keyframes und-button-pulse {
+      50% {
+        opacity: 0.35;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .button {
         transition: none;
@@ -245,9 +251,9 @@ export const buttonStyles = css`
         transform: none;
       }
 
-      /* The motion tokens already halve the spinner speed; this is the fallback. */
+      /* No rotation: a slow opacity pulse still shows that work is going on. */
       .spinner {
-        animation-duration: var(--und-motion-spinner, 1600ms);
+        animation: und-button-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
       }
     }
 
@@ -264,6 +270,20 @@ export const buttonStyles = css`
 
       .button:focus-visible {
         outline-color: Highlight;
+      }
+
+      /* Solid fill: opt out of the forced-colors text backplate, which paints
+         Canvas behind HighlightText and hides the label. */
+      :host(:not([variant='soft'], [variant='outline'], [variant='ghost'], [variant='link']))
+        .button:not(
+          :disabled,
+          [aria-disabled='true']:not([aria-busy='true']),
+          [aria-pressed='true']
+        ) {
+        forced-color-adjust: none;
+        border-color: ButtonText;
+        background-color: ButtonText;
+        color: ButtonFace;
       }
 
       .button:disabled,
