@@ -1,0 +1,146 @@
+/*
+ * und-* utilities. Every value is a --und-* token, so they follow the active
+ * theme, mode, contrast, density, tempo and reduced-motion settings.
+ */
+
+/* stylelint-disable nesting-selector-no-missing-scoping-root -- Tailwind supplies the & root for @utility */
+
+/* Focus ring: shown on keyboard focus only, never removed. */
+@utility und-focus-ring {
+  &:focus-visible {
+    outline: var(--und-focus-ring-width) solid var(--und-focus-ring-color);
+    outline-offset: var(--und-focus-ring-offset);
+  }
+}
+
+@utility und-focus-ring-inset {
+  &:focus-visible {
+    outline: var(--und-focus-ring-width) solid var(--und-focus-ring-color);
+    outline-offset: calc(var(--und-focus-ring-width) * -1);
+  }
+}
+
+@utility und-focus-ring-within {
+  &:has(:focus-visible) {
+    outline: var(--und-focus-ring-width) solid var(--und-focus-ring-color);
+    outline-offset: var(--und-focus-ring-offset);
+  }
+}
+
+/* Surfaces: a background plus the foreground that meets contrast on it. */
+@utility und-surface-canvas {
+  background-color: var(--und-bg-canvas);
+  color: var(--und-fg-default);
+}
+
+@utility und-surface {
+  background-color: var(--und-bg-surface);
+  color: var(--und-fg-default);
+}
+
+@utility und-surface-subtle {
+  background-color: var(--und-bg-subtle);
+  color: var(--und-fg-default);
+}
+
+@utility und-surface-muted {
+  background-color: var(--und-bg-muted);
+  color: var(--und-fg-default);
+}
+
+@utility und-surface-raised {
+  background-color: var(--und-bg-raised);
+  color: var(--und-fg-default);
+  box-shadow: var(--und-shadow-2);
+}
+
+@utility und-surface-overlay {
+  background-color: var(--und-bg-overlay);
+  color: var(--und-fg-default);
+  box-shadow: var(--und-shadow-4);
+}
+
+@utility und-surface-inverse {
+  background-color: var(--und-bg-inverse);
+  color: var(--und-fg-inverse);
+}
+
+/* Glass materials. The tokens swap them for solid surfaces under reduced transparency. */
+@utility und-material-thin {
+  background-color: var(--und-material-thin-bg);
+  border: var(--und-border-width-hairline) solid var(--und-material-thin-border);
+  backdrop-filter: var(--und-material-thin-filter);
+}
+
+@utility und-material-regular {
+  background-color: var(--und-material-regular-bg);
+  border: var(--und-border-width-hairline) solid var(--und-material-regular-border);
+  backdrop-filter: var(--und-material-regular-filter);
+}
+
+@utility und-material-thick {
+  background-color: var(--und-material-thick-bg);
+  border: var(--und-border-width-hairline) solid var(--und-material-thick-border);
+  backdrop-filter: var(--und-material-thick-filter);
+}
+
+@utility und-material-chrome {
+  background-color: var(--und-material-chrome-bg);
+  border: var(--und-border-width-hairline) solid var(--und-material-chrome-border);
+  backdrop-filter: var(--und-material-chrome-filter);
+}
+
+/*
+ * Springs: a CSS linear() curve plus its settle time, scaled by the theme tempo.
+ * Browsers without linear() get the cubic-bezier fallback from the tokens.
+ */
+@utility und-spring-snappy {
+  transition-timing-function: var(--und-spring-snappy);
+  transition-duration: var(--und-spring-snappy-duration);
+}
+
+@utility und-spring-smooth {
+  transition-timing-function: var(--und-spring-smooth);
+  transition-duration: var(--und-spring-smooth-duration);
+}
+
+@utility und-spring-gentle {
+  transition-timing-function: var(--und-spring-gentle);
+  transition-duration: var(--und-spring-gentle-duration);
+}
+
+@utility und-spring-bouncy {
+  transition-timing-function: var(--und-spring-bouncy);
+  transition-duration: var(--und-spring-bouncy-duration);
+}
+
+@utility und-spring-expressive {
+  transition-timing-function: var(--und-spring-expressive);
+  transition-duration: var(--und-spring-expressive-duration);
+}
+
+@utility und-spring-snap {
+  transition-timing-function: var(--und-spring-snap);
+  transition-duration: var(--und-spring-snap-duration);
+}
+
+/* Press feedback: a small scale-down while active. Reduced motion sets the duration to 0. */
+@utility und-press {
+  transition-property: scale;
+  transition-duration: var(--und-motion-press);
+  transition-timing-function: var(--und-motion-ease-move);
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    scale: var(--und-motion-press-scale);
+  }
+}
+
+@utility und-press-card {
+  transition-property: scale;
+  transition-duration: var(--und-motion-press);
+  transition-timing-function: var(--und-motion-ease-move);
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    scale: var(--und-motion-press-scale-card);
+  }
+}

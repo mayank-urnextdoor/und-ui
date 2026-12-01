@@ -4,7 +4,13 @@
 /** @type {import('stylelint').Config} */
 export default {
   extends: ['stylelint-config-standard'],
-  ignoreFiles: ['**/dist/**', '**/node_modules/**', '**/coverage/**'],
+  // Generated token snapshots are byte-exact build output, checked by the tokens tests.
+  ignoreFiles: [
+    '**/dist/**',
+    '**/node_modules/**',
+    '**/coverage/**',
+    'packages/tokens/test/__snapshots__/**',
+  ],
   rules: {
     // BEM-style .und-block__element--modifier classes.
     'selector-class-pattern': [
