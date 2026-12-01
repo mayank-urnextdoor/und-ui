@@ -37,7 +37,12 @@ jobs:
         with:
           validate-wrappers: true
       - run: ./gradlew --version
-      - run: ./gradlew testDebugUnitTest lint --stacktrace
+      - name: Unit and Compose UI tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+      # Runs even when tests fail, so one CI run reports both.
+      - name: Android lint
+        if: success() || failure()
+        run: ./gradlew lint --stacktrace
       # What JitPack runs, minus the -P overrides: proves the publications build.
       - run: ./gradlew :und-ui-tokens:publishToMavenLocal :und-ui-compose:publishToMavenLocal -x test -x lint
       - if: failure()

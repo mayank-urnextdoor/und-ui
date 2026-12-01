@@ -29,7 +29,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.height
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.undui.compose.components.UndBadge
 import dev.undui.compose.components.UndButton
@@ -39,6 +38,7 @@ import dev.undui.compose.components.UndCard
 import dev.undui.compose.components.UndSwitch
 import dev.undui.compose.components.UndText
 import dev.undui.compose.components.UndTextVariant
+import dev.undui.compose.components.undTextStyle
 import dev.undui.compose.foundation.UndTone
 import dev.undui.compose.theme.UndColorMode
 import dev.undui.compose.theme.UndTheme
@@ -137,22 +137,40 @@ class ComponentsTest {
         }
     }
 
+    /**
+     * Robolectric's default (legacy) graphics stub font metrics, so measured text height does not
+     * follow the font size there. Check the contract the component owns instead: every size is in
+     * sp, so its pixel size follows the density's font scale.
+     */
     @Test
-    fun textGrowsWithFontScale() {
+    fun textSizesFollowFontScale() {
+        val px = mutableMapOf<String, Pair<Float, Float>>()
         rule.setContent {
             UndTheme {
-                Column {
-                    UndText("Regular")
-                    val density = LocalDensity.current
-                    CompositionLocalProvider(LocalDensity provides Density(density.density, 2f)) {
-                        UndText("Doubled")
+                val theme = UndTheme.current
+                val style = undTextStyle(theme, UndTextVariant.BodyMd)
+                with(LocalDensity.current) {
+                    px["regular"] = style.fontSize.toPx() to style.lineHeight.toPx()
+                }
+                val density = LocalDensity.current
+                CompositionLocalProvider(LocalDensity provides Density(density.density, 2f)) {
+                    with(LocalDensity.current) {
+                        px["doubled"] = style.fontSize.toPx() to style.lineHeight.toPx()
                     }
+                    UndText("Doubled")
                 }
             }
         }
-        val regular = rule.onNodeWithText("Regular").getUnclippedBoundsInRoot()
-        val doubled = rule.onNodeWithText("Doubled").getUnclippedBoundsInRoot()
-        assertTrue(doubled.height.value >= regular.height.value * 1.9f)
+        rule.waitForIdle()
+        for (variant in UndTextVariant.entries) {
+            assertTrue("$variant size", variant.style.fontSize.isSp)
+            assertTrue("$variant line height", variant.style.lineHeight.isSp)
+        }
+        val (regularSize, regularLine) = px.getValue("regular")
+        val (doubledSize, doubledLine) = px.getValue("doubled")
+        assertEquals(regularSize * 2f, doubledSize, 0.5f)
+        assertEquals(regularLine * 2f, doubledLine, 0.5f)
+        rule.onNodeWithText("Doubled").assertExists()
     }
 
     @Test
