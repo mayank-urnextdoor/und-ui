@@ -29,6 +29,19 @@ ID references (`for`, `aria-labelledby`, `aria-describedby`, `aria-controls`, `a
 - Depending on `referenceTarget`: Chrome-only in 2026.
 - Hidden native input proxies: only as a fallback for engine-specific label bugs.
 
+## Note (2026-12-02): roles and ARIA states are host attributes
+
+The decision above says composite parents set roles and states through `ElementInternals` (`internals.role`, `ariaSelected`). The implementation sets them as **attributes on the host element** instead, for example `role="tab"` with `aria-selected` on `und-tab`, `role` with `aria-checked` and `aria-expanded` on `und-menu-item`, and `role="radiogroup"` with `aria-required` on `und-radio-group`.
+
+The reason is test tooling. axe-core and Playwright's accessibility snapshots cannot see a role or state that exists only in `ElementInternals`. With internals-only semantics, axe checks the wrong roles and the cross-root suite cannot assert them. Host attributes are read the same way by every engine, by assistive technology and by test tooling.
+
+Consequences:
+
+- Some components set a default role only when the author has not set one (`defaultRole()` in `packages/core/src/internal/overlay.ts`). Others, such as `und-tab`, always set it. ARIA state attributes belong to the component and are overwritten on update.
+- The attributes show up in the DOM and in server-rendered HTML. That is accepted.
+- `ElementInternals` is still used for form values and validity where there is no native inner control (custom select, combobox), for form submit and reset from `und-button`, and for custom states (`:state(...)`).
+- The rest of this ADR stands. Moving roles back into `ElementInternals` once test tooling can read them would be a new decision with its own ADR.
+
 ## References
 
 - Component and quality research: shadow DOM accessibility pitfalls and the UND UI architecture decision; web platform primitives.
