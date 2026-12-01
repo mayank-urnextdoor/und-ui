@@ -11,7 +11,9 @@ export const comboboxStyles = [
   css`
     @layer und.components {
       :host {
-        display: inline-block;
+        display: inline-flex;
+        flex-direction: column;
+        gap: var(--und-field-gap, 0.375rem);
         max-inline-size: 100%;
         vertical-align: middle;
       }
