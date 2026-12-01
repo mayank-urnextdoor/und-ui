@@ -22,6 +22,7 @@ export type LinkUnderline = 'always' | 'hover';
  * @csspart base - The native `<a>` element.
  * @csspart external-icon - The icon shown when the link opens a new tab.
  *
+ * @cssprop [--und-link-underline-offset-indic] - Underline offset for Indic scripts (hi, mr, bn, ta and others).
  * @cssprop [--und-link-color] - Text color.
  * @cssprop [--und-link-color-visited] - Visited color (inline variant).
  */
@@ -63,6 +64,27 @@ export class UndLink extends UndElement {
         text-underline-offset: 0.2em;
         border-radius: var(--und-radius-xs, 2px);
         cursor: pointer;
+      }
+
+      /* Indic scripts hang vowel signs and nukta below the baseline: lower the line. */
+      .link:is(
+        :lang(hi),
+        :lang(mr),
+        :lang(ne),
+        :lang(bn),
+        :lang(gu),
+        :lang(pa),
+        :lang(ta),
+        :lang(te),
+        :lang(kn),
+        :lang(ml),
+        :lang(or),
+        :lang(as),
+        :lang(sa),
+        :lang(kok)
+      ) {
+        text-decoration-skip-ink: auto;
+        text-underline-offset: var(--und-link-underline-offset-indic, 0.35em);
       }
 
       .link:visited {
