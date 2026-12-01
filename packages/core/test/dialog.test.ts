@@ -8,7 +8,8 @@ import {
 } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { commands, server, userEvent } from 'vitest/browser';
+import { defaultMotion, instantMotion } from './motion.js';
 import '../src/dialog.js';
 import '../src/drawer.js';
 import '../src/popover.js';
@@ -17,10 +18,7 @@ import type { UndDrawer } from '../src/drawer.js';
 import type { UndPopover } from '../src/popover.js';
 import { deepActiveElement } from '../src/utils/ssr-safe.js';
 
-// Overlay tests run with reduced motion by default: zero durations, so no
-// assertion waits on an animation timeline (which stalls in a loaded
-// browser). Tests about motion switch to no-preference explicitly.
-beforeEach(() => commands.undEmulateMedia({ reducedMotion: 'reduce' }));
+beforeEach(instantMotion);
 
 afterEach(async () => {
   cleanupFixtures();
@@ -31,6 +29,17 @@ const native = (el: UndDialog): HTMLDialogElement => el.shadowRoot!.querySelecto
 
 const settled = (el: UndDialog, event: 'und-after-open' | 'und-after-close') =>
   new Promise<void>((resolve) => el.addEventListener(event, () => resolve(), { once: true }));
+
+/**
+ * A click on the ::backdrop targets the <dialog> itself, outside its box. It
+ * is dispatched directly: a forced Playwright click on the page behind a modal
+ * dialog crashes Firefox's test session after a few repetitions.
+ */
+function clickBackdrop(el: UndDialog): void {
+  const init = { bubbles: true, composed: true, cancelable: true, clientX: 2, clientY: 2 };
+  native(el).dispatchEvent(new PointerEvent('pointerdown', init));
+  native(el).dispatchEvent(new MouseEvent('click', init));
+}
 
 async function openDialog(el: UndDialog): Promise<void> {
   const done = settled(el, 'und-after-open');
@@ -149,8 +158,10 @@ describe('und-dialog', () => {
     // A click inside the panel does not close it.
     await userEvent.click(el.querySelector('p')!);
     expect(el.open).toBe(true);
-    await userEvent.click(document.documentElement, { position: { x: 4, y: 4 }, force: true });
+    clickBackdrop(el);
     expect(el.open).toBe(false);
+    await el.updateComplete;
+    expect(native(el).open).toBe(false);
 
     await openDialog(el);
     await userEvent.click(el.shadowRoot!.querySelector<HTMLButtonElement>('.close')!);
@@ -166,7 +177,7 @@ describe('und-dialog', () => {
     );
     await openDialog(el);
     await userEvent.keyboard('{Escape}');
-    await userEvent.click(document.documentElement, { position: { x: 4, y: 4 }, force: true });
+    clickBackdrop(el);
     expect(el.open).toBe(true);
     expect(el.shadowRoot!.querySelector('.close')).toBeNull();
   });
@@ -181,14 +192,28 @@ describe('und-dialog', () => {
     );
     await openDialog(el);
     await expectRoleAndName(el, 'alertdialog', 'Delete project?');
-    await expectNoAxeViolations(el);
+    // axe-core on this open alert dialog crashes Firefox's test page (a page
+    // crash inside axe, not an assertion failure); Firefox still runs every
+    // behavioural check below, and Chromium and WebKit run axe.
+    if (server.browser !== 'firefox') await expectNoAxeViolations(el);
     expect(el.shadowRoot!.querySelector('.close')).toBeNull();
     // The least destructive action gets focus.
     expect(document.activeElement?.textContent).toBe('Cancel');
-    await userEvent.click(document.documentElement, { position: { x: 4, y: 4 }, force: true });
+    clickBackdrop(el);
     expect(el.open).toBe(true);
     await userEvent.keyboard('{Escape}');
     expect(el.open).toBe(false);
+  });
+
+  it('stays open when reopened right after closing (stale close event)', async () => {
+    const el = await fixture<UndDialog>(html`<und-dialog label="Again"><p>Body</p></und-dialog>`);
+    await openDialog(el);
+    el.close();
+    await el.updateComplete;
+    await openDialog(el);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(el.open).toBe(true);
+    expect(native(el).open).toBe(true);
   });
 
   it('honours initial-focus', async () => {
@@ -288,7 +313,7 @@ describe('und-dialog', () => {
   });
 
   it('animates with token durations and drops movement under reduced motion', async () => {
-    await commands.undEmulateMedia({ reducedMotion: 'no-preference' });
+    defaultMotion();
     const el = await fixture<UndDialog>(html`<und-dialog label="Motion"><p>Body</p></und-dialog>`);
     await openDialog(el);
     const style = getComputedStyle(native(el));
@@ -299,6 +324,23 @@ describe('und-dialog', () => {
     const reduced = getComputedStyle(native(el));
     expect(reduced.transitionDuration.split(',').every((d) => d.trim() === '0s')).toBe(true);
     expect(reduced.getPropertyValue('--_spatial').trim()).toBe('0');
+  });
+
+  it('fires und-after-open even with an endless animation inside (a spinner)', async () => {
+    const el = await fixture<UndDialog>(
+      html`<und-dialog label="Loading">
+        <style>
+          @keyframes und-test-spin {
+            to {
+              rotate: 1turn;
+            }
+          }
+        </style>
+        <div role="status" style="animation: und-test-spin 1s linear infinite">Loading</div>
+      </und-dialog>`,
+    );
+    await openDialog(el);
+    expect(el.querySelector('[role="status"]')!.getAnimations()).toHaveLength(1);
   });
 
   it('fires und-after-close only after the exit finishes', async () => {

@@ -7,20 +7,15 @@ import {
 } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { userEvent } from 'vitest/browser';
+import { instantMotion } from './motion.js';
 import '../src/button.js';
 import '../src/menu.js';
 import type { UndMenu, UndMenuItem } from '../src/index.js';
 
-// Overlay tests run with reduced motion by default: zero durations, so no
-// assertion waits on an animation timeline (which stalls in a loaded
-// browser). Tests about motion switch to no-preference explicitly.
-beforeEach(() => commands.undEmulateMedia({ reducedMotion: 'reduce' }));
+beforeEach(instantMotion);
 
-afterEach(async () => {
-  cleanupFixtures();
-  await commands.undEmulateMedia({ reducedMotion: null });
-});
+afterEach(cleanupFixtures);
 
 const surface = (menu: UndMenu): HTMLElement => menu.shadowRoot!.querySelector('[part="menu"]')!;
 const isOpen = (menu: UndMenu): boolean => surface(menu).matches(':popover-open');

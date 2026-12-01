@@ -2,13 +2,11 @@ import { cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-ut
 import { html } from 'lit';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
+import { instantMotion } from './motion.js';
 import { destroyLiveRegions } from '../src/controllers/live-announcer.js';
 import { toast, type UndToast, type UndToaster } from '../src/toast.js';
 
-// Overlay tests run with reduced motion by default: zero durations, so no
-// assertion waits on an animation timeline (which stalls in a loaded
-// browser). Tests about motion switch to no-preference explicitly.
-beforeEach(() => commands.undEmulateMedia({ reducedMotion: 'reduce' }));
+beforeEach(instantMotion);
 
 afterEach(async () => {
   cleanupFixtures();

@@ -8,14 +8,12 @@ import {
 import { html } from 'lit';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
+import { defaultMotion, instantMotion } from './motion.js';
 import '../src/button.js';
 import '../src/popover.js';
 import type { UndPopover } from '../src/popover.js';
 
-// Overlay tests run with reduced motion by default: zero durations, so no
-// assertion waits on an animation timeline (which stalls in a loaded
-// browser). Tests about motion switch to no-preference explicitly.
-beforeEach(() => commands.undEmulateMedia({ reducedMotion: 'reduce' }));
+beforeEach(instantMotion);
 
 afterEach(async () => {
   cleanupFixtures();
@@ -206,7 +204,7 @@ describe('und-popover', () => {
   });
 
   it('uses token durations and removes scaling under reduced motion', async () => {
-    await commands.undEmulateMedia({ reducedMotion: 'no-preference' });
+    defaultMotion();
     const wrapper = await fixture<HTMLDivElement>(
       html`<div>
         <button type="button" popovertarget="pop">Open</button>
