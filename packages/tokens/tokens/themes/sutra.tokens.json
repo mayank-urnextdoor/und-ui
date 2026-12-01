@@ -1,0 +1,131 @@
+{
+  "$description": "Sutra: Precise, monochrome, enterprise: admin, dashboards, developer tools.",
+  "$extensions": {
+    "com.urnextdoor.und": {
+      "theme": {
+        "name": "sutra",
+        "label": "Sutra",
+        "modes": ["light", "dark"],
+        "radiusFactor": 0.5,
+        "tempo": 0.85,
+        "character": "crisp",
+        "density": "compact",
+        "glass": "off"
+      },
+      "defaultDensity": "compact"
+    }
+  },
+  "scale": {
+    "$type": "color",
+    "accent": {
+      "$description": "Theme accent scale. Semantic tokens read these, never hue names.",
+      "1": { "$value": "{color.gray.1}" },
+      "2": { "$value": "{color.gray.2}" },
+      "3": { "$value": "{color.gray.3}" },
+      "4": { "$value": "{color.gray.4}" },
+      "5": { "$value": "{color.gray.5}" },
+      "6": { "$value": "{color.gray.6}" },
+      "7": { "$value": "{color.gray.7}" },
+      "8": { "$value": "{color.gray.8}" },
+      "9": { "$value": "{color.gray.9}" },
+      "10": { "$value": "{color.gray.10}" },
+      "11": { "$value": "{color.gray.11}" },
+      "12": { "$value": "{color.gray.12}" },
+      "a1": { "$value": "{color.gray.a1}" },
+      "a2": { "$value": "{color.gray.a2}" },
+      "a3": { "$value": "{color.gray.a3}" },
+      "a4": { "$value": "{color.gray.a4}" },
+      "a5": { "$value": "{color.gray.a5}" },
+      "a6": { "$value": "{color.gray.a6}" },
+      "a7": { "$value": "{color.gray.a7}" },
+      "a8": { "$value": "{color.gray.a8}" },
+      "a9": { "$value": "{color.gray.a9}" },
+      "a10": { "$value": "{color.gray.a10}" },
+      "a11": { "$value": "{color.gray.a11}" },
+      "a12": { "$value": "{color.gray.a12}" },
+      "contrast": { "$value": "{color.gray.contrast}" }
+    },
+    "neutral": {
+      "$description": "Theme neutral scale.",
+      "1": { "$value": "{color.gray.1}" },
+      "2": { "$value": "{color.gray.2}" },
+      "3": { "$value": "{color.gray.3}" },
+      "4": { "$value": "{color.gray.4}" },
+      "5": { "$value": "{color.gray.5}" },
+      "6": { "$value": "{color.gray.6}" },
+      "7": { "$value": "{color.gray.7}" },
+      "8": { "$value": "{color.gray.8}" },
+      "9": { "$value": "{color.gray.9}" },
+      "10": { "$value": "{color.gray.10}" },
+      "11": { "$value": "{color.gray.11}" },
+      "12": { "$value": "{color.gray.12}" },
+      "a1": { "$value": "{color.gray.a1}" },
+      "a2": { "$value": "{color.gray.a2}" },
+      "a3": { "$value": "{color.gray.a3}" },
+      "a4": { "$value": "{color.gray.a4}" },
+      "a5": { "$value": "{color.gray.a5}" },
+      "a6": { "$value": "{color.gray.a6}" },
+      "a7": { "$value": "{color.gray.a7}" },
+      "a8": { "$value": "{color.gray.a8}" },
+      "a9": { "$value": "{color.gray.a9}" },
+      "a10": { "$value": "{color.gray.a10}" },
+      "a11": { "$value": "{color.gray.a11}" },
+      "a12": { "$value": "{color.gray.a12}" }
+    },
+    "accent-text": {
+      "$description": "Scale for accent text and links (Sutra uses blue).",
+      "11": { "$value": "{color.blue.11}" },
+      "12": { "$value": "{color.blue.12}" }
+    }
+  },
+  "radius": { "factor": { "$type": "number", "$value": 0.5 } },
+  "motion": {
+    "tempo": { "$type": "number", "$value": 0.85 },
+    "ease": {
+      "$type": "cubicBezier",
+      "enter": { "$value": "{ease.move}" },
+      "move": { "$value": "{ease.move}" }
+    }
+  },
+  "typeface": {
+    "$type": "fontFamily",
+    "body": { "$value": "{font.geist}" },
+    "heading": { "$value": "{font.geist}" },
+    "display": { "$value": "{font.geist}" },
+    "code": { "$value": "{font.mono}" }
+  },
+  "focus": { "ring": { "$type": "color", "$value": "{scale.neutral.12}" } },
+  "accent": {
+    "solid": { "$type": "color", "$value": "{scale.neutral.12}" },
+    "solid-hover": { "$type": "color", "$value": "{scale.neutral.11}" }
+  },
+  "fg": { "on-accent": { "$type": "color", "$value": "{scale.neutral.1}" } },
+  "color": { "accent": { "$type": "color", "$value": "{scale.neutral.12}" } },
+  "material": {
+    "thin": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "regular": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "thick": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "chrome": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 },
+      "highlight": { "$type": "color", "$value": "{color.transparent}" }
+    }
+  }
+}

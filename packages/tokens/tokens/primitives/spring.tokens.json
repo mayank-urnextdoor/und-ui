@@ -1,0 +1,138 @@
+{
+  "spring": {
+    "$type": "transition",
+    "$description": "Spring presets (report 4.4). Springs are not a DTCG type: the $value is a transition whose duration is the settle time (+-0.1%) and whose timing function is the cubic-bezier fallback. The physical parameters and a CSS linear() approximation live in $extensions.",
+    "snap": {
+      "$value": {
+        "duration": { "value": 368, "unit": "ms" },
+        "delay": { "value": 0, "unit": "ms" },
+        "timingFunction": [0.2, 0, 0, 1]
+      },
+      "$description": "Press-down, toggles, checkbox tick",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "kind": "spring",
+          "response": 0.25,
+          "dampingRatio": 1,
+          "mass": 1,
+          "stiffness": 631.7,
+          "damping": 50.27,
+          "bounce": 0,
+          "overshoot": 0,
+          "settleMs": 368,
+          "linear": "linear(0, 0.024, 0.082, 0.159, 0.245, 0.332, 0.415, 0.494, 0.565, 0.628, 0.685, 0.734, 0.776, 0.812, 0.843, 0.87, 0.892, 0.91, 0.926, 0.939, 0.95, 0.959, 0.966, 0.972, 0.977, 0.981, 0.985, 0.988, 0.99, 0.992, 0.993, 0.995, 0.996, 0.996, 0.997, 0.998, 0.998, 0.998, 0.999, 1)"
+        }
+      }
+    },
+    "smooth": {
+      "$value": {
+        "duration": { "value": 588, "unit": "ms" },
+        "delay": { "value": 0, "unit": "ms" },
+        "timingFunction": [0.2, 0, 0, 1]
+      },
+      "$description": "Default. Layout moves, accordions, popover position",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "kind": "spring",
+          "response": 0.4,
+          "dampingRatio": 1,
+          "mass": 1,
+          "stiffness": 246.7,
+          "damping": 31.42,
+          "bounce": 0,
+          "overshoot": 0,
+          "settleMs": 588,
+          "linear": "linear(0, 0.024, 0.082, 0.159, 0.245, 0.332, 0.415, 0.494, 0.565, 0.628, 0.685, 0.734, 0.776, 0.812, 0.843, 0.87, 0.892, 0.91, 0.926, 0.939, 0.95, 0.959, 0.966, 0.972, 0.977, 0.981, 0.985, 0.988, 0.99, 0.992, 0.993, 0.995, 0.996, 0.996, 0.997, 0.998, 0.998, 0.998, 0.999, 1)"
+        }
+      }
+    },
+    "snappy": {
+      "$value": {
+        "duration": { "value": 488, "unit": "ms" },
+        "delay": { "value": 0, "unit": "ms" },
+        "timingFunction": [0.2, 0, 0, 1.04]
+      },
+      "$description": "Press-release, segmented control thumb, tab indicator",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "kind": "spring",
+          "response": 0.35,
+          "dampingRatio": 0.85,
+          "mass": 1,
+          "stiffness": 322.3,
+          "damping": 30.52,
+          "bounce": 0.15,
+          "overshoot": 0.0063,
+          "settleMs": 488,
+          "linear": "linear(0, 0.022, 0.078, 0.155, 0.243, 0.334, 0.424, 0.51, 0.589, 0.66, 0.723, 0.777, 0.823, 0.863, 0.895, 0.921, 0.943, 0.96, 0.973, 0.983, 0.991, 0.996, 1, 1.003, 1.005, 1.006, 1.006, 1.006, 1.006, 1.006, 1.005, 1.005, 1.004, 1.003, 1.003, 1.002, 1.002, 1.002, 1.001, 1)"
+        }
+      }
+    },
+    "gentle": {
+      "$value": {
+        "duration": { "value": 882, "unit": "ms" },
+        "delay": { "value": 0, "unit": "ms" },
+        "timingFunction": [0.2, 0, 0, 1]
+      },
+      "$description": "Sheets and drawers settling, large surfaces",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "kind": "spring",
+          "response": 0.6,
+          "dampingRatio": 1,
+          "mass": 1,
+          "stiffness": 109.7,
+          "damping": 20.94,
+          "bounce": 0,
+          "overshoot": 0,
+          "settleMs": 882,
+          "linear": "linear(0, 0.024, 0.082, 0.159, 0.245, 0.332, 0.415, 0.494, 0.565, 0.628, 0.685, 0.734, 0.776, 0.812, 0.843, 0.87, 0.892, 0.91, 0.926, 0.939, 0.95, 0.959, 0.966, 0.972, 0.977, 0.981, 0.985, 0.988, 0.99, 0.992, 0.993, 0.995, 0.996, 0.996, 0.997, 0.998, 0.998, 0.998, 0.999, 1)"
+        }
+      }
+    },
+    "bouncy": {
+      "$value": {
+        "duration": { "value": 819, "unit": "ms" },
+        "delay": { "value": 0, "unit": "ms" },
+        "timingFunction": [0.2, 0, 0, 1.28]
+      },
+      "$description": "Expressive character: like, reaction, FAB morph",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "kind": "spring",
+          "response": 0.5,
+          "dampingRatio": 0.7,
+          "mass": 1,
+          "stiffness": 157.9,
+          "damping": 17.59,
+          "bounce": 0.3,
+          "overshoot": 0.046,
+          "settleMs": 819,
+          "linear": "linear(0, 0.031, 0.108, 0.213, 0.331, 0.452, 0.567, 0.671, 0.762, 0.839, 0.902, 0.95, 0.987, 1.013, 1.03, 1.041, 1.045, 1.046, 1.044, 1.04, 1.034, 1.029, 1.023, 1.018, 1.014, 1.01, 1.006, 1.004, 1.002, 1, 0.999, 0.998, 0.998, 0.998, 0.998, 0.998, 0.998, 0.998, 0.999, 1)"
+        }
+      }
+    },
+    "expressive": {
+      "$value": {
+        "duration": { "value": 890, "unit": "ms" },
+        "delay": { "value": 0, "unit": "ms" },
+        "timingFunction": [0.2, 0, 0, 1.57]
+      },
+      "$description": "Celebrations only (never core navigation)",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "kind": "spring",
+          "response": 0.55,
+          "dampingRatio": 0.6,
+          "mass": 1,
+          "stiffness": 130.5,
+          "damping": 13.71,
+          "bounce": 0.4,
+          "overshoot": 0.0948,
+          "settleMs": 890,
+          "linear": "linear(0, 0.031, 0.109, 0.218, 0.344, 0.473, 0.599, 0.714, 0.814, 0.899, 0.966, 1.018, 1.054, 1.078, 1.091, 1.095, 1.092, 1.085, 1.075, 1.063, 1.051, 1.039, 1.028, 1.018, 1.01, 1.004, 0.999, 0.995, 0.993, 0.991, 0.991, 0.991, 0.992, 0.993, 0.994, 0.995, 0.996, 0.997, 0.998, 1)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$description": "Compact density: data tables, admin. Controls drop one size step, padding x0.75, body 14px, labels 13px.",
+  "control": {
+    "height": {
+      "$type": "dimension",
+      "xs": { "$value": "{size.control-compact.xs}" },
+      "sm": { "$value": "{size.control-compact.sm}" },
+      "md": { "$value": "{size.control-compact.md}" },
+      "lg": { "$value": "{size.control-compact.lg}" },
+      "xl": { "$value": "{size.control-compact.xl}" }
+    },
+    "padding-x": { "$type": "dimension", "$value": { "value": 9, "unit": "px" } },
+    "gap": { "$type": "dimension", "$value": "{space.1_5}" }
+  },
+  "density": {
+    "scale": {
+      "$type": "number",
+      "$value": 0.75,
+      "$description": "Padding multiplier for the active density."
+    }
+  },
+  "target": {
+    "min": {
+      "$type": "dimension",
+      "$value": "{size.target.fine}",
+      "$description": "Minimum hit area for the active density."
+    }
+  },
+  "text": {
+    "body-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.body}",
+        "fontSize": { "value": 0.875, "unit": "rem" },
+        "fontWeight": "{font-weight.regular}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": 1.5
+      },
+      "$description": "Default body text.",
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "letterSpacingEm": 0,
+          "lineHeightIndic": 1.75,
+          "ios": { "textStyle": "body", "size": 17, "weight": "regular" },
+          "android": { "textStyle": "bodyLarge", "size": 16, "lineHeight": 24 }
+        }
+      }
+    },
+    "label-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.body}",
+        "fontSize": { "value": 0.8125, "unit": "rem" },
+        "fontWeight": "{font-weight.medium}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": 1.25
+      },
+      "$extensions": {
+        "com.urnextdoor.und": {
+          "letterSpacingEm": 0,
+          "lineHeightIndic": 1.5,
+          "ios": { "textStyle": "subheadline", "size": 15, "weight": "medium" },
+          "android": { "textStyle": "labelLarge", "size": 14, "lineHeight": 20 }
+        }
+      }
+    }
+  }
+}

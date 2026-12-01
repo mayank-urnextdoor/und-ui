@@ -7,3 +7,8 @@ packages/core/custom-elements.json
 packages/*/src/generated
 CHANGELOG.md
 .changeset/*.md
+# @und-ui/tokens: DTCG sources are written by the generator's formatter
+# (src/dtcg/format-json.ts, drift-checked by `pnpm generate --check`), and the
+# output snapshots must stay byte-identical to the build.
+packages/tokens/tokens
+packages/tokens/test/__snapshots__

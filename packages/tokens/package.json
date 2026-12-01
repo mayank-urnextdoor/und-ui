@@ -1,17 +1,78 @@
 {
   "name": "@und-ui/tokens",
-  "version": "0.0.0",
-  "private": true,
-  "description": "UND UI design tokens (DTCG 2025.10 JSON, built with Style Dictionary v5). Placeholder: tokens land after the design-language work.",
+  "version": "0.1.0",
+  "description": "UND UI design tokens: DTCG 2025.10 source, OKLCH palette and spring generators, and generated CSS, SCSS, JS/TS, JSON, Tailwind v4, Swift, Kotlin (Compose), Dart (Flutter), React Native and Android outputs.",
   "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/js/index.d.ts",
+      "default": "./dist/js/index.js"
+    },
+    "./css": "./dist/css/tokens.css",
+    "./css/*": "./dist/css/*",
+    "./scss/*": "./dist/scss/*",
+    "./json/*": "./dist/json/*",
+    "./tailwind": "./dist/tailwind/und.css",
+    "./tailwind/*": "./dist/tailwind/*",
+    "./react-native": {
+      "types": "./dist/react-native/index.d.ts",
+      "default": "./dist/react-native/index.js"
+    },
+    "./generator": {
+      "types": "./dist/lib/index.d.ts",
+      "default": "./dist/lib/index.js"
+    },
+    "./tokens/*": "./tokens/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "generate": "tsx scripts/generate-source.ts",
+    "build": "tsx scripts/build.ts",
+    "test": "vitest run",
+    "test:update": "vitest run -u",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "contrast": "tsx scripts/contrast-report.ts",
+    "check": "pnpm generate --check && pnpm build && pnpm typecheck && pnpm test && pnpm contrast",
+    "verify:native": "tsx scripts/verify-native.ts"
+  },
+  "keywords": [
+    "design-tokens",
+    "dtcg",
+    "oklch",
+    "style-dictionary",
+    "und-ui"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
     "directory": "packages/tokens"
   },
-  "files": [
-    "src",
-    "dist"
-  ]
+  "devDependencies": {
+    "@types/culori": "^4.0.1",
+    "@types/node": "^22.20.7",
+    "postcss": "^8.5.34",
+    "sass": "^1.108.2",
+    "style-dictionary": "^5.8.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^4.1.12"
+  },
+  "dependencies": {
+    "culori": "^4.0.2"
+  }
 }

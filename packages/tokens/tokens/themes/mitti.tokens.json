@@ -1,0 +1,123 @@
+{
+  "$description": "Mitti: Editorial, tactile, handmade: long reads, local stories, marketplace.",
+  "$extensions": {
+    "com.urnextdoor.und": {
+      "theme": {
+        "name": "mitti",
+        "label": "Mitti",
+        "modes": ["light", "dark"],
+        "radiusFactor": 1.5,
+        "tempo": 1.15,
+        "character": "standard",
+        "density": "comfortable",
+        "glass": "off"
+      }
+    }
+  },
+  "scale": {
+    "$type": "color",
+    "accent": {
+      "$description": "Theme accent scale. Semantic tokens read these, never hue names.",
+      "1": { "$value": "{color.terracotta.1}" },
+      "2": { "$value": "{color.terracotta.2}" },
+      "3": { "$value": "{color.terracotta.3}" },
+      "4": { "$value": "{color.terracotta.4}" },
+      "5": { "$value": "{color.terracotta.5}" },
+      "6": { "$value": "{color.terracotta.6}" },
+      "7": { "$value": "{color.terracotta.7}" },
+      "8": { "$value": "{color.terracotta.8}" },
+      "9": { "$value": "{color.terracotta.9}" },
+      "10": { "$value": "{color.terracotta.10}" },
+      "11": { "$value": "{color.terracotta.11}" },
+      "12": { "$value": "{color.terracotta.12}" },
+      "a1": { "$value": "{color.terracotta.a1}" },
+      "a2": { "$value": "{color.terracotta.a2}" },
+      "a3": { "$value": "{color.terracotta.a3}" },
+      "a4": { "$value": "{color.terracotta.a4}" },
+      "a5": { "$value": "{color.terracotta.a5}" },
+      "a6": { "$value": "{color.terracotta.a6}" },
+      "a7": { "$value": "{color.terracotta.a7}" },
+      "a8": { "$value": "{color.terracotta.a8}" },
+      "a9": { "$value": "{color.terracotta.a9}" },
+      "a10": { "$value": "{color.terracotta.a10}" },
+      "a11": { "$value": "{color.terracotta.a11}" },
+      "a12": { "$value": "{color.terracotta.a12}" },
+      "contrast": { "$value": "{color.terracotta.contrast}" }
+    },
+    "neutral": {
+      "$description": "Theme neutral scale.",
+      "1": { "$value": "{color.sand.1}" },
+      "2": { "$value": "{color.sand.2}" },
+      "3": { "$value": "{color.sand.3}" },
+      "4": { "$value": "{color.sand.4}" },
+      "5": { "$value": "{color.sand.5}" },
+      "6": { "$value": "{color.sand.6}" },
+      "7": { "$value": "{color.sand.7}" },
+      "8": { "$value": "{color.sand.8}" },
+      "9": { "$value": "{color.sand.9}" },
+      "10": { "$value": "{color.sand.10}" },
+      "11": { "$value": "{color.sand.11}" },
+      "12": { "$value": "{color.sand.12}" },
+      "a1": { "$value": "{color.sand.a1}" },
+      "a2": { "$value": "{color.sand.a2}" },
+      "a3": { "$value": "{color.sand.a3}" },
+      "a4": { "$value": "{color.sand.a4}" },
+      "a5": { "$value": "{color.sand.a5}" },
+      "a6": { "$value": "{color.sand.a6}" },
+      "a7": { "$value": "{color.sand.a7}" },
+      "a8": { "$value": "{color.sand.a8}" },
+      "a9": { "$value": "{color.sand.a9}" },
+      "a10": { "$value": "{color.sand.a10}" },
+      "a11": { "$value": "{color.sand.a11}" },
+      "a12": { "$value": "{color.sand.a12}" }
+    },
+    "accent-text": {
+      "$description": "Scale for accent text and links (Sutra uses blue).",
+      "11": { "$value": "{color.terracotta.11}" },
+      "12": { "$value": "{color.terracotta.12}" }
+    }
+  },
+  "radius": { "factor": { "$type": "number", "$value": 1.5 } },
+  "motion": {
+    "tempo": { "$type": "number", "$value": 1.15 },
+    "ease": {
+      "$type": "cubicBezier",
+      "enter": { "$value": "{ease.enter}" },
+      "move": { "$value": "{ease.move}" }
+    }
+  },
+  "typeface": {
+    "$type": "fontFamily",
+    "body": { "$value": "{font.sans}" },
+    "heading": { "$value": "{font.serif}" },
+    "display": { "$value": "{font.serif}" },
+    "code": { "$value": "{font.mono}" }
+  },
+  "material": {
+    "thin": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "regular": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "thick": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "chrome": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 },
+      "highlight": { "$type": "color", "$value": "{color.transparent}" }
+    }
+  }
+}

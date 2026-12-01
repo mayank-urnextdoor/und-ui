@@ -1,0 +1,90 @@
+{
+  "font": {
+    "$type": "fontFamily",
+    "$description": "Font stacks (report 2.2). Fonts ship separately in @und-ui/fonts (OFL).",
+    "sans": {
+      "$value": [
+        "Inter",
+        "Noto Sans Devanagari",
+        "Noto Sans",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Nirmala UI",
+        "Kohinoor Devanagari",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "UI face. Inter variable with opsz; Noto per Indic script."
+    },
+    "display": {
+      "$value": [
+        "Inter",
+        "Noto Sans Devanagari",
+        "Noto Sans",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Nirmala UI",
+        "Kohinoor Devanagari",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Inter Display via the opsz axis."
+    },
+    "mono": {
+      "$value": ["Geist Mono", "ui-monospace", "SF Mono", "Cascadia Code", "Menlo", "Consolas", "monospace"]
+    },
+    "serif": {
+      "$value": ["Noto Serif", "Noto Serif Devanagari", "Georgia", "Nirmala UI", "serif"],
+      "$description": "Mitti headings."
+    },
+    "anek": {
+      "$value": [
+        "Anek Latin",
+        "Anek Devanagari",
+        "Inter",
+        "Noto Sans Devanagari",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Nirmala UI",
+        "Kohinoor Devanagari",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Kesar headings (display)."
+    },
+    "geist": {
+      "$value": [
+        "Geist",
+        "Noto Sans Devanagari",
+        "Noto Sans",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Nirmala UI",
+        "Kohinoor Devanagari",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Sutra UI face."
+    }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "regular": { "$value": 400 },
+    "medium": { "$value": 500 },
+    "semibold": { "$value": 600 },
+    "display": { "$value": 650, "$description": "Display sizes (variable font)." },
+    "bold": { "$value": 700 }
+  }
+}

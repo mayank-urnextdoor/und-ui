@@ -1,0 +1,129 @@
+{
+  "bg": {
+    "$type": "color",
+    "canvas": { "$value": "{scale.neutral.1}", "$description": "App or page background." },
+    "subtle": { "$value": "{scale.neutral.2}", "$description": "Sidebars, code blocks, table stripes." },
+    "muted": { "$value": "{scale.neutral.3}", "$description": "Neutral component fill (rest)." },
+    "muted-hover": { "$value": "{scale.neutral.4}" },
+    "muted-active": { "$value": "{scale.neutral.5}", "$description": "Pressed or selected." },
+    "inverse": { "$value": "{scale.neutral.12}", "$description": "Tooltips, inverse toasts." }
+  },
+  "fg": {
+    "$type": "color",
+    "default": { "$value": "{scale.neutral.12}", "$description": "Body text, primary icons." },
+    "muted": { "$value": "{scale.neutral.11}", "$description": "Secondary text." },
+    "subtle": {
+      "$value": "{scale.neutral.10}",
+      "$description": "Placeholder or meta text only: large text or non-essential (3:1)."
+    },
+    "on-accent": {
+      "$value": "{scale.accent.contrast}",
+      "$description": "Text on accent.solid (white or the scale step 12, per scale)."
+    },
+    "inverse": { "$value": "{scale.neutral.1}", "$description": "Text on bg.inverse." },
+    "disabled": {
+      "$value": "{scale.neutral.8}",
+      "$description": "Disabled labels (exempt under 1.4.3, still legible)."
+    }
+  },
+  "border": {
+    "$type": "color",
+    "subtle": { "$value": "{scale.neutral.6}", "$description": "Dividers, card outlines (decorative)." },
+    "default": { "$value": "{scale.neutral.7}", "$description": "Interactive component outlines." },
+    "strong": { "$value": "{scale.neutral.8}", "$description": "Hovered component outlines." },
+    "control": {
+      "$value": "{scale.neutral.9}",
+      "$description": "Input and checkbox boundaries (3:1, WCAG 1.4.11)."
+    },
+    "control-hover": { "$value": "{scale.neutral.10}" }
+  },
+  "accent": {
+    "$type": "color",
+    "bg": { "$value": "{scale.accent.3}", "$description": "Selected rows, subtle accent fills." },
+    "bg-hover": { "$value": "{scale.accent.4}" },
+    "bg-active": { "$value": "{scale.accent.5}" },
+    "border": { "$value": "{scale.accent.7}" },
+    "solid": { "$value": "{scale.accent.9}", "$description": "Primary buttons, switches on, checkmarks." },
+    "solid-hover": { "$value": "{scale.accent.10}" },
+    "fg": { "$value": "{scale.accent-text.11}", "$description": "Links, accent text, active nav." },
+    "fg-strong": { "$value": "{scale.accent.12}", "$description": "Accent headings on accent.bg." }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "{scale.accent.11}",
+      "$description": "Focus outline. Step 11 is >= 4.5:1 on steps 1-3 in both modes, so the ring always clears 3:1."
+    }
+  },
+  "status": {
+    "$type": "color",
+    "$description": "Success = green, warning = amber, danger = red, info = blue.",
+    "success": {
+      "bg": { "$value": "{color.green.3}" },
+      "bg-hover": { "$value": "{color.green.4}" },
+      "border": { "$value": "{color.green.7}" },
+      "solid": { "$value": "{color.green.9}" },
+      "solid-hover": { "$value": "{color.green.10}" },
+      "fg": { "$value": "{color.green.11}" },
+      "fg-strong": { "$value": "{color.green.12}" },
+      "on-solid": { "$value": "{color.green.contrast}" }
+    },
+    "warning": {
+      "bg": { "$value": "{color.amber.3}" },
+      "bg-hover": { "$value": "{color.amber.4}" },
+      "border": { "$value": "{color.amber.7}" },
+      "solid": { "$value": "{color.amber.9}" },
+      "solid-hover": { "$value": "{color.amber.10}" },
+      "fg": { "$value": "{color.amber.11}" },
+      "fg-strong": { "$value": "{color.amber.12}" },
+      "on-solid": { "$value": "{color.amber.contrast}" }
+    },
+    "danger": {
+      "bg": { "$value": "{color.red.3}" },
+      "bg-hover": { "$value": "{color.red.4}" },
+      "border": { "$value": "{color.red.7}" },
+      "solid": { "$value": "{color.red.9}" },
+      "solid-hover": { "$value": "{color.red.10}" },
+      "fg": { "$value": "{color.red.11}" },
+      "fg-strong": { "$value": "{color.red.12}" },
+      "on-solid": { "$value": "{color.red.contrast}" }
+    },
+    "info": {
+      "bg": { "$value": "{color.blue.3}" },
+      "bg-hover": { "$value": "{color.blue.4}" },
+      "border": { "$value": "{color.blue.7}" },
+      "solid": { "$value": "{color.blue.9}" },
+      "solid-hover": { "$value": "{color.blue.10}" },
+      "fg": { "$value": "{color.blue.11}" },
+      "fg-strong": { "$value": "{color.blue.12}" },
+      "on-solid": { "$value": "{color.blue.contrast}" }
+    }
+  },
+  "link": {
+    "$type": "color",
+    "$description": "Underline body links by default (WCAG 1.4.1).",
+    "default": { "$value": "{scale.accent-text.11}" },
+    "visited": { "$value": "{color.pink.11}" }
+  },
+  "dataviz": {
+    "$type": "color",
+    "$description": "Categorical order alternates warm/cool and light/dark (report 6.3). Never rely on hue alone.",
+    "1": { "$value": "{color.indigo.9}" },
+    "2": { "$value": "{color.saffron.9}" },
+    "3": { "$value": "{color.teal.9}" },
+    "4": { "$value": "{color.pink.9}" },
+    "5": { "$value": "{color.green.9}" },
+    "6": { "$value": "{color.blue.9}" },
+    "7": { "$value": "{color.terracotta.9}" },
+    "8": { "$value": "{color.amber.9}" },
+    "gridline": { "$value": "{scale.neutral.a4}" },
+    "axis": { "$value": "{scale.neutral.a7}" }
+  },
+  "material": {
+    "$description": "Glass borders (report 3.6). Backgrounds are per mode.",
+    "thin": { "border": { "$type": "color", "$value": "{scale.neutral.a4}" } },
+    "regular": { "border": { "$type": "color", "$value": "{scale.neutral.a5}" } },
+    "thick": { "border": { "$type": "color", "$value": "{scale.neutral.a6}" } },
+    "chrome": { "border": { "$type": "color", "$value": "{scale.neutral.a5}" } }
+  }
+}

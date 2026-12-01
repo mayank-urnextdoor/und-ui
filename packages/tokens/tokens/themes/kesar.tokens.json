@@ -1,0 +1,105 @@
+{
+  "$description": "Kesar: Festive, warm, celebratory: events, festivals, community drives.",
+  "$extensions": {
+    "com.urnextdoor.und": {
+      "theme": {
+        "name": "kesar",
+        "label": "Kesar",
+        "modes": ["light", "dark"],
+        "radiusFactor": 1.25,
+        "tempo": 1,
+        "character": "expressive",
+        "density": "comfortable",
+        "glass": "on"
+      }
+    }
+  },
+  "scale": {
+    "$type": "color",
+    "accent": {
+      "$description": "Theme accent scale. Semantic tokens read these, never hue names.",
+      "1": { "$value": "{color.saffron.1}" },
+      "2": { "$value": "{color.saffron.2}" },
+      "3": { "$value": "{color.saffron.3}" },
+      "4": { "$value": "{color.saffron.4}" },
+      "5": { "$value": "{color.saffron.5}" },
+      "6": { "$value": "{color.saffron.6}" },
+      "7": { "$value": "{color.saffron.7}" },
+      "8": { "$value": "{color.saffron.8}" },
+      "9": { "$value": "{color.saffron.9}" },
+      "10": { "$value": "{color.saffron.10}" },
+      "11": { "$value": "{color.saffron.11}" },
+      "12": { "$value": "{color.saffron.12}" },
+      "a1": { "$value": "{color.saffron.a1}" },
+      "a2": { "$value": "{color.saffron.a2}" },
+      "a3": { "$value": "{color.saffron.a3}" },
+      "a4": { "$value": "{color.saffron.a4}" },
+      "a5": { "$value": "{color.saffron.a5}" },
+      "a6": { "$value": "{color.saffron.a6}" },
+      "a7": { "$value": "{color.saffron.a7}" },
+      "a8": { "$value": "{color.saffron.a8}" },
+      "a9": { "$value": "{color.saffron.a9}" },
+      "a10": { "$value": "{color.saffron.a10}" },
+      "a11": { "$value": "{color.saffron.a11}" },
+      "a12": { "$value": "{color.saffron.a12}" },
+      "contrast": { "$value": "{color.saffron.contrast}" }
+    },
+    "neutral": {
+      "$description": "Theme neutral scale.",
+      "1": { "$value": "{color.warm.1}" },
+      "2": { "$value": "{color.warm.2}" },
+      "3": { "$value": "{color.warm.3}" },
+      "4": { "$value": "{color.warm.4}" },
+      "5": { "$value": "{color.warm.5}" },
+      "6": { "$value": "{color.warm.6}" },
+      "7": { "$value": "{color.warm.7}" },
+      "8": { "$value": "{color.warm.8}" },
+      "9": { "$value": "{color.warm.9}" },
+      "10": { "$value": "{color.warm.10}" },
+      "11": { "$value": "{color.warm.11}" },
+      "12": { "$value": "{color.warm.12}" },
+      "a1": { "$value": "{color.warm.a1}" },
+      "a2": { "$value": "{color.warm.a2}" },
+      "a3": { "$value": "{color.warm.a3}" },
+      "a4": { "$value": "{color.warm.a4}" },
+      "a5": { "$value": "{color.warm.a5}" },
+      "a6": { "$value": "{color.warm.a6}" },
+      "a7": { "$value": "{color.warm.a7}" },
+      "a8": { "$value": "{color.warm.a8}" },
+      "a9": { "$value": "{color.warm.a9}" },
+      "a10": { "$value": "{color.warm.a10}" },
+      "a11": { "$value": "{color.warm.a11}" },
+      "a12": { "$value": "{color.warm.a12}" }
+    },
+    "accent-text": {
+      "$description": "Scale for accent text and links (Sutra uses blue).",
+      "11": { "$value": "{color.saffron.11}" },
+      "12": { "$value": "{color.saffron.12}" }
+    }
+  },
+  "radius": { "factor": { "$type": "number", "$value": 1.25 } },
+  "motion": {
+    "tempo": { "$type": "number", "$value": 1 },
+    "ease": {
+      "$type": "cubicBezier",
+      "enter": {
+        "$value": [0.2, 0, 0, 1.28],
+        "$description": "spring.bouncy (linear() in CSS, cubic-bezier fallback).",
+        "$extensions": { "com.urnextdoor.und": { "spring": "spring.bouncy" } }
+      },
+      "move": {
+        "$value": [0.2, 0, 0, 1.04],
+        "$description": "spring.snappy (linear() in CSS, cubic-bezier fallback).",
+        "$extensions": { "com.urnextdoor.und": { "spring": "spring.snappy" } }
+      }
+    }
+  },
+  "typeface": {
+    "$type": "fontFamily",
+    "body": { "$value": "{font.sans}" },
+    "heading": { "$value": "{font.anek}" },
+    "display": { "$value": "{font.anek}" },
+    "code": { "$value": "{font.mono}" }
+  },
+  "focus": { "ring": { "$type": "color", "$value": "{scale.neutral.12}" } }
+}

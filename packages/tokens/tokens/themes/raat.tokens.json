@@ -1,0 +1,104 @@
+{
+  "$description": "Raat: Immersive, cinematic, premium: media, live events. Dark-only.",
+  "$extensions": {
+    "com.urnextdoor.und": {
+      "theme": {
+        "name": "raat",
+        "label": "Raat",
+        "modes": ["dark"],
+        "radiusFactor": 1.25,
+        "tempo": 1,
+        "character": "expressive",
+        "density": "comfortable",
+        "glass": "on"
+      }
+    }
+  },
+  "scale": {
+    "$type": "color",
+    "accent": {
+      "$description": "Theme accent scale. Semantic tokens read these, never hue names.",
+      "1": { "$value": "{color.indigo.1}" },
+      "2": { "$value": "{color.indigo.2}" },
+      "3": { "$value": "{color.indigo.3}" },
+      "4": { "$value": "{color.indigo.4}" },
+      "5": { "$value": "{color.indigo.5}" },
+      "6": { "$value": "{color.indigo.6}" },
+      "7": { "$value": "{color.indigo.7}" },
+      "8": { "$value": "{color.indigo.8}" },
+      "9": { "$value": "{color.indigo.9}" },
+      "10": { "$value": "{color.indigo.10}" },
+      "11": { "$value": "{color.indigo.11}" },
+      "12": { "$value": "{color.indigo.12}" },
+      "a1": { "$value": "{color.indigo.a1}" },
+      "a2": { "$value": "{color.indigo.a2}" },
+      "a3": { "$value": "{color.indigo.a3}" },
+      "a4": { "$value": "{color.indigo.a4}" },
+      "a5": { "$value": "{color.indigo.a5}" },
+      "a6": { "$value": "{color.indigo.a6}" },
+      "a7": { "$value": "{color.indigo.a7}" },
+      "a8": { "$value": "{color.indigo.a8}" },
+      "a9": { "$value": "{color.indigo.a9}" },
+      "a10": { "$value": "{color.indigo.a10}" },
+      "a11": { "$value": "{color.indigo.a11}" },
+      "a12": { "$value": "{color.indigo.a12}" },
+      "contrast": { "$value": "{color.indigo.contrast}" }
+    },
+    "neutral": {
+      "$description": "Theme neutral scale.",
+      "1": { "$value": "{color.midnight.1}" },
+      "2": { "$value": "{color.midnight.2}" },
+      "3": { "$value": "{color.midnight.3}" },
+      "4": { "$value": "{color.midnight.4}" },
+      "5": { "$value": "{color.midnight.5}" },
+      "6": { "$value": "{color.midnight.6}" },
+      "7": { "$value": "{color.midnight.7}" },
+      "8": { "$value": "{color.midnight.8}" },
+      "9": { "$value": "{color.midnight.9}" },
+      "10": { "$value": "{color.midnight.10}" },
+      "11": { "$value": "{color.midnight.11}" },
+      "12": { "$value": "{color.midnight.12}" },
+      "a1": { "$value": "{color.midnight.a1}" },
+      "a2": { "$value": "{color.midnight.a2}" },
+      "a3": { "$value": "{color.midnight.a3}" },
+      "a4": { "$value": "{color.midnight.a4}" },
+      "a5": { "$value": "{color.midnight.a5}" },
+      "a6": { "$value": "{color.midnight.a6}" },
+      "a7": { "$value": "{color.midnight.a7}" },
+      "a8": { "$value": "{color.midnight.a8}" },
+      "a9": { "$value": "{color.midnight.a9}" },
+      "a10": { "$value": "{color.midnight.a10}" },
+      "a11": { "$value": "{color.midnight.a11}" },
+      "a12": { "$value": "{color.midnight.a12}" }
+    },
+    "accent-text": {
+      "$description": "Scale for accent text and links (Sutra uses blue).",
+      "11": { "$value": "{color.indigo.11}" },
+      "12": { "$value": "{color.indigo.12}" }
+    }
+  },
+  "radius": { "factor": { "$type": "number", "$value": 1.25 } },
+  "motion": {
+    "tempo": { "$type": "number", "$value": 1 },
+    "ease": {
+      "$type": "cubicBezier",
+      "enter": {
+        "$value": [0.2, 0, 0, 1.28],
+        "$description": "spring.bouncy (linear() in CSS, cubic-bezier fallback).",
+        "$extensions": { "com.urnextdoor.und": { "spring": "spring.bouncy" } }
+      },
+      "move": {
+        "$value": [0.2, 0, 0, 1.04],
+        "$description": "spring.snappy (linear() in CSS, cubic-bezier fallback).",
+        "$extensions": { "com.urnextdoor.und": { "spring": "spring.snappy" } }
+      }
+    }
+  },
+  "typeface": {
+    "$type": "fontFamily",
+    "body": { "$value": "{font.sans}" },
+    "heading": { "$value": "{font.sans}" },
+    "display": { "$value": "{font.display}" },
+    "code": { "$value": "{font.mono}" }
+  }
+}

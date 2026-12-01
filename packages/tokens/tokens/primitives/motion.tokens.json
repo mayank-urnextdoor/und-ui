@@ -1,0 +1,41 @@
+{
+  "duration": {
+    "$type": "duration",
+    "$description": "Perceptual duration ladder (report 4.2), each step about 1.3x. CSS multiplies by the clamped tempo.",
+    "instant": { "$value": { "value": 0, "unit": "ms" } },
+    "micro": { "$value": { "value": 90, "unit": "ms" } },
+    "fast-min": { "$value": { "value": 130, "unit": "ms" } },
+    "fast": { "$value": { "value": 175, "unit": "ms" } },
+    "fast-max": { "$value": { "value": 230, "unit": "ms" } },
+    "medium-min": { "$value": { "value": 310, "unit": "ms" } },
+    "medium": { "$value": { "value": 410, "unit": "ms" } },
+    "medium-max": { "$value": { "value": 550, "unit": "ms" } },
+    "slow-min": { "$value": { "value": 730, "unit": "ms" } },
+    "slow": { "$value": { "value": 975, "unit": "ms" } },
+    "slow-max": {
+      "$value": { "value": 1300, "unit": "ms" },
+      "$description": "Ceiling. Nothing in UI chrome is longer."
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "$description": "Easing curves (report 4.3).",
+    "enter": {
+      "$value": [0.24, 1, 0.4, 1],
+      "$description": "Astryx entrance: fast start, long soft landing."
+    },
+    "exit": { "$value": [0.3, 0, 0.6, 0.6], "$description": "Astryx exit: accelerates away, ends moving." },
+    "move": { "$value": [0.2, 0, 0, 1], "$description": "M3 standard: on-screen to on-screen." },
+    "emphasized": { "$value": [0.05, 0.7, 0.1, 1], "$description": "M3 emphasized-decelerate: hero entrances." },
+    "linear": { "$value": [0, 0, 1, 1], "$description": "Progress, spinners, scrubbed cross-fades." }
+  },
+  "tempo": {
+    "$type": "number",
+    "$description": "Tempo knob bounds and platform factors (report 4.3).",
+    "min": { "$value": 0.75 },
+    "max": { "$value": 1.5 },
+    "desktop": { "$value": 0.9, "$description": "Fine pointer with hover: hover UIs feel quicker." },
+    "tablet": { "$value": 1.1, "$description": "Larger distances to travel." },
+    "default": { "$value": 1, "$description": "Phones, watch and TV." }
+  }
+}
