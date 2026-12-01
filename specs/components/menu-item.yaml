@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: menu-item
+name: Menu item
+tag: und-menu-item
+specVersion: 0.1.0
+summary: An item in an und-menu - a command, a checkbox item, a radio item or a submenu opener.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
+anatomy: [check, startIcon, label, endHint, chevron]
+
+props:
+  type:
+    type: enum
+    values: [normal, checkbox, radio]
+    default: normal
+    attribute: type
+    description: normal runs a command; checkbox toggles; radio picks one of a group (same name, or same und-menu-group).
+  value:
+    type: string
+    attribute: value
+    description: Value reported by und-select (default the label text).
+  checked:
+    type: boolean
+    default: false
+    attribute: checked
+    description: Checked state of checkbox and radio items.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the item; arrow keys skip it.
+  name:
+    type: string
+    attribute: name
+    description: Radio group name.
+  keepOpen:
+    type: boolean
+    default: false
+    attribute: keep-open
+    description: Keeps the menu open after a normal item is chosen.
+
+slots:
+  default: Label.
+  start: Icon.
+  end: Hint such as a keyboard shortcut.
+  submenu: A nested und-menu.
+
+states: [enabled, focused, disabled, checked, expanded]
+
+a11y:
+  role: menuitem, menuitemcheckbox or menuitemradio
+  name: The label text (set as aria-label when the item has a submenu, so the submenu text is not included).
+  keyboard:
+    - key: Enter / Space
+      action: Choose or toggle.
+  minTarget:
+    web: 32px row
+    webCoarsePointer: 44px
+
+platforms:
+  web:
+    element: und-menu-item
