@@ -16,7 +16,7 @@ export interface UndPaginationProps
   siblings?: UndPaginationElement['siblings'];
   /** Pages always shown at the start and the end. */
   boundaries?: UndPaginationElement['boundaries'];
-  /** URL pattern for page links; `{page}` is replaced by the page number (for example `?page={page}`). Without it, pages are buttons. */
+  /** URL pattern for page links; `{page}` is replaced by the page number (for example `?page={page}`). Without it, pages are buttons. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`). */
   hrefTemplate?: UndPaginationElement['hrefTemplate'];
   /** Accessible name of the navigation landmark (localise it). */
   label?: UndPaginationElement['label'];

@@ -8,7 +8,7 @@ import type { UndBreadcrumbItem as UndBreadcrumbItemElement } from '@und-ui/core
 
 export interface UndBreadcrumbItemProps
   extends Omit<HTMLAttributes<UndBreadcrumbItemElement>, 'href' | 'current'> {
-  /** Link target. Without it the item renders as plain text. */
+  /** Link target. Without it the item renders as plain text. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`). */
   href?: UndBreadcrumbItemElement['href'];
   /** Marks this item as the current page. By default the last item is current. */
   current?: UndBreadcrumbItemElement['current'];

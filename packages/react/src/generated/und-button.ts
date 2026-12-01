@@ -36,9 +36,9 @@ export interface UndButtonProps
   toggle?: UndButtonElement['toggle'];
   /** Pressed state of a toggle button. Setting it also exposes `aria-pressed`. */
   pressed?: UndButtonElement['pressed'];
-  /** Renders a native link (`<a href>`) styled as a button. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+  /** Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
   href?: UndButtonElement['href'];
-  /** Link target (link mode). `_blank` adds `rel="noopener noreferrer"`. */
+  /** Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
   target?: UndButtonElement['target'];
   /** Link relationship (link mode). */
   rel?: UndButtonElement['rel'];

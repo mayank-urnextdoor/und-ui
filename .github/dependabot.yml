@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    # Wait a week before proposing a new release, so a compromised or
+    # broken version has time to be caught upstream (security updates skip this).
+    cooldown:
+      default-days: 7
     groups:
       dev-tooling:
         dependency-type: development
@@ -27,6 +31,48 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ['*']
+
+  # Native packages.
+  - package-ecosystem: gradle
+    directories:
+      - /native/compose
+      - /native/flutter/example/android
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      gradle:
+        patterns: ['*']
+
+  - package-ecosystem: pub
+    directories:
+      - /native/flutter
+      - /native/flutter/example
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      pub:
+        patterns: ['*']
+
+  - package-ecosystem: swift
+    directory: /native/swift
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  # Hash-pinned Python tooling for the font subsetting script.
+  - package-ecosystem: pip
+    directory: /packages/fonts/scripts
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

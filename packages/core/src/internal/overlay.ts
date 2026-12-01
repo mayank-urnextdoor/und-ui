@@ -158,3 +158,48 @@ export const isRtl = (element: Element): boolean => getComputedStyle(element).di
 /** The `command` of an invoker `CommandEvent` (`--und-open`, `toggle-popover`, ...). */
 export const commandOf = (event: Event): string =>
   (event as Event & { command?: string }).command ?? '';
+
+const openModals = new Set<Element>();
+const modalSubscribers = new Set<() => void>();
+
+/**
+ * Records that a UND UI modal overlay (`und-dialog`, `und-drawer`) opened or
+ * closed, and tells subscribers. Its native `<dialog>` lives in a shadow root,
+ * where `document.querySelector(':modal')` cannot see it.
+ */
+export function trackModal(element: Element, open: boolean): void {
+  if (open === openModals.has(element)) return;
+  if (open) openModals.add(element);
+  else openModals.delete(element);
+  for (const notify of modalSubscribers) notify();
+}
+
+/** True while a modal dialog (UND UI or a light-DOM `<dialog>`) is open. */
+export function isModalOpen(): boolean {
+  for (const element of openModals) if (!element.isConnected) openModals.delete(element);
+  if (openModals.size > 0) return true;
+  try {
+    return document.querySelector('dialog:modal') !== null;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Calls `notify` when a modal dialog may have opened or closed: UND UI modals
+ * report through `trackModal()`, light-DOM `<dialog>`s through their
+ * `toggle` and `close` events. Returns the unsubscribe function.
+ */
+export function onModalChange(notify: () => void): () => void {
+  const onDialogEvent = (event: Event): void => {
+    if (event.target instanceof HTMLDialogElement) notify();
+  };
+  modalSubscribers.add(notify);
+  document.addEventListener('toggle', onDialogEvent, true);
+  document.addEventListener('close', onDialogEvent, true);
+  return () => {
+    modalSubscribers.delete(notify);
+    document.removeEventListener('toggle', onDialogEvent, true);
+    document.removeEventListener('close', onDialogEvent, true);
+  };
+}

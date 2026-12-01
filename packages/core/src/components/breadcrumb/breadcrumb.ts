@@ -1,5 +1,6 @@
 import { html, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
+import { safeHref } from '../../utils/safe-url.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { breadcrumbItemStyles, breadcrumbStyles } from './breadcrumb.styles.js';
 
@@ -79,7 +80,8 @@ export class UndBreadcrumbItem extends UndElement {
   };
 
   /**
-   * Link target. Without it the item renders as plain text.
+   * Link target. Without it the item renders as plain text. Only http(s),
+   * mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`).
    * @attr href
    */
   declare href: string | undefined;
@@ -124,10 +126,11 @@ export class UndBreadcrumbItem extends UndElement {
 
   protected override render(): TemplateResult {
     const isLast = !isServer && this.#siblings().at(-1) === this;
+    const href = safeHref(this.href);
     const label = this.isCurrentPage
       ? html`<span part="current" class="current" aria-current="page"><slot></slot></span>`
-      : this.href
-        ? html`<a part="link" class="link" href=${this.href}><slot></slot></a>`
+      : href
+        ? html`<a part="link" class="link" href=${href}><slot></slot></a>`
         : html`<span><slot></slot></span>`;
     return html`${label}${
       isLast

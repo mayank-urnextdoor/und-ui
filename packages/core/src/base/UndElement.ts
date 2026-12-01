@@ -4,7 +4,6 @@
  * contained migration rather than a library-wide rewrite.
  */
 import { LitElement } from 'lit';
-import { ensureInvokerCommands } from '../utils/invokers-polyfill-loader.js';
 import { isServer } from '../utils/ssr-safe.js';
 
 /** Custom events emitted by UND UI components are always `und-` prefixed. */
@@ -55,7 +54,6 @@ export class UndElement extends LitElement {
       return;
     }
     registry.define(tagName, this as unknown as CustomElementConstructor);
-    if (!isServer) void ensureInvokerCommands();
   }
 
   /** Lazily attached `ElementInternals` (ARIA reflection, custom states, forms). */

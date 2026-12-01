@@ -15,10 +15,7 @@ import {
 } from '../src/controllers/positioner.js';
 import { RovingTabindexController } from '../src/controllers/roving-tabindex.js';
 import { TypeaheadController } from '../src/controllers/typeahead.js';
-import {
-  ensureInvokerCommands,
-  supportsInvokerCommands,
-} from '../src/utils/invokers-polyfill-loader.js';
+import { installInvokerCommands, supportsInvokerCommands } from '../src/utils/invoker-commands.js';
 
 afterEach(() => {
   cleanupFixtures();
@@ -292,9 +289,12 @@ describe('ids, live announcer, locale, invokers', () => {
     await vi.waitFor(() => expect(el.locale.isRtl).toBe(true));
   });
 
-  it('makes invoker commands available (native or polyfilled)', async () => {
-    await ensureInvokerCommands();
+  it('installs the invoker fallback without patching built-ins', async () => {
+    const before = Object.getOwnPropertyNames(HTMLButtonElement.prototype).sort();
+    const commandEvent = (globalThis as { CommandEvent?: unknown }).CommandEvent;
+    await installInvokerCommands();
     expect(typeof supportsInvokerCommands()).toBe('boolean');
-    expect('commandForElement' in HTMLButtonElement.prototype).toBe(true);
+    expect(Object.getOwnPropertyNames(HTMLButtonElement.prototype).sort()).toEqual(before);
+    expect((globalThis as { CommandEvent?: unknown }).CommandEvent).toBe(commandEvent);
   });
 });

@@ -8,8 +8,9 @@ export type LinkUnderline = 'always' | 'hover';
 /**
  * A native link (`<a href>`) with UND styling. Links that open a new tab get
  * `rel="noopener noreferrer"`, an external-link icon and a visually hidden
- * "(opens in new tab)" note in their accessible name. Unsafe URLs
- * (`javascript:`, `data:`, `vbscript:`) are rejected.
+ * "(opens in new tab)" note in their accessible name. Only http(s),
+ * mailto, tel and relative URLs are linked; opt in to other schemes with
+ * `setAllowedUrlSchemes()`.
  *
  * For server-rendered pages without JavaScript, use the `.und-link` class from
  * `@und-ui/css` on a plain `<a>`.
@@ -163,13 +164,15 @@ export class UndLink extends UndElement {
   `;
 
   /**
-   * Destination URL. `javascript:`, `data:` and `vbscript:` URLs are rejected.
+   * Destination URL. Only http(s), mailto, tel and relative URLs are linked
+   * (opt in to more with `setAllowedUrlSchemes()`).
    * @attr href
    */
   declare href: string | undefined;
 
   /**
-   * Browsing context. `_blank` adds `rel="noopener noreferrer"`, an icon and
+   * Browsing context. Any target other than `_self`, `_parent` or `_top` adds
+   * `rel="noopener noreferrer"`; `_blank` also adds an icon and
    * a "(opens in new tab)" note for assistive technology.
    * @attr target
    */
@@ -222,7 +225,7 @@ export class UndLink extends UndElement {
 
   protected override render(): TemplateResult {
     const href = safeHref(this.href);
-    const newTab = this.target === '_blank';
+    const newTab = this.target?.toLowerCase() === '_blank';
     return html`<a
       id="control"
       part="base"
