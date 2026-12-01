@@ -684,8 +684,10 @@ export class UndSelect extends UndElement {
 
   protected override render(): TemplateResult {
     if (this.#resolved !== 'custom') {
-      return html`<slot name="label"></slot><slot name="description"></slot><slot></slot
-        ><slot name="error"></slot>`;
+      return html`<slot name="label"></slot>
+        <slot name="description"></slot>
+        <slot></slot>
+        <slot name="error"></slot>`;
     }
     const disabled = this.#isDisabled;
     const selected = this.#options[this.#selectedIndex];
