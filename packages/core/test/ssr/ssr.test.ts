@@ -56,4 +56,46 @@ describe('SSR (@lit-labs/ssr)', () => {
     expect(output).toContain('Screen reader text');
     expect(touchedByUnd).toEqual([]);
   });
+
+  it('renders the light-DOM-first form controls without browser globals', async () => {
+    const { render } = await import('@lit-labs/ssr');
+    const { collectResult } = await import('@lit-labs/ssr/lib/render-result.js');
+    const { html } = await import('lit');
+    await import('../../src/all.js');
+
+    const output = await collectResult(
+      render(
+        html`<form>
+          <und-form-field label="City"><input name="city" /></und-form-field>
+          <und-text-field label="Email" name="email" type="email" required></und-text-field>
+          <und-textarea label="Bio" auto-resize></und-textarea>
+          <und-checkbox name="terms">I accept</und-checkbox>
+          <und-switch label="Wi-Fi"></und-switch>
+          <und-radio-group label="Plan" value="a"
+            ><und-radio value="a">A</und-radio></und-radio-group
+          >
+          <und-slider label="Volume" value="40" range value-end="80"></und-slider>
+        </form>`,
+      ),
+    );
+
+    for (const tag of [
+      'form-field',
+      'text-field',
+      'textarea',
+      'checkbox',
+      'switch',
+      'radio-group',
+      'radio',
+      'slider',
+    ]) {
+      const start = output.indexOf(`<und-${tag} `);
+      expect(start, tag).toBeGreaterThan(-1);
+      expect(output.slice(start, start + 400), tag).toContain('shadowrootmode="open"');
+    }
+    // Consumer content stays in the light DOM, readable before upgrade.
+    expect(output).toContain('<input name="city"');
+    expect(output).toContain('I accept');
+    expect(touchedByUnd).toEqual([]);
+  });
 });

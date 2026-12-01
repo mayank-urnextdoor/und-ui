@@ -1,0 +1,60 @@
+'use client';
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
+import '@und-ui/core/textarea.js';
+import type { UndTextarea as UndTextareaElement } from '@und-ui/core';
+
+export interface UndTextareaProps
+  extends Omit<HTMLAttributes<UndTextareaElement>, 'value' | 'defaultValue' | 'rows' | 'autoResize' | 'resize' | 'readOnly' | 'placeholder' | 'autocomplete' | 'minLength' | 'maxLength' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'onInput' | 'onChange'> {
+  /** Current value. The initial value is also the default restored by a form reset, as on a native textarea. */
+  value?: UndTextareaElement['value'];
+  /** Value restored on form reset (defaults to the initial `value`). */
+  defaultValue?: UndTextareaElement['defaultValue'];
+  /** Visible rows (the minimum while auto-resizing). */
+  rows?: UndTextareaElement['rows'];
+  /** Grows the field with its content (up to `--und-textarea-max-height`). */
+  autoResize?: UndTextareaElement['autoResize'];
+  /** Which directions the user can resize the field in. */
+  resize?: UndTextareaElement['resize'];
+  /** Makes the value read-only (still focusable and submitted). */
+  readOnly?: UndTextareaElement['readOnly'];
+  /** Placeholder hint. Never a substitute for a label. */
+  placeholder?: UndTextareaElement['placeholder'];
+  /** Autofill hint, passed through (WCAG 1.3.5). */
+  autocomplete?: UndTextareaElement['autocomplete'];
+  /** Minimum length (native validation). */
+  minLength?: UndTextareaElement['minLength'];
+  /** Maximum length (native, counted in UTF-16 code units). */
+  maxLength?: UndTextareaElement['maxLength'];
+  /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+  label?: UndTextareaElement['label'];
+  /** Help text under the label, referenced by `aria-describedby`. */
+  description?: UndTextareaElement['description'];
+  /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+  error?: UndTextareaElement['error'];
+  /** Requires a value before the form submits (native constraint validation). */
+  required?: UndTextareaElement['required'];
+  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  optional?: UndTextareaElement['optional'];
+  /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+  disabled?: UndTextareaElement['disabled'];
+  /** Name submitted with the form data. */
+  name?: UndTextareaElement['name'];
+  /** Native `input` from the inner `<textarea>`. `event.isComposing` is true during IME composition. */
+  onInput?: (event: InputEvent) => void;
+  /** Native `change`: fires when the value is committed, never in the middle of IME composition. */
+  onChange?: (event: Event) => void;
+  ref?: Ref<UndTextareaElement>;
+}
+
+/** A labelled multi-line text input that can grow with its content. */
+export function UndTextarea(props: UndTextareaProps): ReactElement {
+  const { onInput, onChange, ...rest } = props;
+  return createElement('und-textarea', {
+    ...rest,
+    'oninput': onInput,
+    'onchange': onChange,
+  });
+}
