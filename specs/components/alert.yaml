@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: alert
+name: Alert
+tag: und-alert
+specVersion: 0.1.0
+summary: Shows a short, important message in context.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/alert/
+anatomy: [container, icon, title, description, actions, dismissButton]
+
+props:
+  tone:
+    type: enum
+    values: [info, success, warning, danger, neutral]
+    default: info
+    attribute: tone
+    description: Color intent and default icon.
+  live:
+    type: enum
+    values: ['off', polite, assertive]
+    default: 'off'
+    attribute: live
+    description: Live region behaviour. off for content present on load; polite (role status) or assertive (role alert) for messages that appear or change later.
+  dismissible:
+    type: boolean
+    default: false
+    attribute: dismissible
+    description: Shows a dismiss button; pressing it fires und-dismiss and hides the alert.
+  dismissLabel:
+    type: string
+    default: Dismiss
+    attribute: dismiss-label
+    description: Accessible name of the dismiss button (localisable).
+
+events:
+  - name: und-dismiss
+    description: Fired before the alert hides after the dismiss button is pressed.
+    cancelable: true
+    detail: '{ reason: "button" }'
+
+slots:
+  default: The message.
+  title: A short heading for the message.
+  icon: Replaces the default decorative tone icon.
+  actions: Buttons or links related to the message.
+
+states: [enabled]
+
+tokens:
+  container.background.info: status.info.bg
+  container.border.info: status.info.border
+  icon.color.info: status.info.fg
+  container.foreground: fg.default
+  container.radius: radius.control
+
+a11y:
+  role: none by default; status (live polite) or alert (live assertive)
+  name: n/a (the message text is the content)
+  keyboard:
+    - key: Tab
+      action: Moves to the actions and the dismiss button (no keyboard handling of its own)
+    - key: Enter / Space (dismiss button)
+      action: Dismiss
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  announce:
+    live: Only alerts with live polite or assertive announce, and only when inserted or changed after load.
+  notes:
+    - Never moves focus.
+    - The tone icon is decorative; the text must carry the meaning (color is never the only signal).
+    - Default live is off so static page content is not announced on load.
+
+platforms:
+  web:
+    element: und-alert
+    cssClass: .und-alert
+    notes: The role attribute is set on the host only when live is polite or assertive.
+  flutter:
+    mapping: UndAlert widget; Semantics(liveRegion true) when live.
+  swiftui:
+    mapping: UndAlert view; AccessibilityNotification.Announcement when live.
+  compose:
+    mapping: UndAlert composable; semantics liveRegion Polite or Assertive.
+  react-native:
+    mapping: UndAlert view with accessibilityLiveRegion polite or assertive.
