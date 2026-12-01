@@ -89,12 +89,12 @@ Competitor cells are our reading of each project's documentation in December 202
 
 ## Quick start (web)
 
-Nothing is on npm yet. Until the first npm publish, each package ships as a `.tgz` tarball attached to a GitHub Release, and you install it by URL. [docs/install.md](docs/install.md) has the exact commands for npm, pnpm, yarn and bun, and the CDN URL once there is one. For Flutter, SwiftUI, Android and React Native, see [docs/install-native.md](docs/install-native.md).
+Nothing is on npm yet, and the first release (v0.1.0) is not out. From v0.1.0, each package ships as a `.tgz` tarball attached to the GitHub Release, and you install it by URL until the npm publish. Until then, build from source (see [Development](#development)). Install guides for npm, pnpm, yarn, bun and the CDN arrive with v0.1.0. For Flutter, SwiftUI, Android and React Native, see [docs/install-native.md](docs/install-native.md).
 
 **1. Install** the tokens, the CSS layer and the web components:
 
 ```sh
-# Today: one tarball URL per package, from the GitHub Release page.
+# From v0.1.0: one tarball URL per package, from the GitHub Release page.
 npm install <tarball URL for @und-ui/tokens> <tarball URL for @und-ui/css> <tarball URL for @und-ui/core>
 
 # After the npm publish:
