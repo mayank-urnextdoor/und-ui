@@ -104,7 +104,7 @@ export class PositionerController implements ReactiveController {
     this.stop();
   }
 
-  #startCss(anchor: HTMLElement, floating: HTMLElement): void {
+  #startCss(anchor: HTMLElement, floating: HTMLElement, verify = true): void {
     const placement = this.#options.placement ?? 'bottom';
     const side = placement.split('-')[0] as Side;
     anchorCounter += 1;
@@ -117,8 +117,9 @@ export class PositionerController implements ReactiveController {
     floating.style.setProperty('position-try-fallbacks', 'flip-block, flip-inline');
     floating.style.setProperty(MARGIN_PROPERTY[side], `${this.#options.offset ?? 8}px`);
     this.#mode = 'css';
-    void this.#verifyCss(anchor, floating);
+    const stopVerify = verify ? this.#verifyCss(anchor, floating) : undefined;
     this.#cleanup = () => {
+      stopVerify?.();
       anchor.style.removeProperty('anchor-name');
       for (const property of [
         'position',
@@ -138,14 +139,24 @@ export class PositionerController implements ReactiveController {
    * overflowing position. Detect that once laid out and hand over to Floating
    * UI, which also shrinks the box into the free space (loaded only then).
    */
-  async #verifyCss(anchor: HTMLElement, floating: HTMLElement): Promise<void> {
+  #verifyCss(anchor: HTMLElement, floating: HTMLElement): () => void {
     const generation = this.#generation;
-    await new Promise(requestAnimationFrame);
-    if (generation !== this.#generation) return;
-    const { top, bottom, height } = floating.getBoundingClientRect();
-    if (!height || (top >= -1 && bottom <= document.documentElement.clientHeight + 1)) return;
-    this.stop();
-    await this.#startJs(anchor, floating);
+    // Observe instead of checking once: the box may only get a size after
+    // start() (the popover opens next), and WebKit lays anchored boxes out late.
+    let done = false;
+    const observer = new ResizeObserver(() => {
+      const { top, bottom, height } = floating.getBoundingClientRect();
+      if (done || generation !== this.#generation || !height) return;
+      if (top >= -1 && bottom <= document.documentElement.clientHeight + 1) return;
+      done = true;
+      this.stop();
+      this.#startJs(anchor, floating).catch(() => {
+        // Floating UI failed to load: keep CSS anchoring, as it was.
+        if (this.#mode === undefined) this.#startCss(anchor, floating, false);
+      });
+    });
+    observer.observe(floating);
+    return () => observer.disconnect();
   }
 
   async #startJs(anchor: Element, floating: HTMLElement): Promise<void> {
@@ -155,26 +166,31 @@ export class PositionerController implements ReactiveController {
     if (generation !== this.#generation) return;
     const placement = this.#options.placement ?? 'bottom';
     floating.style.setProperty('position', 'fixed');
-    const update = (): void => {
-      void computePosition(anchor, floating, {
+    const gap = (this.#options.offset ?? 8) + 8;
+    const compute = () =>
+      computePosition(anchor, floating, {
         placement,
         strategy: 'fixed',
         middleware: [offset(this.#options.offset ?? 8), flip(), shift({ padding: 8 })],
-      }).then(({ x, y, placement: used }) => {
-        // Shrink into the free space on the chosen side (the box scrolls inside).
-        const gap = (this.#options.offset ?? 8) + 8;
-        const { top, bottom } = anchor.getBoundingClientRect();
-        const room = used.startsWith('top')
-          ? top - gap
-          : used.startsWith('bottom')
-            ? document.documentElement.clientHeight - bottom - gap
-            : document.documentElement.clientHeight - 16;
-        floating.style.setProperty('max-block-size', `${Math.max(0, room)}px`);
-        floating.style.setProperty('left', `${x}px`);
-        floating.style.setProperty('top', `${y}px`);
       });
+    const update = async (): Promise<void> => {
+      // Pick the side, shrink the box into its free space, then place the
+      // final size (a box placed above is offset by its height).
+      const side = (await compute()).placement;
+      const { top, bottom } = anchor.getBoundingClientRect();
+      const height = document.documentElement.clientHeight;
+      const room = side.startsWith('top')
+        ? top - gap
+        : side.startsWith('b')
+          ? height - bottom - gap
+          : height - 16;
+      floating.style.setProperty('max-block-size', `${Math.max(0, room)}px`);
+      const { x, y } = await compute();
+      if (generation !== this.#generation) return;
+      floating.style.setProperty('left', `${x}px`);
+      floating.style.setProperty('top', `${y}px`);
     };
-    const stopAutoUpdate = autoUpdate(anchor, floating, update);
+    const stopAutoUpdate = autoUpdate(anchor, floating, () => void update());
     this.#mode = 'js';
     this.#cleanup = () => {
       stopAutoUpdate();

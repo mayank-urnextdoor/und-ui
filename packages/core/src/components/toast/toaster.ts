@@ -195,6 +195,7 @@ export class UndToaster extends UndElement {
     if (!show || this.#spaceEdge !== edge) {
       this.#spaceObserver?.disconnect();
       this.#spaceObserver = undefined;
+      document.removeEventListener('focusin', this.#onPageFocusIn, true);
       for (const [property, value] of this.#spaceBefore) style.setProperty(property, value);
       this.#spaceBefore = [];
       this.#spaceEdge = undefined;
@@ -210,7 +211,23 @@ export class UndToaster extends UndElement {
     apply();
     this.#spaceObserver ??= new ResizeObserver(apply);
     this.#spaceObserver.observe(this);
+    document.addEventListener('focusin', this.#onPageFocusIn, true);
   }
+
+  /**
+   * Some engines do not scroll a focused element that is already inside the
+   * viewport, even when a toast covers it: scroll it clear (this honours the
+   * scroll padding set above).
+   */
+  #onPageFocusIn = (event: FocusEvent): void => {
+    const target = event.composedPath()[0];
+    if (!(target instanceof HTMLElement) || containsComposed(this, target)) return;
+    const a = target.getBoundingClientRect();
+    const t = this.getBoundingClientRect();
+    if (a.top >= t.top && a.bottom <= t.bottom && a.left >= t.left && a.right <= t.right) {
+      target.scrollIntoView({ block: 'nearest' });
+    }
+  };
 
   #spaceObserver: ResizeObserver | undefined;
   #spaceEdge: 'start' | 'end' | undefined;
