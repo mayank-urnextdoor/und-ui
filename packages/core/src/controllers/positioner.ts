@@ -115,8 +115,13 @@ export class PositionerController implements ReactiveController {
     floating.style.setProperty('position-anchor', name);
     floating.style.setProperty('position-area', toPositionArea(placement));
     floating.style.setProperty('position-try-fallbacks', 'flip-block, flip-inline');
+    // Take the side with the most room: when the box fits on neither side,
+    // the default order keeps the first (possibly off-screen) position. The
+    // components cap their own block size to the viewport and scroll inside.
+    floating.style.setProperty('position-try-order', 'most-block-size');
     floating.style.setProperty(MARGIN_PROPERTY[side], `${this.#options.offset ?? 8}px`);
     this.#mode = 'css';
+    void this.#verifyCss(anchor, floating);
     this.#cleanup = () => {
       anchor.style.removeProperty('anchor-name');
       for (const property of [
@@ -125,6 +130,7 @@ export class PositionerController implements ReactiveController {
         'position-anchor',
         'position-area',
         'position-try-fallbacks',
+        'position-try-order',
         MARGIN_PROPERTY[side],
       ]) {
         floating.style.removeProperty(property);
@@ -132,9 +138,33 @@ export class PositionerController implements ReactiveController {
     };
   }
 
+  /**
+   * When the box fits on neither side, CSS anchor positioning keeps an
+   * overflowing position. Detect that once laid out and hand over to Floating
+   * UI, which also shrinks the box into the free space (loaded only then).
+   */
+  async #verifyCss(anchor: HTMLElement, floating: HTMLElement): Promise<void> {
+    const generation = this.#generation;
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    if (generation !== this.#generation) return;
+    const rect = floating.getBoundingClientRect();
+    if (!rect.width && !rect.height) return;
+    const { clientWidth, clientHeight } = document.documentElement;
+    if (
+      rect.top >= -1 &&
+      rect.left >= -1 &&
+      rect.bottom <= clientHeight + 1 &&
+      rect.right <= clientWidth + 1
+    )
+      return;
+    this.stop();
+    await this.#startJs(anchor, floating);
+  }
+
   async #startJs(anchor: Element, floating: HTMLElement): Promise<void> {
     const generation = this.#generation;
-    const { autoUpdate, computePosition, flip, offset, shift } = await import('@floating-ui/dom');
+    const { autoUpdate, computePosition, flip, offset, shift, size } =
+      await import('@floating-ui/dom');
     // stop() (or a newer start()) ran while the module loaded.
     if (generation !== this.#generation) return;
     const placement = this.#options.placement ?? 'bottom';
@@ -143,7 +173,16 @@ export class PositionerController implements ReactiveController {
       void computePosition(anchor, floating, {
         placement,
         strategy: 'fixed',
-        middleware: [offset(this.#options.offset ?? 8), flip(), shift({ padding: 8 })],
+        middleware: [
+          offset(this.#options.offset ?? 8),
+          flip(),
+          size({
+            padding: 8,
+            apply: ({ availableHeight }) =>
+              floating.style.setProperty('max-block-size', `${Math.max(0, availableHeight)}px`),
+          }),
+          shift({ padding: 8 }),
+        ],
       }).then(({ x, y }) => {
         floating.style.setProperty('left', `${x}px`);
         floating.style.setProperty('top', `${y}px`);
@@ -153,7 +192,8 @@ export class PositionerController implements ReactiveController {
     this.#mode = 'js';
     this.#cleanup = () => {
       stopAutoUpdate();
-      for (const property of ['position', 'left', 'top']) floating.style.removeProperty(property);
+      for (const property of ['position', 'left', 'top', 'max-block-size'])
+        floating.style.removeProperty(property);
     };
   }
 }
