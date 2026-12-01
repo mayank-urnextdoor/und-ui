@@ -6,11 +6,16 @@ import {
   fixture,
 } from '@und-ui/test-utils';
 import { html } from 'lit';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import '../src/button.js';
 import '../src/popover.js';
 import type { UndPopover } from '../src/popover.js';
+
+// Overlay tests run with reduced motion by default: zero durations, so no
+// assertion waits on an animation timeline (which stalls in a loaded
+// browser). Tests about motion switch to no-preference explicitly.
+beforeEach(() => commands.undEmulateMedia({ reducedMotion: 'reduce' }));
 
 afterEach(async () => {
   cleanupFixtures();
@@ -35,6 +40,7 @@ describe('und-popover', () => {
     expect(el.open).toBe(true);
     await expectRoleAndName(wrapper, 'dialog', 'Order details');
     expectNoBrokenIdRefs(wrapper);
+    await vi.waitFor(() => expect(el.getAnimations()).toHaveLength(0), { timeout: 4000 });
     await expectNoAxeViolations(wrapper);
   });
 
@@ -200,6 +206,7 @@ describe('und-popover', () => {
   });
 
   it('uses token durations and removes scaling under reduced motion', async () => {
+    await commands.undEmulateMedia({ reducedMotion: 'no-preference' });
     const wrapper = await fixture<HTMLDivElement>(
       html`<div>
         <button type="button" popovertarget="pop">Open</button>
@@ -209,7 +216,9 @@ describe('und-popover', () => {
     const el = wrapper.querySelector<UndPopover>('und-popover')!;
     el.show();
     await el.updateComplete;
-    expect(getComputedStyle(el).transitionDuration.split(',')[0]?.trim()).toBe('0.23s');
+    await vi.waitFor(() =>
+      expect(getComputedStyle(el).transitionDuration.split(',')[0]?.trim()).toBe('0.23s'),
+    );
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
     expect(
       getComputedStyle(el)

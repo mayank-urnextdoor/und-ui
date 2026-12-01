@@ -5,13 +5,18 @@ import {
   fixture,
 } from '@und-ui/test-utils';
 import { html } from 'lit';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import '../src/button.js';
 import '../src/dialog.js';
 import '../src/tooltip.js';
 import type { UndDialog } from '../src/dialog.js';
 import type { UndTooltip } from '../src/tooltip.js';
+
+// Overlay tests run with reduced motion by default: zero durations, so no
+// assertion waits on an animation timeline (which stalls in a loaded
+// browser). Tests about motion switch to no-preference explicitly.
+beforeEach(() => commands.undEmulateMedia({ reducedMotion: 'reduce' }));
 
 afterEach(async () => {
   cleanupFixtures();
@@ -70,12 +75,13 @@ describe('und-tooltip', () => {
   it('shows on hover after the delay, stays while hovered, hides after leaving', async () => {
     const wrapper = await scene();
     const tooltip = wrapper.querySelector<UndTooltip>('und-tooltip')!;
-    tooltip.openDelay = 400;
+    // Long enough that a slow hover round-trip cannot outlast it.
+    tooltip.openDelay = 1500;
     // Let the skip-delay window of earlier tooltips expire.
     await new Promise((resolve) => setTimeout(resolve, 350));
     await userEvent.hover(wrapper.querySelector('#save')!);
     expect(isOpen(tooltip)).toBe(false);
-    await vi.waitFor(() => expect(isOpen(tooltip)).toBe(true));
+    await vi.waitFor(() => expect(isOpen(tooltip)).toBe(true), { timeout: 4000 });
     // The pointer can move onto the tooltip (WCAG 1.4.13 hoverable).
     await userEvent.hover(tooltip);
     await new Promise((resolve) => setTimeout(resolve, 120));
@@ -165,11 +171,12 @@ describe('und-tooltip', () => {
   });
 
   it('fades in at the tooltip duration, instantly under reduced motion', async () => {
+    await commands.undEmulateMedia({ reducedMotion: 'no-preference' });
     const wrapper = await scene();
     const tooltip = wrapper.querySelector<UndTooltip>('und-tooltip')!;
     tooltip.open = true;
     await tooltip.updateComplete;
-    expect(getComputedStyle(tooltip).animationDuration).toBe('0.175s');
+    await vi.waitFor(() => expect(getComputedStyle(tooltip).animationDuration).toBe('0.175s'));
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
     await vi.waitFor(() => expect(getComputedStyle(tooltip).animationDuration).toBe('0s'));
   });

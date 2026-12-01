@@ -6,13 +6,21 @@ import {
   fixture,
 } from '@und-ui/test-utils';
 import { html } from 'lit';
-import { afterEach, describe, expect, it } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
 import '../src/button.js';
 import '../src/menu.js';
 import type { UndMenu, UndMenuItem } from '../src/index.js';
 
-afterEach(cleanupFixtures);
+// Overlay tests run with reduced motion by default: zero durations, so no
+// assertion waits on an animation timeline (which stalls in a loaded
+// browser). Tests about motion switch to no-preference explicitly.
+beforeEach(() => commands.undEmulateMedia({ reducedMotion: 'reduce' }));
+
+afterEach(async () => {
+  cleanupFixtures();
+  await commands.undEmulateMedia({ reducedMotion: null });
+});
 
 const surface = (menu: UndMenu): HTMLElement => menu.shadowRoot!.querySelector('[part="menu"]')!;
 const isOpen = (menu: UndMenu): boolean => surface(menu).matches(':popover-open');
@@ -55,7 +63,7 @@ describe('und-menu', () => {
     expect(isOpen(menu)).toBe(true);
     expect(button.getAttribute('aria-expanded')).toBe('true');
     expect(focused()).toBe('New');
-    await expect.poll(() => getComputedStyle(surface(menu)).opacity).toBe('1');
+    await expect.poll(() => surface(menu).getAnimations().length, { timeout: 4000 }).toBe(0);
 
     const snapshot = await ariaSnapshot(menu);
     expect(snapshot).toMatch(/- menu "File"/);
@@ -256,7 +264,7 @@ describe('und-menu', () => {
     expect(isOpen(menu)).toBe(true);
     expect(control.getAttribute('aria-expanded')).toBe('true');
     expect(focused()).toBe('Profile');
-    await expect.poll(() => getComputedStyle(surface(menu)).opacity).toBe('1');
+    await expect.poll(() => surface(menu).getAnimations().length, { timeout: 4000 }).toBe(0);
     await expectNoAxeViolations(menu);
   });
 

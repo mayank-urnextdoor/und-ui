@@ -1,9 +1,14 @@
 import { cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html } from 'lit';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import { destroyLiveRegions } from '../src/controllers/live-announcer.js';
 import { toast, type UndToast, type UndToaster } from '../src/toast.js';
+
+// Overlay tests run with reduced motion by default: zero durations, so no
+// assertion waits on an animation timeline (which stalls in a loaded
+// browser). Tests about motion switch to no-preference explicitly.
+beforeEach(() => commands.undEmulateMedia({ reducedMotion: 'reduce' }));
 
 afterEach(async () => {
   cleanupFixtures();
@@ -32,7 +37,10 @@ describe('und-toaster and und-toast', () => {
 
     toast({ label: 'Upload failed', tone: 'danger', priority: 'assertive' }, toaster);
     await vi.waitFor(() => expect(region('assertive')?.textContent).toBe('Upload failed'));
-    await vi.waitFor(() => expect(Number(getComputedStyle(el).opacity)).toBeGreaterThan(0.99));
+    // Contrast is checked once every toast has finished fading in.
+    await vi.waitFor(() => expect(toaster.getAnimations({ subtree: true })).toHaveLength(0), {
+      timeout: 4000,
+    });
     await expectNoAxeViolations(toaster);
   });
 

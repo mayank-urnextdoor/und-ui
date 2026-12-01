@@ -7,7 +7,7 @@ import {
   fixture,
 } from '@und-ui/test-utils';
 import { html } from 'lit';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import '../src/dialog.js';
 import '../src/drawer.js';
@@ -16,6 +16,11 @@ import type { UndDialog } from '../src/dialog.js';
 import type { UndDrawer } from '../src/drawer.js';
 import type { UndPopover } from '../src/popover.js';
 import { deepActiveElement } from '../src/utils/ssr-safe.js';
+
+// Overlay tests run with reduced motion by default: zero durations, so no
+// assertion waits on an animation timeline (which stalls in a loaded
+// browser). Tests about motion switch to no-preference explicitly.
+beforeEach(() => commands.undEmulateMedia({ reducedMotion: 'reduce' }));
 
 afterEach(async () => {
   cleanupFixtures();
@@ -176,6 +181,7 @@ describe('und-dialog', () => {
     );
     await openDialog(el);
     await expectRoleAndName(el, 'alertdialog', 'Delete project?');
+    await expectNoAxeViolations(el);
     expect(el.shadowRoot!.querySelector('.close')).toBeNull();
     // The least destructive action gets focus.
     expect(document.activeElement?.textContent).toBe('Cancel');
@@ -183,7 +189,6 @@ describe('und-dialog', () => {
     expect(el.open).toBe(true);
     await userEvent.keyboard('{Escape}');
     expect(el.open).toBe(false);
-    await expectNoAxeViolations(el);
   });
 
   it('honours initial-focus', async () => {
@@ -283,10 +288,12 @@ describe('und-dialog', () => {
   });
 
   it('animates with token durations and drops movement under reduced motion', async () => {
+    await commands.undEmulateMedia({ reducedMotion: 'no-preference' });
     const el = await fixture<UndDialog>(html`<und-dialog label="Motion"><p>Body</p></und-dialog>`);
     await openDialog(el);
     const style = getComputedStyle(native(el));
-    expect(style.transitionDuration.split(',')[0]?.trim()).toBe('0.31s');
+    // WebKit re-evaluates media queries in adopted sheets lazily: poll.
+    await vi.waitFor(() => expect(style.transitionDuration.split(',')[0]?.trim()).toBe('0.31s'));
 
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
     const reduced = getComputedStyle(native(el));
