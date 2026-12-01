@@ -1,6 +1,7 @@
 # UndUI (SwiftUI)
 
 **Status: 0.1.0 preview.** Built and tested only in CI (macOS runners). Not tagged yet.
+Install: see [`docs/install-native.md`](../../docs/install-native.md).
 
 UND UI for SwiftUI on iOS, iPadOS, macOS and visionOS. It styles the system controls (`Button`
 through `ButtonStyle`, `Toggle` through `ToggleStyle`), so keyboard activation, focus, VoiceOver
@@ -105,28 +106,40 @@ rebuild the tokens package and copy it again.
 
 ## Distribution
 
-SwiftPM resolves packages from a git URL whose **root** holds `Package.swift`, with plain semver
-tags (`0.1.0`). This package lives in `native/swift` of the monorepo, so it is published through a
-mirror repository, `und-ui-swift`, which does not exist yet. The monorepo stays the source of
-truth; the mirror only receives split history and tags.
+Full install instructions are in [`docs/install-native.md`](../../docs/install-native.md).
 
-Release steps for a maintainer, once the mirror exists:
-
-```sh
-git subtree split --prefix native/swift -b swift-split   # history of native/swift only
-git push git@github.com:mayank-urnextdoor/und-ui-swift.git swift-split:main
-git tag 0.1.0 swift-split
-git push git@github.com:mayank-urnextdoor/und-ui-swift.git 0.1.0
-```
-
-Consumers then add:
+SwiftPM only reads a `Package.swift` at the root of a git repository, so the monorepo has a root
+`Package.swift` whose targets point into `native/swift` with `path:`. There is no mirror
+repository. This directory's `Package.swift` stays for local work (`swift build`, `swift test`,
+Xcode **Add Local**); CI checks that both manifests declare the same products and targets.
 
 ```swift
-.package(url: "https://github.com/mayank-urnextdoor/und-ui-swift.git", from: "0.1.0")
+.package(url: "https://github.com/mayank-urnextdoor/und-ui", from: "0.1.0")
+// target dependency:
+.product(name: "UndUI", package: "und-ui")
 ```
 
-Until then, use a local package: in Xcode, **File > Add Package Dependencies > Add Local**, and
-pick `native/swift` in a clone of the monorepo.
+In Xcode: **File > Add Package Dependencies...**, paste `https://github.com/mayank-urnextdoor/und-ui`,
+choose **Up to Next Major Version** from `0.1.0`, and add the `UndUI` product to your target.
+
+**Release tags.** A Swift release is two tags on the same commit: `0.1.0` and `0.1.0@swift-6`.
+SwiftPM reads every tag that parses as a version, with or without a leading `v`, so npm's
+`v0.1.0`-style tags would otherwise look like Swift releases. When any `@swift-6` tags exist,
+Swift 6 toolchains read only those and ignore all other tags. Push both in one go:
+
+```sh
+git tag 0.1.0 && git tag 0.1.0@swift-6
+git push --atomic origin 0.1.0 0.1.0@swift-6
+```
+
+`.github/workflows/release-native.yml` checks the pair and builds and tests the tag through the
+root manifest.
+
+SwiftPM and Xcode clone the whole monorepo (about 6 MB of history today) into their cache, then
+build only these targets.
+
+There is no CocoaPods podspec: CocoaPods trunk stops accepting new pods and versions on
+2 December 2026 (it becomes read-only), so a new pod could never be published or updated there.
 
 ## Not in v0.1
 
