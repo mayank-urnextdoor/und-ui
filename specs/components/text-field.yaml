@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: text-field
+name: Text field
+tag: und-text-field
+specVersion: 0.1.0
+summary: A labelled single-line text input with description and error.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy:
+  [label, requiredIndicator, description, box, startAdornment, input, endAdornment, errorMessage]
+
+props:
+  type:
+    type: enum
+    values: [text, email, url, tel, password, search, number]
+    default: text
+    attribute: type
+    description: Input type.
+  value:
+    type: string
+    default: ''
+    attribute: value
+    description: Current value; the attribute also sets the reset default.
+  defaultValue:
+    type: string
+    attribute: default-value
+    description: Value restored on form reset.
+    platforms: [web, css]
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Size of the field.
+  readOnly:
+    type: boolean
+    default: false
+    attribute: readonly
+    description: Read-only value (focusable and submitted).
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: Placeholder hint; never a substitute for the label.
+  autocomplete:
+    type: string
+    attribute: autocomplete
+    description: Autofill hint, passed through (WCAG 1.3.5).
+    platforms: [web, css]
+  inputMode:
+    type: string
+    attribute: inputmode
+    description: Virtual keyboard hint.
+  enterKeyHint:
+    type: string
+    attribute: enterkeyhint
+    description: Label of the virtual keyboard Enter key.
+  minLength:
+    type: number
+    attribute: minlength
+    description: Minimum length (native validation).
+  maxLength:
+    type: number
+    attribute: maxlength
+    description: Maximum length (native, UTF-16 code units).
+  pattern:
+    type: string
+    attribute: pattern
+    description: Pattern the value must match.
+    platforms: [web, css]
+  min:
+    type: string
+    attribute: min
+    description: Minimum for type number.
+  max:
+    type: string
+    attribute: max
+    description: Maximum for type number.
+  step:
+    type: string
+    attribute: step
+    description: Step for type number.
+  label:
+    type: string
+    attribute: label
+    description: Visible label text.
+  description:
+    type: string
+    attribute: description
+    description: Help text, referenced by aria-describedby.
+  error:
+    type: string
+    attribute: error
+    description: Error message; marks the control invalid and sets custom validity. Shown after a visually hidden "Error:" prefix.
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: Requires a value (native constraint validation) and shows a "(required)" marker.
+  optional:
+    type: boolean
+    default: false
+    attribute: optional
+    description: Shows an "(optional)" marker after the label.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the control; a disabled fieldset also disables it.
+  name:
+    type: string
+    attribute: name
+    description: Name submitted with the form data.
+    platforms: [web, css]
+
+events:
+  - name: input
+    description: Native input event from the light-DOM control, bubbling through the host.
+  - name: change
+    description: Native change event when the value is committed; never fired mid IME composition.
+
+slots:
+  start: Leading adornment (icon or prefix text), moved into the box.
+  end: Trailing adornment (suffix or button), moved into the box.
+
+states: [enabled, hovered, focused, disabled, readonly, invalid]
+
+tokens:
+  box.border: border.control
+  box.borderHover: border.control-hover
+  box.background: bg.surface
+  box.radius: shape.control
+  box.minHeight.md: control.height.md
+  box.paddingInline: control.padding-x
+  focusRing.color: focus.ring
+  focusRing.width: focus.width
+  invalid.border: status.danger.fg
+
+a11y:
+  role: textbox (searchbox for type search)
+  name: The label prop via label[for] in the light DOM; aria-label on the host is moved to the input.
+  description: Description and error via aria-describedby.
+  keyboard:
+    - key: Tab
+      action: Moves focus into and out of the input.
+    - key: Enter
+      action: Submits the form (native implicit submission), never during IME composition.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+    ios: 44pt
+    android: 48dp
+  notes:
+    - dir="auto" by default for user content.
+    - IME composition is native; change fires on commit only.
+    - Supply your own input child to enhance server-rendered markup.
+
+platforms:
+  web:
+    element: und-text-field
+    cssClass: .und-text-field
+    notes: Native input, label, hint and error in the light DOM; the host is form-associated for reset and fieldset disabling.
+  flutter:
+    mapping: 'UndTextField on EditableText with Semantics(textField).'
+  swiftui:
+    mapping: 'TextField with UndTextFieldStyle.'
+  compose:
+    mapping: 'UndTextField on BasicTextField.'
+  react-native:
+    mapping: 'UndTextField on TextInput.'

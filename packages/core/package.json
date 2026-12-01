@@ -110,6 +110,38 @@
       "types": "./dist/card.d.ts",
       "default": "./dist/card.js"
     },
+    "./form-field.js": {
+      "types": "./dist/form-field.d.ts",
+      "default": "./dist/form-field.js"
+    },
+    "./text-field.js": {
+      "types": "./dist/text-field.d.ts",
+      "default": "./dist/text-field.js"
+    },
+    "./textarea.js": {
+      "types": "./dist/textarea.d.ts",
+      "default": "./dist/textarea.js"
+    },
+    "./checkbox.js": {
+      "types": "./dist/checkbox.d.ts",
+      "default": "./dist/checkbox.js"
+    },
+    "./radio-group.js": {
+      "types": "./dist/radio-group.d.ts",
+      "default": "./dist/radio-group.js"
+    },
+    "./radio.js": {
+      "types": "./dist/radio.d.ts",
+      "default": "./dist/radio.js"
+    },
+    "./switch.js": {
+      "types": "./dist/switch.d.ts",
+      "default": "./dist/switch.js"
+    },
+    "./slider.js": {
+      "types": "./dist/slider.d.ts",
+      "default": "./dist/slider.js"
+    },
     "./select.js": {
       "types": "./dist/select.d.ts",
       "default": "./dist/select.js"
@@ -194,6 +226,14 @@
     "./dist/avatar.js",
     "./dist/avatar-group.js",
     "./dist/card.js",
+    "./dist/form-field.js",
+    "./dist/text-field.js",
+    "./dist/textarea.js",
+    "./dist/checkbox.js",
+    "./dist/radio-group.js",
+    "./dist/radio.js",
+    "./dist/switch.js",
+    "./dist/slider.js",
     "./dist/select.js",
     "./dist/combobox.js",
     "./dist/alert.js",
@@ -211,11 +251,12 @@
     "custom-elements.json"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && cem analyze --config custom-elements-manifest.config.mjs",
+    "build": "node scripts/sync-light-styles.mjs --check && tsc -p tsconfig.build.json && cem analyze --config custom-elements-manifest.config.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --project ssr && vitest run --project browser",
     "size": "size-limit",
-    "test:chromium": "vitest run --project ssr && vitest run --project chromium"
+    "test:chromium": "vitest run --project ssr && vitest run --project chromium",
+    "styles:sync": "node scripts/sync-light-styles.mjs"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",

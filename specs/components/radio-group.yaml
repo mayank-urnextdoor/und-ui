@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: radio-group
+name: Radio group
+tag: und-radio-group
+specVersion: 0.1.0
+summary: A labelled group of radio options with description and error.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
+anatomy: [label, requiredIndicator, description, items, errorMessage]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: Visible group label (aria-labelledby).
+  description:
+    type: string
+    attribute: description
+    description: Group help text (aria-describedby).
+  error:
+    type: string
+    attribute: error
+    description: Group error message; marks the group invalid.
+  value:
+    type: string
+    default: ''
+    attribute: value
+    description: Value of the checked option.
+  defaultValue:
+    type: string
+    attribute: default-value
+    description: Value checked after a form reset (defaults to the initial value).
+    platforms: [web, css]
+  name:
+    type: string
+    attribute: name
+    description: Name shared by the options and submitted with the form.
+    platforms: [web, css]
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: Requires a choice (native radio validation).
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables every option.
+  orientation:
+    type: enum
+    values: [vertical, horizontal]
+    default: vertical
+    attribute: orientation
+    description: Layout of the options.
+
+events:
+  - name: input
+    description: Native input event from the light-DOM control, bubbling through the host.
+  - name: change
+    description: Native change event when the value is committed; never fired mid IME composition.
+
+slots:
+  default: und-radio options.
+
+states: [enabled, focused, disabled, invalid]
+
+a11y:
+  role: radiogroup
+  name: The label prop via aria-labelledby (same light-DOM tree).
+  description: Description and error via aria-describedby on the group.
+  keyboard:
+    - key: Tab / Shift+Tab
+      action: Into the group focuses the checked option (or the first enabled one); out of the group.
+    - key: Down / Right
+      action: Next enabled option, checks it, wraps (Left in RTL).
+    - key: Up / Left
+      action: Previous enabled option, checks it, wraps (Right in RTL).
+    - key: Space
+      action: Checks the focused option.
+  notes:
+    - Options are native radios that share a name, with one roving tab stop.
+
+platforms:
+  web:
+    element: und-radio-group
+    cssClass: .und-radio-group
+    notes: role radiogroup on the host; options are light-DOM und-radio elements. The CSS twin uses fieldset and legend.
+  flutter:
+    mapping: 'UndRadioGroup of UndRadio with Semantics(inMutuallyExclusiveGroup).'
+  swiftui:
+    mapping: 'UndRadioGroup with radio-group picker semantics.'
+  compose:
+    mapping: 'UndRadioGroup with selectableGroup and Role.RadioButton.'
+  react-native:
+    mapping: 'UndRadioGroup with accessibilityRole radiogroup.'

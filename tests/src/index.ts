@@ -7,6 +7,7 @@ import type { UndMediaOptions } from './commands.js';
 export * from './axe.js';
 export * from './cross-root.js';
 export * from './fixture.js';
+export * from './media.js';
 
 declare module 'vitest/browser' {
   interface BrowserCommands {

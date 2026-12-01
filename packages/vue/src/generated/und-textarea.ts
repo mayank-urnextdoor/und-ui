@@ -1,0 +1,78 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { defineComponent, h, type PropType } from 'vue';
+import '@und-ui/core/textarea.js';
+import type { UndTextarea as UndTextareaElement } from '@und-ui/core';
+
+/** A labelled multi-line text input that can grow with its content. */
+export const UndTextarea = defineComponent({
+  name: 'UndTextarea',
+  props: {
+    /** Current value. The initial value is also the default restored by a form reset, as on a native textarea. */
+    value: { type: String as PropType<UndTextareaElement['value']>, default: undefined },
+    /** Value restored on form reset (defaults to the initial `value`). */
+    defaultValue: { type: String as PropType<UndTextareaElement['defaultValue']>, default: undefined },
+    /** Visible rows (the minimum while auto-resizing). */
+    rows: { type: Number as PropType<UndTextareaElement['rows']>, default: undefined },
+    /** Grows the field with its content (up to `--und-textarea-max-height`). */
+    autoResize: { type: Boolean as PropType<UndTextareaElement['autoResize']>, default: undefined },
+    /** Which directions the user can resize the field in. */
+    resize: { type: String as PropType<UndTextareaElement['resize']>, default: undefined },
+    /** Makes the value read-only (still focusable and submitted). */
+    readOnly: { type: Boolean as PropType<UndTextareaElement['readOnly']>, default: undefined },
+    /** Placeholder hint. Never a substitute for a label. */
+    placeholder: { type: String as PropType<UndTextareaElement['placeholder']>, default: undefined },
+    /** Autofill hint, passed through (WCAG 1.3.5). */
+    autocomplete: { type: String as PropType<UndTextareaElement['autocomplete']>, default: undefined },
+    /** Minimum length (native validation). */
+    minLength: { type: Number as PropType<UndTextareaElement['minLength']>, default: undefined },
+    /** Maximum length (native, counted in UTF-16 code units). */
+    maxLength: { type: Number as PropType<UndTextareaElement['maxLength']>, default: undefined },
+    /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+    label: { type: String as PropType<UndTextareaElement['label']>, default: undefined },
+    /** Help text under the label, referenced by `aria-describedby`. */
+    description: { type: String as PropType<UndTextareaElement['description']>, default: undefined },
+    /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+    error: { type: String as PropType<UndTextareaElement['error']>, default: undefined },
+    /** Requires a value before the form submits (native constraint validation). */
+    required: { type: Boolean as PropType<UndTextareaElement['required']>, default: undefined },
+    /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+    optional: { type: Boolean as PropType<UndTextareaElement['optional']>, default: undefined },
+    /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+    disabled: { type: Boolean as PropType<UndTextareaElement['disabled']>, default: undefined },
+    /** Name submitted with the form data. */
+    name: { type: String as PropType<UndTextareaElement['name']>, default: undefined },
+    /** `v-model` value, bound to `value`. */
+    modelValue: { type: String as PropType<UndTextareaElement['value']>, default: undefined },
+  },
+  emits: {
+    'input': (_event: InputEvent) => true,
+    'change': (_event: Event) => true,
+    'update:modelValue': (_value: UndTextareaElement['value']) => true,
+  },
+  setup(props, { slots, emit }) {
+    return () => {
+      // Only defined props are forwarded, so element defaults still apply.
+      const defined = Object.fromEntries(
+        Object.entries(props).filter(([key, value]) => value !== undefined && key !== 'modelValue'),
+      );
+      if (props.modelValue !== undefined) defined['value'] = props.modelValue;
+      return h(
+        'und-textarea',
+        {
+          ...defined,
+        onChange: (event: Event) => emit('change', event),
+        onInput: (event: InputEvent) => {
+          emit('input', event);
+          if ((event as InputEvent).isComposing) return;
+          emit('update:modelValue', (event.currentTarget as UndTextareaElement).value);
+        },
+        onCompositionend: (event: CompositionEvent) =>
+          emit('update:modelValue', (event.currentTarget as UndTextareaElement).value),
+        },
+        slots.default?.(),
+      );
+    };
+  },
+});

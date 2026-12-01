@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: checkbox
+name: Checkbox
+tag: und-checkbox
+specVersion: 0.1.0
+summary: A checkbox with label, description, error and an indeterminate state.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
+anatomy: [box, checkIcon, dashIcon, label, description, errorMessage]
+
+props:
+  checked:
+    type: boolean
+    default: false
+    attribute: checked
+    description: Checked state; the attribute also sets the reset default.
+  defaultChecked:
+    type: boolean
+    attribute: default-checked
+    description: Checked state restored on form reset.
+    platforms: [web, css]
+  indeterminate:
+    type: boolean
+    default: false
+    attribute: indeterminate
+    description: Mixed state for a partly checked parent; cleared when toggled.
+  value:
+    type: string
+    default: 'on'
+    attribute: value
+    description: Value submitted when checked.
+    platforms: [web, css]
+  label:
+    type: string
+    attribute: label
+    description: Visible label text.
+  description:
+    type: string
+    attribute: description
+    description: Help text, referenced by aria-describedby.
+  error:
+    type: string
+    attribute: error
+    description: Error message; marks the control invalid and sets custom validity. Shown after a visually hidden "Error:" prefix.
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: Requires a value (native constraint validation) and shows a "(required)" marker.
+  optional:
+    type: boolean
+    default: false
+    attribute: optional
+    description: Shows an "(optional)" marker after the label.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the control; a disabled fieldset also disables it.
+  name:
+    type: string
+    attribute: name
+    description: Name submitted with the form data.
+    platforms: [web, css]
+
+events:
+  - name: input
+    description: Native input event from the light-DOM control, bubbling through the host.
+  - name: change
+    description: Native change event when the value is committed; never fired mid IME composition.
+
+slots:
+  default: Label content (links allowed) when the label prop is not set.
+
+states: [enabled, hovered, focused, disabled, invalid, checked, indeterminate]
+
+tokens:
+  box.border: border.control
+  box.backgroundChecked: accent.solid
+  icon.color: fg.on-accent
+  focusRing.color: focus.ring
+
+a11y:
+  role: checkbox
+  name: Label content via label[for]; the whole label is clickable.
+  description: Description and error via aria-describedby.
+  keyboard:
+    - key: Space
+      action: Toggles; mixed goes to checked, then unchecked.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+    ios: 44pt
+    android: 48dp
+  notes:
+    - The native checkbox is the visible box, so aria-checked=mixed comes from input.indeterminate.
+
+platforms:
+  web:
+    element: und-checkbox
+    cssClass: .und-checkbox
+    notes: Native checkbox (appearance none) and label in the light DOM.
+  flutter:
+    mapping: 'UndCheckbox with Semantics(checked, mixed).'
+  swiftui:
+    mapping: 'Toggle with UndCheckboxToggleStyle.'
+  compose:
+    mapping: 'UndCheckbox on TriStateCheckbox semantics.'
+  react-native:
+    mapping: 'UndCheckbox on Pressable with accessibilityRole checkbox.'

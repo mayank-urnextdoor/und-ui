@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: textarea
+name: Textarea
+tag: und-textarea
+specVersion: 0.1.0
+summary: A labelled multi-line text input that can grow with its content.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [label, requiredIndicator, description, textarea, errorMessage]
+
+props:
+  value:
+    type: string
+    default: ''
+    attribute: value
+    description: Current value; the initial value is the reset default.
+  defaultValue:
+    type: string
+    attribute: default-value
+    description: Value restored on form reset.
+    platforms: [web, css]
+  rows:
+    type: number
+    default: 3
+    attribute: rows
+    description: Visible rows (the minimum while auto-resizing).
+  autoResize:
+    type: boolean
+    default: false
+    attribute: auto-resize
+    description: Grows with the content (field-sizing content, script fallback).
+  resize:
+    type: enum
+    values: [none, vertical, both]
+    default: vertical
+    attribute: resize
+    description: Directions the user can resize the field in.
+    platforms: [web, css]
+  readOnly:
+    type: boolean
+    default: false
+    attribute: readonly
+    description: Read-only value.
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: Placeholder hint.
+  autocomplete:
+    type: string
+    attribute: autocomplete
+    description: Autofill hint.
+    platforms: [web, css]
+  minLength:
+    type: number
+    attribute: minlength
+    description: Minimum length.
+  maxLength:
+    type: number
+    attribute: maxlength
+    description: Maximum length (UTF-16 code units).
+  label:
+    type: string
+    attribute: label
+    description: Visible label text.
+  description:
+    type: string
+    attribute: description
+    description: Help text, referenced by aria-describedby.
+  error:
+    type: string
+    attribute: error
+    description: Error message; marks the control invalid and sets custom validity. Shown after a visually hidden "Error:" prefix.
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: Requires a value (native constraint validation) and shows a "(required)" marker.
+  optional:
+    type: boolean
+    default: false
+    attribute: optional
+    description: Shows an "(optional)" marker after the label.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the control; a disabled fieldset also disables it.
+  name:
+    type: string
+    attribute: name
+    description: Name submitted with the form data.
+    platforms: [web, css]
+
+events:
+  - name: input
+    description: Native input event from the light-DOM control, bubbling through the host.
+  - name: change
+    description: Native change event when the value is committed; never fired mid IME composition.
+
+states: [enabled, hovered, focused, disabled, readonly, invalid]
+
+tokens:
+  border: border.control
+  background: bg.surface
+  radius: shape.control
+  focusRing.color: focus.ring
+
+a11y:
+  role: textbox (multi-line)
+  name: The label prop via label[for] in the light DOM.
+  description: Description and error via aria-describedby.
+  keyboard:
+    - key: Enter
+      action: Inserts a new line.
+  notes:
+    - dir="auto" by default.
+
+platforms:
+  web:
+    element: und-textarea
+    cssClass: .und-textarea
+    notes: Native textarea in the light DOM; auto-resize uses field-sizing content with a script fallback.
+  flutter:
+    mapping: 'UndTextField(maxLines: null).'
+  swiftui:
+    mapping: 'TextField(axis: .vertical).'
+  compose:
+    mapping: 'UndTextField(singleLine = false).'
+  react-native:
+    mapping: 'UndTextField multiline.'

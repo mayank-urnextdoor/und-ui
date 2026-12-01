@@ -43,27 +43,37 @@ export const UndCombobox = defineComponent({
     inputValue: { type: String as PropType<UndComboboxElement['inputValue']>, default: undefined },
     /** Builds the polite announcement for the number of visible options. Override it to localise. */
     resultsMessage: { type: null as unknown as PropType<UndComboboxElement['resultsMessage']>, default: undefined },
+    /** `v-model` value, bound to `value`. */
+    modelValue: { type: String as PropType<UndComboboxElement['value']>, default: undefined },
   },
   emits: {
     'change': (_event: Event) => true,
     'input': (_event: Event) => true,
     'und-search': (_event: CustomEvent<unknown>) => true,
     'und-open-change': (_event: CustomEvent<unknown>) => true,
+    'update:modelValue': (_value: UndComboboxElement['value']) => true,
   },
   setup(props, { slots, emit }) {
     return () => {
       // Only defined props are forwarded, so element defaults still apply.
       const defined = Object.fromEntries(
-        Object.entries(props).filter(([, value]) => value !== undefined),
+        Object.entries(props).filter(([key, value]) => value !== undefined && key !== 'modelValue'),
       );
+      if (props.modelValue !== undefined) defined['value'] = props.modelValue;
       return h(
         'und-combobox',
         {
           ...defined,
         onChange: (event: Event) => emit('change', event),
-        onInput: (event: Event) => emit('input', event),
         onUndSearch: (event: CustomEvent<unknown>) => emit('und-search', event),
         onUndOpenChange: (event: CustomEvent<unknown>) => emit('und-open-change', event),
+        onInput: (event: Event) => {
+          emit('input', event);
+          if ((event as InputEvent).isComposing) return;
+          emit('update:modelValue', (event.currentTarget as UndComboboxElement).value);
+        },
+        onCompositionend: (event: CompositionEvent) =>
+          emit('update:modelValue', (event.currentTarget as UndComboboxElement).value),
         },
         slots.default?.(),
       );

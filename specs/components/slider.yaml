@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: slider
+name: Slider
+tag: und-slider
+specVersion: 0.1.0
+summary: A slider for a value or a range, with Intl-formatted value text.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
+anatomy: [label, description, track, range, thumb, endThumb, errorMessage]
+
+props:
+  value:
+    type: number
+    default: 0
+    attribute: value
+    description: The value, or the start of the range in range mode.
+  valueEnd:
+    type: number
+    attribute: value-end
+    description: End of the range in range mode (defaults to max).
+  min:
+    type: number
+    default: 0
+    attribute: min
+    description: Smallest value.
+  max:
+    type: number
+    default: 100
+    attribute: max
+    description: Largest value.
+  step:
+    type: number
+    default: 1
+    attribute: step
+    description: Value granularity.
+  largeStep:
+    type: number
+    attribute: large-step
+    description: PageUp/PageDown step (default 10% of the range).
+  range:
+    type: boolean
+    default: false
+    attribute: range
+    description: Two thumbs (start and end).
+  startLabel:
+    type: string
+    default: Minimum
+    attribute: start-label
+    description: Name suffix of the start thumb in range mode.
+  endLabel:
+    type: string
+    default: Maximum
+    attribute: end-label
+    description: Name suffix of the end thumb in range mode.
+  formatOptions:
+    type: string
+    attribute: null
+    description: Intl.NumberFormat options for aria-valuetext (property only).
+  valueText:
+    type: string
+    attribute: null
+    description: Custom aria-valuetext formatter function (property only).
+  label:
+    type: string
+    attribute: label
+    description: Visible label text.
+  description:
+    type: string
+    attribute: description
+    description: Help text, referenced by aria-describedby.
+  error:
+    type: string
+    attribute: error
+    description: Error message; marks the control invalid and sets custom validity. Shown after a visually hidden "Error:" prefix.
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: Requires a value (native constraint validation) and shows a "(required)" marker.
+  optional:
+    type: boolean
+    default: false
+    attribute: optional
+    description: Shows an "(optional)" marker after the label.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the control; a disabled fieldset also disables it.
+  name:
+    type: string
+    attribute: name
+    description: Name submitted with the form data.
+    platforms: [web, css]
+
+events:
+  - name: input
+    description: Native input event from the light-DOM control, bubbling through the host.
+  - name: change
+    description: Native change event when the value is committed; never fired mid IME composition.
+
+states: [enabled, hovered, focused, disabled, invalid]
+
+tokens:
+  track.background: bg.muted
+  track.border: border.control
+  range.background: accent.solid
+  thumb.border: accent.solid
+  thumb.background: bg.surface
+  focusRing.color: focus.ring
+
+a11y:
+  role: slider
+  name: Label via label[for]; in range mode each thumb is "<label> Minimum/Maximum" via aria-labelledby.
+  description: Description and error via aria-describedby.
+  keyboard:
+    - key: Right / Up
+      action: Increase by one step (Left increases in RTL).
+    - key: Left / Down
+      action: Decrease by one step (Right decreases in RTL).
+    - key: PageUp / PageDown
+      action: Increase or decrease by the large step.
+    - key: Home / End
+      action: Minimum or maximum.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+    ios: 44pt
+    android: 48dp
+  announce:
+    value: aria-valuetext from formatOptions (Intl, in the element language) or valueText.
+  notes:
+    - Native range inputs give iOS VoiceOver and TalkBack swipe adjustment.
+    - Clicking the track moves the nearest thumb, so dragging is never required (WCAG 2.5.7).
+
+platforms:
+  web:
+    element: und-slider
+    cssClass: .und-slider
+    notes: One or two native range inputs in the light DOM; range values submit twice under name.
+  flutter:
+    mapping: 'UndSlider / UndRangeSlider with Semantics(slider).'
+  swiftui:
+    mapping: 'Slider with UndSliderStyle.'
+  compose:
+    mapping: 'UndSlider / UndRangeSlider.'
+  react-native:
+    mapping: 'UndSlider with accessibilityRole adjustable.'

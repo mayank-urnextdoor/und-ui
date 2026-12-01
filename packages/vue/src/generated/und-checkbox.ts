@@ -1,0 +1,64 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { defineComponent, h, type PropType } from 'vue';
+import '@und-ui/core/checkbox.js';
+import type { UndCheckbox as UndCheckboxElement } from '@und-ui/core';
+
+/** A checkbox with label, description, error and an indeterminate state. */
+export const UndCheckbox = defineComponent({
+  name: 'UndCheckbox',
+  props: {
+    /** Mixed state (`aria-checked="mixed"`), for a parent of partly checked children. Cleared when the user toggles the checkbox. */
+    indeterminate: { type: Boolean as PropType<UndCheckboxElement['indeterminate']>, default: undefined },
+    /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
+    checked: { type: Boolean as PropType<UndCheckboxElement['checked']>, default: undefined },
+    /** Checked state restored on form reset (defaults to the initial `checked`). */
+    defaultChecked: { type: Boolean as PropType<UndCheckboxElement['defaultChecked']>, default: undefined },
+    /** Value submitted with `name` when checked. */
+    value: { type: String as PropType<UndCheckboxElement['value']>, default: undefined },
+    /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+    label: { type: String as PropType<UndCheckboxElement['label']>, default: undefined },
+    /** Help text under the label, referenced by `aria-describedby`. */
+    description: { type: String as PropType<UndCheckboxElement['description']>, default: undefined },
+    /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+    error: { type: String as PropType<UndCheckboxElement['error']>, default: undefined },
+    /** Requires a value before the form submits (native constraint validation). */
+    required: { type: Boolean as PropType<UndCheckboxElement['required']>, default: undefined },
+    /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+    optional: { type: Boolean as PropType<UndCheckboxElement['optional']>, default: undefined },
+    /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+    disabled: { type: Boolean as PropType<UndCheckboxElement['disabled']>, default: undefined },
+    /** Name submitted with the form data. */
+    name: { type: String as PropType<UndCheckboxElement['name']>, default: undefined },
+    /** `v-model` value, bound to `checked`. */
+    modelValue: { type: Boolean as PropType<UndCheckboxElement['checked']>, default: undefined },
+  },
+  emits: {
+    'input': (_event: InputEvent) => true,
+    'change': (_event: Event) => true,
+    'update:modelValue': (_value: UndCheckboxElement['checked']) => true,
+  },
+  setup(props, { slots, emit }) {
+    return () => {
+      // Only defined props are forwarded, so element defaults still apply.
+      const defined = Object.fromEntries(
+        Object.entries(props).filter(([key, value]) => value !== undefined && key !== 'modelValue'),
+      );
+      if (props.modelValue !== undefined) defined['checked'] = props.modelValue;
+      return h(
+        'und-checkbox',
+        {
+          ...defined,
+        onInput: (event: InputEvent) => emit('input', event),
+        onChange: (event: Event) => {
+          emit('change', event);
+          if ((event as InputEvent).isComposing) return;
+          emit('update:modelValue', (event.currentTarget as UndCheckboxElement).checked);
+        },
+        },
+        slots.default?.(),
+      );
+    };
+  },
+});

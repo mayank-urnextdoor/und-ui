@@ -27,6 +27,12 @@ import { readFileSync } from 'node:fs';
  * @property {ComponentProp[]} props
  * @property {ComponentEvent[]} events
  * @property {string[]} slots
+ * @property {ComponentModel | undefined} model  Two-way binding (v-model, ControlValueAccessor)
+ *
+ * @typedef {object} ComponentModel
+ * @property {string} prop        Property holding the value (`value` or `checked`)
+ * @property {string} event       Native event that reports a user change (`input` or `change`)
+ * @property {boolean} isBoolean
  */
 
 /** DOM event interfaces that are safe to reference from generated code. */
@@ -69,6 +75,27 @@ export function safeEventType(text) {
     return value;
   }
   return 'CustomEvent<unknown>';
+}
+
+/**
+ * Form controls get two-way binding in the wrappers. Convention: a public
+ * `checked` property with a `change` event (checkbox, switch), or a public
+ * `value` property with an `input` event (text field, slider) or a `change`
+ * event. Elements without such an event (buttons) get no model.
+ * @param {ComponentProp[]} props
+ * @param {ComponentEvent[]} events
+ * @returns {ComponentModel | undefined}
+ */
+export function findModel(props, events) {
+  const has = (/** @type {string} */ name) => events.some((event) => event.name === name);
+  const prop = (/** @type {string} */ name) => props.find((p) => p.name === name);
+  const checked = prop('checked');
+  if (checked && has('change')) return { prop: 'checked', event: 'change', isBoolean: true };
+  if (prop('value')) {
+    if (has('input')) return { prop: 'value', event: 'input', isBoolean: false };
+    if (has('change')) return { prop: 'value', event: 'change', isBoolean: false };
+  }
+  return undefined;
 }
 
 /**
@@ -129,6 +156,7 @@ export function getComponents(manifest, options = {}) {
         props,
         events,
         slots: (declaration.slots ?? []).map((/** @type {any} */ slot) => slot.name),
+        model: findModel(props, events),
       });
     }
   }

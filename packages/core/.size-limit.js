@@ -2,10 +2,13 @@
 // Research 03 §6.3: shared runtime ≤ 10 kB counted once; leaf components
 // ≤ 2 kB; form-level components ≤ 4 kB; overlays ≤ 6 kB (each overlay is held
 // below that, with headroom). und-select and und-combobox exceed the form
-// target (two rendering modes plus the shared listbox). Per-component entries exclude the
-// shared runtime (Lit + UndElement + controllers + utils), which is counted
+// target (two rendering modes plus the shared listbox). Per-component entries
+// exclude the shared runtime (Lit + UndElement + controllers + utils), which is counted
 // in the "core runtime" entry. Lazy fallbacks (Floating UI, the invokers
 // polyfill) load only in browsers that need them and are not counted.
+// Light-DOM form controls (ADR 0002) also carry their adopted CSS (the same
+// text as @und-ui/css, about 1-2 kB gzip each), so their budgets sit above
+// the 4 kB JS-only target.
 
 const lazy = ['@floating-ui/dom', 'invokers-polyfill', 'invokers-polyfill/fn'];
 
@@ -196,6 +199,69 @@ export default [
     limit: '5.5 kB',
   },
   {
+    name: 'und-form-field + error summary (excl. runtime)',
+    path: 'dist/form-field.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '4.5 kB',
+  },
+  {
+    name: 'und-text-field (excl. runtime)',
+    path: 'dist/text-field.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '4.75 kB',
+  },
+  {
+    name: 'und-textarea (excl. runtime)',
+    path: 'dist/textarea.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '4.5 kB',
+  },
+  {
+    name: 'und-checkbox (excl. runtime)',
+    path: 'dist/checkbox.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '4.75 kB',
+  },
+  {
+    name: 'und-radio-group + und-radio (excl. runtime)',
+    path: 'dist/radio-group.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '5.5 kB',
+  },
+  {
+    name: 'und-switch (excl. runtime)',
+    path: 'dist/switch.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '4.75 kB',
+  },
+  {
+    name: 'und-slider (excl. runtime)',
+    path: 'dist/slider.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '5.75 kB',
+  },
+  {
     name: 'und-select (excl. runtime)',
     path: 'dist/select.js',
     import: '*',
@@ -273,7 +339,10 @@ export default [
     import: '*',
     ignore: lazy,
     gzip: true,
-    // Grows with every component; Phase B (button family + 9 primitives) lands at ~17.7 kB.
-    limit: '32 kB',
+    // Grows with every component; Phase B (button family + 9 primitives) lands at ~17.7 kB,
+    // Phase D overlays near 32 kB, Phase C forms (with their light-DOM CSS) at ~41.3 kB,
+    // Phase E/F (select, combobox, alert, accordion, tabs, breadcrumb, pagination,
+    // table) at ~54.9 kB.
+    limit: '56 kB',
   },
 ];

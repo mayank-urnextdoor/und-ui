@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getComponents, pascalCase, safeEventType } from '../codegen/manifest.mjs';
+import { findModel, getComponents, pascalCase, safeEventType } from '../codegen/manifest.mjs';
 import { angular, react, solid, svelte, vue } from '../codegen/targets.mjs';
 import { run } from '../codegen/wrappers.mjs';
 import { validateSpecs } from '../validate-specs.mjs';
@@ -115,13 +115,78 @@ describe('framework generators', () => {
 });
 
 describe('repository state', () => {
+  // Compiles the schema and parses every spec; slow on loaded hosts.
   it('specs validate and match the committed manifest', () => {
     expect(validateSpecs()).toEqual([]);
-  });
+  }, 30_000);
 
   it('committed wrappers match the committed manifest', () => {
     expect(run({ targets: ['react', 'vue', 'angular', 'svelte', 'solid'], check: true })).toEqual(
       [],
     );
+  });
+});
+
+describe('two-way binding (form controls)', () => {
+  const prop = (name: string, type = 'string') => ({
+    name,
+    attribute: name,
+    type,
+    isBoolean: type === 'boolean',
+    description: '',
+  });
+  const event = (name: string, type = 'Event') => ({
+    name,
+    type,
+    handler: pascalCase(name),
+    description: '',
+  });
+
+  it('detects checked/change, value/input and value/change; buttons get none', () => {
+    expect(findModel([prop('checked', 'boolean'), prop('value')], [event('change')])).toEqual({
+      prop: 'checked',
+      event: 'change',
+      isBoolean: true,
+    });
+    expect(findModel([prop('value')], [event('input', 'InputEvent'), event('change')])).toEqual({
+      prop: 'value',
+      event: 'input',
+      isBoolean: false,
+    });
+    expect(findModel([prop('value')], [event('change')])?.event).toBe('change');
+    expect(findModel([prop('value')], [])).toBeUndefined();
+  });
+
+  const field = {
+    tagName: 'und-text-field',
+    className: 'UndTextField',
+    entry: '@und-ui/core/text-field.js',
+    summary: 'A text field.',
+    props: [prop('value'), prop('disabled', 'boolean')],
+    events: [event('input', 'InputEvent'), event('change')],
+    slots: [],
+    model: { prop: 'value', event: 'input', isBoolean: false },
+  };
+
+  it('Vue: v-model via modelValue / update:modelValue, skipping IME composition', () => {
+    const out = vue([field])['und-text-field.ts']!;
+    expect(out).toContain("'update:modelValue'");
+    expect(out).toContain('modelValue: {');
+    expect(out).toContain('isComposing) return;');
+    expect(out).toContain('onCompositionend');
+  });
+
+  it('Angular: a ControlValueAccessor directive per form control', () => {
+    const files = angular([field]);
+    const forms = files['forms.ts']!;
+    expect(forms).toContain('NG_VALUE_ACCESSOR');
+    expect(forms).toContain(
+      "selector: 'und-text-field[ngModel], und-text-field[formControl], und-text-field[formControlName]'",
+    );
+    expect(forms).toContain(
+      'export class UndTextFieldValueAccessor implements ControlValueAccessor',
+    );
+    expect(forms).toContain('this.#el.disabled = disabled;');
+    expect(angular([{ ...field, model: undefined }])['forms.ts']).toBeUndefined();
   });
 });

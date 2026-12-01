@@ -1,0 +1,80 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { defineComponent, h, type PropType } from 'vue';
+import '@und-ui/core/slider.js';
+import type { UndSlider as UndSliderElement } from '@und-ui/core';
+
+/** A slider for a value or a range, with Intl-formatted value text. */
+export const UndSlider = defineComponent({
+  name: 'UndSlider',
+  props: {
+    /** The value (single mode) or the start of the range (range mode). */
+    value: { type: Number as PropType<UndSliderElement['value']>, default: undefined },
+    /** The end of the range (range mode). Defaults to `max`. */
+    valueEnd: { type: Number as PropType<UndSliderElement['valueEnd']>, default: undefined },
+    /** Smallest value. */
+    min: { type: Number as PropType<UndSliderElement['min']>, default: undefined },
+    /** Largest value. */
+    max: { type: Number as PropType<UndSliderElement['max']>, default: undefined },
+    /** Granularity of the value (arrow keys move one step). */
+    step: { type: Number as PropType<UndSliderElement['step']>, default: undefined },
+    /** Step for PageUp/PageDown. Defaults to 10% of the range, rounded to `step`. */
+    largeStep: { type: Number as PropType<UndSliderElement['largeStep']>, default: undefined },
+    /** Two thumbs: `value` is the start and `value-end` the end of the range. */
+    range: { type: Boolean as PropType<UndSliderElement['range']>, default: undefined },
+    /** Accessible name suffix of the start thumb in range mode. */
+    startLabel: { type: String as PropType<UndSliderElement['startLabel']>, default: undefined },
+    /** Accessible name suffix of the end thumb in range mode. */
+    endLabel: { type: String as PropType<UndSliderElement['endLabel']>, default: undefined },
+    /** `Intl.NumberFormat` options for `aria-valuetext`, in the element's language, for example `{ style: 'currency', currency: 'INR' }` gives "₹1,50,000" in `en-IN`. */
+    formatOptions: { type: null as unknown as PropType<UndSliderElement['formatOptions']>, default: undefined },
+    /** Custom `aria-valuetext` formatter; wins over `formatOptions`. */
+    valueText: { type: null as unknown as PropType<UndSliderElement['valueText']>, default: undefined },
+    /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+    label: { type: String as PropType<UndSliderElement['label']>, default: undefined },
+    /** Help text under the label, referenced by `aria-describedby`. */
+    description: { type: String as PropType<UndSliderElement['description']>, default: undefined },
+    /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+    error: { type: String as PropType<UndSliderElement['error']>, default: undefined },
+    /** Requires a value before the form submits (native constraint validation). */
+    required: { type: Boolean as PropType<UndSliderElement['required']>, default: undefined },
+    /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+    optional: { type: Boolean as PropType<UndSliderElement['optional']>, default: undefined },
+    /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+    disabled: { type: Boolean as PropType<UndSliderElement['disabled']>, default: undefined },
+    /** Name submitted with the form data. */
+    name: { type: String as PropType<UndSliderElement['name']>, default: undefined },
+    /** `v-model` value, bound to `value`. */
+    modelValue: { type: Number as PropType<UndSliderElement['value']>, default: undefined },
+  },
+  emits: {
+    'input': (_event: InputEvent) => true,
+    'change': (_event: Event) => true,
+    'update:modelValue': (_value: UndSliderElement['value']) => true,
+  },
+  setup(props, { slots, emit }) {
+    return () => {
+      // Only defined props are forwarded, so element defaults still apply.
+      const defined = Object.fromEntries(
+        Object.entries(props).filter(([key, value]) => value !== undefined && key !== 'modelValue'),
+      );
+      if (props.modelValue !== undefined) defined['value'] = props.modelValue;
+      return h(
+        'und-slider',
+        {
+          ...defined,
+        onChange: (event: Event) => emit('change', event),
+        onInput: (event: InputEvent) => {
+          emit('input', event);
+          if ((event as InputEvent).isComposing) return;
+          emit('update:modelValue', (event.currentTarget as UndSliderElement).value);
+        },
+        onCompositionend: (event: CompositionEvent) =>
+          emit('update:modelValue', (event.currentTarget as UndSliderElement).value),
+        },
+        slots.default?.(),
+      );
+    };
+  },
+});

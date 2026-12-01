@@ -18,6 +18,13 @@
 @import url('./components/popover.css');
 @import url('./components/tooltip.css');
 @import url('./components/visually-hidden.css');
+@import url('./components/form-field.css');
+@import url('./components/text-field.css');
+@import url('./components/textarea.css');
+@import url('./components/checkbox.css');
+@import url('./components/radio.css');
+@import url('./components/switch.css');
+@import url('./components/slider.css');
 @import url('./components/link.css');
 @import url('./components/divider.css');
 @import url('./components/badge.css');
