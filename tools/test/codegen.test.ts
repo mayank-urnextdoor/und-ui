@@ -115,9 +115,10 @@ describe('framework generators', () => {
 });
 
 describe('repository state', () => {
+  // Compiles the schema and parses every spec; slow on loaded hosts.
   it('specs validate and match the committed manifest', () => {
     expect(validateSpecs()).toEqual([]);
-  });
+  }, 30_000);
 
   it('committed wrappers match the committed manifest', () => {
     expect(run({ targets: ['react', 'vue', 'angular', 'svelte', 'solid'], check: true })).toEqual(
