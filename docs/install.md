@@ -21,9 +21,10 @@ Compose) are covered in `docs/install-native.md`.
 Every package is ESM-only and needs Node 22.12 or later for tooling. The wrappers depend on
 `@und-ui/core`, so you only need to add the wrapper for your framework.
 
-> **Status: pre-alpha.** The packages are **not on npm yet**. Until they are, install them from
-> a GitHub Release (below). The npm commands are what will work once the first version is
-> published.
+> **Status: pre-alpha.** The packages are **not on npm yet**, and the first release (`npm-v0.1.0`)
+> is not out yet. From that release on, install them from the GitHub Release (below) until the
+> npm publish; before it, build from source. The npm commands are what will work once the first
+> version is published.
 
 ## From npm
 
@@ -57,7 +58,7 @@ import '@und-ui/css'; // :not(:defined) styles and the CSS-only layer
 
 With Tailwind CSS v4: `@import '@und-ui/tailwind';` in your CSS.
 
-## From a GitHub Release (works today)
+## From a GitHub Release (before the npm publish)
 
 Each JS release is a GitHub Release on a tag `npm-vX.Y.Z` (for example `npm-v0.1.0`). It has one
 tarball per package and a `SHA256SUMS` file. The tarballs are the exact files that are (or will
