@@ -9,6 +9,9 @@ export default defineConfig({
     // Firefox sessions fail to connect when many test files open pages at
     // once on a loaded machine; one file at a time per engine is stable.
     fileParallelism: false,
+    // Vitest reads the connect timeout from the root config, not the project.
+    // Firefox can take over a minute to start while other engines launch.
+    browser: { connectTimeout: 180_000 },
     projects: [
       {
         test: {
@@ -31,8 +34,6 @@ export default defineConfig({
             provider: playwright(),
             commands: undCommands,
             screenshotFailures: false,
-            // Firefox can take over a minute to start while other engines launch.
-            connectTimeout: 180_000,
             instances: engines.map((browser) => ({ browser, name: browser })),
           },
         },
