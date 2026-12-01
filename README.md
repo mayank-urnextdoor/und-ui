@@ -20,8 +20,8 @@ Most UI libraries pick one platform and one framework. UND UI starts from a shar
 - **Native packages, not web views.** Flutter, SwiftUI, Jetpack Compose and React Native get real native components (previews today, with 5 to 8 components each).
 - **Accessibility checked by tests.** axe and keyboard tests run in three browser engines. Every documented text and UI colour pair, in all 22 theme, mode and contrast combinations, is checked against WCAG 2.2 AA in CI. There has been no manual screen reader pass yet.
 - **Indic scripts are first-class.** Self-hosted Noto fonts for nine Indic scripts, and taller line heights and zero letter spacing applied automatically from the `lang` attribute.
-- **Built for strict CSP.** UND UI's own code has no `eval` and no HTML-string sinks (ESLint bans them), and styles use constructable stylesheets. Running under a strict CSP with Trusted Types enforced is being verified for v0.1.0; it is not tested on `main` yet.
-- **Size budgets.** The shared runtime (Lit, the base class and controllers) stays under a 10 kB gzip budget, and each component has its own budget. `pnpm size` fails in CI when one is exceeded.
+- **Built for strict CSP.** UND UI's own code has no `eval` and no HTML-string sinks (ESLint bans them), and styles use constructable stylesheets. A browser test suite renders every component under a strict CSP with Trusted Types enforced, in Chromium, Firefox and WebKit. Invoker commands use a small built-in fallback with no `eval` and no prototype patches, loaded only in browsers that need it. See [SECURITY.md](SECURITY.md).
+- **Size budgets.** The shared runtime (Lit, the base class and controllers) stays under a 10.5 kB gzip budget, and each component has its own budget. `pnpm size` fails in CI when one is exceeded.
 
 ## How it compares
 
