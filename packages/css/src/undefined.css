@@ -240,7 +240,7 @@
   /* Links cannot work without JS; they look like links but are not. */
   und-link:not(:defined)[href],
   und-breadcrumb-item:not(:defined)[href] {
-    color: var(--und-color-link, #0b57d0);
+    color: var(--und-link-color, var(--und-link-default, #4b4dd5));
     text-decoration: underline;
   }
 }
