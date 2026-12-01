@@ -12,7 +12,7 @@ A fixed browser version list goes stale. Browserslist supports Baseline queries 
 - The hard floor is **Baseline widely available**, expressed as the browserslist query `baseline widely available with downstream`.
 - **Internet Explorer is not supported**, and no IE-specific work is done.
 - Features newer than the floor are progressive enhancements behind `@supports` or JavaScript feature detection, always with a working fallback.
-- Invoker commands (`command` / `commandfor`) fall back to a small built-in implementation (`utils/invoker-commands.ts`), **installed only when the feature is unsupported** and only by the elements that use invokers (button, dialog, drawer, popover). It has no `oncommand` attribute support, no `eval` and patches no built-in prototypes or globals.
+- Invoker commands (`command` / `commandfor`) fall back to a small built-in implementation (`utils/invoker-commands-fallback.ts`), **imported lazily only when the feature is unsupported**, so supporting browsers never download it, and only by the elements that use invokers (button, dialog, drawer, popover). It has no `oncommand` attribute support, no `eval` and patches no built-in prototypes or globals.
 - Positioning uses **CSS anchor positioning** when `CSS.supports('anchor-name: --a')` (and the needed sub-features) are available, with a lazily loaded **`@floating-ui/dom`** fallback.
 - **Graceful baseline** for older browsers: components load via `<script type="module">`, which very old browsers ignore without errors. Content stays in light DOM, and the CSS-only layer styles `:not(:defined)` tags and native elements, so pages remain unstyled-but-usable (readable, native form posts work) with no JavaScript errors.
 

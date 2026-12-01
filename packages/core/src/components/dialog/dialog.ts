@@ -67,7 +67,7 @@ export class UndDialog extends UndElement {
   /** Registers the element and the invoker commands fallback where it is needed. */
   static override define(this: typeof UndElement, tagName?: string): void {
     super.define(tagName);
-    installInvokerCommands();
+    void installInvokerCommands();
   }
   static override styles: CSSResultGroup = dialogStyles;
 

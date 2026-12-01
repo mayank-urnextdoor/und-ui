@@ -1,5 +1,6 @@
 /**
- * The invoker commands fallback (utils/invoker-commands.ts). The test engines
+ * The invoker commands fallback (utils/invoker-commands-fallback.ts, loaded
+ * lazily by utils/invoker-commands.ts). The test engines
  * support invoker commands natively, so these tests drive the fallback
  * directly (`invoke()`, `handleInvokerClick()`) without a real click, which
  * would also trigger the native behaviour. The strict-CSP browser suite in
@@ -8,17 +9,20 @@
 import { cleanupFixtures, fixture } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import source from '../src/utils/invoker-commands.ts?raw';
+import loaderSource from '../src/utils/invoker-commands.ts?raw';
+import fallbackSource from '../src/utils/invoker-commands-fallback.ts?raw';
 import '../src/button.js';
 import type { UndButton } from '../src/components/button/button.js';
 import {
   commandTargetOf,
-  handleInvokerClick,
-  invoke,
-  normalizeCommand,
   setCommandForElement,
   type InvokerCommandEvent,
 } from '../src/utils/invoker-commands.js';
+import {
+  handleInvokerClick,
+  invoke,
+  normalizeCommand,
+} from '../src/utils/invoker-commands-fallback.js';
 
 afterEach(() => {
   cleanupFixtures();
@@ -169,7 +173,9 @@ describe('invoker commands fallback', () => {
     if (!('oncommand' in HTMLElement.prototype)) {
       expect((globalThis as { undPwned?: boolean }).undPwned).toBeUndefined();
     }
-    const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+    const code = (loaderSource + fallbackSource)
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/\/\/.*$/gm, '');
     expect(code).not.toMatch(/\beval\b|\bFunction\s*\(|oncommand|getAttribute\('on|innerHTML/);
     expect(code).not.toMatch(/\.prototype\s*[.[][^;]*=|defineProperty\(\s*globalThis/);
   });

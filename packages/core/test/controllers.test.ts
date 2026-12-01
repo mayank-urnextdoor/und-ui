@@ -289,10 +289,10 @@ describe('ids, live announcer, locale, invokers', () => {
     await vi.waitFor(() => expect(el.locale.isRtl).toBe(true));
   });
 
-  it('installs the invoker fallback without patching built-ins', () => {
+  it('installs the invoker fallback without patching built-ins', async () => {
     const before = Object.getOwnPropertyNames(HTMLButtonElement.prototype).sort();
     const commandEvent = (globalThis as { CommandEvent?: unknown }).CommandEvent;
-    installInvokerCommands();
+    await installInvokerCommands();
     expect(typeof supportsInvokerCommands()).toBe('boolean');
     expect(Object.getOwnPropertyNames(HTMLButtonElement.prototype).sort()).toEqual(before);
     expect((globalThis as { CommandEvent?: unknown }).CommandEvent).toBe(commandEvent);

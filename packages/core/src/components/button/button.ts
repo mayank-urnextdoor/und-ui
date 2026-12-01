@@ -55,7 +55,7 @@ export class UndButton extends UndElement {
   /** Registers the element and the invoker commands fallback where it is needed. */
   static override define(this: typeof UndElement, tagName?: string): void {
     super.define(tagName);
-    installInvokerCommands();
+    void installInvokerCommands();
   }
   static formAssociated = true;
   static override shadowRootOptions: ShadowRootInit = {
