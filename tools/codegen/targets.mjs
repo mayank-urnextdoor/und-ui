@@ -374,7 +374,7 @@ export function svelte(components) {
       .join(' | ') || 'never';
   const elements = components
     .map(
-      (c) => `    '${c.tagName}': Omit<HTMLAttributes<${elementAlias(c)}>, ${omitted(c)}> & {
+      (c) => `    '${c.tagName}': Omit<SvelteHTMLAttributes<${elementAlias(c)}>, ${omitted(c)}> & {
 ${c.props.map((p) => `${doc(p.description, '      ')}      ${p.name}?: ${propType(c, p)};\n`).join('')}${attributeEntries(c)}${c.events
         .map((e) => `      'on${e.name}'?: (event: ${e.type}) => void;\n`)
         .join('')}    };`,
@@ -384,7 +384,9 @@ ${c.props.map((p) => `${doc(p.description, '      ')}      ${p.name}?: ${propTyp
     'elements.ts': `${HEADER}
 // Svelte 5 sets props on custom elements as properties when the element
 // defines them, so both camelCase properties and kebab-case attributes are typed.
-import type { HTMLAttributes } from 'svelte/elements';
+// The import is aliased: inside the augmentation an unaliased name resolves to
+// the augmented module, so tsc drops the import from the emitted .d.ts.
+import type { HTMLAttributes as SvelteHTMLAttributes } from 'svelte/elements';
 ${importElementTypes(components)}
 
 declare module 'svelte/elements' {
@@ -405,7 +407,7 @@ export const undTagNames = [${components.map((c) => `'${c.tagName}'`).join(', ')
 export function solid(components) {
   const elements = components
     .map(
-      (c) => `      '${c.tagName}': JSX.HTMLAttributes<${elementAlias(c)}> & {
+      (c) => `      '${c.tagName}': SolidJSX.HTMLAttributes<${elementAlias(c)}> & {
 ${c.props
   .map((p) => {
     const attr = p.attribute ?? p.name;
@@ -420,7 +422,9 @@ ${c.props
     'elements.ts': `${HEADER}
 // Solid 2: plain keys set attributes, \`prop:\` keys set properties, and
 // \`on\` + capitalised event name (\`onUnd-change\`) listens to \`und-change\`.
-import type { JSX } from '@solidjs/web/jsx-runtime';
+// The import is aliased: inside the augmentation an unaliased JSX resolves to
+// the augmenting namespace, so tsc drops the import from the emitted .d.ts.
+import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
 ${importElementTypes(components)}
 
 declare module '@solidjs/web/jsx-runtime' {

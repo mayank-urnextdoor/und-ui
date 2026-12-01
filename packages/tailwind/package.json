@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Tailwind CSS v4 preset for UND UI: the @und-ui/tokens @theme mapping, variants that follow data-und-* attributes and OS settings, and und-* utilities for focus rings, surfaces, glass materials and springs.",
   "license": "MIT",
+  "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/tailwind#readme",
+  "bugs": {
+    "url": "https://github.com/mayank-urnextdoor/und-ui/issues"
+  },
   "type": "module",
   "repository": {
     "type": "git",
@@ -33,7 +37,8 @@
     "index.css",
     "theme.css",
     "src",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
@@ -51,5 +56,9 @@
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "vitest": "^4.1.12"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

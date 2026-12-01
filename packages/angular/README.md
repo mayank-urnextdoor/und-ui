@@ -1,0 +1,38 @@
+# @und-ui/angular
+
+Angular standalone components for **UND UI**, generated from the `@und-ui/core` Custom Elements
+Manifest, plus `ControlValueAccessor` directives for `ngModel` and reactive forms.
+
+**Status: pre-alpha.** APIs will change.
+
+## Install
+
+```sh
+npm install @und-ui/angular @und-ui/css
+```
+
+Peer dependencies: `@angular/core` 21 or later, and `@angular/forms` if you use
+`@und-ui/angular/forms`. Other package managers and tarball installs:
+[docs/install.md](https://github.com/mayank-urnextdoor/und-ui/blob/main/docs/install.md).
+
+## Use
+
+```ts
+import { Component } from '@angular/core';
+import { UndButton } from '@und-ui/angular';
+
+@Component({
+  selector: 'app-save',
+  imports: [UndButton],
+  template: `<und-button variant="solid" tone="primary">Save</und-button>`,
+})
+export class SaveComponent {}
+```
+
+`UND_UI_COMPONENTS` imports every component at once. For forms, import the value accessors from
+`@und-ui/angular/forms` (for example `UndCheckboxValueAccessor`). Add
+`node_modules/@und-ui/css/dist/und.css` to the `styles` array in `angular.json`.
+
+## License
+
+[MIT](LICENSE)
