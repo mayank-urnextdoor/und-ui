@@ -3,8 +3,8 @@
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
 // ControlValueAccessor directives: ngModel, formControl and formControlName on
 // UND UI form controls. Import from `@und-ui/angular/forms` (needs @angular/forms).
-import { Directive, ElementRef, forwardRef, inject } from '@angular/core';
-import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
+import { DestroyRef, Directive, type DoCheck, ElementRef, forwardRef, inject, Input } from '@angular/core';
+import { ControlContainer, NG_VALUE_ACCESSOR, NgControl, type AbstractControl, type ControlValueAccessor, type ValidationErrors } from '@angular/forms';
 import type { UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSlider as UndSliderElement, UndSwitch as UndSwitchElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement } from '@und-ui/core';
 
 /** Connects `<und-checkbox>` to Angular forms through `checked`. */
@@ -325,5 +325,76 @@ export class UndTextareaValueAccessor implements ControlValueAccessor {
   }
 }
 
-/** Every value accessor, for a standalone component's `imports`. */
-export const UND_UI_FORMS = [UndCheckboxValueAccessor, UndComboboxValueAccessor, UndRadioGroupValueAccessor, UndSelectValueAccessor, UndSliderValueAccessor, UndSwitchValueAccessor, UndTextFieldValueAccessor, UndTextareaValueAccessor] as const;
+/**
+ * Messages for `undControlError`: one message for any error, a message per
+ * validator key (`required`, `minlength`, ...), or a function of the errors.
+ */
+export type UndControlErrorMessages =
+  | string
+  | Readonly<Record<string, string>>
+  | ((errors: ValidationErrors) => string);
+
+/**
+ * Opt-in: shows the Angular control's validation state on the UND UI element.
+ * While the control is invalid and touched (or its form was submitted), the
+ * element's `error` is set to the message, which marks it invalid
+ * (`aria-invalid`) and shows the text; otherwise `error` is cleared. Do not
+ * also bind `[error]` on the same element.
+ *
+ * ```html
+ * <und-text-field formControlName="name" [undControlError]="{ required: 'Enter your name' }" />
+ * ```
+ *
+ * Without the directive, bind the message yourself:
+ * `[error]="name.invalid && name.touched ? 'Enter your name' : ''"`.
+ */
+@Directive({
+  selector: 'und-checkbox[undControlError], und-radio-group[undControlError], und-slider[undControlError], und-switch[undControlError], und-text-field[undControlError], und-textarea[undControlError]',
+})
+export class UndControlError implements DoCheck {
+  /** The message(s) to show; keys without a message fall back to "Invalid value". */
+  @Input() undControlError: UndControlErrorMessages = '';
+
+  readonly #el = inject<ElementRef<HTMLElement & { error: string }>>(ElementRef).nativeElement;
+  readonly #ngControl = inject(NgControl, { self: true, optional: true });
+  readonly #container = inject(ControlContainer, { optional: true });
+  #watched: AbstractControl | null = null;
+  #unsubscribe: (() => void) | undefined;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.#unsubscribe?.());
+  }
+
+  ngDoCheck(): void {
+    const control = this.#ngControl?.control ?? null;
+    if (control !== this.#watched) {
+      this.#unsubscribe?.();
+      this.#watched = control;
+      // Status and touched changes made outside a change detection pass.
+      const subscription = control?.events.subscribe(() => this.#sync());
+      this.#unsubscribe = subscription && (() => subscription.unsubscribe());
+    }
+    this.#sync();
+  }
+
+  #sync(): void {
+    const control = this.#watched;
+    if (!control) return;
+    const form = this.#container?.formDirective as { submitted?: boolean } | null | undefined;
+    const show = control.invalid && (control.touched || form?.submitted === true);
+    const message = show ? this.#message(control.errors ?? {}) : '';
+    if (this.#el.error !== message) this.#el.error = message;
+  }
+
+  #message(errors: ValidationErrors): string {
+    const messages = this.undControlError;
+    let message: string | undefined;
+    if (typeof messages === 'function') message = messages(errors);
+    else if (typeof messages === 'string') message = messages;
+    else message = Object.keys(errors).map((key) => messages[key]).find(Boolean);
+    return message || 'Invalid value';
+  }
+}
+
+/** Every value accessor and `UndControlError`, for a standalone component's `imports`. */
+export const UND_UI_FORMS = [UndCheckboxValueAccessor, UndComboboxValueAccessor, UndRadioGroupValueAccessor, UndSelectValueAccessor, UndSliderValueAccessor, UndSwitchValueAccessor, UndTextFieldValueAccessor, UndTextareaValueAccessor, UndControlError] as const;

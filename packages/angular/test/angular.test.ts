@@ -10,12 +10,12 @@ import {
   type ComponentRef,
   type Type,
 } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { createApplication } from '@angular/platform-browser';
 import { cleanupFixtures } from '@und-ui/test-utils';
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { UndTextFieldValueAccessor } from '../src/forms.js';
+import { UndControlError, UndTextFieldValueAccessor } from '../src/forms.js';
 import { UndButton, UndSwitch, UndTextField } from '../src/index.js';
 
 let app: ApplicationRef | undefined;
@@ -95,5 +95,52 @@ describe('@und-ui/angular', () => {
     await userEvent.click(button);
     expect(ref.instance.clicks).toBe(1);
     expect(ref.instance.pressed).toEqual([true]);
+  });
+
+  it('undControlError shows the control error once touched', async () => {
+    @Component({
+      selector: 'app-host',
+      imports: [UndTextField, ReactiveFormsModule, UndTextFieldValueAccessor, UndControlError],
+      template: `
+        <und-text-field
+          label="Name"
+          [formControl]="name"
+          [undControlError]="{ required: 'Enter your name' }"
+        ></und-text-field>
+        <button type="button">Next</button>
+      `,
+    })
+    class Host {
+      name = new FormControl('Asha', { nonNullable: true, validators: [Validators.required] });
+    }
+    const ref = await mount(Host);
+    const field = host!.querySelector('und-text-field')!;
+    await field.updateComplete;
+    const input = field.querySelector('input')!;
+    expect(field.error).toBe('');
+
+    await userEvent.clear(input);
+    await field.updateComplete;
+    // Invalid but not touched yet: no error.
+    expect(ref.instance.name.invalid).toBe(true);
+    expect(field.error).toBe('');
+
+    await userEvent.click(host!.querySelector('button')!);
+    await app!.whenStable();
+    await field.updateComplete;
+    expect(field.error).toBe('Enter your name');
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+
+    await userEvent.fill(input, 'Ravi');
+    await app!.whenStable();
+    await field.updateComplete;
+    expect(field.error).toBe('');
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+
+    // Programmatic state changes outside an event are reflected too.
+    ref.instance.name.setValue('');
+    await app!.whenStable();
+    await field.updateComplete;
+    expect(field.error).toBe('Enter your name');
   });
 });

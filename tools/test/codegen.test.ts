@@ -216,6 +216,13 @@ describe('two-way binding (form controls)', () => {
     expect(out).toContain('Native events (`input`, `change`) are not outputs');
   });
 
+  it('Angular: UndControlError only for controls with an `error` property', () => {
+    expect(angular([field])['forms.ts']).not.toContain('UndControlError');
+    const forms = angular([{ ...field, props: [...field.props, prop('error')] }])['forms.ts']!;
+    expect(forms).toContain("selector: 'und-text-field[undControlError]'");
+    expect(forms).toContain('UndTextFieldValueAccessor, UndControlError] as const');
+  });
+
   it('React: form controls are controlled through useControlledProp', () => {
     const out = react([field])['und-text-field.ts']!;
     expect(out).toContain("useControlledProp<UndTextFieldElement, 'value'>(");
