@@ -89,7 +89,7 @@ Competitor cells are our reading of each project's documentation in December 202
 
 ## Quick start (web)
 
-Nothing is on npm yet, and the first release (v0.1.0) is not out. From v0.1.0, each package ships as a `.tgz` tarball attached to the GitHub Release, and you install it by URL until the npm publish. Until then, build from source (see [Development](#development)). Install guides for npm, pnpm, yarn, bun and the CDN arrive with v0.1.0. For Flutter, SwiftUI, Android and React Native, see [docs/install-native.md](docs/install-native.md).
+Nothing is on npm yet, and the first release (v0.1.0) is not out. From v0.1.0, each package ships as a `.tgz` tarball attached to the GitHub Release, and you install it by URL until the npm publish. Until then, build from source (see [Development](#development)). [docs/install.md](docs/install.md) has the commands for npm, pnpm, yarn, bun and Deno, the tarball URLs, and the CDN plan (jsDelivr, once the packages are on npm). For Flutter, SwiftUI, Android and React Native, see [docs/install-native.md](docs/install-native.md).
 
 **1. Install** the tokens, the CSS layer and the web components:
 

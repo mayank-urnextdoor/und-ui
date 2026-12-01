@@ -157,6 +157,16 @@ export class UndBadge extends UndElement {
         .dot {
           background-color: CanvasText;
         }
+
+        :host([variant='solid']) .badge {
+          forced-color-adjust: none;
+          background-color: CanvasText;
+          color: Canvas;
+        }
+
+        :host([variant='solid']) .dot {
+          background-color: Canvas;
+        }
       }
     }
   `;

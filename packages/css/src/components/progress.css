@@ -81,6 +81,12 @@
     background: transparent;
   }
 
+  @keyframes und-progress-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
   @keyframes und-progress-sweep {
     from {
       background-position: 100% 0;
@@ -96,8 +102,11 @@
       transition: none;
     }
 
+    /* No sweeping: a full bar pulses its opacity instead. */
     .und-progress:indeterminate {
-      animation-duration: calc(2.5 * var(--und-motion-spinner, 1600ms));
+      background: linear-gradient(var(--_color), var(--_color)) 0 0 / 100% 100% no-repeat
+        var(--_track);
+      animation: und-progress-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
     }
   }
 

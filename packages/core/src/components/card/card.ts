@@ -18,7 +18,7 @@ export type CardVariant = 'elevated' | 'outlined' | 'filled';
  *
  * @slot - Body content.
  * @slot media - Image or video at the top (decorative images need `alt=""`).
- * @slot heading - Heading text.
+ * @slot heading - Heading text. Use a `span`: a slotted `h1` to `h6` is used as the heading as it is (its own level), and the card adds no heading role then.
  * @slot footer - Actions and meta information.
  *
  * @csspart base - The card surface.
@@ -209,6 +209,15 @@ export class UndCard extends UndElement {
   /** Slots with content; all are assumed filled until the client checks. */
   #slots = 'media heading body footer';
 
+  /** True when a heading element (h1 to h6) is slotted: it supplies the role itself. */
+  #nativeHeading = false;
+
+  #checkNativeHeading(): boolean {
+    return [...this.children].some(
+      (child) => child.slot === 'heading' && /^H[1-6]$/.test(child.tagName),
+    );
+  }
+
   constructor() {
     super();
     this.variant = 'elevated';
@@ -224,6 +233,7 @@ export class UndCard extends UndElement {
       else if (node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) names.add('body');
     }
     this.#slots = [...names].join(' ');
+    this.#nativeHeading = this.#checkNativeHeading();
   }
 
   /** Records which slots have content, so empty sections collapse. */
@@ -236,8 +246,10 @@ export class UndCard extends UndElement {
       )
       .map((slot) => slot.name || 'body')
       .join(' ');
-    if (filled !== this.#slots) {
+    const nativeHeading = this.#checkNativeHeading();
+    if (filled !== this.#slots || nativeHeading !== this.#nativeHeading) {
       this.#slots = filled;
+      this.#nativeHeading = nativeHeading;
       this.requestUpdate();
     }
   };
@@ -255,7 +267,12 @@ export class UndCard extends UndElement {
         <slot name="media" @slotchange=${this.#onSlotChange}></slot>
       </div>
       <div part="header" class="header ${this.#has('heading') ? '' : 'empty'}">
-        <div part="heading" class="heading" role="heading" aria-level=${level}>
+        <div
+          part="heading"
+          class="heading"
+          role=${this.#nativeHeading ? nothing : 'heading'}
+          aria-level=${this.#nativeHeading ? nothing : level}
+        >
           ${
             href !== undefined
               ? html`<a

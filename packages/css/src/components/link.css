@@ -24,6 +24,27 @@
     cursor: pointer;
   }
 
+  /* Indic scripts hang vowel signs and nukta below the baseline: lower the line. */
+  .und-link:is(
+    :lang(hi),
+    :lang(mr),
+    :lang(ne),
+    :lang(bn),
+    :lang(gu),
+    :lang(pa),
+    :lang(ta),
+    :lang(te),
+    :lang(kn),
+    :lang(ml),
+    :lang(or),
+    :lang(as),
+    :lang(sa),
+    :lang(kok)
+  ) {
+    text-decoration-skip-ink: auto;
+    text-underline-offset: var(--und-link-underline-offset-indic, 0.35em);
+  }
+
   .und-link:visited {
     color: var(--und-link-color-visited, var(--und-link-visited, #a62d72));
   }

@@ -4,8 +4,8 @@
  *   <span class="und-spinner" role="status" aria-label="Loading"></span>
  *   <span class="und-spinner und-spinner--sm" aria-hidden="true"></span>  (decorative)
  *
- * Modifiers: size (--sm, --lg). Under reduced motion it keeps turning at
- * half speed, because it carries state.
+ * Modifiers: size (--sm, --lg). Under reduced motion it stops turning and
+ * pulses its opacity instead.
  */
 @layer und.components {
   .und-spinner {
@@ -37,10 +37,16 @@
     }
   }
 
+  @keyframes und-spinner-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    /* The motion tokens already halve the speed; this is the fallback. */
+    /* No rotation: a slow opacity pulse still shows that work is going on. */
     .und-spinner {
-      animation-duration: var(--und-motion-spinner, 1600ms);
+      animation: und-spinner-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
     }
   }
 

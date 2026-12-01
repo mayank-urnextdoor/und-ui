@@ -117,6 +117,12 @@ export const paginationStyles = css`
         color: ButtonText;
       }
 
+      /* The ellipsis is plain text, not a control: no link color, no box. */
+      .item.gap {
+        border-color: Canvas;
+        color: CanvasText;
+      }
+
       .item[aria-current='page'] {
         border-color: Highlight;
         background: Highlight;
