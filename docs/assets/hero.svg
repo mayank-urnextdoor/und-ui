@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">UND UI themes and components</title>
+  <desc id="desc">Six theme cards (Ujala, Kesar, Neem, Mitti, Raat and Sutra), each with its accent colours and a Save button, above a panel of UND UI components in the Ujala theme: a text field, a switch, a checkbox with a Hindi label, a slider, tabs, badges, a progress bar and two buttons.</desc>
+  <style>
+    text { font-family: Inter, 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', 'Nirmala UI', 'Kohinoor Devanagari', sans-serif; }
+    .name { font-size: 15px; font-weight: 600; }
+    .meta { font-size: 12px; }
+    .label { font-size: 13px; font-weight: 600; }
+    .body { font-size: 14px; }
+    .small { font-size: 12px; }
+    .btn { font-size: 13px; font-weight: 600; }
+  </style>
+
+  <rect width="960" height="440" rx="16" fill="#fcfdfe"/>
+  <rect x="0.5" y="0.5" width="959" height="439" rx="16" fill="none" stroke="#d6d8dd"/>
+
+  <!-- Header -->
+  <text x="32" y="52" font-size="28" font-weight="700" fill="#23252c">UND UI</text>
+  <text x="140" y="52" font-size="15" fill="#62646e">Quiet precision, warm motion, every script.</text>
+  <text x="928" y="52" text-anchor="end" class="small" fill="#62646e">OKLCH tokens, 6 themes, light and dark</text>
+
+  <!-- Theme cards: canvas, border, foreground and accent values come from @und-ui/tokens -->
+  <!-- Ujala -->
+  <g transform="translate(32 80)">
+    <rect width="136" height="144" rx="12" fill="#fcfdfe" stroke="#d6d8dd"/>
+    <text x="16" y="32" class="name" fill="#23252c">Ujala</text>
+    <text x="16" y="50" class="meta" fill="#62646e">default; light, dark</text>
+    <circle cx="25" cy="76" r="9" fill="#504bf2"/>
+    <circle cx="49" cy="76" r="9" fill="#eff2fe" stroke="#d6d8dd"/>
+    <circle cx="73" cy="76" r="9" fill="#4b4dd5"/>
+    <rect x="16" y="100" width="104" height="28" rx="6" fill="#504bf2"/>
+    <text x="68" y="119" text-anchor="middle" class="btn" fill="#ffffff">Save</text>
+  </g>
+  <!-- Kesar -->
+  <g transform="translate(184 80)">
+    <rect width="136" height="144" rx="15" fill="#fdfdfc" stroke="#dbd7d5"/>
+    <text x="16" y="32" class="name" fill="#292421">Kesar</text>
+    <text x="16" y="50" class="meta" fill="#69635f">light, dark</text>
+    <circle cx="25" cy="76" r="9" fill="#f68001"/>
+    <circle cx="49" cy="76" r="9" fill="#faf0ea" stroke="#dbd7d5"/>
+    <circle cx="73" cy="76" r="9" fill="#994d00"/>
+    <rect x="16" y="100" width="104" height="28" rx="7.5" fill="#f68001"/>
+    <text x="68" y="119" text-anchor="middle" class="btn" fill="#3c1b00">बचाएँ</text>
+  </g>
+  <!-- Neem -->
+  <g transform="translate(336 80)">
+    <rect width="136" height="144" rx="12" fill="#fcfdfc" stroke="#d6d9d6"/>
+    <text x="16" y="32" class="name" fill="#222623">Neem</text>
+    <text x="16" y="50" class="meta" fill="#616662">light, dark</text>
+    <circle cx="25" cy="76" r="9" fill="#018241"/>
+    <circle cx="49" cy="76" r="9" fill="#edf5ef" stroke="#d6d9d6"/>
+    <circle cx="73" cy="76" r="9" fill="#03793c"/>
+    <rect x="16" y="100" width="104" height="28" rx="6" fill="#018241"/>
+    <text x="68" y="119" text-anchor="middle" class="btn" fill="#ffffff">Save</text>
+  </g>
+  <!-- Mitti -->
+  <g transform="translate(488 80)">
+    <rect width="136" height="144" rx="18" fill="#fdfaf4" stroke="#dbd7d3"/>
+    <text x="16" y="32" class="name" fill="#29241f" font-family="'Noto Serif', Georgia, serif">Mitti</text>
+    <text x="16" y="50" class="meta" fill="#6a635c">light, dark</text>
+    <circle cx="25" cy="76" r="9" fill="#bb4d2a"/>
+    <circle cx="49" cy="76" r="9" fill="#faf0ed" stroke="#dbd7d3"/>
+    <circle cx="73" cy="76" r="9" fill="#a04528"/>
+    <rect x="16" y="100" width="104" height="28" rx="9" fill="#bb4d2a"/>
+    <text x="68" y="119" text-anchor="middle" class="btn" fill="#ffffff">Save</text>
+  </g>
+  <!-- Raat (dark only) -->
+  <g transform="translate(640 80)">
+    <rect width="136" height="144" rx="15" fill="#05070f" stroke="#2a2e39"/>
+    <text x="16" y="32" class="name" fill="#e9edf5">Raat</text>
+    <text x="16" y="50" class="meta" fill="#b9bdc8">dark only</text>
+    <circle cx="25" cy="76" r="9" fill="#504bf2"/>
+    <circle cx="49" cy="76" r="9" fill="#171b3b" stroke="#2a2e39"/>
+    <circle cx="73" cy="76" r="9" fill="#abb9ff"/>
+    <rect x="16" y="100" width="104" height="28" rx="7.5" fill="#504bf2"/>
+    <text x="68" y="119" text-anchor="middle" class="btn" fill="#ffffff">Save</text>
+  </g>
+  <!-- Sutra -->
+  <g transform="translate(792 80)">
+    <rect width="136" height="144" rx="6" fill="#fcfdfe" stroke="#d8d8d9"/>
+    <text x="16" y="32" class="name" fill="#252526">Sutra</text>
+    <text x="16" y="50" class="meta" fill="#646466">light, dark; compact</text>
+    <circle cx="25" cy="76" r="9" fill="#252526"/>
+    <circle cx="49" cy="76" r="9" fill="#f2f2f4" stroke="#d8d8d9"/>
+    <circle cx="73" cy="76" r="9" fill="#0065b7"/>
+    <rect x="16" y="100" width="104" height="28" rx="3" fill="#252526"/>
+    <text x="68" y="119" text-anchor="middle" class="btn" fill="#fcfdfe">Save</text>
+  </g>
+
+  <!-- Component panel (Ujala, light) -->
+  <rect x="32" y="248" width="896" height="168" rx="12" fill="#ffffff" stroke="#d6d8dd"/>
+
+  <!-- Text field with focus ring, description and buttons -->
+  <text x="56" y="280" class="label" fill="#23252c">Full name</text>
+  <rect x="53" y="289" width="246" height="46" rx="8" fill="none" stroke="#504bf2" stroke-width="2"/>
+  <rect x="56" y="292" width="240" height="40" rx="6" fill="#ffffff" stroke="#898c96"/>
+  <text x="68" y="317" class="body" fill="#23252c">Asha Rao</text>
+  <rect x="133" y="303" width="1.5" height="18" fill="#23252c"/>
+  <text x="56" y="354" class="small" fill="#62646e">As it appears on your ID</text>
+  <rect x="56" y="368" width="80" height="32" rx="6" fill="#504bf2"/>
+  <text x="96" y="389" text-anchor="middle" class="btn" fill="#ffffff">Save</text>
+  <rect x="146.5" y="368.5" width="87" height="31" rx="6" fill="#ffffff" stroke="#d6d8dd"/>
+  <text x="190" y="389" text-anchor="middle" class="btn" fill="#23252c">Cancel</text>
+
+  <!-- Switch, checkbox and slider -->
+  <rect x="336" y="292" width="44" height="24" rx="12" fill="#504bf2"/>
+  <circle cx="368" cy="304" r="9" fill="#ffffff"/>
+  <text x="392" y="309" class="body" fill="#23252c">Email updates</text>
+  <rect x="336" y="330" width="20" height="20" rx="4" fill="#504bf2"/>
+  <path d="M341 340.5 l4 4 l7 -8.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="366" y="345" class="body" fill="#23252c">मुझे याद रखें</text>
+  <rect x="336" y="380" width="180" height="4" rx="2" fill="#d6d8dd"/>
+  <rect x="336" y="380" width="110" height="4" rx="2" fill="#504bf2"/>
+  <circle cx="446" cy="382" r="9" fill="#ffffff" stroke="#504bf2" stroke-width="2"/>
+  <text x="528" y="387" class="small" fill="#62646e">60</text>
+
+  <!-- Tabs, badges and progress -->
+  <text x="584" y="284" class="body" font-weight="600" fill="#23252c">Overview</text>
+  <text x="674" y="284" class="body" fill="#62646e">Members</text>
+  <text x="760" y="284" class="body" fill="#62646e">Events</text>
+  <rect x="584" y="296" width="320" height="1" fill="#d6d8dd"/>
+  <rect x="584" y="294" width="64" height="3" rx="1.5" fill="#504bf2"/>
+  <rect x="584" y="314" width="52" height="24" rx="12" fill="#eff2fe"/>
+  <text x="610" y="330" text-anchor="middle" class="small" font-weight="600" fill="#4b4dd5">New</text>
+  <rect x="644" y="314" width="64" height="24" rx="12" fill="#edf5ef"/>
+  <text x="676" y="330" text-anchor="middle" class="small" font-weight="600" fill="#03793c">Active</text>
+  <rect x="716" y="314" width="56" height="24" rx="12" fill="#f1f2f6"/>
+  <text x="744" y="330" text-anchor="middle" class="small" font-weight="600" fill="#62646e">बीटा</text>
+  <text x="584" y="366" class="small" fill="#62646e">Uploading, 65%</text>
+  <rect x="584" y="376" width="320" height="6" rx="3" fill="#f1f2f6"/>
+  <rect x="584" y="376" width="208" height="6" rx="3" fill="#504bf2"/>
+</svg>
