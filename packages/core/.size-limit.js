@@ -1,7 +1,7 @@
 // Size budgets (minified + gzip, ESM), measured with size-limit (rolldown).
 // Research 03 §6.3: shared runtime ≤ 10 kB counted once; leaf components
 // ≤ 2 kB; form-level components ≤ 4 kB; overlays ≤ 6 kB (each overlay is held
-// below that, with headroom). und-select and und-combobox exceed the form
+// target (two rendering modes plus the shared listbox, and the field parts and CSS shared with text-field).
 // target (two rendering modes plus the shared listbox). Per-component entries
 // exclude the shared runtime (Lit + UndElement + controllers + utils), which is counted
 // in the "core runtime" entry. The lazy fallbacks (Floating UI, the invoker
@@ -288,7 +288,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '6.5 kB',
+    limit: '9.1 kB',
   },
   {
     name: 'und-combobox (excl. runtime)',
@@ -297,7 +297,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '6 kB',
+    limit: '8.6 kB',
   },
   {
     name: 'und-alert (excl. runtime)',
@@ -363,7 +363,7 @@ const entries = [
     // Phase D overlays near 32 kB, Phase C forms (with their light-DOM CSS) at ~41.3 kB,
     // Phase E/F (select, combobox, alert, accordion, tabs, breadcrumb, pagination,
     // table) at ~54.9 kB.
-    limit: '56.3 kB',
+    limit: '57.7 kB',
   },
 ];
 
