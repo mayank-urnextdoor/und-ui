@@ -63,9 +63,16 @@ describe('und-skeleton', () => {
   });
 
   it('stops the shimmer under reduced motion', async () => {
-    const el = await fixture<UndSkeleton>(html`<und-skeleton></und-skeleton>`);
-    expect(getComputedStyle(bones(el)[0]!).animationName).toBe('und-skeleton-shimmer');
+    const moving = await fixture<UndSkeleton>(html`<und-skeleton></und-skeleton>`);
+    expect(getComputedStyle(bones(moving)[0]!).animationName).toBe('und-skeleton-shimmer');
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
-    await vi.waitFor(() => expect(getComputedStyle(bones(el)[0]!).animationName).toBe('none'));
+    await vi.waitFor(() =>
+      expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true),
+    );
+    // A fresh element: WebKit can be slow to restyle existing shadow trees on emulation changes.
+    const still = await fixture<UndSkeleton>(html`<und-skeleton></und-skeleton>`);
+    await vi.waitFor(() => expect(getComputedStyle(bones(still)[0]!).animationName).toBe('none'), {
+      timeout: 5000,
+    });
   });
 });
