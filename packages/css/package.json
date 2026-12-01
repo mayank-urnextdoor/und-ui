@@ -41,7 +41,7 @@
     "@size-limit/file": "^14.3.0",
     "@und-ui/core": "workspace:*",
     "@und-ui/test-utils": "workspace:*",
-    "@vitest/browser-playwright": "^4.1.12",
+    "@vitest/browser-playwright": "^5.1.2",
     "lit": "^3.3.3",
     "playwright": "^1.65.1",
     "size-limit": "^14.3.0",
