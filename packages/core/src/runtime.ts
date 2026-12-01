@@ -11,6 +11,6 @@ export * from './controllers/locale-dir.js';
 export * from './controllers/positioner.js';
 export * from './controllers/roving-tabindex.js';
 export * from './controllers/typeahead.js';
-export * from './utils/invokers-polyfill-loader.js';
+export * from './utils/invoker-commands.js';
 export * from './utils/ssr-safe.js';
 export * from './utils/safe-url.js';

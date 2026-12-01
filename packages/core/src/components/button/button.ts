@@ -1,4 +1,5 @@
 import { html, nothing, type CSSResultGroup, type PropertyValues, type TemplateResult } from 'lit';
+import { installInvokerCommands, setCommandForElement } from '../../utils/invoker-commands.js';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
 import { linkRel, safeHref } from '../../utils/safe-url.js';
@@ -50,6 +51,12 @@ export interface PressedChangeDetail {
  */
 export class UndButton extends UndElement {
   static override tagName = 'und-button';
+
+  /** Registers the element and the invoker commands fallback where it is needed. */
+  static override define(this: typeof UndElement, tagName?: string): void {
+    super.define(tagName);
+    installInvokerCommands();
+  }
   static formAssociated = true;
   static override shadowRootOptions: ShadowRootInit = {
     ...UndElement.shadowRootOptions,
@@ -273,18 +280,17 @@ export class UndButton extends UndElement {
   /**
    * `commandfor` is an id reference and cannot cross into the shadow root, so
    * the inner button gets its target element through `commandForElement`
-   * (native, or the lazily loaded polyfill).
+   * (native, or the fallback's own record where unsupported).
    */
   #linkCommandTarget(): void {
-    const control = this.#control() as
-      (HTMLElement & { commandForElement?: Element | null }) | null;
-    if (control?.localName !== 'button' || !('commandForElement' in control)) return;
+    const control = this.#control();
+    if (!(control instanceof HTMLButtonElement)) return;
     const root = this.getRootNode() as Partial<Document | ShadowRoot>;
     const target =
       this.command && this.commandFor && !this.#blocked
         ? (root.getElementById?.(this.commandFor) ?? null)
         : null;
-    if (control.commandForElement !== target) control.commandForElement = target;
+    setCommandForElement(control, target);
   }
 
   #handleClick = (event: MouseEvent): void => {

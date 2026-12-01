@@ -4,13 +4,13 @@
 // below that, with headroom). und-select and und-combobox exceed the form
 // target (two rendering modes plus the shared listbox). Per-component entries
 // exclude the shared runtime (Lit + UndElement + controllers + utils), which is counted
-// in the "core runtime" entry. Lazy fallbacks (Floating UI, the invokers
-// polyfill) load only in browsers that need them and are not counted.
+// in the "core runtime" entry. The lazy fallback (Floating UI) loads only in
+// browsers that need it and is not counted.
 // Light-DOM form controls (ADR 0002) also carry their adopted CSS (the same
 // text as @und-ui/css, about 1-2 kB gzip each), so their budgets sit above
 // the 4 kB JS-only target.
 
-const lazy = ['@floating-ui/dom', 'invokers-polyfill', 'invokers-polyfill/fn'];
+const lazy = ['@floating-ui/dom'];
 
 const RUNTIME = /^lit($|\/)|^@lit\/|[\\/](base|controllers|utils)[\\/]/;
 
