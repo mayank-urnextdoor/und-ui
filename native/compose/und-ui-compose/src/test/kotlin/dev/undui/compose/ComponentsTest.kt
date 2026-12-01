@@ -140,7 +140,7 @@ class ComponentsTest {
     /**
      * Robolectric's default (legacy) graphics stub font metrics, so measured text height does not
      * follow the font size there. Check the contract the component owns instead: every size is in
-     * sp, so its pixel size follows the density's font scale.
+     * sp, so its pixel size grows with the density's font scale.
      */
     @Test
     fun textSizesFollowFontScale() {
@@ -168,8 +168,16 @@ class ComponentsTest {
         }
         val (regularSize, regularLine) = px.getValue("regular")
         val (doubledSize, doubledLine) = px.getValue("doubled")
-        assertEquals(regularSize * 2f, doubledSize, 0.5f)
-        assertEquals(regularLine * 2f, doubledLine, 0.5f)
+        // On Android 14+ (Robolectric SDK 34) sp to px goes through the platform's non-linear
+        // FontScaleConverter, which grows large text less than 2x at fontScale 2 (16 sp is about
+        // 1.75x, a 24 sp line about 1.5x). So check growth with a floor, not exact doubling.
+        val sizeRatio = doubledSize / regularSize
+        val lineRatio = doubledLine / regularLine
+        val values = "size $regularSize -> $doubledSize px (x$sizeRatio), " +
+            "line height $regularLine -> $doubledLine px (x$lineRatio)"
+        assertTrue("expected text size to grow at least 1.5x, got $values", sizeRatio >= 1.5f)
+        assertTrue("expected line height to grow at least 1.4x, got $values", lineRatio >= 1.4f)
+        assertTrue("expected at most 2x, got $values", sizeRatio <= 2.01f && lineRatio <= 2.01f)
         rule.onNodeWithText("Doubled").assertExists()
     }
 
