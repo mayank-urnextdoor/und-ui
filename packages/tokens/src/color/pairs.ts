@@ -37,6 +37,14 @@ export const PAIRS: readonly Pair[] = [
   ...on('fg.muted', [...SURFACES, 'bg.raised', 'bg.muted'], 'text', 'secondary text'),
   ...on('fg.on-accent', ['accent.solid', 'accent.solid-hover'], 'text', 'button label'),
   ...on('fg.inverse', ['bg.inverse'], 'text', 'tooltip'),
+  // The on-solid scale alias must read on the theme's accent solid band, whatever a
+  // theme repoints (Sutra uses neutral-12 solids).
+  ...on(
+    'scale.accent.contrast',
+    ['scale.accent.9', 'scale.accent.10', 'accent.solid', 'accent.solid-hover'],
+    'text',
+    'on-solid scale alias',
+  ),
   ...on(
     'accent.fg',
     [...SURFACES, 'bg.raised', 'accent.bg'],

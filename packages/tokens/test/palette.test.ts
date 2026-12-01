@@ -108,6 +108,16 @@ describe('palette generator', () => {
         }
       }
     }
+    // Every primitive contrast token reads on step 9 in its own mode (neutrals solve
+    // step 9 per mode, so their contrast colour differs between modes).
+    for (const s of scales) {
+      for (const mode of MODES) {
+        expect(
+          wcagContrast(s.onSolidByMode[mode].hex, hexOf(s, 9, mode)),
+          `${s.spec.name} contrast on 9 (${mode})`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    }
     const saffron = scales.find((s) => s.spec.name === 'saffron')!;
     const amber = scales.find((s) => s.spec.name === 'amber')!;
     expect(saffron.onSolid.kind).toBe('dark');
