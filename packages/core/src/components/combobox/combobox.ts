@@ -16,9 +16,9 @@ import {
   valueMissingMessage,
   type ListboxOption,
 } from '../listbox/listbox.js';
-import { getFieldStrings } from '../form-field/field-base.js';
+import { getFieldStrings } from '../form-field/field-helpers.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
-import { adoptLightStyles } from '../form-field/light-styles.js';
+import { adoptLightStyles } from '../shared/light-styles.js';
 import {
   createHostParts,
   idrefTargets,
@@ -334,7 +334,7 @@ export class UndCombobox extends UndElement {
     });
     this.#refObserver ??= new MutationObserver(() => this.#readLight());
     this.addEventListener('invalid', this.#onInvalid);
-    adoptLightStyles(this, [fieldStyles]);
+    adoptLightStyles(this, fieldStyles);
     this.#readLight();
     queueMicrotask(() => this.#readLight());
   }

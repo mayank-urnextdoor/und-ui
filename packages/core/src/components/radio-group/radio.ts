@@ -2,9 +2,9 @@ import { css, html, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
-import { adoptChildren, createPart, renderLabel } from '../form-field/field-base.js';
+import { adoptChildren, createPart, renderLabel } from '../form-field/field-helpers.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
-import { adoptLightStyles } from '../form-field/light-styles.js';
+import { adoptLightStyles } from '../shared/light-styles.js';
 import { radioStyles } from './radio.styles.js';
 
 /**

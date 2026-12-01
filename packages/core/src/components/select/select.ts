@@ -19,7 +19,7 @@ import {
   valueMissingMessage,
   type ListboxOption,
 } from '../listbox/listbox.js';
-import { idList } from '../form-field/field-base.js';
+import { idList } from '../form-field/field-helpers.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import {
   createHostParts,
@@ -302,8 +302,7 @@ export class UndSelect extends UndElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    adoptLightStyles(this, selectLightStyles);
-    adoptLightStyles(this, fieldStyles);
+    adoptLightStyles(this, [selectLightStyles, fieldStyles]);
     this.#refObserver ??= new MutationObserver(() => this.#sync());
     this.addEventListener('invalid', this.#onInvalid, true);
     this.#observer ??= new MutationObserver(() => this.#sync());

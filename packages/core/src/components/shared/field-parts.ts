@@ -8,7 +8,7 @@
  * control, which cannot reference light-DOM ids itself.
  */
 import { createId } from '../../controllers/id.js';
-import { createPart, renderError, renderLabel } from '../form-field/field-base.js';
+import { createPart, renderError, renderLabel } from '../form-field/field-helpers.js';
 
 export interface HostFieldParts {
   label: HTMLLabelElement;

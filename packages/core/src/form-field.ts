@@ -11,6 +11,6 @@ export {
   getFieldStrings,
   setFieldStrings,
   type FieldStrings,
-} from './components/form-field/field-base.js';
+} from './components/form-field/field-helpers.js';
 
 UndFormField.define();

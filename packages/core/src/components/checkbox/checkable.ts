@@ -4,14 +4,8 @@
  * consumer's children (or the `label` text), description and error.
  */
 import type { PropertyDeclarations, PropertyValues } from 'lit';
-import {
-  adoptChildren,
-  createPart,
-  PART_ATTRIBUTE,
-  UndFieldElement,
-  type FieldParts,
-  type NativeControl,
-} from '../form-field/field-base.js';
+import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';
+import { adoptChildren, createPart, PART_ATTRIBUTE } from '../form-field/field-helpers.js';
 
 export abstract class UndCheckableElement extends UndFieldElement {
   /** BEM block of the light-DOM markup (`und-checkbox`, `und-switch`). */

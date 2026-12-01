@@ -6578,168 +6578,6 @@
       "path": "src/components/form-field/field-base.ts",
       "declarations": [
         {
-          "kind": "function",
-          "name": "setFieldStrings",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "next",
-              "type": {
-                "text": "Partial<FieldStrings>"
-              }
-            }
-          ],
-          "description": "Replaces built-in field strings (for example with a Hindi bundle). Only the\nknown keys (`errorPrefix`, `required`, `optional`) with string values are\nread, from the object's own properties; anything else is ignored."
-        },
-        {
-          "kind": "function",
-          "name": "getFieldStrings",
-          "return": {
-            "type": {
-              "text": "Readonly<FieldStrings>"
-            }
-          },
-          "description": "The current built-in field strings."
-        },
-        {
-          "kind": "variable",
-          "name": "PART_ATTRIBUTE",
-          "type": {
-            "text": "string"
-          },
-          "default": "'data-und-part'",
-          "description": "A light-DOM node created by a field. Consumer nodes never carry this."
-        },
-        {
-          "kind": "function",
-          "name": "createPart",
-          "return": {
-            "type": {
-              "text": "HTMLElementTagNameMap[K]"
-            }
-          },
-          "parameters": [
-            {
-              "name": "tag",
-              "type": {
-                "text": "K"
-              }
-            },
-            {
-              "name": "className",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "part",
-              "type": {
-                "text": "string"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "renderLabel",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "label",
-              "type": {
-                "text": "HTMLElement"
-              }
-            },
-            {
-              "name": "text",
-              "type": {
-                "text": "string | null"
-              }
-            },
-            {
-              "name": "marker",
-              "type": {
-                "text": "'required' | 'optional' | undefined"
-              }
-            }
-          ],
-          "description": "Writes label text (unless `text` is `null`, for labels built from consumer\nchildren) plus the required/optional marker."
-        },
-        {
-          "kind": "function",
-          "name": "renderError",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "error",
-              "type": {
-                "text": "HTMLElement"
-              }
-            },
-            {
-              "name": "message",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Writes an error message with its visually hidden prefix; hides it when empty."
-        },
-        {
-          "kind": "function",
-          "name": "idList",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "ids",
-              "type": {
-                "text": "(string | null | undefined)[]"
-              }
-            }
-          ],
-          "description": "Joins id lists, dropping blanks and duplicates."
-        },
-        {
-          "kind": "function",
-          "name": "adoptChildren",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "host",
-              "type": {
-                "text": "HTMLElement"
-              }
-            },
-            {
-              "name": "target",
-              "type": {
-                "text": "HTMLElement"
-              }
-            }
-          ],
-          "description": "Moves the consumer's light-DOM children (label text, links) into `target`\nonce, on first connection. Created parts and `slot`-ed adornments stay.\nFrameworks keep their references to the moved nodes, so text updates keep\nworking; prefer the `label` property when the label changes often."
-        },
-        {
           "kind": "class",
           "description": "Base class for single-control fields (text field, textarea, checkbox,\nswitch, slider). Subclasses create the control and arrange the parts.",
           "name": "UndFieldElement",
@@ -7203,10 +7041,188 @@
       "exports": [
         {
           "kind": "js",
+          "name": "UndFieldElement",
+          "declaration": {
+            "name": "UndFieldElement",
+            "module": "src/components/form-field/field-base.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/form-field/field-helpers.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "setFieldStrings",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "next",
+              "type": {
+                "text": "Partial<FieldStrings>"
+              }
+            }
+          ],
+          "description": "Replaces built-in field strings (for example with a Hindi bundle). Only the\nknown keys (`errorPrefix`, `required`, `optional`) with string values are\nread, from the object's own properties; anything else is ignored."
+        },
+        {
+          "kind": "function",
+          "name": "getFieldStrings",
+          "return": {
+            "type": {
+              "text": "Readonly<FieldStrings>"
+            }
+          },
+          "description": "The current built-in field strings."
+        },
+        {
+          "kind": "variable",
+          "name": "PART_ATTRIBUTE",
+          "type": {
+            "text": "string"
+          },
+          "default": "'data-und-part'",
+          "description": "A light-DOM node created by a field. Consumer nodes never carry this."
+        },
+        {
+          "kind": "function",
+          "name": "createPart",
+          "return": {
+            "type": {
+              "text": "HTMLElementTagNameMap[K]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "tag",
+              "type": {
+                "text": "K"
+              }
+            },
+            {
+              "name": "className",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "part",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "renderLabel",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "label",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "name": "marker",
+              "type": {
+                "text": "'required' | 'optional' | undefined"
+              }
+            }
+          ],
+          "description": "Writes label text (unless `text` is `null`, for labels built from consumer\nchildren) plus the required/optional marker."
+        },
+        {
+          "kind": "function",
+          "name": "renderError",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "error",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "message",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Writes an error message with its visually hidden prefix; hides it when empty."
+        },
+        {
+          "kind": "function",
+          "name": "idList",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "ids",
+              "type": {
+                "text": "(string | null | undefined)[]"
+              }
+            }
+          ],
+          "description": "Joins id lists, dropping blanks and duplicates."
+        },
+        {
+          "kind": "function",
+          "name": "adoptChildren",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "host",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "HTMLElement"
+              }
+            }
+          ],
+          "description": "Moves the consumer's light-DOM children (label text, links) into `target`\nonce, on first connection. Created parts and `slot`-ed adornments stay.\nFrameworks keep their references to the moved nodes, so text updates keep\nworking; prefer the `label` property when the label changes often."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
           "name": "setFieldStrings",
           "declaration": {
             "name": "setFieldStrings",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7214,7 +7230,7 @@
           "name": "getFieldStrings",
           "declaration": {
             "name": "getFieldStrings",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7222,7 +7238,7 @@
           "name": "PART_ATTRIBUTE",
           "declaration": {
             "name": "PART_ATTRIBUTE",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7230,7 +7246,7 @@
           "name": "createPart",
           "declaration": {
             "name": "createPart",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7238,7 +7254,7 @@
           "name": "renderLabel",
           "declaration": {
             "name": "renderLabel",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7246,7 +7262,7 @@
           "name": "renderError",
           "declaration": {
             "name": "renderError",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7254,7 +7270,7 @@
           "name": "idList",
           "declaration": {
             "name": "idList",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7262,15 +7278,7 @@
           "name": "adoptChildren",
           "declaration": {
             "name": "adoptChildren",
-            "module": "src/components/form-field/field-base.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "UndFieldElement",
-          "declaration": {
-            "name": "UndFieldElement",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         }
       ]
@@ -7530,46 +7538,6 @@
           "declaration": {
             "name": "UndFormField",
             "module": "src/components/form-field/form-field.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/form-field/light-styles.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "adoptLightStyles",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "host",
-              "type": {
-                "text": "Element"
-              }
-            },
-            {
-              "name": "styles",
-              "type": {
-                "text": "readonly CSSResult[]"
-              }
-            }
-          ],
-          "description": "Adopts `styles` into the root node of `host` once per root."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "adoptLightStyles",
-          "declaration": {
-            "name": "adoptLightStyles",
-            "module": "src/components/form-field/light-styles.ts"
           }
         }
       ]
@@ -12673,7 +12641,7 @@
             {
               "name": "styles",
               "type": {
-                "text": "CSSResult"
+                "text": "CSSResult | readonly CSSResult[]"
               }
             }
           ],

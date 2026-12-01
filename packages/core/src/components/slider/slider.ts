@@ -1,11 +1,7 @@
 import type { PropertyValues } from 'lit';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
-import {
-  createPart,
-  UndFieldElement,
-  type FieldParts,
-  type NativeControl,
-} from '../form-field/field-base.js';
+import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';
+import { createPart } from '../form-field/field-helpers.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { sliderStyles } from './slider.styles.js';
 

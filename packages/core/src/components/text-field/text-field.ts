@@ -1,11 +1,6 @@
 import type { PropertyValues } from 'lit';
-import {
-  createPart,
-  PART_ATTRIBUTE,
-  UndFieldElement,
-  type FieldParts,
-  type NativeControl,
-} from '../form-field/field-base.js';
+import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';
+import { createPart, PART_ATTRIBUTE } from '../form-field/field-helpers.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { textFieldStyles } from './text-field.styles.js';
 
