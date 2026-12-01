@@ -1,12 +1,13 @@
 name: swift
 
-# Builds and tests the UndUI Swift package (native/swift) on macOS and the iOS simulator.
+# Builds and tests the UndUI Swift package (native/swift) on macOS and the iOS simulator, and
+# through the repository-root Package.swift that SwiftPM consumers resolve.
 on:
   push:
     branches: [main]
-    paths: ['native/swift/**', 'specs/**', '.github/workflows/swift.yml']
+    paths: ['native/swift/**', 'Package.swift', 'specs/**', '.github/workflows/swift.yml']
   pull_request:
-    paths: ['native/swift/**', 'specs/**', '.github/workflows/swift.yml']
+    paths: ['native/swift/**', 'Package.swift', 'specs/**', '.github/workflows/swift.yml']
   workflow_dispatch:
 
 permissions:
@@ -31,6 +32,30 @@ jobs:
       - run: xcodebuild -version && swift --version
       - run: swift build --build-tests
       - run: swift test
+
+  # What `.package(url: "https://github.com/mayank-urnextdoor/und-ui", ...)` consumers build.
+  root-manifest:
+    name: Root Package.swift (swift build + swift test)
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: swift --version
+      # Both manifests must declare the same products.
+      - name: Root and native/swift manifests declare the same products and targets
+        run: |
+          shape() { swift package --package-path "$1" dump-package | jq -c '{name, platforms, products: [.products[] | {name, targets}], targets: [.targets[] | {name, type}]}'; }
+          root=$(shape .)
+          nested=$(shape native/swift)
+          echo "root:   $root"
+          echo "nested: $nested"
+          [ "$root" = "$nested" ]
+      - run: swift build --build-tests
+      - run: swift test
+      - name: iOS build through the root manifest
+        run: xcodebuild build -scheme UndUI -destination 'generic/platform=iOS Simulator' -quiet
 
   ios:
     name: iOS simulator (xcodebuild test)

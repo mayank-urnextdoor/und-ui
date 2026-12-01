@@ -1,6 +1,7 @@
 // swift-tools-version: 6.0
-// UND UI for SwiftUI. The monorepo directory native/swift is the source of truth; it is mirrored
-// to a standalone repository for SwiftPM consumers (see README.md, "Distribution").
+// UND UI for SwiftUI: the manifest for working inside native/swift (swift build, swift test,
+// Xcode "Add Local"). Consumers use the repository-root Package.swift, which points its targets
+// at these sources with `path:`. Keep the two manifests in step; CI builds through both.
 import PackageDescription
 
 let package = Package(
