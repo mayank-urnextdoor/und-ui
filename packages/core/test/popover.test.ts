@@ -173,22 +173,29 @@ describe('und-popover', () => {
     const near = (a: number, b: number): boolean => Math.abs(a - b) <= 2;
 
     await userEvent.click(ltrButton!);
+    // The Floating UI fallback loads lazily; allow for a busy machine.
     await expect
-      .poll(() => {
-        const t = ltrButton!.getBoundingClientRect();
-        const p = ltr.getBoundingClientRect();
-        return near(p.left, t.left) && p.top >= t.bottom;
-      })
+      .poll(
+        () => {
+          const t = ltrButton!.getBoundingClientRect();
+          const p = ltr.getBoundingClientRect();
+          return near(p.left, t.left) && p.top >= t.bottom;
+        },
+        { timeout: 5000 },
+      )
       .toBe(true);
     ltr.hide();
 
     await userEvent.click(rtlButton!);
     await expect
-      .poll(() => {
-        const t = rtlButton!.getBoundingClientRect();
-        const p = rtl.getBoundingClientRect();
-        return near(p.right, t.right) && p.top >= t.bottom;
-      })
+      .poll(
+        () => {
+          const t = rtlButton!.getBoundingClientRect();
+          const p = rtl.getBoundingClientRect();
+          return near(p.right, t.right) && p.top >= t.bottom;
+        },
+        { timeout: 5000 },
+      )
       .toBe(true);
   });
 

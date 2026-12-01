@@ -100,8 +100,16 @@ describe('und-menu', () => {
     await userEvent.keyboard('q');
     expect(focused()).toBe('Quit');
     await new Promise((resolve) => setTimeout(resolve, 600));
-    await userEvent.keyboard('by d');
+    // A multi-character search, typed faster than the 500 ms buffer reset
+    // (dispatched synchronously so a busy machine cannot split it). The space
+    // continues the search instead of choosing the item.
+    for (const key of ['b', 'y', ' ', 'd']) {
+      document.activeElement!.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true, composed: true, cancelable: true }),
+      );
+    }
     expect(focused()).toBe('By date');
+    expect(menu.querySelector<UndMenuItem>('[value="name"]')!.checked).toBe(true);
   });
 
   it('chooses an item with Enter, fires und-select and returns focus to the trigger', async () => {
