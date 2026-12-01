@@ -1,8 +1,7 @@
 {
   "name": "@und-ui/tailwind",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Tailwind CSS v4 preset for UND UI: maps --und-* design tokens into @theme. Placeholder until @und-ui/tokens ships.",
+  "version": "0.1.0",
+  "description": "Tailwind CSS v4 preset for UND UI: the @und-ui/tokens @theme mapping, variants that follow data-und-* attributes and OS settings, and und-* utilities for focus rings, surfaces, glass materials and springs.",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -10,13 +9,47 @@
     "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
     "directory": "packages/tailwind"
   },
+  "keywords": [
+    "tailwindcss",
+    "tailwind-preset",
+    "design-tokens",
+    "und-ui"
+  ],
   "exports": {
-    ".": "./theme.css",
+    ".": {
+      "style": "./index.css",
+      "default": "./index.css"
+    },
     "./theme.css": "./theme.css",
+    "./variants.css": "./src/variants.css",
+    "./utilities.css": "./src/utilities.css",
     "./package.json": "./package.json"
   },
-  "style": "./theme.css",
+  "style": "./index.css",
+  "sideEffects": [
+    "*.css"
+  ],
   "files": [
-    "theme.css"
-  ]
+    "index.css",
+    "theme.css",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@und-ui/tokens": "workspace:^"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "vitest": "^4.1.12"
+  }
 }

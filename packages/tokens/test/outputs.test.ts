@@ -62,7 +62,7 @@ describe('output snapshots', () => {
 
   it.each(FULL)('%s matches its snapshot', async (file) => {
     await expect(result.files[file]).toMatchFileSnapshot(
-      join(ROOT, 'test/__snapshots__/dist', file),
+      join(ROOT, 'test/__snapshots__/outputs', file),
     );
   });
 

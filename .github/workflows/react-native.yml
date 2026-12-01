@@ -1,12 +1,24 @@
 name: react-native
 
-# Placeholder: the job is skipped until native/react-native/package.json exists.
+# Typecheck, test (Jest + React Native Testing Library), build and pack native/react-native
+# (@und-ui/react-native). It is a pnpm workspace package that depends on @und-ui/tokens, so
+# tokens changes run this workflow too. Actions are pinned to commit SHAs.
 on:
   push:
     branches: [main]
-    paths: ['native/react-native/**', 'specs/**', '.github/workflows/react-native.yml']
+    paths:
+      - 'native/react-native/**'
+      - 'packages/tokens/**'
+      - 'specs/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/react-native.yml'
   pull_request:
-    paths: ['native/react-native/**', 'specs/**', '.github/workflows/react-native.yml']
+    paths:
+      - 'native/react-native/**'
+      - 'packages/tokens/**'
+      - 'specs/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/react-native.yml'
   workflow_dispatch:
 
 permissions:
@@ -16,33 +28,29 @@ concurrency:
   group: react-native-${{ github.ref }}
   cancel-in-progress: true
 
-jobs:
-  detect:
-    runs-on: ubuntu-24.04
-    outputs:
-      present: ${{ steps.check.outputs.present }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - id: check
-        run: |
-          if [ -f native/react-native/package.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "No React Native package yet; skipping."; fi
+env:
+  NODE_VERSION: '22'
 
+jobs:
   test:
-    needs: detect
-    if: needs.detect.outputs.present == 'true'
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: native/react-native
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1 (version from packageManager)
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22'
-      - run: npm ci
-      - run: npm run typecheck --if-present
-      - run: npm test --if-present
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Format check
+        run: pnpm exec prettier --check native/react-native .github/workflows/react-native.yml
+      # Builds @und-ui/tokens first (turbo ^build), then the package.
+      - run: pnpm turbo run build typecheck --filter=@und-ui/react-native
+      - name: Test (role, label and state contract tests)
+        run: pnpm --filter @und-ui/react-native exec jest --ci
+      - name: Pack
+        working-directory: native/react-native
+        run: pnpm pack --pack-destination "$RUNNER_TEMP"

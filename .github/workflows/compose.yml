@@ -1,6 +1,6 @@
 name: compose
 
-# Placeholder: the job is skipped until native/compose/settings.gradle.kts exists.
+# Builds, tests and lints the Jetpack Compose library (native/compose) on the JVM with Robolectric.
 on:
   push:
     branches: [main]
@@ -17,22 +17,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  detect:
-    runs-on: ubuntu-24.04
-    outputs:
-      present: ${{ steps.check.outputs.present }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - id: check
-        run: |
-          if [ -f native/compose/settings.gradle.kts ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "No Compose project yet; skipping."; fi
-
   jvm:
-    needs: detect
-    if: needs.detect.outputs.present == 'true'
+    name: Unit and Compose UI tests, lint, publish dry run
     runs-on: ubuntu-24.04
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: native/compose
@@ -44,5 +32,24 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      # Also validates every gradle-wrapper.jar in the repository against Gradle's checksums.
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-      - run: ./gradlew test lint
+        with:
+          validate-wrappers: true
+      - run: ./gradlew --version
+      - name: Unit and Compose UI tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+      # Runs even when tests fail, so one CI run reports both.
+      - name: Android lint
+        if: success() || failure()
+        run: ./gradlew lint --stacktrace
+      # What JitPack runs, minus the -P overrides: proves the publications build.
+      - run: ./gradlew :und-ui-tokens:publishToMavenLocal :und-ui-compose:publishToMavenLocal -x test -x lint
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compose-reports
+          path: |
+            native/compose/**/build/reports/**
+            native/compose/**/build/test-results/**
+          retention-days: 7

@@ -1,6 +1,6 @@
 name: swift
 
-# Placeholder: the job is skipped until native/swift/Package.swift exists.
+# Builds and tests the UndUI Swift package (native/swift) on macOS and the iOS simulator.
 on:
   push:
     branches: [main]
@@ -17,22 +17,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  detect:
-    runs-on: ubuntu-24.04
-    outputs:
-      present: ${{ steps.check.outputs.present }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - id: check
-        run: |
-          if [ -f native/swift/Package.swift ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "No Swift package yet; skipping."; fi
-
-  test:
-    needs: detect
-    if: needs.detect.outputs.present == 'true'
+  macos:
+    name: macOS (swift build + swift test)
     runs-on: macos-26
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: native/swift
@@ -41,5 +29,33 @@ jobs:
         with:
           persist-credentials: false
       - run: xcodebuild -version && swift --version
-      - run: swift build
+      - run: swift build --build-tests
       - run: swift test
+
+  ios:
+    name: iOS simulator (xcodebuild test)
+    runs-on: macos-26
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: native/swift
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: xcodebuild -list
+      - name: Pick an available iPhone simulator
+        id: sim
+        run: |
+          udid=$(xcrun simctl list devices available --json \
+            | jq -r '[.devices | to_entries[] | select(.key | test("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          if [ -z "$udid" ] || [ "$udid" = "null" ]; then echo "No iPhone simulator found"; xcrun simctl list devices available; exit 1; fi
+          echo "Using simulator $udid"
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+      - name: Test on iOS
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+        run: xcodebuild test -scheme UndUI-Package -destination "id=$UDID" -quiet
+      - name: Build for visionOS (compile only)
+        run: xcodebuild build -scheme UndUI -destination 'generic/platform=visionOS' -quiet
+        continue-on-error: true
