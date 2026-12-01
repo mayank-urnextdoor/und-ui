@@ -150,19 +150,27 @@ export class UndProgress extends UndElement {
         }
       }
 
+      @keyframes und-progress-pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .bar,
         .ring .ring-bar {
           transition: none;
         }
 
-        /* Loops that carry state keep running, at half speed (fallback for the tokens). */
+        /* No sliding or spinning: a full bar and a still ring pulse their opacity. */
         .indeterminate .bar {
-          animation-duration: calc(2.5 * var(--und-motion-spinner, 1600ms));
+          inset-inline-start: 0;
+          inline-size: 100%;
+          animation: und-progress-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
         }
 
         .indeterminate .ring {
-          animation-duration: var(--und-motion-spinner, 1600ms);
+          animation: und-progress-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
         }
       }
 
