@@ -122,7 +122,7 @@ describe('und-radio-group', () => {
     const group = form.querySelector<UndRadioGroup>('und-radio-group')!;
     group.required = true;
     await settleGroup(group);
-    expect(submitForm(form)).toBeUndefined();
+    expect(form.checkValidity()).toBe(false);
     await settleGroup(group);
     const error = group.querySelector<HTMLElement>('.und-field__error')!;
     expect(error.hidden).toBe(false);
