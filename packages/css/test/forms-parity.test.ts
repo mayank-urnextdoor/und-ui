@@ -19,7 +19,8 @@ import switchCss from '../src/components/switch.css?raw';
 import textareaCss from '../src/components/textarea.css?raw';
 import textFieldCss from '../src/components/text-field.css?raw';
 import checkboxTs from '../../core/src/components/checkbox/checkbox.styles.ts?raw';
-import fieldTs from '../../core/src/components/form-field/form-field.styles.ts?raw';
+import errorSummaryTs from '../../core/src/components/form-field/error-summary.styles.ts?raw';
+import fieldPartsTs from '../../core/src/components/form-field/form-field.styles.ts?raw';
 import radioTs from '../../core/src/components/radio-group/radio.styles.ts?raw';
 import sliderTs from '../../core/src/components/slider/slider.styles.ts?raw';
 import switchTs from '../../core/src/components/switch/switch.styles.ts?raw';
@@ -28,14 +29,18 @@ import textFieldTs from '../../core/src/components/text-field/text-field.styles.
 
 afterEach(cleanupFixtures);
 
+const fromModule = (ts: string): string => /= css`([\s\S]*)`;/.exec(ts)?.[1] ?? '';
+
+/** [CSS file text, the CSS text the component adopts]. */
 const PAIRS = {
-  'form-field': [fieldCss, fieldTs],
-  'text-field': [textFieldCss, textFieldTs],
-  textarea: [textareaCss, textareaTs],
-  checkbox: [checkboxCss, checkboxTs],
-  radio: [radioCss, radioTs],
-  switch: [switchCss, switchTs],
-  slider: [sliderCss, sliderTs],
+  // form-field.css is generated into two modules (field parts, error summary).
+  'form-field': [fieldCss, `${fromModule(fieldPartsTs)}\n${fromModule(errorSummaryTs)}`],
+  'text-field': [textFieldCss, fromModule(textFieldTs)],
+  textarea: [textareaCss, fromModule(textareaTs)],
+  checkbox: [checkboxCss, fromModule(checkboxTs)],
+  radio: [radioCss, fromModule(radioTs)],
+  switch: [switchCss, fromModule(switchTs)],
+  slider: [sliderCss, fromModule(sliderTs)],
 } as const;
 
 const normalise = (css: string): string =>
@@ -45,8 +50,6 @@ const normalise = (css: string): string =>
     // Prettier wraps long values differently in .css and in css`` templates.
     .replace(/\s*([(),:;{}])\s*/g, '$1')
     .trim();
-
-const fromModule = (ts: string): string => /= css`([\s\S]*)`;/.exec(ts)?.[1] ?? '';
 
 const ALL_CSS = Object.values(PAIRS)
   .map(([css]) => css)
@@ -85,8 +88,8 @@ const BOX = [
 
 describe('@und-ui/css form controls', () => {
   it.each(Object.entries(PAIRS))('%s.css is the exact CSS the component adopts', (_name, pair) => {
-    const [css, ts] = pair;
-    expect(normalise(fromModule(ts))).toBe(normalise(css));
+    const [css, adopted] = pair;
+    expect(normalise(adopted)).toBe(normalise(css));
   });
 
   it('.und-text-field matches <und-text-field>', async () => {

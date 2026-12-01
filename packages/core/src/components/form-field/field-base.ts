@@ -23,6 +23,7 @@ import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { createPart, idList, renderError, renderLabel } from './field-helpers.js';
+import { errorSummaryStyles } from './error-summary.styles.js';
 import { fieldStyles } from './form-field.styles.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
 
@@ -54,7 +55,7 @@ export abstract class UndFieldElement extends UndElement {
   `;
 
   /** Light-DOM sheets adopted into the root node; subclasses add their own. */
-  static lightStyles: readonly CSSResult[] = [fieldStyles];
+  static lightStyles: readonly CSSResult[] = [fieldStyles, errorSummaryStyles];
 
   static override properties: PropertyDeclarations = {
     label: {},

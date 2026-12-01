@@ -1,5 +1,6 @@
 import { UndCheckableElement } from '../checkbox/checkable.js';
 import type { NativeControl } from '../form-field/field-base.js';
+import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { switchStyles } from './switch.styles.js';
 
@@ -23,7 +24,7 @@ import { switchStyles } from './switch.styles.js';
  */
 export class UndSwitch extends UndCheckableElement {
   static override tagName = 'und-switch';
-  static override lightStyles = [fieldStyles, switchStyles];
+  static override lightStyles = [fieldStyles, errorSummaryStyles, switchStyles];
 
   protected readonly block = 'und-switch';
 

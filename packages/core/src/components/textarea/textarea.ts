@@ -2,6 +2,7 @@ import type { PropertyValues } from 'lit';
 import { supportsCss } from '../../utils/ssr-safe.js';
 import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';
 import { createPart, PART_ATTRIBUTE } from '../form-field/field-helpers.js';
+import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { textareaStyles } from './textarea.styles.js';
 
@@ -32,7 +33,7 @@ const PASS_THROUGH = [
  */
 export class UndTextarea extends UndFieldElement {
   static override tagName = 'und-textarea';
-  static override lightStyles = [fieldStyles, textareaStyles];
+  static override lightStyles = [fieldStyles, errorSummaryStyles, textareaStyles];
 
   static override properties = {
     value: {},

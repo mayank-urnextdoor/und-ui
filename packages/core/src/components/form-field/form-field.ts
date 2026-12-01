@@ -3,6 +3,7 @@ import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { createPart, idList, PART_ATTRIBUTE, renderError, renderLabel } from './field-helpers.js';
+import { errorSummaryStyles } from './error-summary.styles.js';
 import { fieldStyles } from './form-field.styles.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
 
@@ -110,7 +111,7 @@ export class UndFormField extends UndElement {
   override connectedCallback(): void {
     super.connectedCallback();
     if (isServer) return;
-    adoptLightStyles(this, fieldStyles);
+    adoptLightStyles(this, [fieldStyles, errorSummaryStyles]);
     if (this.#description) return;
     this.#description = createPart('p', 'und-field__description', 'description');
     this.#description.id = `${this.#id}-description`;

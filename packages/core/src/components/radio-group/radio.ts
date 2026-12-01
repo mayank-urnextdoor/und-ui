@@ -3,6 +3,7 @@ import { UndElement } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { adoptChildren, createPart, renderLabel } from '../form-field/field-helpers.js';
+import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
 import { radioStyles } from './radio.styles.js';
@@ -98,7 +99,7 @@ export class UndRadio extends UndElement {
   override connectedCallback(): void {
     super.connectedCallback();
     if (isServer) return;
-    adoptLightStyles(this, [fieldStyles, radioStyles]);
+    adoptLightStyles(this, [fieldStyles, errorSummaryStyles, radioStyles]);
     if (this.#input) return;
     const input = createPart('input', 'und-radio__input', 'control');
     input.type = 'radio';

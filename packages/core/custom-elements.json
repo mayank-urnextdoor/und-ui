@@ -2413,7 +2413,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles]",
+              "default": "[fieldStyles, errorSummaryStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -3019,7 +3019,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles, checkboxStyles]",
+              "default": "[fieldStyles, errorSummaryStyles, checkboxStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -6598,7 +6598,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles]",
+              "default": "[fieldStyles, errorSummaryStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own."
             },
             {
@@ -12815,7 +12815,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles, sliderStyles]",
+              "default": "[fieldStyles, errorSummaryStyles, sliderStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -14030,7 +14030,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles, switchStyles]",
+              "default": "[fieldStyles, errorSummaryStyles, switchStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -15741,7 +15741,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles, textFieldStyles]",
+              "default": "[fieldStyles, errorSummaryStyles, textFieldStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -16754,7 +16754,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles, textareaStyles]",
+              "default": "[fieldStyles, errorSummaryStyles, textareaStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
               "inheritedFrom": {
                 "name": "UndFieldElement",
