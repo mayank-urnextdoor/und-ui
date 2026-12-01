@@ -36,6 +36,7 @@ export default defineConfig(
     '**/node_modules/**',
     '**/.turbo/**',
     '**/coverage/**',
+    '.artifacts/**',
     '**/src/generated/**',
     // Byte-exact generator output snapshots; checked by the tokens tests, not linted.
     'packages/tokens/test/__snapshots__/**',

@@ -22,3 +22,6 @@ native/flutter/build/
 native/swift/.build/
 native/compose/.gradle/
 native/compose/build/
+
+# release and pack-check output (tools/release)
+.artifacts/

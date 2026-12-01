@@ -12,3 +12,4 @@ CHANGELOG.md
 # output snapshots must stay byte-identical to the build.
 packages/tokens/tokens
 packages/tokens/test/__snapshots__
+.artifacts
