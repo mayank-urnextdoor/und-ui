@@ -22,7 +22,7 @@ const part = (el: Element, name: string): HTMLElement | null =>
 
 describe('initialsOf', () => {
   it('keeps grapheme clusters whole', () => {
-    expect(initialsOf('Mayank Kumar')).toBe('MK');
+    expect(initialsOf('Asha Rao')).toBe('AR');
     expect(initialsOf('ada')).toBe('A');
     expect(initialsOf('  ')).toBe('');
     // Devanagari: the vowel sign stays with its consonant.
