@@ -6438,7 +6438,7 @@
               }
             }
           ],
-          "description": "Replaces built-in field strings (for example with a Hindi bundle)."
+          "description": "Replaces built-in field strings (for example with a Hindi bundle). Only the\nknown keys (`errorPrefix`, `required`, `optional`) with string values are\nread, from the object's own properties; anything else is ignored."
         },
         {
           "kind": "function",
