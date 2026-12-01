@@ -15,18 +15,18 @@ pnpm build
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `pnpm build` | Builds every package through Turborepo (core, then CEM, then generated wrappers, CSS) |
-| `pnpm lint` | ESLint (flat config, Lit and WC rules), Stylelint, Prettier check |
-| `pnpm typecheck` | TypeScript strict across all packages |
-| `pnpm test` | Vitest browser mode on Chromium, Firefox and WebKit, plus Node SSR and codegen tests |
-| `pnpm test:chromium` | Browser tests on Chromium only (fast local loop) |
-| `pnpm size` | size-limit budgets (core runtime 10 kB gz, button 4 kB gz) |
-| `pnpm cem:check` | Fails if `custom-elements.json` or generated wrappers differ from the committed files |
-| `pnpm specs:check` | Validates `specs/components/*.yaml` against the JSON Schema |
-| `pnpm changeset` | Adds a changeset describing your user-facing change |
-| `pnpm check` | Runs all of the above; this is the local quality gate |
+| Command              | What it does                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------- |
+| `pnpm build`         | Builds every package through Turborepo (core, then CEM, then generated wrappers, CSS) |
+| `pnpm lint`          | ESLint (flat config, Lit and WC rules), Stylelint, Prettier check                     |
+| `pnpm typecheck`     | TypeScript strict across all packages                                                 |
+| `pnpm test`          | Vitest browser mode on Chromium, Firefox and WebKit, plus Node SSR and codegen tests  |
+| `pnpm test:chromium` | Browser tests on Chromium only (fast local loop)                                      |
+| `pnpm size`          | size-limit budgets (core runtime 10 kB gz, button 4 kB gz)                            |
+| `pnpm cem:check`     | Fails if `custom-elements.json` or generated wrappers differ from the committed files |
+| `pnpm specs:check`   | Validates `specs/components/*.yaml` against the JSON Schema                           |
+| `pnpm changeset`     | Adds a changeset describing your user-facing change                                   |
+| `pnpm check`         | Runs all of the above; this is the local quality gate                                 |
 
 ## Repository layout
 
@@ -63,6 +63,7 @@ The Custom Elements Manifest (`packages/core/custom-elements.json`) is the publi
 A component must pass this gate before it is marked stable. Every box needs evidence: a link to a test, report or screenshot.
 
 **API and engineering**
+
 - [ ] RFC approved (new components) and API reviewed against Open UI / APG / Base UI / React Aria naming
 - [ ] Custom Elements Manifest entry complete (attributes, properties, events, slots, parts, CSS properties, custom states) with JSDoc descriptions
 - [ ] Controlled and uncontrolled modes. Events are `composed`/`bubbles` and typed. Cancellable where appropriate
@@ -74,6 +75,7 @@ A component must pass this gate before it is marked stable. Every box needs evid
 - [ ] Zero console errors and warnings in all engines; dev-mode warnings for misuse (missing label, etc.)
 
 **Accessibility (automated)**
+
 - [ ] Correct role/name/state per APG pattern, asserted via accessibility-tree snapshot in Chromium, Firefox, WebKit
 - [ ] Every row of the APG keyboard table has an interaction test using real key events (including RTL arrow mirroring)
 - [ ] Focus management tests: initial focus, return focus, no trap (except modal), focus visible
@@ -82,6 +84,7 @@ A component must pass this gate before it is marked stable. Every box needs evid
 - [ ] Contrast checks on tokens pass (4.5:1 text, 3:1 UI and focus) for every theme
 
 **Accessibility (manual, recorded in the a11y report)**
+
 - [ ] Screen readers: NVDA+Firefox, NVDA+Chrome, JAWS+Chrome, VoiceOver macOS+Safari, VoiceOver iOS+Safari, TalkBack+Chrome. Narrator+Edge for overlays and forms
 - [ ] Windows forced colors (at least 2 contrast themes): all states distinguishable, focus visible
 - [ ] 400% zoom / 320px reflow: no loss of content or function. Popovers fit. 200% text and text-spacing override do not clip
@@ -91,16 +94,19 @@ A component must pass this gate before it is marked stable. Every box needs evid
 - [ ] Focus not obscured by sticky or overlay UI (2.4.11)
 
 **Internationalisation**
+
 - [ ] RTL (Arabic/Urdu): layout mirrored, logical properties only, directional icons flipped
 - [ ] Indic scripts (at least Devanagari, Tamil, Bengali): no clipping of matras or conjuncts; grapheme-safe truncation
 - [ ] All internal strings localisable; numbers and dates via Intl; IME composition handled (text inputs, combobox)
 
 **Visual and cross-platform**
+
 - [ ] Visual regression baselines approved: 3 engines x light/dark x LTR/RTL x forced-colors (Chromium) x sizes/variants/states
 - [ ] Native counterparts (where in scope) with snapshot tests: swift-snapshot-testing (incl. AX5 Dynamic Type), Roborazzi/Paparazzi (font scale 2.0, RTL), Flutter goldens + `meetsGuideline` checks
 - [ ] CLS = 0 on load and hydration; `:not(:defined)` fallback styles
 
 **Documentation**
+
 - [ ] Docs page complete: when to use / not, live examples in all framework tabs, anatomy, keyboard table, SR notes, do/don't, API table from CEM, tokens, platform notes
 - [ ] Changeset added with a user-facing description; migration notes if behaviour changed
 - [ ] Status badge set; known issues (including AT bugs) listed and linked

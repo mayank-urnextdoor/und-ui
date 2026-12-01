@@ -26,7 +26,8 @@
     "build": "node scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "size": "size-limit"
+    "size": "size-limit",
+    "test:chromium": "vitest run --project chromium"
   },
   "size-limit": [
     {

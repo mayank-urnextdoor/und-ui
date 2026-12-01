@@ -5,7 +5,18 @@
   "description": "Platform-neutral contract for one component: anatomy, API, states, accessibility and the mapping to every platform. Web props must match the Custom Elements Manifest (checked by tools/validate-specs.mjs).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "tag", "summary", "status", "anatomy", "props", "states", "a11y", "platforms"],
+  "required": [
+    "id",
+    "name",
+    "tag",
+    "summary",
+    "status",
+    "anatomy",
+    "props",
+    "states",
+    "a11y",
+    "platforms"
+  ],
   "properties": {
     "$schema": { "type": "string" },
     "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
@@ -146,7 +157,10 @@
         "type": { "enum": ["enum", "boolean", "string", "number"] },
         "values": { "type": "array", "minItems": 1, "items": { "type": "string" } },
         "default": { "type": ["string", "boolean", "number"] },
-        "attribute": { "type": ["string", "null"], "description": "Web attribute name; null when property-only." },
+        "attribute": {
+          "type": ["string", "null"],
+          "description": "Web attribute name; null when property-only."
+        },
         "description": { "type": "string" },
         "platforms": {
           "type": "array",

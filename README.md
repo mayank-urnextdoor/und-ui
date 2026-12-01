@@ -27,25 +27,25 @@ native/*       --  real native implementations (no WebViews), sharing tokens and
 
 ## Packages
 
-| Package | Path | Status |
-|---|---|---|
-| `@und-ui/tokens` | `packages/tokens` | Placeholder (DTCG + Style Dictionary later) |
-| `@und-ui/core` | `packages/core` | Lit web components, controllers, `custom-elements.json` |
-| `@und-ui/css` | `packages/css` | CSS-only layer (`@layer und.*`, `.und-*` classes) |
-| `@und-ui/react` | `packages/react` | Generated from CEM (React 19) |
-| `@und-ui/vue` | `packages/vue` | Generated from CEM (Vue 3) |
-| `@und-ui/angular` | `packages/angular` | Generated from CEM (standalone directives) |
-| `@und-ui/svelte` | `packages/svelte` | Generated from CEM (Svelte 5 types) |
-| `@und-ui/solid` | `packages/solid` | Generated from CEM (Solid JSX types) |
-| `@und-ui/tailwind` | `packages/tailwind` | Placeholder (Tailwind v4 `@theme` preset) |
-| `@und-ui/test-utils` | `tests/` | Private shared test utilities |
-| Flutter | `native/flutter` | Placeholder |
-| SwiftUI | `native/swift` | Placeholder |
-| Jetpack Compose | `native/compose` | Placeholder |
-| React Native | `native/react-native` | Placeholder |
-| Docs site | `apps/docs` | Placeholder |
-| Component specs | `specs/` | YAML specs + JSON Schema |
-| Tooling | `tools/` | Codegen and checks |
+| Package              | Path                  | Status                                                  |
+| -------------------- | --------------------- | ------------------------------------------------------- |
+| `@und-ui/tokens`     | `packages/tokens`     | Placeholder (DTCG + Style Dictionary later)             |
+| `@und-ui/core`       | `packages/core`       | Lit web components, controllers, `custom-elements.json` |
+| `@und-ui/css`        | `packages/css`        | CSS-only layer (`@layer und.*`, `.und-*` classes)       |
+| `@und-ui/react`      | `packages/react`      | Generated from CEM (React 19)                           |
+| `@und-ui/vue`        | `packages/vue`        | Generated from CEM (Vue 3)                              |
+| `@und-ui/angular`    | `packages/angular`    | Generated from CEM (standalone directives)              |
+| `@und-ui/svelte`     | `packages/svelte`     | Generated from CEM (Svelte 5 types)                     |
+| `@und-ui/solid`      | `packages/solid`      | Generated from CEM (Solid JSX types)                    |
+| `@und-ui/tailwind`   | `packages/tailwind`   | Placeholder (Tailwind v4 `@theme` preset)               |
+| `@und-ui/test-utils` | `tests/`              | Private shared test utilities                           |
+| Flutter              | `native/flutter`      | Placeholder                                             |
+| SwiftUI              | `native/swift`        | Placeholder                                             |
+| Jetpack Compose      | `native/compose`      | Placeholder                                             |
+| React Native         | `native/react-native` | Placeholder                                             |
+| Docs site            | `apps/docs`           | Placeholder                                             |
+| Component specs      | `specs/`              | YAML specs + JSON Schema                                |
+| Tooling              | `tools/`              | Codegen and checks                                      |
 
 ## Commands
 

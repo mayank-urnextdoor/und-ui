@@ -40,9 +40,14 @@ export function react(components) {
   const files = {};
   for (const c of components) {
     const omitted = [...c.props.map((p) => p.name), ...c.events.map((e) => `on${e.handler}`)];
-    const props = c.props.map((p) => `${doc(p.description)}  ${p.name}?: ${propType(c, p)};\n`).join('');
+    const props = c.props
+      .map((p) => `${doc(p.description)}  ${p.name}?: ${propType(c, p)};\n`)
+      .join('');
     const events = c.events
-      .map((e) => `${doc(e.description || `Fires on \`${e.name}\`.`)}  on${e.handler}?: (event: ${e.type}) => void;\n`)
+      .map(
+        (e) =>
+          `${doc(e.description || `Fires on \`${e.name}\`.`)}  on${e.handler}?: (event: ${e.type}) => void;\n`,
+      )
       .join('');
     const destructure = c.events.map((e) => `on${e.handler}`).join(', ');
     const eventProps = c.events.map((e) => `    'on${e.name}': on${e.handler},\n`).join('');
@@ -249,14 +254,19 @@ export const UND_UI_COMPONENTS = [${components.map((c) => c.className).join(', '
 function attributeEntries(c) {
   return c.props
     .filter((p) => p.attribute && p.attribute !== p.name)
-    .map((p) => `      ${quoteKey(/** @type {string} */ (p.attribute))}?: ${p.isBoolean ? 'boolean' : propType(c, p)};\n`)
+    .map(
+      (p) =>
+        `      ${quoteKey(/** @type {string} */ (p.attribute))}?: ${p.isBoolean ? 'boolean' : propType(c, p)};\n`,
+    )
     .join('');
 }
 
 /** @param {Component[]} components */
 export function svelte(components) {
   const omitted = (/** @type {Component} */ c) =>
-    [...new Set(c.props.flatMap((p) => [p.name, p.attribute ?? p.name]))].map((n) => `'${n}'`).join(' | ') || 'never';
+    [...new Set(c.props.flatMap((p) => [p.name, p.attribute ?? p.name]))]
+      .map((n) => `'${n}'`)
+      .join(' | ') || 'never';
   const elements = components
     .map(
       (c) => `    '${c.tagName}': Omit<HTMLAttributes<${elementAlias(c)}>, ${omitted(c)}> & {
@@ -296,7 +306,9 @@ ${c.props
     const attr = p.attribute ?? p.name;
     return `${doc(p.description, '        ')}        ${quoteKey(attr)}?: ${p.isBoolean ? 'boolean' : propType(c, p)};\n        'prop:${p.name}'?: ${propType(c, p)};\n`;
   })
-  .join('')}${c.events.map((e) => `        'on${e.handler[0]}${e.name.slice(1)}'?: (event: ${e.type}) => void;\n`).join('')}      };`,
+  .join(
+    '',
+  )}${c.events.map((e) => `        'on${e.handler[0]}${e.name.slice(1)}'?: (event: ${e.type}) => void;\n`).join('')}      };`,
     )
     .join('\n');
   return {

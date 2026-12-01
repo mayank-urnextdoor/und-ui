@@ -17,6 +17,10 @@
     "size": {
       "dependsOn": ["build"],
       "outputs": []
+    },
+    "test:chromium": {
+      "dependsOn": ["build"],
+      "outputs": []
     }
   }
 }

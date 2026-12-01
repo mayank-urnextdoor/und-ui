@@ -4,10 +4,10 @@
 
 UND UI is pre-alpha. Only the latest published 0.x release receives security fixes.
 
-| Version | Supported |
-|---|---|
-| Latest 0.x | Yes |
-| Older 0.x | No |
+| Version    | Supported |
+| ---------- | --------- |
+| Latest 0.x | Yes       |
+| Older 0.x  | No        |
 
 After 1.0, the latest major receives fixes, and the previous major receives security and critical accessibility fixes for 12 months.
 
@@ -23,6 +23,7 @@ https://github.com/mayank-urnextdoor/und-ui/security/advisories/new
 ## Scope
 
 In scope:
+
 - Cross-site scripting or HTML injection through any component, attribute, slot or the CSS-only layer.
 - Anything that breaks under a strict Content Security Policy (no `unsafe-inline`, no `unsafe-eval`) or under Trusted Types (`require-trusted-types-for 'script'`).
 - Unsafe URL handling (for example `javascript:` URLs reaching an `href`).

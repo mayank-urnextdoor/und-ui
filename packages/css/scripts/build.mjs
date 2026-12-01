@@ -23,8 +23,9 @@ function inline(file, seen = new Set()) {
   if (seen.has(file)) return '';
   seen.add(file);
   const css = readFileSync(file, 'utf8');
-  return css.replace(/@import url\(['"](\.[^'"]+)['"]\);\n?/g, (_match, /** @type {string} */ path) =>
-    `${inline(join(dirname(file), path), seen).trim()}\n`,
+  return css.replace(
+    /@import url\(['"](\.[^'"]+)['"]\);\n?/g,
+    (_match, /** @type {string} */ path) => `${inline(join(dirname(file), path), seen).trim()}\n`,
   );
 }
 

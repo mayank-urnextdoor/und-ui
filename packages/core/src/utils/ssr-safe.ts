@@ -31,7 +31,9 @@ export function onClient(callback: () => void): void {
  * The focused element, following focus into open shadow roots.
  * `document.activeElement` stops at the outermost shadow host.
  */
-export function deepActiveElement(root: Document | ShadowRoot | undefined = getDocument()): Element | null {
+export function deepActiveElement(
+  root: Document | ShadowRoot | undefined = getDocument(),
+): Element | null {
   let active = root?.activeElement ?? null;
   while (active?.shadowRoot?.activeElement) {
     active = active.shadowRoot.activeElement;

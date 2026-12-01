@@ -42,6 +42,6 @@ platforms:
   swiftui:
     mapping: accessibilityLabel / accessibilityElement on a hidden view.
   compose:
-    mapping: "Modifier.semantics { contentDescription } on an invisible node."
+    mapping: 'Modifier.semantics { contentDescription } on an invisible node.'
   react-native:
     mapping: accessibilityLabel on the owning element; no visual node.

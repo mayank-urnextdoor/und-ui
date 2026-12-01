@@ -120,7 +120,7 @@ platforms:
     cssClass: .und-button
     notes: Native button in shadow DOM with delegated focus; form submit/reset through ElementInternals.
   flutter:
-    mapping: "UndButton widget on widgets.dart primitives (Semantics with button: true)."
+    mapping: 'UndButton widget on widgets.dart primitives (Semantics with button: true).'
   swiftui:
     mapping: UndButtonStyle applied to SwiftUI Button.
   compose:

@@ -9,13 +9,13 @@ The project should be installable on every target before registry accounts (npm,
 
 ## Decision
 
-| Target | Route |
-|---|---|
-| npm consumers and React Native | Packed `.tgz` tarballs attached to GitHub Releases, installed by URL |
-| CDN | jsDelivr `https://cdn.jsdelivr.net/gh/mayank-urnextdoor/und-ui@<tag>/...`, with built `dist/` committed to a release branch or tag (jsDelivr serves repository files, not release assets) |
-| Swift (SPM) | A mirror repository `und-ui-swift`, populated from `native/swift` by CI (subtree split), tagged with plain semver (`0.1.0`), because SPM needs `Package.swift` at the repository root |
-| Android | JitPack building from a tag of a mirror repository (with `maven-publish` and `jitpack.yml`); optionally a static Maven repository on GitHub Pages |
-| Flutter | `pubspec.yaml` git dependency with `path: native/flutter` and `tag_pattern: flutter-v{{version}}` |
+| Target                         | Route                                                                                                                                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| npm consumers and React Native | Packed `.tgz` tarballs attached to GitHub Releases, installed by URL                                                                                                                      |
+| CDN                            | jsDelivr `https://cdn.jsdelivr.net/gh/mayank-urnextdoor/und-ui@<tag>/...`, with built `dist/` committed to a release branch or tag (jsDelivr serves repository files, not release assets) |
+| Swift (SPM)                    | A mirror repository `und-ui-swift`, populated from `native/swift` by CI (subtree split), tagged with plain semver (`0.1.0`), because SPM needs `Package.swift` at the repository root     |
+| Android                        | JitPack building from a tag of a mirror repository (with `maven-publish` and `jitpack.yml`); optionally a static Maven repository on GitHub Pages                                         |
+| Flutter                        | `pubspec.yaml` git dependency with `path: native/flutter` and `tag_pattern: flutter-v{{version}}`                                                                                         |
 
 - Web packages (tokens, core, css, wrappers) are versioned as a fixed group with Changesets so the CEM and wrappers always match.
 - Native packages version independently and declare the tokens and spec version they were generated from.

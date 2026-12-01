@@ -21,7 +21,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "turbo run test",
-    "test:chromium": "turbo run test -- --project=chromium",
+    "test:chromium": "turbo run test:chromium",
     "size": "turbo run size",
     "codegen": "node tools/codegen/wrappers.mjs",
     "cem:check": "node tools/check-cem-drift.mjs",

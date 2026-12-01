@@ -5,7 +5,7 @@
  * "{n} results" messages. Inline styles are set through the CSSOM, which
  * strict CSP (`style-src` without `'unsafe-inline'`) allows.
  */
-import type { ReactiveController, ReactiveControllerHost } from 'lit';
+import type { ReactiveControllerHost } from 'lit';
 import { getDocument, isServer } from '../utils/ssr-safe.js';
 
 export type Politeness = 'polite' | 'assertive';
@@ -83,14 +83,15 @@ export function destroyLiveRegions(): void {
   clearTimers.clear();
 }
 
-/** Controller form, for components that announce on their own behalf. */
-export class LiveAnnouncerController implements ReactiveController {
-  constructor(host: ReactiveControllerHost) {
-    host.addController(this);
-  }
+/**
+ * Controller-style helper for components that announce on their own behalf.
+ * The live regions are shared and outlive any one host, so it needs no
+ * lifecycle hooks.
+ */
+export class LiveAnnouncerController {
+  constructor(readonly host: ReactiveControllerHost) {}
 
   announce(message: string, options?: AnnounceOptions): Promise<void> {
     return announce(message, options);
   }
-
 }

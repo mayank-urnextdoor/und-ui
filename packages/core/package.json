@@ -58,8 +58,9 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json && cem analyze --config custom-elements-manifest.config.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run",
-    "size": "size-limit"
+    "test": "vitest run --project ssr && vitest run --project browser",
+    "size": "size-limit",
+    "test:chromium": "vitest run --project ssr && vitest run --project chromium"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",

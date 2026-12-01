@@ -22,12 +22,20 @@ export function validateSpecs(options = {}) {
   const Ajv2020 = /** @type {typeof Ajv2020Module.default} */ (
     /** @type {unknown} */ (Ajv2020Module.default ?? Ajv2020Module)
   );
-  const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, allowUnionTypes: true, validateFormats: false });
+  const ajv = new Ajv2020({
+    allErrors: true,
+    strict: true,
+    strictRequired: false,
+    allowUnionTypes: true,
+    validateFormats: false,
+  });
   /** @type {import('ajv').ValidateFunction<any>} */
   const validate = ajv.compile(schema);
 
   const manifestPath = options.manifestPath ?? join(root, 'packages/core/custom-elements.json');
-  const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : undefined;
+  const manifest = existsSync(manifestPath)
+    ? JSON.parse(readFileSync(manifestPath, 'utf8'))
+    : undefined;
   /** @type {Map<string, any>} */
   const declarations = new Map();
   for (const mod of manifest?.modules ?? []) {
@@ -48,15 +56,19 @@ export function validateSpecs(options = {}) {
       }
       continue;
     }
-    if (`${spec.id}.yaml` !== file) problems.push(`${file}: id "${spec.id}" must match the file name`);
+    if (`${spec.id}.yaml` !== file)
+      problems.push(`${file}: id "${spec.id}" must match the file name`);
     if (!manifest) continue;
     const declaration = declarations.get(spec.tag);
     if (!declaration) {
-      if (spec.status.web !== 'planned') problems.push(`${file}: <${spec.tag}> is not in the manifest`);
+      if (spec.status.web !== 'planned')
+        problems.push(`${file}: <${spec.tag}> is not in the manifest`);
       continue;
     }
     /** @type {Map<string, any>} */
-    const attributes = new Map((declaration.attributes ?? []).map((/** @type {any} */ a) => [a.name, a]));
+    const attributes = new Map(
+      (declaration.attributes ?? []).map((/** @type {any} */ a) => [a.name, a]),
+    );
     /** @type {Set<string>} */
     const specAttributes = new Set();
     for (const [name, prop] of Object.entries(spec.props ?? {})) {
@@ -67,17 +79,23 @@ export function validateSpecs(options = {}) {
       specAttributes.add(attribute);
       const fromManifest = attributes.get(attribute);
       if (!fromManifest) {
-        problems.push(`${file}: prop "${name}" (attribute "${attribute}") is missing from the manifest`);
+        problems.push(
+          `${file}: prop "${name}" (attribute "${attribute}") is missing from the manifest`,
+        );
         continue;
       }
       if (fromManifest.fieldName && fromManifest.fieldName !== name) {
-        problems.push(`${file}: attribute "${attribute}" maps to field "${fromManifest.fieldName}", spec says "${name}"`);
+        problems.push(
+          `${file}: attribute "${attribute}" maps to field "${fromManifest.fieldName}", spec says "${name}"`,
+        );
       }
       if (prop.type === 'enum') {
         const text = String(fromManifest.type?.text ?? '');
         for (const value of prop.values ?? []) {
           if (!text.includes(`'${value}'`)) {
-            problems.push(`${file}: enum value "${value}" of "${name}" is not in the manifest type ${text}`);
+            problems.push(
+              `${file}: enum value "${value}" of "${name}" is not in the manifest type ${text}`,
+            );
           }
         }
       }

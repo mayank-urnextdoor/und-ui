@@ -12,9 +12,7 @@ interface Updatable {
 
 /** Waits for every custom element under `root` (and `root` itself) to settle. */
 export async function settle(root: Element): Promise<void> {
-  const elements = [root, ...root.querySelectorAll('*')].filter((el) =>
-    el.localName.includes('-'),
-  );
+  const elements = [root, ...root.querySelectorAll('*')].filter((el) => el.localName.includes('-'));
   await Promise.all(elements.map((el) => customElements.whenDefined(el.localName)));
   await Promise.all(elements.map((el) => (el as Updatable).updateComplete));
 }

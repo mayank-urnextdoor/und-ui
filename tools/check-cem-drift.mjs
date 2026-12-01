@@ -44,9 +44,13 @@ if (base) {
   const changed = git(['diff', '--name-only', range]).split('\n').filter(Boolean);
   const added = git(['diff', '--name-only', '--diff-filter=A', range]).split('\n').filter(Boolean);
   const manifestChanged = changed.includes(MANIFEST);
-  const hasChangeset = added.some((file) => /^\.changeset\/[^/]+\.md$/.test(file) && !file.endsWith('README.md'));
+  const hasChangeset = added.some(
+    (file) => /^\.changeset\/[^/]+\.md$/.test(file) && !file.endsWith('README.md'),
+  );
   if (manifestChanged && !hasChangeset) {
-    failures.push(`${MANIFEST} changed in this pull request without a changeset. Run \`pnpm changeset\`.`);
+    failures.push(
+      `${MANIFEST} changed in this pull request without a changeset. Run \`pnpm changeset\`.`,
+    );
   }
 }
 

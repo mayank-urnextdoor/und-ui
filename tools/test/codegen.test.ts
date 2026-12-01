@@ -33,7 +33,11 @@ const fixture = {
             { name: 'size', fieldName: 'size' },
           ],
           events: [
-            { name: 'und-change', type: { text: 'CustomEvent<{ checked: boolean }>' }, description: 'Toggled.' },
+            {
+              name: 'und-change',
+              type: { text: 'CustomEvent<{ checked: boolean }>' },
+              description: 'Toggled.',
+            },
             { name: 'und-before-change', type: { text: 'CustomEvent<UndChangeDetail>' } },
           ],
         },
@@ -74,13 +78,17 @@ describe('framework generators', () => {
   it('vue declares emits and forwards the listener', () => {
     const file = vue(components)['und-switch.ts'];
     expect(file).toContain("'und-change': (_event: CustomEvent<{ checked: boolean }>) => true");
-    expect(file).toContain("onUndChange: (event: CustomEvent<{ checked: boolean }>) => emit('und-change', event)");
+    expect(file).toContain(
+      "onUndChange: (event: CustomEvent<{ checked: boolean }>) => emit('und-change', event)",
+    );
     expect(file).toContain('checked: { type: Boolean');
   });
 
   it('angular emits through an @Output inside the zone', () => {
     const file = angular(components)['und-switch.ts'];
-    expect(file).toContain('@Output() readonly undChange = new EventEmitter<CustomEvent<{ checked: boolean }>>();');
+    expect(file).toContain(
+      '@Output() readonly undChange = new EventEmitter<CustomEvent<{ checked: boolean }>>();',
+    );
     expect(file).toContain('@Input({ transform: booleanAttribute })');
     expect(file).toContain("addEventListener('und-change'");
   });
@@ -95,10 +103,14 @@ describe('framework generators', () => {
     const manifestPath = join(mkdtempSync(join(tmpdir(), 'und-cem-')), 'custom-elements.json');
     const outRoot = mkdtempSync(join(tmpdir(), 'und-out-'));
     writeFileSync(manifestPath, JSON.stringify(fixture));
-    expect(run({ targets: ['react'], check: true, manifestPath, outRoot }).length).toBeGreaterThan(0);
+    expect(run({ targets: ['react'], check: true, manifestPath, outRoot }).length).toBeGreaterThan(
+      0,
+    );
     run({ targets: ['react'], check: false, manifestPath, outRoot });
     expect(run({ targets: ['react'], check: true, manifestPath, outRoot })).toEqual([]);
-    expect(readFileSync(join(outRoot, 'react/src/generated/und-switch.ts'), 'utf8')).toContain('UndSwitch');
+    expect(readFileSync(join(outRoot, 'react/src/generated/und-switch.ts'), 'utf8')).toContain(
+      'UndSwitch',
+    );
   });
 });
 
@@ -108,8 +120,8 @@ describe('repository state', () => {
   });
 
   it('committed wrappers match the committed manifest', () => {
-    expect(run({ targets: ['react', 'vue', 'angular', 'svelte', 'solid'], check: true })).toEqual([]);
+    expect(run({ targets: ['react', 'vue', 'angular', 'svelte', 'solid'], check: true })).toEqual(
+      [],
+    );
   });
-
 });
-

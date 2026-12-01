@@ -23,7 +23,8 @@
   "scripts": {
     "build": "node ../../tools/codegen/wrappers.mjs --target react && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:chromium": "vitest run"
   },
   "dependencies": {
     "@und-ui/core": "workspace:*"

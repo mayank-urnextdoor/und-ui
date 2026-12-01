@@ -6,7 +6,7 @@
  * `resetIdCounter()` at the start of every server render, and render the same
  * component order on the client.
  */
-import type { ReactiveController, ReactiveControllerHost } from 'lit';
+import type { ReactiveControllerHost } from 'lit';
 
 let counter = 0;
 
@@ -21,18 +21,20 @@ export function resetIdCounter(seed = 0): void {
   counter = seed;
 }
 
-/** Gives a host one stable id for its lifetime. */
-export class IdController implements ReactiveController {
+/**
+ * Gives a host one stable id for its lifetime. It needs no lifecycle hooks, so
+ * it does not register itself with the host; the host argument keeps the
+ * controller-style call site.
+ */
+export class IdController {
   readonly id: string;
 
-  constructor(host: ReactiveControllerHost, prefix = 'und') {
+  constructor(_host: ReactiveControllerHost, prefix = 'und') {
     this.id = createId(prefix);
-    host.addController(this);
   }
 
   /** Builds a derived id such as `und-3-label`. */
   part(suffix: string): string {
     return `${this.id}-${suffix}`;
   }
-
 }

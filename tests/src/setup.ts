@@ -22,6 +22,8 @@ afterEach(() => {
   warn.mockRestore();
   error.mockRestore();
   if (calls.length > 0) {
-    throw new Error(`Unexpected console output:\n${calls.map((args) => args.join(' ')).join('\n')}`);
+    throw new Error(
+      `Unexpected console output:\n${calls.map((args) => args.join(' ')).join('\n')}`,
+    );
   }
 });

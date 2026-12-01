@@ -168,31 +168,34 @@ describe('PositionerController', () => {
     expect(toPositionArea('left-end')).toBe('left span-top');
   });
 
-  it.each(['css', 'js'] as const)('places the floating element below the anchor (%s)', async (strategy) => {
-    if (strategy === 'css' && !supportsAnchorPositioning()) return;
-    const layer = await fixture<TestLayer>(
-      html`<test-layer>
-        <button type="button" id="anchor" style="margin:40px">Anchor</button>
-        <div id="floating" style="width:80px;height:20px">Floating</div>
-      </test-layer>`,
-    );
-    const positioner = new PositionerController(layer, {
-      getAnchor: () => layer.querySelector('#anchor'),
-      getFloating: () => layer.querySelector('#floating'),
-      placement: 'bottom-start',
-      strategy,
-    });
-    await positioner.start();
-    expect(positioner.mode).toBe(strategy);
-    const anchor = layer.querySelector('#anchor')!.getBoundingClientRect();
-    await vi.waitFor(() => {
-      const floating = layer.querySelector('#floating')!.getBoundingClientRect();
-      expect(Math.round(floating.top)).toBeGreaterThanOrEqual(Math.round(anchor.bottom));
-      expect(Math.abs(floating.left - anchor.left)).toBeLessThan(2);
-    });
-    positioner.stop();
-    expect(positioner.mode).toBeUndefined();
-  });
+  it.each(['css', 'js'] as const)(
+    'places the floating element below the anchor (%s)',
+    async (strategy) => {
+      if (strategy === 'css' && !supportsAnchorPositioning()) return;
+      const layer = await fixture<TestLayer>(
+        html`<test-layer>
+          <button type="button" id="anchor" style="margin:40px">Anchor</button>
+          <div id="floating" style="width:80px;height:20px">Floating</div>
+        </test-layer>`,
+      );
+      const positioner = new PositionerController(layer, {
+        getAnchor: () => layer.querySelector('#anchor'),
+        getFloating: () => layer.querySelector('#floating'),
+        placement: 'bottom-start',
+        strategy,
+      });
+      await positioner.start();
+      expect(positioner.mode).toBe(strategy);
+      const anchor = layer.querySelector('#anchor')!.getBoundingClientRect();
+      await vi.waitFor(() => {
+        const floating = layer.querySelector('#floating')!.getBoundingClientRect();
+        expect(Math.round(floating.top)).toBeGreaterThanOrEqual(Math.round(anchor.bottom));
+        expect(Math.abs(floating.left - anchor.left)).toBeLessThan(2);
+      });
+      positioner.stop();
+      expect(positioner.mode).toBeUndefined();
+    },
+  );
 });
 
 describe('ids, live announcer, locale, invokers', () => {
@@ -217,7 +220,9 @@ describe('ids, live announcer, locale, invokers', () => {
 
   it('follows dir and lang changes through ancestors', async () => {
     const wrapper = await fixture<HTMLDivElement>(
-      html`<div lang="hi-IN"><test-composite><button type="button">A</button></test-composite></div>`,
+      html`<div lang="hi-IN">
+        <test-composite><button type="button">A</button></test-composite>
+      </div>`,
     );
     const el = wrapper.querySelector<TestComposite>('test-composite')!;
     expect(el.locale.lang).toBe('hi-IN');

@@ -56,28 +56,34 @@ describe('@und-ui/css .und-button', () => {
       cases.push({ variant, tone, size: 'md' });
     }
   }
-  cases.push({ variant: 'solid', tone: 'primary', size: 'sm' }, { variant: 'solid', tone: 'primary', size: 'lg' });
+  cases.push(
+    { variant: 'solid', tone: 'primary', size: 'sm' },
+    { variant: 'solid', tone: 'primary', size: 'lg' },
+  );
 
-  it.each(cases)('matches <und-button variant=$variant tone=$tone size=$size>', async ({ variant, tone, size }) => {
-    const modifiers = [variant, tone, size]
-      .filter((value) => !['solid', 'primary', 'md'].includes(value))
-      .map((value) => `und-button--${value}`)
-      .join(' ');
-    const wrapper = await fixture<HTMLDivElement>(
-      html`<div style="font: 16px/1.5 system-ui, sans-serif">
-        <und-button variant=${variant} tone=${tone} size=${size}>Label</und-button>
-        <button type="button" class="und-button ${modifiers}">Label</button>
-      </div>`,
-    );
-    const component = wrapper.querySelector<UndButton>('und-button')!;
-    const inner = component.shadowRoot!.querySelector('button')!;
-    const plain = wrapper.querySelector<HTMLButtonElement>('button.und-button')!;
-    const a = getComputedStyle(inner);
-    const b = getComputedStyle(plain);
-    for (const property of COMPARED) {
-      expect.soft(b.getPropertyValue(property), property).toBe(a.getPropertyValue(property));
-    }
-  });
+  it.each(cases)(
+    'matches <und-button variant=$variant tone=$tone size=$size>',
+    async ({ variant, tone, size }) => {
+      const modifiers = [variant, tone, size]
+        .filter((value) => !['solid', 'primary', 'md'].includes(value))
+        .map((value) => `und-button--${value}`)
+        .join(' ');
+      const wrapper = await fixture<HTMLDivElement>(
+        html`<div style="font: 16px/1.5 system-ui, sans-serif">
+          <und-button variant=${variant} tone=${tone} size=${size}>Label</und-button>
+          <button type="button" class="und-button ${modifiers}">Label</button>
+        </div>`,
+      );
+      const component = wrapper.querySelector<UndButton>('und-button')!;
+      const inner = component.shadowRoot!.querySelector('button')!;
+      const plain = wrapper.querySelector<HTMLButtonElement>('button.und-button')!;
+      const a = getComputedStyle(inner);
+      const b = getComputedStyle(plain);
+      for (const property of COMPARED) {
+        expect.soft(b.getPropertyValue(property), property).toBe(a.getPropertyValue(property));
+      }
+    },
+  );
 
   it('styles elements before upgrade (:not(:defined))', () => {
     // <und-visually-hidden> is not registered in this test file, so it stays undefined.

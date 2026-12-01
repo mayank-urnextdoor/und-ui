@@ -12,7 +12,7 @@ import tseslint from 'typescript-eslint';
  */
 const noHtmlSinks = [
   {
-    selector: "AssignmentExpression[left.property.name=/^(innerHTML|outerHTML)$/]",
+    selector: 'AssignmentExpression[left.property.name=/^(innerHTML|outerHTML)$/]',
     message: 'Do not assign HTML strings. Use Lit templates or DOM APIs.',
   },
   {
@@ -20,11 +20,12 @@ const noHtmlSinks = [
     message: 'insertAdjacentHTML is an HTML-string sink. Use Lit templates or DOM APIs.',
   },
   {
-    selector: "CallExpression[callee.object.name='document'][callee.property.name=/^(write|writeln)$/]",
+    selector:
+      "CallExpression[callee.object.name='document'][callee.property.name=/^(write|writeln)$/]",
     message: 'document.write is banned.',
   },
   {
-    selector: "ImportDeclaration[source.value=/unsafe-html|unsafe-svg/]",
+    selector: 'ImportDeclaration[source.value=/unsafe-html|unsafe-svg/]',
     message: 'unsafeHTML/unsafeSVG need a security review; do not use them in components.',
   },
 ];
