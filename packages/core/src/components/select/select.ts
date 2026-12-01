@@ -60,13 +60,13 @@ export interface SelectOpenChangeDetail {
  * @csspart group - An option group.
  * @csspart group-label - The label of an option group.
  *
- * @cssprop [--und-control-height] - Minimum block size (md).
- * @cssprop [--und-control-padding-inline] - Inline padding (md).
- * @cssprop [--und-control-font-size] - Font size (md).
- * @cssprop [--und-control-min-inline-size] - Minimum inline size.
- * @cssprop [--und-control-border-color] - Border color.
- * @cssprop [--und-control-bg] - Background color.
- * @cssprop [--und-control-radius] - Corner radius.
+ * @cssprop [--und-input-height] - Minimum block size (md).
+ * @cssprop [--und-input-padding-inline] - Inline padding (md).
+ * @cssprop [--und-input-font-size] - Font size (md).
+ * @cssprop [--und-input-min-inline-size] - Minimum inline size.
+ * @cssprop [--und-input-border-color] - Border color.
+ * @cssprop [--und-input-bg] - Background color.
+ * @cssprop [--und-input-radius] - Corner radius.
  * @cssprop [--und-listbox-max-height] - Maximum block size of the popup.
  * @cssprop [--und-listbox-radius] - Corner radius of the popup.
  * @cssprop [--und-focus-ring-color] - Focus ring color.

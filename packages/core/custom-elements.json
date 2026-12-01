@@ -1003,31 +1003,31 @@
           "cssProperties": [
             {
               "description": "Minimum block size (md).",
-              "name": "--und-control-height"
+              "name": "--und-input-height"
             },
             {
               "description": "Inline padding (md).",
-              "name": "--und-control-padding-inline"
+              "name": "--und-input-padding-inline"
             },
             {
               "description": "Font size (md).",
-              "name": "--und-control-font-size"
+              "name": "--und-input-font-size"
             },
             {
               "description": "Minimum inline size.",
-              "name": "--und-control-min-inline-size"
+              "name": "--und-input-min-inline-size"
             },
             {
               "description": "Border color.",
-              "name": "--und-control-border-color"
+              "name": "--und-input-border-color"
             },
             {
               "description": "Background color.",
-              "name": "--und-control-bg"
+              "name": "--und-input-bg"
             },
             {
               "description": "Corner radius.",
-              "name": "--und-control-radius"
+              "name": "--und-input-radius"
             },
             {
               "description": "Maximum block size of the popup.",
@@ -2597,31 +2597,31 @@
           "cssProperties": [
             {
               "description": "Minimum block size (md).",
-              "name": "--und-control-height"
+              "name": "--und-input-height"
             },
             {
               "description": "Inline padding (md).",
-              "name": "--und-control-padding-inline"
+              "name": "--und-input-padding-inline"
             },
             {
               "description": "Font size (md).",
-              "name": "--und-control-font-size"
+              "name": "--und-input-font-size"
             },
             {
               "description": "Minimum inline size.",
-              "name": "--und-control-min-inline-size"
+              "name": "--und-input-min-inline-size"
             },
             {
               "description": "Border color.",
-              "name": "--und-control-border-color"
+              "name": "--und-input-border-color"
             },
             {
               "description": "Background color.",
-              "name": "--und-control-bg"
+              "name": "--und-input-bg"
             },
             {
               "description": "Corner radius.",
-              "name": "--und-control-radius"
+              "name": "--und-input-radius"
             },
             {
               "description": "Maximum block size of the popup.",

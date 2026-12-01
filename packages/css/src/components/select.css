@@ -23,23 +23,23 @@
 @layer und.components {
   .und-select,
   :where(und-select) > select {
-    --_height: var(--und-control-height, 2.5rem);
-    --_pad: var(--und-control-padding-inline, 0.75rem);
+    --_height: var(--und-input-height, var(--und-control-height-md, 2.5rem));
+    --_pad: var(--und-input-padding-inline, var(--und-control-padding-x, 0.75rem));
 
     box-sizing: border-box;
     min-block-size: var(--_height);
-    min-inline-size: var(--und-control-min-inline-size, 10rem);
+    min-inline-size: var(--und-input-min-inline-size, 10rem);
     max-inline-size: 100%;
     margin: 0;
     padding-block: 0;
     padding-inline: var(--_pad) calc(var(--_pad) + 1.25em);
     border: var(--und-border-width, 1px) solid
-      var(--und-control-border-color, var(--und-border-control, #80838d));
-    border-radius: var(--und-control-radius, var(--und-radius-control, 0.375rem));
-    background-color: var(--und-control-bg, var(--und-bg-surface, #fff));
+      var(--und-input-border-color, var(--und-border-control, #80838d));
+    border-radius: var(--und-input-radius, var(--und-radius-control, 0.375rem));
+    background-color: var(--und-input-bg, var(--und-bg-surface, #fff));
     color: var(--und-fg-default, #1c2024);
     font: inherit;
-    font-size: var(--und-control-font-size, 1rem);
+    font-size: var(--und-input-font-size, 1rem);
     line-height: 1.5;
     text-align: start;
     transition: border-color var(--und-duration-fast, 120ms) ease;
@@ -68,23 +68,23 @@
 
   .und-select--sm,
   :where(und-select[size='sm']) > select {
-    --_height: var(--und-control-height-sm, 2rem);
-    --_pad: var(--und-control-padding-inline-sm, 0.5rem);
+    --_height: var(--und-input-height-sm, var(--und-control-height-sm, 2rem));
+    --_pad: var(--und-input-padding-inline-sm, 0.5rem);
 
-    font-size: var(--und-control-font-size-sm, 0.875rem);
+    font-size: var(--und-input-font-size-sm, 0.875rem);
   }
 
   .und-select--lg,
   :where(und-select[size='lg']) > select {
-    --_height: var(--und-control-height-lg, 3rem);
-    --_pad: var(--und-control-padding-inline-lg, 1rem);
+    --_height: var(--und-input-height-lg, var(--und-control-height-lg, 3rem));
+    --_pad: var(--und-input-padding-inline-lg, 1rem);
 
-    font-size: var(--und-control-font-size-lg, 1.125rem);
+    font-size: var(--und-input-font-size-lg, 1.125rem);
   }
 
   .und-select:hover,
   :where(und-select) > select:hover {
-    border-color: var(--und-control-border-color-hover, var(--und-border-control-hover, #60646c));
+    border-color: var(--und-input-border-color-hover, var(--und-border-control-hover, #60646c));
   }
 
   .und-select:focus-visible,

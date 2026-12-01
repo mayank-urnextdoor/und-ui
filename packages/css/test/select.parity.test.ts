@@ -67,7 +67,7 @@ describe('@und-ui/css .und-select', () => {
     const component = publicProperties(selectStyles + listboxStyles);
     const twin = publicProperties(selectCss);
     expect(twin.filter((name) => !component.includes(name))).toEqual([]);
-    const box = component.filter((name) => name.startsWith('--und-control-'));
+    const box = component.filter((name) => name.startsWith('--und-input-'));
     expect(box.filter((name) => !twin.includes(name))).toEqual([]);
   });
 

@@ -59,7 +59,7 @@ describe('@und-ui/css .und-combobox', () => {
     const component = publicProperties(comboboxStyles + listboxStyles);
     const twin = publicProperties(comboboxCss);
     expect(twin.filter((name) => !component.includes(name))).toEqual([]);
-    const box = component.filter((name) => name.startsWith('--und-control-'));
+    const box = component.filter((name) => name.startsWith('--und-input-'));
     expect(box.filter((name) => !twin.includes(name))).toEqual([]);
   });
 

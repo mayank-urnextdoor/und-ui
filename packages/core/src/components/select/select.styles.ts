@@ -32,24 +32,21 @@ export const selectStyles = [
       }
 
       :host([size='sm']) .trigger {
-        --_height: var(--und-control-height-sm, 2rem);
-        --_pad: var(--und-control-padding-inline-sm, 0.5rem);
+        --_height: var(--und-input-height-sm, var(--und-control-height-sm, 2rem));
+        --_pad: var(--und-input-padding-inline-sm, 0.5rem);
 
-        font-size: var(--und-control-font-size-sm, 0.875rem);
+        font-size: var(--und-input-font-size-sm, 0.875rem);
       }
 
       :host([size='lg']) .trigger {
-        --_height: var(--und-control-height-lg, 3rem);
-        --_pad: var(--und-control-padding-inline-lg, 1rem);
+        --_height: var(--und-input-height-lg, var(--und-control-height-lg, 3rem));
+        --_pad: var(--und-input-padding-inline-lg, 1rem);
 
-        font-size: var(--und-control-font-size-lg, 1.125rem);
+        font-size: var(--und-input-font-size-lg, 1.125rem);
       }
 
       .trigger:hover {
-        border-color: var(
-          --und-control-border-color-hover,
-          var(--und-border-control-hover, #60646c)
-        );
+        border-color: var(--und-input-border-color-hover, var(--und-border-control-hover, #60646c));
       }
 
       .trigger:focus-visible {
@@ -152,21 +149,21 @@ export const selectLightStyles = css`
     }
 
     :where(und-select[size='sm']) > select {
-      --_height: var(--und-control-height-sm, 2rem);
-      --_pad: var(--und-control-padding-inline-sm, 0.5rem);
+      --_height: var(--und-input-height-sm, var(--und-control-height-sm, 2rem));
+      --_pad: var(--und-input-padding-inline-sm, 0.5rem);
 
-      font-size: var(--und-control-font-size-sm, 0.875rem);
+      font-size: var(--und-input-font-size-sm, 0.875rem);
     }
 
     :where(und-select[size='lg']) > select {
-      --_height: var(--und-control-height-lg, 3rem);
-      --_pad: var(--und-control-padding-inline-lg, 1rem);
+      --_height: var(--und-input-height-lg, var(--und-control-height-lg, 3rem));
+      --_pad: var(--und-input-padding-inline-lg, 1rem);
 
-      font-size: var(--und-control-font-size-lg, 1.125rem);
+      font-size: var(--und-input-font-size-lg, 1.125rem);
     }
 
     :where(und-select) > select:hover {
-      border-color: var(--und-control-border-color-hover, var(--und-border-control-hover, #60646c));
+      border-color: var(--und-input-border-color-hover, var(--und-border-control-hover, #60646c));
     }
 
     :where(und-select) > select:focus-visible {

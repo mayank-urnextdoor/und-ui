@@ -30,24 +30,21 @@ export const comboboxStyles = [
       }
 
       :host([size='sm']) .field {
-        --_height: var(--und-control-height-sm, 2rem);
-        --_pad: var(--und-control-padding-inline-sm, 0.5rem);
+        --_height: var(--und-input-height-sm, var(--und-control-height-sm, 2rem));
+        --_pad: var(--und-input-padding-inline-sm, 0.5rem);
 
-        font-size: var(--und-control-font-size-sm, 0.875rem);
+        font-size: var(--und-input-font-size-sm, 0.875rem);
       }
 
       :host([size='lg']) .field {
-        --_height: var(--und-control-height-lg, 3rem);
-        --_pad: var(--und-control-padding-inline-lg, 1rem);
+        --_height: var(--und-input-height-lg, var(--und-control-height-lg, 3rem));
+        --_pad: var(--und-input-padding-inline-lg, 1rem);
 
-        font-size: var(--und-control-font-size-lg, 1.125rem);
+        font-size: var(--und-input-font-size-lg, 1.125rem);
       }
 
       .field:hover {
-        border-color: var(
-          --und-control-border-color-hover,
-          var(--und-border-control-hover, #60646c)
-        );
+        border-color: var(--und-input-border-color-hover, var(--und-border-control-hover, #60646c));
       }
 
       .field:focus-within {

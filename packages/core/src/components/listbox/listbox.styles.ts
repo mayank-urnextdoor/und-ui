@@ -4,26 +4,26 @@ import { css } from 'lit';
  * Box of a single-line form control (select trigger, native select, combobox
  * field). Shared by `und-select`, `und-combobox` and their `@und-ui/css`
  * twins; the parity tests compare computed styles. Size modifiers set
- * `--und-control-height`, `--und-control-font-size` and the padding.
+ * `--und-input-height`, `--und-input-font-size` and the padding.
  */
 export const controlBox = css`
-  --_height: var(--und-control-height, 2.5rem);
-  --_pad: var(--und-control-padding-inline, 0.75rem);
+  --_height: var(--und-input-height, var(--und-control-height-md, 2.5rem));
+  --_pad: var(--und-input-padding-inline, var(--und-control-padding-x, 0.75rem));
 
   box-sizing: border-box;
   min-block-size: var(--_height);
-  min-inline-size: var(--und-control-min-inline-size, 10rem);
+  min-inline-size: var(--und-input-min-inline-size, 10rem);
   max-inline-size: 100%;
   margin: 0;
   padding-block: 0;
   padding-inline: var(--_pad) calc(var(--_pad) + 1.25em);
   border: var(--und-border-width, 1px) solid
-    var(--und-control-border-color, var(--und-border-control, #80838d));
-  border-radius: var(--und-control-radius, var(--und-radius-control, 0.375rem));
-  background-color: var(--und-control-bg, var(--und-bg-surface, #fff));
+    var(--und-input-border-color, var(--und-border-control, #80838d));
+  border-radius: var(--und-input-radius, var(--und-radius-control, 0.375rem));
+  background-color: var(--und-input-bg, var(--und-bg-surface, #fff));
   color: var(--und-fg-default, #1c2024);
   font: inherit;
-  font-size: var(--und-control-font-size, 1rem);
+  font-size: var(--und-input-font-size, 1rem);
   line-height: 1.5;
   text-align: start;
   transition: border-color var(--und-duration-fast, 120ms) ease;
