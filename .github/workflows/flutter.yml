@@ -1,0 +1,50 @@
+name: flutter
+
+# Placeholder: the job is skipped until native/flutter/pubspec.yaml exists.
+on:
+  push:
+    branches: [main]
+    paths: ['native/flutter/**', 'specs/**', '.github/workflows/flutter.yml']
+  pull_request:
+    paths: ['native/flutter/**', 'specs/**', '.github/workflows/flutter.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flutter-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  detect:
+    runs-on: ubuntu-24.04
+    outputs:
+      present: ${{ steps.check.outputs.present }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: check
+        run: |
+          if [ -f native/flutter/pubspec.yaml ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "No Flutter package yet; skipping."; fi
+
+  analyze-test:
+    needs: detect
+    if: needs.detect.outputs.present == 'true'
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: native/flutter
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze
+      - run: flutter test

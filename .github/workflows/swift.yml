@@ -1,0 +1,45 @@
+name: swift
+
+# Placeholder: the job is skipped until native/swift/Package.swift exists.
+on:
+  push:
+    branches: [main]
+    paths: ['native/swift/**', 'specs/**', '.github/workflows/swift.yml']
+  pull_request:
+    paths: ['native/swift/**', 'specs/**', '.github/workflows/swift.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swift-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  detect:
+    runs-on: ubuntu-24.04
+    outputs:
+      present: ${{ steps.check.outputs.present }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: check
+        run: |
+          if [ -f native/swift/Package.swift ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "No Swift package yet; skipping."; fi
+
+  test:
+    needs: detect
+    if: needs.detect.outputs.present == 'true'
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: native/swift
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: xcodebuild -version && swift --version
+      - run: swift build
+      - run: swift test
