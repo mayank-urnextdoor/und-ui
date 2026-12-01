@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+// @ts-check
+/**
+ * Light-DOM form controls (ADR 0002) adopt the same CSS text as the CSS-only
+ * layer. `@und-ui/css` holds the source; this script copies it into Lit `css`
+ * modules so @und-ui/core stays a plain `tsc` build.
+ *
+ *   node scripts/sync-light-styles.mjs           # write
+ *   node scripts/sync-light-styles.mjs --check   # fail if out of date
+ *
+ * The parity tests in @und-ui/css also compare the two texts.
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import prettier from 'prettier';
+
+const core = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const cssSrc = resolve(core, '../css/src/components');
+
+/** CSS file in @und-ui/css → [module in core, exported name]. */
+export const LIGHT_STYLES = {
+  'form-field.css': ['src/components/form-field/form-field.styles.ts', 'fieldStyles'],
+  'text-field.css': ['src/components/text-field/text-field.styles.ts', 'textFieldStyles'],
+  'textarea.css': ['src/components/textarea/textarea.styles.ts', 'textareaStyles'],
+  'checkbox.css': ['src/components/checkbox/checkbox.styles.ts', 'checkboxStyles'],
+  'radio.css': ['src/components/radio-group/radio.styles.ts', 'radioStyles'],
+  'switch.css': ['src/components/switch/switch.styles.ts', 'switchStyles'],
+  'slider.css': ['src/components/slider/slider.styles.ts', 'sliderStyles'],
+};
+
+/**
+ * @param {string} cssFile
+ * @param {string} exportName
+ */
+function render(cssFile, exportName) {
+  const text = readFileSync(join(cssSrc, cssFile), 'utf8').replace(/\r\n/g, '\n');
+  // Drop the leading doc comment: the CSS file documents the markup.
+  const body = text.replace(/^\/\*[\s\S]*?\*\/\n/, '').trim();
+  if (/[`\\]|\$\{/.test(body)) {
+    throw new Error(`${cssFile}: backticks, backslashes and \${ are not allowed in light styles`);
+  }
+  return `// GENERATED FILE. DO NOT EDIT.
+// Source: packages/css/src/components/${cssFile}, via scripts/sync-light-styles.mjs.
+import { css } from 'lit';
+
+/** Light-DOM styles, identical to \`@und-ui/css\` (${cssFile}). */
+export const ${exportName} = css\`
+${body}
+\`;
+`;
+}
+
+const check = process.argv.includes('--check');
+const stale = [];
+for (const [cssFile, [modulePath, exportName]] of Object.entries(LIGHT_STYLES)) {
+  const target = join(core, modulePath);
+  const options = (await prettier.resolveConfig(target)) ?? {};
+  const next = await prettier.format(render(cssFile, exportName), { ...options, filepath: target });
+  let current = '';
+  try {
+    current = readFileSync(target, 'utf8');
+  } catch {
+    // New module.
+  }
+  if (current === next) continue;
+  stale.push(modulePath);
+  if (!check) writeFileSync(target, next);
+}
+if (check && stale.length > 0) {
+  console.error(
+    `Light styles out of date; run \`pnpm --filter @und-ui/core styles:sync\`:\n  ${stale.join('\n  ')}`,
+  );
+  process.exit(1);
+}
+console.log(
+  stale.length > 0 && !check
+    ? `Synced ${stale.length} light style module(s).`
+    : 'Light styles up to date.',
+);
