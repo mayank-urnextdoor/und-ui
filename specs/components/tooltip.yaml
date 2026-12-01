@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: tooltip
+name: Tooltip
+tag: und-tooltip
+specVersion: 0.1.0
+summary: A short text hint shown on hover and keyboard focus; it describes its trigger and never names it.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: n/a
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
+anatomy: [trigger, bubble]
+
+props:
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the tooltip is visible.
+  htmlFor:
+    type: string
+    attribute: for
+    description: Id of the trigger (default the previous sibling element).
+    platforms: [web]
+  placement:
+    type: enum
+    values:
+      [
+        top,
+        top-start,
+        top-end,
+        bottom,
+        bottom-start,
+        bottom-end,
+        left,
+        left-start,
+        left-end,
+        right,
+        right-start,
+        right-end,
+      ]
+    default: top
+    attribute: placement
+    description: Preferred side; flips when there is no room.
+  offset:
+    type: number
+    default: 6
+    attribute: offset
+    description: Gap to the trigger in pixels.
+  openDelay:
+    type: number
+    default: 500
+    attribute: open-delay
+    description: Hover delay in ms; keyboard focus shows at once, and a tooltip opened within 300 ms of another skips it.
+  closeDelay:
+    type: number
+    default: 150
+    attribute: close-delay
+    description: Delay before hiding after the pointer leaves, so it can reach the tooltip.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Stops the tooltip from showing.
+
+events:
+  - name: und-open-change
+    description: Shown or hidden (reason hover, focus, leave, blur, press, escape).
+    detail: '{ open: boolean; reason: string }'
+
+slots:
+  default: Tooltip text (no interactive content).
+
+states: [open, disabled]
+
+tokens:
+  bubble.background: bg.inverse
+  bubble.foreground: fg.inverse
+  motion.enter: motion.tooltip-enter
+  motion.exit: motion.tooltip-exit
+  delay: motion.tooltip-delay
+
+a11y:
+  role: tooltip
+  name: Not applicable; the tooltip is added to the trigger's aria-describedby (element reflection for UND triggers).
+  keyboard:
+    - key: Tab (focus the trigger)
+      action: Show at once.
+    - key: Escape
+      action: Hide without moving focus.
+  notes:
+    - WCAG 1.4.13 - dismissible (Escape), hoverable (pointer can move onto it), persistent until blur, leave or Escape.
+    - Development warning when the trigger has no accessible name of its own.
+    - Touch has no hover, and a tap does not show it; never put essential information in a tooltip.
+    - Only one tooltip is visible at a time.
+
+platforms:
+  web:
+    element: und-tooltip
+    cssClass: .und-tooltip
+    notes: Host is a manual popover; the CSS twin is a [popover] bubble opened with interestfor where supported.
+  flutter:
+    mapping: Tooltip widget.
+  swiftui:
+    mapping: .help modifier (macOS); none on iOS.
+  compose:
+    mapping: TooltipBox with PlainTooltip.

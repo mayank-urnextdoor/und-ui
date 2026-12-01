@@ -1,0 +1,205 @@
+import { css } from 'lit';
+
+/**
+ * Shadow styles for `und-menu` and its parts. The menu surface is a manual
+ * popover in the top layer. Motion (research 02): enter at
+ * `motion.menu-enter` (scale 0.96 -> 1 plus opacity), exit at
+ * `motion.menu-exit` (opacity only).
+ */
+export const menuStyles = css`
+  @layer und.components {
+    :host {
+      display: inline-block;
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+
+    .menu {
+      --_spatial: var(--und-motion-spatial, 1);
+
+      box-sizing: border-box;
+      inset: auto;
+      min-inline-size: var(--und-menu-min-width, 10rem);
+      max-inline-size: calc(100vw - 1rem);
+      max-block-size: calc(100dvh - 1rem);
+      margin: 0;
+      padding: var(--und-space-1, 0.25rem);
+      overflow: auto;
+      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
+      border-radius: var(--und-menu-radius, var(--und-shape-popover, 0.5rem));
+      background: var(--und-bg-raised, #fff);
+      color: var(--und-fg-default, #1b1d26);
+      box-shadow: var(--und-shadow-2, 0 2px 4px #13151f0f, 0 4px 12px #13151f1a);
+      font: inherit;
+      line-height: var(--und-line-height-body, 1.5);
+      opacity: 0;
+      transform-origin: top center;
+      transition:
+        opacity var(--und-motion-menu-exit, 90ms) linear,
+        display var(--und-motion-menu-exit, 90ms) allow-discrete,
+        overlay var(--und-motion-menu-exit, 90ms) allow-discrete;
+    }
+
+    .menu:popover-open {
+      opacity: 1;
+      transition:
+        opacity var(--und-motion-menu-enter, 230ms)
+          var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1)),
+        transform var(--und-motion-menu-enter, 230ms)
+          var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+    }
+
+    @starting-style {
+      .menu:popover-open {
+        opacity: 0;
+        transform: scale(calc(1 - 0.04 * var(--_spatial)));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .menu,
+      .menu:popover-open {
+        --_spatial: 0;
+
+        transition-duration: var(--und-motion-crossfade, 0ms);
+      }
+    }
+
+    @media (forced-colors: active) {
+      .menu {
+        border-color: CanvasText;
+      }
+    }
+  }
+`;
+
+/** Shadow styles for `und-menu-item`. */
+export const menuItemStyles = css`
+  @layer und.components {
+    :host {
+      box-sizing: border-box;
+      display: flex;
+      gap: var(--und-space-2, 0.5rem);
+      align-items: center;
+      min-block-size: max(2rem, var(--und-target-min, 24px));
+      padding-block: var(--und-space-1, 0.25rem);
+      padding-inline: var(--und-space-2, 0.5rem);
+      border-radius: var(--und-radius-sm, 0.25rem);
+      color: var(--und-fg-default, #1b1d26);
+      cursor: default;
+      user-select: none;
+      outline: none;
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+
+    :host(:hover),
+    :host(:focus) {
+      background: var(--und-bg-muted-hover, #e4e6ee);
+    }
+
+    /* Its own rule: an unsupported :state() must not void the rule above. */
+    :host(:state(expanded)) {
+      background: var(--und-bg-muted-hover, #e4e6ee);
+    }
+
+    :host(:focus-visible) {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+    }
+
+    :host([disabled]) {
+      color: var(--und-fg-disabled, #8b90a0);
+      background: transparent;
+    }
+
+    .check {
+      display: inline-grid;
+      flex: none;
+      place-items: center;
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    .check svg,
+    .chevron svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    .label {
+      flex: 1 1 auto;
+    }
+
+    .end {
+      color: var(--und-fg-muted, #4b5060);
+      font-size: 0.875em;
+    }
+
+    .chevron {
+      display: inline-grid;
+      flex: none;
+    }
+
+    :host(:dir(rtl)) .chevron {
+      transform: scaleX(-1);
+    }
+
+    @media (pointer: coarse) {
+      :host {
+        min-block-size: var(--und-target-min-coarse, 44px);
+      }
+    }
+
+    @media (forced-colors: active) {
+      :host(:focus),
+      :host(:hover) {
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+      }
+
+      :host([disabled]) {
+        color: GrayText;
+      }
+    }
+  }
+`;
+
+/** Shadow styles for `und-menu-group` and `und-menu-separator`. */
+export const menuGroupStyles = css`
+  @layer und.components {
+    :host {
+      display: block;
+    }
+
+    .label {
+      padding-block: var(--und-space-1, 0.25rem);
+      padding-inline: var(--und-space-2, 0.5rem);
+      color: var(--und-fg-muted, #4b5060);
+      font-size: 0.75rem;
+      font-weight: var(--und-font-weight-semibold, 600);
+    }
+  }
+`;
+
+export const menuSeparatorStyles = css`
+  @layer und.components {
+    :host {
+      display: block;
+      block-size: var(--und-border-width, 1px);
+      margin-block: var(--und-space-1, 0.25rem);
+      background: var(--und-border-subtle, #d9dbe3);
+    }
+
+    @media (forced-colors: active) {
+      :host {
+        background: CanvasText;
+      }
+    }
+  }
+`;

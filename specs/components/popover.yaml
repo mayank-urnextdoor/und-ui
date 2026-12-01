@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: popover
+name: Popover
+tag: und-popover
+specVersion: 0.1.0
+summary: A non-modal floating panel anchored to a trigger, built on the Popover API.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [trigger, panel]
+
+props:
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the popover is open; mirrors the native popover state.
+  placement:
+    type: enum
+    values:
+      [
+        top,
+        top-start,
+        top-end,
+        bottom,
+        bottom-start,
+        bottom-end,
+        left,
+        left-start,
+        left-end,
+        right,
+        right-start,
+        right-end,
+      ]
+    default: bottom
+    attribute: placement
+    description: Preferred side and alignment; flips when there is no room.
+  offset:
+    type: number
+    default: 8
+    attribute: offset
+    description: Gap to the trigger in pixels.
+  htmlFor:
+    type: string
+    attribute: for
+    description: Id of the trigger, which becomes a native popover invoker.
+    platforms: [web]
+  mode:
+    type: enum
+    values: [auto, manual]
+    default: auto
+    attribute: mode
+    description: auto light-dismisses (Escape, outside click); manual only closes on request.
+  label:
+    type: string
+    attribute: label
+    description: Accessible name (the popover is a non-modal dialog).
+
+events:
+  - name: und-open-change
+    description: About to open or close (from beforetoggle). Cancelable only when opening.
+    cancelable: true
+    detail: '{ open: boolean; reason: string }'
+  - name: und-after-open
+    description: Opened, entry animation finished.
+  - name: und-after-close
+    description: Closed, exit animation finished.
+
+slots:
+  default: Content.
+
+states: [open]
+
+tokens:
+  panel.background: bg.raised
+  panel.radius: shape.popover
+  panel.shadow: shadow.2
+  motion.enter: motion.menu-enter
+  motion.exit: motion.menu-exit
+
+a11y:
+  role: dialog (non-modal)
+  name: label attribute (or aria-label / aria-labelledby).
+  keyboard:
+    - key: Enter / Space (on the trigger)
+      action: Toggle.
+    - key: Tab
+      action: Moves into the popover, which follows its invoker in focus order.
+    - key: Escape
+      action: Close and return focus to the trigger when focus was inside.
+  notes:
+    - The host itself is the [popover] element, so popovertarget and commandfor/command="toggle-popover" work without script.
+    - Native invokers expose the expanded state; anchor positioning is CSS where supported, Floating UI otherwise.
+
+platforms:
+  web:
+    element: und-popover
+    cssClass: .und-popover
+    notes: Host is the popover; CSS twin styles a light-DOM [popover] element.
+  flutter:
+    mapping: OverlayPortal anchored with CompositedTransformFollower.
+  swiftui:
+    mapping: .popover modifier.
+  compose:
+    mapping: Popup with a PopupPositionProvider.
+  react-native:
+    mapping: Modal positioned from the trigger's measured layout.

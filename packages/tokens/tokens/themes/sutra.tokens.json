@@ -27,8 +27,8 @@
       "6": { "$value": "{color.gray.6}" },
       "7": { "$value": "{color.gray.7}" },
       "8": { "$value": "{color.gray.8}" },
-      "9": { "$value": "{color.gray.9}" },
-      "10": { "$value": "{color.gray.10}" },
+      "9": { "$type": "color", "$value": "{color.gray.12}" },
+      "10": { "$type": "color", "$value": "{color.gray.11}" },
       "11": { "$value": "{color.gray.11}" },
       "12": { "$value": "{color.gray.12}" },
       "a1": { "$value": "{color.gray.a1}" },
@@ -39,11 +39,11 @@
       "a6": { "$value": "{color.gray.a6}" },
       "a7": { "$value": "{color.gray.a7}" },
       "a8": { "$value": "{color.gray.a8}" },
-      "a9": { "$value": "{color.gray.a9}" },
-      "a10": { "$value": "{color.gray.a10}" },
+      "a9": { "$type": "color", "$value": "{color.gray.a12}" },
+      "a10": { "$type": "color", "$value": "{color.gray.a11}" },
       "a11": { "$value": "{color.gray.a11}" },
       "a12": { "$value": "{color.gray.a12}" },
-      "contrast": { "$value": "{color.gray.contrast}" }
+      "contrast": { "$type": "color", "$value": "{color.gray.1}" }
     },
     "neutral": {
       "$description": "Theme neutral scale.",
@@ -95,11 +95,6 @@
     "code": { "$value": "{font.mono}" }
   },
   "focus": { "ring": { "$type": "color", "$value": "{scale.neutral.12}" } },
-  "accent": {
-    "solid": { "$type": "color", "$value": "{scale.neutral.12}" },
-    "solid-hover": { "$type": "color", "$value": "{scale.neutral.11}" }
-  },
-  "fg": { "on-accent": { "$type": "color", "$value": "{scale.neutral.1}" } },
   "color": { "accent": { "$type": "color", "$value": "{scale.neutral.12}" } },
   "material": {
     "thin": {

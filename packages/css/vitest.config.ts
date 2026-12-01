@@ -10,13 +10,13 @@ export default defineConfig({
     include: ['test/**/*.test.ts'],
     setupFiles: ['@und-ui/test-utils/setup'],
     browser: {
+      // Firefox can take more than the default 60 s to attach on a busy machine.
+      connectTimeout: 300_000,
       enabled: true,
       headless: true,
       provider: playwright(),
       commands: undCommands,
       screenshotFailures: false,
-      // Firefox can take over a minute to start while other engines launch.
-      connectTimeout: 180_000,
       instances: (['chromium', 'firefox', 'webkit'] as const).map((browser) => ({
         browser,
         name: browser,

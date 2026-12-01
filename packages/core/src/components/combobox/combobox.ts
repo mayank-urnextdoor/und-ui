@@ -244,6 +244,7 @@ export class UndCombobox extends UndElement {
     getFloating: () => this.renderRoot.querySelector<HTMLElement>('#popup'),
     placement: 'bottom-start',
     offset: 4,
+    getDirection: () => this.#locale.dir,
   });
 
   constructor() {

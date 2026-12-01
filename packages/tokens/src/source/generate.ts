@@ -77,15 +77,24 @@ function colorFile(scales: GeneratedScale[], mode: Mode): Obj {
     };
     for (const step of STEPS) group[String(step)] = colorToken(scale.steps[step - 1]![mode]);
     for (const step of STEPS) group[`a${step}`] = alphaToken(scale.alpha[mode][step - 1]!);
-    const on = scale.onSolid;
+    const on = scale.onSolidByMode[mode];
     group.contrast =
       on.kind === 'white'
-        ? srgbToken([1, 1, 1], '#ffffff', 1, 'Text on steps 9-10: white.')
+        ? srgbToken(
+            [1, 1, 1],
+            '#ffffff',
+            1,
+            scale.spec.kind === 'chromatic'
+              ? 'Text on steps 9-10: white.'
+              : `Text on step 9 (${mode}): white.`,
+          )
         : {
             ...colorToken(
               on.fitted,
               1,
-              'Text on steps 9-10: light-mode step 12 (dark text), same in both modes.',
+              scale.spec.kind === 'chromatic'
+                ? 'Text on steps 9-10: light-mode step 12 (dark text), same in both modes.'
+                : `Text on step 9 (${mode}): light-mode step 12 (dark text).`,
             ),
           };
     color[scale.spec.name] = group;

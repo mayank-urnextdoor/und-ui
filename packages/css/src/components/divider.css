@@ -1,0 +1,64 @@
+/*
+ * .und-divider: the CSS-only twin of <und-divider>.
+ *
+ *   <hr class="und-divider" />
+ *   <div class="und-divider" role="separator" aria-label="or">
+ *     <span class="und-divider__label">or</span>
+ *   </div>
+ *   <span class="und-divider und-divider--vertical" role="separator" aria-orientation="vertical"></span>
+ *
+ * Decorative dividers: add aria-hidden="true" (or use role="presentation" on
+ * an <hr>).
+ */
+@layer und.components {
+  .und-divider {
+    display: flex;
+    gap: var(--und-gap-inline-md, 0.75rem);
+    align-items: center;
+    block-size: auto;
+    margin-block: var(--und-divider-spacing, var(--und-space-4, 1rem));
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    color: var(--und-fg-muted, #62646e);
+    font-size: var(--und-text-body-sm-size, 0.875rem);
+    line-height: 1.5;
+  }
+
+  .und-divider::before,
+  .und-divider::after {
+    content: '';
+    flex: 1 1 0;
+    border-block-start: var(--und-divider-thickness, var(--und-border-width-thin, 1px)) solid
+      var(--und-divider-color, var(--und-border-subtle, #d6d8dd));
+  }
+
+  .und-divider:not(:has(.und-divider__label))::after {
+    display: none;
+  }
+
+  .und-divider--vertical {
+    display: inline-flex;
+    flex-direction: column;
+    align-self: stretch;
+    min-block-size: 1em;
+    margin-block: 0;
+    margin-inline: var(--und-divider-spacing, var(--und-space-4, 1rem));
+    vertical-align: middle;
+  }
+
+  .und-divider--vertical::before,
+  .und-divider--vertical::after {
+    border-block-start: 0;
+    border-inline-start: var(--und-divider-thickness, var(--und-border-width-thin, 1px)) solid
+      var(--und-divider-color, var(--und-border-subtle, #d6d8dd));
+  }
+
+  @media (forced-colors: active) {
+    .und-divider::before,
+    .und-divider::after {
+      border-color: CanvasText;
+    }
+  }
+}

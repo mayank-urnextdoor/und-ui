@@ -1,11 +1,11 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
 import '@und-ui/core/button.js';
 import type { UndButton as UndButtonElement } from '@und-ui/core';
 
-/** Triggers an action or submits a form. */
+/** Triggers an action, submits a form, or navigates (with `href`). */
 @Component({
   selector: 'und-button',
   template: '<ng-content></ng-content>',
@@ -41,7 +41,7 @@ export class UndButton {
     return this.#el.size;
   }
 
-  /** Behaviour inside a form, as on a native button. */
+  /** Behaviour inside a form, as on a native button. Ignored in link mode. */
   @Input()
   set type(value: UndButtonElement['type']) {
     this.#el.type = value;
@@ -50,13 +50,22 @@ export class UndButton {
     return this.#el.type;
   }
 
-  /** Disables the button. It is removed from the tab order, as natively. For a focusable "disabled with explanation" button, use `loading` or wait for the planned `disabled-focusable` option. */
+  /** Disables the button. It is removed from the tab order, as natively. */
   @Input({ transform: booleanAttribute })
   set disabled(value: boolean) {
     this.#el.disabled = value;
   }
   get disabled(): UndButtonElement['disabled'] {
     return this.#el.disabled;
+  }
+
+  /** Blocks activation but keeps the button in the tab order (`aria-disabled="true"`), so it can be found and explain why it is unavailable. */
+  @Input({ transform: booleanAttribute })
+  set disabledFocusable(value: boolean) {
+    this.#el.disabledFocusable = value;
+  }
+  get disabledFocusable(): UndButtonElement['disabledFocusable'] {
+    return this.#el.disabledFocusable;
   }
 
   /** Shows a spinner, sets `aria-busy` and blocks activation while keeping focus on the button. */
@@ -77,7 +86,7 @@ export class UndButton {
     return this.#el.loadingLabel;
   }
 
-  /** Accessible name for icon-only buttons (forwarded as `aria-label` to the inner button). Prefer visible text when you can. */
+  /** Accessible name for icon-only buttons (forwarded as `aria-label` to the inner control). Prefer visible text when you can. */
   @Input()
   set label(value: UndButtonElement['label']) {
     this.#el.label = value;
@@ -111,5 +120,87 @@ export class UndButton {
   }
   get fullWidth(): UndButtonElement['fullWidth'] {
     return this.#el.fullWidth;
+  }
+
+  /** Makes it a toggle button: it exposes `aria-pressed` and flips `pressed` on activation, after a cancelable `und-pressed-change`. */
+  @Input({ transform: booleanAttribute })
+  set toggle(value: boolean) {
+    this.#el.toggle = value;
+  }
+  get toggle(): UndButtonElement['toggle'] {
+    return this.#el.toggle;
+  }
+
+  /** Pressed state of a toggle button. Setting it also exposes `aria-pressed`. */
+  @Input({ transform: booleanAttribute })
+  set pressed(value: boolean) {
+    this.#el.pressed = value;
+  }
+  get pressed(): UndButtonElement['pressed'] {
+    return this.#el.pressed;
+  }
+
+  /** Renders a native link (`<a href>`) styled as a button. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
+  @Input()
+  set href(value: UndButtonElement['href']) {
+    this.#el.href = value;
+  }
+  get href(): UndButtonElement['href'] {
+    return this.#el.href;
+  }
+
+  /** Link target (link mode). `_blank` adds `rel="noopener noreferrer"`. */
+  @Input()
+  set target(value: UndButtonElement['target']) {
+    this.#el.target = value;
+  }
+  get target(): UndButtonElement['target'] {
+    return this.#el.target;
+  }
+
+  /** Link relationship (link mode). */
+  @Input()
+  set rel(value: UndButtonElement['rel']) {
+    this.#el.rel = value;
+  }
+  get rel(): UndButtonElement['rel'] {
+    return this.#el.rel;
+  }
+
+  /** Downloads the linked resource, optionally under this file name (link mode). */
+  @Input()
+  set download(value: UndButtonElement['download']) {
+    this.#el.download = value;
+  }
+  get download(): UndButtonElement['download'] {
+    return this.#el.download;
+  }
+
+  /** Invoker command run on the `commandfor` element: `show-modal`, `close`, `request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a `--custom` command. */
+  @Input()
+  set command(value: UndButtonElement['command']) {
+    this.#el.command = value;
+  }
+  get command(): UndButtonElement['command'] {
+    return this.#el.command;
+  }
+
+  /** Id of the element that `command` acts on, looked up in the button's own tree (document or shadow root). */
+  @Input()
+  set commandFor(value: UndButtonElement['commandFor']) {
+    this.#el.commandFor = value;
+  }
+  get commandFor(): UndButtonElement['commandFor'] {
+    return this.#el.commandFor;
+  }
+
+  /** A toggle button is about to change its pressed state. Cancelable: `preventDefault()` keeps the current state (controlled mode). */
+  @Output() readonly undPressedChange = new EventEmitter<CustomEvent<{ pressed: boolean }>>();
+
+  constructor() {
+    const zone = inject(NgZone);
+    this.#el.addEventListener('und-pressed-change', (event) =>
+      zone.run(() => this.undPressedChange.emit(event as CustomEvent<{ pressed: boolean }>)),
+    );
   }
 }

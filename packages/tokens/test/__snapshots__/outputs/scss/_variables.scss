@@ -108,7 +108,7 @@ $und-color-gray-a6: rgba(0, 0, 7, 0.153);
 $und-color-gray-a7: rgba(0, 5, 10, 0.212);
 $und-color-gray-a8: rgba(1, 4, 8, 0.295);
 $und-color-gray-a9: rgba(0, 0, 4, 0.451);
-$und-color-gray-contrast: #252526; // Text on steps 9-10: light-mode step 12 (dark text), same in both modes.
+$und-color-gray-contrast: #252526; // Text on step 9 (light): light-mode step 12 (dark text).
 $und-color-green-1: #fcfdfc;
 $und-color-green-2: #f7faf8;
 $und-color-green-3: #edf5ef;
@@ -183,7 +183,7 @@ $und-color-midnight-a6: rgba(1, 30, 110, 0.173);
 $und-color-midnight-a7: rgba(1, 23, 80, 0.228);
 $und-color-midnight-a8: rgba(0, 16, 58, 0.31);
 $und-color-midnight-a9: rgba(0, 11, 38, 0.471);
-$und-color-midnight-contrast: #23252b; // Text on steps 9-10: light-mode step 12 (dark text), same in both modes.
+$und-color-midnight-contrast: #23252b; // Text on step 9 (light): light-mode step 12 (dark text).
 $und-color-neutral-1: #fcfdfe;
 $und-color-neutral-2: #f9f9fb;
 $und-color-neutral-3: #f1f2f6;
@@ -208,7 +208,7 @@ $und-color-neutral-a6: rgba(0, 13, 44, 0.161);
 $und-color-neutral-a7: rgba(0, 5, 42, 0.216);
 $und-color-neutral-a8: rgba(0, 7, 36, 0.302);
 $und-color-neutral-a9: rgba(0, 7, 28, 0.463);
-$und-color-neutral-contrast: #23252c; // Text on steps 9-10: light-mode step 12 (dark text), same in both modes.
+$und-color-neutral-contrast: #23252c; // Text on step 9 (light): light-mode step 12 (dark text).
 $und-color-pink-1: #fefcfd;
 $und-color-pink-2: #fdf8fa;
 $und-color-pink-3: #faeff4;
@@ -308,7 +308,7 @@ $und-color-sage-a6: rgba(0, 19, 0, 0.161);
 $und-color-sage-a7: rgba(0, 19, 5, 0.22);
 $und-color-sage-a8: rgba(0, 16, 3, 0.306);
 $und-color-sage-a9: rgba(0, 13, 2, 0.471);
-$und-color-sage-contrast: #222623; // Text on steps 9-10: light-mode step 12 (dark text), same in both modes.
+$und-color-sage-contrast: #222623; // Text on step 9 (light): light-mode step 12 (dark text).
 $und-color-sand-1: #fdfaf4;
 $und-color-sand-2: #fbf9f7;
 $und-color-sand-3: #f4f2f0;
@@ -333,7 +333,7 @@ $und-color-sand-a6: rgba(47, 24, 1, 0.173);
 $und-color-sand-a7: rgba(44, 22, 1, 0.232);
 $und-color-sand-a8: rgba(38, 22, 0, 0.322);
 $und-color-sand-a9: rgba(29, 15, 0, 0.483);
-$und-color-sand-contrast: #29241f; // Text on steps 9-10: light-mode step 12 (dark text), same in both modes.
+$und-color-sand-contrast: #29241f; // Text on step 9 (light): light-mode step 12 (dark text).
 $und-color-teal-1: #fbfdfd;
 $und-color-teal-2: #f6fafa;
 $und-color-teal-3: #ecf4f4;
@@ -409,7 +409,7 @@ $und-color-warm-a6: rgba(37, 13, 0, 0.165);
 $und-color-warm-a7: rgba(32, 14, 1, 0.224);
 $und-color-warm-a8: rgba(29, 13, 0, 0.31);
 $und-color-warm-a9: rgba(21, 9, 0, 0.471);
-$und-color-warm-contrast: #292421; // Text on steps 9-10: light-mode step 12 (dark text), same in both modes.
+$und-color-warm-contrast: #292421; // Text on step 9 (light): light-mode step 12 (dark text).
 $und-color-white: #ffffff;
 $und-container-content: 1200px;
 $und-container-prose: 68; // Prose measure for Latin text, in ch.
@@ -464,11 +464,11 @@ $und-font-weight-display: 650; // Display sizes (variable font).
 $und-font-weight-medium: 500;
 $und-font-weight-regular: 400;
 $und-font-weight-semibold: 600;
-$und-font-anek: 'Anek Latin', 'Anek Devanagari', Inter, 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // Kesar headings (display).
-$und-font-display: Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // Inter Display via the opsz axis.
-$und-font-geist: Geist, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // Sutra UI face.
-$und-font-mono: 'Geist Mono', ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
-$und-font-sans: Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // UI face. Inter variable with opsz; Noto per Indic script.
+$und-font-anek: 'Anek Latin', 'Anek Latin Fallback', 'Anek Devanagari', Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // Kesar headings (display).
+$und-font-display: Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // Inter Display via the opsz axis.
+$und-font-geist: Geist, 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // Sutra UI face.
+$und-font-mono: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+$und-font-sans: Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // UI face. Inter variable with opsz; Noto per Indic script.
 $und-font-serif: 'Noto Serif', 'Noto Serif Devanagari', Georgia, 'Nirmala UI', serif; // Mitti headings.
 $und-gap-inline-lg: 1rem;
 $und-gap-inline-md: 0.75rem;
@@ -708,24 +708,24 @@ $und-tempo-desktop: 0.9; // Fine pointer with hover: hover UIs feel quicker.
 $und-tempo-max: 1.5;
 $und-tempo-min: 0.75;
 $und-tempo-tablet: 1.1; // Larger distances to travel.
-$und-text-body-lg: 400 1.125rem/1.55 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
-$und-text-body-md: 400 1rem/1.5 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // Default body text.
-$und-text-body-sm: 400 0.875rem/1.45 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
-$und-text-caption: 400 0.75rem/1.35 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
-$und-text-code: 400 0.92rem/1.55 'Geist Mono', ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace; // Inline and block code. Web size is 0.92em of the surrounding text.
-$und-text-display-2xl: 650 4.5rem/1.05 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
-$und-text-display-lg: 600 2.75rem/1.12 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
-$und-text-display-xl: 650 3.5rem/1.08 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
-$und-text-heading-lg: 600 1.75rem/1.25 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // h2
-$und-text-heading-md: 600 1.375rem/1.3 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // h3
-$und-text-heading-sm: 600 1.125rem/1.35 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // h4
-$und-text-heading-xl: 600 2.125rem/1.18 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // h1
-$und-text-label-md: 500 0.875rem/1.25 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
-$und-text-label-sm: 500 0.75rem/1.25 Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // Minimum Indic size is 12px.
-$und-typeface-body: Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
-$und-typeface-code: 'Geist Mono', ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
-$und-typeface-display: Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
-$und-typeface-heading: Inter, 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
+$und-text-body-lg: 400 1.125rem/1.55 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
+$und-text-body-md: 400 1rem/1.5 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // Default body text.
+$und-text-body-sm: 400 0.875rem/1.45 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
+$und-text-caption: 400 0.75rem/1.35 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
+$und-text-code: 400 0.92rem/1.55 'Geist Mono', 'Geist Mono Fallback', ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace; // Inline and block code. Web size is 0.92em of the surrounding text.
+$und-text-display-2xl: 650 4.5rem/1.05 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
+$und-text-display-lg: 600 2.75rem/1.12 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
+$und-text-display-xl: 650 3.5rem/1.08 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
+$und-text-heading-lg: 600 1.75rem/1.25 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // h2
+$und-text-heading-md: 600 1.375rem/1.3 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // h3
+$und-text-heading-sm: 600 1.125rem/1.35 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // h4
+$und-text-heading-xl: 600 2.125rem/1.18 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // h1
+$und-text-label-md: 500 0.875rem/1.25 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
+$und-text-label-sm: 500 0.75rem/1.25 Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif; // Minimum Indic size is 12px.
+$und-typeface-body: Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
+$und-typeface-code: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+$und-typeface-display: Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
+$und-typeface-heading: Inter, 'Inter Fallback', 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Nirmala UI', 'Kohinoor Devanagari', 'Helvetica Neue', Arial, sans-serif;
 $und-z-banner: 1200;
 $und-z-base: 0;
 $und-z-dropdown: 1000;

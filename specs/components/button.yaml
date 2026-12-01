@@ -4,14 +4,14 @@ id: button
 name: Button
 tag: und-button
 specVersion: 0.1.0
-summary: Triggers an action or submits a form.
+summary: Triggers an action, submits a form, or navigates (with href).
 status:
   web: experimental
   css: experimental
-  flutter: planned
-  swiftui: planned
-  compose: planned
-  react-native: planned
+  flutter: experimental
+  swiftui: experimental
+  compose: experimental
+  react-native: experimental
 apg: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 anatomy: [container, label, startIcon, endIcon, spinner, focusRing]
 
@@ -46,6 +46,11 @@ props:
     default: false
     attribute: disabled
     description: Disables the button and removes it from the tab order.
+  disabledFocusable:
+    type: boolean
+    default: false
+    attribute: disabled-focusable
+    description: Blocks activation but keeps the button focusable (aria-disabled), so it can explain why it is unavailable.
   loading:
     type: boolean
     default: false
@@ -74,26 +79,80 @@ props:
     default: false
     attribute: full-width
     description: Stretches to the inline size of the container.
+  toggle:
+    type: boolean
+    default: false
+    attribute: toggle
+    description: Makes it a toggle button (aria-pressed); activation flips pressed after a cancelable und-pressed-change.
+  pressed:
+    type: boolean
+    default: false
+    attribute: pressed
+    description: Pressed state of a toggle button.
+  href:
+    type: string
+    attribute: href
+    description: Renders a native link styled as a button (link semantics). javascript, data and vbscript URLs are rejected.
+    platforms: [web, css]
+  target:
+    type: string
+    attribute: target
+    description: Link target in link mode; _blank adds rel="noopener noreferrer".
+    platforms: [web, css]
+  rel:
+    type: string
+    attribute: rel
+    description: Link relationship in link mode.
+    platforms: [web, css]
+  download:
+    type: string
+    attribute: download
+    description: Downloads the linked resource, optionally under this file name.
+    platforms: [web, css]
+  command:
+    type: string
+    attribute: command
+    description: Invoker command run on the commandfor element (show-modal, close, request-close, toggle-popover, show-popover, hide-popover or a --custom command).
+    platforms: [web, css]
+  commandFor:
+    type: string
+    attribute: commandfor
+    description: Id of the element the command acts on, resolved in the button's own tree and passed to the inner button as commandForElement.
+    platforms: [web, css]
 
 events:
   - name: click
-    description: Native click; not fired while disabled or loading.
+    description: Native click; not fired while disabled, disabled-focusable or loading.
+  - name: und-pressed-change
+    description: A toggle button is about to change its pressed state. preventDefault keeps the current state (controlled mode).
+    cancelable: true
+    detail: '{ pressed: boolean }'
 
 slots:
   default: Label text.
   start: Leading icon.
   end: Trailing icon.
 
-states: [enabled, hovered, focused, pressed, disabled, loading]
+states: [enabled, hovered, focused, pressed, selected, disabled, loading]
 
 tokens:
-  container.background.solid: color.accent
-  container.foreground.solid: color.on-accent
-  container.radius: radius.control
-  container.minHeight.md: size.control.md
-  focusRing.width: focus-ring.width
-  focusRing.offset: focus-ring.offset
-  focusRing.color: focus-ring.color
+  container.background.solid: accent.solid
+  container.background.solidHover: accent.solid-hover
+  container.foreground.solid: fg.on-accent
+  container.foreground.text: accent.fg
+  container.background.soft: accent.bg
+  container.background.softHover: accent.bg-hover
+  container.border.outline: accent.border
+  container.background.danger: status.danger.solid
+  container.background.neutral: bg.inverse
+  container.background.disabled: bg.muted
+  container.foreground.disabled: fg.disabled
+  container.radius: shape.control
+  container.minHeight.md: control.height-md
+  focusRing.width: focus.width
+  focusRing.offset: focus.offset
+  focusRing.color: focus.ring
+  press.scale: motion.press-scale
 
 a11y:
   role: button
@@ -110,15 +169,19 @@ a11y:
     android: 48dp
   announce:
     loading: aria-busy on the control plus the loading label in a polite live region.
+    pressed: aria-pressed on toggle buttons.
   notes:
     - Never remove focus while loading.
-    - Use a link, not a button, for navigation.
+    - Use href (link mode, link semantics) for navigation, never a click handler.
+    - disabled-focusable uses aria-disabled so the button stays discoverable; prefer it over disabled when you can explain why.
+    - commandfor is an id reference and cannot cross the shadow boundary, so the host resolves it and sets commandForElement on the inner button.
+    - Toggle buttons must keep the same label in both states; the state is conveyed by aria-pressed.
 
 platforms:
   web:
     element: und-button
     cssClass: .und-button
-    notes: Native button in shadow DOM with delegated focus; form submit/reset through ElementInternals.
+    notes: Native button (or <a> with href) in shadow DOM with delegated focus; form submit/reset through ElementInternals. CSS twin covers <button> and <a>; .und-button--icon is the icon-button twin.
   flutter:
     mapping: 'UndButton widget on widgets.dart primitives (Semantics with button: true).'
   swiftui:

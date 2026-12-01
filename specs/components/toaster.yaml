@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: toaster
+name: Toaster
+tag: und-toaster
+specVersion: 0.1.0
+summary: The landmark region that stacks toast notifications, reachable with a hotkey.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [region]
+
+props:
+  placement:
+    type: enum
+    values: [top-start, top-center, top-end, bottom-start, bottom-center, bottom-end]
+    default: bottom-end
+    attribute: placement
+    description: Corner or edge of the viewport.
+  label:
+    type: string
+    default: Notifications
+    attribute: label
+    description: Accessible name of the region.
+  hotkey:
+    type: string
+    default: F8
+    attribute: hotkey
+    description: Key that moves focus to the newest toast (modifiers Alt+, Ctrl+, Shift+, Meta+); empty turns it off.
+
+slots:
+  default: und-toast elements.
+
+states: [enabled]
+
+a11y:
+  role: region (landmark), with aria-keyshortcuts
+  name: The label attribute.
+  keyboard:
+    - key: F8 (hotkey)
+      action: Focus the newest toast; Escape on the region returns focus.
+  notes:
+    - A top-layer manual popover, shown only while it has toasts.
+    - The default hotkey is F8 (as in common toast libraries) rather than F6, which browsers use to cycle their own panes; landmark navigation also reaches the region.
+
+platforms:
+  web:
+    element: und-toaster

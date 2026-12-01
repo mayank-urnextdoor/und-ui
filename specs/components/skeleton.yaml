@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: skeleton
+name: Skeleton
+tag: und-skeleton
+specVersion: 0.1.0
+summary: Placeholder shapes for loading content.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [bone]
+
+props:
+  shape:
+    type: enum
+    values: [text, circle, rect]
+    default: text
+    attribute: shape
+    description: Placeholder shape. Text lines take the font's line height; circle and rect take --und-skeleton-width and --und-skeleton-height.
+  lines:
+    type: number
+    default: 1
+    attribute: lines
+    description: Number of text lines; the last of several is shorter.
+
+states: [loading]
+
+tokens:
+  bone.color: bg.muted
+  bone.highlight: bg.subtle
+  bone.radius: radius.sm
+  shimmer.duration: motion.shimmer
+
+a11y:
+  role: none (aria-hidden)
+  name: n/a
+  keyboard: []
+  notes:
+    - Skeletons are hidden from assistive technology. The loading region gets aria-busy="true" and a visually hidden "Loading..." text.
+    - Reserves the final dimensions so nothing shifts (CLS 0).
+    - The shimmer stops under reduced motion (static fill).
+
+platforms:
+  web:
+    element: und-skeleton
+    cssClass: .und-skeleton
+  flutter:
+    mapping: ExcludeSemantics placeholder boxes; the shimmer stops when animations are disabled.
+  swiftui:
+    mapping: 'SwiftUI redacted placeholder (.placeholder reason) or UND shapes with accessibilityHidden.'
+  compose:
+    mapping: Placeholder boxes with clearAndSetSemantics.
+  react-native:
+    mapping: Views with importantForAccessibility no-hide-descendants.

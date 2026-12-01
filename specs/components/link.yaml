@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: link
+name: Link
+tag: und-link
+specVersion: 0.1.0
+summary: Navigates to another page or resource.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/link/
+anatomy: [label, externalIcon, newTabNote, focusRing]
+
+props:
+  href:
+    type: string
+    attribute: href
+    description: Destination URL. javascript, data and vbscript URLs are rejected.
+  target:
+    type: string
+    attribute: target
+    description: Browsing context; _blank adds rel="noopener noreferrer", an external icon and a new-tab note.
+    platforms: [web, css]
+  rel:
+    type: string
+    attribute: rel
+    description: Link relationship tokens.
+    platforms: [web, css]
+  download:
+    type: string
+    attribute: download
+    description: Downloads the resource, optionally under this file name.
+    platforms: [web, css]
+  variant:
+    type: enum
+    values: [inline, standalone, subtle]
+    default: inline
+    attribute: variant
+    description: inline (in running text, always underlined), standalone (own line, underline on hover) or subtle (surrounding text color).
+  underline:
+    type: enum
+    values: [always, hover]
+    attribute: underline
+    description: Overrides the variant's underline. Inline links in body text should stay underlined (WCAG 1.4.1).
+  newTabLabel:
+    type: string
+    default: (opens in new tab)
+    attribute: new-tab-label
+    description: Text added to the accessible name when the link opens a new tab. Localize it.
+
+events:
+  - name: click
+    description: Native click on the link.
+
+slots:
+  default: Link text.
+
+states: [enabled, hovered, focused]
+
+tokens:
+  label.color: link.default
+  label.colorVisited: link.visited
+  focusRing.width: focus.width
+  focusRing.color: focus.ring
+
+a11y:
+  role: link
+  name: Link text, plus the new-tab note when target is _blank.
+  keyboard:
+    - key: Enter
+      action: Follow the link
+  notes:
+    - Shift+F10 and the context menu are native, because the element is a real <a>.
+    - Color is never the only cue for inline links (underline, WCAG 1.4.1).
+    - Use the .und-link class on a plain <a> for crawlable, JavaScript-free links.
+
+platforms:
+  web:
+    element: und-link
+    cssClass: .und-link
+    notes: Native <a> in shadow DOM with delegated focus. The CSS twin styles a light-DOM <a>.
+  flutter:
+    mapping: Semantics(link) text span; navigation through the app's URL launcher.
+  swiftui:
+    mapping: SwiftUI Link styled with UND tokens.
+  compose:
+    mapping: LinkAnnotation.Url in an AnnotatedString.
+  react-native:
+    mapping: Text with accessibilityRole link and Linking.openURL.

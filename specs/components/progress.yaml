@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: progress
+name: Progress
+tag: und-progress
+specVersion: 0.1.0
+summary: Determinate or indeterminate progress, as a bar or a ring.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [track, indicator]
+
+props:
+  value:
+    type: number
+    attribute: value
+    description: Current value from 0 to max (clamped). Leave it unset for an indeterminate indicator.
+  max:
+    type: number
+    default: 100
+    attribute: max
+    description: Value at completion.
+  variant:
+    type: enum
+    values: [linear, circular]
+    default: linear
+    attribute: variant
+    description: A horizontal bar or a ring (the CSS twin covers linear only).
+  tone:
+    type: enum
+    values: [primary, success, warning, danger]
+    default: primary
+    attribute: tone
+    description: Color intent of the indicator.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Thickness (linear) or diameter (circular).
+  label:
+    type: string
+    attribute: label
+    description: Accessible name (required; a development warning is logged when it is missing).
+  valueText:
+    type: string
+    attribute: value-text
+    description: Overrides the spoken value ("3 of 10 files"). The default is an Intl percent in the element's language.
+
+states: [enabled, loading]
+
+tokens:
+  indicator.color: accent.solid
+  track.color: bg.muted
+  track.radius: radius.full
+  indeterminate.duration: motion.spinner
+  value.transition: motion.reveal
+
+a11y:
+  role: progressbar
+  name: The label prop.
+  keyboard: []
+  announce:
+    value: aria-valuenow plus aria-valuetext (Intl.NumberFormat percent in the element's language).
+    indeterminate: aria-valuenow and aria-valuetext are omitted.
+  notes:
+    - The fill grows from the inline start, so it mirrors in RTL; the ring runs counter-clockwise in RTL.
+    - Value changes are instant under reduced motion; the indeterminate loop keeps running at half speed.
+    - A meter (role=meter) is a separate v0.2 component.
+
+platforms:
+  web:
+    element: und-progress
+    cssClass: .und-progress
+    notes: The CSS twin styles a native <progress>.
+  flutter:
+    mapping: Linear and circular painters with Semantics(value).
+  swiftui:
+    mapping: ProgressView(value:total:) with UND styles.
+  compose:
+    mapping: Progress indicators with progressBarRangeInfo semantics.
+  react-native:
+    mapping: A View-based bar with accessibilityRole progressbar and accessibilityValue.

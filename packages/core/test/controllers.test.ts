@@ -134,6 +134,23 @@ describe('DismissableLayerController and FocusScopeController', () => {
     layer.layer.deactivate();
   });
 
+  it('marks the handled Escape as default-prevented', async () => {
+    const layer = await fixture<TestLayer>(
+      html`<test-layer><button type="button">Inside</button></test-layer>`,
+    );
+    let prevented: boolean | undefined;
+    const button = layer.querySelector('button')!;
+    button.addEventListener('keydown', (event) => (prevented = event.defaultPrevented));
+    layer.layer.activate();
+    button.focus();
+    const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    button.dispatchEvent(event);
+    layer.layer.deactivate();
+    expect(event.defaultPrevented).toBe(true);
+    // The layer handles Escape in the capture phase and stops it there.
+    expect(prevented).toBeUndefined();
+  });
+
   it('traps Tab inside and restores focus on deactivate', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div>
@@ -166,6 +183,50 @@ describe('PositionerController', () => {
     expect(toPositionArea('bottom')).toBe('bottom');
     expect(toPositionArea('bottom-start')).toBe('bottom span-right');
     expect(toPositionArea('left-end')).toBe('left span-top');
+  });
+
+  it('does not start the lazy fallback after stop()', async () => {
+    const layer = await fixture<TestLayer>(
+      html`<test-layer>
+        <button type="button" id="anchor">Anchor</button>
+        <div id="floating">Floating</div>
+      </test-layer>`,
+    );
+    const floating = layer.querySelector<HTMLElement>('#floating')!;
+    const positioner = new PositionerController(layer, {
+      getAnchor: () => layer.querySelector('#anchor'),
+      getFloating: () => floating,
+      strategy: 'js',
+    });
+    const started = positioner.start();
+    positioner.stop();
+    await started;
+    expect(positioner.mode).toBeUndefined();
+    expect(floating.style.position).toBe('');
+  });
+
+  it('uses Floating UI for right-to-left contexts in auto mode', async () => {
+    const layer = await fixture<TestLayer>(
+      html`<test-layer dir="rtl">
+        <button type="button" id="anchor" style="margin:40px">Anchor</button>
+        <div id="floating" style="width:80px;height:20px">Floating</div>
+      </test-layer>`,
+    );
+    const positioner = new PositionerController(layer, {
+      getAnchor: () => layer.querySelector('#anchor'),
+      getFloating: () => layer.querySelector('#floating'),
+      placement: 'bottom-start',
+      getDirection: () => 'rtl',
+    });
+    await positioner.start();
+    expect(positioner.mode).toBe('js');
+    const anchor = layer.querySelector('#anchor')!.getBoundingClientRect();
+    await vi.waitFor(() => {
+      const floating = layer.querySelector('#floating')!.getBoundingClientRect();
+      // -start aligns with the inline start, which is the right edge in RTL.
+      expect(Math.abs(floating.right - anchor.right)).toBeLessThan(2);
+    });
+    positioner.stop();
   });
 
   it.each(['css', 'js'] as const)(

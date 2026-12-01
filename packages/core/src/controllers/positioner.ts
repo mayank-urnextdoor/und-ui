@@ -21,6 +21,12 @@ export interface PositionerOptions {
   offset?: number;
   /** `auto` (default) picks CSS anchor positioning when possible. */
   strategy?: PositionStrategy;
+  /**
+   * Text direction. In `auto` mode, right-to-left contexts use Floating UI:
+   * it aligns `-start`/`-end` with the inline direction, and Firefox places
+   * spanning `position-area` boxes wrongly inside RTL containers.
+   */
+  getDirection?: () => 'ltr' | 'rtl';
 }
 
 let anchorCounter = 0;
@@ -54,6 +60,8 @@ export class PositionerController implements ReactiveController {
   readonly #options: PositionerOptions;
   #mode: 'css' | 'js' | undefined;
   #cleanup: (() => void) | undefined;
+  /** Bumped by every start/stop, so a stale lazy import cannot start positioning. */
+  #generation = 0;
 
   constructor(host: Host, options: PositionerOptions) {
     this.#options = options;
@@ -75,13 +83,18 @@ export class PositionerController implements ReactiveController {
     const strategy = this.#options.strategy ?? 'auto';
     const sameScope = anchor.getRootNode() === floating.getRootNode();
     const useCss =
-      strategy === 'css' || (strategy === 'auto' && sameScope && supportsAnchorPositioning());
+      strategy === 'css' ||
+      (strategy === 'auto' &&
+        sameScope &&
+        this.#options.getDirection?.() !== 'rtl' &&
+        supportsAnchorPositioning());
     if (useCss && anchor instanceof HTMLElement) this.#startCss(anchor, floating);
     else await this.#startJs(anchor, floating);
   }
 
   /** Stops positioning and removes inline styles it added. */
   stop(): void {
+    this.#generation += 1;
     this.#cleanup?.();
     this.#cleanup = undefined;
     this.#mode = undefined;
@@ -120,7 +133,10 @@ export class PositionerController implements ReactiveController {
   }
 
   async #startJs(anchor: Element, floating: HTMLElement): Promise<void> {
+    const generation = this.#generation;
     const { autoUpdate, computePosition, flip, offset, shift } = await import('@floating-ui/dom');
+    // stop() (or a newer start()) ran while the module loaded.
+    if (generation !== this.#generation) return;
     const placement = this.#options.placement ?? 'bottom';
     floating.style.setProperty('position', 'fixed');
     const update = (): void => {

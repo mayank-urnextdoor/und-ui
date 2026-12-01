@@ -94,12 +94,12 @@
   --und-z-popover: 1500;
   --und-z-toast: 1600;
   --und-z-tooltip: 1700;
-  --und-font-sans: "Inter", "Noto Sans Devanagari", "Noto Sans", system-ui, -apple-system, "Segoe UI", "Roboto", "Nirmala UI", "Kohinoor Devanagari", "Helvetica Neue", "Arial", sans-serif;
-  --und-font-display: "Inter", "Noto Sans Devanagari", "Noto Sans", system-ui, -apple-system, "Segoe UI", "Roboto", "Nirmala UI", "Kohinoor Devanagari", "Helvetica Neue", "Arial", sans-serif;
-  --und-font-mono: "Geist Mono", ui-monospace, "SF Mono", "Cascadia Code", "Menlo", "Consolas", monospace;
+  --und-font-sans: "Inter", "Inter Fallback", "Noto Sans Devanagari", "Noto Sans Devanagari Fallback", "Noto Sans", system-ui, -apple-system, "Segoe UI", "Roboto", "Nirmala UI", "Kohinoor Devanagari", "Helvetica Neue", "Arial", sans-serif;
+  --und-font-display: "Inter", "Inter Fallback", "Noto Sans Devanagari", "Noto Sans Devanagari Fallback", "Noto Sans", system-ui, -apple-system, "Segoe UI", "Roboto", "Nirmala UI", "Kohinoor Devanagari", "Helvetica Neue", "Arial", sans-serif;
+  --und-font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SF Mono", "Cascadia Code", "Menlo", "Consolas", monospace;
   --und-font-serif: "Noto Serif", "Noto Serif Devanagari", "Georgia", "Nirmala UI", serif;
-  --und-font-anek: "Anek Latin", "Anek Devanagari", "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", "Roboto", "Nirmala UI", "Kohinoor Devanagari", "Helvetica Neue", "Arial", sans-serif;
-  --und-font-geist: "Geist", "Noto Sans Devanagari", "Noto Sans", system-ui, -apple-system, "Segoe UI", "Roboto", "Nirmala UI", "Kohinoor Devanagari", "Helvetica Neue", "Arial", sans-serif;
+  --und-font-anek: "Anek Latin", "Anek Latin Fallback", "Anek Devanagari", "Inter", "Inter Fallback", "Noto Sans Devanagari", "Noto Sans Devanagari Fallback", system-ui, -apple-system, "Segoe UI", "Roboto", "Nirmala UI", "Kohinoor Devanagari", "Helvetica Neue", "Arial", sans-serif;
+  --und-font-geist: "Geist", "Noto Sans Devanagari", "Noto Sans Devanagari Fallback", "Noto Sans", system-ui, -apple-system, "Segoe UI", "Roboto", "Nirmala UI", "Kohinoor Devanagari", "Helvetica Neue", "Arial", sans-serif;
   --und-font-weight-regular: 400;
   --und-font-weight-medium: 500;
   --und-font-weight-semibold: 600;
@@ -956,7 +956,7 @@
   --und-color-neutral-a10: #e5ebff80;
   --und-color-neutral-a11: #edf1ffc8;
   --und-color-neutral-a12: #f1f4fff7;
-  --und-color-neutral-contrast: #23252c;
+  --und-color-neutral-contrast: #ffffff;
   --und-color-indigo-1: #0b0d19;
   --und-color-indigo-2: #121424;
   --und-color-indigo-3: #171b3b;
@@ -1206,7 +1206,7 @@
   --und-color-warm-a10: #fff2e87b;
   --und-color-warm-a11: #fff6efc3;
   --und-color-warm-a12: #fff7f3f2;
-  --und-color-warm-contrast: #292421;
+  --und-color-warm-contrast: #ffffff;
   --und-color-sage-1: #0e0e0e;
   --und-color-sage-2: #151615;
   --und-color-sage-3: #1e1f1e;
@@ -1231,7 +1231,7 @@
   --und-color-sage-a10: #f2fff478;
   --und-color-sage-a11: #f6fff7c0;
   --und-color-sage-a12: #f8fff9ef;
-  --und-color-sage-contrast: #222623;
+  --und-color-sage-contrast: #ffffff;
   --und-color-sand-1: #0f0e0d;
   --und-color-sand-2: #161514;
   --und-color-sand-3: #201e1d;
@@ -1256,7 +1256,7 @@
   --und-color-sand-a10: #fff2e27b;
   --und-color-sand-a11: #fff4eac4;
   --und-color-sand-a12: #fff8f0f2;
-  --und-color-sand-contrast: #29241f;
+  --und-color-sand-contrast: #ffffff;
   --und-color-midnight-1: #05070f;
   --und-color-midnight-2: #0b0e17;
   --und-color-midnight-3: #141720;
@@ -1281,7 +1281,7 @@
   --und-color-midnight-a10: #dce4ff7d;
   --und-color-midnight-a11: #ecf1ffc8;
   --und-color-midnight-a12: #f2f7fff5;
-  --und-color-midnight-contrast: #23252b;
+  --und-color-midnight-contrast: #ffffff;
   --und-color-gray-1: #0e0e0f;
   --und-color-gray-2: #151516;
   --und-color-gray-3: #1e1f20;
@@ -1306,7 +1306,7 @@
   --und-color-gray-a10: #fbfdff77;
   --und-color-gray-a11: #fcfcffbf;
   --und-color-gray-a12: #fdfeffee;
-  --und-color-gray-contrast: #252526;
+  --und-color-gray-contrast: #ffffff;
   --und-bg-surface: var(--und-scale-neutral-2);
   --und-bg-raised: var(--und-scale-neutral-3);
   --und-bg-overlay: #00000099;
@@ -1401,7 +1401,7 @@
     --und-color-neutral-a10: #e5ebff80;
     --und-color-neutral-a11: #edf1ffc8;
     --und-color-neutral-a12: #f1f4fff7;
-    --und-color-neutral-contrast: #23252c;
+    --und-color-neutral-contrast: #ffffff;
     --und-color-indigo-1: #0b0d19;
     --und-color-indigo-2: #121424;
     --und-color-indigo-3: #171b3b;
@@ -1651,7 +1651,7 @@
     --und-color-warm-a10: #fff2e87b;
     --und-color-warm-a11: #fff6efc3;
     --und-color-warm-a12: #fff7f3f2;
-    --und-color-warm-contrast: #292421;
+    --und-color-warm-contrast: #ffffff;
     --und-color-sage-1: #0e0e0e;
     --und-color-sage-2: #151615;
     --und-color-sage-3: #1e1f1e;
@@ -1676,7 +1676,7 @@
     --und-color-sage-a10: #f2fff478;
     --und-color-sage-a11: #f6fff7c0;
     --und-color-sage-a12: #f8fff9ef;
-    --und-color-sage-contrast: #222623;
+    --und-color-sage-contrast: #ffffff;
     --und-color-sand-1: #0f0e0d;
     --und-color-sand-2: #161514;
     --und-color-sand-3: #201e1d;
@@ -1701,7 +1701,7 @@
     --und-color-sand-a10: #fff2e27b;
     --und-color-sand-a11: #fff4eac4;
     --und-color-sand-a12: #fff8f0f2;
-    --und-color-sand-contrast: #29241f;
+    --und-color-sand-contrast: #ffffff;
     --und-color-midnight-1: #05070f;
     --und-color-midnight-2: #0b0e17;
     --und-color-midnight-3: #141720;
@@ -1726,7 +1726,7 @@
     --und-color-midnight-a10: #dce4ff7d;
     --und-color-midnight-a11: #ecf1ffc8;
     --und-color-midnight-a12: #f2f7fff5;
-    --und-color-midnight-contrast: #23252b;
+    --und-color-midnight-contrast: #ffffff;
     --und-color-gray-1: #0e0e0f;
     --und-color-gray-2: #151516;
     --und-color-gray-3: #1e1f20;
@@ -1751,7 +1751,7 @@
     --und-color-gray-a10: #fbfdff77;
     --und-color-gray-a11: #fcfcffbf;
     --und-color-gray-a12: #fdfeffee;
-    --und-color-gray-contrast: #252526;
+    --und-color-gray-contrast: #ffffff;
     --und-bg-surface: var(--und-scale-neutral-2);
     --und-bg-raised: var(--und-scale-neutral-3);
     --und-bg-overlay: #00000099;
@@ -2135,7 +2135,7 @@
   --und-color-neutral-a10: #e5ebff80;
   --und-color-neutral-a11: #edf1ffc8;
   --und-color-neutral-a12: #f1f4fff7;
-  --und-color-neutral-contrast: #23252c;
+  --und-color-neutral-contrast: #ffffff;
   --und-color-indigo-1: #0b0d19;
   --und-color-indigo-2: #121424;
   --und-color-indigo-3: #171b3b;
@@ -2385,7 +2385,7 @@
   --und-color-warm-a10: #fff2e87b;
   --und-color-warm-a11: #fff6efc3;
   --und-color-warm-a12: #fff7f3f2;
-  --und-color-warm-contrast: #292421;
+  --und-color-warm-contrast: #ffffff;
   --und-color-sage-1: #0e0e0e;
   --und-color-sage-2: #151615;
   --und-color-sage-3: #1e1f1e;
@@ -2410,7 +2410,7 @@
   --und-color-sage-a10: #f2fff478;
   --und-color-sage-a11: #f6fff7c0;
   --und-color-sage-a12: #f8fff9ef;
-  --und-color-sage-contrast: #222623;
+  --und-color-sage-contrast: #ffffff;
   --und-color-sand-1: #0f0e0d;
   --und-color-sand-2: #161514;
   --und-color-sand-3: #201e1d;
@@ -2435,7 +2435,7 @@
   --und-color-sand-a10: #fff2e27b;
   --und-color-sand-a11: #fff4eac4;
   --und-color-sand-a12: #fff8f0f2;
-  --und-color-sand-contrast: #29241f;
+  --und-color-sand-contrast: #ffffff;
   --und-color-midnight-1: #05070f;
   --und-color-midnight-2: #0b0e17;
   --und-color-midnight-3: #141720;
@@ -2460,7 +2460,7 @@
   --und-color-midnight-a10: #dce4ff7d;
   --und-color-midnight-a11: #ecf1ffc8;
   --und-color-midnight-a12: #f2f7fff5;
-  --und-color-midnight-contrast: #23252b;
+  --und-color-midnight-contrast: #ffffff;
   --und-color-gray-1: #0e0e0f;
   --und-color-gray-2: #151516;
   --und-color-gray-3: #1e1f20;
@@ -2485,7 +2485,7 @@
   --und-color-gray-a10: #fbfdff77;
   --und-color-gray-a11: #fcfcffbf;
   --und-color-gray-a12: #fdfeffee;
-  --und-color-gray-contrast: #252526;
+  --und-color-gray-contrast: #ffffff;
   --und-bg-surface: var(--und-scale-neutral-2);
   --und-bg-raised: var(--und-scale-neutral-3);
   --und-bg-overlay: #00000099;
@@ -2619,8 +2619,8 @@
   --und-scale-accent-6: var(--und-color-gray-6);
   --und-scale-accent-7: var(--und-color-gray-7);
   --und-scale-accent-8: var(--und-color-gray-8);
-  --und-scale-accent-9: var(--und-color-gray-9);
-  --und-scale-accent-10: var(--und-color-gray-10);
+  --und-scale-accent-9: var(--und-color-gray-12);
+  --und-scale-accent-10: var(--und-color-gray-11);
   --und-scale-accent-11: var(--und-color-gray-11);
   --und-scale-accent-12: var(--und-color-gray-12);
   --und-scale-accent-a1: var(--und-color-gray-a1);
@@ -2631,11 +2631,11 @@
   --und-scale-accent-a6: var(--und-color-gray-a6);
   --und-scale-accent-a7: var(--und-color-gray-a7);
   --und-scale-accent-a8: var(--und-color-gray-a8);
-  --und-scale-accent-a9: var(--und-color-gray-a9);
-  --und-scale-accent-a10: var(--und-color-gray-a10);
+  --und-scale-accent-a9: var(--und-color-gray-a12);
+  --und-scale-accent-a10: var(--und-color-gray-a11);
   --und-scale-accent-a11: var(--und-color-gray-a11);
   --und-scale-accent-a12: var(--und-color-gray-a12);
-  --und-scale-accent-contrast: var(--und-color-gray-contrast);
+  --und-scale-accent-contrast: var(--und-color-gray-1);
   --und-scale-neutral-1: var(--und-color-gray-1);
   --und-scale-neutral-2: var(--und-color-gray-2);
   --und-scale-neutral-3: var(--und-color-gray-3);
@@ -2671,9 +2671,6 @@
   --und-typeface-display: var(--und-font-geist);
   --und-typeface-code: var(--und-font-mono);
   --und-focus-ring: var(--und-scale-neutral-12);
-  --und-accent-solid: var(--und-scale-neutral-12);
-  --und-accent-solid-hover: var(--und-scale-neutral-11);
-  --und-fg-on-accent: var(--und-scale-neutral-1);
   --und-color-accent: var(--und-scale-neutral-12);
   --und-material-thin-bg: var(--und-bg-surface);
   --und-material-thin-border: var(--und-border-default);

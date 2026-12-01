@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: menu
+name: Menu
+tag: und-menu
+specVersion: 0.1.0
+summary: A menu button that opens a list of actions, with checkbox and radio items and submenus.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
+anatomy:
+  [
+    trigger,
+    menu,
+    item,
+    checkboxItem,
+    radioItem,
+    group,
+    groupLabel,
+    separator,
+    submenu,
+    shortcutHint,
+  ]
+
+props:
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the menu is open.
+  placement:
+    type: enum
+    values:
+      [
+        top,
+        top-start,
+        top-end,
+        bottom,
+        bottom-start,
+        bottom-end,
+        left,
+        left-start,
+        left-end,
+        right,
+        right-start,
+        right-end,
+      ]
+    default: bottom-start
+    attribute: placement
+    description: Preferred position; submenus always open beside their item (mirrored in RTL).
+  label:
+    type: string
+    attribute: label
+    description: Accessible name of the menu (default the name of the trigger).
+
+events:
+  - name: und-open-change
+    description: The menu opened or closed.
+    detail: '{ open: boolean }'
+  - name: und-select
+    description: An item was chosen (dispatched on the item, bubbles). Cancelable to keep the menu open.
+    cancelable: true
+    detail: '{ value: string; checked: boolean }'
+
+slots:
+  trigger: The button that opens the menu.
+  default: und-menu-item, und-menu-group and und-menu-separator elements.
+
+states: [open]
+
+tokens:
+  menu.background: bg.raised
+  menu.radius: shape.popover
+  menu.shadow: shadow.2
+  motion.enter: motion.menu-enter
+  motion.exit: motion.menu-exit
+
+a11y:
+  role: menu (the trigger has aria-haspopup=menu and aria-expanded)
+  name: The trigger, through element reflection (aria-labelledby), or the label attribute.
+  keyboard:
+    - key: Enter / Space / Down Arrow (trigger)
+      action: Open and focus the first item.
+    - key: Up Arrow (trigger)
+      action: Open and focus the last item.
+    - key: Down / Up Arrow
+      action: Next / previous item, wrapping; disabled items are skipped.
+    - key: Home / End
+      action: First / last item.
+    - key: Right Arrow (Left in RTL)
+      action: Open the submenu and focus its first item.
+    - key: Left Arrow (Right in RTL) / Escape (in a submenu)
+      action: Close the submenu and focus its item.
+    - key: Enter / Space (item)
+      action: Choose; checkbox and radio items toggle and keep the menu open.
+    - key: Escape
+      action: Close and focus the trigger.
+    - key: Tab
+      action: Close and move focus on.
+    - key: Printable characters
+      action: Typeahead to the next matching item.
+  notes:
+    - Do not use a menu for site navigation; use links (disclosure navigation).
+    - Hover moves focus only when the pointer actually moves.
+
+platforms:
+  web:
+    element: und-menu
+    notes: Items are light-DOM children; the role=menu surface is a manual popover in the shadow root, positioned by the lazily loaded Floating UI fallback.
+  flutter:
+    mapping: MenuAnchor with MenuItemButton, CheckboxMenuButton, RadioMenuButton and SubmenuButton.
+  swiftui:
+    mapping: Menu with Button, Toggle and Picker.
+  compose:
+    mapping: DropdownMenu with DropdownMenuItem.
+  react-native:
+    mapping: Platform context menu or a Modal list.

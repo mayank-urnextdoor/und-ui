@@ -1,0 +1,172 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: icon-button
+name: Icon button
+tag: und-icon-button
+specVersion: 0.1.0
+summary: An icon-only button with a required accessible label.
+status:
+  web: experimental
+  css: experimental
+  flutter: experimental
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/button/
+anatomy: [container, icon, spinner, focusRing]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: Accessible name (required, because the icon has no text). A development warning is logged when it is missing.
+  variant:
+    type: enum
+    values: [solid, soft, outline, ghost, link]
+    default: ghost
+    attribute: variant
+    description: Visual style.
+  tone:
+    type: enum
+    values: [neutral, primary, danger, success, warning]
+    default: neutral
+    attribute: tone
+    description: Color intent.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Square size (32, 40 or 48 px; at least 44 px on coarse pointers).
+  type:
+    type: enum
+    values: [button, submit, reset]
+    default: button
+    attribute: type
+    description: Behaviour inside a form.
+    platforms: [web, css]
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the button and removes it from the tab order.
+  disabledFocusable:
+    type: boolean
+    default: false
+    attribute: disabled-focusable
+    description: Blocks activation but keeps the button focusable (aria-disabled).
+  loading:
+    type: boolean
+    default: false
+    attribute: loading
+    description: Shows a spinner, exposes busy state and blocks activation while keeping focus.
+  loadingLabel:
+    type: string
+    attribute: loading-label
+    description: Text announced politely when loading starts.
+  name:
+    type: string
+    attribute: name
+    description: Name submitted with the form data.
+    platforms: [web, css]
+  value:
+    type: string
+    attribute: value
+    description: Value submitted with the name.
+    platforms: [web, css]
+  fullWidth:
+    type: boolean
+    default: false
+    attribute: full-width
+    description: Stretches to the inline size of the container (rarely useful for icon buttons).
+    platforms: [web, css]
+  toggle:
+    type: boolean
+    default: false
+    attribute: toggle
+    description: Makes it a toggle button (aria-pressed).
+  pressed:
+    type: boolean
+    default: false
+    attribute: pressed
+    description: Pressed state of a toggle button.
+  href:
+    type: string
+    attribute: href
+    description: Renders a native link (link semantics). Unsafe URLs are rejected.
+    platforms: [web, css]
+  target:
+    type: string
+    attribute: target
+    description: Link target in link mode; _blank adds rel="noopener noreferrer".
+    platforms: [web, css]
+  rel:
+    type: string
+    attribute: rel
+    description: Link relationship in link mode.
+    platforms: [web, css]
+  download:
+    type: string
+    attribute: download
+    description: Downloads the linked resource.
+    platforms: [web, css]
+  command:
+    type: string
+    attribute: command
+    description: Invoker command run on the commandfor element.
+    platforms: [web, css]
+  commandFor:
+    type: string
+    attribute: commandfor
+    description: Id of the element the command acts on, resolved in the button's own tree.
+    platforms: [web, css]
+
+events:
+  - name: click
+    description: Native click; not fired while disabled, disabled-focusable or loading.
+  - name: und-pressed-change
+    description: A toggle button is about to change its pressed state. Cancelable.
+    cancelable: true
+    detail: '{ pressed: boolean }'
+
+slots:
+  default: The icon, marked aria-hidden="true".
+
+states: [enabled, hovered, focused, pressed, selected, disabled, loading]
+
+tokens:
+  container.size.md: control.height-md
+  icon.size.md: size.icon-md
+  container.background.hover: bg.muted
+  container.foreground: fg.default
+
+a11y:
+  role: button
+  name: The label prop (required).
+  keyboard:
+    - key: Enter
+      action: Activate
+    - key: Space
+      action: Activate (on key up)
+  minTarget:
+    web: 24px (WCAG 2.5.8); the smallest size is 32px
+    webCoarsePointer: 44px
+    ios: 44pt
+    android: 48dp
+  notes:
+    - Square hit area; the visual size equals the hit area.
+    - A tooltip that repeats the label is planned with und-tooltip (Phase D).
+
+platforms:
+  web:
+    element: und-icon-button
+    cssClass: .und-button
+    notes: Subclass of und-button. The CSS twin is .und-button.und-button--icon with aria-label.
+  flutter:
+    mapping: UndIconButton on Semantics(button, label) with a square hit area.
+  swiftui:
+    mapping: Button with an Image and accessibilityLabel, UndButtonStyle icon variant.
+  compose:
+    mapping: UndIconButton with Role.Button and contentDescription.
+  react-native:
+    mapping: Pressable with accessibilityRole button and accessibilityLabel.

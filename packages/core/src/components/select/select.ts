@@ -184,6 +184,7 @@ export class UndSelect extends UndElement {
     getFloating: () => this.#listbox(),
     placement: 'bottom-start',
     offset: 4,
+    getDirection: () => this.#locale.dir,
   });
 
   readonly #typeahead = new TypeaheadController(this, {
