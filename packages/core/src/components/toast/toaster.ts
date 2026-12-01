@@ -131,6 +131,7 @@ export class UndToaster extends UndElement {
     window.removeEventListener('focus', this.#onWindowFocus);
     this.#unsubscribeModal?.();
     this.#unsubscribeModal = undefined;
+    this.#reserveScrollSpace(false);
   }
 
   protected override updated(changed: PropertyValues<this>): void {
@@ -178,7 +179,42 @@ export class UndToaster extends UndElement {
     } catch {
       // Not in a document yet.
     }
+    this.#reserveScrollSpace(hasToasts && !blocked);
   }
+
+  /**
+   * WCAG 2.4.11: browsers scroll a focused element to the viewport edge, where
+   * the toasts sit. While they show, reserve their block size on the root as
+   * scroll padding (so focus scrolls clear of them) and as padding (so the
+   * last elements of the page can scroll clear too), then restore both.
+   */
+  #reserveScrollSpace(show: boolean): void {
+    const style = document.documentElement.style;
+    const edge = this.placement.startsWith('top') ? 'start' : 'end';
+    const properties = [`scroll-padding-block-${edge}`, `padding-block-${edge}`];
+    if (!show || this.#spaceEdge !== edge) {
+      this.#spaceObserver?.disconnect();
+      this.#spaceObserver = undefined;
+      for (const [property, value] of this.#spaceBefore) style.setProperty(property, value);
+      this.#spaceBefore = [];
+      this.#spaceEdge = undefined;
+      if (!show) return;
+    }
+    this.#spaceEdge = edge;
+    if (!this.#spaceBefore.length) {
+      this.#spaceBefore = properties.map((p) => [p, style.getPropertyValue(p)]);
+    }
+    const apply = (): void => {
+      for (const property of properties) style.setProperty(property, `${this.offsetHeight + 8}px`);
+    };
+    apply();
+    this.#spaceObserver ??= new ResizeObserver(apply);
+    this.#spaceObserver.observe(this);
+  }
+
+  #spaceObserver: ResizeObserver | undefined;
+  #spaceEdge: 'start' | 'end' | undefined;
+  #spaceBefore: [string, string][] = [];
 
   #onModalChange = (): void => this.#syncVisibility();
 
