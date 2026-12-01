@@ -46,7 +46,7 @@ it.
 | Motion    | `ease-enter`, `ease-exit`, `ease-move`, `ease-spring-snappy`                                                                                                       |
 | Compat    | `bg-und-accent` and `rounded-und-control` from the 0.0.0 placeholder still work                                                                                    |
 
-See the [`@und-ui/tokens` README](../tokens/README.md#tailwind-v4) for the full list.
+See the [`@und-ui/tokens` README](https://github.com/mayank-urnextdoor/und-ui/blob/main/packages/tokens/README.md#tailwind-v4) for the full list.
 
 ## Variants
 
@@ -99,7 +99,7 @@ Utilities work with every variant: `hover:und-surface-raised`, `md:und-spring-ge
 ## Fonts
 
 The token font stacks name Inter, Noto Sans Devanagari (and the other Indic Noto families), Anek and
-Geist Mono. Self-host them with [`@und-ui/fonts`](../fonts/README.md):
+Geist Mono. Self-host them with [`@und-ui/fonts`](https://github.com/mayank-urnextdoor/und-ui/blob/main/packages/fonts/README.md):
 
 ```css
 @import '@und-ui/fonts/inter.css';

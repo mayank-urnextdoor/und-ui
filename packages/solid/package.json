@@ -1,14 +1,26 @@
 {
   "name": "@und-ui/solid",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Solid 2 JSX typings for UND UI web components (generated from the Custom Elements Manifest).",
   "license": "MIT",
+  "keywords": [
+    "solid",
+    "solidjs",
+    "web-components",
+    "design-system",
+    "und-ui"
+  ],
+  "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/solid#readme",
+  "bugs": {
+    "url": "https://github.com/mayank-urnextdoor/und-ui/issues"
+  },
   "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
     "directory": "packages/solid"
   },
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -17,7 +29,10 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "scripts": {
@@ -33,5 +48,9 @@
   "devDependencies": {
     "@solidjs/web": "^2.0.4",
     "solid-js": "^2.0.4"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

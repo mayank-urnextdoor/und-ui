@@ -1,14 +1,26 @@
 {
   "name": "@und-ui/angular",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Generated Angular standalone components for UND UI web components.",
   "license": "MIT",
+  "keywords": [
+    "angular",
+    "web-components",
+    "design-system",
+    "ui",
+    "und-ui"
+  ],
+  "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/angular#readme",
+  "bugs": {
+    "url": "https://github.com/mayank-urnextdoor/und-ui/issues"
+  },
   "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
     "directory": "packages/angular"
   },
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -21,7 +33,10 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "scripts": {
@@ -54,5 +69,9 @@
     "@angular/forms": {
       "optional": true
     }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }
