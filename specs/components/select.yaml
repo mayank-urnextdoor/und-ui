@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: select
+name: Select
+tag: und-select
+specVersion: 0.1.0
+summary: Chooses one option from a list, as progressive enhancement over a native select.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/
+anatomy: [trigger, value, chevron, popup, option, group, groupLabel, check, focusRing]
+
+props:
+  mode:
+    type: enum
+    values: [auto, native, custom]
+    default: auto
+    attribute: mode
+    description: >-
+      auto keeps the native select where customizable select (appearance base-select) is supported
+      or the pointer is coarse, and renders the ARIA listbox elsewhere; native and custom force one.
+    platforms: [web]
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Size of the control.
+  label:
+    type: string
+    attribute: label
+    description: Accessible name when no label element points at the inner select.
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: Text shown in the custom trigger while the value is empty.
+  name:
+    type: string
+    attribute: name
+    description: Form field name in custom mode; defaults to the inner select's name.
+    platforms: [web, css]
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the control.
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: Requires a non-empty value.
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the custom listbox is open.
+  value:
+    type: string
+    attribute: null
+    description: Value of the selected option (property; the native select holds the default).
+
+events:
+  - name: change
+    description: The user picked a different option.
+  - name: input
+    description: The user picked a different option (custom mode; native mode uses the select's own event).
+  - name: und-open-change
+    description: The custom listbox opened or closed.
+    detail: '{ open: boolean }'
+
+slots:
+  default: A native select with option and optgroup children.
+
+states: [enabled, hovered, focused, disabled, invalid, selected, expanded, open]
+
+tokens:
+  trigger.border: border.control
+  trigger.background: bg.surface
+  trigger.radius: radius.control
+  trigger.minHeight.md: control-height.md
+  popup.background: bg.overlay
+  popup.shadow: shadow.2
+  option.active.background: accent.bg
+  focusRing.color: focus.ring
+
+a11y:
+  role: combobox (custom mode, select-only) owning a listbox; native select in native mode
+  name: Label element for the inner select (mirrored onto the custom trigger), the label prop, or aria-label on the host.
+  keyboard:
+    - key: Down Arrow / Up Arrow / Enter / Space (closed)
+      action: Open the listbox on the selected option
+    - key: Alt+Down Arrow (closed)
+      action: Open the listbox
+    - key: Home / End (closed)
+      action: Open on the first / last option
+    - key: Printable characters (closed)
+      action: Typeahead selects the matching option without opening
+    - key: Down Arrow / Up Arrow (open)
+      action: Move the highlighted option (no wrap, disabled options skipped)
+    - key: Home / End (open)
+      action: First / last option
+    - key: Page Down / Page Up (open)
+      action: Move 10 options
+    - key: Enter / Space (open)
+      action: Select the highlighted option and close
+    - key: Alt+Up Arrow (open)
+      action: Select the highlighted option and close
+    - key: Escape (open)
+      action: Close without changing the value; focus stays on the trigger
+    - key: Tab (open)
+      action: Select the highlighted option, close and move focus on
+    - key: Printable characters (open)
+      action: Typeahead moves the highlight
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - DOM focus stays on the trigger; the highlighted option is conveyed with aria-activedescendant, and the trigger, listbox and options share one shadow root.
+    - The native select stays in the light DOM in both modes (works without JavaScript, autofill, external labels). In custom mode it is disabled so the host alone submits the value through ElementInternals.
+    - Customizable select (appearance base-select, ::picker(select)) is styled where supported; other browsers keep the platform picker in native mode.
+    - Touch (coarse pointer) defaults to the platform picker.
+    - The trigger is named with aria-label (not aria-labelledby to a hidden span); the labelledby form crashed Firefox content processes under Playwright accessibility snapshots.
+
+platforms:
+  web:
+    element: und-select
+    cssClass: .und-select
+    notes: Form-associated; required validity uses the browser's own message; reset, state restore and fieldset disabling are supported.
+  flutter:
+    mapping: UndSelect on DropdownMenu semantics (Semantics button + popup route with a list).
+  swiftui:
+    mapping: Picker with the menu style.
+  compose:
+    mapping: ExposedDropdownMenuBox-style composable on foundation primitives with Role.DropdownList.
+  react-native:
+    mapping: Pressable with accessibilityRole combobox opening a modal list (or the platform picker).
