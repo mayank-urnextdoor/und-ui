@@ -26,6 +26,46 @@
       "types": "./dist/button.d.ts",
       "default": "./dist/button.js"
     },
+    "./dialog.js": {
+      "types": "./dist/dialog.d.ts",
+      "default": "./dist/dialog.js"
+    },
+    "./drawer.js": {
+      "types": "./dist/drawer.d.ts",
+      "default": "./dist/drawer.js"
+    },
+    "./menu.js": {
+      "types": "./dist/menu.d.ts",
+      "default": "./dist/menu.js"
+    },
+    "./menu-group.js": {
+      "types": "./dist/menu-group.d.ts",
+      "default": "./dist/menu-group.js"
+    },
+    "./menu-item.js": {
+      "types": "./dist/menu-item.d.ts",
+      "default": "./dist/menu-item.js"
+    },
+    "./menu-separator.js": {
+      "types": "./dist/menu-separator.d.ts",
+      "default": "./dist/menu-separator.js"
+    },
+    "./popover.js": {
+      "types": "./dist/popover.d.ts",
+      "default": "./dist/popover.js"
+    },
+    "./toast.js": {
+      "types": "./dist/toast.d.ts",
+      "default": "./dist/toast.js"
+    },
+    "./toaster.js": {
+      "types": "./dist/toaster.d.ts",
+      "default": "./dist/toaster.js"
+    },
+    "./tooltip.js": {
+      "types": "./dist/tooltip.d.ts",
+      "default": "./dist/tooltip.js"
+    },
     "./visually-hidden.js": {
       "types": "./dist/visually-hidden.d.ts",
       "default": "./dist/visually-hidden.js"
@@ -49,6 +89,16 @@
   "sideEffects": [
     "./dist/all.js",
     "./dist/button.js",
+    "./dist/dialog.js",
+    "./dist/drawer.js",
+    "./dist/menu.js",
+    "./dist/menu-group.js",
+    "./dist/menu-item.js",
+    "./dist/menu-separator.js",
+    "./dist/popover.js",
+    "./dist/toast.js",
+    "./dist/toaster.js",
+    "./dist/tooltip.js",
     "./dist/visually-hidden.js"
   ],
   "files": [

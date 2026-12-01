@@ -13,7 +13,8 @@ const PACKAGES = join(ROOT, '..');
 const CONSUMERS = ['core/src', 'css/src', 'tailwind']
   .map((p) => join(PACKAGES, p))
   .filter((p) => existsSync(p));
-const COMPONENT_HOOKS = /^--und-(button|input|dialog|tabs|card|badge|switch|checkbox|avatar)-/;
+const COMPONENT_HOOKS =
+  /^--und-(button|input|dialog|drawer|popover|tooltip|menu|toast|tabs|card|badge|switch|checkbox|avatar)-/;
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {

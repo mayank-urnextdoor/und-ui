@@ -427,6 +427,3618 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/dialog/dialog.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A dialog built on the native `<dialog>` element: `showModal()` puts it in the\ntop layer, makes the rest of the page inert and traps focus natively.\n`variant=\"alert\"` exposes `role=\"alertdialog\"` for confirmations.\n\nOpen it with the `open` property, `show()`, or declaratively from any button:\n`<button commandfor=\"my-dialog\" command=\"--und-open\">`. Invoker commands are\npolyfilled automatically where unsupported.",
+          "name": "UndDialog",
+          "cssProperties": [
+            {
+              "description": "Preferred inline size (overrides `size`).",
+              "name": "--und-dialog-width"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-dialog-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<dialog>` element (the panel).",
+              "name": "dialog"
+            },
+            {
+              "description": "Wraps the title and the close button.",
+              "name": "header"
+            },
+            {
+              "description": "The title heading.",
+              "name": "title"
+            },
+            {
+              "description": "Wraps the description slot.",
+              "name": "description"
+            },
+            {
+              "description": "The scrollable body.",
+              "name": "body"
+            },
+            {
+              "description": "Wraps the footer slot.",
+              "name": "footer"
+            },
+            {
+              "description": "The close button.",
+              "name": "close-button"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The dialog body.",
+              "name": ""
+            },
+            {
+              "description": "The title (overrides the `label` attribute).",
+              "name": "label"
+            },
+            {
+              "description": "A short description, announced with the title.",
+              "name": "description"
+            },
+            {
+              "description": "Actions, aligned to the inline end.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-dialog'"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the dialog is open. Setting it opens or closes the dialog without\nfiring `und-open-change`.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "modal",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Modal (default): the page behind is inert and scrolling is locked. Set\n`modal=\"false\"` for a non-modal dialog that leaves the page usable.",
+              "attribute": "modal",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'alert'"
+              },
+              "description": "`alert` renders an alert dialog (`role=\"alertdialog\"`) for confirmations:\nno close button, and the backdrop does not dismiss it.",
+              "attribute": "variant",
+              "default": "'default'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'full'"
+              },
+              "description": "Preferred width.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closedBy",
+              "privacy": "public",
+              "type": {
+                "text": "'any' | 'closerequest' | 'none' | undefined"
+              },
+              "description": "Which user actions close the dialog, as on the native attribute: `any`\n(Escape, backdrop click or outside click), `closerequest` (Escape only) or\n`none`. Defaults to `any`, or `closerequest` for `variant=\"alert\"`.",
+              "attribute": "closedby"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The title, rendered as the heading that names the dialog. Use the `label`\nslot for rich content.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "initialFocus",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "CSS selector (inside the dialog content) of the element to focus on open.\nDefaults to an `[autofocus]` element, then the first focusable element.",
+              "attribute": "initial-focus"
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the close button.",
+              "attribute": "close-label",
+              "default": "'Close'"
+            },
+            {
+              "kind": "field",
+              "name": "noCloseButton",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the close button. Make sure another way to close remains.",
+              "attribute": "no-close-button",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "returnValue",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The value passed to `close(value)` or submitted by a `method=\"dialog\"` form."
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "type": {
+                "text": "DismissableLayerController"
+              },
+              "default": "new DismissableLayerController(this, { onDismiss: (reason) => { if (reason === 'escape') { if (this.#closedBy !== 'none') this.#requestOpen(false, 'escape'); } else if (this.#closedBy === 'any') { this.#requestOpen(false, 'outside'); } }, // Modal dialogs make the page inert; their backdrop click is handled below. get dismissOnOutsidePointer() { return !host.modal; }, })"
+            },
+            {
+              "kind": "field",
+              "name": "#previousFocus",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#invoker",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null",
+              "description": "The button that opened the dialog through an invoker command."
+            },
+            {
+              "kind": "field",
+              "name": "#unlockScroll",
+              "privacy": "private",
+              "type": {
+                "text": "(() => void) | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#pointerDownOnBackdrop",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#hasDescription",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#hasFooter",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#closedBy",
+              "privacy": "private",
+              "type": {
+                "text": "'any' | 'closerequest' | 'none'"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "dialog",
+              "type": {
+                "text": "HTMLDialogElement | null"
+              },
+              "privacy": "protected",
+              "description": "The native `<dialog>` in the shadow root.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the dialog (no `und-open-change`)."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "returnValue",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Closes the dialog, optionally setting `returnValue` (no `und-open-change`)."
+            },
+            {
+              "kind": "method",
+              "name": "#requestOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "open",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": {
+                    "text": "DialogChangeReason"
+                  }
+                }
+              ],
+              "description": "Asks to change the open state on behalf of the user."
+            },
+            {
+              "kind": "method",
+              "name": "#syncOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#afterClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#focusInitial",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "dialog",
+                  "type": {
+                    "text": "HTMLDialogElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onCommand",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onSubmit",
+              "privacy": "private",
+              "description": "`<form method=\"dialog\">` only reaches a light-DOM `<dialog>` ancestor; emulate it."
+            },
+            {
+              "kind": "field",
+              "name": "#onCancel",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClose",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#isOnBackdrop",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderCloseButton",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "The close button; `variant=\"alert\"` and `no-close-button` omit it."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ open: boolean; reason: string }>"
+              },
+              "description": "The user asked to open or close the dialog (Escape, backdrop, close button, invoker command, `method=\"dialog\"` form). Cancelable: call `preventDefault()` to keep the current state.",
+              "name": "und-open-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<undefined>"
+              },
+              "description": "The dialog opened and its entry animation finished.",
+              "name": "und-after-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<undefined>"
+              },
+              "description": "The dialog closed and its exit animation finished.",
+              "name": "und-after-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the dialog is open. Setting it opens or closes the dialog without\nfiring `und-open-change`.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            },
+            {
+              "name": "modal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Modal (default): the page behind is inert and scrolling is locked. Set\n`modal=\"false\"` for a non-modal dialog that leaves the page usable.",
+              "fieldName": "modal",
+              "attribute": "modal",
+              "default": "true"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'default' | 'alert'"
+              },
+              "description": "`alert` renders an alert dialog (`role=\"alertdialog\"`) for confirmations:\nno close button, and the backdrop does not dismiss it.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'default'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'full'"
+              },
+              "description": "Preferred width.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "closedby",
+              "type": {
+                "text": "'any' | 'closerequest' | 'none' | undefined"
+              },
+              "description": "Which user actions close the dialog, as on the native attribute: `any`\n(Escape, backdrop click or outside click), `closerequest` (Escape only) or\n`none`. Defaults to `any`, or `closerequest` for `variant=\"alert\"`.",
+              "fieldName": "closedBy",
+              "attribute": "closedby"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The title, rendered as the heading that names the dialog. Use the `label`\nslot for rich content.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "initial-focus",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "CSS selector (inside the dialog content) of the element to focus on open.\nDefaults to an `[autofocus]` element, then the first focusable element.",
+              "fieldName": "initialFocus",
+              "attribute": "initial-focus"
+            },
+            {
+              "name": "close-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the close button.",
+              "fieldName": "closeLabel",
+              "attribute": "close-label",
+              "default": "'Close'"
+            },
+            {
+              "name": "no-close-button",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the close button. Make sure another way to close remains.",
+              "fieldName": "noCloseButton",
+              "attribute": "no-close-button",
+              "default": "false"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The dialog is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-dialog",
+          "customElement": true,
+          "summary": "A modal or non-modal dialog window."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndDialog",
+          "declaration": {
+            "name": "UndDialog",
+            "module": "src/components/dialog/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/drawer/drawer.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A panel that slides in from an edge of the viewport. It is a dialog\n(`<dialog>` with `showModal()`), so it has the same keyboard, focus and\ndismissal behaviour as `und-dialog`. `start` and `end` are logical: in a\nright-to-left page, `end` is the left edge.",
+          "name": "UndDrawer",
+          "cssProperties": [
+            {
+              "description": "Inline size (start/end) or block size (top/bottom).",
+              "name": "--und-drawer-size"
+            },
+            {
+              "description": "Preferred inline size (overrides `size`).",
+              "name": "--und-dialog-width",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-dialog-radius",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<dialog>` element (the panel).",
+              "name": "dialog",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "Wraps the title and the close button.",
+              "name": "header",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The title heading.",
+              "name": "title",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "Wraps the description slot.",
+              "name": "description",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The scrollable body.",
+              "name": "body",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "Wraps the footer slot.",
+              "name": "footer",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The close button.",
+              "name": "close-button",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "description": "The drawer body.",
+              "name": "",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The title (overrides the `label` attribute).",
+              "name": "label",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "A short description, announced with the title.",
+              "name": "description",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "Actions.",
+              "name": "footer",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-drawer'",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'end' | 'top' | 'bottom'"
+              },
+              "description": "The edge the drawer is attached to. `start` and `end` follow the text\ndirection.",
+              "attribute": "placement",
+              "default": "'end'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the dialog is open. Setting it opens or closes the dialog without\nfiring `und-open-change`.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "modal",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Modal (default): the page behind is inert and scrolling is locked. Set\n`modal=\"false\"` for a non-modal dialog that leaves the page usable.",
+              "attribute": "modal",
+              "default": "true",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'alert'"
+              },
+              "description": "`alert` renders an alert dialog (`role=\"alertdialog\"`) for confirmations:\nno close button, and the backdrop does not dismiss it.",
+              "attribute": "variant",
+              "default": "'default'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'full'"
+              },
+              "description": "Preferred width.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "closedBy",
+              "privacy": "public",
+              "type": {
+                "text": "'any' | 'closerequest' | 'none' | undefined"
+              },
+              "description": "Which user actions close the dialog, as on the native attribute: `any`\n(Escape, backdrop click or outside click), `closerequest` (Escape only) or\n`none`. Defaults to `any`, or `closerequest` for `variant=\"alert\"`.",
+              "attribute": "closedby",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The title, rendered as the heading that names the dialog. Use the `label`\nslot for rich content.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "initialFocus",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "CSS selector (inside the dialog content) of the element to focus on open.\nDefaults to an `[autofocus]` element, then the first focusable element.",
+              "attribute": "initial-focus",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the close button.",
+              "attribute": "close-label",
+              "default": "'Close'",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "noCloseButton",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the close button. Make sure another way to close remains.",
+              "attribute": "no-close-button",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "returnValue",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The value passed to `close(value)` or submitted by a `method=\"dialog\"` form.",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "type": {
+                "text": "DismissableLayerController"
+              },
+              "default": "new DismissableLayerController(this, { onDismiss: (reason) => { if (reason === 'escape') { if (this.#closedBy !== 'none') this.#requestOpen(false, 'escape'); } else if (this.#closedBy === 'any') { this.#requestOpen(false, 'outside'); } }, // Modal dialogs make the page inert; their backdrop click is handled below. get dismissOnOutsidePointer() { return !host.modal; }, })",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#previousFocus",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#invoker",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null",
+              "description": "The button that opened the dialog through an invoker command.",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#unlockScroll",
+              "privacy": "private",
+              "type": {
+                "text": "(() => void) | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#pointerDownOnBackdrop",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hasDescription",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hasFooter",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#closedBy",
+              "privacy": "private",
+              "type": {
+                "text": "'any' | 'closerequest' | 'none'"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dialog",
+              "type": {
+                "text": "HTMLDialogElement | null"
+              },
+              "privacy": "protected",
+              "description": "The native `<dialog>` in the shadow root.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the dialog (no `und-open-change`).",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "returnValue",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Closes the dialog, optionally setting `returnValue` (no `und-open-change`).",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#requestOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "open",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": {
+                    "text": "DialogChangeReason"
+                  }
+                }
+              ],
+              "description": "Asks to change the open state on behalf of the user.",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#afterClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#focusInitial",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "dialog",
+                  "type": {
+                    "text": "HTMLDialogElement"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onCommand",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSubmit",
+              "privacy": "private",
+              "description": "`<form method=\"dialog\">` only reaches a light-DOM `<dialog>` ancestor; emulate it.",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onCancel",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onClose",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#isOnBackdrop",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderCloseButton",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "The close button; `variant=\"alert\"` and `no-close-button` omit it.",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ open: boolean; reason: string }>"
+              },
+              "description": "The user asked to open or close the drawer. Cancelable.",
+              "name": "und-open-change",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent<undefined>"
+              },
+              "description": "The drawer opened and its entry animation finished.",
+              "name": "und-after-open",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent<undefined>"
+              },
+              "description": "The drawer closed and its exit animation finished.",
+              "name": "und-after-close",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "placement",
+              "type": {
+                "text": "'start' | 'end' | 'top' | 'bottom'"
+              },
+              "description": "The edge the drawer is attached to. `start` and `end` follow the text\ndirection.",
+              "fieldName": "placement",
+              "attribute": "placement",
+              "default": "'end'"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the dialog is open. Setting it opens or closes the dialog without\nfiring `und-open-change`.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "modal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Modal (default): the page behind is inert and scrolling is locked. Set\n`modal=\"false\"` for a non-modal dialog that leaves the page usable.",
+              "fieldName": "modal",
+              "attribute": "modal",
+              "default": "true",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'default' | 'alert'"
+              },
+              "description": "`alert` renders an alert dialog (`role=\"alertdialog\"`) for confirmations:\nno close button, and the backdrop does not dismiss it.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'default'",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'full'"
+              },
+              "description": "Preferred width.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "closedby",
+              "type": {
+                "text": "'any' | 'closerequest' | 'none' | undefined"
+              },
+              "description": "Which user actions close the dialog, as on the native attribute: `any`\n(Escape, backdrop click or outside click), `closerequest` (Escape only) or\n`none`. Defaults to `any`, or `closerequest` for `variant=\"alert\"`.",
+              "fieldName": "closedBy",
+              "attribute": "closedby",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The title, rendered as the heading that names the dialog. Use the `label`\nslot for rich content.",
+              "fieldName": "label",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "initial-focus",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "CSS selector (inside the dialog content) of the element to focus on open.\nDefaults to an `[autofocus]` element, then the first focusable element.",
+              "fieldName": "initialFocus",
+              "attribute": "initial-focus",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "close-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the close button.",
+              "fieldName": "closeLabel",
+              "attribute": "close-label",
+              "default": "'Close'",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "no-close-button",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the close button. Make sure another way to close remains.",
+              "fieldName": "noCloseButton",
+              "attribute": "no-close-button",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The drawer is open.",
+              "name": "open",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UndDialog",
+            "module": "/src/components/dialog/dialog.js"
+          },
+          "tagName": "und-drawer",
+          "customElement": true,
+          "summary": "A dialog that slides in from an edge of the screen."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndDrawer",
+          "declaration": {
+            "name": "UndDrawer",
+            "module": "src/components/drawer/drawer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/menu/menu-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Groups related `und-menu-item`s under a label (`role=\"group\"`). Radio items\nin one group form a single choice.",
+          "name": "UndMenuGroup",
+          "cssParts": [
+            {
+              "description": "The visible group label.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The items.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-menu-group'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The group label, shown above the items and used as the group's name.",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The group label, shown above the items and used as the group's name.",
+              "fieldName": "label",
+              "attribute": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-menu-group",
+          "customElement": true,
+          "summary": "A labelled group of menu items."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndMenuGroup",
+          "declaration": {
+            "name": "UndMenuGroup",
+            "module": "src/components/menu/menu-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/menu/menu-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An item in an `und-menu`: a command, a checkbox item or a radio item. Put an\n`und-menu` in the `submenu` slot to make it open a submenu.",
+          "name": "UndMenuItem",
+          "cssParts": [
+            {
+              "description": "The checkbox or radio indicator.",
+              "name": "check"
+            },
+            {
+              "description": "Wraps the label.",
+              "name": "label"
+            },
+            {
+              "description": "The submenu indicator.",
+              "name": "chevron"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The item label.",
+              "name": ""
+            },
+            {
+              "description": "An icon before the label.",
+              "name": "start"
+            },
+            {
+              "description": "A hint after the label, such as a keyboard shortcut.",
+              "name": "end"
+            },
+            {
+              "description": "A nested `und-menu` opened by this item.",
+              "name": "submenu"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-menu-item'"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'normal' | 'checkbox' | 'radio'"
+              },
+              "description": "`normal` runs a command; `checkbox` toggles; `radio` picks one of the\nitems that share a `name` (or an `und-menu-group`).",
+              "attribute": "type",
+              "default": "'normal'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value reported by `und-select`. Defaults to the label text.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Checked state of checkbox and radio items.",
+              "attribute": "checked",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the item. Arrow keys skip it.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Radio group name (radio items only).",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "keepOpen",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the menu open after a normal item is chosen. Checkbox and radio\nitems always keep it open.",
+              "attribute": "keep-open",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#hasSubmenu",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "labelText",
+              "type": {
+                "text": "string"
+              },
+              "description": "The label text (excluding slotted icons, hints and submenus).",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "submenu",
+              "type": {
+                "text": "(HTMLElement & { open: boolean }) | null"
+              },
+              "description": "The submenu this item opens, if any.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onSubmenuSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderCheck",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "'normal' | 'checkbox' | 'radio'"
+              },
+              "description": "`normal` runs a command; `checkbox` toggles; `radio` picks one of the\nitems that share a `name` (or an `und-menu-group`).",
+              "fieldName": "type",
+              "attribute": "type",
+              "default": "'normal'"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value reported by `und-select`. Defaults to the label text.",
+              "fieldName": "value",
+              "attribute": "value"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Checked state of checkbox and radio items.",
+              "fieldName": "checked",
+              "attribute": "checked",
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the item. Arrow keys skip it.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Radio group name (radio items only).",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "keep-open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the menu open after a normal item is chosen. Checkbox and radio\nitems always keep it open.",
+              "fieldName": "keepOpen",
+              "attribute": "keep-open",
+              "default": "false"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "A checked checkbox or radio item.",
+              "name": "checked"
+            },
+            {
+              "description": "The item's submenu is open.",
+              "name": "expanded"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-menu-item",
+          "customElement": true,
+          "summary": "An item in a menu."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndMenuItem",
+          "declaration": {
+            "name": "UndMenuItem",
+            "module": "src/components/menu/menu-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/menu/menu-separator.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A divider between groups of menu items (`role=\"separator\"`).",
+          "name": "UndMenuSeparator",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-menu-separator'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-menu-separator",
+          "customElement": true,
+          "summary": "A divider between menu items."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndMenuSeparator",
+          "declaration": {
+            "name": "UndMenuSeparator",
+            "module": "src/components/menu/menu-separator.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/menu/menu.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A menu button: a trigger that opens a list of commands (WAI-ARIA APG menu\nbutton pattern). Arrow keys move between items, typing jumps to an item,\nEnter or Space chooses it, Escape closes the menu and returns focus to the\ntrigger, and Tab closes it and moves on. Items can be checkboxes, radios or\nopen a submenu (Right Arrow; Left Arrow in right-to-left pages).\n\nUse it for actions and settings, not for site navigation (use links).",
+          "name": "UndMenu",
+          "cssProperties": [
+            {
+              "description": "Minimum inline size of the menu.",
+              "name": "--und-menu-min-width"
+            },
+            {
+              "description": "Corner radius of the menu.",
+              "name": "--und-menu-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The menu surface (`role=\"menu\"`).",
+              "name": "menu"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The button that opens the menu (`<button>` or `und-button`).",
+              "name": "trigger"
+            },
+            {
+              "description": "`und-menu-item`, `und-menu-group` and `und-menu-separator` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-menu'"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu is open.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
+              },
+              "description": "Preferred position relative to the trigger; flips when there is no room.\nSubmenus always open beside their item.",
+              "attribute": "placement",
+              "default": "'bottom-start'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the menu. Defaults to the trigger's name.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#pendingFocus",
+              "privacy": "private",
+              "type": {
+                "text": "'first' | 'last' | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#returnFocus",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "Element | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#awaited",
+              "privacy": "private",
+              "type": {
+                "text": "Element | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "default": "new RovingTabindexController(this, { // Closed, the arrow keys belong to the trigger. getItems: () => (this.open ? this.items : []), orientation: 'vertical', isDisabled: (item) => (item as UndMenuItem).disabled, })"
+            },
+            {
+              "kind": "field",
+              "name": "#typeahead",
+              "privacy": "private",
+              "default": "new TypeaheadController(this, { listen: false, getItems: () => this.items, getActiveIndex: () => this.#roving.activeIndex, onMatch: (index) => this.#roving.focusItem(index), getLabel: (item) => (item as UndMenuItem).labelText, getLocale: () => this.#locale.lang || undefined, })"
+            },
+            {
+              "kind": "field",
+              "name": "#positioner",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "default": "new DismissableLayerController(this, { onDismiss: (reason) => { if (reason === 'escape') this.#close(true); else this.#root.#close(false); }, getInsideElements: () => [this.#trigger], })"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "UndMenuItem[]"
+              },
+              "description": "The menu's own items, in order (items of submenus are excluded).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "focus",
+                  "default": "'first'",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Opens the menu and moves focus to its first (or last) item."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the menu (and its submenus)."
+            },
+            {
+              "kind": "field",
+              "name": "#parentItem",
+              "privacy": "private",
+              "type": {
+                "text": "UndMenuItem | null"
+              },
+              "description": "The item that opens this menu when it is a submenu.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#root",
+              "privacy": "private",
+              "type": {
+                "text": "UndMenu"
+              },
+              "description": "The top-level menu of a submenu chain.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#surface",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#linkTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "emit",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#close",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "returnFocus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#ownItem",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UndMenuItem | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#fromTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#openSubmenu",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UndMenuItem"
+                  }
+                },
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "FocusTarget"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#focusEdge",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#radioPeers",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UndMenuItem[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UndMenuItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UndMenuItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#pointer",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerMove",
+              "privacy": "private",
+              "description": "Hover moves focus, but only when the pointer really moves (not when a menu opens under it)."
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              },
+              "description": "The menu opened or closed.",
+              "name": "und-open-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string; checked: boolean }>"
+              },
+              "description": "An item was chosen (dispatched on the item, bubbles). Cancelable: `preventDefault()` keeps the menu open.",
+              "name": "und-select"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the menu is open.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
+              },
+              "description": "Preferred position relative to the trigger; flips when there is no room.\nSubmenus always open beside their item.",
+              "fieldName": "placement",
+              "attribute": "placement",
+              "default": "'bottom-start'"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the menu. Defaults to the trigger's name.",
+              "fieldName": "label",
+              "attribute": "label"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The menu is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-menu",
+          "customElement": true,
+          "summary": "A button that opens a menu of actions."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndMenu",
+          "declaration": {
+            "name": "UndMenu",
+            "module": "src/components/menu/menu.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/popover/popover.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A non-modal floating panel anchored to a trigger, built on the Popover API:\nthe host itself is the popover, so it renders in the top layer, and native\ninvokers work with no script:\n`<button popovertarget=\"p\">` or `<button commandfor=\"p\" command=\"toggle-popover\">`.\nThe `for` attribute links any button (including `und-button`) as the\ntrigger instead. Placement uses CSS anchor positioning where supported, with\na lazily loaded Floating UI fallback.\n\nIn `auto` mode the browser closes it on Escape and outside clicks, and opening\nanother auto popover closes it (unless nested). It is exposed as a non-modal\n`dialog`; give it a name with `label`.",
+          "name": "UndPopover",
+          "cssProperties": [
+            {
+              "description": "Maximum inline size.",
+              "name": "--und-popover-max-width"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-popover-radius"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The popover content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-popover'"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the popover is open. Mirrors the native popover state.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
+              },
+              "description": "Preferred side and alignment relative to the trigger. It flips when there\nis not enough room. `-start`/`-end` follow the text direction.",
+              "attribute": "placement",
+              "default": "'bottom'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "offset",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the trigger and the popover, in pixels.",
+              "attribute": "offset",
+              "default": "8"
+            },
+            {
+              "kind": "field",
+              "name": "htmlFor",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of the trigger in the same tree. The trigger becomes a native popover\ninvoker (it toggles the popover and exposes `aria-expanded`). Without it,\nthe first `[popovertarget]` or `[commandfor]` pointing at the popover is used.",
+              "attribute": "for"
+            },
+            {
+              "kind": "field",
+              "name": "mode",
+              "privacy": "public",
+              "type": {
+                "text": "'auto' | 'manual'"
+              },
+              "description": "`auto` (default): light dismiss (Escape, outside click) and one auto\npopover open at a time. `manual`: only explicit actions open and close it.",
+              "attribute": "mode",
+              "default": "'auto'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the popover (it is exposed as a non-modal dialog).",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "Element | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#invoker",
+              "privacy": "private",
+              "type": {
+                "text": "Element | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#programmatic",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#positioner",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "default": "new DismissableLayerController(this, { onDismiss: () => this.#dismiss(), // The browser's light dismiss handles outside clicks for auto popovers. dismissOnOutsidePointer: false, })"
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the popover."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the popover."
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Toggles the popover."
+            },
+            {
+              "kind": "method",
+              "name": "#linkTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#unlinkTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#anchor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element | null"
+                }
+              },
+              "description": "The element the popover is anchored to."
+            },
+            {
+              "kind": "method",
+              "name": "#dismiss",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onCommand",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBeforeToggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onToggle",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ open: boolean; reason: string }>"
+              },
+              "description": "The popover is about to open or close. Cancelable only when opening.",
+              "name": "und-open-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<undefined>"
+              },
+              "description": "The popover opened and its entry animation finished.",
+              "name": "und-after-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<undefined>"
+              },
+              "description": "The popover closed and its exit animation finished.",
+              "name": "und-after-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the popover is open. Mirrors the native popover state.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
+              },
+              "description": "Preferred side and alignment relative to the trigger. It flips when there\nis not enough room. `-start`/`-end` follow the text direction.",
+              "fieldName": "placement",
+              "attribute": "placement",
+              "default": "'bottom'"
+            },
+            {
+              "name": "offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the trigger and the popover, in pixels.",
+              "fieldName": "offset",
+              "attribute": "offset",
+              "default": "8"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of the trigger in the same tree. The trigger becomes a native popover\ninvoker (it toggles the popover and exposes `aria-expanded`). Without it,\nthe first `[popovertarget]` or `[commandfor]` pointing at the popover is used.",
+              "fieldName": "htmlFor",
+              "attribute": "for"
+            },
+            {
+              "name": "mode",
+              "type": {
+                "text": "'auto' | 'manual'"
+              },
+              "description": "`auto` (default): light dismiss (Escape, outside click) and one auto\npopover open at a time. `manual`: only explicit actions open and close it.",
+              "fieldName": "mode",
+              "attribute": "mode",
+              "default": "'auto'"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the popover (it is exposed as a non-modal dialog).",
+              "fieldName": "label",
+              "attribute": "label"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The popover is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-popover",
+          "customElement": true,
+          "summary": "A floating panel anchored to a trigger."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndPopover",
+          "declaration": {
+            "name": "UndPopover",
+            "module": "src/components/popover/popover.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/toast/toast.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A short, non-blocking notification shown in an `und-toaster`. Toasts are\nannounced through the shared live region (polite, or assertive for\n`priority=\"assertive\"`), pause while hovered or focused, and can be\ndismissed with Escape, the close button or a horizontal swipe.\n\nWCAG 2.2.1 / 2.2.6: a toast with an action (`slot=\"action\"`) does not\nauto-dismiss unless you set `duration`, and the toaster's hotkey (F8 by\ndefault) moves focus to the newest toast.",
+          "name": "UndToast",
+          "cssProperties": [
+            {
+              "description": "Preferred inline size.",
+              "name": "--und-toast-width"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-toast-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The toast layout.",
+              "name": "base"
+            },
+            {
+              "description": "The title.",
+              "name": "title"
+            },
+            {
+              "description": "The message.",
+              "name": "description"
+            },
+            {
+              "description": "Wraps the action slot.",
+              "name": "actions"
+            },
+            {
+              "description": "The close button.",
+              "name": "close-button"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The message.",
+              "name": ""
+            },
+            {
+              "description": "The title (overrides the `label` attribute).",
+              "name": "label"
+            },
+            {
+              "description": "An icon before the text.",
+              "name": "icon"
+            },
+            {
+              "description": "Action buttons.",
+              "name": "action"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-toast'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The title.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Color intent.",
+              "attribute": "tone",
+              "default": "'neutral'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Time in ms before the toast dismisses itself; `0` keeps it until closed.\nDefaults to 5000, or 0 when the toast has an action.",
+              "attribute": "duration"
+            },
+            {
+              "kind": "field",
+              "name": "priority",
+              "privacy": "public",
+              "type": {
+                "text": "'polite' | 'assertive'"
+              },
+              "description": "`assertive` interrupts the screen reader; reserve it for errors.",
+              "attribute": "priority",
+              "default": "'polite'"
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the close button (default). Set `dismissible=\"false\"` to hide it;\nEscape and swipe still work.",
+              "attribute": "dismissible",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the close button.",
+              "attribute": "close-label",
+              "default": "'Close'"
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#remaining",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#startedAt",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#running",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#closing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#drag",
+              "privacy": "private",
+              "type": {
+                "text": "{ id: number; x: number; dx: number; moved: boolean } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#suppressClick",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#hasAction",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "announcement",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text read out when the toast appears: title and message.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "effectiveDuration",
+              "type": {
+                "text": "number"
+              },
+              "description": "The auto-dismiss time actually used.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "pause",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Pauses the auto-dismiss timer (hover, focus, window blur)."
+            },
+            {
+              "kind": "method",
+              "name": "resume",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Resumes the auto-dismiss timer."
+            },
+            {
+              "kind": "method",
+              "name": "dismiss",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "reason",
+                  "default": "'programmatic'"
+                }
+              ],
+              "description": "Closes the toast with its exit animation, then removes it."
+            },
+            {
+              "kind": "method",
+              "name": "#clearTimer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerUp",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClickCapture",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onActionSlotChange",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ reason: string }>"
+              },
+              "description": "The toast is closing (`timeout`, `close-button`, `escape`, `swipe` or `programmatic`). It is removed after its exit animation.",
+              "name": "und-dismiss"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The title.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Color intent.",
+              "fieldName": "tone",
+              "attribute": "tone",
+              "default": "'neutral'"
+            },
+            {
+              "name": "duration",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Time in ms before the toast dismisses itself; `0` keeps it until closed.\nDefaults to 5000, or 0 when the toast has an action.",
+              "fieldName": "duration",
+              "attribute": "duration"
+            },
+            {
+              "name": "priority",
+              "type": {
+                "text": "'polite' | 'assertive'"
+              },
+              "description": "`assertive` interrupts the screen reader; reserve it for errors.",
+              "fieldName": "priority",
+              "attribute": "priority",
+              "default": "'polite'"
+            },
+            {
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the close button (default). Set `dismissible=\"false\"` to hide it;\nEscape and swipe still work.",
+              "fieldName": "dismissible",
+              "attribute": "dismissible",
+              "default": "true"
+            },
+            {
+              "name": "close-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the close button.",
+              "fieldName": "closeLabel",
+              "attribute": "close-label",
+              "default": "'Close'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-toast",
+          "customElement": true,
+          "summary": "A brief notification."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndToast",
+          "declaration": {
+            "name": "UndToast",
+            "module": "src/components/toast/toast.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/toast/toaster.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The region that stacks `und-toast` notifications. It is a labelled landmark\n(`role=\"region\"`, \"Notifications\" by default) in the top layer, so landmark\nnavigation finds it, and its hotkey (F8 by default) moves focus to the\nnewest toast; Escape or closing the last toast returns focus to where it\nwas. Hovering or focusing the region, or leaving the window, pauses every\ntoast's timer (WCAG 2.2.1).\n\nEach new toast is announced once through the shared, pre-rendered live\nregion, so announcements work across shadow roots.",
+          "name": "UndToaster",
+          "slots": [
+            {
+              "description": "`und-toast` elements (use `toast()` to add them from code).",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-toaster'"
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'"
+              },
+              "description": "Corner or edge of the viewport where toasts appear.",
+              "attribute": "placement",
+              "default": "'bottom-end'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the region.",
+              "attribute": "label",
+              "default": "'Notifications'"
+            },
+            {
+              "kind": "field",
+              "name": "hotkey",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key (with optional `Alt+`, `Ctrl+`, `Shift+`, `Meta+`) that moves focus to\nthe newest toast. Set it to an empty string to turn it off.",
+              "attribute": "hotkey",
+              "default": "'F8'"
+            },
+            {
+              "kind": "field",
+              "name": "#pauses",
+              "privacy": "private",
+              "default": "new Set<PauseReason>()"
+            },
+            {
+              "kind": "field",
+              "name": "#seen",
+              "privacy": "private",
+              "default": "new WeakSet<UndToast>()"
+            },
+            {
+              "kind": "field",
+              "name": "#returnFocus",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "toasts",
+              "type": {
+                "text": "UndToast[]"
+              },
+              "description": "The toasts currently shown, oldest first.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#setPaused",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "reason",
+                  "type": {
+                    "text": "PauseReason"
+                  }
+                },
+                {
+                  "name": "paused",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncVisibility",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onDismiss",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#restoreFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onDocumentKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerOver",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusIn",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onWindowBlur",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onWindowFocus",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "placement",
+              "type": {
+                "text": "'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'"
+              },
+              "description": "Corner or edge of the viewport where toasts appear.",
+              "fieldName": "placement",
+              "attribute": "placement",
+              "default": "'bottom-end'"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the region.",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Notifications'"
+            },
+            {
+              "name": "hotkey",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key (with optional `Alt+`, `Ctrl+`, `Shift+`, `Meta+`) that moves focus to\nthe newest toast. Set it to an empty string to turn it off.",
+              "fieldName": "hotkey",
+              "attribute": "hotkey",
+              "default": "'F8'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-toaster",
+          "customElement": true,
+          "summary": "The region that shows toast notifications."
+        },
+        {
+          "kind": "variable",
+          "name": "toast"
+        },
+        {
+          "kind": "function",
+          "name": "toast",
+          "return": {
+            "type": {
+              "text": "UndToast"
+            }
+          },
+          "parameters": [
+            {
+              "name": "input",
+              "type": {
+                "text": "string | ToastOptions"
+              }
+            },
+            {
+              "name": "toaster",
+              "optional": true,
+              "type": {
+                "text": "UndToaster"
+              }
+            }
+          ],
+          "description": "Shows a toast from code and returns the element. Uses the first\n`und-toaster` in the document (or `toaster`), creating one if needed. Text\nis set as text, never parsed as HTML."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndToaster",
+          "declaration": {
+            "name": "UndToaster",
+            "module": "src/components/toast/toaster.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toast",
+          "declaration": {
+            "name": "toast",
+            "module": "src/components/toast/toaster.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tooltip/tooltip.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A short text hint for a trigger, shown on hover and on keyboard focus\n(WCAG 1.4.13: it can be dismissed with Escape without moving focus, the\npointer can move onto it, and it stays until the pointer leaves, focus moves\nor Escape is pressed).\n\nPut it next to its trigger and point `for` at the trigger's id. The tooltip\nis added to the trigger's accessible description (`aria-describedby`); it\nis never the trigger's name, so give the trigger its own label. Touch\nscreens cannot hover: never hide essential information in a tooltip, and do\nnot put interactive content in it (use `und-popover`).",
+          "name": "UndTooltip",
+          "cssProperties": [
+            {
+              "description": "Maximum inline size.",
+              "name": "--und-tooltip-max-width"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-tooltip-radius"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The tooltip text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-tooltip'"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tooltip is visible. Set it to show or hide the tooltip from code.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "htmlFor",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of the trigger element, in the same tree as the tooltip. Defaults to the\nprevious sibling element.",
+              "attribute": "for"
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
+              },
+              "description": "Preferred side; flips when there is not enough room.",
+              "attribute": "placement",
+              "default": "'top'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "offset",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the trigger and the tooltip, in pixels.",
+              "attribute": "offset",
+              "default": "6"
+            },
+            {
+              "kind": "field",
+              "name": "openDelay",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Hover delay before showing, in ms. Keyboard focus shows it immediately.",
+              "attribute": "open-delay",
+              "default": "500"
+            },
+            {
+              "kind": "field",
+              "name": "closeDelay",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before hiding after the pointer leaves, in ms, so the pointer can\nreach the tooltip.",
+              "attribute": "close-delay",
+              "default": "150"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the tooltip from showing.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "Element | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#unlinkDescription",
+              "privacy": "private",
+              "type": {
+                "text": "(() => void) | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#lastPointerType",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#positioner",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "default": "new DismissableLayerController(this, { onDismiss: () => this.#setOpen(false, 'escape'), dismissOnOutsidePointer: false, })"
+            },
+            {
+              "kind": "method",
+              "name": "#link",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#unlink",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#warnIfUnnamed",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "trigger",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ],
+              "description": "The tooltip describes; it must not be the trigger's only label."
+            },
+            {
+              "kind": "field",
+              "name": "#cancelTimer",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#schedule",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "open",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "delay",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#setOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "open",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerLeave",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#triggerListeners",
+              "privacy": "private",
+              "type": {
+                "text": "[string, EventListener][]"
+              },
+              "default": "[ [ 'pointerdown', (event) => { this.#lastPointerType = (event as PointerEvent).pointerType; // Pressing the trigger hides the hint. this.#setOpen(false, 'press'); }, ], [ 'pointerenter', (event) => { // Touch has no hover; a long press is the platform's own gesture. if ((event as PointerEvent).pointerType === 'touch') return; const skip = visible !== null || performance.now() - lastClosedAt < SKIP_DELAY_MS; this.#schedule(true, skip ? 0 : this.openDelay); }, ], ['pointerleave', () => this.#schedule(false, this.closeDelay)], [ 'focusin', () => { // Keyboard focus only: a tap also focuses, but must not pop a hint. if (this.#lastPointerType === 'touch') return; if (deepActiveElement()?.matches(':focus-visible')) this.#setOpen(true, 'focus'); }, ], [ 'focusout', () => { this.#lastPointerType = ''; this.#setOpen(false, 'blur'); }, ], ]"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ open: boolean; reason: string }>"
+              },
+              "description": "The tooltip was shown or hidden.",
+              "name": "und-open-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tooltip is visible. Set it to show or hide the tooltip from code.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of the trigger element, in the same tree as the tooltip. Defaults to the\nprevious sibling element.",
+              "fieldName": "htmlFor",
+              "attribute": "for"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
+              },
+              "description": "Preferred side; flips when there is not enough room.",
+              "fieldName": "placement",
+              "attribute": "placement",
+              "default": "'top'"
+            },
+            {
+              "name": "offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Gap between the trigger and the tooltip, in pixels.",
+              "fieldName": "offset",
+              "attribute": "offset",
+              "default": "6"
+            },
+            {
+              "name": "open-delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Hover delay before showing, in ms. Keyboard focus shows it immediately.",
+              "fieldName": "openDelay",
+              "attribute": "open-delay",
+              "default": "500"
+            },
+            {
+              "name": "close-delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay before hiding after the pointer leaves, in ms, so the pointer can\nreach the tooltip.",
+              "fieldName": "closeDelay",
+              "attribute": "close-delay",
+              "default": "150"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the tooltip from showing.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The tooltip is visible.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-tooltip",
+          "customElement": true,
+          "summary": "A text hint shown on hover and keyboard focus."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndTooltip",
+          "declaration": {
+            "name": "UndTooltip",
+            "module": "src/components/tooltip/tooltip.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/visually-hidden/visually-hidden.ts",
       "declarations": [
         {
