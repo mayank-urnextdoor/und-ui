@@ -4,6 +4,9 @@
 // shared runtime (Lit + UndElement + controllers + utils), which is counted
 // in the "core runtime" entry. Lazy fallbacks (Floating UI, the invokers
 // polyfill) load only in browsers that need them and are not counted.
+// Light-DOM form controls (ADR 0002) also carry their adopted CSS (the same
+// text as @und-ui/css, about 1-2 kB gzip each), so their budgets sit above
+// the 4 kB JS-only target.
 
 const lazy = ['@floating-ui/dom', 'invokers-polyfill', 'invokers-polyfill/fn'];
 
@@ -146,7 +149,7 @@ export default [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4 kB',
+    limit: '4.5 kB',
   },
   {
     name: 'und-text-field (excl. runtime)',
@@ -155,7 +158,7 @@ export default [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4 kB',
+    limit: '4.75 kB',
   },
   {
     name: 'und-textarea (excl. runtime)',
@@ -164,7 +167,7 @@ export default [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4 kB',
+    limit: '4.5 kB',
   },
   {
     name: 'und-checkbox (excl. runtime)',
@@ -173,7 +176,7 @@ export default [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4 kB',
+    limit: '4.75 kB',
   },
   {
     name: 'und-radio-group + und-radio (excl. runtime)',
@@ -182,7 +185,7 @@ export default [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4 kB',
+    limit: '5.5 kB',
   },
   {
     name: 'und-switch (excl. runtime)',
@@ -191,7 +194,7 @@ export default [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4 kB',
+    limit: '4.75 kB',
   },
   {
     name: 'und-slider (excl. runtime)',
@@ -200,7 +203,7 @@ export default [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4 kB',
+    limit: '5.75 kB',
   },
   {
     name: 'all elements incl. runtime (CDN bundle)',
@@ -208,7 +211,8 @@ export default [
     import: '*',
     ignore: lazy,
     gzip: true,
-    // Grows with every component; Phase B (button family + 9 primitives) lands at ~17.7 kB.
-    limit: '19 kB',
+    // Grows with every component; Phase B (button family + 9 primitives) lands at ~17.7 kB,
+    // Phase C (7 form controls with their light-DOM CSS) at ~28.3 kB.
+    limit: '29 kB',
   },
 ];
