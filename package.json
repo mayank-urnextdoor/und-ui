@@ -1,0 +1,52 @@
+{
+  "name": "und-ui-monorepo",
+  "private": true,
+  "type": "module",
+  "description": "UND UI: an open-source, all-platform UI library. Monorepo root.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayank-urnextdoor/und-ui.git"
+  },
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "pnpm lint:js && pnpm lint:css && pnpm specs:check",
+    "lint:js": "eslint . --max-warnings=0",
+    "lint:css": "stylelint \"packages/**/*.css\" --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "turbo run test",
+    "test:chromium": "turbo run test -- --project=chromium",
+    "size": "turbo run size",
+    "codegen": "node tools/codegen/wrappers.mjs",
+    "cem:check": "node tools/check-cem-drift.mjs",
+    "specs:check": "node tools/validate-specs.mjs",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm cem:check && pnpm test && pnpm size",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@eslint/js": "^10.0.1",
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@types/node": "^22.20.7",
+    "ajv": "^8.20.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-lit": "^2.3.1",
+    "eslint-plugin-wc": "^3.1.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "size-limit": "^14.3.0",
+    "stylelint": "^18.1.0",
+    "stylelint-config-standard": "^41.1.0",
+    "turbo": "^2.11.13",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "yaml": "^2.9.1"
+  }
+}

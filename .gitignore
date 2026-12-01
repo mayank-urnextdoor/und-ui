@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+*.tsbuildinfo
+.vitest-attachments/
+__screenshots__/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/*
+!.vscode/extensions.json
+# native toolchains (placeholders today)
+native/flutter/.dart_tool/
+native/flutter/build/
+native/swift/.build/
+native/compose/.gradle/
+native/compose/build/

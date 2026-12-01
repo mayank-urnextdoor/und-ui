@@ -1,0 +1,78 @@
+name: New component proposal
+description: Propose a new component. This acts as an RFC until an rfcs/ folder exists.
+labels: [rfc, new-component]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Component name
+      placeholder: und-segmented-control
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Which user problems does it solve? Why can't existing components or native HTML do it?
+    validations:
+      required: true
+  - type: textarea
+    id: prior-art
+    attributes:
+      label: Prior art
+      description: WAI-ARIA APG pattern, Open UI research, and other libraries (Base UI, React Aria, Web Awesome, Carbon).
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: API sketch
+      description: Attributes and properties, events, slots, CSS parts, CSS custom properties, custom states, form association.
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: anatomy
+    attributes:
+      label: Anatomy
+      description: Parts, and which live in light DOM versus shadow DOM.
+    validations:
+      required: true
+  - type: textarea
+    id: a11y
+    attributes:
+      label: Accessibility plan
+      description: Roles, accessible name and description, states, focus management, screen reader expectations.
+    validations:
+      required: true
+  - type: textarea
+    id: keyboard
+    attributes:
+      label: Keyboard table
+      value: |
+        | Key | Action |
+        |---|---|
+        |  |  |
+    validations:
+      required: true
+  - type: textarea
+    id: i18n
+    attributes:
+      label: Internationalisation
+      description: RTL, Indic scripts, built-in strings, IME, number and date formatting.
+  - type: textarea
+    id: native
+    attributes:
+      label: Native mapping
+      description: SwiftUI, Jetpack Compose, Flutter and React Native equivalents, or "web only".
+  - type: textarea
+    id: tests
+    attributes:
+      label: Test plan
+      description: Interaction tests, axe, accessibility snapshots, visual regression, SSR.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and unresolved questions

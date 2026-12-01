@@ -1,0 +1,9 @@
+node_modules
+dist
+.turbo
+coverage
+pnpm-lock.yaml
+packages/core/custom-elements.json
+packages/*/src/generated
+CHANGELOG.md
+.changeset/*.md

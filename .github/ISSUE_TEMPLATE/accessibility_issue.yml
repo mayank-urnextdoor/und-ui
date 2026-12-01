@@ -1,0 +1,73 @@
+name: Accessibility issue
+description: A component is hard or impossible to use with assistive technology, keyboard, zoom or high contrast.
+labels: [accessibility, triage]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      placeholder: und-button
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Package and version
+      placeholder: "@und-ui/core 0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: at
+    attributes:
+      label: Assistive technology and version
+      placeholder: NVDA 2026.3, VoiceOver (macOS 26), TalkBack 16, keyboard only, none
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 152
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows 11, iOS 26, Android 16
+    validations:
+      required: true
+  - type: input
+    id: wcag
+    attributes:
+      label: WCAG success criterion (if known)
+      placeholder: 2.4.7 Focus Visible
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a reproduction link if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected announcement or behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual announcement or behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: environment
+    attributes:
+      label: Environment settings in use
+      options:
+        - label: Windows forced colors / contrast theme
+        - label: Browser zoom 200% or more
+        - label: Larger text size (OS or browser)
+        - label: Reduced motion
+        - label: Right-to-left language

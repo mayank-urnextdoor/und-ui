@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [
+    [
+      "@und-ui/tokens",
+      "@und-ui/core",
+      "@und-ui/css",
+      "@und-ui/tailwind",
+      "@und-ui/react",
+      "@und-ui/vue",
+      "@und-ui/angular",
+      "@und-ui/svelte",
+      "@und-ui/solid"
+    ]
+  ],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": ["@und-ui/test-utils", "@und-ui/docs"]
+}

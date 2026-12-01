@@ -1,0 +1,4 @@
+# Hard floor: Baseline "widely available" (+ downstream Chromium browsers such as
+# Samsung Internet). Anything newer is a progressive enhancement behind
+# @supports or feature detection. Internet Explorer is not supported.
+baseline widely available with downstream

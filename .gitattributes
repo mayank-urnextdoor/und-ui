@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+# Generated files: collapse in diffs, still reviewed via the CEM drift check.
+packages/core/custom-elements.json linguist-generated=true
+packages/*/src/generated/** linguist-generated=true
