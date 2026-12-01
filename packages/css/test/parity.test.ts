@@ -6,11 +6,13 @@ import { cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-ut
 import { html } from 'lit';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import '@und-ui/core/button.js';
+import '@und-ui/core/icon-button.js';
 import type { UndButton } from '@und-ui/core';
 import buttonCss from '../src/components/button.css?raw';
 import visuallyHiddenCss from '../src/components/visually-hidden.css?raw';
 import undefinedCss from '../src/undefined.css?raw';
 import componentStyles from '../../core/src/components/button/button.styles.ts?raw';
+import iconButtonSource from '../../core/src/components/icon-button/icon-button.ts?raw';
 
 const sheet = new CSSStyleSheet();
 
@@ -47,7 +49,11 @@ const COMPARED = [
 
 describe('@und-ui/css .und-button', () => {
   it('reads exactly the same --und-* custom properties as the component', () => {
-    expect(publicProperties(buttonCss)).toEqual(publicProperties(componentStyles));
+    // button.css also carries the icon-only modifier (twin of <und-icon-button>).
+    expect(publicProperties(buttonCss)).toEqual(
+      publicProperties(`${componentStyles}
+${iconButtonSource}`),
+    );
   });
 
   const cases: { variant: string; tone: string; size: string }[] = [];
@@ -84,6 +90,72 @@ describe('@und-ui/css .und-button', () => {
       }
     },
   );
+
+  const stateCases = [
+    {
+      name: 'toggle pressed',
+      component: html`<und-button toggle pressed variant="outline">Label</und-button>`,
+      plain: html`<button type="button" class="und-button und-button--outline" aria-pressed="true">
+        Label
+      </button>`,
+    },
+    {
+      name: 'disabled-focusable',
+      component: html`<und-button disabled-focusable variant="soft">Label</und-button>`,
+      plain: html`<button type="button" class="und-button und-button--soft" aria-disabled="true">
+        Label
+      </button>`,
+    },
+    {
+      name: 'disabled',
+      component: html`<und-button disabled tone="danger">Label</und-button>`,
+      plain: html`<button type="button" class="und-button und-button--danger" disabled>
+        Label
+      </button>`,
+    },
+    {
+      name: 'link mode',
+      component: html`<und-button href="#target" variant="outline">Label</und-button>`,
+      plain: html`<a class="und-button und-button--outline" href="#target">Label</a>`,
+    },
+    {
+      name: 'icon button',
+      component: html`<und-icon-button label="Close">x</und-icon-button>`,
+      plain: html`<button
+        type="button"
+        class="und-button und-button--ghost und-button--neutral und-button--icon"
+        aria-label="Close"
+      >
+        x
+      </button>`,
+    },
+    {
+      name: 'small icon button',
+      component: html`<und-icon-button size="sm" variant="solid" label="Close">x</und-icon-button>`,
+      plain: html`<button
+        type="button"
+        class="und-button und-button--neutral und-button--icon und-button--sm"
+        aria-label="Close"
+      >
+        x
+      </button>`,
+    },
+  ];
+
+  it.each(stateCases)('matches the component state: $name', async ({ component, plain }) => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div style="font: 16px/1.5 system-ui, sans-serif">${component}${plain}</div>`,
+    );
+    const host = wrapper.firstElementChild as UndButton;
+    const inner = host.shadowRoot!.querySelector<HTMLElement>('#control')!;
+    const twin = wrapper.lastElementChild as HTMLElement;
+    const a = getComputedStyle(inner);
+    const b = getComputedStyle(twin);
+    for (const property of [...COMPARED, 'box-shadow', 'cursor', 'inline-size'] as const) {
+      if (property === 'inline-size' && !twin.className.includes('--icon')) continue;
+      expect.soft(b.getPropertyValue(property), property).toBe(a.getPropertyValue(property));
+    }
+  });
 
   it('styles elements before upgrade (:not(:defined))', () => {
     // <und-visually-hidden> is not registered in this test file, so it stays undefined.

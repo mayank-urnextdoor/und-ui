@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: divider
+name: Divider
+tag: und-divider
+specVersion: 0.1.0
+summary: Separates content, optionally with a label.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [line, label]
+
+props:
+  orientation:
+    type: enum
+    values: [horizontal, vertical]
+    default: horizontal
+    attribute: orientation
+    description: Direction of the line (exposed as aria-orientation when vertical).
+  decorative:
+    type: boolean
+    default: false
+    attribute: decorative
+    description: Purely visual; hides the divider from assistive technology.
+
+slots:
+  default: Optional label shown in the middle ("or"); it becomes the separator's name.
+
+states: [enabled]
+
+tokens:
+  line.color: border.subtle
+  line.thickness: border-width.thin
+  spacing: space.4
+  label.color: fg.muted
+
+a11y:
+  role: separator (none when decorative)
+  name: The slotted label text, if any.
+  keyboard: []
+  notes:
+    - Not focusable; a static separator is structure, not a control.
+    - Forced colors draw the line in CanvasText.
+
+platforms:
+  web:
+    element: und-divider
+    cssClass: .und-divider
+    notes: The CSS twin works on <hr> or a role=separator element, with .und-divider__label.
+  flutter:
+    mapping: A line with Semantics; ExcludeSemantics when decorative.
+  swiftui:
+    mapping: Divider() with accessibilityHidden when decorative.
+  compose:
+    mapping: HorizontalDivider / VerticalDivider with UND tokens.
+  react-native:
+    mapping: A hairline View with accessibilityElementsHidden when decorative.

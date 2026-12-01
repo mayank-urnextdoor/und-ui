@@ -4,20 +4,704 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/components/avatar/avatar-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A row of overlapping avatars (`role=\"group\"`, named by `label`). With\n`max`, avatars beyond it are hidden and a \"+N\" counter stands in for them;\nits spoken text comes from `more-label` (`{count}` is replaced, localize it).",
+          "name": "UndAvatarGroup",
+          "cssProperties": [
+            {
+              "description": "How far each avatar overlaps the previous one.",
+              "name": "--und-avatar-group-overlap"
+            },
+            {
+              "description": "Ring color around each avatar.",
+              "name": "--und-avatar-ring"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The group wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The \"+N\" counter.",
+              "name": "overflow"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`und-avatar` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-avatar-group'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the group, such as \"Project members\".",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Maximum number of avatars shown before the \"+N\" counter.",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
+              },
+              "description": "Size of the \"+N\" counter; match it to the avatars.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "moreLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Spoken text of the counter; `{count}` is replaced by the hidden count.",
+              "attribute": "more-label",
+              "default": "'{count} more'"
+            },
+            {
+              "kind": "field",
+              "name": "#hiddenCount",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#hiddenByGroup",
+              "privacy": "private",
+              "default": "new Set<Element>()",
+              "description": "Avatars this group hid, so it never un-hides an author-hidden one."
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#applyMax",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Hides avatars beyond `max`; returns true when the hidden count changed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the group, such as \"Project members\".",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Maximum number of avatars shown before the \"+N\" counter.",
+              "fieldName": "max",
+              "attribute": "max"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
+              },
+              "description": "Size of the \"+N\" counter; match it to the avatars.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "more-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Spoken text of the counter; `{count}` is replaced by the hidden count.",
+              "fieldName": "moreLabel",
+              "attribute": "more-label",
+              "default": "'{count} more'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-avatar-group",
+          "customElement": true,
+          "summary": "Overlapping avatars with an overflow counter."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndAvatarGroup",
+          "declaration": {
+            "name": "UndAvatarGroup",
+            "module": "src/components/avatar/avatar-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/avatar/avatar.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "initialsOf",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "locale",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Initials for a name: the first grapheme of the first and last words, so\nDevanagari conjuncts (\"कु\"), combining marks and emoji stay whole."
+        },
+        {
+          "kind": "class",
+          "description": "A picture or initials that represent a person or entity. The image loads\nlazily; when it is missing or fails, initials from `name` (grapheme-safe,\nthrough `Intl.Segmenter`) are shown, then a generic icon.\n\nThe avatar is an image named by `name` (plus the status, if any). Next to a\nvisible name, set `decorative` so the name is not read twice.",
+          "name": "UndAvatar",
+          "cssProperties": [
+            {
+              "description": "Diameter (overrides `size`).",
+              "name": "--und-avatar-size"
+            },
+            {
+              "description": "Fallback background.",
+              "name": "--und-avatar-bg"
+            },
+            {
+              "description": "Fallback text color.",
+              "name": "--und-avatar-fg"
+            },
+            {
+              "description": "Ring color (used in groups).",
+              "name": "--und-avatar-ring"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The avatar box (`role=\"img\"`).",
+              "name": "base"
+            },
+            {
+              "description": "The `<img>`.",
+              "name": "image"
+            },
+            {
+              "description": "The initials fallback.",
+              "name": "initials"
+            },
+            {
+              "description": "The generic person icon fallback.",
+              "name": "icon"
+            },
+            {
+              "description": "The status indicator.",
+              "name": "status"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-avatar'"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image URL. Loaded lazily; on error the initials are shown.",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name of the person or entity: the accessible name and the source of the\ninitials.",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
+              },
+              "description": "Size of the avatar.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "privacy": "public",
+              "type": {
+                "text": "'circle' | 'square'"
+              },
+              "description": "Corner style.",
+              "attribute": "shape",
+              "default": "'circle'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'online' | 'away' | 'busy' | 'offline' | undefined"
+              },
+              "description": "Presence indicator. It is part of the accessible name, not color only.",
+              "attribute": "status",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "statusLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Spoken text for `status` (defaults to the status value). Localize it.",
+              "attribute": "status-label"
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the avatar from assistive technology (it sits next to a visible name).",
+              "attribute": "decorative",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "'lazy' | 'eager'"
+              },
+              "description": "Image loading strategy.",
+              "attribute": "loading",
+              "default": "'lazy'"
+            },
+            {
+              "kind": "field",
+              "name": "referrerPolicy",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Referrer policy for the image request.",
+              "attribute": "referrerpolicy"
+            },
+            {
+              "kind": "field",
+              "name": "#failed",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#onError",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#accessibleName",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "description": "The accessible name: the name plus the spoken status.",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image URL. Loaded lazily; on error the initials are shown.",
+              "fieldName": "src",
+              "attribute": "src"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name of the person or entity: the accessible name and the source of the\ninitials.",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
+              },
+              "description": "Size of the avatar.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'circle' | 'square'"
+              },
+              "description": "Corner style.",
+              "fieldName": "shape",
+              "attribute": "shape",
+              "default": "'circle'"
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'online' | 'away' | 'busy' | 'offline' | undefined"
+              },
+              "description": "Presence indicator. It is part of the accessible name, not color only.",
+              "fieldName": "status",
+              "attribute": "status"
+            },
+            {
+              "name": "status-label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Spoken text for `status` (defaults to the status value). Localize it.",
+              "fieldName": "statusLabel",
+              "attribute": "status-label"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the avatar from assistive technology (it sits next to a visible name).",
+              "fieldName": "decorative",
+              "attribute": "decorative",
+              "default": "false"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "'lazy' | 'eager'"
+              },
+              "description": "Image loading strategy.",
+              "fieldName": "loading",
+              "attribute": "loading",
+              "default": "'lazy'"
+            },
+            {
+              "name": "referrerpolicy",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Referrer policy for the image request.",
+              "fieldName": "referrerPolicy",
+              "attribute": "referrerpolicy"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-avatar",
+          "customElement": true,
+          "summary": "Picture, initials or icon for a person."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "initialsOf",
+          "declaration": {
+            "name": "initialsOf",
+            "module": "src/components/avatar/avatar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndAvatar",
+          "declaration": {
+            "name": "UndAvatar",
+            "module": "src/components/avatar/avatar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A short, static status or count label. Not interactive (use a button or a\nfuture tag/chip for removable items). The text is the content, so a count\non an icon needs its meaning in the parent's accessible name\n(\"3 unread notifications\"), not in the badge alone.",
+          "name": "UndBadge",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--und-badge-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--und-badge-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--und-badge-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-badge-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The badge box.",
+              "name": "base"
+            },
+            {
+              "description": "The status dot (with `dot`).",
+              "name": "dot"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Badge text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-badge'"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'neutral' | 'primary' | 'info' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Color intent.",
+              "attribute": "tone",
+              "default": "'neutral'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'solid' | 'soft' | 'outline'"
+              },
+              "description": "Visual style.",
+              "attribute": "variant",
+              "default": "'soft'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the badge.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dot",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a status dot before the text (decorative; the text carries the meaning).",
+              "attribute": "dot",
+              "default": "false",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'primary' | 'info' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Color intent.",
+              "fieldName": "tone",
+              "attribute": "tone",
+              "default": "'neutral'"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'solid' | 'soft' | 'outline'"
+              },
+              "description": "Visual style.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'soft'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the badge.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "dot",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a status dot before the text (decorative; the text carries the meaning).",
+              "fieldName": "dot",
+              "attribute": "dot",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-badge",
+          "customElement": true,
+          "summary": "Static status, count or category label."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndBadge",
+          "declaration": {
+            "name": "UndBadge",
+            "module": "src/components/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/button/button.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A button with native `<button>` semantics. The real `<button>` lives in the\nshadow root (focus is delegated to it); the host is form-associated, so\n`type=\"submit\"` and `type=\"reset\"` act on the owning form through\n`ElementInternals`.",
+          "description": "A button with native `<button>` semantics. The real `<button>` lives in the\nshadow root (focus is delegated to it); the host is form-associated, so\n`type=\"submit\"` and `type=\"reset\"` act on the owning form through\n`ElementInternals`. With `href` it renders a native `<a>` instead and has\nlink semantics.",
           "name": "UndButton",
           "cssProperties": [
             {
-              "description": "Main color of the button tone.",
+              "description": "Fill color of the tone (solid variant, pressed toggles).",
               "name": "--und-button-tone"
             },
             {
-              "description": "Text color on the tone color (solid variant).",
+              "description": "Fill color on hover.",
+              "name": "--und-button-tone-hover"
+            },
+            {
+              "description": "Text color on the fill.",
               "name": "--und-button-on-tone"
+            },
+            {
+              "description": "Text color of the soft, outline, ghost and link variants.",
+              "name": "--und-button-tone-text"
+            },
+            {
+              "description": "Background of the soft variant and hover of outline/ghost.",
+              "name": "--und-button-tone-subtle"
+            },
+            {
+              "description": "Hover background of the soft variant.",
+              "name": "--und-button-tone-subtle-hover"
+            },
+            {
+              "description": "Border color of the outline variant.",
+              "name": "--und-button-tone-border"
             },
             {
               "description": "Minimum block size (md).",
@@ -42,23 +726,11 @@
             {
               "description": "Font weight.",
               "name": "--und-button-font-weight"
-            },
-            {
-              "description": "Focus ring color.",
-              "name": "--und-focus-ring-color"
-            },
-            {
-              "description": "Focus ring width.",
-              "name": "--und-focus-ring-width"
-            },
-            {
-              "description": "Focus ring offset.",
-              "name": "--und-focus-ring-offset"
             }
           ],
           "cssParts": [
             {
-              "description": "The native `<button>` element.",
+              "description": "The native `<button>` (or `<a>` in link mode).",
               "name": "base"
             },
             {
@@ -160,7 +832,7 @@
               "type": {
                 "text": "'button' | 'submit' | 'reset'"
               },
-              "description": "Behaviour inside a form, as on a native button.",
+              "description": "Behaviour inside a form, as on a native button. Ignored in link mode.",
               "attribute": "type",
               "default": "'button'",
               "reflects": true
@@ -172,8 +844,20 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Disables the button. It is removed from the tab order, as natively. For a\nfocusable \"disabled with explanation\" button, use `loading` or wait for\nthe planned `disabled-focusable` option.",
+              "description": "Disables the button. It is removed from the tab order, as natively.",
               "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabledFocusable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
+              "attribute": "disabled-focusable",
               "default": "false",
               "reflects": true
             },
@@ -206,7 +890,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner button). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
               "attribute": "label"
             },
             {
@@ -245,6 +929,90 @@
             },
             {
               "kind": "field",
+              "name": "toggle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
+              "attribute": "toggle",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pressed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Pressed state of a toggle button. Setting it also exposes `aria-pressed`.",
+              "attribute": "pressed",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Renders a native link (`<a href>`) styled as a button. `javascript:`,\n`data:` and `vbscript:` URLs are rejected.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target (link mode). `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship (link mode).",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "download",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Downloads the linked resource, optionally under this file name (link mode).",
+              "attribute": "download"
+            },
+            {
+              "kind": "field",
+              "name": "command",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
+              "attribute": "command"
+            },
+            {
+              "kind": "field",
+              "name": "commandFor",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
+              "attribute": "commandfor"
+            },
+            {
+              "kind": "field",
               "name": "#formDisabled",
               "privacy": "private",
               "type": {
@@ -272,19 +1040,67 @@
               "description": "Activates the button as a user click would (respects disabled and loading)."
             },
             {
+              "kind": "field",
+              "name": "#isToggle",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#disabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#blocked",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
               "kind": "method",
               "name": "#control",
               "privacy": "private",
               "return": {
                 "type": {
-                  "text": "HTMLButtonElement | null"
+                  "text": "HTMLElement | null"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "#linkCommandTarget",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the lazily loaded polyfill)."
             },
             {
               "kind": "field",
               "name": "#handleClick",
               "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#flip",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
@@ -295,6 +1111,35 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "#content",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#renderLink",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ pressed: boolean }>"
+              },
+              "description": "A toggle button is about to change its pressed state. Cancelable: `preventDefault()` keeps the current state (controlled mode).",
+              "name": "und-pressed-change"
             }
           ],
           "attributes": [
@@ -333,7 +1178,7 @@
               "type": {
                 "text": "'button' | 'submit' | 'reset'"
               },
-              "description": "Behaviour inside a form, as on a native button.",
+              "description": "Behaviour inside a form, as on a native button. Ignored in link mode.",
               "fieldName": "type",
               "attribute": "type",
               "default": "'button'"
@@ -343,9 +1188,19 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Disables the button. It is removed from the tab order, as natively. For a\nfocusable \"disabled with explanation\" button, use `loading` or wait for\nthe planned `disabled-focusable` option.",
+              "description": "Disables the button. It is removed from the tab order, as natively.",
               "fieldName": "disabled",
               "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "disabled-focusable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
+              "fieldName": "disabledFocusable",
+              "attribute": "disabled-focusable",
               "default": "false"
             },
             {
@@ -372,7 +1227,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner button). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
               "fieldName": "label",
               "attribute": "label"
             },
@@ -403,6 +1258,80 @@
               "fieldName": "fullWidth",
               "attribute": "full-width",
               "default": "false"
+            },
+            {
+              "name": "toggle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
+              "fieldName": "toggle",
+              "attribute": "toggle",
+              "default": "false"
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Pressed state of a toggle button. Setting it also exposes `aria-pressed`.",
+              "fieldName": "pressed",
+              "attribute": "pressed",
+              "default": "false"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Renders a native link (`<a href>`) styled as a button. `javascript:`,\n`data:` and `vbscript:` URLs are rejected.",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target (link mode). `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "fieldName": "target",
+              "attribute": "target"
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship (link mode).",
+              "fieldName": "rel",
+              "attribute": "rel"
+            },
+            {
+              "name": "download",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Downloads the linked resource, optionally under this file name (link mode).",
+              "fieldName": "download",
+              "attribute": "download"
+            },
+            {
+              "name": "command",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
+              "fieldName": "command",
+              "attribute": "command"
+            },
+            {
+              "name": "commandfor",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
+              "fieldName": "commandFor",
+              "attribute": "commandfor"
             }
           ],
           "superclass": {
@@ -411,7 +1340,7 @@
           },
           "tagName": "und-button",
           "customElement": true,
-          "summary": "Triggers an action or submits a form."
+          "summary": "Triggers an action, submits a form, or navigates (with `href`)."
         }
       ],
       "exports": [
@@ -421,6 +1350,2097 @@
           "declaration": {
             "name": "UndButton",
             "module": "src/components/button/button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/card/card.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A surface that groups related content: media, a heading, body and actions.\nThe heading level is configurable (`heading-level`), never hardcoded.\n\nWith `href` the card becomes interactive through the block-link pattern:\nthe heading is the one real link, and its hit area stretches over the whole\ncard. Actions in the `footer` slot sit above that area and stay separately\nclickable. The card itself is never a button that contains other controls.",
+          "name": "UndCard",
+          "cssProperties": [
+            {
+              "description": "Inner padding.",
+              "name": "--und-card-padding"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-card-radius"
+            },
+            {
+              "description": "Background.",
+              "name": "--und-card-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The card surface.",
+              "name": "base"
+            },
+            {
+              "description": "The media wrapper.",
+              "name": "media"
+            },
+            {
+              "description": "The header wrapper.",
+              "name": "header"
+            },
+            {
+              "description": "The heading (`role=\"heading\"` with `aria-level`).",
+              "name": "heading"
+            },
+            {
+              "description": "The heading link (with `href`).",
+              "name": "link"
+            },
+            {
+              "description": "The body wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The footer wrapper.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Body content.",
+              "name": ""
+            },
+            {
+              "description": "Image or video at the top (decorative images need `alt=\"\"`).",
+              "name": "media"
+            },
+            {
+              "description": "Heading text.",
+              "name": "heading"
+            },
+            {
+              "description": "Actions and meta information.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-card'"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'elevated' | 'outlined' | 'filled'"
+              },
+              "description": "Surface style.",
+              "attribute": "variant",
+              "default": "'elevated'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "headingLevel",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Level of the heading (1 to 6), so the card fits the page outline.",
+              "attribute": "heading-level",
+              "default": "3"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Makes the card interactive: the heading becomes a link whose hit area\ncovers the card. `javascript:`, `data:` and `vbscript:` URLs are rejected.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target (with `href`). `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship (with `href`).",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "'media heading body footer'",
+              "description": "Slots with content; all are assumed filled until the client checks."
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private",
+              "description": "Records which slots have content, so empty sections collapse."
+            },
+            {
+              "kind": "method",
+              "name": "#has",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'elevated' | 'outlined' | 'filled'"
+              },
+              "description": "Surface style.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'elevated'"
+            },
+            {
+              "name": "heading-level",
+              "type": {
+                "text": "number"
+              },
+              "description": "Level of the heading (1 to 6), so the card fits the page outline.",
+              "fieldName": "headingLevel",
+              "attribute": "heading-level",
+              "default": "3"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Makes the card interactive: the heading becomes a link whose hit area\ncovers the card. `javascript:`, `data:` and `vbscript:` URLs are rejected.",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target (with `href`). `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "fieldName": "target",
+              "attribute": "target"
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship (with `href`).",
+              "fieldName": "rel",
+              "attribute": "rel"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-card",
+          "customElement": true,
+          "summary": "Groups related content and actions on a surface."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndCard",
+          "declaration": {
+            "name": "UndCard",
+            "module": "src/components/card/card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A thematic break between content. Semantic by default (`role=\"separator\"`\nwith an orientation); `decorative` hides it from assistive technology.\nSlotted text (\"or\") becomes the separator's accessible name.",
+          "name": "UndDivider",
+          "cssProperties": [
+            {
+              "description": "Line color.",
+              "name": "--und-divider-color"
+            },
+            {
+              "description": "Line thickness.",
+              "name": "--und-divider-thickness"
+            },
+            {
+              "description": "Space before and after the divider.",
+              "name": "--und-divider-spacing"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The separator element.",
+              "name": "base"
+            },
+            {
+              "description": "Each line segment.",
+              "name": "line"
+            },
+            {
+              "description": "The label wrapper.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Optional label shown in the middle of the line.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-divider'"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Direction of the line.",
+              "attribute": "orientation",
+              "default": "'horizontal'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Purely visual: hides the divider from assistive technology.",
+              "attribute": "decorative",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#label",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Direction of the line.",
+              "fieldName": "orientation",
+              "attribute": "orientation",
+              "default": "'horizontal'"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Purely visual: hides the divider from assistive technology.",
+              "fieldName": "decorative",
+              "attribute": "decorative",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-divider",
+          "customElement": true,
+          "summary": "Separates content, optionally with a label."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndDivider",
+          "declaration": {
+            "name": "UndDivider",
+            "module": "src/components/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/icon-button/icon-button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Square, icon-only button. Same API as `und-button` (variants, tones,\nsizes, toggle, link mode, commands), but `label` is required: it becomes\nthe accessible name, because an icon has no text to read.",
+          "name": "UndIconButton",
+          "cssProperties": [
+            {
+              "description": "Inline and block size (md).",
+              "name": "--und-icon-button-size"
+            },
+            {
+              "description": "Size of the slotted icon (md).",
+              "name": "--und-icon-button-icon-size"
+            },
+            {
+              "description": "Fill color of the tone (solid variant, pressed toggles).",
+              "name": "--und-button-tone",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Fill color on hover.",
+              "name": "--und-button-tone-hover",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Text color on the fill.",
+              "name": "--und-button-on-tone",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Text color of the soft, outline, ghost and link variants.",
+              "name": "--und-button-tone-text",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Background of the soft variant and hover of outline/ghost.",
+              "name": "--und-button-tone-subtle",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Hover background of the soft variant.",
+              "name": "--und-button-tone-subtle-hover",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Border color of the outline variant.",
+              "name": "--und-button-tone-border",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Minimum block size (md).",
+              "name": "--und-button-height",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Inline padding (md).",
+              "name": "--und-button-padding-inline",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-button-radius",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Gap between icon slots and label.",
+              "name": "--und-button-gap",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Font size (md).",
+              "name": "--und-button-font-size",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Font weight.",
+              "name": "--und-button-font-weight",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<button>` (or `<a>` in link mode).",
+              "name": "base",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "The loading indicator.",
+              "name": "spinner",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "description": "The icon (decorative; mark it `aria-hidden=\"true\"`).",
+              "name": "",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Content before the label, such as an icon.",
+              "name": "start",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Content after the label, such as an icon.",
+              "name": "end",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-icon-button'",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'solid' | 'soft' | 'outline' | 'ghost' | 'link'"
+              },
+              "description": "Visual style.",
+              "attribute": "variant",
+              "default": "'ghost'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'neutral' | 'primary' | 'danger' | 'success' | 'warning'"
+              },
+              "description": "Color intent.",
+              "attribute": "tone",
+              "default": "'neutral'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "referenceTarget",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'control'",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the button.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "description": "Behaviour inside a form, as on a native button. Ignored in link mode.",
+              "attribute": "type",
+              "default": "'button'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the button. It is removed from the tab order, as natively.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabledFocusable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
+              "attribute": "disabled-focusable",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
+              "attribute": "loading",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loadingLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text announced through a polite live region when `loading` turns on.",
+              "attribute": "loading-label",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data when this button submits the form.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value submitted with `name` when this button submits the form.",
+              "attribute": "value",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fullWidth",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stretches the button to the inline size of its container.",
+              "attribute": "full-width",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "toggle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
+              "attribute": "toggle",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pressed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Pressed state of a toggle button. Setting it also exposes `aria-pressed`.",
+              "attribute": "pressed",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Renders a native link (`<a href>`) styled as a button. `javascript:`,\n`data:` and `vbscript:` URLs are rejected.",
+              "attribute": "href",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target (link mode). `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "attribute": "target",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship (link mode).",
+              "attribute": "rel",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "download",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Downloads the linked resource, optionally under this file name (link mode).",
+              "attribute": "download",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "command",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
+              "attribute": "command",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "commandFor",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
+              "attribute": "commandfor",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form the button is associated with, if any.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Activates the button as a user click would (respects disabled and loading).",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#isToggle",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#disabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#blocked",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#control",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#linkCommandTarget",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the lazily loaded polyfill).",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#handleClick",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#flip",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#submit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#content",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#renderLink",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ pressed: boolean }>"
+              },
+              "description": "A toggle button is about to change its pressed state. Cancelable.",
+              "name": "und-pressed-change",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UndButton",
+            "module": "/src/components/button/button.js"
+          },
+          "tagName": "und-icon-button",
+          "customElement": true,
+          "summary": "An icon-only button with a required accessible label.",
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'solid' | 'soft' | 'outline' | 'ghost' | 'link'"
+              },
+              "description": "Visual style.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'solid'",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'primary' | 'danger' | 'success' | 'warning'"
+              },
+              "description": "Color intent.",
+              "fieldName": "tone",
+              "attribute": "tone",
+              "default": "'primary'",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the button.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "description": "Behaviour inside a form, as on a native button. Ignored in link mode.",
+              "fieldName": "type",
+              "attribute": "type",
+              "default": "'button'",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the button. It is removed from the tab order, as natively.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "disabled-focusable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
+              "fieldName": "disabledFocusable",
+              "attribute": "disabled-focusable",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
+              "fieldName": "loading",
+              "attribute": "loading",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "loading-label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text announced through a polite live region when `loading` turns on.",
+              "fieldName": "loadingLabel",
+              "attribute": "loading-label",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
+              "fieldName": "label",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data when this button submits the form.",
+              "fieldName": "name",
+              "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value submitted with `name` when this button submits the form.",
+              "fieldName": "value",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "full-width",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stretches the button to the inline size of its container.",
+              "fieldName": "fullWidth",
+              "attribute": "full-width",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "toggle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
+              "fieldName": "toggle",
+              "attribute": "toggle",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Pressed state of a toggle button. Setting it also exposes `aria-pressed`.",
+              "fieldName": "pressed",
+              "attribute": "pressed",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Renders a native link (`<a href>`) styled as a button. `javascript:`,\n`data:` and `vbscript:` URLs are rejected.",
+              "fieldName": "href",
+              "attribute": "href",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target (link mode). `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "fieldName": "target",
+              "attribute": "target",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship (link mode).",
+              "fieldName": "rel",
+              "attribute": "rel",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "download",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Downloads the linked resource, optionally under this file name (link mode).",
+              "fieldName": "download",
+              "attribute": "download",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "command",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
+              "fieldName": "command",
+              "attribute": "command",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "commandfor",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
+              "fieldName": "commandFor",
+              "attribute": "commandfor",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndIconButton",
+          "declaration": {
+            "name": "UndIconButton",
+            "module": "src/components/icon-button/icon-button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/link/link.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A native link (`<a href>`) with UND styling. Links that open a new tab get\n`rel=\"noopener noreferrer\"`, an external-link icon and a visually hidden\n\"(opens in new tab)\" note in their accessible name. Unsafe URLs\n(`javascript:`, `data:`, `vbscript:`) are rejected.\n\nFor server-rendered pages without JavaScript, use the `.und-link` class from\n`@und-ui/css` on a plain `<a>`.",
+          "name": "UndLink",
+          "cssProperties": [
+            {
+              "description": "Text color.",
+              "name": "--und-link-color"
+            },
+            {
+              "description": "Visited color (inline variant).",
+              "name": "--und-link-color-visited"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<a>` element.",
+              "name": "base"
+            },
+            {
+              "description": "The icon shown when the link opens a new tab.",
+              "name": "external-icon"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The link text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-link'"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "referenceTarget",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'control'"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Destination URL. `javascript:`, `data:` and `vbscript:` URLs are rejected.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Browsing context. `_blank` adds `rel=\"noopener noreferrer\"`, an icon and\na \"(opens in new tab)\" note for assistive technology.",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship tokens.",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "download",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Downloads the resource, optionally under this file name.",
+              "attribute": "download"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'inline' | 'standalone' | 'subtle'"
+              },
+              "description": "`inline` sits in running text and is always underlined; `standalone` is a\nlink on its own line (underline on hover); `subtle` takes the surrounding\ntext color.",
+              "attribute": "variant",
+              "default": "'inline'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "underline",
+              "privacy": "public",
+              "type": {
+                "text": "'always' | 'hover' | undefined"
+              },
+              "description": "Overrides the variant's underline. Inline links in body text should stay\nunderlined (WCAG 1.4.1).",
+              "attribute": "underline",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "newTabLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text appended for assistive technology when `target=\"_blank\"`. Localize it.",
+              "attribute": "new-tab-label",
+              "default": "'(opens in new tab)'"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Destination URL. `javascript:`, `data:` and `vbscript:` URLs are rejected.",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Browsing context. `_blank` adds `rel=\"noopener noreferrer\"`, an icon and\na \"(opens in new tab)\" note for assistive technology.",
+              "fieldName": "target",
+              "attribute": "target"
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship tokens.",
+              "fieldName": "rel",
+              "attribute": "rel"
+            },
+            {
+              "name": "download",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Downloads the resource, optionally under this file name.",
+              "fieldName": "download",
+              "attribute": "download"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'inline' | 'standalone' | 'subtle'"
+              },
+              "description": "`inline` sits in running text and is always underlined; `standalone` is a\nlink on its own line (underline on hover); `subtle` takes the surrounding\ntext color.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'inline'"
+            },
+            {
+              "name": "underline",
+              "type": {
+                "text": "'always' | 'hover' | undefined"
+              },
+              "description": "Overrides the variant's underline. Inline links in body text should stay\nunderlined (WCAG 1.4.1).",
+              "fieldName": "underline",
+              "attribute": "underline"
+            },
+            {
+              "name": "new-tab-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text appended for assistive technology when `target=\"_blank\"`. Localize it.",
+              "fieldName": "newTabLabel",
+              "attribute": "new-tab-label",
+              "default": "'(opens in new tab)'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-link",
+          "customElement": true,
+          "summary": "Navigates to another page or resource."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndLink",
+          "declaration": {
+            "name": "UndLink",
+            "module": "src/components/link/link.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/progress/progress.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows how far a task has progressed (`role=\"progressbar\"`). Without a\n`value` it is indeterminate: `aria-valuenow` is omitted and the indicator\nanimates. The value text is a locale-formatted percentage\n(`Intl.NumberFormat`), unless `value-text` overrides it.",
+          "name": "UndProgress",
+          "cssProperties": [
+            {
+              "description": "Indicator color.",
+              "name": "--und-progress-color"
+            },
+            {
+              "description": "Track color.",
+              "name": "--und-progress-track"
+            },
+            {
+              "description": "Bar height or ring stroke (md).",
+              "name": "--und-progress-thickness"
+            },
+            {
+              "description": "Ring diameter (circular, md).",
+              "name": "--und-progress-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The progressbar element (track).",
+              "name": "base"
+            },
+            {
+              "description": "The filled part.",
+              "name": "indicator"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-progress'"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Current value, from 0 to `max`. Leave it unset for an indeterminate\nindicator.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Value at completion.",
+              "attribute": "max",
+              "default": "100"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'linear' | 'circular'"
+              },
+              "description": "A horizontal bar or a ring.",
+              "attribute": "variant",
+              "default": "'linear'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'primary' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Color intent of the indicator.",
+              "attribute": "tone",
+              "default": "'primary'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Thickness (linear) or diameter (circular).",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name, such as \"Uploading photo\". Required.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "valueText",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Overrides the spoken value, such as \"3 of 10 files\".",
+              "attribute": "value-text"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#current",
+              "privacy": "private",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The value clamped to 0..max, or `undefined` when indeterminate.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#valueText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "current",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "max",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Current value, from 0 to `max`. Leave it unset for an indeterminate\nindicator.",
+              "fieldName": "value",
+              "attribute": "value"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Value at completion.",
+              "fieldName": "max",
+              "attribute": "max",
+              "default": "100"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'linear' | 'circular'"
+              },
+              "description": "A horizontal bar or a ring.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'linear'"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'primary' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Color intent of the indicator.",
+              "fieldName": "tone",
+              "attribute": "tone",
+              "default": "'primary'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Thickness (linear) or diameter (circular).",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name, such as \"Uploading photo\". Required.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "value-text",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Overrides the spoken value, such as \"3 of 10 files\".",
+              "fieldName": "valueText",
+              "attribute": "value-text"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-progress",
+          "customElement": true,
+          "summary": "Determinate or indeterminate progress, as a bar or a ring."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndProgress",
+          "declaration": {
+            "name": "UndProgress",
+            "module": "src/components/progress/progress.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/skeleton/skeleton.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A placeholder that reserves the space of content that is still loading, so\nnothing shifts when it arrives. Skeletons are hidden from assistive\ntechnology: put `aria-busy=\"true\"` and a visually hidden \"Loading...\" text\non the region that is loading. The shimmer stops under reduced motion.\n\nSize it like the final content: `text` takes the font's line height, and\n`circle` / `rect` take `--und-skeleton-width` and `--und-skeleton-height`.",
+          "name": "UndSkeleton",
+          "cssProperties": [
+            {
+              "description": "Inline size (rect, circle; text lines fill the width).",
+              "name": "--und-skeleton-width"
+            },
+            {
+              "description": "Block size (rect, circle).",
+              "name": "--und-skeleton-height"
+            },
+            {
+              "description": "Base fill.",
+              "name": "--und-skeleton-color"
+            },
+            {
+              "description": "Shimmer highlight.",
+              "name": "--und-skeleton-highlight"
+            },
+            {
+              "description": "Corner radius (rect, text).",
+              "name": "--und-skeleton-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "Each placeholder shape (one per text line).",
+              "name": "bone"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-skeleton'"
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "privacy": "public",
+              "type": {
+                "text": "'text' | 'circle' | 'rect'"
+              },
+              "description": "Placeholder shape.",
+              "attribute": "shape",
+              "default": "'text'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lines",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of text lines (`text` shape). The last of several lines is shorter.",
+              "attribute": "lines",
+              "default": "1",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "shape",
+              "type": {
+                "text": "'text' | 'circle' | 'rect'"
+              },
+              "description": "Placeholder shape.",
+              "fieldName": "shape",
+              "attribute": "shape",
+              "default": "'text'"
+            },
+            {
+              "name": "lines",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of text lines (`text` shape). The last of several lines is shorter.",
+              "fieldName": "lines",
+              "attribute": "lines",
+              "default": "1"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-skeleton",
+          "customElement": true,
+          "summary": "Placeholder shapes for loading content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndSkeleton",
+          "declaration": {
+            "name": "UndSkeleton",
+            "module": "src/components/skeleton/skeleton.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/spinner/spinner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An indeterminate loading indicator. It is a polite status (`role=\"status\"`)\nnamed by `label` (\"Loading\" by default; localize it). Inside something that\nalready announces its busy state, such as a loading button, set\n`decorative`. Under reduced motion it keeps turning, at half speed, because\nit carries state.",
+          "name": "UndSpinner",
+          "cssProperties": [
+            {
+              "description": "Diameter (md).",
+              "name": "--und-spinner-size"
+            },
+            {
+              "description": "Color of the moving arc.",
+              "name": "--und-spinner-color"
+            },
+            {
+              "description": "Color of the track.",
+              "name": "--und-spinner-track"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The spinning ring.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-spinner'"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the spinner.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. Localize it.",
+              "attribute": "label",
+              "default": "'Loading'"
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the spinner from assistive technology, for places that already\nexpose the busy state (a loading button, an `aria-busy` region).",
+              "attribute": "decorative",
+              "default": "false",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the spinner.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name. Localize it.",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Loading'"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the spinner from assistive technology, for places that already\nexpose the busy state (a loading button, an `aria-busy` region).",
+              "fieldName": "decorative",
+              "attribute": "decorative",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-spinner",
+          "customElement": true,
+          "summary": "Shows that something is loading."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndSpinner",
+          "declaration": {
+            "name": "UndSpinner",
+            "module": "src/components/spinner/spinner.ts"
           }
         }
       ]
