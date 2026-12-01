@@ -18213,6 +18213,12 @@
             },
             {
               "kind": "field",
+              "name": "#onPageFocusIn",
+              "privacy": "private",
+              "description": "Some engines do not scroll a focused element that is already inside the\nviewport, even when a toast covers it: scroll it clear (this honours the\nscroll padding set above)."
+            },
+            {
+              "kind": "field",
               "name": "#spaceObserver",
               "privacy": "private",
               "type": {

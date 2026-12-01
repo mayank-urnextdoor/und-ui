@@ -76,19 +76,15 @@ describe('anchored overlays fit the viewport at 400% zoom', () => {
     trigger.scrollIntoView({ block: 'end' });
     await userEvent.click(trigger);
     await vi.waitFor(() => expect(el.matches(':popover-open')).toBe(true));
-    await new Promise((r) => setTimeout(r, 200));
-    const r = el.getBoundingClientRect();
-    console.log(
-      'DBG',
-      JSON.stringify(r),
-      el.getAttribute('style'),
-      trigger.getBoundingClientRect().top,
-      innerHeight,
-      el.scrollHeight,
+    await vi.waitFor(
+      () => {
+        const r = el.getBoundingClientRect();
+        expect(r.top).toBeGreaterThanOrEqual(-0.5);
+        expect(r.bottom).toBeLessThanOrEqual(window.innerHeight + 0.5);
+        expect(r.height).toBeGreaterThan(60);
+      },
+      { timeout: 10_000 },
     );
-    expect(r.top).toBeGreaterThanOrEqual(-0.5);
-    expect(r.bottom).toBeLessThanOrEqual(window.innerHeight + 0.5);
-    expect(r.height).toBeGreaterThan(60);
   });
 
   it('keeps a menu visible inside a 320x120 viewport', async () => {
