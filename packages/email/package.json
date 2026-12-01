@@ -28,7 +28,10 @@
       "types": "./src/index.d.ts",
       "default": "./src/index.js"
     },
-    "./tokens": "./dist/tokens.js",
+    "./tokens": {
+      "types": "./src/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
     "./*.css": "./dist/*.css",
     "./package.json": "./package.json"
   },
