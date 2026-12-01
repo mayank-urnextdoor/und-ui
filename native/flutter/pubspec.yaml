@@ -1,0 +1,21 @@
+name: und_ui
+description: >-
+  UND UI for Flutter: accessible, themeable widgets built only on
+  flutter/widgets.dart (no Material or Cupertino), driven by the UND UI design
+  tokens with six themes, light and dark.
+version: 0.1.0-dev.1
+repository: https://github.com/mayank-urnextdoor/und-ui/tree/main/native/flutter
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
