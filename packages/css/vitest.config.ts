@@ -7,6 +7,8 @@ export default defineConfig({
     include: ['test/**/*.test.ts'],
     setupFiles: ['@und-ui/test-utils/setup'],
     browser: {
+      // Firefox can take more than the default 60 s to attach on a busy machine.
+      connectTimeout: 300_000,
       enabled: true,
       headless: true,
       provider: playwright(),
