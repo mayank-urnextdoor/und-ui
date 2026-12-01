@@ -1,0 +1,166 @@
+import { css } from 'lit';
+
+/**
+ * Shadow styles for `und-tabs`, `und-tab` and `und-tab-panel`. `@und-ui/css`
+ * (`.und-tabs`) reads the same custom properties; a parity test keeps the two
+ * lists in sync and compares computed styles.
+ */
+export const tabsStyles = css`
+  @layer und.components {
+    :host {
+      display: flex;
+      flex-direction: column;
+    }
+
+    :host([orientation='vertical']) {
+      flex-direction: row;
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+
+    .tablist {
+      display: flex;
+      flex: none;
+      gap: var(--und-tabs-gap, 0.25rem);
+      border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
+    }
+
+    :host([orientation='vertical']) .tablist {
+      flex-direction: column;
+      border-block-end: 0;
+      border-inline-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
+    }
+
+    .panels {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+    }
+
+    :host([orientation='vertical']) .panels {
+      padding-inline-start: var(--und-tabs-panel-padding, 1rem);
+    }
+
+    :host([orientation='vertical']) ::slotted(und-tab) {
+      justify-content: flex-start;
+      margin-block-end: 0;
+      margin-inline-end: calc(-1 * var(--und-border-width, 1px));
+      border-block-end-width: 0;
+      border-inline-end: var(--und-tabs-indicator-width, 2px) solid var(--_indicator);
+    }
+  }
+`;
+
+export const tabStyles = css`
+  @layer und.components {
+    :host {
+      --_indicator: transparent;
+
+      box-sizing: border-box;
+      display: inline-flex;
+      flex: none;
+      gap: 0.5em;
+      align-items: center;
+      justify-content: center;
+      min-block-size: var(--und-tabs-tab-height, 2.5rem);
+      min-inline-size: var(--und-target-min, 24px);
+      margin-block-end: calc(-1 * var(--und-border-width, 1px));
+      padding-block: 0;
+      padding-inline: var(--und-tabs-tab-padding-inline, 1rem);
+      border-block-end: var(--und-tabs-indicator-width, 2px) solid var(--_indicator);
+      color: var(--und-fg-muted, #5b616e);
+      font-weight: var(--und-tabs-font-weight, 600);
+      line-height: 1.5;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        color var(--und-duration-fast, 120ms) ease,
+        border-color var(--und-duration-fast, 120ms) ease;
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+
+    :host(:hover) {
+      color: var(--und-fg-default, #1b1d22);
+    }
+
+    :host([selected]) {
+      --_indicator: var(--und-tabs-indicator-color, var(--und-accent-solid, #504bf2));
+
+      color: var(--und-fg-default, #1b1d22);
+    }
+
+    :host(:focus-visible) {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+    }
+
+    :host([disabled]) {
+      color: var(--und-fg-muted, #5b616e);
+      cursor: not-allowed;
+      opacity: var(--und-disabled-opacity, 0.55);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :host {
+        transition: none;
+      }
+    }
+
+    @media (pointer: coarse) {
+      :host {
+        min-block-size: max(var(--und-tabs-tab-height, 2.5rem), var(--und-target-min-coarse, 44px));
+      }
+    }
+
+    @media (forced-colors: active) {
+      :host {
+        color: ButtonText;
+      }
+
+      :host([selected]) {
+        --_indicator: Highlight;
+
+        color: ButtonText;
+      }
+
+      :host(:focus-visible) {
+        outline-color: Highlight;
+      }
+
+      :host([disabled]) {
+        color: GrayText;
+        opacity: 1;
+      }
+    }
+  }
+`;
+
+export const tabPanelStyles = css`
+  @layer und.components {
+    :host {
+      display: block;
+      padding-block: var(--und-tabs-panel-padding, 1rem);
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+
+    :host(:focus-visible) {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: var(--und-focus-ring-offset, 2px);
+    }
+
+    @media (forced-colors: active) {
+      :host(:focus-visible) {
+        outline-color: Highlight;
+      }
+    }
+  }
+`;

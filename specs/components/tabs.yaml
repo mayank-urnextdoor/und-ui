@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: tabs
+name: Tabs
+tag: und-tabs
+specVersion: 0.1.0
+summary: Switches between panels of related content.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
+anatomy: [tablist, tab, indicator, panel, focusRing]
+
+props:
+  value:
+    type: string
+    attribute: value
+    description: Value of the selected tab (its value, or its position). Defaults to the first enabled tab.
+  orientation:
+    type: enum
+    values: [horizontal, vertical]
+    default: horizontal
+    attribute: orientation
+    description: Layout and arrow-key axis of the tab list.
+  activation:
+    type: enum
+    values: [automatic, manual]
+    default: automatic
+    attribute: activation
+    description: automatic selects a tab when it receives focus; manual waits for Enter or Space.
+  label:
+    type: string
+    attribute: label
+    description: Accessible name of the tab list.
+
+events:
+  - name: und-change
+    description: The user selected another tab (click, Enter/Space, or focus in automatic mode).
+    detail: '{ value: string }'
+
+slots:
+  default: und-tab-panel elements.
+  tab: und-tab elements (assigned automatically).
+
+states: [enabled, hovered, focused, selected, disabled]
+
+tokens:
+  tab.foreground: fg.muted
+  tab.foreground.selected: fg.default
+  indicator.color: accent.solid
+  tablist.border: border.subtle
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: tablist (shadow wrapper) containing tab elements; each panel is a tabpanel
+  name: The label prop names the tab list; each tab is named by its content; each panel by its tab (aria-labelledby).
+  keyboard:
+    - key: Tab
+      action: Moves focus into the tab list (the selected tab), then into the selected panel.
+    - key: Right Arrow / Left Arrow
+      action: Next / previous tab, wrapping (horizontal; mirrored in RTL). Selects in automatic mode.
+    - key: Down Arrow / Up Arrow
+      action: Next / previous tab, wrapping (vertical).
+    - key: Home / End
+      action: First / last enabled tab.
+    - key: Enter / Space
+      action: Selects the focused tab (manual mode).
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - und-tab and und-tab-panel are light-DOM children, so aria-controls and aria-labelledby stay in one tree; ids are generated when missing.
+    - Roles and states are set as attributes on the child elements (role, aria-selected, aria-disabled) so every engine and checker reads them.
+    - Disabled tabs are skipped by arrow keys and cannot be selected.
+    - Panels have tabindex 0 so content without focusable elements is reachable.
+    - und-tab props are value, disabled and selected (managed by the parent); und-tab-panel has value.
+
+platforms:
+  web:
+    element: und-tabs
+    cssClass: .und-tabs
+    notes: Composite pattern with light-DOM children and a roving tab stop; the CSS twin styles APG markup that brings its own script.
+  flutter:
+    mapping: UndTabs on TabBar/TabBarView semantics (Semantics with selected and button roles).
+  swiftui:
+    mapping: Segmented Picker or custom tab strip with accessibilityAddTraits(.isSelected).
+  compose:
+    mapping: TabRow with Tab composables (Role.Tab, selected semantics).
+  react-native:
+    mapping: Pressable tabs with accessibilityRole tab and accessibilityState selected inside a tablist view.
