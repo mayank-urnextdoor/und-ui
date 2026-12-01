@@ -3,18 +3,20 @@
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
 // Solid 2: plain keys set attributes, `prop:` keys set properties, and
 // `on` + capitalised event name (`onUnd-change`) listens to `und-change`.
-import type { JSX } from '@solidjs/web/jsx-runtime';
+// The import is aliased: inside the augmentation an unaliased JSX resolves to
+// the augmenting namespace, so tsc drops the import from the emitted .d.ts.
+import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
 import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module '@solidjs/web/jsx-runtime' {
   namespace JSX {
     interface IntrinsicElements {
-      'und-accordion': JSX.HTMLAttributes<UndAccordionElement> & {
+      'und-accordion': SolidJSX.HTMLAttributes<UndAccordionElement> & {
         /** `single` keeps at most one item open; `multiple` lets items open independently. */
         type?: UndAccordionElement['type'];
         'prop:type'?: UndAccordionElement['type'];
       };
-      'und-alert': JSX.HTMLAttributes<UndAlertElement> & {
+      'und-alert': SolidJSX.HTMLAttributes<UndAlertElement> & {
         /** Color intent and default icon. */
         tone?: UndAlertElement['tone'];
         'prop:tone'?: UndAlertElement['tone'];
@@ -29,7 +31,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:dismissLabel'?: UndAlertElement['dismissLabel'];
         'onUnd-dismiss'?: (event: CustomEvent<unknown>) => void;
       };
-      'und-avatar': JSX.HTMLAttributes<UndAvatarElement> & {
+      'und-avatar': SolidJSX.HTMLAttributes<UndAvatarElement> & {
         /** Image URL. Loaded lazily; on error the initials are shown. */
         src?: UndAvatarElement['src'];
         'prop:src'?: UndAvatarElement['src'];
@@ -58,7 +60,7 @@ declare module '@solidjs/web/jsx-runtime' {
         referrerpolicy?: UndAvatarElement['referrerPolicy'];
         'prop:referrerPolicy'?: UndAvatarElement['referrerPolicy'];
       };
-      'und-avatar-group': JSX.HTMLAttributes<UndAvatarGroupElement> & {
+      'und-avatar-group': SolidJSX.HTMLAttributes<UndAvatarGroupElement> & {
         /** Accessible name of the group, such as "Project members". */
         label?: UndAvatarGroupElement['label'];
         'prop:label'?: UndAvatarGroupElement['label'];
@@ -72,7 +74,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'more-label'?: UndAvatarGroupElement['moreLabel'];
         'prop:moreLabel'?: UndAvatarGroupElement['moreLabel'];
       };
-      'und-badge': JSX.HTMLAttributes<UndBadgeElement> & {
+      'und-badge': SolidJSX.HTMLAttributes<UndBadgeElement> & {
         /** Color intent. */
         tone?: UndBadgeElement['tone'];
         'prop:tone'?: UndBadgeElement['tone'];
@@ -86,12 +88,12 @@ declare module '@solidjs/web/jsx-runtime' {
         dot?: boolean;
         'prop:dot'?: UndBadgeElement['dot'];
       };
-      'und-breadcrumb': JSX.HTMLAttributes<UndBreadcrumbElement> & {
+      'und-breadcrumb': SolidJSX.HTMLAttributes<UndBreadcrumbElement> & {
         /** Accessible name of the navigation landmark (localise it). */
         label?: UndBreadcrumbElement['label'];
         'prop:label'?: UndBreadcrumbElement['label'];
       };
-      'und-breadcrumb-item': JSX.HTMLAttributes<UndBreadcrumbItemElement> & {
+      'und-breadcrumb-item': SolidJSX.HTMLAttributes<UndBreadcrumbItemElement> & {
         /** Link target. Without it the item renders as plain text. */
         href?: UndBreadcrumbItemElement['href'];
         'prop:href'?: UndBreadcrumbItemElement['href'];
@@ -99,7 +101,7 @@ declare module '@solidjs/web/jsx-runtime' {
         current?: boolean;
         'prop:current'?: UndBreadcrumbItemElement['current'];
       };
-      'und-button': JSX.HTMLAttributes<UndButtonElement> & {
+      'und-button': SolidJSX.HTMLAttributes<UndButtonElement> & {
         /** Visual style. */
         variant?: UndButtonElement['variant'];
         'prop:variant'?: UndButtonElement['variant'];
@@ -162,7 +164,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:commandFor'?: UndButtonElement['commandFor'];
         'onUnd-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
       };
-      'und-card': JSX.HTMLAttributes<UndCardElement> & {
+      'und-card': SolidJSX.HTMLAttributes<UndCardElement> & {
         /** Surface style. */
         variant?: UndCardElement['variant'];
         'prop:variant'?: UndCardElement['variant'];
@@ -179,7 +181,7 @@ declare module '@solidjs/web/jsx-runtime' {
         rel?: UndCardElement['rel'];
         'prop:rel'?: UndCardElement['rel'];
       };
-      'und-checkbox': JSX.HTMLAttributes<UndCheckboxElement> & {
+      'und-checkbox': SolidJSX.HTMLAttributes<UndCheckboxElement> & {
         /** Mixed state (`aria-checked="mixed"`), for a parent of partly checked children. Cleared when the user toggles the checkbox. */
         indeterminate?: boolean;
         'prop:indeterminate'?: UndCheckboxElement['indeterminate'];
@@ -216,7 +218,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
-      'und-combobox': JSX.HTMLAttributes<UndComboboxElement> & {
+      'und-combobox': SolidJSX.HTMLAttributes<UndComboboxElement> & {
         /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
         value?: UndComboboxElement['value'];
         'prop:value'?: UndComboboxElement['value'];
@@ -273,7 +275,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-search'?: (event: CustomEvent<unknown>) => void;
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
       };
-      'und-dialog': JSX.HTMLAttributes<UndDialogElement> & {
+      'und-dialog': SolidJSX.HTMLAttributes<UndDialogElement> & {
         /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
         open?: boolean;
         'prop:open'?: UndDialogElement['open'];
@@ -308,7 +310,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-after-open'?: (event: CustomEvent<undefined>) => void;
         'onUnd-after-close'?: (event: CustomEvent<undefined>) => void;
       };
-      'und-divider': JSX.HTMLAttributes<UndDividerElement> & {
+      'und-divider': SolidJSX.HTMLAttributes<UndDividerElement> & {
         /** Direction of the line. */
         orientation?: UndDividerElement['orientation'];
         'prop:orientation'?: UndDividerElement['orientation'];
@@ -316,7 +318,7 @@ declare module '@solidjs/web/jsx-runtime' {
         decorative?: boolean;
         'prop:decorative'?: UndDividerElement['decorative'];
       };
-      'und-drawer': JSX.HTMLAttributes<UndDrawerElement> & {
+      'und-drawer': SolidJSX.HTMLAttributes<UndDrawerElement> & {
         /** The edge the drawer is attached to. `start` and `end` follow the text direction. */
         placement?: UndDrawerElement['placement'];
         'prop:placement'?: UndDrawerElement['placement'];
@@ -354,7 +356,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-after-open'?: (event: CustomEvent<undefined>) => void;
         'onUnd-after-close'?: (event: CustomEvent<undefined>) => void;
       };
-      'und-form-field': JSX.HTMLAttributes<UndFormFieldElement> & {
+      'und-form-field': SolidJSX.HTMLAttributes<UndFormFieldElement> & {
         /** Visible label text. */
         label?: UndFormFieldElement['label'];
         'prop:label'?: UndFormFieldElement['label'];
@@ -371,7 +373,7 @@ declare module '@solidjs/web/jsx-runtime' {
         optional?: boolean;
         'prop:optional'?: UndFormFieldElement['optional'];
       };
-      'und-icon-button': JSX.HTMLAttributes<UndIconButtonElement> & {
+      'und-icon-button': SolidJSX.HTMLAttributes<UndIconButtonElement> & {
         /** Visual style. */
         variant?: UndIconButtonElement['variant'];
         'prop:variant'?: UndIconButtonElement['variant'];
@@ -434,7 +436,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:commandFor'?: UndIconButtonElement['commandFor'];
         'onUnd-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
       };
-      'und-link': JSX.HTMLAttributes<UndLinkElement> & {
+      'und-link': SolidJSX.HTMLAttributes<UndLinkElement> & {
         /** Destination URL. `javascript:`, `data:` and `vbscript:` URLs are rejected. */
         href?: UndLinkElement['href'];
         'prop:href'?: UndLinkElement['href'];
@@ -457,7 +459,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'new-tab-label'?: UndLinkElement['newTabLabel'];
         'prop:newTabLabel'?: UndLinkElement['newTabLabel'];
       };
-      'und-menu': JSX.HTMLAttributes<UndMenuElement> & {
+      'und-menu': SolidJSX.HTMLAttributes<UndMenuElement> & {
         /** Whether the menu is open. */
         open?: boolean;
         'prop:open'?: UndMenuElement['open'];
@@ -470,12 +472,12 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
         'onUnd-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
       };
-      'und-menu-group': JSX.HTMLAttributes<UndMenuGroupElement> & {
+      'und-menu-group': SolidJSX.HTMLAttributes<UndMenuGroupElement> & {
         /** The group label, shown above the items and used as the group's name. */
         label?: UndMenuGroupElement['label'];
         'prop:label'?: UndMenuGroupElement['label'];
       };
-      'und-menu-item': JSX.HTMLAttributes<UndMenuItemElement> & {
+      'und-menu-item': SolidJSX.HTMLAttributes<UndMenuItemElement> & {
         /** `normal` runs a command; `checkbox` toggles; `radio` picks one of the items that share a `name` (or an `und-menu-group`). */
         type?: UndMenuItemElement['type'];
         'prop:type'?: UndMenuItemElement['type'];
@@ -495,9 +497,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'keep-open'?: boolean;
         'prop:keepOpen'?: UndMenuItemElement['keepOpen'];
       };
-      'und-menu-separator': JSX.HTMLAttributes<UndMenuSeparatorElement> & {
+      'und-menu-separator': SolidJSX.HTMLAttributes<UndMenuSeparatorElement> & {
       };
-      'und-pagination': JSX.HTMLAttributes<UndPaginationElement> & {
+      'und-pagination': SolidJSX.HTMLAttributes<UndPaginationElement> & {
         /** The current page (1-based). */
         page?: UndPaginationElement['page'];
         'prop:page'?: UndPaginationElement['page'];
@@ -527,7 +529,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:pageLabel'?: UndPaginationElement['pageLabel'];
         'onUnd-page-change'?: (event: CustomEvent<unknown>) => void;
       };
-      'und-popover': JSX.HTMLAttributes<UndPopoverElement> & {
+      'und-popover': SolidJSX.HTMLAttributes<UndPopoverElement> & {
         /** Whether the popover is open. Mirrors the native popover state. */
         open?: boolean;
         'prop:open'?: UndPopoverElement['open'];
@@ -550,7 +552,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-after-open'?: (event: CustomEvent<undefined>) => void;
         'onUnd-after-close'?: (event: CustomEvent<undefined>) => void;
       };
-      'und-progress': JSX.HTMLAttributes<UndProgressElement> & {
+      'und-progress': SolidJSX.HTMLAttributes<UndProgressElement> & {
         /** Current value, from 0 to `max`. Leave it unset for an indeterminate indicator. */
         value?: UndProgressElement['value'];
         'prop:value'?: UndProgressElement['value'];
@@ -573,7 +575,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'value-text'?: UndProgressElement['valueText'];
         'prop:valueText'?: UndProgressElement['valueText'];
       };
-      'und-radio': JSX.HTMLAttributes<UndRadioElement> & {
+      'und-radio': SolidJSX.HTMLAttributes<UndRadioElement> & {
         /** Value submitted, and the group's `value`, when this option is checked. */
         value?: UndRadioElement['value'];
         'prop:value'?: UndRadioElement['value'];
@@ -590,7 +592,7 @@ declare module '@solidjs/web/jsx-runtime' {
         disabled?: boolean;
         'prop:disabled'?: UndRadioElement['disabled'];
       };
-      'und-radio-group': JSX.HTMLAttributes<UndRadioGroupElement> & {
+      'und-radio-group': SolidJSX.HTMLAttributes<UndRadioGroupElement> & {
         /** Visible group label (referenced by `aria-labelledby`). */
         label?: UndRadioGroupElement['label'];
         'prop:label'?: UndRadioGroupElement['label'];
@@ -621,7 +623,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
-      'und-select': JSX.HTMLAttributes<UndSelectElement> & {
+      'und-select': SolidJSX.HTMLAttributes<UndSelectElement> & {
         /** `auto` chooses per browser; `native` always keeps the native select; `custom` always renders the ARIA listbox. */
         mode?: UndSelectElement['mode'];
         'prop:mode'?: UndSelectElement['mode'];
@@ -653,7 +655,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onChange'?: (event: Event) => void;
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
       };
-      'und-skeleton': JSX.HTMLAttributes<UndSkeletonElement> & {
+      'und-skeleton': SolidJSX.HTMLAttributes<UndSkeletonElement> & {
         /** Placeholder shape. */
         shape?: UndSkeletonElement['shape'];
         'prop:shape'?: UndSkeletonElement['shape'];
@@ -661,7 +663,7 @@ declare module '@solidjs/web/jsx-runtime' {
         lines?: UndSkeletonElement['lines'];
         'prop:lines'?: UndSkeletonElement['lines'];
       };
-      'und-slider': JSX.HTMLAttributes<UndSliderElement> & {
+      'und-slider': SolidJSX.HTMLAttributes<UndSliderElement> & {
         /** The value (single mode) or the start of the range (range mode). */
         value?: UndSliderElement['value'];
         'prop:value'?: UndSliderElement['value'];
@@ -719,7 +721,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
-      'und-spinner': JSX.HTMLAttributes<UndSpinnerElement> & {
+      'und-spinner': SolidJSX.HTMLAttributes<UndSpinnerElement> & {
         /** Size of the spinner. */
         size?: UndSpinnerElement['size'];
         'prop:size'?: UndSpinnerElement['size'];
@@ -730,7 +732,7 @@ declare module '@solidjs/web/jsx-runtime' {
         decorative?: boolean;
         'prop:decorative'?: UndSpinnerElement['decorative'];
       };
-      'und-switch': JSX.HTMLAttributes<UndSwitchElement> & {
+      'und-switch': SolidJSX.HTMLAttributes<UndSwitchElement> & {
         /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
         checked?: boolean;
         'prop:checked'?: UndSwitchElement['checked'];
@@ -764,7 +766,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
-      'und-tab': JSX.HTMLAttributes<UndTabElement> & {
+      'und-tab': SolidJSX.HTMLAttributes<UndTabElement> & {
         /** Identifies the tab and its panel (the `und-tab-panel` with the same value). Defaults to the tab's position. */
         value?: UndTabElement['value'];
         'prop:value'?: UndTabElement['value'];
@@ -775,12 +777,12 @@ declare module '@solidjs/web/jsx-runtime' {
         selected?: boolean;
         'prop:selected'?: UndTabElement['selected'];
       };
-      'und-tab-panel': JSX.HTMLAttributes<UndTabPanelElement> & {
+      'und-tab-panel': SolidJSX.HTMLAttributes<UndTabPanelElement> & {
         /** Matches the `value` of the tab that controls this panel. Defaults to the panel's position. */
         value?: UndTabPanelElement['value'];
         'prop:value'?: UndTabPanelElement['value'];
       };
-      'und-table': JSX.HTMLAttributes<UndTableElement> & {
+      'und-table': SolidJSX.HTMLAttributes<UndTableElement> & {
         /** Accessible name of the scroll region. Defaults to the caption text. */
         label?: UndTableElement['label'];
         'prop:label'?: UndTableElement['label'];
@@ -804,7 +806,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:descendingLabel'?: UndTableElement['descendingLabel'];
         'onUnd-sort'?: (event: CustomEvent<unknown>) => void;
       };
-      'und-tabs': JSX.HTMLAttributes<UndTabsElement> & {
+      'und-tabs': SolidJSX.HTMLAttributes<UndTabsElement> & {
         /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */
         value?: UndTabsElement['value'];
         'prop:value'?: UndTabsElement['value'];
@@ -819,7 +821,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:label'?: UndTabsElement['label'];
         'onUnd-change'?: (event: CustomEvent<unknown>) => void;
       };
-      'und-text-field': JSX.HTMLAttributes<UndTextFieldElement> & {
+      'und-text-field': SolidJSX.HTMLAttributes<UndTextFieldElement> & {
         /** Input type. */
         type?: UndTextFieldElement['type'];
         'prop:type'?: UndTextFieldElement['type'];
@@ -889,7 +891,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
-      'und-textarea': JSX.HTMLAttributes<UndTextareaElement> & {
+      'und-textarea': SolidJSX.HTMLAttributes<UndTextareaElement> & {
         /** Current value. The initial value is also the default restored by a form reset, as on a native textarea. */
         value?: UndTextareaElement['value'];
         'prop:value'?: UndTextareaElement['value'];
@@ -944,7 +946,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
-      'und-toast': JSX.HTMLAttributes<UndToastElement> & {
+      'und-toast': SolidJSX.HTMLAttributes<UndToastElement> & {
         /** The title. */
         label?: UndToastElement['label'];
         'prop:label'?: UndToastElement['label'];
@@ -965,7 +967,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:closeLabel'?: UndToastElement['closeLabel'];
         'onUnd-dismiss'?: (event: CustomEvent<{ reason: string }>) => void;
       };
-      'und-toaster': JSX.HTMLAttributes<UndToasterElement> & {
+      'und-toaster': SolidJSX.HTMLAttributes<UndToasterElement> & {
         /** Corner or edge of the viewport where toasts appear. */
         placement?: UndToasterElement['placement'];
         'prop:placement'?: UndToasterElement['placement'];
@@ -976,7 +978,7 @@ declare module '@solidjs/web/jsx-runtime' {
         hotkey?: UndToasterElement['hotkey'];
         'prop:hotkey'?: UndToasterElement['hotkey'];
       };
-      'und-tooltip': JSX.HTMLAttributes<UndTooltipElement> & {
+      'und-tooltip': SolidJSX.HTMLAttributes<UndTooltipElement> & {
         /** Whether the tooltip is visible. Set it to show or hide the tooltip from code. */
         open?: boolean;
         'prop:open'?: UndTooltipElement['open'];
@@ -1000,7 +1002,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:disabled'?: UndTooltipElement['disabled'];
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       };
-      'und-visually-hidden': JSX.HTMLAttributes<UndVisuallyHiddenElement> & {
+      'und-visually-hidden': SolidJSX.HTMLAttributes<UndVisuallyHiddenElement> & {
         /** Show the content while something inside it has focus (skip links). */
         focusable?: boolean;
         'prop:focusable'?: UndVisuallyHiddenElement['focusable'];
