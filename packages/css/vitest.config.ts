@@ -4,9 +4,9 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    // Firefox sessions time out when a dozen test files open pages at once
-    // (more so when turbo runs packages in parallel); two per engine is stable.
-    maxWorkers: 2,
+    // Firefox sessions fail to connect when many test files open pages at
+    // once on a loaded machine; one file at a time per engine is stable.
+    fileParallelism: false,
     include: ['test/**/*.test.ts'],
     setupFiles: ['@und-ui/test-utils/setup'],
     browser: {
