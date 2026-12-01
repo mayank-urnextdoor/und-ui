@@ -53,9 +53,9 @@ const entries = [
     ignore: lazy,
     gzip: true,
     // Research 03 asks for 10 kB. The security fixes (URL scheme allowlist,
-    // invoker fallback loader) add about 0.6 kB, and the positioner's viewport-overflow
-    // handover to Floating UI about 0.17 kB; trim back in the size pass.
-    limit: '10.8 kB',
+    // invoker fallback loader) add about 0.6 kB; the positioner's Floating UI
+    // glue loads lazily with Floating UI. Measured 10.45 kB (size pass), plus ~2%.
+    limit: '10.65 kB',
   },
   {
     name: 'und-button (excl. runtime)',
@@ -289,7 +289,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '9.1 kB',
+    limit: '7.65 kB',
   },
   {
     name: 'und-combobox (excl. runtime)',
@@ -298,7 +298,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '8.6 kB',
+    limit: '7.15 kB',
   },
   {
     name: 'und-alert (excl. runtime)',
@@ -363,8 +363,9 @@ const entries = [
     // Grows with every component; Phase B (button family + 9 primitives) lands at ~17.7 kB,
     // Phase D overlays near 32 kB, Phase C forms (with their light-DOM CSS) at ~41.3 kB,
     // Phase E/F (select, combobox, alert, accordion, tabs, breadcrumb, pagination,
-    // table) at ~54.9 kB.
-    limit: '58 kB',
+    // table) at ~54.9 kB. The size pass (minified CSS templates, lazy positioner
+    // glue, no field base class in select/combobox) measured 54.98 kB, plus ~2%.
+    limit: '56 kB',
   },
 ];
 
