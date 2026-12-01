@@ -27,6 +27,8 @@ export default defineConfig({
             provider: playwright(),
             commands: undCommands,
             screenshotFailures: false,
+            // Three engines start at once; give slow CI hosts time to connect.
+            connectTimeout: 180_000,
             instances: engines.map((browser) => ({ browser, name: browser })),
           },
         },
