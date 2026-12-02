@@ -35,7 +35,9 @@ const cssOnly = html`<nav class="und-side-nav" aria-label="Main CSS">
     </li>
     <li>
       <details class="und-side-nav__section">
-        <summary class="und-side-nav__toggle"><span class="und-side-nav__label">Settings</span></summary>
+        <summary class="und-side-nav__toggle">
+          <span class="und-side-nav__label">Settings</span>
+        </summary>
         <ul class="und-side-nav__list">
           <li>
             <a class="und-side-nav__link" href="#profile"

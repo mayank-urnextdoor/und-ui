@@ -2,6 +2,7 @@ import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { safeHref } from '../../utils/safe-url.js';
+import { isServer } from '../../utils/ssr-safe.js';
 import {
   sideNavHeadingStyles,
   sideNavItemStyles,
@@ -33,7 +34,8 @@ const chevron = (d: string): TemplateResult =>
 
 /** The icon slot, rendered only when an icon is provided (no empty gap). */
 function iconSlot(host: HTMLElement, onChange: () => void): TemplateResult {
-  const has = host.querySelector(':scope > [slot="icon"]') !== null;
+  // On the server the children are unknown: keep the slot (it is empty-safe).
+  const has = isServer || host.querySelector(':scope > [slot="icon"]') !== null;
   return html`<span class="icon" part="icon" ?hidden=${!has}
     ><slot name="icon" @slotchange=${onChange}></slot
   ></span>`;
@@ -46,8 +48,10 @@ const NAV_PARTS = 'und-side-nav-item, und-side-nav-section, und-side-nav-heading
  * default slot), without icons or badges placed in named slots.
  */
 function ownText(host: HTMLElement): string {
+  if (isServer) return '';
   let text = '';
   for (const node of host.childNodes) {
+    if (node.nodeType === Node.COMMENT_NODE) continue;
     if (node instanceof Element && node.hasAttribute('slot')) continue;
     text += node.textContent ?? '';
   }
@@ -160,18 +164,20 @@ export class UndSideNav extends UndElement {
       <div part="list" class="list" role="list">
         <slot @slotchange=${this.#syncRail}></slot>
       </div>
-      ${this.collapsible
-        ? html`<button
-            part="toggle"
-            class="toggle"
-            type="button"
-            aria-expanded=${String(!this.collapsed)}
-            aria-label=${toggleLabel}
-            @click=${this.toggleCollapsed}
-          >
-            ${chevron('M10 3.5 5.5 8l4.5 4.5')}
-          </button>`
-        : nothing}
+      ${
+        this.collapsible
+          ? html`<button
+              part="toggle"
+              class="toggle"
+              type="button"
+              aria-expanded=${String(!this.collapsed)}
+              aria-label=${toggleLabel}
+              @click=${this.toggleCollapsed}
+            >
+              ${chevron('M10 3.5 5.5 8l4.5 4.5')}
+            </button>`
+          : nothing
+      }
     </nav>`;
   }
 }
@@ -276,7 +282,9 @@ export class UndSideNavItem extends UndElement {
 
   protected override render(): TemplateResult {
     const text = this.label || ownText(this);
-    const content = html`${iconSlot(this, () => this.requestUpdate())}<span class="label" part="label"
+    const content = html`${iconSlot(this, () => this.requestUpdate())}<span
+        class="label"
+        part="label"
         ><slot @slotchange=${() => this.requestUpdate()}></slot></span
       ><span class="end"><slot name="end"></slot></span>`;
     const tip = this.rail

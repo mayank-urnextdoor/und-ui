@@ -72,7 +72,7 @@ export const sideNavStyles = css`
 
     .toggle:focus-visible {
       outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-      outline-offset: var(--und-focus-ring-offset, 2px);
+      outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
     }
 
     .toggle svg {

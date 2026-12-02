@@ -36,7 +36,8 @@ const links = (el: UndTabMenu): HTMLAnchorElement[] => [
   ...el.querySelectorAll<HTMLAnchorElement>('a'),
 ];
 
-const tabSkipsLinks = /AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
+const tabSkipsLinks =
+  /AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
 
 describe('und-tab-menu', () => {
   it('is a navigation landmark, not ARIA tabs', async () => {

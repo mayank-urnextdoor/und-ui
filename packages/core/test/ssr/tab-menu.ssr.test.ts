@@ -39,7 +39,8 @@ describe('SSR (@lit-labs/ssr)', () => {
     const output = await collectResult(
       render(
         html`<und-tab-menu label="Account"
-          ><a href="/profile" aria-current="page">Profile</a><a href="/billing">Billing</a></und-tab-menu
+          ><a href="/profile" aria-current="page">Profile</a
+          ><a href="/billing">Billing</a></und-tab-menu
         >`,
       ),
     );

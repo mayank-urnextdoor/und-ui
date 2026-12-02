@@ -88,7 +88,9 @@ describe('und-side-nav', () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<und-side-nav
         ><und-side-nav-item>Action</und-side-nav-item
-        ><und-side-nav-item href="https://example.com" target="_blank">Out</und-side-nav-item></und-side-nav
+        ><und-side-nav-item href="https://example.com" target="_blank"
+          >Out</und-side-nav-item
+        ></und-side-nav
       >`,
     );
     const nav = wrapper as unknown as UndSideNav;
@@ -169,7 +171,8 @@ describe('und-side-nav', () => {
     expect(home!.rail).toBe(true);
     const link = home!.shadowRoot!.querySelector('a')!;
     await expectRoleAndName(home!, 'link', 'Home');
-    expect(link.textContent).toContain('Home');
+    expect(home!.textContent).toContain('Home');
+    expect(link.getAttribute('aria-label')).toBeNull();
     const label = home!.shadowRoot!.querySelector<HTMLElement>('.label')!;
     expect(label.getBoundingClientRect().width).toBeLessThanOrEqual(1);
     await new Promise((r) => setTimeout(r, 250));
@@ -240,8 +243,7 @@ describe('und-side-nav', () => {
   it('keeps a 320 px viewport usable (items wrap, no horizontal overflow)', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div style="inline-size:320px;overflow:hidden">
-        <und-side-nav
-          style="--und-side-nav-width:100%"
+        <und-side-nav style="--und-side-nav-width:100%"
           ><und-side-nav-item href="/a"
             >A very long navigation label that has to wrap across several lines</und-side-nav-item
           ></und-side-nav
