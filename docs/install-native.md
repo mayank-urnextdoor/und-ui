@@ -139,7 +139,8 @@ Existing CocoaPods projects can add the Swift package alongside their pods in Xc
 
 ## Android (Jetpack Compose)
 
-Requirements: minSdk 24, compileSdk 36, Kotlin 2.2, Compose BOM 2025.10.01 or later. There is no
+Requirements: minSdk 24, compileSdk 37.1, Kotlin 2.3 or later, Compose BOM 2026.11.01 or later.
+There is no
 Material 3 dependency.
 
 `und-ui-compose` depends on `und-ui-tokens` (`api`), so you only declare `und-ui-compose`.
