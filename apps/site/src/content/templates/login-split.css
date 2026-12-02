@@ -1,0 +1,86 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-login-split {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvh;
+  padding: var(--und-space-6);
+  box-sizing: border-box;
+  background: var(--und-bg-subtle);
+}
+.tpl-login-split__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-4);
+  inline-size: 100%;
+  max-inline-size: 62.5rem;
+}
+.tpl-login-split__card { inline-size: 100%; }
+.tpl-login-split__grid {
+  container: login-split / inline-size;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--und-space-8);
+  padding: var(--und-space-4);
+  align-items: stretch;
+}
+.tpl-login-split__form-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-4);
+  min-block-size: 37.5rem;
+}
+.tpl-login-split__brand { display: flex; align-items: center; gap: var(--und-space-2); }
+.tpl-login-split__middle { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.tpl-login-split__form,
+.tpl-login-split__fields { display: flex; flex-direction: column; gap: var(--und-space-4); }
+.tpl-login-split__fields { gap: var(--und-space-2); }
+.tpl-login-split__head { display: flex; flex-direction: column; gap: var(--und-space-1); }
+.tpl-login-split__title {
+  margin: 0;
+  font: var(--und-text-display-lg-font);
+  letter-spacing: var(--und-text-display-lg-tracking);
+  color: var(--und-fg-default);
+}
+.tpl-login-split__forgot { align-self: flex-end; }
+.tpl-login-split__social { display: grid; grid-template-columns: 1fr 1fr; gap: var(--und-space-3); }
+.tpl-login-split__g { font-weight: var(--und-font-weight-bold); color: var(--und-accent-fg); }
+.tpl-login-split__terms { display: block; text-align: center; }
+.tpl-login-split [hidden] { display: none; }
+.tpl-login-split__art {
+  position: relative;
+  overflow: hidden;
+  min-block-size: 18rem;
+  border-radius: var(--und-radius-xl);
+  background:
+    radial-gradient(circle at 70% 20%, color-mix(in oklab, var(--und-status-warning-solid) 35%, transparent), transparent 55%),
+    linear-gradient(160deg, var(--und-accent-bg) 0%, color-mix(in oklab, var(--und-accent-solid) 55%, var(--und-bg-surface)) 100%);
+}
+.tpl-login-split__sun {
+  position: absolute;
+  inset-block-start: 18%;
+  inset-inline-end: 22%;
+  inline-size: 22%;
+  aspect-ratio: 1;
+  border-radius: var(--und-radius-full);
+  background: color-mix(in oklab, var(--und-status-warning-solid) 70%, var(--und-bg-surface));
+}
+.tpl-login-split__hill {
+  position: absolute;
+  inset-inline: -20%;
+  border-radius: 50% 50% 0 0;
+}
+.tpl-login-split__hill--back {
+  inset-block-end: -10%;
+  block-size: 55%;
+  background: color-mix(in oklab, var(--und-accent-solid) 70%, var(--und-bg-surface));
+}
+.tpl-login-split__hill--front {
+  inset-block-end: -25%;
+  inset-inline-start: 10%;
+  block-size: 50%;
+  background: color-mix(in oklab, var(--und-accent-solid) 85%, var(--und-fg-default));
+}
+@container login-split (max-width: 511px) {
+  .tpl-login-split__art { order: -1; }
+  .tpl-login-split__form-side { min-block-size: 0; }
+}
