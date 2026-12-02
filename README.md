@@ -4,11 +4,11 @@ UND UI is an open-source (MIT) UI library that gives web, mobile and desktop app
 
 It is for teams that ship on more than one stack: a React or Vue app, a server-rendered PHP, Django or Rails site, an email, and a Flutter, SwiftUI, Jetpack Compose or React Native app, all of which should look and behave alike. It is built with Indian languages in mind: Devanagari and the other Indic scripts get their own fonts and line heights.
 
-[![CI](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml)
+[![CI](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@und-ui/core?label=%40und-ui%2Fcore)](https://www.npmjs.com/package/@und-ui/core) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 ![Six UND UI theme cards (Ujala, Kesar, Neem, Mitti, Raat, Sutra) above a panel of components: text field, switch, checkbox, slider, tabs, badges, progress bar and buttons.](docs/assets/hero.svg)
 
-> **Status: pre-alpha, working towards v0.1.0.** Nothing is released yet. APIs, class names and token names will change. Do not use it in production.
+> **Status: v0.1.0, the first public release** ([release notes](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.1.0)). It is an early 0.x release: APIs, class names and token names may still change between minor versions. Test it before you rely on it in production.
 
 ## Why UND UI
 
@@ -25,24 +25,24 @@ Most UI libraries pick one platform and one framework. UND UI starts from a shar
 
 ## How it compares
 
-UND UI is pre-alpha. The libraries below are mature and widely used, so read this table as "what UND UI is designed to do differently", not "which one is better today". Y = yes, P = partial, N = no. UND UI cells describe the repository today.
+UND UI is new (v0.1.0). The libraries below are mature and widely used, so read this table as "what UND UI is designed to do differently", not "which one is better today". Y = yes, P = partial, N = no. UND UI cells describe the repository today.
 
-| Capability                                                            | UND UI                    | shadcn/ui | Radix / Base UI | React Aria | MUI       | Web Awesome | Ionic     | Fluent UI WC | Spectrum WC | Flutter   | Tamagui     |
-| --------------------------------------------------------------------- | ------------------------- | --------- | --------------- | ---------- | --------- | ----------- | --------- | ------------ | ----------- | --------- | ----------- |
-| Framework-agnostic web components                                     | Y                         | N         | N               | N          | N         | Y           | Y         | Y            | Y           | N         | N           |
-| Wrappers for React, Vue, Angular, Svelte and Solid                    | P [1]                     | N         | N               | N          | N         | P           | P         | P            | P           | N         | N           |
-| CSS-only layer for server-rendered pages without JavaScript           | P [2]                     | N         | N               | N          | N         | P           | N         | N            | P           | N         | N           |
-| Tailwind preset or integration                                        | Y (v4)                    | Y         | P               | Y          | P         | N           | N         | N            | N           | N         | P           |
-| Native mobile and desktop UI (not a web view)                         | P [3]                     | N         | N               | N          | N         | N           | N         | N            | N           | Y         | Y           |
-| One token source exported to Swift, Kotlin and Dart                   | Y                         | N         | N               | P          | N         | N           | N         | P            | P           | N         | P           |
-| Themes and dark mode                                                  | Y (6)                     | Y         | P (unstyled)    | Y          | Y         | Y           | Y         | Y            | Y           | Y         | Y           |
-| High contrast, forced colours, density and reduced motion as settings | Y                         | P         | P               | Y          | P         | P           | P         | Y            | Y           | P         | P           |
-| Typography designed for Indic scripts                                 | Y                         | N         | N               | P          | N         | N           | N         | N            | N           | P         | N           |
-| Accessibility claims backed by screen reader testing                  | **N** [4]                 | P         | Y               | Y          | Y         | Y           | P         | Y            | Y           | P         | P           |
-| Bundled translations for built-in strings                             | N                         | N         | N               | Y          | Y         | Y           | P         | P            | P           | Y         | N           |
-| Server rendering tested                                               | Y                         | Y         | Y               | Y          | Y         | P           | P         | P            | P           | n/a       | Y           |
-| Docs site with live examples                                          | **N**                     | Y         | Y               | Y          | Y         | Y           | Y         | Y            | Y           | Y         | Y           |
-| Production maturity                                                   | **Pre-alpha, not on npm** | High      | High            | High       | Very high | High        | Very high | High         | High        | Very high | Medium-high |
+| Capability                                                            | UND UI           | shadcn/ui | Radix / Base UI | React Aria | MUI       | Web Awesome | Ionic     | Fluent UI WC | Spectrum WC | Flutter   | Tamagui     |
+| --------------------------------------------------------------------- | ---------------- | --------- | --------------- | ---------- | --------- | ----------- | --------- | ------------ | ----------- | --------- | ----------- |
+| Framework-agnostic web components                                     | Y                | N         | N               | N          | N         | Y           | Y         | Y            | Y           | N         | N           |
+| Wrappers for React, Vue, Angular, Svelte and Solid                    | P [1]            | N         | N               | N          | N         | P           | P         | P            | P           | N         | N           |
+| CSS-only layer for server-rendered pages without JavaScript           | P [2]            | N         | N               | N          | N         | P           | N         | N            | P           | N         | N           |
+| Tailwind preset or integration                                        | Y (v4)           | Y         | P               | Y          | P         | N           | N         | N            | N           | N         | P           |
+| Native mobile and desktop UI (not a web view)                         | P [3]            | N         | N               | N          | N         | N           | N         | N            | N           | Y         | Y           |
+| One token source exported to Swift, Kotlin and Dart                   | Y                | N         | N               | P          | N         | N           | N         | P            | P           | N         | P           |
+| Themes and dark mode                                                  | Y (6)            | Y         | P (unstyled)    | Y          | Y         | Y           | Y         | Y            | Y           | Y         | Y           |
+| High contrast, forced colours, density and reduced motion as settings | Y                | P         | P               | Y          | P         | P           | P         | Y            | Y           | P         | P           |
+| Typography designed for Indic scripts                                 | Y                | N         | N               | P          | N         | N           | N         | N            | N           | P         | N           |
+| Accessibility claims backed by screen reader testing                  | **N** [4]        | P         | Y               | Y          | Y         | Y           | P         | Y            | Y           | P         | P           |
+| Bundled translations for built-in strings                             | N                | N         | N               | Y          | Y         | Y           | P         | P            | P           | Y         | N           |
+| Server rendering tested                                               | Y                | Y         | Y               | Y          | Y         | P           | P         | P            | P           | n/a       | Y           |
+| Docs site with live examples                                          | **N**            | Y         | Y               | Y          | Y         | Y           | Y         | Y            | Y           | Y         | Y           |
+| Production maturity                                                   | **New (v0.1.0)** | High      | High            | High       | Very high | High        | Very high | High         | High        | Very high | Medium-high |
 
 1. All five are generated from one manifest. Only the React wrappers have runtime tests; Vue, Angular, Svelte and Solid are type-checked.
 2. Covers most components. Menu, drawer and toast need JavaScript.
@@ -89,16 +89,29 @@ Competitor cells are our reading of each project's documentation in December 202
 
 ## Quick start (web)
 
-Nothing is on npm yet, and the first release (v0.1.0) is not out. From v0.1.0, each package ships as a `.tgz` tarball attached to the GitHub Release, and you install it by URL until the npm publish. Until then, build from source (see [Development](#development)). [docs/install.md](docs/install.md) has the commands for npm, pnpm, yarn, bun and Deno, the tarball URLs, and the CDN plan (jsDelivr, once the packages are on npm). For Flutter, SwiftUI, Android and React Native, see [docs/install-native.md](docs/install-native.md).
+All packages are on npm under [`@und-ui`](https://www.npmjs.com/org/und-ui) and work with npm, pnpm, yarn, bun and Deno. [docs/install.md](docs/install.md) has the commands for each. For Flutter, SwiftUI, Android and React Native, see [docs/install-native.md](docs/install-native.md).
+
+**Try it without installing** (CDN, one HTML file):
+
+```html
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@und-ui/tokens@0.1.0/dist/css/tokens.css"
+/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/css@0.1.0/dist/und.css" />
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/@und-ui/core@0.1.0/dist/all.js/+esm"
+></script>
+
+<und-button variant="solid" tone="primary">Hello</und-button>
+```
 
 **1. Install** the tokens, the CSS layer and the web components:
 
 ```sh
-# From v0.1.0: one tarball URL per package, from the GitHub Release page.
-npm install <tarball URL for @und-ui/tokens> <tarball URL for @und-ui/css> <tarball URL for @und-ui/core>
-
-# After the npm publish:
 npm install @und-ui/tokens @und-ui/css @und-ui/core
+# or: pnpm add / yarn add / bun add
 ```
 
 **2. Load the styles** in your main stylesheet (Vite and most bundlers resolve these imports):
@@ -198,7 +211,7 @@ The target is WCAG 2.2 AA. Every web component has axe-core tests, and every int
 
 ## Project status
 
-UND UI is **pre-alpha, working towards v0.1.0**. The web components, CSS layer, wrappers, tokens, fonts and email packages are built and tested. Still to do before v0.1.0: the release pipeline (GitHub Release tarballs first, then npm, pub.dev and Maven Central), an accessibility review and a docs pass. After v0.1.0: a docs and playground website, visual regression tests and more native components.
+UND UI **v0.1.0** is the first public release. The web components, CSS layer, wrappers, tokens, fonts and email packages are on npm; SwiftUI and Android install from this repository's tags; Flutter installs as a git dependency until its pub.dev release. Next: a docs and playground website, visual regression tests, a manual screen reader pass and more native components.
 
 Changes are tracked with [Changesets](.changeset/README.md). The web packages (tokens, core, css, tailwind and the five wrappers) share one version number.
 

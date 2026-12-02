@@ -21,10 +21,9 @@ Compose) are covered in `docs/install-native.md`.
 Every package is ESM-only and needs Node 22.12 or later for tooling. The wrappers depend on
 `@und-ui/core`, so you only need to add the wrapper for your framework.
 
-> **Status: pre-alpha.** The packages are **not on npm yet**, and the first release (`npm-v0.1.0`)
-> is not out yet. From that release on, install them from the GitHub Release (below) until the
-> npm publish; before it, build from source. The npm commands are what will work once the first
-> version is published.
+> **Status: v0.1.0 is on npm** under the [`@und-ui`](https://www.npmjs.com/org/und-ui) scope. The same
+> tarballs are attached to the [GitHub Release](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.1.0)
+> with a `SHA256SUMS` file.
 
 ## From npm
 
@@ -58,11 +57,10 @@ import '@und-ui/css'; // :not(:defined) styles and the CSS-only layer
 
 With Tailwind CSS v4: `@import '@und-ui/tailwind';` in your CSS.
 
-## From a GitHub Release (before the npm publish)
+## From a GitHub Release
 
 Each JS release is a GitHub Release on a tag `npm-vX.Y.Z` (for example `npm-v0.1.0`). It has one
-tarball per package and a `SHA256SUMS` file. The tarballs are the exact files that are (or will
-be) published to npm.
+tarball per package and a `SHA256SUMS` file. The tarballs are the exact files published to npm.
 
 ```
 https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.1.0/und-ui-core-0.1.0.tgz
@@ -154,7 +152,8 @@ but only files that are **committed** at that tag. We considered:
 | jsDelivr `gh/` from a release-only commit (tag off `main`) | Yes               | The release workflow would need write access to push commits and tags, plus a separate self-contained bundle to maintain. Rejected for now   |
 | GitHub Release asset as the script `src`                   | No                | GitHub serves release assets as `application/octet-stream` downloads with `nosniff`, so browsers refuse them as module scripts. Not possible |
 
-So until the first npm publish there is no CDN build; use a GitHub Release tarball with a bundler.
+Since v0.1.0 is on npm, the jsDelivr URLs above work, for example
+`https://cdn.jsdelivr.net/npm/@und-ui/core@0.1.0/dist/all.js/+esm`.
 If a no-build CDN is needed earlier, the release-only-commit option is the fallback.
 
 ## Releasing (maintainers)
