@@ -1,4 +1,4 @@
-import { css, html, type PropertyValues, type TemplateResult } from 'lit';
+import { css, html, type CSSResult, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
@@ -44,6 +44,12 @@ const NEXT_KEYS: Record<string, 1 | -1 | undefined> = {
 export class UndRadioGroup extends UndElement {
   static override tagName = 'und-radio-group';
   static formAssociated = true;
+
+  /** Selector of the option elements (subclasses with their own item tag override it). */
+  static itemSelector = 'und-radio';
+
+  /** Light-DOM sheets adopted into the root node; subclasses add their own. */
+  static lightStyles: readonly CSSResult[] = [fieldStyles, errorSummaryStyles, radioStyles];
 
   static override styles = css`
     :host {
@@ -154,7 +160,9 @@ export class UndRadioGroup extends UndElement {
   /** The `<und-radio>` options, in DOM order. */
   get radios(): UndRadio[] {
     if (isServer) return [];
-    return [...this.querySelectorAll<UndRadio>('und-radio')];
+    return [
+      ...this.querySelectorAll<UndRadio>((this.constructor as typeof UndRadioGroup).itemSelector),
+    ];
   }
 
   /** The form the group belongs to. */
@@ -181,7 +189,7 @@ export class UndRadioGroup extends UndElement {
   override connectedCallback(): void {
     super.connectedCallback();
     if (isServer) return;
-    adoptLightStyles(this, [fieldStyles, errorSummaryStyles, radioStyles]);
+    adoptLightStyles(this, (this.constructor as typeof UndRadioGroup).lightStyles);
     if (!this.hasAttribute('role')) this.setAttribute('role', 'radiogroup');
     if (this.#label) return;
     this.#label = createPart('div', 'und-field__label', 'label');

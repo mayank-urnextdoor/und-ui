@@ -44,6 +44,22 @@ export const LIGHT_STYLES = {
   'radio.css': ['src/components/radio-group/radio.styles.ts', 'radioStyles'],
   'switch.css': ['src/components/switch/switch.styles.ts', 'switchStyles'],
   'slider.css': ['src/components/slider/slider.styles.ts', 'sliderStyles'],
+  'checkbox-list.css': [
+    'src/components/checkbox-list/checkbox-list.styles.ts',
+    'checkboxListStyles',
+  ],
+  'file-input.css': ['src/components/file-input/file-input.styles.ts', 'fileInputStyles'],
+  'input-group.css': ['src/components/input-group/input-group.styles.ts', 'inputGroupStyles'],
+  'number-input.css': ['src/components/number-input/number-input.styles.ts', 'numberInputStyles'],
+  'radio-list.css': ['src/components/radio-list/radio-list.styles.ts', 'radioListStyles'],
+  'segmented-control.css': [
+    'src/components/segmented-control/segmented-control.styles.ts',
+    'segmentedControlStyles',
+  ],
+  'selectable-card.css': [
+    'src/components/selectable-card/selectable-card.styles.ts',
+    'selectableCardStyles',
+  ],
 };
 
 /**

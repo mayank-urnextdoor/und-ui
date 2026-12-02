@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased name resolves to
 // the augmented module, so tsc drops the import from the emitted .d.ts.
 import type { HTMLAttributes as SvelteHTMLAttributes } from 'svelte/elements';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module 'svelte/elements' {
   export interface SvelteHTMLElements {
@@ -125,6 +125,14 @@ declare module 'svelte/elements' {
       'full-width'?: boolean;
       commandfor?: UndButtonElement['commandFor'];
       'onund-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
+    };
+    'und-button-group': Omit<SvelteHTMLAttributes<UndButtonGroupElement>, 'label' | 'variant' | 'orientation'> & {
+      /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
+      label?: UndButtonGroupElement['label'];
+      /** `attached` joins the buttons into one strip; `separated` spaces them. */
+      variant?: UndButtonGroupElement['variant'];
+      /** Direction the buttons are laid out in. */
+      orientation?: UndButtonGroupElement['orientation'];
     };
     'und-card': Omit<SvelteHTMLAttributes<UndCardElement>, 'variant' | 'headingLevel' | 'heading-level' | 'href' | 'target' | 'rel'> & {
       /** Surface style. */
@@ -756,6 +764,31 @@ declare module 'svelte/elements' {
       /** Key (with optional `Alt+`, `Ctrl+`, `Shift+`, `Meta+`) that moves focus to the newest toast. Set it to an empty string to turn it off. */
       hotkey?: UndToasterElement['hotkey'];
     };
+    'und-toggle-button-group': Omit<SvelteHTMLAttributes<UndToggleButtonGroupElement>, 'multiple' | 'value' | 'name' | 'required' | 'disabled' | 'label' | 'variant' | 'orientation'> & {
+      /** Allows more than one pressed item. */
+      multiple?: UndToggleButtonGroupElement['multiple'];
+      /** Values of the pressed items. As an attribute: space-separated values (use the property for values that contain spaces). The initial value is what a form reset restores. */
+      value?: UndToggleButtonGroupElement['value'];
+      /** Name submitted with the form data, once per pressed item. */
+      name?: UndToggleButtonGroupElement['name'];
+      /** Requires a selection: in single mode the pressed item cannot be cleared, and the form does not submit while nothing is pressed. */
+      required?: UndToggleButtonGroupElement['required'];
+      /** Disables every item. */
+      disabled?: UndToggleButtonGroupElement['disabled'];
+      /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
+      label?: UndToggleButtonGroupElement['label'];
+      /** `attached` joins the buttons into one strip; `separated` spaces them. */
+      variant?: UndToggleButtonGroupElement['variant'];
+      /** Direction the buttons are laid out in. */
+      orientation?: UndToggleButtonGroupElement['orientation'];
+      'onund-change'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-toolbar': Omit<SvelteHTMLAttributes<UndToolbarElement>, 'label' | 'orientation'> & {
+      /** Accessible name of the toolbar (`aria-label`). Required when a page has more than one toolbar. */
+      label?: UndToolbarElement['label'];
+      /** Layout and arrow-key axis. */
+      orientation?: UndToolbarElement['orientation'];
+    };
     'und-tooltip': Omit<SvelteHTMLAttributes<UndTooltipElement>, 'open' | 'htmlFor' | 'for' | 'placement' | 'offset' | 'openDelay' | 'open-delay' | 'closeDelay' | 'close-delay' | 'disabled'> & {
       /** Whether the tooltip is visible. Set it to show or hide the tooltip from code. */
       open?: UndTooltipElement['open'];
@@ -784,4 +817,4 @@ declare module 'svelte/elements' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-toggle-button-group', 'und-toolbar', 'und-tooltip', 'und-visually-hidden'] as const;

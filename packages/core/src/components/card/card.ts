@@ -1,4 +1,4 @@
-import { css, html, nothing, type TemplateResult } from 'lit';
+import { css, html, nothing, type CSSResultGroup, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { linkRel, safeHref } from '../../utils/safe-url.js';
 
@@ -44,7 +44,7 @@ export class UndCard extends UndElement {
     rel: {},
   };
 
-  static override styles = css`
+  static override styles: CSSResultGroup = css`
     @layer und.components {
       :host {
         display: block;
@@ -258,11 +258,30 @@ export class UndCard extends UndElement {
     return this.#slots.split(' ').includes(name);
   }
 
+  /** Whether the card acts as one control (subclasses add a button mode). */
+  protected isInteractive(href: string | undefined): boolean {
+    return href !== undefined;
+  }
+
+  /** Wraps the heading in the card's one real control (a link with `href`). */
+  protected renderControl(href: string | undefined, heading: TemplateResult): TemplateResult {
+    return href !== undefined
+      ? html`<a
+          part="link"
+          class="link"
+          href=${href}
+          target=${this.target || nothing}
+          rel=${linkRel(this.target, this.rel) ?? nothing}
+          >${heading}</a
+        >`
+      : heading;
+  }
+
   protected override render(): TemplateResult {
     const level = Math.min(Math.max(Math.round(this.headingLevel) || 3, 1), 6);
     const href = safeHref(this.href);
     const heading = html`<slot name="heading" @slotchange=${this.#onSlotChange}></slot>`;
-    return html`<div part="base" class="card ${href !== undefined ? 'interactive' : ''}">
+    return html`<div part="base" class="card ${this.isInteractive(href) ? 'interactive' : ''}">
       <div part="media" class="media ${this.#has('media') ? '' : 'empty'}">
         <slot name="media" @slotchange=${this.#onSlotChange}></slot>
       </div>
@@ -273,18 +292,7 @@ export class UndCard extends UndElement {
           role=${this.#nativeHeading ? nothing : 'heading'}
           aria-level=${this.#nativeHeading ? nothing : level}
         >
-          ${
-            href !== undefined
-              ? html`<a
-                  part="link"
-                  class="link"
-                  href=${href}
-                  target=${this.target || nothing}
-                  rel=${linkRel(this.target, this.rel) ?? nothing}
-                  >${heading}</a
-                >`
-              : heading
-          }
+          ${this.renderControl(href, heading)}
         </div>
       </div>
       <div part="body" class="body ${this.#has('body') ? '' : 'empty'}">

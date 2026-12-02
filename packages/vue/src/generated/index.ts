@@ -10,6 +10,7 @@ import { UndBadge } from './und-badge.js';
 import { UndBreadcrumb } from './und-breadcrumb.js';
 import { UndBreadcrumbItem } from './und-breadcrumb-item.js';
 import { UndButton } from './und-button.js';
+import { UndButtonGroup } from './und-button-group.js';
 import { UndCard } from './und-card.js';
 import { UndCheckbox } from './und-checkbox.js';
 import { UndCombobox } from './und-combobox.js';
@@ -41,6 +42,8 @@ import { UndTextField } from './und-text-field.js';
 import { UndTextarea } from './und-textarea.js';
 import { UndToast } from './und-toast.js';
 import { UndToaster } from './und-toaster.js';
+import { UndToggleButtonGroup } from './und-toggle-button-group.js';
+import { UndToolbar } from './und-toolbar.js';
 import { UndTooltip } from './und-tooltip.js';
 import { UndVisuallyHidden } from './und-visually-hidden.js';
 
@@ -52,6 +55,7 @@ export { UndBadge } from './und-badge.js';
 export { UndBreadcrumb } from './und-breadcrumb.js';
 export { UndBreadcrumbItem } from './und-breadcrumb-item.js';
 export { UndButton } from './und-button.js';
+export { UndButtonGroup } from './und-button-group.js';
 export { UndCard } from './und-card.js';
 export { UndCheckbox } from './und-checkbox.js';
 export { UndCombobox } from './und-combobox.js';
@@ -83,11 +87,13 @@ export { UndTextField } from './und-text-field.js';
 export { UndTextarea } from './und-textarea.js';
 export { UndToast } from './und-toast.js';
 export { UndToaster } from './und-toaster.js';
+export { UndToggleButtonGroup } from './und-toggle-button-group.js';
+export { UndToolbar } from './und-toolbar.js';
 export { UndTooltip } from './und-tooltip.js';
 export { UndVisuallyHidden } from './und-visually-hidden.js';
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-toggle-button-group', 'und-toolbar', 'und-tooltip', 'und-visually-hidden'] as const;
 
 /**
  * For `compilerOptions.isCustomElement` (Vite: `vue({ template: { compilerOptions } })`)
@@ -106,6 +112,7 @@ export const UndUi: Plugin = {
     app.component('UndBreadcrumb', UndBreadcrumb);
     app.component('UndBreadcrumbItem', UndBreadcrumbItem);
     app.component('UndButton', UndButton);
+    app.component('UndButtonGroup', UndButtonGroup);
     app.component('UndCard', UndCard);
     app.component('UndCheckbox', UndCheckbox);
     app.component('UndCombobox', UndCombobox);
@@ -137,6 +144,8 @@ export const UndUi: Plugin = {
     app.component('UndTextarea', UndTextarea);
     app.component('UndToast', UndToast);
     app.component('UndToaster', UndToaster);
+    app.component('UndToggleButtonGroup', UndToggleButtonGroup);
+    app.component('UndToolbar', UndToolbar);
     app.component('UndTooltip', UndTooltip);
     app.component('UndVisuallyHidden', UndVisuallyHidden);
   },
@@ -152,6 +161,7 @@ declare module 'vue' {
     UndBreadcrumb: typeof UndBreadcrumb;
     UndBreadcrumbItem: typeof UndBreadcrumbItem;
     UndButton: typeof UndButton;
+    UndButtonGroup: typeof UndButtonGroup;
     UndCard: typeof UndCard;
     UndCheckbox: typeof UndCheckbox;
     UndCombobox: typeof UndCombobox;
@@ -183,6 +193,8 @@ declare module 'vue' {
     UndTextarea: typeof UndTextarea;
     UndToast: typeof UndToast;
     UndToaster: typeof UndToaster;
+    UndToggleButtonGroup: typeof UndToggleButtonGroup;
+    UndToolbar: typeof UndToolbar;
     UndTooltip: typeof UndTooltip;
     UndVisuallyHidden: typeof UndVisuallyHidden;
   }

@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased JSX resolves to
 // the augmenting namespace, so tsc drops the import from the emitted .d.ts.
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module '@solidjs/web/jsx-runtime' {
   namespace JSX {
@@ -163,6 +163,17 @@ declare module '@solidjs/web/jsx-runtime' {
         commandfor?: UndButtonElement['commandFor'];
         'prop:commandFor'?: UndButtonElement['commandFor'];
         'onUnd-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
+      };
+      'und-button-group': SolidJSX.HTMLAttributes<UndButtonGroupElement> & {
+        /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
+        label?: UndButtonGroupElement['label'];
+        'prop:label'?: UndButtonGroupElement['label'];
+        /** `attached` joins the buttons into one strip; `separated` spaces them. */
+        variant?: UndButtonGroupElement['variant'];
+        'prop:variant'?: UndButtonGroupElement['variant'];
+        /** Direction the buttons are laid out in. */
+        orientation?: UndButtonGroupElement['orientation'];
+        'prop:orientation'?: UndButtonGroupElement['orientation'];
       };
       'und-card': SolidJSX.HTMLAttributes<UndCardElement> & {
         /** Surface style. */
@@ -990,6 +1001,41 @@ declare module '@solidjs/web/jsx-runtime' {
         hotkey?: UndToasterElement['hotkey'];
         'prop:hotkey'?: UndToasterElement['hotkey'];
       };
+      'und-toggle-button-group': SolidJSX.HTMLAttributes<UndToggleButtonGroupElement> & {
+        /** Allows more than one pressed item. */
+        multiple?: boolean;
+        'prop:multiple'?: UndToggleButtonGroupElement['multiple'];
+        /** Values of the pressed items. As an attribute: space-separated values (use the property for values that contain spaces). The initial value is what a form reset restores. */
+        value?: UndToggleButtonGroupElement['value'];
+        'prop:value'?: UndToggleButtonGroupElement['value'];
+        /** Name submitted with the form data, once per pressed item. */
+        name?: UndToggleButtonGroupElement['name'];
+        'prop:name'?: UndToggleButtonGroupElement['name'];
+        /** Requires a selection: in single mode the pressed item cannot be cleared, and the form does not submit while nothing is pressed. */
+        required?: boolean;
+        'prop:required'?: UndToggleButtonGroupElement['required'];
+        /** Disables every item. */
+        disabled?: boolean;
+        'prop:disabled'?: UndToggleButtonGroupElement['disabled'];
+        /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
+        label?: UndToggleButtonGroupElement['label'];
+        'prop:label'?: UndToggleButtonGroupElement['label'];
+        /** `attached` joins the buttons into one strip; `separated` spaces them. */
+        variant?: UndToggleButtonGroupElement['variant'];
+        'prop:variant'?: UndToggleButtonGroupElement['variant'];
+        /** Direction the buttons are laid out in. */
+        orientation?: UndToggleButtonGroupElement['orientation'];
+        'prop:orientation'?: UndToggleButtonGroupElement['orientation'];
+        'onUnd-change'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-toolbar': SolidJSX.HTMLAttributes<UndToolbarElement> & {
+        /** Accessible name of the toolbar (`aria-label`). Required when a page has more than one toolbar. */
+        label?: UndToolbarElement['label'];
+        'prop:label'?: UndToolbarElement['label'];
+        /** Layout and arrow-key axis. */
+        orientation?: UndToolbarElement['orientation'];
+        'prop:orientation'?: UndToolbarElement['orientation'];
+      };
       'und-tooltip': SolidJSX.HTMLAttributes<UndTooltipElement> & {
         /** Whether the tooltip is visible. Set it to show or hide the tooltip from code. */
         open?: boolean;
@@ -1024,4 +1070,4 @@ declare module '@solidjs/web/jsx-runtime' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-toggle-button-group', 'und-toolbar', 'und-tooltip', 'und-visually-hidden'] as const;

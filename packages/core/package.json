@@ -200,6 +200,62 @@
       "types": "./dist/table.d.ts",
       "default": "./dist/table.js"
     },
+    "./button-group.js": {
+      "types": "./dist/button-group.d.ts",
+      "default": "./dist/button-group.js"
+    },
+    "./checkbox-list.js": {
+      "types": "./dist/checkbox-list.d.ts",
+      "default": "./dist/checkbox-list.js"
+    },
+    "./clickable-card.js": {
+      "types": "./dist/clickable-card.d.ts",
+      "default": "./dist/clickable-card.js"
+    },
+    "./file-input.js": {
+      "types": "./dist/file-input.d.ts",
+      "default": "./dist/file-input.js"
+    },
+    "./input-group.js": {
+      "types": "./dist/input-group.d.ts",
+      "default": "./dist/input-group.js"
+    },
+    "./number-input.js": {
+      "types": "./dist/number-input.d.ts",
+      "default": "./dist/number-input.js"
+    },
+    "./radio-list.js": {
+      "types": "./dist/radio-list.d.ts",
+      "default": "./dist/radio-list.js"
+    },
+    "./segmented-control.js": {
+      "types": "./dist/segmented-control.d.ts",
+      "default": "./dist/segmented-control.js"
+    },
+    "./segmented-control-item.js": {
+      "types": "./dist/segmented-control-item.d.ts",
+      "default": "./dist/segmented-control-item.js"
+    },
+    "./selectable-card.js": {
+      "types": "./dist/selectable-card.d.ts",
+      "default": "./dist/selectable-card.js"
+    },
+    "./step.js": {
+      "types": "./dist/step.d.ts",
+      "default": "./dist/step.js"
+    },
+    "./stepper.js": {
+      "types": "./dist/stepper.d.ts",
+      "default": "./dist/stepper.js"
+    },
+    "./toggle-button-group.js": {
+      "types": "./dist/toggle-button-group.d.ts",
+      "default": "./dist/toggle-button-group.js"
+    },
+    "./toolbar.js": {
+      "types": "./dist/toolbar.d.ts",
+      "default": "./dist/toolbar.js"
+    },
     "./base/*": {
       "types": "./dist/base/*.d.ts",
       "default": "./dist/base/*.js"
@@ -258,7 +314,21 @@
     "./dist/breadcrumb.js",
     "./dist/breadcrumb-item.js",
     "./dist/pagination.js",
-    "./dist/table.js"
+    "./dist/table.js",
+    "./dist/button-group.js",
+    "./dist/checkbox-list.js",
+    "./dist/clickable-card.js",
+    "./dist/file-input.js",
+    "./dist/input-group.js",
+    "./dist/number-input.js",
+    "./dist/radio-list.js",
+    "./dist/segmented-control.js",
+    "./dist/segmented-control-item.js",
+    "./dist/selectable-card.js",
+    "./dist/step.js",
+    "./dist/stepper.js",
+    "./dist/toggle-button-group.js",
+    "./dist/toolbar.js"
   ],
   "files": [
     "dist",

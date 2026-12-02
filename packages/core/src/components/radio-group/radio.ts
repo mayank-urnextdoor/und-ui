@@ -1,4 +1,4 @@
-import { css, html, type PropertyValues, type TemplateResult } from 'lit';
+import { css, html, type CSSResult, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
@@ -7,6 +7,9 @@ import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
 import { radioStyles } from './radio.styles.js';
+
+/** Elements that own radios (the group sets name, checked and disabled). */
+const GROUPS = 'und-radio-group, und-radio-list, und-segmented-control';
 
 /**
  * One option of an `<und-radio-group>`. A native `<input type="radio">` and
@@ -23,6 +26,12 @@ import { radioStyles } from './radio.styles.js';
  */
 export class UndRadio extends UndElement {
   static override tagName = 'und-radio';
+
+  /** Light-DOM sheets adopted into the root node; subclasses add their own. */
+  static lightStyles: readonly CSSResult[] = [fieldStyles, errorSummaryStyles, radioStyles];
+
+  /** BEM block of the light-DOM markup; subclasses use their own. */
+  static block = 'und-radio';
 
   static override styles = css`
     :host {
@@ -99,9 +108,10 @@ export class UndRadio extends UndElement {
   override connectedCallback(): void {
     super.connectedCallback();
     if (isServer) return;
-    adoptLightStyles(this, [fieldStyles, errorSummaryStyles, radioStyles]);
+    const block = (this.constructor as typeof UndRadio).block;
+    adoptLightStyles(this, (this.constructor as typeof UndRadio).lightStyles);
     if (this.#input) return;
-    const input = createPart('input', 'und-radio__input', 'control');
+    const input = createPart('input', `${block}__input`, 'control');
     input.type = 'radio';
     input.id = `${this.#id}-control`;
     input.defaultChecked = this.checked;
@@ -109,15 +119,15 @@ export class UndRadio extends UndElement {
       this.checked = input.checked;
     });
     this.#input = input;
-    const label = createPart('label', 'und-radio__label', 'label');
+    const label = createPart('label', `${block}__label`, 'label');
     label.htmlFor = input.id;
     this.#label = label;
     this.#hasLabelContent = adoptChildren(this, label);
     const description = createPart('p', 'und-field__description', 'description');
     description.id = `${this.#id}-description`;
     this.#description = description;
-    const root = createPart('div', 'und-radio', 'field');
-    const control = createPart('span', 'und-radio__control', 'box');
+    const root = createPart('div', block, 'field');
+    const control = createPart('span', `${block}__control`, 'box');
     control.append(input);
     root.append(control, label, description);
     this.prepend(root);
@@ -133,7 +143,8 @@ export class UndRadio extends UndElement {
     if (!input || !this.#label || !this.#description) return;
     input.value = this.value;
     if (input.checked !== this.checked) input.checked = this.checked;
-    input.disabled = this.disabled || this.closest('und-radio-group')?.disabled === true;
+    const group = this.closest<HTMLElement & { disabled?: boolean }>(GROUPS);
+    input.disabled = this.disabled || group?.disabled === true;
     if (!this.#hasLabelContent) renderLabel(this.#label, this.label ?? '', undefined);
     const description = this.description ?? '';
     this.#description.textContent = description;

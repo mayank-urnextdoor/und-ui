@@ -1235,6 +1235,139 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/button-group/button-group.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "buttonGroupStyles",
+          "default": "css` @layer und.components { :host { --_r: var(--und-button-group-radius, var(--und-shape-control, 0.375rem)); display: inline-flex; flex-direction: row; max-inline-size: 100%; vertical-align: middle; } :host([orientation='vertical']) { flex-direction: column; } :host([hidden]) { display: none; } :host([variant='separated']) { flex-wrap: wrap; gap: var(--und-button-group-gap, var(--und-space-2, 0.5rem)); } /* Attached: neighbours share one border line and only the outer corners are round. */ :host(:not([variant='separated'])) ::slotted(*) { --und-button-radius: 0; } :host(:not([variant='separated'])) ::slotted(:first-child) { --und-button-radius: var(--_r) 0 0 var(--_r); } :host(:not([variant='separated'])) ::slotted(:last-child) { --und-button-radius: 0 var(--_r) var(--_r) 0; } :host(:not([variant='separated'])) ::slotted(:only-child) { --und-button-radius: var(--_r); } :host(:not([variant='separated']):dir(rtl)) ::slotted(:first-child) { --und-button-radius: 0 var(--_r) var(--_r) 0; } :host(:not([variant='separated']):dir(rtl)) ::slotted(:last-child) { --und-button-radius: var(--_r) 0 0 var(--_r); } :host(:not([variant='separated'])) ::slotted(:not(:first-child)) { margin-inline-start: calc(-1 * var(--und-border-width, 1px)); } :host(:not([variant='separated'])) ::slotted(:hover), :host(:not([variant='separated'])) ::slotted(:focus-within) { position: relative; z-index: 1; } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:first-child) { --und-button-radius: var(--_r) var(--_r) 0 0; } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:last-child) { --und-button-radius: 0 0 var(--_r) var(--_r); } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:only-child) { --und-button-radius: var(--_r); } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:not(:first-child)) { margin-block-start: calc(-1 * var(--und-border-width, 1px)); margin-inline-start: 0; } } `"
+        },
+        {
+          "kind": "class",
+          "description": "Groups related buttons into one visual unit and one landmark-free\n`role=\"group\"` with a name. Tab still visits every button (this is a\nlayout and labelling component, not a composite widget: use\n`und-toolbar` for arrow-key navigation, or `und-toggle-button-group` for\nselection). `attached` joins the buttons into one segmented strip,\n`separated` keeps them apart with a gap.",
+          "name": "UndButtonGroup",
+          "cssProperties": [
+            {
+              "description": "Gap between buttons (separated).",
+              "name": "--und-button-group-gap"
+            },
+            {
+              "description": "Corner radius of the outer corners (attached).",
+              "name": "--und-button-group-radius"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`und-button` or `und-icon-button` elements (or native buttons).",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-button-group'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the group (`aria-label`), for example \"Text style\".\nPrefer `aria-labelledby` on the host when a visible label exists.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'separated'"
+              },
+              "description": "`attached` joins the buttons into one strip; `separated` spaces them.",
+              "attribute": "variant",
+              "default": "'attached'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Direction the buttons are laid out in.",
+              "attribute": "orientation",
+              "default": "'horizontal'",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the group (`aria-label`), for example \"Text style\".\nPrefer `aria-labelledby` on the host when a visible label exists.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'attached' | 'separated'"
+              },
+              "description": "`attached` joins the buttons into one strip; `separated` spaces them.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'attached'"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Direction the buttons are laid out in.",
+              "fieldName": "orientation",
+              "attribute": "orientation",
+              "default": "'horizontal'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-button-group",
+          "customElement": true,
+          "summary": "Groups related buttons visually and as a named group."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "buttonGroupStyles",
+          "declaration": {
+            "name": "buttonGroupStyles",
+            "module": "src/components/button-group/button-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndButtonGroup",
+          "declaration": {
+            "name": "UndButtonGroup",
+            "module": "src/components/button-group/button-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/button/button.ts",
       "declarations": [
         {
@@ -10979,7 +11112,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A set of `<und-radio>` options where exactly one can be checked. The\noptions are native radio inputs in the light DOM that share a `name`, so\nthe checked value submits with the form and `required` uses native\nvalidation. The group follows the APG radio group pattern: one tab stop\n(the checked option, else the first), arrow keys move and check (wrapping,\nmirrored in RTL), Space checks the focused option.",
+          "description": "A set of `<und-radio>` options where exactly one can be checked. The\r\noptions are native radio inputs in the light DOM that share a `name`, so\r\nthe checked value submits with the form and `required` uses native\r\nvalidation. The group follows the APG radio group pattern: one tab stop\r\n(the checked option, else the first), arrow keys move and check (wrapping,\r\nmirrored in RTL), Space checks the focused option.",
           "name": "UndRadioGroup",
           "cssProperties": [
             {
@@ -11025,6 +11158,26 @@
               },
               "static": true,
               "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "itemSelector",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-radio'",
+              "description": "Selector of the option elements (subclasses with their own item tag override it)."
+            },
+            {
+              "kind": "field",
+              "name": "lightStyles",
+              "type": {
+                "text": "readonly CSSResult[]"
+              },
+              "static": true,
+              "default": "[fieldStyles, errorSummaryStyles, radioStyles]",
+              "description": "Light-DOM sheets adopted into the root node; subclasses add their own."
             },
             {
               "kind": "field",
@@ -11441,7 +11594,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "One option of an `<und-radio-group>`. A native `<input type=\"radio\">` and\nits `<label for>` live in the light DOM (ADR 0002); the group sets the\nshared `name`, the checked state and the roving tab stop. Children become\nthe label content.",
+          "description": "One option of an `<und-radio-group>`. A native `<input type=\"radio\">` and\r\nits `<label for>` live in the light DOM (ADR 0002); the group sets the\r\nshared `name`, the checked state and the roving tab stop. Children become\r\nthe label content.",
           "name": "UndRadio",
           "cssProperties": [
             {
@@ -11464,6 +11617,26 @@
               },
               "static": true,
               "default": "'und-radio'"
+            },
+            {
+              "kind": "field",
+              "name": "lightStyles",
+              "type": {
+                "text": "readonly CSSResult[]"
+              },
+              "static": true,
+              "default": "[fieldStyles, errorSummaryStyles, radioStyles]",
+              "description": "Light-DOM sheets adopted into the root node; subclasses add their own."
+            },
+            {
+              "kind": "field",
+              "name": "block",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-radio'",
+              "description": "BEM block of the light-DOM markup; subclasses use their own."
             },
             {
               "kind": "field",
@@ -11504,7 +11677,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether this option is checked. The group keeps it in sync; as an\nattribute it marks the option checked by default.",
+              "description": "Whether this option is checked. The group keeps it in sync; as an\r\nattribute it marks the option checked by default.",
               "attribute": "checked",
               "default": "false"
             },
@@ -11622,7 +11795,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether this option is checked. The group keeps it in sync; as an\nattribute it marks the option checked by default.",
+              "description": "Whether this option is checked. The group keeps it in sync; as an\r\nattribute it marks the option checked by default.",
               "fieldName": "checked",
               "attribute": "checked",
               "default": "false"
@@ -12655,6 +12828,71 @@
           "declaration": {
             "name": "adoptLightStyles",
             "module": "src/components/shared/light-styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/shared/strings.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createStrings",
+          "return": {
+            "type": {
+              "text": "StringTable<T>"
+            }
+          },
+          "parameters": [
+            {
+              "name": "defaults",
+              "type": {
+                "text": "T"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "formatString",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "template",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "values",
+              "type": {
+                "text": "Record<string, string | number>"
+              }
+            }
+          ],
+          "description": "Replaces `{name}` placeholders in a template."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "createStrings",
+          "declaration": {
+            "name": "createStrings",
+            "module": "src/components/shared/strings.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatString",
+          "declaration": {
+            "name": "formatString",
+            "module": "src/components/shared/strings.ts"
           }
         }
       ]
@@ -18351,6 +18589,611 @@
           "declaration": {
             "name": "toast",
             "module": "src/components/toast/toaster.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/toggle-button-group/toggle-button-group.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "setToggleButtonGroupStrings",
+          "description": "Replaces the built-in strings of `und-toggle-button-group` (for example with a Hindi bundle)."
+        },
+        {
+          "kind": "class",
+          "description": "A group of toggle buttons with single or multiple selection. Items are\r\n`und-button` / `und-icon-button` (or native `<button>`) children with a\r\n`value`; the group owns their pressed state (`aria-pressed`), keeps one\r\ntab stop (arrow keys, Home and End move between items, mirrored in RTL\r\nfor the horizontal layout) and submits the pressed values under `name`\r\nthrough `ElementInternals` (one entry per pressed item). In single mode,\r\npressing the pressed item clears the selection unless `required` is set.",
+          "name": "UndToggleButtonGroup",
+          "cssProperties": [
+            {
+              "description": "Gap between buttons (separated).",
+              "name": "--und-button-group-gap",
+              "inheritedFrom": {
+                "name": "UndButtonGroup",
+                "module": "src/components/button-group/button-group.ts"
+              }
+            },
+            {
+              "description": "Corner radius of the outer corners (attached).",
+              "name": "--und-button-group-radius",
+              "inheritedFrom": {
+                "name": "UndButtonGroup",
+                "module": "src/components/button-group/button-group.ts"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "description": "Toggle items: `und-button`, `und-icon-button` or `<button>` elements with a `value`.",
+              "name": "",
+              "inheritedFrom": {
+                "name": "UndButtonGroup",
+                "module": "src/components/button-group/button-group.ts"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-toggle-button-group'",
+              "inheritedFrom": {
+                "name": "UndButtonGroup",
+                "module": "src/components/button-group/button-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "multiple",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows more than one pressed item.",
+              "attribute": "multiple",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Values of the pressed items. As an attribute: space-separated values\r\n(use the property for values that contain spaces). The initial value is\r\nwhat a form reset restores.",
+              "attribute": "value",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data, once per pressed item.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a selection: in single mode the pressed item cannot be cleared,\r\nand the form does not submit while nothing is pressed.",
+              "attribute": "required",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every item.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#dir",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#defaultValue",
+              "privacy": "private",
+              "type": {
+                "text": "string[] | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RovingTabindexController(this, { getItems: () => this.items, orientation: 'both', getDirection: () => this.#dir.dir, isDisabled: (item) => this.#isDisabled(item as ToggleItem), })"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "ToggleItem[]"
+              },
+              "description": "The toggle items, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form the group belongs to.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#isDisabled",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "ToggleItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#valueOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "ToggleItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#pressedValues",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string[]"
+                }
+              },
+              "description": "Values to treat as pressed: single mode keeps at most one."
+            },
+            {
+              "kind": "method",
+              "name": "#syncForm",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "pressed",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "description": "Native `<button>` items: the group handles the click itself."
+            },
+            {
+              "kind": "field",
+              "name": "#onPressedChange",
+              "privacy": "private",
+              "description": "`und-button` items flip themselves; the group takes over (controlled mode)."
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "ToggleItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the group (`aria-label`), for example \"Text style\".\nPrefer `aria-labelledby` on the host when a visible label exists.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndButtonGroup",
+                "module": "src/components/button-group/button-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'separated'"
+              },
+              "description": "`attached` joins the buttons into one strip; `separated` spaces them.",
+              "attribute": "variant",
+              "default": "'attached'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButtonGroup",
+                "module": "src/components/button-group/button-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Direction the buttons are laid out in.",
+              "attribute": "orientation",
+              "default": "'horizontal'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButtonGroup",
+                "module": "src/components/button-group/button-group.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<ToggleGroupChangeDetail>"
+              },
+              "description": "The user changed the selection.",
+              "name": "und-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allows more than one pressed item.",
+              "fieldName": "multiple",
+              "attribute": "multiple",
+              "default": "false"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Values of the pressed items. As an attribute: space-separated values\r\n(use the property for values that contain spaces). The initial value is\r\nwhat a form reset restores.",
+              "fieldName": "value",
+              "attribute": "value",
+              "default": "[]"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data, once per pressed item.",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a selection: in single mode the pressed item cannot be cleared,\r\nand the form does not submit while nothing is pressed.",
+              "fieldName": "required",
+              "attribute": "required",
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables every item.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the group (`aria-label`), for example \"Text style\".\nPrefer `aria-labelledby` on the host when a visible label exists.",
+              "fieldName": "label",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndButtonGroup",
+                "module": "src/components/button-group/button-group.ts"
+              }
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'attached' | 'separated'"
+              },
+              "description": "`attached` joins the buttons into one strip; `separated` spaces them.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'attached'",
+              "inheritedFrom": {
+                "name": "UndButtonGroup",
+                "module": "src/components/button-group/button-group.ts"
+              }
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Direction the buttons are laid out in.",
+              "fieldName": "orientation",
+              "attribute": "orientation",
+              "default": "'horizontal'",
+              "inheritedFrom": {
+                "name": "UndButtonGroup",
+                "module": "src/components/button-group/button-group.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UndButtonGroup",
+            "module": "/src/components/button-group/button-group.js"
+          },
+          "tagName": "und-toggle-button-group",
+          "customElement": true,
+          "summary": "A group of toggle buttons with single or multiple selection."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "setToggleButtonGroupStrings",
+          "declaration": {
+            "name": "setToggleButtonGroupStrings",
+            "module": "src/components/toggle-button-group/toggle-button-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndToggleButtonGroup",
+          "declaration": {
+            "name": "UndToggleButtonGroup",
+            "module": "src/components/toggle-button-group/toggle-button-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/toolbar/toolbar.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "toolbarStyles",
+          "default": "css` @layer und.components { :host { box-sizing: border-box; display: flex; flex-flow: row wrap; gap: var(--und-toolbar-gap, var(--und-space-2, 0.5rem)); align-items: center; padding: var(--und-toolbar-padding, var(--und-space-2, 0.5rem)); border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d6d8dd); border-radius: var(--und-toolbar-radius, var(--und-shape-control, 0.375rem)); background: var(--und-bg-surface, #fff); color: var(--und-fg-default, #23252c); } :host([orientation='vertical']) { flex-direction: column; align-items: stretch; inline-size: max-content; } :host([hidden]) { display: none; } ::slotted(und-divider) { align-self: stretch; margin: 0; } @media (forced-colors: active) { :host { border-color: CanvasText; } } } `"
+        },
+        {
+          "kind": "class",
+          "description": "A toolbar following the APG toolbar pattern: a container of controls\n(buttons, toggle button groups, links, selects, inputs) that is one tab\nstop. Arrow keys move between the controls (mirrored in RTL for the\nhorizontal layout), Home and End jump to the ends, and Tab leaves the\ntoolbar and returns to the control that was focused last. Controls inside\n`und-toggle-button-group` and `und-button-group` take part, and arrow keys\npressed inside text inputs, selects and textareas are left to them.",
+          "name": "UndToolbar",
+          "cssProperties": [
+            {
+              "description": "Gap between controls.",
+              "name": "--und-toolbar-gap"
+            },
+            {
+              "description": "Inner padding.",
+              "name": "--und-toolbar-padding"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-toolbar-radius"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The controls and `und-divider` separators.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-toolbar'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the toolbar (`aria-label`). Required when a page has\nmore than one toolbar.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Layout and arrow-key axis.",
+              "attribute": "orientation",
+              "default": "'horizontal'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#dir",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#foreignKey",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "True while the current keydown comes from a control that uses the arrow keys."
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "type": {
+                "text": "RovingTabindexController"
+              },
+              "default": "new RovingTabindexController(this, { getItems: () => (this.#foreignKey ? [] : this.items), get orientation() { return 'both'; }, getDirection: () => this.#dir.dir, })"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "description": "The controls the toolbar manages, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the toolbar (`aria-label`). Required when a page has\nmore than one toolbar.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Layout and arrow-key axis.",
+              "fieldName": "orientation",
+              "attribute": "orientation",
+              "default": "'horizontal'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-toolbar",
+          "customElement": true,
+          "summary": "A single tab stop with arrow-key navigation across its controls."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "toolbarStyles",
+          "declaration": {
+            "name": "toolbarStyles",
+            "module": "src/components/toolbar/toolbar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndToolbar",
+          "declaration": {
+            "name": "UndToolbar",
+            "module": "src/components/toolbar/toolbar.ts"
           }
         }
       ]

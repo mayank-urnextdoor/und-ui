@@ -1,0 +1,158 @@
+import { css, html, type PropertyValues, type TemplateResult } from 'lit';
+import { UndElement } from '../../base/UndElement.js';
+
+export type ButtonGroupVariant = 'attached' | 'separated';
+export type ButtonGroupOrientation = 'horizontal' | 'vertical';
+
+export const buttonGroupStyles = css`
+  @layer und.components {
+    :host {
+      --_r: var(--und-button-group-radius, var(--und-shape-control, 0.375rem));
+
+      display: inline-flex;
+      flex-direction: row;
+      max-inline-size: 100%;
+      vertical-align: middle;
+    }
+
+    :host([orientation='vertical']) {
+      flex-direction: column;
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+
+    :host([variant='separated']) {
+      flex-wrap: wrap;
+      gap: var(--und-button-group-gap, var(--und-space-2, 0.5rem));
+    }
+
+    /* Attached: neighbours share one border line and only the outer corners are round. */
+    :host(:not([variant='separated'])) ::slotted(*) {
+      --und-button-radius: 0;
+    }
+
+    :host(:not([variant='separated'])) ::slotted(:first-child) {
+      --und-button-radius: var(--_r) 0 0 var(--_r);
+    }
+
+    :host(:not([variant='separated'])) ::slotted(:last-child) {
+      --und-button-radius: 0 var(--_r) var(--_r) 0;
+    }
+
+    :host(:not([variant='separated'])) ::slotted(:only-child) {
+      --und-button-radius: var(--_r);
+    }
+
+    :host(:not([variant='separated']):dir(rtl)) ::slotted(:first-child) {
+      --und-button-radius: 0 var(--_r) var(--_r) 0;
+    }
+
+    :host(:not([variant='separated']):dir(rtl)) ::slotted(:last-child) {
+      --und-button-radius: var(--_r) 0 0 var(--_r);
+    }
+
+    :host(:not([variant='separated'])) ::slotted(:not(:first-child)) {
+      margin-inline-start: calc(-1 * var(--und-border-width, 1px));
+    }
+
+    :host(:not([variant='separated'])) ::slotted(:hover),
+    :host(:not([variant='separated'])) ::slotted(:focus-within) {
+      position: relative;
+      z-index: 1;
+    }
+
+    :host([orientation='vertical']:not([variant='separated'])) ::slotted(:first-child) {
+      --und-button-radius: var(--_r) var(--_r) 0 0;
+    }
+
+    :host([orientation='vertical']:not([variant='separated'])) ::slotted(:last-child) {
+      --und-button-radius: 0 0 var(--_r) var(--_r);
+    }
+
+    :host([orientation='vertical']:not([variant='separated'])) ::slotted(:only-child) {
+      --und-button-radius: var(--_r);
+    }
+
+    :host([orientation='vertical']:not([variant='separated'])) ::slotted(:not(:first-child)) {
+      margin-block-start: calc(-1 * var(--und-border-width, 1px));
+      margin-inline-start: 0;
+    }
+  }
+`;
+
+/**
+ * Groups related buttons into one visual unit and one landmark-free
+ * `role="group"` with a name. Tab still visits every button (this is a
+ * layout and labelling component, not a composite widget: use
+ * `und-toolbar` for arrow-key navigation, or `und-toggle-button-group` for
+ * selection). `attached` joins the buttons into one segmented strip,
+ * `separated` keeps them apart with a gap.
+ *
+ * @summary Groups related buttons visually and as a named group.
+ * @tag und-button-group
+ *
+ * @slot - `und-button` or `und-icon-button` elements (or native buttons).
+ *
+ * @cssprop [--und-button-group-gap] - Gap between buttons (separated).
+ * @cssprop [--und-button-group-radius] - Corner radius of the outer corners (attached).
+ */
+export class UndButtonGroup extends UndElement {
+  static override tagName = 'und-button-group';
+  static override styles = buttonGroupStyles;
+
+  static override properties = {
+    label: {},
+    variant: { reflect: true },
+    orientation: { reflect: true },
+  };
+
+  /**
+   * Accessible name of the group (`aria-label`), for example "Text style".
+   * Prefer `aria-labelledby` on the host when a visible label exists.
+   * @attr label
+   */
+  declare label: string | undefined;
+
+  /**
+   * `attached` joins the buttons into one strip; `separated` spaces them.
+   * @attr variant
+   */
+  declare variant: ButtonGroupVariant;
+
+  /**
+   * Direction the buttons are laid out in.
+   * @attr orientation
+   */
+  declare orientation: ButtonGroupOrientation;
+
+  constructor() {
+    super();
+    this.variant = 'attached';
+    this.orientation = 'horizontal';
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    if (!this.hasAttribute('role')) this.setAttribute('role', 'group');
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated(changed);
+    if (this.label) this.setAttribute('aria-label', this.label);
+    else if (changed.has('label') && changed.get('label') !== undefined) {
+      this.removeAttribute('aria-label');
+    }
+  }
+
+  protected override render(): TemplateResult {
+    return html`<slot></slot>`;
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'und-button-group': UndButtonGroup;
+  }
+}
