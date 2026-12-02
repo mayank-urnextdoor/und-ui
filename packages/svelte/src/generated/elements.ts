@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased name resolves to
 // the augmented module, so tsc drops the import from the emitted .d.ts.
 import type { HTMLAttributes as SvelteHTMLAttributes } from 'svelte/elements';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndCenter as UndCenterElement, UndChatComposer as UndChatComposerElement, UndChatLayout as UndChatLayoutElement, UndChatMessage as UndChatMessageElement, UndCheckbox as UndCheckboxElement, UndCitation as UndCitationElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndContextMenu as UndContextMenuElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndHoverCard as UndHoverCardElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndInfoTip as UndInfoTipElement, UndKbd as UndKbdElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndList as UndListElement, UndListItem as UndListItemElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMobileNav as UndMobileNavElement, UndMoreMenu as UndMoreMenuElement, UndMultiSelect as UndMultiSelectElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSelect as UndSelectElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimeInput as UndTimeInputElement, UndTimer as UndTimerElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndCenter as UndCenterElement, UndChatComposer as UndChatComposerElement, UndChatLayout as UndChatLayoutElement, UndChatMessage as UndChatMessageElement, UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCitation as UndCitationElement, UndClickableCard as UndClickableCardElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndContextMenu as UndContextMenuElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFileInput as UndFileInputElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndHoverCard as UndHoverCardElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndInfoTip as UndInfoTipElement, UndInputGroup as UndInputGroupElement, UndKbd as UndKbdElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndList as UndListElement, UndListItem as UndListItemElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMobileNav as UndMobileNavElement, UndMoreMenu as UndMoreMenuElement, UndMultiSelect as UndMultiSelectElement, UndNumberInput as UndNumberInputElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSegmentedControl as UndSegmentedControlElement, UndSegmentedControlItem as UndSegmentedControlItemElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndStep as UndStepElement, UndStepper as UndStepperElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimeInput as UndTimeInputElement, UndTimer as UndTimerElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module 'svelte/elements' {
   export interface SvelteHTMLElements {
@@ -209,6 +209,14 @@ declare module 'svelte/elements' {
       commandfor?: UndButtonElement['commandFor'];
       'onund-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
     };
+    'und-button-group': Omit<SvelteHTMLAttributes<UndButtonGroupElement>, 'label' | 'variant' | 'orientation'> & {
+      /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
+      label?: UndButtonGroupElement['label'];
+      /** `attached` joins the buttons into one strip; `separated` spaces them. */
+      variant?: UndButtonGroupElement['variant'];
+      /** Direction the buttons are laid out in. */
+      orientation?: UndButtonGroupElement['orientation'];
+    };
     'und-calendar': Omit<SvelteHTMLAttributes<UndCalendarElement>, 'mode' | 'value' | 'start' | 'end' | 'min' | 'max' | 'months' | 'locale' | 'weekStart' | 'week-start' | 'hideOutsideDays' | 'hide-outside-days' | 'today' | 'isDateDisabled'> & {
       /** `single` selects one date, `range` selects a start and an end. */
       mode?: UndCalendarElement['mode'];
@@ -386,6 +394,23 @@ declare module 'svelte/elements' {
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
+    'und-checkbox-list': Omit<SvelteHTMLAttributes<UndCheckboxListElement>, 'label' | 'description' | 'error' | 'name' | 'required' | 'disabled' | 'value'> & {
+      /** Visible group label (referenced by `aria-labelledby`). */
+      label?: UndCheckboxListElement['label'];
+      /** Help text for the group, referenced by `aria-describedby`. */
+      description?: UndCheckboxListElement['description'];
+      /** Error message for the group. Setting it marks the options invalid. */
+      error?: UndCheckboxListElement['error'];
+      /** Name shared by the options and submitted with the form data (one entry per checked option). */
+      name?: UndCheckboxListElement['name'];
+      /** Requires at least one checked option before the form submits. */
+      required?: UndCheckboxListElement['required'];
+      /** Disables every option. */
+      disabled?: UndCheckboxListElement['disabled'];
+      /** Values of the checked options, in DOM order. Setting it checks exactly those options. */
+      value?: UndCheckboxListElement['value'];
+      'onchange'?: (event: Event) => void;
+    };
     'und-citation': Omit<SvelteHTMLAttributes<UndCitationElement>, 'index' | 'href' | 'target' | 'label' | 'sourceTitle' | 'source-title'> & {
       /** The citation number (1-based). */
       index?: UndCitationElement['index'];
@@ -398,6 +423,21 @@ declare module 'svelte/elements' {
       /** Title of the source, used in the accessible name. */
       sourceTitle?: UndCitationElement['sourceTitle'];
       'source-title'?: UndCitationElement['sourceTitle'];
+    };
+    'und-clickable-card': Omit<SvelteHTMLAttributes<UndClickableCardElement>, 'disabled' | 'variant' | 'headingLevel' | 'heading-level' | 'href' | 'target' | 'rel'> & {
+      /** Disables the card. A button is disabled natively; a link is not rendered. */
+      disabled?: UndClickableCardElement['disabled'];
+      /** Surface style. */
+      variant?: UndClickableCardElement['variant'];
+      /** Level of the heading (1 to 6), so the card fits the page outline. */
+      headingLevel?: UndClickableCardElement['headingLevel'];
+      /** Makes the card interactive: the heading becomes a link whose hit area covers the card. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
+      href?: UndClickableCardElement['href'];
+      /** Link target (with `href`). Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
+      target?: UndClickableCardElement['target'];
+      /** Link relationship (with `href`). */
+      rel?: UndClickableCardElement['rel'];
+      'heading-level'?: UndClickableCardElement['headingLevel'];
     };
     'und-code': Omit<SvelteHTMLAttributes<UndCodeElement>, never> & {
     };
@@ -764,6 +804,34 @@ declare module 'svelte/elements' {
       headingLevel?: UndEmptyStateElement['headingLevel'];
       'heading-level'?: UndEmptyStateElement['headingLevel'];
     };
+    'und-file-input': Omit<SvelteHTMLAttributes<UndFileInputElement>, 'accept' | 'multiple' | 'maxSize' | 'max-size' | 'maxFiles' | 'max-files' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+      /** Accepted file types, as on a native file input: extensions (`.pdf`), MIME types (`image/png`) or wildcards (`image/*`), comma-separated. */
+      accept?: UndFileInputElement['accept'];
+      /** Allows choosing and dropping several files. */
+      multiple?: UndFileInputElement['multiple'];
+      /** Largest accepted size of one file, in bytes. */
+      maxSize?: UndFileInputElement['maxSize'];
+      /** Largest number of files (with `multiple`). */
+      maxFiles?: UndFileInputElement['maxFiles'];
+      /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+      label?: UndFileInputElement['label'];
+      /** Help text under the label, referenced by `aria-describedby`. */
+      description?: UndFileInputElement['description'];
+      /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+      error?: UndFileInputElement['error'];
+      /** Requires a value before the form submits (native constraint validation). */
+      required?: UndFileInputElement['required'];
+      /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+      optional?: UndFileInputElement['optional'];
+      /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+      disabled?: UndFileInputElement['disabled'];
+      /** Name submitted with the form data. */
+      name?: UndFileInputElement['name'];
+      'max-size'?: UndFileInputElement['maxSize'];
+      'max-files'?: UndFileInputElement['maxFiles'];
+      'onchange'?: (event: Event) => void;
+      'onund-reject'?: (event: CustomEvent<unknown>) => void;
+    };
     'und-form-field': Omit<SvelteHTMLAttributes<UndFormFieldElement>, 'label' | 'description' | 'error' | 'required' | 'optional'> & {
       /** Visible label text. */
       label?: UndFormFieldElement['label'];
@@ -898,6 +966,60 @@ declare module 'svelte/elements' {
       /** Whether the popover is open. */
       open?: UndInfoTipElement['open'];
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+    };
+    'und-input-group': Omit<SvelteHTMLAttributes<UndInputGroupElement>, 'type' | 'value' | 'defaultValue' | 'default-value' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'inputMode' | 'inputmode' | 'enterKeyHint' | 'enterkeyhint' | 'minLength' | 'minlength' | 'maxLength' | 'maxlength' | 'pattern' | 'min' | 'max' | 'step' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+      /** Input type. */
+      type?: UndInputGroupElement['type'];
+      /** Current value. The `value` attribute also sets the default value that a form reset restores, as on a native input. */
+      value?: UndInputGroupElement['value'];
+      /** Value restored on form reset (defaults to the initial `value`). */
+      defaultValue?: UndInputGroupElement['defaultValue'];
+      /** Size of the field. */
+      size?: UndInputGroupElement['size'];
+      /** Makes the value read-only (still focusable and submitted). */
+      readOnly?: UndInputGroupElement['readOnly'];
+      /** Placeholder hint. Never a substitute for a label. */
+      placeholder?: UndInputGroupElement['placeholder'];
+      /** Autofill hint, passed through (WCAG 1.3.5), for example `email` or `name`. */
+      autocomplete?: UndInputGroupElement['autocomplete'];
+      /** Virtual keyboard hint (`numeric`, `decimal`, `tel`, `email`, ...). */
+      inputMode?: UndInputGroupElement['inputMode'];
+      /** Label of the virtual keyboard's Enter key (`search`, `next`, `send`, ...). */
+      enterKeyHint?: UndInputGroupElement['enterKeyHint'];
+      /** Minimum length (native validation). */
+      minLength?: UndInputGroupElement['minLength'];
+      /** Maximum length (native, counted in UTF-16 code units). */
+      maxLength?: UndInputGroupElement['maxLength'];
+      /** Pattern the value must match (native validation). */
+      pattern?: UndInputGroupElement['pattern'];
+      /** Minimum for `type="number"`. */
+      min?: UndInputGroupElement['min'];
+      /** Maximum for `type="number"`. */
+      max?: UndInputGroupElement['max'];
+      /** Step for `type="number"`. */
+      step?: UndInputGroupElement['step'];
+      /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+      label?: UndInputGroupElement['label'];
+      /** Help text under the label, referenced by `aria-describedby`. */
+      description?: UndInputGroupElement['description'];
+      /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+      error?: UndInputGroupElement['error'];
+      /** Requires a value before the form submits (native constraint validation). */
+      required?: UndInputGroupElement['required'];
+      /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+      optional?: UndInputGroupElement['optional'];
+      /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+      disabled?: UndInputGroupElement['disabled'];
+      /** Name submitted with the form data. */
+      name?: UndInputGroupElement['name'];
+      'default-value'?: UndInputGroupElement['defaultValue'];
+      readonly?: boolean;
+      inputmode?: UndInputGroupElement['inputMode'];
+      enterkeyhint?: UndInputGroupElement['enterKeyHint'];
+      minlength?: UndInputGroupElement['minLength'];
+      maxlength?: UndInputGroupElement['maxLength'];
+      'oninput'?: (event: InputEvent) => void;
+      'onchange'?: (event: Event) => void;
     };
     'und-kbd': Omit<SvelteHTMLAttributes<UndKbdElement>, never> & {
     };
@@ -1107,6 +1229,62 @@ declare module 'svelte/elements' {
       'onchange'?: (event: Event) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
+    'und-number-input': Omit<SvelteHTMLAttributes<UndNumberInputElement>, 'value' | 'defaultValue' | 'default-value' | 'min' | 'max' | 'step' | 'largeStep' | 'large-step' | 'locale' | 'currency' | 'minimumFractionDigits' | 'minimum-fraction-digits' | 'maximumFractionDigits' | 'maximum-fraction-digits' | 'noGrouping' | 'no-grouping' | 'noSteppers' | 'no-steppers' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+      /** The numeric value, or `null` when empty. The `value` attribute also sets the default that a form reset restores. */
+      value?: UndNumberInputElement['value'];
+      /** Value restored on form reset (defaults to the initial `value`). */
+      defaultValue?: UndNumberInputElement['defaultValue'];
+      /** Smallest allowed value. Typed values are clamped to it on commit. */
+      min?: UndNumberInputElement['min'];
+      /** Largest allowed value. Typed values are clamped to it on commit. */
+      max?: UndNumberInputElement['max'];
+      /** Amount of Up, Down and the stepper buttons. */
+      step?: UndNumberInputElement['step'];
+      /** Amount of Page Up and Page Down (default: ten steps). */
+      largeStep?: UndNumberInputElement['largeStep'];
+      /** BCP 47 locale used to format and parse (for example `en-IN`, `de-DE`, `hi-IN-u-nu-deva`). Defaults to the page language. */
+      locale?: UndNumberInputElement['locale'];
+      /** ISO 4217 currency code (`INR`): formats as money. */
+      currency?: UndNumberInputElement['currency'];
+      /** Fewest fraction digits shown. */
+      minimumFractionDigits?: UndNumberInputElement['minimumFractionDigits'];
+      /** Most fraction digits shown (default 3, or the digits of `step`). */
+      maximumFractionDigits?: UndNumberInputElement['maximumFractionDigits'];
+      /** Turns thousands grouping off. */
+      noGrouping?: UndNumberInputElement['noGrouping'];
+      /** Hides the stepper buttons (keyboard and wheel-free stepping still work). */
+      noSteppers?: UndNumberInputElement['noSteppers'];
+      /** Size of the field. */
+      size?: UndNumberInputElement['size'];
+      /** Makes the value read-only (still focusable and submitted). */
+      readOnly?: UndNumberInputElement['readOnly'];
+      /** Placeholder hint. Never a substitute for a label. */
+      placeholder?: UndNumberInputElement['placeholder'];
+      /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+      label?: UndNumberInputElement['label'];
+      /** Help text under the label, referenced by `aria-describedby`. */
+      description?: UndNumberInputElement['description'];
+      /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+      error?: UndNumberInputElement['error'];
+      /** Requires a value before the form submits (native constraint validation). */
+      required?: UndNumberInputElement['required'];
+      /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+      optional?: UndNumberInputElement['optional'];
+      /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+      disabled?: UndNumberInputElement['disabled'];
+      /** Name submitted with the form data. */
+      name?: UndNumberInputElement['name'];
+      'default-value'?: UndNumberInputElement['defaultValue'];
+      'large-step'?: UndNumberInputElement['largeStep'];
+      'minimum-fraction-digits'?: UndNumberInputElement['minimumFractionDigits'];
+      'maximum-fraction-digits'?: UndNumberInputElement['maximumFractionDigits'];
+      'no-grouping'?: boolean;
+      'no-steppers'?: boolean;
+      readonly?: boolean;
+      'oninput'?: (event: InputEvent) => void;
+      'onchange'?: (event: Event) => void;
+      'onund-value-change'?: (event: CustomEvent<unknown>) => void;
+    };
     'und-outline': Omit<SvelteHTMLAttributes<UndOutlineElement>, 'label' | 'heading' | 'target' | 'minLevel' | 'min-level' | 'maxLevel' | 'max-level' | 'current' | 'items' | 'targetElement'> & {
       /** Accessible name of the navigation landmark (localise it). */
       label?: UndOutlineElement['label'];
@@ -1231,6 +1409,29 @@ declare module 'svelte/elements' {
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
+    'und-radio-list': Omit<SvelteHTMLAttributes<UndRadioListElement>, 'label' | 'description' | 'error' | 'value' | 'defaultValue' | 'default-value' | 'name' | 'required' | 'disabled' | 'orientation'> & {
+      /** Visible group label (referenced by `aria-labelledby`). */
+      label?: UndRadioListElement['label'];
+      /** Help text for the group, referenced by `aria-describedby`. */
+      description?: UndRadioListElement['description'];
+      /** Error message for the group. Setting it marks the group invalid. */
+      error?: UndRadioListElement['error'];
+      /** Value of the checked option (`''` when none is checked). */
+      value?: UndRadioListElement['value'];
+      /** Value checked after a form reset (defaults to the initial value). */
+      defaultValue?: UndRadioListElement['defaultValue'];
+      /** Name shared by the options and submitted with the form data. */
+      name?: UndRadioListElement['name'];
+      /** Requires a choice before the form submits. */
+      required?: UndRadioListElement['required'];
+      /** Disables every option. */
+      disabled?: UndRadioListElement['disabled'];
+      /** Layout of the options. Arrow keys work in both directions either way. */
+      orientation?: UndRadioListElement['orientation'];
+      'default-value'?: UndRadioListElement['defaultValue'];
+      'oninput'?: (event: InputEvent) => void;
+      'onchange'?: (event: Event) => void;
+    };
     'und-resize-handle': Omit<SvelteHTMLAttributes<UndResizeHandleElement>, 'orientation' | 'value' | 'min' | 'max' | 'step' | 'collapsible' | 'collapsed' | 'for' | 'label'> & {
       /** `vertical` (default): a vertical bar that resizes width. `horizontal`: a horizontal bar that resizes height. */
       orientation?: UndResizeHandleElement['orientation'];
@@ -1266,6 +1467,41 @@ declare module 'svelte/elements' {
       /** Background: `default` (none) or `subtle`. */
       tone?: UndSectionElement['tone'];
     };
+    'und-segmented-control': Omit<SvelteHTMLAttributes<UndSegmentedControlElement>, 'orientation' | 'label' | 'description' | 'error' | 'value' | 'defaultValue' | 'default-value' | 'name' | 'required' | 'disabled'> & {
+      /** Layout of the segments. Unlike a plain radio group, a segmented control is horizontal by default. The arrow keys work in both directions either way. */
+      orientation?: UndSegmentedControlElement['orientation'];
+      /** Visible group label (referenced by `aria-labelledby`). */
+      label?: UndSegmentedControlElement['label'];
+      /** Help text for the group, referenced by `aria-describedby`. */
+      description?: UndSegmentedControlElement['description'];
+      /** Error message for the group. Setting it marks the group invalid. */
+      error?: UndSegmentedControlElement['error'];
+      /** Value of the checked option (`''` when none is checked). */
+      value?: UndSegmentedControlElement['value'];
+      /** Value checked after a form reset (defaults to the initial value). */
+      defaultValue?: UndSegmentedControlElement['defaultValue'];
+      /** Name shared by the options and submitted with the form data. */
+      name?: UndSegmentedControlElement['name'];
+      /** Requires a choice before the form submits. */
+      required?: UndSegmentedControlElement['required'];
+      /** Disables every option. */
+      disabled?: UndSegmentedControlElement['disabled'];
+      'default-value'?: UndSegmentedControlElement['defaultValue'];
+      'oninput'?: (event: InputEvent) => void;
+      'onchange'?: (event: Event) => void;
+    };
+    'und-segmented-control-item': Omit<SvelteHTMLAttributes<UndSegmentedControlItemElement>, 'value' | 'label' | 'description' | 'checked' | 'disabled'> & {
+      /** Value submitted, and the group's `value`, when this option is checked. */
+      value?: UndSegmentedControlItemElement['value'];
+      /** Visible label text (or pass the label as children). */
+      label?: UndSegmentedControlItemElement['label'];
+      /** Help text under the option label. */
+      description?: UndSegmentedControlItemElement['description'];
+      /** Whether this option is checked. The group keeps it in sync; as an attribute it marks the option checked by default. */
+      checked?: UndSegmentedControlItemElement['checked'];
+      /** Disables this option only. */
+      disabled?: UndSegmentedControlItemElement['disabled'];
+    };
     'und-select': Omit<SvelteHTMLAttributes<UndSelectElement>, 'mode' | 'size' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'disabled' | 'required' | 'open' | 'value'> & {
       /** `auto` chooses per browser; `native` always keeps the native select; `custom` always renders the ARIA listbox. */
       mode?: UndSelectElement['mode'];
@@ -1292,6 +1528,33 @@ declare module 'svelte/elements' {
       'oninput'?: (event: Event) => void;
       'onchange'?: (event: Event) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-selectable-card': Omit<SvelteHTMLAttributes<UndSelectableCardElement>, 'type' | 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+      /** `checkbox` toggles on its own; `radio` selects one card of those that share a `name`. */
+      type?: UndSelectableCardElement['type'];
+      /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
+      checked?: UndSelectableCardElement['checked'];
+      /** Checked state restored on form reset (defaults to the initial `checked`). */
+      defaultChecked?: UndSelectableCardElement['defaultChecked'];
+      /** Value submitted with `name` when checked. */
+      value?: UndSelectableCardElement['value'];
+      /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+      label?: UndSelectableCardElement['label'];
+      /** Help text under the label, referenced by `aria-describedby`. */
+      description?: UndSelectableCardElement['description'];
+      /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+      error?: UndSelectableCardElement['error'];
+      /** Requires a value before the form submits (native constraint validation). */
+      required?: UndSelectableCardElement['required'];
+      /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+      optional?: UndSelectableCardElement['optional'];
+      /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+      disabled?: UndSelectableCardElement['disabled'];
+      /** Name submitted with the form data. */
+      name?: UndSelectableCardElement['name'];
+      'default-checked'?: UndSelectableCardElement['defaultChecked'];
+      'oninput'?: (event: InputEvent) => void;
+      'onchange'?: (event: Event) => void;
     };
     'und-side-nav': Omit<SvelteHTMLAttributes<UndSideNavElement>, 'label' | 'collapsed' | 'collapsible' | 'collapseLabel' | 'collapse-label' | 'expandLabel' | 'expand-label'> & {
       /** Accessible name of the navigation landmark (localise it). */
@@ -1414,6 +1677,35 @@ declare module 'svelte/elements' {
       tone?: UndStatusDotElement['tone'];
       /** Accessible name of a dot that has no visible text ("Online"). Ignored when the element has text. */
       label?: UndStatusDotElement['label'];
+    };
+    'und-step': Omit<SvelteHTMLAttributes<UndStepElement>, 'label' | 'description' | 'status' | 'state' | 'orientation' | 'index' | 'total' | 'clickable'> & {
+      /** Visible label (or pass the label as children). */
+      label?: UndStepElement['label'];
+      /** Supporting text under the label. */
+      description?: UndStepElement['description'];
+      /** Set to `error` to flag the step. Otherwise the stepper derives the state. */
+      status?: UndStepElement['status'];
+      /** The step's state, managed by `und-stepper`. */
+      state?: UndStepElement['state'];
+      /** Layout, managed by `und-stepper`. */
+      orientation?: UndStepElement['orientation'];
+      index?: UndStepElement['index'];
+      total?: UndStepElement['total'];
+      clickable?: UndStepElement['clickable'];
+    };
+    'und-stepper': Omit<SvelteHTMLAttributes<UndStepperElement>, 'current' | 'orientation' | 'label' | 'clickable' | 'nonLinear' | 'non-linear'> & {
+      /** Zero-based position of the current step. A value past the last step marks every step completed. */
+      current?: UndStepperElement['current'];
+      /** Layout of the steps. */
+      orientation?: UndStepperElement['orientation'];
+      /** Accessible name of the list (`aria-label`), for example "Checkout progress". */
+      label?: UndStepperElement['label'];
+      /** Makes the steps the user can go to buttons. */
+      clickable?: UndStepperElement['clickable'];
+      /** With `clickable`, lets the user go to any step, not only completed ones. */
+      nonLinear?: UndStepperElement['nonLinear'];
+      'non-linear'?: boolean;
+      'onund-step-select'?: (event: CustomEvent<unknown>) => void;
     };
     'und-switch': Omit<SvelteHTMLAttributes<UndSwitchElement>, 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
       /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
@@ -1737,6 +2029,25 @@ declare module 'svelte/elements' {
       /** Key (with optional `Alt+`, `Ctrl+`, `Shift+`, `Meta+`) that moves focus to the newest toast. Set it to an empty string to turn it off. */
       hotkey?: UndToasterElement['hotkey'];
     };
+    'und-toggle-button-group': Omit<SvelteHTMLAttributes<UndToggleButtonGroupElement>, 'multiple' | 'value' | 'name' | 'required' | 'disabled' | 'label' | 'variant' | 'orientation'> & {
+      /** Allows more than one pressed item. */
+      multiple?: UndToggleButtonGroupElement['multiple'];
+      /** Values of the pressed items. As an attribute: space-separated values (use the property for values that contain spaces). The initial value is what a form reset restores. */
+      value?: UndToggleButtonGroupElement['value'];
+      /** Name submitted with the form data, once per pressed item. */
+      name?: UndToggleButtonGroupElement['name'];
+      /** Requires a selection: in single mode the pressed item cannot be cleared, and the form does not submit while nothing is pressed. */
+      required?: UndToggleButtonGroupElement['required'];
+      /** Disables every item. */
+      disabled?: UndToggleButtonGroupElement['disabled'];
+      /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
+      label?: UndToggleButtonGroupElement['label'];
+      /** `attached` joins the buttons into one strip; `separated` spaces them. */
+      variant?: UndToggleButtonGroupElement['variant'];
+      /** Direction the buttons are laid out in. */
+      orientation?: UndToggleButtonGroupElement['orientation'];
+      'onund-change'?: (event: CustomEvent<unknown>) => void;
+    };
     'und-token': Omit<SvelteHTMLAttributes<UndTokenElement>, 'value' | 'removable' | 'disabled' | 'removeLabel' | 'remove-label'> & {
       /** Identifies the token in `und-remove`; defaults to its text. */
       value?: UndTokenElement['value'];
@@ -1803,6 +2114,12 @@ declare module 'svelte/elements' {
       'onchange'?: (event: Event) => void;
       'onund-change'?: (event: CustomEvent<unknown>) => void;
       'onund-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
+    };
+    'und-toolbar': Omit<SvelteHTMLAttributes<UndToolbarElement>, 'label' | 'orientation'> & {
+      /** Accessible name of the toolbar (`aria-label`). Required when a page has more than one toolbar. */
+      label?: UndToolbarElement['label'];
+      /** Layout and arrow-key axis. */
+      orientation?: UndToolbarElement['orientation'];
     };
     'und-tooltip': Omit<SvelteHTMLAttributes<UndTooltipElement>, 'open' | 'htmlFor' | 'for' | 'placement' | 'offset' | 'openDelay' | 'open-delay' | 'closeDelay' | 'close-delay' | 'disabled'> & {
       /** Whether the tooltip is visible. Set it to show or hide the tooltip from code. */
@@ -1927,4 +2244,4 @@ declare module 'svelte/elements' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-layout', 'und-chat-message', 'und-checkbox', 'und-citation', 'und-code', 'und-code-block', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-info-tip', 'und-kbd', 'und-lightbox', 'und-link', 'und-list', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-outline', 'und-overflow-list', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-select', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-spinner', 'und-stack', 'und-status-dot', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-token', 'und-tokenizer', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-layout', 'und-chat-message', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-info-tip', 'und-input-group', 'und-kbd', 'und-lightbox', 'und-link', 'und-list', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;
