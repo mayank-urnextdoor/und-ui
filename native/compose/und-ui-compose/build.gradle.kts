@@ -7,7 +7,12 @@ plugins {
 
 android {
     namespace = "dev.undui.compose"
-    compileSdk = 36
+    // Compose 1.13 (BOM 2026.11.01) and androidx.core 1.19 require compileSdk 37.1 or later.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         minSdk = 24
