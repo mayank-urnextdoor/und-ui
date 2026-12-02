@@ -20,12 +20,7 @@ Requirements: React 19, React Native 0.82 or later (New Architecture), Reanimate
 react-native-worklets. Expo SDK 54 and later ship all of these.
 
 ```sh
-# Until the first rn-v* GitHub Release exists, build the tarballs locally:
-pnpm --filter @und-ui/react-native build   # also builds @und-ui/tokens through turbo
-(cd packages/tokens && pnpm pack)
-(cd native/react-native && pnpm pack)      # rewrites workspace:* to the tokens version
-
-npm install ./und-ui-tokens-0.1.0.tgz ./und-ui-react-native-0.1.0.tgz
+npm install @und-ui/react-native   # brings @und-ui/tokens with it
 npx expo install react-native-reanimated react-native-worklets
 ```
 

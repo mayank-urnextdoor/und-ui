@@ -131,7 +131,7 @@ UND UI is new (v0.1.0). The libraries below are mature and widely used, so read 
 | Docs site with live examples                                          | **N**            | Y         | Y               | Y          | Y         | Y           | Y         | Y            | Y           | Y         | Y           |
 | Production maturity                                                   | **New (v0.1.0)** | High      | High            | High       | Very high | High        | Very high | High         | High        | Very high | Medium-high |
 
-1. All five are generated from one manifest. Only the React wrappers have runtime tests; Vue, Angular, Svelte and Solid are type-checked.
+1. All five are generated from one manifest. React, Vue and Angular have runtime tests; Svelte and Solid are type-checked.
 2. Covers most components. Menu, drawer and toast need JavaScript.
 3. Previews: 8 Flutter widgets and 5 components each for SwiftUI, Jetpack Compose and React Native. SwiftUI and Compose are built and tested in CI only.
 4. Automated checks only (axe, keyboard, accessibility tree, contrast). No manual screen reader pass or independent audit yet.
@@ -145,7 +145,7 @@ Competitor cells are our reading of each project's documentation in December 202
 - **41 web components** (`und-*` custom elements) built with Lit 3. They work in any framework or with none, and render on the server through Lit SSR.
 - **Form controls that behave like native ones.** The real `<input>`, `<label>`, hint and error live in the light DOM, so autofill, password managers, form reset, constraint validation and IME input work as usual ([ADR 0002](docs/adr/0002-light-dom-first-forms.md)).
 - **A CSS-only layer** (`@und-ui/css`) with `.und-*` classes for pages without JavaScript, plus styles that keep the layout and text of the web components readable before they load. Fields with a nested native `<input>` stay usable; most other elements are text only until they upgrade ([per-component table](docs/no-js.md)).
-- **Generated framework wrappers** for React 19, Vue 3, Angular 21+, Svelte 5 and Solid 2, built from the Custom Elements Manifest. Nobody edits them by hand. The React wrappers are runtime-tested; the others are type-checked.
+- **Generated framework wrappers** for React 19, Vue 3, Angular 21+, Svelte 5 and Solid 2, built from the Custom Elements Manifest. Nobody edits them by hand. The React, Vue and Angular wrappers are runtime-tested; Svelte and Solid are type-checked.
 - **Design tokens** in DTCG 2025.10 format: six themes, light and dark modes, a "more contrast" variant, three densities, and reduced motion and transparency. They compile to CSS, SCSS, JS/TS, JSON, Tailwind v4, Swift, Kotlin, Dart, React Native and Android XML.
 - **Self-hosted OFL fonts**: Inter, Noto Sans for nine Indic scripts plus Arabic and Hebrew, Anek and Geist Mono. Pages never call a font CDN at runtime.
 - **Email-safe snippets**: a table-based button and card with inline hex and px values that Outlook understands.
@@ -153,23 +153,23 @@ Competitor cells are our reading of each project's documentation in December 202
 
 ## Platform support
 
-| Stack                           | Package                             | Status                                                                                     |
-| ------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------ |
-| Web components (any framework)  | `@und-ui/core`                      | Experimental. 41 elements, tested in Chromium, Firefox and WebKit, plus SSR                |
-| React 19                        | `@und-ui/react`                     | Experimental. Generated components, with runtime and type tests                            |
-| Vue 3                           | `@und-ui/vue`                       | Experimental. Generated, with `v-model`. Type tests only, no runtime tests yet             |
-| Angular 21+                     | `@und-ui/angular`                   | Experimental. Standalone directives and `ControlValueAccessor` forms. No runtime tests yet |
-| Svelte 5                        | `@und-ui/svelte`                    | Experimental. Element type declarations only (use the elements directly)                   |
-| Solid 2                         | `@und-ui/solid`                     | Experimental. JSX type declarations only (use the elements directly)                       |
-| Plain HTML, PHP, Django, Rails  | `@und-ui/css`                       | Experimental. CSS twins for most components; menu, drawer and toast need JavaScript        |
-| Tailwind CSS v4                 | `@und-ui/tailwind`                  | Experimental. CSS-first preset: token `@theme`, variants and `und-*` utilities             |
-| Email                           | `@und-ui/email`                     | Experimental. Button and card only                                                         |
-| Design tokens (every platform)  | `@und-ui/tokens`                    | Experimental. Six themes and all the outputs listed above                                  |
-| Fonts                           | `@und-ui/fonts`                     | Experimental. 24 WOFF2 files, one subset per script                                        |
-| Flutter                         | `und_ui` (`native/flutter`)         | Preview. 8 widgets: Text, Button, IconButton, Badge, Card, Switch, Checkbox, TextField     |
-| SwiftUI (iOS, macOS, visionOS)  | `UndUI` (`native/swift`)            | Preview. 5 components: Text, Button, Badge, Card, Switch. Built and tested in CI only      |
-| Jetpack Compose (Android)       | `und-ui-compose` (`native/compose`) | Preview. 5 components: Text, Button, Badge, Card, Switch. Built and tested in CI only      |
-| React Native (New Architecture) | `@und-ui/react-native`              | Preview. 5 components: Text, Button, Badge, Card, Switch                                   |
+| Stack                           | Package                             | Status                                                                                                 |
+| ------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Web components (any framework)  | `@und-ui/core`                      | Experimental. 41 elements, tested in Chromium, Firefox and WebKit, plus SSR                            |
+| React 19                        | `@und-ui/react`                     | Experimental. Generated components, with runtime and type tests                                        |
+| Vue 3                           | `@und-ui/vue`                       | Experimental. Generated, with `v-model`. Runtime and strict template type tests                        |
+| Angular 21+                     | `@und-ui/angular`                   | Experimental. Standalone directives, `ControlValueAccessor` forms and `undControlError`. Runtime tests |
+| Svelte 5                        | `@und-ui/svelte`                    | Experimental. Element type declarations only (use the elements directly)                               |
+| Solid 2                         | `@und-ui/solid`                     | Experimental. JSX type declarations only (use the elements directly)                                   |
+| Plain HTML, PHP, Django, Rails  | `@und-ui/css`                       | Experimental. CSS twins for most components; menu, drawer and toast need JavaScript                    |
+| Tailwind CSS v4                 | `@und-ui/tailwind`                  | Experimental. CSS-first preset: token `@theme`, variants and `und-*` utilities                         |
+| Email                           | `@und-ui/email`                     | Experimental. Button and card only                                                                     |
+| Design tokens (every platform)  | `@und-ui/tokens`                    | Experimental. Six themes and all the outputs listed above                                              |
+| Fonts                           | `@und-ui/fonts`                     | Experimental. 24 WOFF2 files, one subset per script                                                    |
+| Flutter                         | `und_ui` (`native/flutter`)         | Preview. 8 widgets: Text, Button, IconButton, Badge, Card, Switch, Checkbox, TextField                 |
+| SwiftUI (iOS, macOS, visionOS)  | `UndUI` (`native/swift`)            | Preview. 5 components: Text, Button, Badge, Card, Switch. Built and tested in CI only                  |
+| Jetpack Compose (Android)       | `und-ui-compose` (`native/compose`) | Preview. 5 components: Text, Button, Badge, Card, Switch. Built and tested in CI only                  |
+| React Native (New Architecture) | `@und-ui/react-native`              | Preview. 5 components: Text, Button, Badge, Card, Switch                                               |
 
 "Experimental" means the code is tested but the API may still change. "Preview" means a small first set of components.
 
