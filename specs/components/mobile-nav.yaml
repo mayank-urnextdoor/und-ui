@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: mobile-nav
+name: Mobile navigation
+tag: und-mobile-nav
+specVersion: 0.1.0
+summary: A hamburger button that opens the site navigation in an off-canvas panel.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+anatomy: [toggle, icon, drawer, scrim, closeButton, focusRing]
+
+props:
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the panel is open.
+  label:
+    type: string
+    default: Menu
+    attribute: label
+    description: The panel title.
+  toggleLabel:
+    type: string
+    default: Open menu
+    attribute: toggle-label
+    description: Accessible name of the toggle button (localise it).
+  closeLabel:
+    type: string
+    default: Close menu
+    attribute: close-label
+    description: Accessible name of the panel close button.
+  placement:
+    type: enum
+    values: [start, end]
+    default: start
+    attribute: placement
+    description: The edge the panel slides from; follows the text direction.
+
+events:
+  - name: und-open-change
+    description: The panel opened or closed. The toggle and navigation fire it from this element (cancelable); Escape and the close button fire it from the inner drawer.
+    cancelable: true
+    detail: '{ open: boolean, reason: string }'
+
+slots:
+  default: The navigation shown in the panel (a nav element or und-side-nav).
+  toggle: Replaces the hamburger icon.
+
+states: [enabled, hovered, focused, expanded, open]
+
+tokens:
+  toggle.foreground: fg.default
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: button (aria-expanded, aria-haspopup=dialog) that opens a modal dialog (und-drawer)
+  name: toggle-label names the button; label names the dialog.
+  keyboard:
+    - key: Enter / Space
+      action: Opens the panel from the toggle.
+    - key: Tab / Shift+Tab
+      action: Moves inside the panel; focus is trapped while it is open.
+    - key: Escape
+      action: Closes the panel and returns focus to the toggle.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - The panel is an und-drawer, so it is a modal dialog with native inert background, scroll lock and focus return.
+    - Activating a link inside the panel, or a popstate or hashchange, closes the panel. Links that open another window do not.
+    - Hide the element above your breakpoint in your own CSS; the toggle itself is not responsive.
+
+platforms:
+  web:
+    element: und-mobile-nav
+    notes: No CSS twin; the panel needs a dialog and script. Use .und-dialog with your own toggle for a script-free variant.
+  flutter:
+    mapping: UndMobileNav on Drawer with a menu IconButton (tooltip is the toggle label).
+  swiftui:
+    mapping: NavigationSplitView sidebar toggle or a sheet with a menu button.
+  compose:
+    mapping: ModalNavigationDrawer with an IconButton opening it.
+  react-native:
+    mapping: Pressable menu button opening a Modal drawer.
