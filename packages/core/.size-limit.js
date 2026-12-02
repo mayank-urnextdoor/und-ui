@@ -355,6 +355,17 @@ const entries = [
     limit: '3 kB',
   },
   {
+    // Wave 3: structured search (fields, operators, values, query parser, the
+    // shared listbox). Measured 8.49 kB, plus ~3%.
+    name: 'und-power-search (excl. runtime)',
+    path: 'dist/power-search.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '8.75 kB',
+  },
+  {
     // Wave 2 data pass: selection, resize, expandable rows and the sort helper
     // (the budget was 3 kB). Measured 5.58 kB, plus ~3%.
     name: 'und-table (excl. runtime)',

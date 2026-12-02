@@ -5,7 +5,7 @@
 // UND UI form controls. Import from `@und-ui/angular/forms` (needs @angular/forms).
 import { DestroyRef, Directive, type DoCheck, ElementRef, forwardRef, inject, Input } from '@angular/core';
 import { ControlContainer, NG_VALUE_ACCESSOR, NgControl, type AbstractControl, type ControlValueAccessor, type ValidationErrors } from '@angular/forms';
-import type { UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCombobox as UndComboboxElement, UndDateInput as UndDateInputElement, UndInputGroup as UndInputGroupElement, UndMultiSelect as UndMultiSelectElement, UndNumberInput as UndNumberInputElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndSegmentedControl as UndSegmentedControlElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSlider as UndSliderElement, UndSwitch as UndSwitchElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndTimeInput as UndTimeInputElement, UndTokenizer as UndTokenizerElement, UndTypeahead as UndTypeaheadElement } from '@und-ui/core';
+import type { UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCombobox as UndComboboxElement, UndDateInput as UndDateInputElement, UndInputGroup as UndInputGroupElement, UndMultiSelect as UndMultiSelectElement, UndNumberInput as UndNumberInputElement, UndPowerSearch as UndPowerSearchElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndSegmentedControl as UndSegmentedControlElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSlider as UndSliderElement, UndSwitch as UndSwitchElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndTimeInput as UndTimeInputElement, UndTokenizer as UndTokenizerElement, UndTypeahead as UndTypeaheadElement } from '@und-ui/core';
 
 /** Connects `<und-checkbox>` to Angular forms through `checked`. */
 @Directive({
@@ -267,6 +267,46 @@ export class UndNumberInputValueAccessor implements ControlValueAccessor {
   }
 
   registerOnChange(fn: (value: UndNumberInputElement['value']) => void): void {
+    this.#onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.#el.disabled = disabled;
+  }
+
+  /** @internal IME: composing input events are skipped; compositionend commits. */
+  onUserChange(event: Event): void {
+    if ((event as InputEvent).isComposing) return;
+    this.#onChange(this.#el.value);
+  }
+}
+
+/** Connects `<und-power-search>` to Angular forms through `value`. */
+@Directive({
+  selector: 'und-power-search[ngModel], und-power-search[formControl], und-power-search[formControlName]',
+  host: {
+    '(input)': 'onUserChange($event)',
+    '(compositionend)': 'onUserChange($event)',
+    '(focusout)': 'onTouched()',
+  },
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UndPowerSearchValueAccessor), multi: true },
+  ],
+})
+export class UndPowerSearchValueAccessor implements ControlValueAccessor {
+  readonly #el: UndPowerSearchElement = inject<ElementRef<UndPowerSearchElement>>(ElementRef).nativeElement;
+  #onChange: (value: UndPowerSearchElement['value']) => void = () => {};
+  onTouched: () => void = () => {};
+
+  writeValue(value: UndPowerSearchElement['value'] | null): void {
+    this.#el.value = value ?? '';
+  }
+
+  registerOnChange(fn: (value: UndPowerSearchElement['value']) => void): void {
     this.#onChange = fn;
   }
 
@@ -835,4 +875,4 @@ export class UndControlError implements DoCheck {
 }
 
 /** Every value accessor and `UndControlError`, for a standalone component's `imports`. */
-export const UND_UI_FORMS = [UndCheckboxValueAccessor, UndCheckboxListValueAccessor, UndComboboxValueAccessor, UndDateInputValueAccessor, UndInputGroupValueAccessor, UndMultiSelectValueAccessor, UndNumberInputValueAccessor, UndRadioGroupValueAccessor, UndRadioListValueAccessor, UndSegmentedControlValueAccessor, UndSelectValueAccessor, UndSelectableCardValueAccessor, UndSliderValueAccessor, UndSwitchValueAccessor, UndTextFieldValueAccessor, UndTextareaValueAccessor, UndTimeInputValueAccessor, UndTokenizerValueAccessor, UndTypeaheadValueAccessor, UndControlError] as const;
+export const UND_UI_FORMS = [UndCheckboxValueAccessor, UndCheckboxListValueAccessor, UndComboboxValueAccessor, UndDateInputValueAccessor, UndInputGroupValueAccessor, UndMultiSelectValueAccessor, UndNumberInputValueAccessor, UndPowerSearchValueAccessor, UndRadioGroupValueAccessor, UndRadioListValueAccessor, UndSegmentedControlValueAccessor, UndSelectValueAccessor, UndSelectableCardValueAccessor, UndSliderValueAccessor, UndSwitchValueAccessor, UndTextFieldValueAccessor, UndTextareaValueAccessor, UndTimeInputValueAccessor, UndTokenizerValueAccessor, UndTypeaheadValueAccessor, UndControlError] as const;

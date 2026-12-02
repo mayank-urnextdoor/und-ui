@@ -71,6 +71,7 @@ import { UndOutline } from './und-outline.js';
 import { UndOverflowList } from './und-overflow-list.js';
 import { UndPagination } from './und-pagination.js';
 import { UndPopover } from './und-popover.js';
+import { UndPowerSearch } from './und-power-search.js';
 import { UndProgress } from './und-progress.js';
 import { UndRadio } from './und-radio.js';
 import { UndRadioGroup } from './und-radio-group.js';
@@ -190,6 +191,7 @@ export { UndOutline } from './und-outline.js';
 export { UndOverflowList } from './und-overflow-list.js';
 export { UndPagination } from './und-pagination.js';
 export { UndPopover } from './und-popover.js';
+export { UndPowerSearch } from './und-power-search.js';
 export { UndProgress } from './und-progress.js';
 export { UndRadio } from './und-radio.js';
 export { UndRadioGroup } from './und-radio-group.js';
@@ -241,7 +243,7 @@ export { UndTypeahead } from './und-typeahead.js';
 export { UndVisuallyHidden } from './und-visually-hidden.js';
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-layout', 'und-chat-message', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-info-tip', 'und-input-group', 'und-kbd', 'und-lightbox', 'und-link', 'und-list', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-layout', 'und-chat-message', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-info-tip', 'und-input-group', 'und-kbd', 'und-lightbox', 'und-link', 'und-list', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-pagination', 'und-popover', 'und-power-search', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;
 
 /**
  * For `compilerOptions.isCustomElement` (Vite: `vue({ template: { compilerOptions } })`)
@@ -321,6 +323,7 @@ export const UndUi: Plugin = {
     app.component('UndOverflowList', UndOverflowList);
     app.component('UndPagination', UndPagination);
     app.component('UndPopover', UndPopover);
+    app.component('UndPowerSearch', UndPowerSearch);
     app.component('UndProgress', UndProgress);
     app.component('UndRadio', UndRadio);
     app.component('UndRadioGroup', UndRadioGroup);
@@ -444,6 +447,7 @@ declare module 'vue' {
     UndOverflowList: typeof UndOverflowList;
     UndPagination: typeof UndPagination;
     UndPopover: typeof UndPopover;
+    UndPowerSearch: typeof UndPowerSearch;
     UndProgress: typeof UndProgress;
     UndRadio: typeof UndRadio;
     UndRadioGroup: typeof UndRadioGroup;

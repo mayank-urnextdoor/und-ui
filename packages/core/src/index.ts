@@ -47,6 +47,7 @@ export * from './components/accordion/accordion.js';
 export * from './components/tabs/tabs.js';
 export * from './components/breadcrumb/breadcrumb.js';
 export * from './components/pagination/pagination.js';
+export * from './components/power-search/power-search.js';
 export * from './components/table/table.js';
 export * from './components/button-group/button-group.js';
 export * from './components/checkbox-list/checkbox-list.js';

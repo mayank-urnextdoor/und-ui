@@ -70,6 +70,7 @@ export * from './und-outline.js';
 export * from './und-overflow-list.js';
 export * from './und-pagination.js';
 export * from './und-popover.js';
+export * from './und-power-search.js';
 export * from './und-progress.js';
 export * from './und-radio.js';
 export * from './und-radio-group.js';
