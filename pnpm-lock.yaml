@@ -343,6 +343,9 @@ importers:
       axe-core:
         specifier: ^4.14.1
         version: 4.14.1
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
       playwright:
         specifier: ^1.65.1
         version: 1.65.1
@@ -572,9 +575,30 @@ importers:
       '@types/node':
         specifier: ^22.20.7
         version: 22.20.7
+      '@und-ui/angular':
+        specifier: workspace:*
+        version: link:../packages/angular
+      '@und-ui/core':
+        specifier: workspace:*
+        version: link:../packages/core
+      '@und-ui/react':
+        specifier: workspace:*
+        version: link:../packages/react
+      '@und-ui/solid':
+        specifier: workspace:*
+        version: link:../packages/solid
+      '@und-ui/svelte':
+        specifier: workspace:*
+        version: link:../packages/svelte
+      '@und-ui/vue':
+        specifier: workspace:*
+        version: link:../packages/vue
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
       vitest:
         specifier: ^4.1.12
         version: 4.1.12(@types/node@22.20.7)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))

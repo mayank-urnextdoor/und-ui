@@ -45,6 +45,15 @@ const excludeLazyFiles = (config) => {
   return config;
 };
 
+/** The autoloader's element modules (`import('./button.js')`) are what it loads, not what it costs. */
+const excludeElementEntries = (config) => {
+  const previous = config.external;
+  config.external = (id, ...rest) =>
+    /^\.\/[a-z-]+\.js$/.test(id) ||
+    (typeof previous === 'function' ? previous(id, ...rest) : false);
+  return config;
+};
+
 const entries = [
   {
     name: 'core runtime (Lit + UndElement + controllers + utils)',
@@ -353,6 +362,16 @@ const entries = [
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
     limit: '3 kB',
+  },
+  {
+    name: 'autoloader (excl. the elements it loads)',
+    path: 'dist/autoloader.js',
+    import: '*',
+    gzip: true,
+    modifyRolldownConfig: excludeElementEntries,
+    // Target from the lean pass: under 1.5 kB with ~100 elements. Measured
+    // 0.8 kB with 41; each element adds about 10 bytes.
+    limit: '1.5 kB',
   },
   {
     name: 'all elements incl. runtime (CDN bundle)',

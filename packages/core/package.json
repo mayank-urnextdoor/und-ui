@@ -36,6 +36,10 @@
       "types": "./dist/all.d.ts",
       "default": "./dist/all.js"
     },
+    "./autoloader.js": {
+      "types": "./dist/autoloader.d.ts",
+      "default": "./dist/autoloader.js"
+    },
     "./button.js": {
       "types": "./dist/button.d.ts",
       "default": "./dist/button.js"
@@ -213,11 +217,13 @@
       "default": "./dist/utils/*.js"
     },
     "./custom-elements.json": "./custom-elements.json",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./cdn/*": "./dist/cdn/*"
   },
   "customElements": "custom-elements.json",
   "sideEffects": [
     "./dist/all.js",
+    "./dist/autoloader.js",
     "./dist/button.js",
     "./dist/dialog.js",
     "./dist/drawer.js",
@@ -258,7 +264,8 @@
     "./dist/breadcrumb.js",
     "./dist/breadcrumb-item.js",
     "./dist/pagination.js",
-    "./dist/table.js"
+    "./dist/table.js",
+    "./dist/cdn/**"
   ],
   "files": [
     "dist",
@@ -268,7 +275,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node scripts/sync-light-styles.mjs --check && tsc -p tsconfig.build.json && node scripts/minify-css.mjs && cem analyze --config custom-elements-manifest.config.mjs",
+    "build": "node scripts/sync-light-styles.mjs --check && tsc -p tsconfig.build.json && node scripts/minify-css.mjs && cem analyze --config custom-elements-manifest.config.mjs && node scripts/build-autoloader.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --project ssr && vitest run --project browser",
     "size": "size-limit",
@@ -286,6 +293,7 @@
     "@und-ui/test-utils": "workspace:*",
     "@vitest/browser-playwright": "^4.1.12",
     "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
     "playwright": "^1.65.1",
     "size-limit": "^14.3.0",
     "vitest": "^4.1.12"
