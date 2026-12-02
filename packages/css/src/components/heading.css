@@ -1,0 +1,85 @@
+/*
+ * .und-heading: the CSS-only twin of <und-heading>. Put it on a real h1 to h6;
+ * the level is the element, the size is the modifier (the element's default
+ * size follows the level, here you choose it).
+ *
+ *   <h1 class="und-heading und-heading--xl">Community news</h1>
+ *   <h3 class="und-heading und-heading--sm und-heading--muted">Details</h3>
+ *
+ * Sizes: --sm, --md (default), --lg, --xl, --2xl. Indic languages (lang="hi")
+ * get taller lines so vowel signs are never clipped.
+ */
+@layer und.components {
+  .und-heading {
+    --_size: var(--und-text-heading-md-size, 1.375rem);
+    --_lh: var(--und-text-heading-md-lh, 1.3);
+    --_lh-indic: var(--und-text-heading-md-lh-indic, 1.5);
+    --_color: var(--und-fg-default, #23252c);
+
+    margin: 0;
+    color: var(--und-heading-color, var(--_color));
+    font-family: var(--und-typeface-heading, inherit);
+    font-size: var(--und-heading-font-size, var(--_size));
+    font-weight: var(--und-heading-font-weight, var(--und-font-weight-semibold, 600));
+    line-height: var(--_lh);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .und-heading--muted {
+    --_color: var(--und-fg-muted, #62646e);
+  }
+
+  .und-heading--sm {
+    --_size: var(--und-text-heading-sm-size, 1.125rem);
+    --_lh: var(--und-text-heading-sm-lh, 1.35);
+    --_lh-indic: var(--und-text-heading-sm-lh-indic, 1.55);
+  }
+
+  .und-heading--lg {
+    --_size: var(--und-text-heading-lg-size, 1.75rem);
+    --_lh: var(--und-text-heading-lg-lh, 1.25);
+    --_lh-indic: var(--und-text-heading-lg-lh-indic, 1.45);
+  }
+
+  .und-heading--xl {
+    --_size: var(--und-text-heading-xl-size, 2.125rem);
+    --_lh: var(--und-text-heading-xl-lh, 1.18);
+    --_lh-indic: var(--und-text-heading-xl-lh-indic, 1.4);
+  }
+
+  .und-heading--2xl {
+    --_size: var(--und-text-display-lg-size, 2.75rem);
+    --_lh: var(--und-text-display-lg-lh, 1.12);
+    --_lh-indic: var(--und-text-display-lg-lh-indic, 1.35);
+  }
+
+  .und-heading:is(
+    :lang(hi),
+    :lang(mr),
+    :lang(ne),
+    :lang(bn),
+    :lang(gu),
+    :lang(pa),
+    :lang(ta),
+    :lang(te),
+    :lang(kn),
+    :lang(ml),
+    :lang(or),
+    :lang(as),
+    :lang(sa),
+    :lang(kok)
+  ) {
+    line-height: var(--_lh-indic);
+  }
+}
+
+/* <und-heading> before it upgrades: keep the text readable at a heading size. */
+@layer und.base {
+  und-heading:not(:defined) {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+}
