@@ -370,7 +370,8 @@ export class UndResizeHandle extends UndElement {
   #onPointerDown = (event: PointerEvent): void => {
     if (event.button !== 0 || !this.target) return;
     event.preventDefault();
-    this.focus();
+    // The pointer is already on the handle: scrolling it into view would shift the layout mid-drag.
+    this.focus({ preventScroll: true });
     this._dragging = true;
     try {
       this.setPointerCapture(event.pointerId);

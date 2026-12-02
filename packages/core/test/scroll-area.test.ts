@@ -77,8 +77,8 @@ describe('und-scroll-area', () => {
     await userEvent.tab();
     expect(el.shadowRoot!.activeElement).toBe(viewport(el));
     await userEvent.keyboard('{End}');
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    expect(viewport(el).scrollTop).toBeGreaterThan(100);
+    // WebKit animates keyboard scrolling, so wait for it to arrive.
+    await expect.poll(() => viewport(el).scrollTop, { timeout: 5000 }).toBeGreaterThan(100);
   });
 
   it('draws a visible focus ring', async () => {
