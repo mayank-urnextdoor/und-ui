@@ -1,0 +1,26 @@
+# Changelog: und-ui-compose and und-ui-tokens (Android)
+
+Releases are tagged `android-vX.Y.Z` and install through JitPack. See
+[docs/install-native.md](../../docs/install-native.md).
+
+## Unreleased
+
+### Changed requirements for apps
+
+- **compileSdk 37.1 or later** (was 36). Compose 1.13 and AndroidX Core 1.19, which this release
+  depends on, require it.
+- **Compose BOM 2026.11.01 or later** (Compose 1.13; was BOM 2025.10.01, Compose 1.9).
+- **Kotlin 2.3 or later** (was 2.2). The library is built with Kotlin 2.4.21.
+- Unchanged: minSdk 24, JVM target 17, JDK 17 to build.
+
+### Build
+
+- Gradle 9.9.2 and Android Gradle Plugin 9.5.3 with AGP's built-in Kotlin support (the
+  `org.jetbrains.kotlin.android` plugin is no longer applied).
+- Robolectric 4.18.1.
+
+## 0.1.0 (2026-12-02)
+
+- First preview: `UndTheme` with the six UND themes, and the Text, Button, Badge, Card, Switch and Spinner
+  components on Compose Foundation (no Material 3), plus the `und-ui-tokens` module generated from the
+  shared design tokens.

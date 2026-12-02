@@ -184,6 +184,67 @@ async function exercise(page) {
     'combobox value',
     () => document.querySelector('#combobox').value === 'delhi',
   );
+
+  // Wave 2 inputs. Indicator, number and stepper state go through the CSSOM,
+  // adopted style sheets and ElementInternals: no inline styles, no HTML sinks.
+  await page.click('#segmented und-segmented-control-item:nth-of-type(2) input');
+  await waitFor(page, 'segmented control value', () => {
+    const control = document.querySelector('#segmented');
+    const indicator = control.shadowRoot.querySelector('.indicator');
+    return (
+      control.value === 'grid' &&
+      indicator.hidden === false &&
+      indicator.style.getPropertyValue('--_w') !== ''
+    );
+  });
+
+  await page.focus('#number input');
+  await page.keyboard.press('ArrowUp');
+  await waitFor(page, 'number input stepped', () => {
+    const el = document.querySelector('#number');
+    return el.value === 1501 && el.querySelector('input').value === '1,501';
+  });
+  await page.keyboard.press('Tab');
+
+  await page.setInputFiles('#file input[type="file"]', [
+    { name: 'a.pdf', mimeType: 'application/pdf', buffer: Buffer.from('x') },
+  ]);
+  await waitFor(
+    page,
+    'file listed',
+    () => document.querySelectorAll('#file .und-file-input__item').length === 1,
+  );
+  await page.click('#file .und-file-input__remove');
+  await waitFor(
+    page,
+    'file removed',
+    () => document.querySelectorAll('#file .und-file-input__item').length === 0,
+  );
+
+  await page.click('#toggles und-button:first-of-type');
+  await waitFor(page, 'toggle pressed', () => {
+    const group = document.querySelector('#toggles');
+    return group.value.length === 1 && group.value[0] === 'bold';
+  });
+
+  await page.evaluate(() =>
+    document.querySelector('#stepper').steps[0].shadowRoot.querySelector('button').click(),
+  );
+  await waitFor(page, 'stepper moved', () => document.querySelector('#stepper').current === 0);
+
+  await page.click('#checks und-checkbox:first-of-type label');
+  await waitFor(
+    page,
+    'checkbox list value',
+    () => document.querySelector('#checks').value.join() === 'mail',
+  );
+
+  await page.click('#radios und-radio:nth-of-type(2) label');
+  await waitFor(page, 'radio list value', () => document.querySelector('#radios').value === 'team');
+
+  await page.focus('#tool-1');
+  await page.keyboard.press('ArrowRight');
+  await waitFor(page, 'toolbar moved focus', () => document.activeElement?.id === 'tool-2');
 }
 
 async function runPass(server, name, browserType, { stubInvokers = false } = {}) {

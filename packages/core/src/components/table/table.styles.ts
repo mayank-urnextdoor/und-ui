@@ -23,6 +23,34 @@ export const tableStyles = css`
       overscroll-behavior-inline: contain;
     }
 
+    .selection {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      padding-block: 0.5rem;
+      padding-inline: var(--und-table-cell-padding-inline, 0.75rem);
+      background: var(--und-table-toolbar-bg, var(--und-accent-bg, #edf2fe));
+      color: var(--und-fg-default, #1b1d21);
+      font-weight: 600;
+    }
+
+    .selection[hidden] {
+      display: none;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
     .scroll:focus-visible {
       outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
       outline-offset: var(--und-focus-ring-offset, 2px);
@@ -83,8 +111,25 @@ export const tableLightStyles = css`
       padding-inline: var(--und-table-cell-padding-inline-compact, 0.5rem);
     }
 
+    :where(und-table[sticky-first-column])
+      > table
+      > :is(tbody, tfoot)
+      > tr
+      > :is(th, td):first-child {
+      background: var(--und-bg-surface, #fff);
+    }
+
+    :where(und-table[resizable]) > table > thead > tr > th {
+      position: relative;
+      box-sizing: border-box;
+    }
+
     :where(und-table[striped]) > table > tbody > tr:nth-child(even) > :is(th, td) {
       background: var(--und-table-stripe-bg, var(--und-bg-subtle, #f4f5f7));
+    }
+
+    :where(und-table) > table > tbody > tr[data-selected] > :is(th, td) {
+      background: var(--und-table-selected-bg, var(--und-accent-bg, #edf2fe));
     }
 
     :where(und-table[sticky-header]) > table > thead > tr > th {
@@ -145,6 +190,150 @@ export const tableLightStyles = css`
       opacity: 1;
     }
 
+    :where(und-table[sticky-first-column])
+      > table
+      > :is(thead, tbody, tfoot)
+      > tr
+      > :is(th, td):first-child {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+    }
+
+    :where(und-table[sticky-first-column]) > table > thead > tr > th:first-child {
+      z-index: 2;
+    }
+
+    :where(und-table)
+      > table
+      > tbody
+      > tr:is([data-level='2'], [aria-level='2'])
+      > [data-tree-cell] {
+      padding-inline-start: calc(
+        var(--und-table-cell-padding-inline, 0.75rem) + var(--und-table-indent, 1.25rem)
+      );
+    }
+
+    :where(und-table)
+      > table
+      > tbody
+      > tr:is([data-level='3'], [aria-level='3'])
+      > [data-tree-cell] {
+      padding-inline-start: calc(
+        var(--und-table-cell-padding-inline, 0.75rem) + 2 * var(--und-table-indent, 1.25rem)
+      );
+    }
+
+    :where(und-table)
+      > table
+      > tbody
+      > tr:is([data-level='4'], [aria-level='4'])
+      > [data-tree-cell] {
+      padding-inline-start: calc(
+        var(--und-table-cell-padding-inline, 0.75rem) + 3 * var(--und-table-indent, 1.25rem)
+      );
+    }
+
+    :where(und-table)
+      > table
+      > tbody
+      > tr:is([data-level='5'], [aria-level='5'])
+      > [data-tree-cell] {
+      padding-inline-start: calc(
+        var(--und-table-cell-padding-inline, 0.75rem) + 4 * var(--und-table-indent, 1.25rem)
+      );
+    }
+
+    :where(und-table)
+      > table
+      > tbody
+      > tr:is([data-level='6'], [aria-level='6'])
+      > [data-tree-cell] {
+      padding-inline-start: calc(
+        var(--und-table-cell-padding-inline, 0.75rem) + 5 * var(--und-table-indent, 1.25rem)
+      );
+    }
+
+    :where(und-table) > table button[data-expand] {
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: var(--und-target-min, 24px);
+      block-size: var(--und-target-min, 24px);
+      margin: 0;
+      margin-inline-end: 0.25rem;
+      padding: 0;
+      border: 0;
+      border-radius: var(--und-radius-control, 0.375rem);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+
+    :where(und-table) > table button[data-expand]:hover {
+      background: var(--und-bg-muted-hover, #e3e5e9);
+    }
+
+    :where(und-table) > table button[data-expand]:focus-visible {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: var(--und-focus-ring-offset, 2px);
+    }
+
+    :where(und-table) > table button[data-expand]::before {
+      inline-size: 0.4em;
+      block-size: 0.4em;
+      border-block-start: 2px solid currentcolor;
+      border-inline-end: 2px solid currentcolor;
+      transform: rotate(45deg);
+      content: '';
+    }
+
+    :where(und-table) > table button[data-expand]:dir(rtl)::before {
+      transform: rotate(-135deg);
+    }
+
+    :where(und-table) > table button[data-expand][aria-expanded='true']::before {
+      transform: rotate(135deg);
+    }
+
+    :where(und-table) > table :is(input[data-select-row], input[data-select-all]) {
+      inline-size: var(--und-target-min, 24px);
+      block-size: var(--und-target-min, 24px);
+      margin: 0;
+      vertical-align: middle;
+      accent-color: var(--und-accent-solid, #1f4fd1);
+    }
+
+    :where(und-table) > table [data-und-resizer] {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      inline-size: 0.5rem;
+      cursor: col-resize;
+      touch-action: none;
+    }
+
+    :where(und-table) > table [data-und-resizer]::after {
+      position: absolute;
+      inset-block: 0.25rem;
+      inset-inline-start: calc(50% - 1px);
+      inline-size: 2px;
+      background: var(--und-table-resizer-color, var(--und-border-default, #b9bec6));
+      content: '';
+    }
+
+    :where(und-table) > table [data-und-resizer]:is(:hover, [data-dragging])::after {
+      background: var(--und-focus-ring-color, #1f4fd1);
+    }
+
+    :where(und-table) > table [data-und-resizer]:focus-visible {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+    }
+
     @media (prefers-reduced-motion: reduce) {
       :where(und-table) > table > thead > tr > th[aria-sort] > button {
         transition: none;
@@ -152,6 +341,19 @@ export const tableLightStyles = css`
     }
 
     @media (forced-colors: active) {
+      :where(und-table) > table [data-und-resizer]::after {
+        background: CanvasText;
+      }
+
+      :where(und-table) > table [data-und-resizer]:focus-visible {
+        outline-color: Highlight;
+      }
+
+      :where(und-table) > table > tbody > tr[data-selected] > :is(th, td) {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+      }
       :where(und-table) > table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
         border-color: CanvasText;
       }

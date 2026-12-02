@@ -60,3 +60,7 @@ export * from './components/selectable-card/selectable-card.js';
 export * from './components/stepper/stepper.js';
 export * from './components/toggle-button-group/toggle-button-group.js';
 export * from './components/toolbar/toolbar.js';
+export * from './components/token/token.js';
+export * from './components/tokenizer/tokenizer.js';
+export * from './components/multi-select/multi-select.js';
+export * from './components/typeahead/typeahead.js';

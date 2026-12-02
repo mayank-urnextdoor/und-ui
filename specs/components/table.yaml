@@ -4,7 +4,7 @@ id: table
 name: Table
 tag: und-table
 specVersion: 0.1.0
-summary: A styled native table with responsive overflow and sortable headers.
+summary: A styled native table with responsive overflow, sorting, row selection, column resize, sticky header and first column, and expandable or tree rows.
 status:
   web: experimental
   css: experimental
@@ -13,7 +13,22 @@ status:
   compose: planned
   react-native: planned
 apg: https://www.w3.org/WAI/ARIA/apg/patterns/table/
-anatomy: [scrollRegion, table, caption, header, headerCell, sortButton, sortIndicator, row, cell]
+anatomy:
+  [
+    scrollRegion,
+    table,
+    caption,
+    header,
+    headerCell,
+    sortButton,
+    sortIndicator,
+    row,
+    cell,
+    selectionBar,
+    selectCheckbox,
+    resizeHandle,
+    expandButton,
+  ]
 
 props:
   label:
@@ -36,6 +51,26 @@ props:
     default: false
     attribute: sticky-header
     description: Keeps the header row visible while the region scrolls vertically (set --und-table-max-height).
+  stickyFirstColumn:
+    type: boolean
+    default: false
+    attribute: sticky-first-column
+    description: Keeps the first column visible while the region scrolls horizontally.
+  resizable:
+    type: boolean
+    default: false
+    attribute: resizable
+    description: Adds a focusable separator handle to each header cell (data-resize="false" or a column span opts out).
+  selectionMessage:
+    type: string
+    default: '{count} selected'
+    attribute: selection-message
+    description: Text of the selected-count status (live region and selection bar); {count} is replaced.
+  resizeLabel:
+    type: string
+    default: 'Resize {column} column'
+    attribute: resize-label
+    description: Accessible name of a resize handle; {column} is replaced by the header text.
   sortMessage:
     type: string
     default: 'Sorted by {column}, {direction}'
@@ -58,8 +93,19 @@ events:
     cancelable: true
     detail: '{ key: string; direction: "ascending" | "descending"; column: number }'
 
+  - name: und-selection-change
+    description: The user changed the row selection (row checkbox or select-all).
+    detail: '{ count: number; values: string[] }'
+  - name: und-column-resize
+    description: The user resized a column by keyboard or pointer.
+    detail: '{ column: number; width: number }'
+  - name: und-expand-change
+    description: The user expanded or collapsed a row with its disclosure button.
+    detail: '{ id: string; expanded: boolean }'
+
 slots:
   default: A native table element with a caption (or the label attribute).
+  selection: Bulk actions, shown above the table while rows are selected.
 
 states: [enabled, focused, selected]
 
@@ -73,6 +119,9 @@ tokens:
   sortButton.hover.background: bg.muted-hover
   focusRing.width: focus-ring.width
   focusRing.offset: focus-ring.offset
+  selectedRow.background: accent.bg
+  selectionBar.background: accent.bg
+  resizeHandle.color: border.default
   focusRing.color: focus-ring.color
 
 a11y:
@@ -82,13 +131,24 @@ a11y:
     - key: Tab
       action: Moves to the scroll region (only when it overflows, so it can be scrolled with arrow keys) and to sortable header buttons.
     - key: Enter / Space
-      action: On a sortable header button, sorts ascending, then descending.
+      action: On a sortable header button, sorts ascending, then descending. On an expand button, toggles the row. On a checkbox, toggles it.
+    - key: Left Arrow / Right Arrow
+      action: On a column resize handle, narrows or widens the column by 16 px (Shift makes it 80 px). Reversed in right-to-left text.
+    - key: Home / End
+      action: On a column resize handle, sets the minimum or maximum width.
   minTarget:
     web: 24px (WCAG 2.5.8) for sort buttons
   announce:
     sort: '"Sorted by {column}, {direction}" in a polite live region.'
+    selection: '"{count} selected" in a polite status region whenever the count changes.'
   notes:
-    - Not a data grid; no arrow-key cell navigation (APG table pattern).
+    - Not a data grid; no arrow-key cell navigation (APG table pattern). Tree rows stay a plain table, not a treegrid.
+    - Selection uses real checkboxes written by the author (input data-select-row value, input data-select-all); select-all is checked or indeterminate to match. Give each an accessible name ("Select Asha Rao").
+    - Expandable and tree rows use a button with data-expand and aria-expanded in the row toggles every row whose data-parent is that row id, to any depth. aria-level is not valid on rows of a plain table (axe aria-conditional-attr), so the level is a data-level attribute (2 and up) that drives indentation of the cell marked data-tree-cell; the hierarchy is conveyed by indentation and by each button aria-expanded state.
+    - Sorting keeps detail and child rows (data-parent) with their parent and sorts the top-level rows only.
+    - Resize handles are role separator with aria-orientation vertical, aria-valuenow, aria-valuemin and aria-valuemax (data-min-width and data-max-width on the th override the 48 and 800 px defaults). Resizing freezes the other columns at their current width. Dragging has a keyboard alternative; for a single-pointer alternative call resizeColumn(index, width) from your own controls.
+    - The element writes handles into header cells and toggles hidden and data-selected on rows; frameworks that re-render those nodes should render the markup once.
+    - Deferred in this version are row and column virtualization, grouped rows, treegrid keyboard navigation.
     - Sortable header = th with aria-sort containing a button; only one header has a non-"none" aria-sort.
     - Use scope on header cells; the native table stays in light DOM so scope, headers and caption work as written.
     - Set data-sort-value on cells whose text is not a plain number or word (dates, formatted numbers).
@@ -97,7 +157,7 @@ platforms:
   web:
     element: und-table
     cssClass: .und-table
-    notes: Native table in light DOM styled by an adopted light-DOM stylesheet; shadow root holds only the scroll region. CSS-only twin uses .und-table-scroll + .und-table.
+    notes: Native table in light DOM styled by an adopted light-DOM stylesheet; shadow root holds only the scroll region, the selection bar and a status region. CSS-only twin uses .und-table-scroll + .und-table with --sticky-header, --sticky-first-column, --resizable, a .und-table-selection bar and the same data-selected, data-level and data-tree-cell hooks (the behaviour needs JavaScript).
   flutter:
     mapping: Table / DataTable with Semantics for headers; sort via DataColumn.onSort.
   swiftui:

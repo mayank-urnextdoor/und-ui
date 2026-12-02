@@ -76,6 +76,60 @@
         <und-switch label="Dark mode"></und-switch>
       </section>
 
+      <section aria-label="Inputs">
+        <und-segmented-control id="segmented" label="View" value="list">
+          <und-segmented-control-item value="list">List</und-segmented-control-item>
+          <und-segmented-control-item value="grid">Grid</und-segmented-control-item>
+        </und-segmented-control>
+        <und-number-input
+          id="number"
+          label="Quantity"
+          locale="en-IN"
+          value="1500"
+        ></und-number-input>
+        <und-file-input id="file" label="Documents" multiple></und-file-input>
+        <und-toggle-button-group id="toggles" label="Style" multiple>
+          <und-button variant="outline" value="bold">Bold</und-button>
+          <und-button variant="outline" value="italic">Italic</und-button>
+        </und-toggle-button-group>
+        <und-stepper id="stepper" label="Progress" current="1" clickable>
+          <und-step label="Cart"></und-step>
+          <und-step label="Address"></und-step>
+          <und-step label="Pay"></und-step>
+        </und-stepper>
+        <und-checkbox-list id="checks" label="Notify me" name="notify">
+          <und-checkbox value="mail" label="Email" description="Weekly summary."></und-checkbox>
+          <und-checkbox value="sms" label="Text" description="Urgent only."></und-checkbox>
+        </und-checkbox-list>
+        <und-radio-list id="radios" label="Plan" name="plan" value="free">
+          <und-radio value="free" label="Free" description="Three projects."></und-radio>
+          <und-radio value="team" label="Team" description="Unlimited."></und-radio>
+        </und-radio-list>
+        <und-selectable-card
+          type="radio"
+          name="size"
+          value="m"
+          label="Medium"
+          description="Fits most"
+          checked
+        ></und-selectable-card>
+        <und-input-group label="Website">
+          <span slot="prefix">https://</span>
+          <span slot="suffix">.in</span>
+        </und-input-group>
+        <und-button-group label="Actions">
+          <und-button variant="outline">One</und-button>
+          <und-button variant="outline">Two</und-button>
+        </und-button-group>
+        <und-toolbar id="toolbar" label="Tools">
+          <und-button id="tool-1" variant="ghost">Cut</und-button>
+          <und-button id="tool-2" variant="ghost">Copy</und-button>
+        </und-toolbar>
+        <und-clickable-card id="clickable"
+          ><span slot="heading">Create project</span>Blank canvas.</und-clickable-card
+        >
+      </section>
+
       <section aria-label="Content">
         <und-link href="/elsewhere" target="_blank">Elsewhere</und-link>
         <und-card href="/card"><span slot="heading">Card</span>Body</und-card>

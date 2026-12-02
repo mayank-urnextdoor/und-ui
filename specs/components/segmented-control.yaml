@@ -56,9 +56,9 @@ props:
   orientation:
     type: enum
     values: [vertical, horizontal]
-    default: vertical
+    default: horizontal
     attribute: orientation
-    description: 'Layout of the segments; the arrow keys work in both directions either way.'
+    description: 'Layout of the segments (horizontal by default); the arrow keys work in both directions either way.'
 
 events:
   - name: input
@@ -102,7 +102,7 @@ platforms:
   web:
     element: und-segmented-control
     cssClass: .und-segmented-control
-    notes: 'Extends und-radio-group; segments are und-segmented-control-item (an und-radio with another block). The CSS twin is a radiogroup div with .und-segmented-item rows and no sliding indicator. The orientation default is vertical for the group base but a segmented control lays out horizontally.'
+    notes: 'Extends und-radio-group; segments are und-segmented-control-item (an und-radio with another block). The CSS twin is a radiogroup div with .und-segmented-item rows and no sliding indicator.'
   flutter:
     mapping: 'UndSegmentedControl (SegmentedButton with Semantics(inMutuallyExclusiveGroup)).'
   swiftui:

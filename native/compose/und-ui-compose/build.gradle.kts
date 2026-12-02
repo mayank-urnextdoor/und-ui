@@ -1,8 +1,5 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     `maven-publish`
     signing
@@ -10,7 +7,12 @@ plugins {
 
 android {
     namespace = "dev.undui.compose"
-    compileSdk = 36
+    // Compose 1.13 (BOM 2026.11.01) and androidx.core 1.19 require compileSdk 37.1 or later.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         minSdk = 24
@@ -20,6 +22,7 @@ android {
         compose = true
     }
 
+    // Built-in Kotlin takes its jvmTarget from targetCompatibility, so this sets Java and Kotlin.
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -40,12 +43,6 @@ android {
         singleVariant("release") {
             withSourcesJar()
         }
-    }
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 

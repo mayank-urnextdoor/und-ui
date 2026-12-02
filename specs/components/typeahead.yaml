@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: typeahead
+name: Typeahead
+tag: und-typeahead
+specVersion: 0.1.0
+summary: A search input with asynchronously loaded suggestions, a thin layer over combobox (debounced search event, loading and empty states, aria-busy listbox).
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
+anatomy:
+  [field, input, toggle, spinner, popup, listbox, option, group, groupLabel, message, focusRing]
+
+props:
+  value:
+    type: string
+    attribute: value
+    description: Committed value (selected option value, or typed text with allowCustomValue). The attribute is the initial and reset value.
+  label:
+    type: string
+    attribute: label
+    description: Visible label shown above the input (also the accessible name); a label element, aria-labelledby or aria-label also work.
+  description:
+    type: string
+    attribute: description
+    description: Help text under the label, exposed as the control's accessible description.
+  error:
+    type: string
+    attribute: error
+    description: Error message. Marks the control invalid (aria-invalid, custom validity) and shows the message with a visually hidden "Error:" prefix.
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: Placeholder text of the input.
+  name:
+    type: string
+    attribute: name
+    description: Form field name.
+    platforms: [web, css]
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Size of the control.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the control.
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: Requires a non-empty value.
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the listbox is open.
+  filter:
+    type: enum
+    values: [contains, starts-with, none]
+    default: none
+    attribute: filter
+    description: How typed text filters the options; none shows all options for server-side filtering.
+  allowCustomValue:
+    type: boolean
+    default: false
+    attribute: allow-custom-value
+    description: Accept free text as the value instead of only listed options (strict by default).
+  loading:
+    type: boolean
+    default: false
+    attribute: loading
+    description: Shows a loading state and sets aria-busy on the listbox.
+  debounce:
+    type: number
+    default: 250
+    attribute: debounce
+    description: Delay in ms before und-search fires after typing.
+    platforms: [web]
+  minLength:
+    type: number
+    default: 1
+    attribute: min-length
+    description: Fewest characters that start a search and open the popup.
+    platforms: [web]
+  noResultsText:
+    type: string
+    default: No results
+    attribute: no-results-text
+    description: Text shown and announced when no option matches.
+  loadingText:
+    type: string
+    default: Loading…
+    attribute: loading-text
+    description: Text shown while loading.
+  options:
+    type: string
+    attribute: null
+    description: Options as data (value, label, disabled, group); replaces light-DOM options when set.
+    platforms: [web]
+  inputValue:
+    type: string
+    attribute: null
+    description: The text currently in the input.
+
+events:
+  - name: input
+    description: The text changed, or an option was picked.
+  - name: change
+    description: The value was committed (option picked, or text committed on Enter or blur).
+  - name: und-search
+    description: The user typed (after debounce, and at least min-length characters); load options for the query. The signal aborts when a newer search starts or the element is removed, so a stale response never replaces newer results.
+    detail: '{ query: string; signal: AbortSignal }'
+  - name: und-open-change
+    description: The listbox opened or closed.
+    detail: '{ open: boolean }'
+
+slots:
+  default: Option and optgroup elements, or a datalist with them.
+
+states: [enabled, hovered, focused, disabled, invalid, loading, selected, expanded, open]
+
+tokens:
+  field.border: border.control
+  field.background: bg.surface
+  field.radius: radius.control
+  popup.background: bg.overlay
+  option.active.background: accent.bg
+  focusRing.color: focus.ring
+
+a11y:
+  role: combobox (input) controlling a listbox
+  name: aria-labelledby on the host, the label prop, a label element pointing at the host, or aria-label on the host (text mirrored onto the input).
+  description: The description and error props, and the text of elements named by aria-describedby on the host (for example the hint and error of und-form-field), mirrored onto the input; aria-invalid is set from the error, a failed required check or aria-invalid on the host.
+  keyboard:
+    - key: Down Arrow
+      action: Open (highlighting the selected or first option) / next option, wrapping
+    - key: Up Arrow
+      action: Open (highlighting the last option) / previous option, wrapping
+    - key: Alt+Down Arrow
+      action: Open without highlighting
+    - key: Alt+Up Arrow
+      action: Close
+    - key: Enter
+      action: Pick the highlighted option and close; with nothing highlighted, commit the text (and submit the form when closed)
+    - key: Escape
+      action: Close; when closed, clear the input and value
+    - key: Home / End / Left Arrow / Right Arrow
+      action: Move the caret in the input and clear the highlight
+    - key: Printable characters
+      action: Filter the list and open it
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  announce:
+    loading: 'The loading text, politely, when loading starts.'
+    results: '"{n} results available" or the no-results text, politely, when loading ends.'
+  notes:
+    - DOM focus stays in the input; aria-activedescendant points at options in the same shadow root.
+    - IME composition is never filtered, committed or submitted mid-composition (isComposing and keyCode 229 are ignored).
+    - Strict by default; unmatched text reverts on commit. An exact (case-insensitive) label match selects that option.
+    - The toggle chevron is decorative (aria-hidden, pointer only); keyboard users use Alt+Down Arrow.
+    - While loading the listbox has aria-busy and the popup shows the loading text; when results arrive the count is announced, and an empty list shows the no-results text.
+    - Results are never filtered on the client (filter none by default); the application replaces options after each und-search.
+
+platforms:
+  web:
+    element: und-combobox
+    notes: Extends und-combobox, so it is form-associated and shares its markup, keyboard model and styles. No CSS-only twin (the results come from script).
+  flutter:
+    mapping: RawAutocomplete with an optionsBuilder that awaits the search, and Semantics for the busy state.
+  swiftui:
+    mapping: searchable with searchSuggestions fed by an async task.
+  compose:
+    mapping: ExposedDropdownMenuBox with an editable TextField fed by a Flow of results.
+  react-native:
+    mapping: TextInput with an accessible list of suggestions (accessibilityRole combobox where supported).

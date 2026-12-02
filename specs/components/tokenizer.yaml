@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: tokenizer
+name: Tokenizer
+tag: und-tokenizer
+specVersion: 0.1.0
+summary: A tag input. Typed text becomes removable tokens, with optional suggestions in a combobox listbox.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
+anatomy: [field, tokens, token, input, popup, listbox, option, group, groupLabel]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: Visible label shown above the field (also the accessible name).
+  description:
+    type: string
+    attribute: description
+    description: Help text under the label, exposed as the input accessible description.
+  error:
+    type: string
+    attribute: error
+    description: Error message. Marks the input invalid and shows the message with a visually hidden "Error:" prefix.
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: Placeholder text of the input (hidden once there are tokens).
+  name:
+    type: string
+    attribute: name
+    description: Form field name; each token is submitted as its own entry.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Size of the control.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the control.
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: Requires at least one token.
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the suggestions are open.
+  max:
+    type: number
+    default: 0
+    attribute: max
+    description: Maximum number of tokens (0 means no limit).
+  allowCustom:
+    type: boolean
+    default: true
+    attribute: allow-custom
+    description: Accept free text as a token. When off, only listed options can be added.
+  allowDuplicates:
+    type: boolean
+    default: false
+    attribute: allow-duplicates
+    description: Allow the same value twice.
+  addOnBlur:
+    type: boolean
+    default: true
+    attribute: add-on-blur
+    description: Turn pending text into a token when focus leaves the control.
+  separators:
+    type: string
+    default: ','
+    attribute: separators
+    description: Characters that end a token while typing or pasting (Enter always does).
+  removeLabel:
+    type: string
+    default: 'Remove {label}'
+    attribute: remove-label
+    description: Accessible name of each remove button; {label} is replaced by the token text.
+  addedMessage:
+    type: string
+    default: 'Added {label}'
+    attribute: added-message
+    description: Polite announcement after adding.
+  removedMessage:
+    type: string
+    default: 'Removed {label}'
+    attribute: removed-message
+    description: Polite announcement after removing.
+  maxMessage:
+    type: string
+    default: 'Maximum of {max} reached'
+    attribute: max-message
+    description: Polite announcement when the limit blocks an addition.
+  value:
+    type: string
+    attribute: null
+    description: The token values (string[]). Setting it replaces the tokens; the form gets one entry per value.
+    platforms: [web]
+  options:
+    type: string
+    attribute: null
+    description: Suggestions as data (value, label, disabled, group); replaces light-DOM options when set.
+    platforms: [web]
+  inputValue:
+    type: string
+    attribute: null
+    description: The text currently in the input.
+
+events:
+  - name: input
+    description: Tokens were added or removed by the user.
+  - name: change
+    description: Tokens were added or removed by the user.
+  - name: und-change
+    description: Tokens were added or removed; says which.
+    detail: '{ action: "add" | "remove"; values: string[] }'
+  - name: und-open-change
+    description: The suggestions opened or closed.
+    detail: '{ open: boolean }'
+
+slots:
+  default: Option and optgroup elements (suggestions), or a datalist with them.
+
+states: [enabled, hovered, focused, disabled, invalid, expanded, open]
+
+tokens:
+  field.border: border.control
+  field.background: bg.surface
+  field.radius: radius.control
+  popup.background: bg.overlay
+  option.active.background: accent.bg
+  focusRing.color: focus.ring
+
+a11y:
+  role: textbox, or combobox (list autocomplete) controlling a listbox when suggestions exist; tokens are a list of und-token with remove buttons
+  name: The label prop, a label element pointing at the host, aria-labelledby or aria-label on the host.
+  description: The description and error props.
+  keyboard:
+    - key: Enter
+      action: Adds the typed text (or the highlighted suggestion) as a token; with an empty input, submits the form.
+    - key: Comma (the separators)
+      action: Adds the typed text as a token.
+    - key: Backspace
+      action: In the empty input, removes the last token and announces it.
+    - key: Down Arrow / Up Arrow
+      action: Opens the suggestions and moves through them.
+    - key: Escape
+      action: Closes the suggestions.
+    - key: Tab
+      action: Moves between the input and the remove button of each token; leaving adds pending text (add-on-blur).
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  announce:
+    added: '"Added {label}", politely.'
+    removed: '"Removed {label}", politely.'
+    max: '"Maximum of {max} reached", politely.'
+  notes:
+    - DOM focus stays in the input; aria-activedescendant points at the highlighted suggestion in the same shadow root.
+    - Every removal has a visible, named, focusable button; Backspace is a shortcut, never the only way.
+    - IME composition never adds tokens mid-composition. Pasted text is split at the separators and line breaks.
+    - Used suggestions leave the list unless duplicates are allowed.
+    - Form-associated; the value is a FormData with one entry per token.
+
+platforms:
+  web:
+    element: und-tokenizer
+    notes: Form-associated through ElementInternals. No CSS-only twin (typing and adding need script); the static .und-token covers display.
+  flutter:
+    mapping: A Wrap of InputChips plus a TextField, with a suggestions list.
+  swiftui:
+    mapping: A flow layout of token views plus a TextField.
+  compose:
+    mapping: FlowRow of InputChips plus a BasicTextField.
+  react-native:
+    mapping: Wrapped pressable tokens plus a TextInput.

@@ -5,7 +5,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Event
 import '@und-ui/core/table.js';
 import type { UndTable as UndTableElement } from '@und-ui/core';
 
-/** A styled native table with responsive overflow and sortable headers. */
+/** A styled native table with responsive overflow, sorting, selection, resizing and expandable rows. */
 @Component({
   selector: 'und-table',
   template: '<ng-content></ng-content>',
@@ -50,6 +50,42 @@ export class UndTable {
     return this.#el.stickyHeader;
   }
 
+  /** Keeps the first column visible while the region scrolls horizontally. */
+  @Input({ transform: booleanAttribute })
+  set stickyFirstColumn(value: boolean) {
+    this.#el.stickyFirstColumn = value;
+  }
+  get stickyFirstColumn(): UndTableElement['stickyFirstColumn'] {
+    return this.#el.stickyFirstColumn;
+  }
+
+  /** Adds a keyboard- and pointer-operable resize handle to each header cell (cells with `data-resize="false"` or a column span are skipped). */
+  @Input({ transform: booleanAttribute })
+  set resizable(value: boolean) {
+    this.#el.resizable = value;
+  }
+  get resizable(): UndTableElement['resizable'] {
+    return this.#el.resizable;
+  }
+
+  /** Text of the selected-count status; `{count}` is replaced. */
+  @Input()
+  set selectionMessage(value: UndTableElement['selectionMessage']) {
+    this.#el.selectionMessage = value;
+  }
+  get selectionMessage(): UndTableElement['selectionMessage'] {
+    return this.#el.selectionMessage;
+  }
+
+  /** Accessible name of a resize handle; `{column}` is replaced by the header text. */
+  @Input()
+  set resizeLabel(value: UndTableElement['resizeLabel']) {
+    this.#el.resizeLabel = value;
+  }
+  get resizeLabel(): UndTableElement['resizeLabel'] {
+    return this.#el.resizeLabel;
+  }
+
   /** Announcement after sorting; `{column}` and `{direction}` are replaced. */
   @Input()
   set sortMessage(value: UndTableElement['sortMessage']) {
@@ -79,11 +115,26 @@ export class UndTable {
 
   /** A sortable header was activated. Cancel it to sort the data yourself; `aria-sort` and the announcement still update. */
   @Output() readonly undSort = new EventEmitter<CustomEvent<unknown>>();
+  /** The user changed the row selection. */
+  @Output() readonly undSelectionChange = new EventEmitter<CustomEvent<unknown>>();
+  /** The user resized a column. */
+  @Output() readonly undColumnResize = new EventEmitter<CustomEvent<unknown>>();
+  /** The user expanded or collapsed a row. */
+  @Output() readonly undExpandChange = new EventEmitter<CustomEvent<unknown>>();
 
   constructor() {
     const zone = inject(NgZone);
     this.#el.addEventListener('und-sort', (event) =>
       zone.run(() => this.undSort.emit(event as CustomEvent<unknown>)),
+    );
+    this.#el.addEventListener('und-selection-change', (event) =>
+      zone.run(() => this.undSelectionChange.emit(event as CustomEvent<unknown>)),
+    );
+    this.#el.addEventListener('und-column-resize', (event) =>
+      zone.run(() => this.undColumnResize.emit(event as CustomEvent<unknown>)),
+    );
+    this.#el.addEventListener('und-expand-change', (event) =>
+      zone.run(() => this.undExpandChange.emit(event as CustomEvent<unknown>)),
     );
   }
 }

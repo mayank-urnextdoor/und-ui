@@ -49,6 +49,8 @@ describe('und-segmented-control', () => {
     const control = form.querySelector<UndSegmentedControl>('und-segmented-control')!;
     await settle(control);
     expect(control.getAttribute('role')).toBe('radiogroup');
+    expect(control.orientation).toBe('horizontal');
+    expect(control.getAttribute('aria-orientation')).toBe('horizontal');
     await expectRoleAndName(control, 'radiogroup', 'View');
     await expectRoleAndName(control, 'radio', 'List');
     expect(control.radios.map((radio) => radio.input!.type)).toEqual([

@@ -2,7 +2,7 @@ import { css, html, type PropertyValues, type TemplateResult } from 'lit';
 import { isServer } from '../../utils/ssr-safe.js';
 import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
-import { UndRadioGroup } from '../radio-group/radio-group.js';
+import { UndRadioGroup, type RadioGroupOrientation } from '../radio-group/radio-group.js';
 import { UndRadio } from '../radio-group/radio.js';
 import { segmentedControlStyles } from './segmented-control.styles.js';
 
@@ -132,8 +132,20 @@ export class UndSegmentedControl extends UndRadioGroup {
     }
   `;
 
+  /**
+   * Layout of the segments. Unlike a plain radio group, a segmented control
+   * is horizontal by default. The arrow keys work in both directions either way.
+   * @attr orientation
+   */
+  declare orientation: RadioGroupOrientation;
+
   #resizeObserver: ResizeObserver | undefined;
   #animateFrame = 0;
+
+  constructor() {
+    super();
+    this.orientation = 'horizontal';
+  }
 
   override connectedCallback(): void {
     super.connectedCallback();

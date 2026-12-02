@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: multi-select
+name: Multi-select
+tag: und-multi-select
+specVersion: 0.1.0
+summary: A multiple-choice select (ARIA 1.2 select-only combobox with a multiselectable listbox).
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
+anatomy: [trigger, value, chevron, tokens, token, listbox, option, group, groupLabel]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: Visible label shown above the trigger (also the accessible name).
+  description:
+    type: string
+    attribute: description
+    description: Help text under the label, exposed as the trigger accessible description.
+  error:
+    type: string
+    attribute: error
+    description: Error message. Marks the control invalid and shows the message with a visually hidden "Error:" prefix.
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: Text shown in the trigger while nothing is chosen.
+  name:
+    type: string
+    attribute: name
+    description: Form field name; each chosen value is submitted as its own entry.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Size of the control.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the control.
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: Requires at least one choice.
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the listbox is open.
+  tokens:
+    type: boolean
+    default: false
+    attribute: tokens
+    description: Shows the choices as removable tokens below the trigger; the trigger then only shows the count.
+  summaryMax:
+    type: number
+    default: 2
+    attribute: summary-max
+    description: Most labels listed in the trigger before it switches to "N selected".
+  selectedMessage:
+    type: string
+    default: '{count} selected'
+    attribute: selected-message
+    description: Trigger text for a count; {count} is replaced.
+  removeLabel:
+    type: string
+    default: 'Remove {label}'
+    attribute: remove-label
+    description: Accessible name of each token remove button; {label} is replaced.
+  value:
+    type: string
+    attribute: null
+    description: The chosen values (string[]). Until it is set, options marked selected are the chosen ones.
+    platforms: [web]
+  options:
+    type: string
+    attribute: null
+    description: Options as data (value, label, disabled, group); replaces light-DOM options when set.
+    platforms: [web]
+
+events:
+  - name: input
+    description: The user changed the selection.
+  - name: change
+    description: The user changed the selection.
+  - name: und-open-change
+    description: The listbox opened or closed.
+    detail: '{ open: boolean }'
+
+slots:
+  default: Option and optgroup elements (an option with selected starts chosen).
+
+states: [enabled, hovered, focused, disabled, invalid, selected, expanded, open]
+
+tokens:
+  field.border: border.control
+  field.background: bg.surface
+  field.radius: radius.control
+  popup.background: bg.overlay
+  option.active.background: accent.bg
+  focusRing.color: focus.ring
+
+a11y:
+  role: combobox (select-only) controlling a listbox with aria-multiselectable
+  name: aria-labelledby on the host, the label prop, a label element pointing at the host, or aria-label on the host (text mirrored onto the trigger).
+  keyboard:
+    - key: Down Arrow / Up Arrow / Enter / Space
+      action: Closed, opens the list on the first chosen (or first) option. Open, moves the highlight (Down and Up) or toggles the highlighted option (Enter and Space) and keeps the list open.
+    - key: Home / End / Page Up / Page Down
+      action: Moves the highlight.
+    - key: Ctrl+A
+      action: Chooses every enabled option; when all are chosen, clears them.
+    - key: Alt+Up Arrow / Escape / Tab
+      action: Closes the list without changing the choice.
+    - key: Printable characters
+      action: Typeahead moves the highlight to the next matching option.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - Separate element from und-select, which stays a single-choice enhancement of a native select. Both share the listbox internals, typeahead and trigger styles.
+    - DOM focus stays on the trigger; aria-activedescendant points at the highlighted option. Chosen options expose aria-selected="true".
+    - Tokens sit outside the combobox (a sibling list), so no interactive control is nested in the combobox role.
+    - Form-associated; the value is a FormData with one entry per chosen value.
+    - Shift+Arrow range selection is not implemented; Ctrl+A covers select all.
+
+platforms:
+  web:
+    element: und-multi-select
+    cssClass: .und-multi-select
+    notes: Form-associated through ElementInternals. The CSS-only twin styles a native select with the multiple attribute.
+  flutter:
+    mapping: A DropdownMenu-style field with checkable items and Semantics for selected state.
+  swiftui:
+    mapping: Picker with a Set selection (multi-selection List or Menu with toggles).
+  compose:
+    mapping: ExposedDropdownMenuBox with checkable items.
+  react-native:
+    mapping: A modal list with accessibilityState selected on each row.

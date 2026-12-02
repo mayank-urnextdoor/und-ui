@@ -88,7 +88,7 @@ a11y:
     webCoarsePointer: 44px
   notes:
     - The current page has aria-current="page".
-    - The ellipsis is aria-hidden.
+    - The ellipsis list item is aria-hidden (the li, not just its text), so no empty list item is announced; the list count drops by the number of gaps.
     - Page numbers are formatted with Intl.NumberFormat for the element's lang (lakh grouping, native digits).
     - In button mode focus moves to the new current page after a change, so it is never lost on a disabled control.
 
