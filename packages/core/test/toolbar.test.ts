@@ -23,7 +23,13 @@ afterEach(async () => {
 const editor = () =>
   fixture<HTMLDivElement>(
     html`<div>
-      <button type="button" id="before">Before</button>
+      <button
+        type="button"
+        id="before"
+        style="min-inline-size: 24px; min-block-size: 24px; margin: 4px"
+      >
+        Before
+      </button>
       <und-toolbar label="Formatting">
         <und-button variant="ghost" id="b1">Bold</und-button>
         <und-button variant="ghost" id="b2">Italic</und-button>
@@ -35,7 +41,13 @@ const editor = () =>
         <a href="#help" id="help">Help</a>
         <input id="find" aria-label="Find" value="abc" />
       </und-toolbar>
-      <button type="button" id="after">After</button>
+      <button
+        type="button"
+        id="after"
+        style="min-inline-size: 24px; min-block-size: 24px; margin: 4px"
+      >
+        After
+      </button>
     </div>`,
   );
 

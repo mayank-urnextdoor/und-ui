@@ -29,14 +29,26 @@ async function settle(control: UndSegmentedControl): Promise<void> {
 const view = () =>
   fixture<HTMLFormElement>(
     html`<form>
-      <button type="button" id="before">Before</button>
+      <button
+        type="button"
+        id="before"
+        style="min-inline-size: 24px; min-block-size: 24px; margin: 4px"
+      >
+        Before
+      </button>
       <und-segmented-control label="View" name="view" value="list">
         <und-segmented-control-item value="list">List</und-segmented-control-item>
         <und-segmented-control-item value="grid">Grid</und-segmented-control-item>
         <und-segmented-control-item value="map" disabled>Map</und-segmented-control-item>
         <und-segmented-control-item value="board">Board</und-segmented-control-item>
       </und-segmented-control>
-      <button type="button" id="after">After</button>
+      <button
+        type="button"
+        id="after"
+        style="min-inline-size: 24px; min-block-size: 24px; margin: 4px"
+      >
+        After
+      </button>
     </form>`,
   );
 

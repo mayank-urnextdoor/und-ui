@@ -26,14 +26,26 @@ const inner = (el: Element): HTMLButtonElement => el.shadowRoot!.querySelector('
 const mountForm = (multiple: boolean) =>
   fixture<HTMLFormElement>(
     html`<form>
-      <button type="button" id="before">Before</button>
+      <button
+        type="button"
+        id="before"
+        style="min-inline-size: 24px; min-block-size: 24px; margin: 4px"
+      >
+        Before
+      </button>
       <und-toggle-button-group label="Text style" name="style" ?multiple=${multiple}>
         <und-button variant="outline" value="bold">Bold</und-button>
         <und-button variant="outline" value="italic">Italic</und-button>
         <und-button variant="outline" value="underline" disabled>Underline</und-button>
         <und-button variant="outline" value="strike">Strike</und-button>
       </und-toggle-button-group>
-      <button type="button" id="after">After</button>
+      <button
+        type="button"
+        id="after"
+        style="min-inline-size: 24px; min-block-size: 24px; margin: 4px"
+      >
+        After
+      </button>
     </form>`,
   );
 
