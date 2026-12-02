@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: icon
+name: 'Icon'
+tag: und-icon
+specVersion: 0.1.0
+summary: 'An SVG icon drawn from registered path data.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [svg]
+
+props:
+  name:
+    type: string
+    attribute: name
+    description: 'Name of a registered icon (registerIcons).'
+  definition:
+    type: string
+    attribute: null
+    description: 'An icon given directly (property only): path data, an array of [tag, attributes] nodes, or { viewBox, nodes }. Wins over name.'
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name. Without it the icon is decorative (aria-hidden).'
+  size:
+    type: enum
+    values: [sm, md, lg, xl]
+    attribute: size
+    description: 'Fixed size; without it the icon is 1em.'
+  flipRtl:
+    type: boolean
+    default: false
+    attribute: flip-rtl
+    description: 'Mirrors the icon in right-to-left text.'
+
+states: [enabled]
+
+tokens:
+  size: icon.size
+  strokeWidth: icon.stroke-width
+
+a11y:
+  role: 'img when labelled; none (aria-hidden) otherwise'
+  name: 'label'
+  keyboard: []
+  notes:
+    - 'Icons are data (path data and [tag, attributes] nodes), never SVG strings: the SVG is built with DOM calls from an allowlist of tags and attributes, so an icon cannot inject markup, script, event handlers or links.'
+    - 'Lucide icons work as they are: import { Check } from "lucide"; registerIcons({ check: Check }).'
+    - 'Icons draw on the client after registration; the box has a fixed size, so nothing shifts.'
+
+platforms:
+  web:
+    element: und-icon
+    cssClass: .und-icon
+    notes: 'registerIcons, getIcon, getIconNames and unregisterIcon are exported from @und-ui/core/icon.js. The CSS twin is a class for an inline svg.'
+  flutter:
+    mapping: 'UndIcon widget; maps names to IconData or SVG path.'
+  swiftui:
+    mapping: 'UndIcon view; Image(systemName:) or asset.'
+  compose:
+    mapping: 'UndIcon composable; ImageVector from path data.'
+  react-native:
+    mapping: 'UndIcon; Svg Path from the same path data.'

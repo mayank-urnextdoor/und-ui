@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: stack
+name: Stack
+tag: und-stack
+specVersion: 0.1.0
+summary: Stacks children in a row or column with a token-based gap.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [container]
+
+props:
+  direction:
+    type: enum
+    values: [column, row]
+    default: column
+    attribute: direction
+    description: 'Main axis. column is a vertical stack, row a horizontal stack (there are no separate hstack and vstack elements).'
+  gap:
+    type: string
+    attribute: gap
+    description: 'Gap, a space token step (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 or 32). Default 4.'
+  alignItems:
+    type: enum
+    values: [start, center, end, stretch, baseline]
+    attribute: align-items
+    description: Cross-axis alignment. (Named align-items because a bare align attribute is a legacy HTML presentation attribute that also centres text.)
+  justifyContent:
+    type: enum
+    values: [start, center, end, between, around, evenly]
+    attribute: justify-content
+    description: Main-axis distribution.
+  wrap:
+    type: boolean
+    default: false
+    attribute: wrap
+    description: Lets items wrap onto further lines.
+  inline:
+    type: boolean
+    default: false
+    attribute: inline
+    description: Shrinks to its content instead of filling the line.
+
+slots:
+  default: The items to stack.
+
+states: [enabled]
+
+tokens:
+  gap: space.4
+
+a11y:
+  role: none (layout only)
+  name: Not named; it adds no landmark and no semantics.
+  keyboard: []
+  notes:
+    - 'Pure layout: children keep their own roles and tab order.'
+    - 'Uses logical properties, so it mirrors in right-to-left.'
+
+platforms:
+  web:
+    element: und-stack
+    cssClass: .und-stack
+    notes: 'Flex container. The CSS twin uses .und-stack with --row, --wrap, --gap-N, --align-X and --justify-X modifiers (for align-items and justify-content).'
+  flutter:
+    mapping: Column or Row with SizedBox gaps (Wrap when wrap is set).
+  swiftui:
+    mapping: VStack or HStack with spacing.
+  compose:
+    mapping: Column or Row with Arrangement.spacedBy.
+  react-native:
+    mapping: View with flexDirection and gap.

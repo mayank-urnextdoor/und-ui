@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: timestamp
+name: 'Timestamp'
+tag: und-timestamp
+specVersion: 0.1.0
+summary: 'A date and time in a time element, formatted for the reader with Intl.'
+status:
+  web: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [time]
+
+props:
+  datetime:
+    type: string
+    attribute: datetime
+    description: 'The moment: an ISO 8601 string (the property also takes a Date or epoch milliseconds).'
+  mode:
+    type: enum
+    values: [absolute, relative]
+    default: 'absolute'
+    attribute: mode
+    description: 'absolute writes the date and time; relative writes "3 hours ago" and keeps it current while visible.'
+  format:
+    type: enum
+    values: [datetime, date, time]
+    default: 'datetime'
+    attribute: format
+    description: 'What an absolute timestamp shows.'
+  dateStyle:
+    type: enum
+    values: [full, long, medium, short]
+    attribute: date-style
+    description: 'Intl.DateTimeFormat date style (default medium).'
+  timeStyle:
+    type: enum
+    values: [full, long, medium, short]
+    attribute: time-style
+    description: 'Intl.DateTimeFormat time style (default short).'
+  relativeStyle:
+    type: enum
+    values: [long, short, narrow]
+    default: 'long'
+    attribute: relative-style
+    description: 'Width of relative text.'
+  numeric:
+    type: enum
+    values: [auto, always]
+    default: 'auto'
+    attribute: numeric
+    description: 'auto says "yesterday" and "now"; always says "1 day ago".'
+  timeZone:
+    type: string
+    attribute: time-zone
+    description: "IANA time zone for absolute text (default: the viewer's)."
+  locale:
+    type: string
+    attribute: locale
+    description: 'BCP 47 language tag (default: the lang of the page or an ancestor).'
+
+slots:
+  default: 'Fallback text shown when datetime is missing or invalid.'
+
+states: [enabled]
+
+tokens:
+  color: fg.default
+
+a11y:
+  role: 'time'
+  name: 'The formatted text'
+  keyboard: []
+  notes:
+    - 'A real time element with a machine-readable datetime.'
+    - 'Relative text refreshes on a timer that runs only while the element is connected, the tab is visible and the element is in the viewport; updates are not announced.'
+    - 'Locale comes from the locale controller (lang of the page), so Hindi and other languages format correctly.'
+
+platforms:
+  web:
+    element: und-timestamp
+    notes: 'No CSS twin: formatting needs script (Intl). Without script, write the time element yourself.'
+  flutter:
+    mapping: 'UndTimestamp widget; DateFormat and a ticker.'
+  swiftui:
+    mapping: 'UndTimestamp view; Text(date, style:) and RelativeDateTimeFormatter.'
+  compose:
+    mapping: 'UndTimestamp composable; DateTimeFormatter.'
+  react-native:
+    mapping: 'UndTimestamp; Intl.DateTimeFormat.'

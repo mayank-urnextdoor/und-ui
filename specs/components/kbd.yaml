@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: kbd
+name: 'Kbd'
+tag: und-kbd
+specVersion: 0.1.0
+summary: 'A keyboard key as a real kbd element.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [key]
+
+props: {}
+
+slots:
+  default: 'The key text.'
+
+states: [enabled]
+
+tokens:
+  background: bg.muted
+  border: border.default
+  foreground: fg.default
+  fontFamily: typeface.code
+
+a11y:
+  role: 'none (kbd text)'
+  name: 'n/a (the key text is the content)'
+  keyboard: []
+  notes:
+    - 'Write a chord as several keys with a plus between them.'
+    - 'Key names are plain text: translate them for the audience.'
+
+platforms:
+  web:
+    element: und-kbd
+    cssClass: .und-kbd
+    notes: 'The kbd lives in the shadow root; the text is slotted.'
+  flutter:
+    mapping: 'UndKbd widget; a bordered Text.'
+  swiftui:
+    mapping: 'UndKbd view; a bordered Text.'
+  compose:
+    mapping: 'UndKbd composable; a bordered Text.'
+  react-native:
+    mapping: 'UndKbd; a bordered Text.'

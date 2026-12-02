@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: list
+name: 'List'
+tag: und-list
+specVersion: 0.1.0
+summary: 'An ordered, unordered or plain list of und-list-item elements.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [list]
+
+props:
+  type:
+    type: enum
+    values: [unordered, ordered, plain]
+    default: 'unordered'
+    attribute: type
+    description: 'Marker kind: bullets, numbers or none.'
+  start:
+    type: number
+    default: 1
+    attribute: start
+    description: 'Number of the first item when type is ordered.'
+
+slots:
+  default: 'The und-list-item elements.'
+
+states: [enabled]
+
+tokens:
+  gap: space.1
+  marker.color: fg.muted
+
+a11y:
+  role: 'list'
+  name: 'n/a (name it with aria-label when it needs one)'
+  keyboard: []
+  notes:
+    - 'The host has role list and each und-list-item role listitem; markers are decorative and hidden from assistive technology.'
+    - 'Numbers follow the page language (Intl.NumberFormat); Indic text uses the taller Indic line height.'
+    - 'Server rendering shows bullets until the list upgrades; use the CSS twin with a real ul or ol for script-free numbered lists.'
+
+platforms:
+  web:
+    element: und-list
+    cssClass: .und-list
+    notes: 'The list assigns each item its marker kind and number through a property. The CSS twin uses real ul and ol elements.'
+  flutter:
+    mapping: 'UndList widget; Column with Semantics.'
+  swiftui:
+    mapping: 'UndList view; VStack with accessibilityElement.'
+  compose:
+    mapping: 'UndList composable; Column.'
+  react-native:
+    mapping: 'UndList; View with accessibilityRole="list".'

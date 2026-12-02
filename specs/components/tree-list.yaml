@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: tree-list
+name: Tree list
+tag: und-tree-list
+specVersion: 0.1.0
+summary: A hierarchical list with expandable branches, keyboard navigation and single or multiple selection.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/treeview/
+anatomy: [tree, item, row, toggle, icon, label, group, focusRing]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: Accessible name of the tree (localise it).
+  selection:
+    type: enum
+    values: [none, single, multiple]
+    default: single
+    attribute: selection
+    description: single keeps one selected item, multiple allows many, none turns selection off.
+  value:
+    type: string
+    attribute: null
+    description: 'Values of the selected items, as an array (property only). Setting it selects the items with those values. Item props: value, expanded, selected, disabled, lazy, loading.'
+
+events:
+  - name: und-select
+    description: The user selected or deselected an item.
+    detail: '{ value: string[]; item: UndTreeItem }'
+  - name: und-expand-change
+    description: The user opened or closed a branch (dispatched on the und-tree-item, bubbles).
+    detail: '{ expanded: boolean; value: string }'
+  - name: und-load-children
+    description: A lazy branch was opened and needs its children (dispatched on the und-tree-item, bubbles). Add the child items, or set loading to false (and lazy to false when there are none).
+    detail: '{ value: string }'
+  - name: und-activate
+    description: The user pressed Enter on an item (dispatched on the und-tree-item, bubbles).
+    detail: '{ value: string }'
+
+slots:
+  default: und-tree-item elements.
+
+states: [enabled, hovered, focused, selected, disabled, expanded, loading]
+
+tokens:
+  row.foreground: fg.default
+  row.background.hover: bg.subtle
+  row.background.selected: accent.subtle
+  toggle.foreground: fg.muted
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: tree (host of und-tree-list); each und-tree-item is a treeitem; child items sit in a group
+  name: The label prop names the tree; each item is named by its own label text (name from content; nested items form a separate group and are not part of the name). Set aria-label on an item to override.
+  keyboard:
+    - key: Tab
+      action: Moves focus into the tree (the selected item, else the first), and out of it. One item is in the tab order.
+    - key: Down Arrow / Up Arrow
+      action: Next / previous visible item (no wrap).
+    - key: Right Arrow (Left Arrow in RTL)
+      action: On a closed branch, opens it; on an open branch, moves to its first child; on a leaf, nothing.
+    - key: Left Arrow (Right Arrow in RTL)
+      action: On an open branch, closes it; otherwise moves to the parent.
+    - key: Home / End
+      action: First / last visible item.
+    - key: '* (asterisk)'
+      action: Opens every closed branch at the current level.
+    - key: Enter
+      action: Selects the item in single mode and fires und-activate.
+    - key: Space
+      action: Selects the item (single) or toggles it (multiple).
+    - key: Type a character
+      action: Moves to the next visible item whose label starts with the typed text.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  announce:
+    loading: A lazy branch that is loading has aria-busy="true".
+  notes:
+    - Items are light-DOM children, so the tree, group and treeitem relationships stay in one tree. Roles and states are host attributes (role, aria-level, aria-setsize, aria-posinset, aria-expanded, aria-selected, aria-disabled, aria-busy).
+    - aria-level, aria-setsize and aria-posinset are computed from the DOM, so lazily added or removed items stay correct.
+    - aria-multiselectable is set on the tree in multiple mode; aria-selected is on every item unless selection is none.
+    - Range selection with Shift is not supported in this version.
+    - Disabled items are skipped by arrow keys and typeahead, and have no tabindex.
+    - The chevron is decorative and mirrors in RTL; clicking it opens or closes without selecting.
+    - Use und-tree-list for hierarchical data with selection or actions. Use und-side-nav for site navigation (a list of links with disclosure sections), und-accordion for stacked sections of content.
+
+platforms:
+  web:
+    element: und-tree-list
+    notes: No CSS twin. The widget depends on script for roving focus, level and set computation, expansion state and typeahead, so a CSS-only version would be an inaccessible tree.
+  flutter:
+    mapping: UndTreeList on a custom tree with Semantics (expanded, selected, hierarchy through level semantics).
+  swiftui:
+    mapping: List with children (OutlineGroup) and DisclosureGroup; selection through List selection.
+  compose:
+    mapping: LazyColumn of flattened visible nodes with Role.Button, selected and expand/collapse custom accessibility actions.
+  react-native:
+    mapping: FlatList of flattened visible nodes with accessibilityState expanded and selected and accessibilityRole treeitem where supported.

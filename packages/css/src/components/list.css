@@ -1,0 +1,91 @@
+/*
+ * .und-list: the CSS-only twin of <und-list> and <und-list-item>. Use real
+ * ul or ol elements, so the browser's own list semantics apply.
+ *
+ *   <ul class="und-list">
+ *     <li class="und-list__item"><span class="und-list__content">One</span></li>
+ *   </ul>
+ *   <ol class="und-list und-list--ordered">...</ol>
+ *   <ul class="und-list und-list--plain">
+ *     <li class="und-list__item">
+ *       <span class="und-list__leading"><svg aria-hidden="true">...</svg></span>
+ *       <span class="und-list__content">Profile</span>
+ *       <span class="und-list__trailing"><span class="und-badge">3</span></span>
+ *     </li>
+ *   </ul>
+ *
+ * Default: bullets. --ordered: numbers. --plain: no markers (and a flex row per
+ * item, for the leading and trailing parts). Lists with markers use the
+ * browser's markers, so the number follows the page language.
+ */
+@layer und.components {
+  .und-list {
+    --_lh-indic: var(--und-text-body-md-lh-indic, 1.75);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--und-list-gap, var(--und-space-1, 0.25rem));
+    margin: 0;
+    padding: 0;
+    padding-inline-start: var(--und-list-marker-width, 1.5em);
+    color: var(--und-fg-default, #23252c);
+    font-size: var(--und-text-body-md-size, 1rem);
+    line-height: var(--und-text-body-md-lh, 1.5);
+    list-style: disc outside;
+  }
+
+  .und-list--ordered {
+    list-style: decimal outside;
+  }
+
+  .und-list--plain {
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  .und-list__item::marker {
+    color: var(--und-list-marker-color, var(--und-fg-muted, #62646e));
+  }
+
+  .und-list--plain .und-list__item {
+    display: flex;
+    gap: var(--und-space-2, 0.5rem);
+    align-items: baseline;
+  }
+
+  .und-list__content {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .und-list__leading,
+  .und-list__trailing {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+  }
+
+  .und-list__trailing {
+    margin-inline-start: auto;
+  }
+
+  .und-list:is(
+    :lang(hi),
+    :lang(mr),
+    :lang(ne),
+    :lang(bn),
+    :lang(gu),
+    :lang(pa),
+    :lang(ta),
+    :lang(te),
+    :lang(kn),
+    :lang(ml),
+    :lang(or),
+    :lang(as),
+    :lang(sa),
+    :lang(kok)
+  ) {
+    line-height: var(--_lh-indic);
+  }
+}

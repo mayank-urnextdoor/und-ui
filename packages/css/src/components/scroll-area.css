@@ -1,0 +1,101 @@
+/*
+ * .und-scroll-area: the CSS-only twin of <und-scroll-area>.
+ *
+ *   <div class="und-scroll-area" role="region" aria-label="Results" tabindex="0">...</div>
+ *
+ * Give it a height (block-size or max-block-size). Without script nothing
+ * can tell whether the content overflows, so the author decides: add
+ * tabindex="0" (and role="region" with an aria-label) only on an area that
+ * overflows, so a region that fits adds no tab stop. The edge fades use
+ * scroll-driven animation where the browser supports it and are left out
+ * elsewhere. Use .und-scroll-area--horizontal or --both for other axes.
+ */
+
+/* A typed length needs a unit on zero to stay valid in registered properties and keyframes. */
+/* stylelint-disable length-zero-no-unit */
+@property --_sa-from {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --_sa-to {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer und.components {
+  .und-scroll-area {
+    --_fade: var(--und-scroll-area-fade, var(--und-space-6, 1.5rem));
+    --_dir: to bottom;
+
+    box-sizing: border-box;
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+
+  .und-scroll-area--horizontal {
+    --_dir: to right;
+
+    overflow: auto hidden;
+  }
+
+  .und-scroll-area--horizontal:dir(rtl) {
+    --_dir: to left;
+  }
+
+  .und-scroll-area--both {
+    overflow: auto;
+  }
+
+  .und-scroll-area:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes und-scroll-area-fade {
+      0% {
+        --_sa-from: 0px;
+        --_sa-to: var(--_fade);
+      }
+
+      4%,
+      96% {
+        --_sa-from: var(--_fade);
+        --_sa-to: var(--_fade);
+      }
+
+      100% {
+        --_sa-from: var(--_fade);
+        --_sa-to: 0px;
+      }
+    }
+
+    .und-scroll-area {
+      animation: und-scroll-area-fade linear both;
+      animation-timeline: scroll(self);
+      mask-image: linear-gradient(
+        var(--_dir),
+        transparent,
+        #000 var(--_sa-from),
+        #000 calc(100% - var(--_sa-to)),
+        transparent
+      );
+    }
+
+    .und-scroll-area--horizontal {
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-scroll-area:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
+/* stylelint-enable length-zero-no-unit */

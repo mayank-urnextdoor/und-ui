@@ -1,0 +1,53 @@
+/*
+ * .und-status-dot: the CSS-only twin of <und-status-dot>.
+ *
+ *   <span class="und-status-dot und-status-dot--success">
+ *     <svg class="und-status-dot__dot" viewBox="0 0 16 16" aria-hidden="true">...</svg>
+ *     Online
+ *   </span>
+ *
+ * Tones: neutral (default), --info, --success, --warning, --danger. Give the
+ * status in words (the text, or role="img" and aria-label on a lone dot); use
+ * a different svg shape per tone as the element does (ring, dot, dot with a
+ * check, triangle, diamond) so color is never the only signal.
+ */
+@layer und.components {
+  .und-status-dot {
+    --_color: var(--und-fg-muted, #62646e);
+
+    display: inline-flex;
+    gap: var(--und-space-2, 0.5rem);
+    align-items: center;
+    vertical-align: middle;
+    color: var(--und-fg-default, #23252c);
+  }
+
+  .und-status-dot--info {
+    --_color: var(--und-status-info-fg, #0065b7);
+  }
+
+  .und-status-dot--success {
+    --_color: var(--und-status-success-fg, #03793c);
+  }
+
+  .und-status-dot--warning {
+    --_color: var(--und-status-warning-fg, #835d02);
+  }
+
+  .und-status-dot--danger {
+    --_color: var(--und-status-danger-fg, #b81e27);
+  }
+
+  .und-status-dot__dot {
+    flex: none;
+    inline-size: var(--und-status-dot-size, 0.75em);
+    block-size: var(--und-status-dot-size, 0.75em);
+    color: var(--und-status-dot-color, var(--_color));
+  }
+
+  @media (forced-colors: active) {
+    .und-status-dot__dot {
+      color: CanvasText;
+    }
+  }
+}

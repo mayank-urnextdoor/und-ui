@@ -1,0 +1,263 @@
+/*
+ * .und-grid: the CSS-only twin of <und-grid>. Responsive by default: each
+ * column is at least 16rem (--und-grid-min) wide.
+ *
+ *   <div class="und-grid und-grid--gap-4 und-grid--min-sm">
+ *     <div>...</div>
+ *     <div class="und-grid__item und-grid__item--span-2">...</div>
+ *   </div>
+ *
+ * .und-grid--cols-1 to --cols-12 give a fixed column count. Gap modifiers take a
+ * space token step. Items span columns with .und-grid__item--span-1 to --span-12
+ * or --span-full, and rows with .und-grid__item--row-span-1 to --row-span-6.
+ */
+@layer und.components {
+  .und-grid {
+    --_min: 16rem;
+
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--und-grid-min, var(--_min))), 1fr)
+    );
+    gap: var(--und-grid-gap, var(--und-space-4, 1rem));
+    min-inline-size: 0;
+  }
+
+  .und-grid--min-xs {
+    --_min: 8rem;
+  }
+
+  .und-grid--min-sm {
+    --_min: 12rem;
+  }
+
+  .und-grid--min-md {
+    --_min: 16rem;
+  }
+
+  .und-grid--min-lg {
+    --_min: 24rem;
+  }
+
+  .und-grid--min-xl {
+    --_min: 32rem;
+  }
+
+  .und-grid--dense {
+    grid-auto-flow: dense;
+  }
+
+  .und-grid--align-start {
+    align-items: start;
+  }
+
+  .und-grid--align-center {
+    align-items: center;
+  }
+
+  .und-grid--align-end {
+    align-items: end;
+  }
+
+  .und-grid--align-stretch {
+    align-items: stretch;
+  }
+
+  .und-grid--cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .und-grid--cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .und-grid--cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .und-grid--cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .und-grid--cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .und-grid--cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .und-grid--cols-7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .und-grid--cols-8 {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .und-grid--cols-9 {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+
+  .und-grid--cols-10 {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
+  .und-grid--cols-11 {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
+
+  .und-grid--cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .und-grid--gap-0 {
+    gap: var(--und-grid-gap, var(--und-space-0, 0));
+  }
+
+  .und-grid--gap-1 {
+    gap: var(--und-grid-gap, var(--und-space-1, 0.25rem));
+  }
+
+  .und-grid--gap-2 {
+    gap: var(--und-grid-gap, var(--und-space-2, 0.5rem));
+  }
+
+  .und-grid--gap-3 {
+    gap: var(--und-grid-gap, var(--und-space-3, 0.75rem));
+  }
+
+  .und-grid--gap-4 {
+    gap: var(--und-grid-gap, var(--und-space-4, 1rem));
+  }
+
+  .und-grid--gap-5 {
+    gap: var(--und-grid-gap, var(--und-space-5, 1.25rem));
+  }
+
+  .und-grid--gap-6 {
+    gap: var(--und-grid-gap, var(--und-space-6, 1.5rem));
+  }
+
+  .und-grid--gap-8 {
+    gap: var(--und-grid-gap, var(--und-space-8, 2rem));
+  }
+
+  .und-grid--gap-10 {
+    gap: var(--und-grid-gap, var(--und-space-10, 2.5rem));
+  }
+
+  .und-grid--gap-12 {
+    gap: var(--und-grid-gap, var(--und-space-12, 3rem));
+  }
+
+  .und-grid--gap-16 {
+    gap: var(--und-grid-gap, var(--und-space-16, 4rem));
+  }
+
+  .und-grid--gap-20 {
+    gap: var(--und-grid-gap, var(--und-space-20, 5rem));
+  }
+
+  .und-grid--gap-24 {
+    gap: var(--und-grid-gap, var(--und-space-24, 6rem));
+  }
+
+  .und-grid--gap-32 {
+    gap: var(--und-grid-gap, var(--und-space-32, 8rem));
+  }
+
+  .und-grid__item {
+    min-inline-size: 0;
+  }
+
+  .und-grid__item--span-full {
+    grid-column: 1 / -1;
+  }
+
+  .und-grid__item--span-1 {
+    grid-column: span 1;
+  }
+
+  .und-grid__item--span-2 {
+    grid-column: span 2;
+  }
+
+  .und-grid__item--span-3 {
+    grid-column: span 3;
+  }
+
+  .und-grid__item--span-4 {
+    grid-column: span 4;
+  }
+
+  .und-grid__item--span-5 {
+    grid-column: span 5;
+  }
+
+  .und-grid__item--span-6 {
+    grid-column: span 6;
+  }
+
+  .und-grid__item--span-7 {
+    grid-column: span 7;
+  }
+
+  .und-grid__item--span-8 {
+    grid-column: span 8;
+  }
+
+  .und-grid__item--span-9 {
+    grid-column: span 9;
+  }
+
+  .und-grid__item--span-10 {
+    grid-column: span 10;
+  }
+
+  .und-grid__item--span-11 {
+    grid-column: span 11;
+  }
+
+  .und-grid__item--span-12 {
+    grid-column: span 12;
+  }
+
+  .und-grid__item--row-span-1 {
+    grid-row: span 1;
+  }
+
+  .und-grid__item--row-span-2 {
+    grid-row: span 2;
+  }
+
+  .und-grid__item--row-span-3 {
+    grid-row: span 3;
+  }
+
+  .und-grid__item--row-span-4 {
+    grid-row: span 4;
+  }
+
+  .und-grid__item--row-span-5 {
+    grid-row: span 5;
+  }
+
+  .und-grid__item--row-span-6 {
+    grid-row: span 6;
+  }
+}
+
+/* Before upgrade: same grid as the upgraded elements, so nothing shifts. */
+@layer und.base {
+  und-grid:not(:defined) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--und-grid-min, 16rem)), 1fr));
+    gap: var(--und-grid-gap, var(--und-space-4, 1rem));
+  }
+
+  und-grid-item:not(:defined) {
+    display: block;
+  }
+}

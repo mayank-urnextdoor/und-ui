@@ -1,0 +1,101 @@
+/*
+ * .und-empty-state: the CSS-only twin of <und-empty-state>.
+ *
+ *   <div class="und-empty-state">
+ *     <div class="und-empty-state__icon"><svg aria-hidden="true">...</svg></div>
+ *     <h2 class="und-empty-state__heading">No projects yet</h2>
+ *     <div class="und-empty-state__description">Create one to get started.</div>
+ *     <div class="und-empty-state__actions"><a href="/new">New project</a></div>
+ *   </div>
+ *
+ * Use the heading level that fits the page outline; leave out parts you do
+ * not need.
+ */
+@layer und.components {
+  .und-empty-state {
+    --_lh-indic: var(--und-text-body-md-lh-indic, 1.75);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--und-space-3, 0.75rem);
+    align-items: center;
+    padding: var(--und-empty-state-padding, var(--und-space-8, 2rem));
+    color: var(--und-fg-muted, #62646e);
+    font-size: var(--und-text-body-md-size, 1rem);
+    line-height: var(--und-text-body-md-lh, 1.5);
+    text-align: center;
+  }
+
+  .und-empty-state:is(
+    :lang(hi),
+    :lang(mr),
+    :lang(ne),
+    :lang(bn),
+    :lang(gu),
+    :lang(pa),
+    :lang(ta),
+    :lang(te),
+    :lang(kn),
+    :lang(ml),
+    :lang(or),
+    :lang(as),
+    :lang(sa),
+    :lang(kok)
+  ) {
+    line-height: var(--_lh-indic);
+  }
+
+  .und-empty-state__icon {
+    color: var(--und-empty-state-icon-color, var(--und-fg-subtle, #62646e));
+    font-size: 2.5rem;
+  }
+
+  .und-empty-state__heading {
+    --_lh-indic: var(--und-text-heading-md-lh-indic, 1.5);
+
+    margin: 0;
+    color: var(--und-fg-default, #23252c);
+    font-size: var(--und-text-heading-md-size, 1.375rem);
+    font-weight: var(--und-font-weight-semibold, 600);
+    line-height: var(--und-text-heading-md-lh, 1.3);
+    text-wrap: balance;
+  }
+
+  .und-empty-state__heading:is(
+    :lang(hi),
+    :lang(mr),
+    :lang(ne),
+    :lang(bn),
+    :lang(gu),
+    :lang(pa),
+    :lang(ta),
+    :lang(te),
+    :lang(kn),
+    :lang(ml),
+    :lang(or),
+    :lang(as),
+    :lang(sa),
+    :lang(kok)
+  ) {
+    line-height: var(--_lh-indic);
+  }
+
+  .und-empty-state__description {
+    max-inline-size: var(--und-empty-state-max-width, 36ch);
+    text-wrap: pretty;
+  }
+
+  .und-empty-state__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--und-space-2, 0.5rem);
+    justify-content: center;
+  }
+
+  @media (forced-colors: active) {
+    .und-empty-state__icon {
+      color: CanvasText;
+    }
+  }
+}

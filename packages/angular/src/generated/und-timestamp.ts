@@ -1,0 +1,97 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
+import '@und-ui/core/timestamp.js';
+import type { UndTimestamp as UndTimestampElement } from '@und-ui/core';
+
+/** A formatted date and time in a time element. */
+@Component({
+  selector: 'und-timestamp',
+  template: '<ng-content></ng-content>',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class UndTimestamp {
+  readonly #el: UndTimestampElement = inject<ElementRef<UndTimestampElement>>(ElementRef).nativeElement;
+
+  /** The moment: an ISO 8601 string, a `Date` or epoch milliseconds. */
+  @Input()
+  set datetime(value: UndTimestampElement['datetime']) {
+    this.#el.datetime = value;
+  }
+  get datetime(): UndTimestampElement['datetime'] {
+    return this.#el.datetime;
+  }
+
+  /** `absolute` writes the date and time, `relative` writes "3 hours ago" and keeps it current while the element is visible. */
+  @Input()
+  set mode(value: UndTimestampElement['mode']) {
+    this.#el.mode = value;
+  }
+  get mode(): UndTimestampElement['mode'] {
+    return this.#el.mode;
+  }
+
+  /** What an absolute timestamp shows. */
+  @Input()
+  set format(value: UndTimestampElement['format']) {
+    this.#el.format = value;
+  }
+  get format(): UndTimestampElement['format'] {
+    return this.#el.format;
+  }
+
+  /** `Intl.DateTimeFormat` date style (default `medium`). */
+  @Input()
+  set dateStyle(value: UndTimestampElement['dateStyle']) {
+    this.#el.dateStyle = value;
+  }
+  get dateStyle(): UndTimestampElement['dateStyle'] {
+    return this.#el.dateStyle;
+  }
+
+  /** `Intl.DateTimeFormat` time style (default `short`). */
+  @Input()
+  set timeStyle(value: UndTimestampElement['timeStyle']) {
+    this.#el.timeStyle = value;
+  }
+  get timeStyle(): UndTimestampElement['timeStyle'] {
+    return this.#el.timeStyle;
+  }
+
+  /** Width of relative text ("3 hours ago", "3 hr. ago", "3h ago"). */
+  @Input()
+  set relativeStyle(value: UndTimestampElement['relativeStyle']) {
+    this.#el.relativeStyle = value;
+  }
+  get relativeStyle(): UndTimestampElement['relativeStyle'] {
+    return this.#el.relativeStyle;
+  }
+
+  /** `auto` says "yesterday" and "now"; `always` says "1 day ago" and "0 seconds ago". */
+  @Input()
+  set numeric(value: UndTimestampElement['numeric']) {
+    this.#el.numeric = value;
+  }
+  get numeric(): UndTimestampElement['numeric'] {
+    return this.#el.numeric;
+  }
+
+  /** IANA time zone for absolute text (`Asia/Kolkata`). Default: the viewer's. */
+  @Input()
+  set timeZone(value: UndTimestampElement['timeZone']) {
+    this.#el.timeZone = value;
+  }
+  get timeZone(): UndTimestampElement['timeZone'] {
+    return this.#el.timeZone;
+  }
+
+  /** BCP 47 language tag. Default: the `lang` of the page or an ancestor. */
+  @Input()
+  set locale(value: UndTimestampElement['locale']) {
+    this.#el.locale = value;
+  }
+  get locale(): UndTimestampElement['locale'] {
+    return this.#el.locale;
+  }
+}

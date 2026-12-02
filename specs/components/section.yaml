@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: section
+name: Section
+tag: und-section
+specVersion: 0.1.0
+summary: A page section that becomes a named region landmark when labelled.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [section, heading, content]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: Accessible name of the region. Takes precedence over the heading text.
+  padding:
+    type: string
+    attribute: padding
+    description: 'Inner padding, a space token step (0 to 32).'
+  tone:
+    type: enum
+    values: [default, subtle]
+    default: default
+    attribute: tone
+    description: 'Background: none, or the subtle surface.'
+
+slots:
+  default: Section content.
+  heading: The visible heading (an h2 to h6); its text names the region.
+
+states: [enabled]
+
+tokens:
+  padding: space.0
+  tone.subtle.background: bg.subtle
+  gap: gap.stack.md
+
+a11y:
+  role: 'region when named (label or heading), otherwise a plain grouping element'
+  name: 'The label prop, or the text of the heading slot.'
+  keyboard: []
+  notes:
+    - 'A section is a landmark only with an accessible name, so an unnamed one adds no noise to the landmark list.'
+    - Name only sections that matter for navigation.
+    - The heading text is copied when the slot changes; change label if the heading text changes later.
+
+platforms:
+  web:
+    element: und-section
+    cssClass: .und-section
+    notes: A shadow-DOM section element. The CSS twin styles a native section (use aria-labelledby or aria-label for the name).
+  flutter:
+    mapping: 'Semantics(container: true, label:) with a header child.'
+  swiftui:
+    mapping: 'Section-like VStack with accessibilityElement(children: .contain) and a label.'
+  compose:
+    mapping: 'Column with semantics { contentDescription } and a heading.'
+  react-native:
+    mapping: View with accessible grouping and accessibilityLabel.

@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: top-nav
+name: Top navigation
+tag: und-top-nav
+specVersion: 0.1.0
+summary: A horizontal site navigation bar with links and disclosure dropdown or mega menus.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
+anatomy:
+  [
+    nav,
+    list,
+    item,
+    link,
+    disclosureButton,
+    panel,
+    column,
+    featuredCard,
+    currentIndicator,
+    focusRing,
+  ]
+
+props:
+  label:
+    type: string
+    default: Main
+    attribute: label
+    description: Accessible name of the navigation landmark (localise it). Set on und-top-nav.
+
+events:
+  - name: und-open-change
+    description: 'und-top-nav-menu: the panel opened or closed through a user action. Opening one menu closes the others.'
+    detail: '{ open: boolean }'
+
+slots:
+  default: 'und-top-nav-item and und-top-nav-menu elements (und-top-nav); links or columns of links (und-top-nav-menu); the label (und-top-nav-item).'
+  label: 'und-top-nav-menu: button label (overrides the label attribute).'
+  featured: 'und-top-nav-menu: optional featured card beside the columns of a mega panel.'
+
+states: [enabled, hovered, focused, selected, expanded, open]
+
+tokens:
+  item.foreground: fg.muted
+  item.foreground.current: fg.default
+  indicator.color: accent.solid
+  panel.background: bg.raised
+  panel.border: border.subtle
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: navigation landmark (shadow nav) containing a list; each menu is a button (aria-expanded, aria-controls) with a plain panel of links. The panel is NOT role=menu.
+  name: The label prop names the landmark; each item by its content; each disclosure button by its label.
+  keyboard:
+    - key: Tab / Shift+Tab
+      action: Moves through links and disclosure buttons, and into an open panel's links in order.
+    - key: Enter / Space
+      action: Toggles the focused disclosure button.
+    - key: Escape
+      action: Closes the open panel and returns focus to its button when focus was inside.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'Child elements: und-top-nav-item has href (safe-url, only http(s), mailto, tel and relative URLs are linked) and current (aria-current=page). und-top-nav-menu has open, label (the button text, or use the label slot) and variant (dropdown or mega).'
+    - Follows APG disclosure navigation, which is for site navigation; role=menu is for application menus (use und-menu for actions).
+    - Only one menu is open at a time; moving focus out of a menu or pressing outside closes it.
+    - und-top-nav-item and und-top-nav-menu carry role=listitem as host attributes.
+    - Panel links are light-DOM anchors supplied by the author, so their hrefs are the author's responsibility; und-top-nav-item hrefs go through safe-url.
+    - The mega panel spans the bar, stacks to one column at 320px and shows the featured card beside the columns from 48em.
+
+platforms:
+  web:
+    element: und-top-nav
+    cssClass: .und-top-nav
+    notes: Also und-top-nav-item and und-top-nav-menu. The CSS twin styles APG disclosure navigation markup that brings its own script.
+  flutter:
+    mapping: UndTopNav on a Row of TextButtons and MenuAnchor-free popovers; Semantics with expanded state.
+  swiftui:
+    mapping: Toolbar of Buttons with DisclosureGroup style popovers (macOS and iPadOS).
+  compose:
+    mapping: Row of TextButtons with DropdownMenu-free popups and expanded semantics.
+  react-native:
+    mapping: Pressable items with accessibilityState expanded and a Modal panel.

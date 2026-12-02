@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: collapsible
+name: Collapsible
+tag: und-collapsible
+specVersion: 0.1.0
+summary: One show/hide section built on details and summary.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
+anatomy: [item, header, chevron, panel, focusRing]
+
+props:
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the content is shown. Stays in sync with the details element in both directions.
+
+events:
+  - name: und-toggle
+    description: The section opened or closed (by the user or by code).
+    detail: '{ open: boolean }'
+
+slots:
+  default: One native details element that starts with a summary.
+
+states: [enabled, hovered, focused, expanded]
+
+tokens:
+  item.border: border.subtle
+  header.foreground: fg.default
+  header.foreground.hover: accent.fg
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: none on the host; the details and summary keep native disclosure semantics
+  name: The header is named by its summary content.
+  keyboard:
+    - key: Enter / Space
+      action: Toggles the section (native summary behaviour).
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - It is the single-item sibling of und-accordion and shares its light-DOM styles (the selector scope is swapped) and its --und-accordion-* custom properties, so both look the same.
+    - Works before JavaScript loads and closed content is found by find-in-page where engines support it.
+    - If the details starts open and the host has no open attribute, the host adopts it.
+
+platforms:
+  web:
+    element: und-collapsible
+    cssClass: .und-collapsible
+    notes: Progressive enhancement over native details/summary; the CSS twin is the same styling on a wrapper class.
+  flutter:
+    mapping: ExpansionTile-like widget with Semantics expanded state.
+  swiftui:
+    mapping: DisclosureGroup.
+  compose:
+    mapping: Clickable header with expand/collapse semantics (stateDescription, Role.Button) and AnimatedVisibility.
+  react-native:
+    mapping: Pressable header with accessibilityState expanded.

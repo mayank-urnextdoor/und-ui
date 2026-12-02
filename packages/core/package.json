@@ -192,6 +192,58 @@
       "types": "./dist/breadcrumb-item.d.ts",
       "default": "./dist/breadcrumb-item.js"
     },
+    "./mobile-nav.js": {
+      "types": "./dist/mobile-nav.d.ts",
+      "default": "./dist/mobile-nav.js"
+    },
+    "./outline.js": {
+      "types": "./dist/outline.d.ts",
+      "default": "./dist/outline.js"
+    },
+    "./overflow-list.js": {
+      "types": "./dist/overflow-list.d.ts",
+      "default": "./dist/overflow-list.js"
+    },
+    "./side-nav.js": {
+      "types": "./dist/side-nav.d.ts",
+      "default": "./dist/side-nav.js"
+    },
+    "./side-nav-section.js": {
+      "types": "./dist/side-nav-section.d.ts",
+      "default": "./dist/side-nav-section.js"
+    },
+    "./side-nav-heading.js": {
+      "types": "./dist/side-nav-heading.d.ts",
+      "default": "./dist/side-nav-heading.js"
+    },
+    "./side-nav-item.js": {
+      "types": "./dist/side-nav-item.d.ts",
+      "default": "./dist/side-nav-item.js"
+    },
+    "./tab-menu.js": {
+      "types": "./dist/tab-menu.d.ts",
+      "default": "./dist/tab-menu.js"
+    },
+    "./top-nav.js": {
+      "types": "./dist/top-nav.d.ts",
+      "default": "./dist/top-nav.js"
+    },
+    "./top-nav-item.js": {
+      "types": "./dist/top-nav-item.d.ts",
+      "default": "./dist/top-nav-item.js"
+    },
+    "./top-nav-menu.js": {
+      "types": "./dist/top-nav-menu.d.ts",
+      "default": "./dist/top-nav-menu.js"
+    },
+    "./tree-list.js": {
+      "types": "./dist/tree-list.d.ts",
+      "default": "./dist/tree-list.js"
+    },
+    "./tree-item.js": {
+      "types": "./dist/tree-item.d.ts",
+      "default": "./dist/tree-item.js"
+    },
     "./pagination.js": {
       "types": "./dist/pagination.d.ts",
       "default": "./dist/pagination.js"
@@ -272,6 +324,174 @@
       "types": "./dist/typeahead.d.ts",
       "default": "./dist/typeahead.js"
     },
+    "./stack.js": {
+      "types": "./dist/stack.d.ts",
+      "default": "./dist/stack.js"
+    },
+    "./grid.js": {
+      "types": "./dist/grid.d.ts",
+      "default": "./dist/grid.js"
+    },
+    "./grid-item.js": {
+      "types": "./dist/grid-item.d.ts",
+      "default": "./dist/grid-item.js"
+    },
+    "./center.js": {
+      "types": "./dist/center.d.ts",
+      "default": "./dist/center.js"
+    },
+    "./aspect-ratio.js": {
+      "types": "./dist/aspect-ratio.d.ts",
+      "default": "./dist/aspect-ratio.js"
+    },
+    "./section.js": {
+      "types": "./dist/section.d.ts",
+      "default": "./dist/section.js"
+    },
+    "./scroll-area.js": {
+      "types": "./dist/scroll-area.d.ts",
+      "default": "./dist/scroll-area.js"
+    },
+    "./app-shell.js": {
+      "types": "./dist/app-shell.d.ts",
+      "default": "./dist/app-shell.js"
+    },
+    "./form-layout.js": {
+      "types": "./dist/form-layout.d.ts",
+      "default": "./dist/form-layout.js"
+    },
+    "./resize-handle.js": {
+      "types": "./dist/resize-handle.d.ts",
+      "default": "./dist/resize-handle.js"
+    },
+    "./banner.js": {
+      "types": "./dist/banner.d.ts",
+      "default": "./dist/banner.js"
+    },
+    "./blockquote.js": {
+      "types": "./dist/blockquote.d.ts",
+      "default": "./dist/blockquote.js"
+    },
+    "./code.js": {
+      "types": "./dist/code.d.ts",
+      "default": "./dist/code.js"
+    },
+    "./code-block.js": {
+      "types": "./dist/code-block.d.ts",
+      "default": "./dist/code-block.js"
+    },
+    "./empty-state.js": {
+      "types": "./dist/empty-state.d.ts",
+      "default": "./dist/empty-state.js"
+    },
+    "./heading.js": {
+      "types": "./dist/heading.d.ts",
+      "default": "./dist/heading.js"
+    },
+    "./icon.js": {
+      "types": "./dist/icon.d.ts",
+      "default": "./dist/icon.js"
+    },
+    "./info-tip.js": {
+      "types": "./dist/info-tip.d.ts",
+      "default": "./dist/info-tip.js"
+    },
+    "./kbd.js": {
+      "types": "./dist/kbd.d.ts",
+      "default": "./dist/kbd.js"
+    },
+    "./list.js": {
+      "types": "./dist/list.d.ts",
+      "default": "./dist/list.js"
+    },
+    "./list-item.js": {
+      "types": "./dist/list-item.d.ts",
+      "default": "./dist/list-item.js"
+    },
+    "./metadata-item.js": {
+      "types": "./dist/metadata-item.d.ts",
+      "default": "./dist/metadata-item.js"
+    },
+    "./metadata-list.js": {
+      "types": "./dist/metadata-list.d.ts",
+      "default": "./dist/metadata-list.js"
+    },
+    "./status-dot.js": {
+      "types": "./dist/status-dot.d.ts",
+      "default": "./dist/status-dot.js"
+    },
+    "./text.js": {
+      "types": "./dist/text.d.ts",
+      "default": "./dist/text.js"
+    },
+    "./thumbnail.js": {
+      "types": "./dist/thumbnail.d.ts",
+      "default": "./dist/thumbnail.js"
+    },
+    "./timestamp.js": {
+      "types": "./dist/timestamp.d.ts",
+      "default": "./dist/timestamp.js"
+    },
+    "./alert-dialog.js": {
+      "types": "./dist/alert-dialog.d.ts",
+      "default": "./dist/alert-dialog.js"
+    },
+    "./bottom-sheet.js": {
+      "types": "./dist/bottom-sheet.d.ts",
+      "default": "./dist/bottom-sheet.js"
+    },
+    "./command-palette.js": {
+      "types": "./dist/command-palette.d.ts",
+      "default": "./dist/command-palette.js"
+    },
+    "./context-menu.js": {
+      "types": "./dist/context-menu.d.ts",
+      "default": "./dist/context-menu.js"
+    },
+    "./hover-card.js": {
+      "types": "./dist/hover-card.d.ts",
+      "default": "./dist/hover-card.js"
+    },
+    "./lightbox.js": {
+      "types": "./dist/lightbox.d.ts",
+      "default": "./dist/lightbox.js"
+    },
+    "./more-menu.js": {
+      "types": "./dist/more-menu.d.ts",
+      "default": "./dist/more-menu.js"
+    },
+    "./carousel.js": {
+      "types": "./dist/carousel.d.ts",
+      "default": "./dist/carousel.js"
+    },
+    "./chat-composer.js": {
+      "types": "./dist/chat-composer.d.ts",
+      "default": "./dist/chat-composer.js"
+    },
+    "./chat-layout.js": {
+      "types": "./dist/chat-layout.d.ts",
+      "default": "./dist/chat-layout.js"
+    },
+    "./chat-message.js": {
+      "types": "./dist/chat-message.d.ts",
+      "default": "./dist/chat-message.js"
+    },
+    "./citation.js": {
+      "types": "./dist/citation.d.ts",
+      "default": "./dist/citation.js"
+    },
+    "./collapsible.js": {
+      "types": "./dist/collapsible.d.ts",
+      "default": "./dist/collapsible.js"
+    },
+    "./markdown.js": {
+      "types": "./dist/markdown.d.ts",
+      "default": "./dist/markdown.js"
+    },
+    "./timer.js": {
+      "types": "./dist/timer.d.ts",
+      "default": "./dist/timer.js"
+    },
     "./base/*": {
       "types": "./dist/base/*.d.ts",
       "default": "./dist/base/*.js"
@@ -285,7 +505,27 @@
       "default": "./dist/utils/*.js"
     },
     "./custom-elements.json": "./custom-elements.json",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./calendar.js": {
+      "types": "./dist/calendar.d.ts",
+      "default": "./dist/calendar.js"
+    },
+    "./date-input.js": {
+      "types": "./dist/date-input.d.ts",
+      "default": "./dist/date-input.js"
+    },
+    "./date-range-input.js": {
+      "types": "./dist/date-range-input.d.ts",
+      "default": "./dist/date-range-input.js"
+    },
+    "./time-input.js": {
+      "types": "./dist/time-input.d.ts",
+      "default": "./dist/time-input.js"
+    },
+    "./date-time-input.js": {
+      "types": "./dist/date-time-input.d.ts",
+      "default": "./dist/date-time-input.js"
+    }
   },
   "customElements": "custom-elements.json",
   "sideEffects": [
@@ -329,6 +569,19 @@
     "./dist/tab-panel.js",
     "./dist/breadcrumb.js",
     "./dist/breadcrumb-item.js",
+    "./dist/mobile-nav.js",
+    "./dist/outline.js",
+    "./dist/overflow-list.js",
+    "./dist/side-nav.js",
+    "./dist/side-nav-section.js",
+    "./dist/side-nav-heading.js",
+    "./dist/side-nav-item.js",
+    "./dist/tab-menu.js",
+    "./dist/top-nav.js",
+    "./dist/top-nav-item.js",
+    "./dist/top-nav-menu.js",
+    "./dist/tree-list.js",
+    "./dist/tree-item.js",
     "./dist/pagination.js",
     "./dist/table.js",
     "./dist/button-group.js",
@@ -344,7 +597,49 @@
     "./dist/step.js",
     "./dist/stepper.js",
     "./dist/toggle-button-group.js",
-    "./dist/toolbar.js"
+    "./dist/toolbar.js",
+    "./dist/stack.js",
+    "./dist/grid.js",
+    "./dist/grid-item.js",
+    "./dist/center.js",
+    "./dist/aspect-ratio.js",
+    "./dist/section.js",
+    "./dist/scroll-area.js",
+    "./dist/app-shell.js",
+    "./dist/form-layout.js",
+    "./dist/resize-handle.js",
+    "./dist/banner.js",
+    "./dist/blockquote.js",
+    "./dist/code.js",
+    "./dist/code-block.js",
+    "./dist/empty-state.js",
+    "./dist/heading.js",
+    "./dist/icon.js",
+    "./dist/info-tip.js",
+    "./dist/kbd.js",
+    "./dist/list.js",
+    "./dist/list-item.js",
+    "./dist/metadata-item.js",
+    "./dist/metadata-list.js",
+    "./dist/status-dot.js",
+    "./dist/text.js",
+    "./dist/thumbnail.js",
+    "./dist/timestamp.js",
+    "./dist/alert-dialog.js",
+    "./dist/bottom-sheet.js",
+    "./dist/command-palette.js",
+    "./dist/context-menu.js",
+    "./dist/hover-card.js",
+    "./dist/lightbox.js",
+    "./dist/more-menu.js",
+    "./dist/carousel.js",
+    "./dist/chat-composer.js",
+    "./dist/chat-layout.js",
+    "./dist/chat-message.js",
+    "./dist/citation.js",
+    "./dist/collapsible.js",
+    "./dist/markdown.js",
+    "./dist/timer.js"
   ],
   "files": [
     "dist",

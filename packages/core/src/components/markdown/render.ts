@@ -1,0 +1,199 @@
+/**
+ * Turns the parser's tree into DOM nodes with DOM APIs only. There is no HTML
+ * string sink anywhere: every piece of author text goes through
+ * `createTextNode` or `textContent`, and every URL through `safeHref`.
+ */
+import { linkRel, safeHref } from '../../utils/safe-url.js';
+import type { BlockNode, InlineNode } from './parser.js';
+
+export interface RenderOptions {
+  /** `target` of links (default `_blank`; `_self` keeps the page). */
+  linkTarget?: string;
+  /** Added to heading levels, so `#` can render as `h3` (default 2, result capped at 6). */
+  headingOffset?: number;
+  /** Accessible name for scrollable code blocks and tables. */
+  codeLabel?: string;
+  tableLabel?: string;
+  /** Appends a decorative typing cursor to the last text block. */
+  cursor?: boolean;
+}
+
+const BLOCK_CLASS = 'und-markdown__';
+
+function el<K extends keyof HTMLElementTagNameMap>(
+  doc: Document,
+  tag: K,
+  className?: string,
+): HTMLElementTagNameMap[K] {
+  const node = doc.createElement(tag);
+  if (className) node.className = BLOCK_CLASS + className;
+  return node;
+}
+
+function renderInline(
+  nodes: readonly InlineNode[],
+  parent: Node,
+  doc: Document,
+  options: RenderOptions,
+): void {
+  for (const node of nodes) {
+    switch (node.type) {
+      case 'text':
+        parent.appendChild(doc.createTextNode(node.value));
+        break;
+      case 'br':
+        parent.appendChild(doc.createElement('br'));
+        break;
+      case 'code': {
+        const code = el(doc, 'code', 'inline-code');
+        code.textContent = node.value;
+        parent.appendChild(code);
+        break;
+      }
+      case 'em':
+      case 'strong':
+      case 'del': {
+        const tag = node.type === 'del' ? 's' : node.type;
+        const wrapper = doc.createElement(tag);
+        renderInline(node.children, wrapper, doc, options);
+        parent.appendChild(wrapper);
+        break;
+      }
+      case 'link': {
+        const href = safeHref(node.href.trim());
+        if (href === undefined) {
+          // Unsafe destination (for example `javascript:`): keep the label as plain text.
+          renderInline(node.children, parent, doc, options);
+          break;
+        }
+        const a = doc.createElement('a');
+        a.className = `${BLOCK_CLASS}link`;
+        a.setAttribute('href', href);
+        const target = options.linkTarget ?? '_blank';
+        if (target) a.setAttribute('target', target);
+        a.setAttribute('rel', linkRel(target, 'nofollow ugc') ?? 'nofollow ugc');
+        a.setAttribute('referrerpolicy', 'no-referrer');
+        if (node.title) a.setAttribute('title', node.title);
+        renderInline(node.children, a, doc, options);
+        parent.appendChild(a);
+        break;
+      }
+    }
+  }
+}
+
+function renderBlocks(
+  blocks: readonly BlockNode[],
+  parent: Node,
+  doc: Document,
+  options: RenderOptions,
+): void {
+  for (const block of blocks) {
+    switch (block.type) {
+      case 'heading': {
+        const level = Math.min(6, block.level + (options.headingOffset ?? 2));
+        const heading = el(doc, `h${String(level)}` as 'h3', 'heading');
+        renderInline(block.children, heading, doc, options);
+        parent.appendChild(heading);
+        break;
+      }
+      case 'paragraph': {
+        const p = el(doc, 'p', 'paragraph');
+        renderInline(block.children, p, doc, options);
+        parent.appendChild(p);
+        break;
+      }
+      case 'code': {
+        const pre = el(doc, 'pre', 'code-block');
+        pre.tabIndex = 0;
+        pre.setAttribute('role', 'group');
+        pre.setAttribute('aria-label', options.codeLabel ?? 'Code');
+        if (block.language) pre.setAttribute('data-language', block.language);
+        const code = doc.createElement('code');
+        code.textContent = block.value;
+        pre.appendChild(code);
+        parent.appendChild(pre);
+        break;
+      }
+      case 'quote': {
+        const quote = el(doc, 'blockquote', 'quote');
+        renderBlocks(block.children, quote, doc, options);
+        parent.appendChild(quote);
+        break;
+      }
+      case 'list': {
+        const list = el(doc, block.ordered ? 'ol' : 'ul', 'list');
+        if (block.ordered && block.start !== 1) list.setAttribute('start', String(block.start));
+        for (const item of block.items) {
+          const li = doc.createElement('li');
+          renderBlocks(item, li, doc, options);
+          list.appendChild(li);
+        }
+        parent.appendChild(list);
+        break;
+      }
+      case 'hr':
+        parent.appendChild(el(doc, 'hr', 'rule'));
+        break;
+      case 'table': {
+        const wrap = el(doc, 'div', 'table-wrap');
+        wrap.tabIndex = 0;
+        wrap.setAttribute('role', 'group');
+        wrap.setAttribute('aria-label', options.tableLabel ?? 'Table');
+        const table = el(doc, 'table', 'table');
+        const thead = doc.createElement('thead');
+        const headRow = doc.createElement('tr');
+        block.head.forEach((cell, index) => {
+          const th = doc.createElement('th');
+          th.setAttribute('scope', 'col');
+          const align = block.align[index];
+          if (align) th.style.textAlign = align;
+          renderInline(cell, th, doc, options);
+          headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+        const tbody = doc.createElement('tbody');
+        for (const row of block.rows) {
+          const tr = doc.createElement('tr');
+          row.forEach((cell, index) => {
+            const td = doc.createElement('td');
+            const align = block.align[index];
+            if (align) td.style.textAlign = align;
+            renderInline(cell, td, doc, options);
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        }
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+        parent.appendChild(wrap);
+        break;
+      }
+    }
+  }
+}
+
+/** The element a cursor should live in: the last paragraph, heading or list item. */
+function lastTextContainer(root: ParentNode): Element | null {
+  const candidates = root.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li, td, th, pre > code');
+  return candidates[candidates.length - 1] ?? null;
+}
+
+/** Builds a fragment for `blocks`. */
+export function renderMarkdownBlocks(
+  blocks: readonly BlockNode[],
+  options: RenderOptions = {},
+  doc: Document = document,
+): DocumentFragment {
+  const fragment = doc.createDocumentFragment();
+  renderBlocks(blocks, fragment, doc, options);
+  if (options.cursor) {
+    const cursor = el(doc, 'span', 'cursor');
+    cursor.setAttribute('aria-hidden', 'true');
+    // A `li` that holds a nested list is not the last text block; prefer a leaf.
+    const container = lastTextContainer(fragment);
+    (container ?? fragment).appendChild(cursor);
+  }
+  return fragment;
+}

@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: status-dot
+name: 'Status dot'
+tag: und-status-dot
+specVersion: 0.1.0
+summary: 'A status marker whose meaning is also in its shape and accessible name.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [dot, text]
+
+props:
+  tone:
+    type: enum
+    values: [neutral, info, success, warning, danger]
+    default: 'neutral'
+    attribute: tone
+    description: 'Color intent and shape (ring, dot, dot with check, triangle, diamond).'
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name of a dot with no visible text. Ignored when the element has text.'
+
+slots:
+  default: 'Optional visible status text; the dot is then decorative.'
+
+states: [enabled]
+
+tokens:
+  info.color: status.info.fg
+  success.color: status.success.fg
+  warning.color: status.warning.fg
+  danger.color: status.danger.fg
+
+a11y:
+  role: 'img (a lone dot with a label); none when it has text'
+  name: 'label, or the visible text'
+  keyboard: []
+  notes:
+    - 'Never color alone (WCAG 1.4.1): each tone has its own shape and the status is in words.'
+    - 'Warns once in development when there is neither text nor label.'
+    - 'Shapes use currentColor, so forced colors keep them visible.'
+
+platforms:
+  web:
+    element: und-status-dot
+    cssClass: .und-status-dot
+    notes: 'The role img and aria-label are set only for a dot with a label and no text.'
+  flutter:
+    mapping: 'UndStatusDot widget; Semantics(label).'
+  swiftui:
+    mapping: 'UndStatusDot view; accessibilityLabel.'
+  compose:
+    mapping: 'UndStatusDot composable; contentDescription.'
+  react-native:
+    mapping: 'UndStatusDot; accessibilityLabel.'

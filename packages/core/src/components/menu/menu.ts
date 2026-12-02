@@ -1,4 +1,4 @@
-import { html, type PropertyValues, type TemplateResult } from 'lit';
+import { html, type CSSResultGroup, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { DismissableLayerController } from '../../controllers/dismissable-layer.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
@@ -24,6 +24,9 @@ export type MenuPlacement =
   | 'right'
   | 'right-start'
   | 'right-end';
+
+/** How long the pointer may settle on another item while heading for an open submenu. */
+const SUBMENU_INTENT_MS = 250;
 
 type FocusTarget = 'first' | 'last' | null;
 
@@ -56,7 +59,7 @@ type Labelled = HTMLElement & { ariaLabelledByElements?: Element[] | null };
  */
 export class UndMenu extends UndElement {
   static override tagName = 'und-menu';
-  static override styles = menuStyles;
+  static override styles: CSSResultGroup = menuStyles;
 
   static override properties = {
     open: { type: Boolean, reflect: true },
@@ -160,6 +163,35 @@ export class UndMenu extends UndElement {
     this.open = false;
   }
 
+  /**
+   * The element that opens the menu (and anchors it). The default is the
+   * `trigger` slot; subclasses with their own trigger override it.
+   * @internal
+   */
+  protected resolveTrigger(): Element | null {
+    return this.querySelector(':scope > [slot="trigger"]');
+  }
+
+  /**
+   * Whether the trigger gets `aria-haspopup` and `aria-expanded`. Subclasses
+   * whose anchor is not a control (a pointer position) turn it off.
+   * @internal
+   */
+  protected triggerSemantics = true;
+
+  /**
+   * Where focus goes when the menu closes with Escape or after a choice.
+   * @internal
+   */
+  protected focusReturnTarget(trigger: Element | null): Element | null {
+    return trigger;
+  }
+
+  /** The trigger markup. The default is the `trigger` slot. @internal */
+  protected renderTrigger(): TemplateResult {
+    return html`<slot name="trigger"></slot>`;
+  }
+
   /** The item that opens this menu when it is a submenu. */
   get #parentItem(): UndMenuItem | null {
     const parent = this.parentElement;
@@ -168,8 +200,10 @@ export class UndMenu extends UndElement {
 
   /** The top-level menu of a submenu chain. */
   get #root(): UndMenu {
-    const parentMenu = this.#parentItem?.closest<UndMenu>('und-menu');
-    return parentMenu instanceof UndMenu ? parentMenu.#root : this;
+    // Subclasses (und-more-menu, und-context-menu) have their own tag names.
+    let parent = this.#parentItem?.parentElement ?? null;
+    while (parent && !(parent instanceof UndMenu)) parent = parent.parentElement;
+    return parent ? parent.#root : this;
   }
 
   get #surface(): HTMLElement | null {
@@ -191,6 +225,7 @@ export class UndMenu extends UndElement {
     this.removeEventListener('click', this.#onClick);
     this.removeEventListener('pointermove', this.#onPointerMove);
     this.removeEventListener('focusout', this.#onFocusOut);
+    clearTimeout(this.#hoverTimer);
     this.open = false;
   }
 
@@ -200,7 +235,7 @@ export class UndMenu extends UndElement {
   }
 
   #linkTrigger(): void {
-    const trigger = this.#parentItem ?? this.querySelector(':scope > [slot="trigger"]') ?? null;
+    const trigger = this.#parentItem ?? this.resolveTrigger();
     this.#trigger = trigger;
     // An UND trigger renders its inner control after this menu's first update.
     const pending = (trigger as { updateComplete?: Promise<unknown> } | null)?.updateComplete;
@@ -210,7 +245,7 @@ export class UndMenu extends UndElement {
     }
     const surface = this.#surface as Labelled | null;
     if (!surface) return;
-    if (trigger && !this.#parentItem) {
+    if (trigger && !this.#parentItem && this.triggerSemantics) {
       const control = ariaTargetOf(trigger);
       control.setAttribute('aria-haspopup', 'menu');
       control.setAttribute('aria-expanded', String(this.open));
@@ -261,9 +296,8 @@ export class UndMenu extends UndElement {
       this.#layer.deactivate();
       this.#parentItem?.setExpanded(false);
       this.#typeahead.reset();
-      if (this.#returnFocus && focusInside && this.#trigger instanceof HTMLElement) {
-        this.#trigger.focus();
-      }
+      const back = this.focusReturnTarget(this.#trigger);
+      if (this.#returnFocus && focusInside && back instanceof HTMLElement) back.focus();
     } else {
       return;
     }
@@ -381,23 +415,59 @@ export class UndMenu extends UndElement {
     if (item) this.#activate(item);
   };
 
-  #pointer: string | undefined;
+  #pointer: { x: number; y: number } | undefined;
+  #hoverTimer: ReturnType<typeof setTimeout> | undefined;
+
+  /** True when the pointer heads for the open submenu (inside the triangle to its near edge). */
+  #towardSubmenu(from: { x: number; y: number }, to: { x: number; y: number }): boolean {
+    for (const item of this.items) {
+      const submenu = item.submenu;
+      if (!(submenu instanceof UndMenu) || !submenu.open) continue;
+      const box = submenu.#surface?.getBoundingClientRect();
+      if (!box?.width) continue;
+      const edge = box.left >= from.x ? box.left : box.right;
+      const sign = (a: { x: number; y: number }, b: { x: number; y: number }) =>
+        (to.x - b.x) * (a.y - b.y) - (a.x - b.x) * (to.y - b.y);
+      const top = { x: edge, y: box.top };
+      const bottom = { x: edge, y: box.bottom };
+      const d1 = sign(from, top);
+      const d2 = sign(top, bottom);
+      const d3 = sign(bottom, from);
+      const negative = d1 < 0 || d2 < 0 || d3 < 0;
+      const positive = d1 > 0 || d2 > 0 || d3 > 0;
+      if (!(negative && positive)) return true;
+    }
+    return false;
+  }
 
   /** Hover moves focus, but only when the pointer really moves (not when a menu opens under it). */
   #onPointerMove = (event: PointerEvent): void => {
     if (event.pointerType === 'touch') return;
-    const at = `${event.clientX},${event.clientY}`;
-    if (at === this.#pointer) return;
-    const first = this.#pointer === undefined;
+    const at = { x: event.clientX, y: event.clientY };
+    const previous = this.#pointer;
+    if (previous && previous.x === at.x && previous.y === at.y) return;
     this.#pointer = at;
-    if (first) return;
+    if (!previous) return;
     const item = this.#ownItem(event);
     if (!item || item.disabled) return;
-    const index = this.items.indexOf(item);
-    if (deepActiveElement() !== item) this.#roving.focusItem(index);
+    clearTimeout(this.#hoverTimer);
+    const open = this.items.find((other) => other.submenu?.open);
+    // Hover intent: while the pointer travels toward the open submenu, keep
+    // it open and decide shortly after the pointer settles (safe triangle).
+    if (open && open !== item && this.#towardSubmenu(previous, at)) {
+      this.#hoverTimer = setTimeout(() => {
+        if (this.open) this.#hoverItem(item);
+      }, SUBMENU_INTENT_MS);
+      return;
+    }
+    this.#hoverItem(item);
+  };
+
+  #hoverItem(item: UndMenuItem): void {
+    if (deepActiveElement() !== item) this.#roving.focusItem(this.items.indexOf(item));
     // Opens this item's submenu (if any) and closes its siblings' submenus.
     this.#openSubmenu(item, null);
-  };
+  }
 
   #onFocusOut = (event: FocusEvent): void => {
     if (this.#parentItem || !this.open) return;
@@ -409,7 +479,7 @@ export class UndMenu extends UndElement {
   };
 
   protected override render(): TemplateResult {
-    return html`<slot name="trigger"></slot>
+    return html`${this.renderTrigger()}
       <div part="menu" class="menu" role="menu" popover="manual"><slot></slot></div>`;
   }
 }

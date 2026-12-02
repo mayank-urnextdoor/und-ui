@@ -1,0 +1,86 @@
+/*
+ * .und-metadata-list: the CSS-only twin of <und-metadata-list>. Use a real dl.
+ *
+ *   <dl class="und-metadata-list">
+ *     <div class="und-metadata-list__row">
+ *       <dt class="und-metadata-list__label">Owner</dt>
+ *       <dd class="und-metadata-list__value">Asha Rao</dd>
+ *     </div>
+ *   </dl>
+ *
+ * Modifiers: --inline (label beside the value, wraps on narrow screens) and
+ * --divided (a rule between rows).
+ */
+@layer und.components {
+  .und-metadata-list {
+    --_lh-indic: var(--und-text-body-md-lh-indic, 1.75);
+
+    display: grid;
+    gap: var(--und-metadata-list-gap, var(--und-space-3, 0.75rem));
+    margin: 0;
+    color: var(--und-fg-default, #23252c);
+    font-size: var(--und-text-body-md-size, 1rem);
+    line-height: var(--und-text-body-md-lh, 1.5);
+  }
+
+  .und-metadata-list:is(
+    :lang(hi),
+    :lang(mr),
+    :lang(ne),
+    :lang(bn),
+    :lang(gu),
+    :lang(pa),
+    :lang(ta),
+    :lang(te),
+    :lang(kn),
+    :lang(ml),
+    :lang(or),
+    :lang(as),
+    :lang(sa),
+    :lang(kok)
+  ) {
+    line-height: var(--_lh-indic);
+  }
+
+  .und-metadata-list__row {
+    display: grid;
+    gap: var(--und-space-1, 0.25rem);
+    min-inline-size: 0;
+  }
+
+  .und-metadata-list__label {
+    color: var(--und-metadata-list-label-color, var(--und-fg-muted, #62646e));
+    font-size: var(--und-text-body-sm-size, 0.875rem);
+    font-weight: var(--und-font-weight-medium, 500);
+    overflow-wrap: anywhere;
+  }
+
+  .und-metadata-list__value {
+    min-inline-size: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .und-metadata-list--inline {
+    grid-template-columns: fit-content(var(--und-metadata-list-label-width, 40%)) minmax(0, 1fr);
+    column-gap: var(--und-space-4, 1rem);
+  }
+
+  .und-metadata-list--inline .und-metadata-list__row {
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: baseline;
+  }
+
+  .und-metadata-list--divided .und-metadata-list__row:not(:first-child) {
+    padding-block-start: var(--und-metadata-list-gap, var(--und-space-3, 0.75rem));
+    border-block-start: var(--und-border-width-thin, 1px) solid
+      var(--und-metadata-list-divider, var(--und-border-subtle, #d6d8dd));
+  }
+
+  @media (forced-colors: active) {
+    .und-metadata-list--divided .und-metadata-list__row:not(:first-child) {
+      border-block-start-color: CanvasText;
+    }
+  }
+}

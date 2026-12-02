@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-composer
+name: Chat composer
+tag: und-chat-composer
+specVersion: 0.1.0
+summary: Auto-growing message input with send and stop-generation buttons.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [attachments, leading, input, sendButton, stopButton, hint, focusRing]
+
+props:
+  label:
+    type: string
+    default: Message
+    attribute: label
+    description: Accessible name of the textarea (it has no visible label).
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: Placeholder hint. Never a substitute for the label.
+  name:
+    type: string
+    attribute: name
+    description: Field name; the light-DOM textarea submits with an enclosing form under this name.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the textarea and the buttons.
+  loading:
+    type: boolean
+    default: false
+    attribute: loading
+    description: A send is in flight. The send button shows a spinner, reports aria-busy and aria-disabled, ignores activation and stays focusable.
+  generating:
+    type: boolean
+    default: false
+    attribute: generating
+    description: A reply is being generated. The stop button replaces the send button and sending is blocked.
+  sendKey:
+    type: enum
+    values: [enter, mod-enter, none]
+    default: enter
+    attribute: send-key
+    description: enter sends on Enter and inserts a newline on Shift+Enter; mod-enter sends on Ctrl or Cmd+Enter and Enter is a newline; none leaves sending to the button.
+  sendLabel:
+    type: string
+    default: Send
+    attribute: send-label
+    description: Accessible name of the send button.
+  stopLabel:
+    type: string
+    default: Stop generating
+    attribute: stop-label
+    description: Accessible name of the stop button.
+  maxLength:
+    type: number
+    attribute: maxlength
+    description: Maximum message length (native, UTF-16 code units).
+
+events:
+  - name: und-send
+    description: The user sent a message. Cancelable; the composer clears itself afterwards unless the handler calls preventDefault().
+    cancelable: true
+    detail: '{ value: string }'
+  - name: und-stop
+    description: The user pressed the stop-generation button.
+
+slots:
+  input: The textarea. Created for you; provide your own textarea with slot="input" to take control.
+  attachments: Attachment chips shown above the input.
+  leading: Controls before the input, for example an attach button.
+  hint: Helper text below the input.
+
+states: [enabled, hovered, focused, disabled, loading]
+
+tokens:
+  border: border.control
+  background: bg.surface
+  send.background: accent.solid
+  send.foreground: fg.on-accent
+  stop.background: bg.inverse
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: textbox (the native textarea), plus native buttons
+  name: label property on the textarea; send-label and stop-label on the buttons.
+  keyboard:
+    - key: Enter
+      action: Sends (send-key enter). Newline with send-key mod-enter.
+    - key: Shift+Enter
+      action: Inserts a newline (send-key enter).
+    - key: Ctrl+Enter / Cmd+Enter
+      action: Sends (send-key mod-enter).
+    - key: Tab
+      action: Moves between the leading controls, the textarea and the send or stop button.
+  minTarget:
+    web: 24px (WCAG 2.5.8); the buttons are 40px, 44px for coarse pointers
+    webCoarsePointer: 44px
+  notes:
+    - IME safe. A key pressed during composition never sends, whether event.isComposing is true, keyCode is 229 (Safari reports it for the commit key after compositionend), or the text is between compositionstart and compositionend. The send button is also inert while composing.
+    - The textarea is a real light-DOM element, so spellcheck, autofill, browser extensions and form participation work. It grows with its content (field-sizing content, with a CSSOM script fallback) up to a maximum, then scrolls.
+    - The focus ring is drawn on the whole box (focus-within), 2px.
+    - The send button is natively disabled while the text is empty or blank. In the loading state it uses aria-disabled instead, so keyboard focus is not lost.
+    - Text direction follows the content (dir auto) for mixed Hindi, Arabic and English.
+    - Planned - a rich text editor variant and voice dictation are deferred; this element stays plain text.
+
+platforms:
+  web:
+    element: und-chat-composer
+    notes: No CSS twin; sending behaviour, IME handling and auto-grow need JavaScript. A plain form with a textarea and a button is the no-JS equivalent.
+  flutter:
+    mapping: TextField with maxLines null, a textInputAction send, and a send/stop IconButton; composing region respected.
+  swiftui:
+    mapping: TextField axis vertical with onSubmit, and a send/stop Button.
+  compose:
+    mapping: BasicTextField with ImeAction.Send and a send/stop IconButton.
+  react-native:
+    mapping: TextInput multiline with onSubmitEditing, and a send/stop Pressable.

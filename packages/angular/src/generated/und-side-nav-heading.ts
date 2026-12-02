@@ -1,0 +1,25 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
+import '@und-ui/core/side-nav-heading.js';
+import type { UndSideNavHeading as UndSideNavHeadingElement } from '@und-ui/core';
+
+/** A group heading. */
+@Component({
+  selector: 'und-side-nav-heading',
+  template: '<ng-content></ng-content>',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class UndSideNavHeading {
+  readonly #el: UndSideNavHeadingElement = inject<ElementRef<UndSideNavHeadingElement>>(ElementRef).nativeElement;
+
+  /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
+  @Input({ transform: booleanAttribute })
+  set rail(value: boolean) {
+    this.#el.rail = value;
+  }
+  get rail(): UndSideNavHeadingElement['rail'] {
+    return this.#el.rail;
+  }
+}

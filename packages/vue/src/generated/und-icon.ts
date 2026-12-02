@@ -1,0 +1,42 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { defineComponent, h, type PropType } from 'vue';
+import '@und-ui/core/icon.js';
+import type { UndIcon as UndIconElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
+
+/** An SVG icon drawn from registered path data. */
+export const UndIcon = defineComponent({
+  name: 'UndIcon',
+  props: {
+    ...nativeListenerProps,
+    /** Name of a registered icon. */
+    name: { type: String as PropType<UndIconElement['name']>, default: undefined },
+    /** An icon given directly (property only): path data, an array of `[tag, attributes]` nodes or `{ viewBox, nodes }`. Wins over `name`. */
+    definition: { type: null as unknown as PropType<UndIconElement['definition']>, default: undefined },
+    /** Accessible name. Without it the icon is decorative and hidden from assistive technology. */
+    label: { type: String as PropType<UndIconElement['label']>, default: undefined },
+    /** Fixed size; without it the icon is `1em` (or `--und-icon-size`). */
+    size: { type: String as PropType<UndIconElement['size']>, default: undefined },
+    /** Mirrors the icon in right-to-left text (arrows, chevrons, "back"). */
+    flipRtl: { type: Boolean as PropType<UndIconElement['flipRtl']>, default: undefined },
+  },
+  emits: {
+  },
+  setup(props, { slots }) {
+    return () => {
+      // Only defined props are forwarded, so element defaults still apply.
+      const defined = Object.fromEntries(
+        Object.entries(props).filter(([, value]) => value !== undefined),
+      );
+      return h(
+        'und-icon',
+        {
+          ...defined,
+        },
+        slots.default?.(),
+      );
+    };
+  },
+});
