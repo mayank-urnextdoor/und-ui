@@ -30,6 +30,14 @@
     "test:chromium": {
       "dependsOn": ["build"],
       "outputs": []
+    },
+    "@und-ui/tools#test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@und-ui/tools#test:chromium": {
+      "dependsOn": ["^build"],
+      "outputs": []
     }
   }
 }
