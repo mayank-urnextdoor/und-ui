@@ -1,0 +1,49 @@
+'use client';
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
+import '@und-ui/core/chat-composer.js';
+import type { UndChatComposer as UndChatComposerElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
+
+export interface UndChatComposerProps
+  extends Omit<HTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'sendLabel' | 'stopLabel' | 'maxLength' | 'value' | 'onUndSend' | 'onUndStop'> {
+  /** Accessible name of the textarea (it has no visible label). */
+  label?: UndChatComposerElement['label'];
+  /** Placeholder hint. */
+  placeholder?: UndChatComposerElement['placeholder'];
+  /** Field name for form submission. */
+  name?: UndChatComposerElement['name'];
+  /** Disables the textarea and both buttons. */
+  disabled?: UndChatComposerElement['disabled'];
+  /** A send is in flight: the send button shows a spinner, reports `aria-busy` and ignores activation (it stays focusable). */
+  loading?: UndChatComposerElement['loading'];
+  /** A reply is being generated: the stop button replaces the send button and sending is blocked. */
+  generating?: UndChatComposerElement['generating'];
+  /** Which key sends the message. */
+  sendKey?: UndChatComposerElement['sendKey'];
+  /** Accessible name of the send button. */
+  sendLabel?: UndChatComposerElement['sendLabel'];
+  /** Accessible name of the stop button. */
+  stopLabel?: UndChatComposerElement['stopLabel'];
+  /** Maximum length of the message (UTF-16 code units, native). */
+  maxLength?: UndChatComposerElement['maxLength'];
+  /** The current text. */
+  value?: UndChatComposerElement['value'];
+  /** The user sent a message (cancelable). */
+  onUndSend?: (event: UndEvent<CustomEvent<{ value: string }>, UndChatComposerElement>) => void;
+  /** The user pressed the stop-generation button. */
+  onUndStop?: (event: UndEvent<CustomEvent<unknown>, UndChatComposerElement>) => void;
+  ref?: Ref<UndChatComposerElement>;
+}
+
+/** Auto-growing message input with send and stop-generation buttons. */
+export function UndChatComposer(props: UndChatComposerProps): ReactElement {
+  const { onUndSend, onUndStop, ...rest } = props;
+  return createElement('und-chat-composer', {
+    ...rest,
+    'onund-send': onUndSend,
+    'onund-stop': onUndStop,
+  });
+}

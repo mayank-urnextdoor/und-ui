@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-message
+name: Chat message
+tag: und-chat-message
+specVersion: 0.1.0
+summary: A chat message bubble with author, time, status, tool calls and sources.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [avatar, header, author, time, status, bubble, cursor, toolCall, sources, actions]
+
+props:
+  variant:
+    type: enum
+    values: [user, assistant, system]
+    default: assistant
+    attribute: variant
+    description: Who the message is from. User bubbles sit at the inline end with the accent colour; system messages are centred and muted.
+  author:
+    type: string
+    default: ''
+    attribute: author
+    description: Display name of the author.
+  time:
+    type: string
+    attribute: time
+    description: When the message was sent, an ISO 8601 string or epoch milliseconds (a Date works as a property). Formatted with Intl.DateTimeFormat in the page language; the full date is the title.
+  status:
+    type: enum
+    values: [sending, sent, error]
+    attribute: status
+    description: Delivery state shown next to the time.
+  text:
+    type: string
+    default: ''
+    attribute: text
+    description: Message text. appendText(chunk) adds to it while streaming.
+  format:
+    type: enum
+    values: [auto, markdown, plain]
+    default: auto
+    attribute: format
+    description: markdown renders safe Markdown (und-markdown), plain keeps the text as typed. auto is plain for user messages and markdown for the rest.
+  streaming:
+    type: boolean
+    default: false
+    attribute: streaming
+    description: The message is still arriving. Shows a typing cursor, sets aria-busy, and fires und-message-complete when it turns false.
+  citations:
+    type: string
+    attribute: null
+    description: Property only. Array of { title?, href? } sources listed under the message. Links go through the URL allowlist.
+  toolCalls:
+    type: string
+    attribute: null
+    description: Property only. Array of { name, status?, input?, output? } shown as native disclosures under the message. Input and output are text, never HTML.
+  strings:
+    type: string
+    attribute: null
+    description: Property only. Overrides for the built-in English strings (sending, sent, error, streaming, sources, toolInput, toolOutput, toolRunning, toolDone, toolError).
+
+events:
+  - name: und-message-streaming
+    description: The streaming property changed.
+    detail: '{ streaming: boolean }'
+  - name: und-message-complete
+    description: Streaming finished (true to false). und-chat-layout turns it into one announcement.
+    detail: '{ author: string, text: string }'
+
+slots:
+  default: Extra message content, after the text.
+  avatar: The author avatar (und-avatar).
+  actions: Buttons below the message (copy, regenerate).
+
+states: [enabled, loading]
+
+tokens:
+  bubble.background: bg.subtle
+  bubble.userBackground: accent.solid
+  bubble.userForeground: fg.on-accent
+  header.foreground: fg.muted
+  status.error: status.danger.fg
+  toolCall.border: border.subtle
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: none (a group of text); tool calls are native details/summary disclosures; sources are an ordered list of links
+  name: Not applicable. The author name and time come first in reading order.
+  keyboard:
+    - key: Enter / Space
+      action: On a tool call summary, toggles it (native).
+    - key: Tab
+      action: Reaches tool call summaries, source links and anything slotted.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  announce:
+    live: The message itself is not a live region. Place it inside und-chat-layout, which owns the log and announces completion once.
+  notes:
+    - Text is never parsed as HTML. Plain text is bound as text; Markdown goes through und-markdown (raw HTML shown as text, safe links).
+    - The typing cursor is decorative (aria-hidden), still under prefers-reduced-motion, and a visible "Responding" status accompanies it so the cue is not colour or motion only.
+    - 'appendText is cheap: chunks within one task coalesce into one Lit update, and Markdown re-renders at most once per animation frame while streaming.'
+    - Long unbroken text wraps (overflow-wrap anywhere), so 320px reflow holds. Author names use dir auto for mixed-direction names.
+
+platforms:
+  web:
+    element: und-chat-message
+    notes: No CSS twin; Markdown, time formatting and streaming need JavaScript.
+  flutter:
+    mapping: A Row/Column message tile with Semantics; ExpansionTile for tool calls.
+  swiftui:
+    mapping: A message view with DisclosureGroup for tool calls and Text(AttributedString) for content.
+  compose:
+    mapping: A Row/Column message item; tool calls as expandable rows; liveRegion left to the list.
+  react-native:
+    mapping: A View with Text children; tool calls as Pressable disclosures.

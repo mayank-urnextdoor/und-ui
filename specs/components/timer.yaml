@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: timer
+name: Timer
+tag: und-timer
+specVersion: 0.1.0
+summary: An elapsed-time or countdown timer with start, pause and reset.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [time]
+
+props:
+  mode:
+    type: enum
+    values: [elapsed, countdown]
+    default: elapsed
+    attribute: mode
+    description: elapsed counts up from zero; countdown counts down from duration.
+  duration:
+    type: number
+    default: 0
+    attribute: duration
+    description: Countdown length in seconds.
+  autostart:
+    type: boolean
+    default: false
+    attribute: autostart
+    description: Starts when connected.
+  label:
+    type: string
+    default: Timer
+    attribute: label
+    description: Accessible name.
+  completeLabel:
+    type: string
+    default: Time is up
+    attribute: complete-label
+    description: Announced once when a countdown reaches zero.
+  announceEvery:
+    type: number
+    default: 0
+    attribute: announce-every
+    description: Speak the time every this many seconds while running. 0 never speaks (the default).
+
+events:
+  - name: und-tick
+    description: The displayed second changed.
+    detail: '{ elapsed: number, remaining: number | null }'
+  - name: und-complete
+    description: A countdown reached zero.
+
+states: [enabled]
+
+tokens:
+  foreground: fg.default
+  foreground.complete: status.danger.fg
+
+a11y:
+  role: timer
+  name: From the label property (aria-label on the host).
+  keyboard: []
+  announce:
+    live: role timer is not a live region, so the time is not read every second. A countdown announces its completion label once through the shared live announcer; announce-every opts in to periodic spoken updates.
+  notes:
+    - Not interactive. Start, pause and reset are methods (start(), pause(), reset()); put your own buttons next to it.
+    - Time is measured with performance.now(), so background tab throttling does not drift it.
+    - Digits follow the page language through Intl.NumberFormat (for example Devanagari digits with hi-IN-u-nu-deva); the time stays left to right in RTL pages.
+    - The time is a time element with an ISO 8601 duration in datetime.
+
+platforms:
+  web:
+    element: und-timer
+    notes: No CSS twin; ticking needs JavaScript.
+  flutter:
+    mapping: A Text driven by a Timer or Ticker with Semantics(timer true).
+  swiftui:
+    mapping: Text(timerInterval:) for countdowns, or a TimelineView.
+  compose:
+    mapping: Text driven by a LaunchedEffect, with liveRegion off.
+  react-native:
+    mapping: Text driven by an interval, accessibilityRole timer.

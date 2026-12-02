@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: carousel
+name: Carousel
+tag: und-carousel
+specVersion: 0.1.0
+summary: Slides with previous/next, a slide picker, swipe and optional, pausable rotation.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/carousel/
+anatomy: [viewport, slide, previousButton, nextButton, picker, rotationButton, focusRing]
+
+props:
+  index:
+    type: number
+    default: 0
+    attribute: index
+    description: Zero-based index of the current slide. Out-of-range values are clamped.
+  label:
+    type: string
+    default: Carousel
+    attribute: label
+    description: Accessible name of the carousel region.
+  picker:
+    type: enum
+    values: [tabs, buttons, none]
+    default: tabs
+    attribute: picker
+    description: How the reader picks a slide. tabs is a tab list (APG tabbed carousel); buttons are plain buttons with aria-current; none hides it.
+  loop:
+    type: boolean
+    default: false
+    attribute: loop
+    description: Wrap from the last slide to the first and back. Without it the previous and next buttons are aria-disabled at the ends.
+  autoplay:
+    type: boolean
+    default: false
+    attribute: autoplay
+    description: Rotate automatically. Off by default. Shows a start/stop button and always loops.
+  interval:
+    type: number
+    default: 5000
+    attribute: interval
+    description: Milliseconds each slide shows while rotating (at least 1000).
+  previousLabel:
+    type: string
+    default: Previous slide
+    attribute: previous-label
+    description: Accessible name of the previous button.
+  nextLabel:
+    type: string
+    default: Next slide
+    attribute: next-label
+    description: Accessible name of the next button.
+  pickerLabel:
+    type: string
+    default: Choose a slide
+    attribute: picker-label
+    description: Accessible name of the picker.
+  pickLabel:
+    type: string
+    default: Go to slide {n}
+    attribute: pick-label
+    description: Accessible name of a picker button, with {n} for the number.
+  slideLabel:
+    type: string
+    default: '{n} of {total}'
+    attribute: slide-label
+    description: Accessible name of each slide, with {n} and {total}.
+  playLabel:
+    type: string
+    default: Start automatic slide show
+    attribute: play-label
+    description: Name of the rotation button while stopped.
+  pauseLabel:
+    type: string
+    default: Stop automatic slide show
+    attribute: pause-label
+    description: Name of the rotation button while rotating.
+
+events:
+  - name: und-slide-change
+    description: The current slide changed.
+    detail: '{ index: number, count: number }'
+
+slots:
+  default: The slides. Each direct child is one slide.
+
+states: [enabled, hovered, focused, selected]
+
+tokens:
+  button.border: border.default
+  button.background: bg.surface
+  dot.color: accent.solid
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: region with aria-roledescription carousel; slides are group (tabpanel with the tab picker) with aria-roledescription slide
+  name: label property; each slide is named "n of total" (slide-label).
+  keyboard:
+    - key: Tab
+      action: Reaches the rotation button (when autoplay), the slides' content, previous, the picker (one tab stop), next.
+    - key: Enter / Space
+      action: Activates the focused button.
+    - key: Right Arrow / Left Arrow
+      action: In the tab picker, moves to and shows the next or previous slide (mirrored in RTL), wrapping.
+    - key: Home / End
+      action: In the tab picker, first or last slide.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  announce:
+    live: The slide area is aria-live polite while nothing rotates, so a slide change is announced; it is aria-live off while rotating.
+  notes:
+    - Automatic rotation is OFF by default. When enabled it stops while the pointer is over the carousel, stops for good when keyboard focus enters it (until the reader presses start), never starts under prefers-reduced-motion, and is always stoppable with the visible button (WCAG 2.2.2).
+    - Only the current slide is rendered; the others are hidden and inert. Touch users can swipe (a horizontal move of at least 48px that is mostly horizontal; mouse drags are ignored); swipe direction mirrors in RTL.
+    - Slides fade in; the fade is removed under prefers-reduced-motion.
+    - aria-controls between buttons or tabs and slides is not set, because ID references do not cross the shadow boundary. Planned - set it when the platform supports element reference across roots.
+    - Slides are the author's own elements. Avoid authoring display on a slide, since inactive slides are hidden with the hidden attribute.
+
+platforms:
+  web:
+    element: und-carousel
+    notes: No CSS twin. A scroll-snap strip is a no-JS alternative but has no slide semantics or rotation control.
+  flutter:
+    mapping: PageView with a dot indicator and Semantics for the slide position; a rotation IconButton.
+  swiftui:
+    mapping: TabView with page style and accessibility values for the slide position.
+  compose:
+    mapping: HorizontalPager with a page indicator and semantics for the position.
+  react-native:
+    mapping: FlatList or ScrollView with pagingEnabled and accessibility labels per slide.

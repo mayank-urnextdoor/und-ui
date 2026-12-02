@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: markdown
+name: Markdown
+tag: und-markdown
+specVersion: 0.1.0
+summary: Safe Markdown to DOM, built for streaming chat output.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [content, heading, paragraph, list, link, inlineCode, codeBlock, quote, table, cursor]
+
+props:
+  value:
+    type: string
+    attribute: value
+    default: ''
+    description: The Markdown source. appendText(chunk) adds to it while streaming.
+  linkTarget:
+    type: string
+    attribute: link-target
+    default: _blank
+    description: target of links. _blank also adds noopener noreferrer; links always get nofollow ugc and referrerpolicy no-referrer.
+  headingOffset:
+    type: number
+    attribute: heading-offset
+    default: 2
+    description: Added to heading levels so a single hash renders as h3 and does not compete with the page h1. The result is capped at h6.
+  maxLength:
+    type: number
+    attribute: max-length
+    default: 100000
+    description: Longest input rendered, in UTF-16 code units. The rest is dropped.
+  streaming:
+    type: boolean
+    default: false
+    attribute: streaming
+    description: Shows a typing cursor (still under reduced motion) and renders at most once per animation frame.
+  codeLabel:
+    type: string
+    attribute: code-label
+    default: Code
+    description: Accessible name of scrollable code blocks.
+  tableLabel:
+    type: string
+    attribute: table-label
+    default: Table
+    description: Accessible name of scrollable tables.
+
+states: [enabled]
+
+tokens:
+  link.foreground: accent.fg
+  inlineCode.background: bg.muted
+  codeBlock.background: bg.subtle
+  codeBlock.border: border.subtle
+  quote.border: border.default
+  table.border: border.subtle
+
+a11y:
+  role: none on the host; the rendered nodes keep their native semantics (headings, lists, links, table, blockquote)
+  name: Not applicable. Scrollable code blocks and tables are role group with a label (code-label, table-label) and are keyboard focusable.
+  keyboard:
+    - key: Tab
+      action: Reaches links, and scrollable code blocks and tables (arrow keys then scroll them).
+  minTarget:
+    web: Inline links follow the WCAG 2.5.8 inline exception.
+  notes:
+    - 'Safe subset only: headings, paragraphs, emphasis, strong, strikethrough, inline code, fenced code, links, images (shown as links, never loaded), block quotes, ordered and unordered lists (nested), thematic breaks and pipe tables.'
+    - Raw HTML is text. Nodes are built with DOM APIs; there is no innerHTML or unsafeHTML anywhere.
+    - Link destinations go through the shared URL allowlist (javascript, vbscript and data links lose their link and keep their label as text).
+    - Unmatched emphasis, link markers and an unterminated code fence are handled gracefully, so half-streamed text renders sensibly.
+    - Input size, nesting and failed delimiter searches are capped; a fuzz and pathological-input test guards against quadratic parsing.
+    - Server rendering emits an empty container; content is built on the client. A server-side path is planned.
+    - Code blocks are plain pre and code. Planned - reuse und-code-block (syntax highlighting, copy button) once it ships.
+
+platforms:
+  web:
+    element: und-markdown
+    notes: No CSS twin, because the Markdown has to be parsed and built in JavaScript. The parser (parseMarkdown) and renderer are plain functions that a server can reuse.
+  flutter:
+    mapping: A Markdown widget that maps the same block and inline tree to Text.rich and widgets.
+  swiftui:
+    mapping: AttributedString(markdown:) with the same subset, or a view per block.
+  compose:
+    mapping: AnnotatedString builder from the same tree, LinkAnnotation for links.
+  react-native:
+    mapping: Nested Text and View elements built from the same tree.
