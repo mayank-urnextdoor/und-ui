@@ -84,8 +84,10 @@ describe('und-app-shell', () => {
   it('puts the skip link first and moves focus to main', async () => {
     const wrapper = await shell(1000);
     const el = get(wrapper);
-    await userEvent.tab();
     const skip = part(el, 'skip-link');
+    // First in the tab order. (Safari skips links when Tab is pressed, so focus it directly.)
+    expect(el.shadowRoot!.querySelector('a, button, [tabindex="0"]')).toBe(skip);
+    skip.focus();
     expect(el.shadowRoot!.activeElement).toBe(skip);
     expect(skip.textContent?.trim()).toBe('Skip to main content');
     await userEvent.keyboard('{Enter}');
@@ -177,9 +179,9 @@ describe('und-app-shell', () => {
     const el = get(wrapper);
     await emulateMedia({ forcedColors: 'active' });
     if (matchMedia('(forced-colors: active)').matches) {
+      // A key press first, so the engine treats the next focus as keyboard focus.
+      await userEvent.keyboard('{Shift}');
       (part(el, 'toggle') as HTMLElement).focus();
-      await userEvent.tab({ shift: true });
-      await userEvent.tab();
       expect(getComputedStyle(part(el, 'toggle')).outlineColor).toBe(systemColor('Highlight'));
     }
   });

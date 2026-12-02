@@ -182,7 +182,7 @@ export class UndAppShell extends UndElement {
       }
 
       @media (forced-colors: active) {
-        .toggle,
+        .toggle:focus-visible,
         .skip:focus {
           outline-color: Highlight;
         }

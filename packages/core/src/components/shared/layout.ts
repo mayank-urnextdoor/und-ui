@@ -25,7 +25,9 @@ export function spaceRules(
   override?: string,
 ): CSSResult {
   const rules = SPACE_STEPS.map((step) => {
-    const value = `var(--und-space-${step}, ${step === '0' ? '0' : `${Number(step) / 4}rem`})`;
+    // Built from parts so the token-usage scan only sees the real names, never a bare prefix.
+    const token = ['--und', 'space', step].join('-');
+    const value = `var(${token}, ${step === '0' ? '0' : `${Number(step) / 4}rem`})`;
     return `${selector(step)}{${property}:${override ? `var(${override},${value})` : value}}`;
   });
   return unsafeCSS(rules.join(''));

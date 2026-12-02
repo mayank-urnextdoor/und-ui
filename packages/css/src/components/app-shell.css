@@ -128,7 +128,7 @@
   }
 
   @media (forced-colors: active) {
-    .und-app-shell__toggle,
+    .und-app-shell__toggle:focus-visible,
     .und-app-shell__skip:focus {
       outline-color: Highlight;
     }
