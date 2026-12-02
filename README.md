@@ -21,7 +21,7 @@ Most UI libraries pick one platform and one framework. UND UI starts from a shar
 - **Accessibility checked by tests.** axe and keyboard tests run in three browser engines. Every documented text and UI colour pair, in all 22 theme, mode and contrast combinations, is checked against WCAG 2.2 AA in CI. There has been no manual screen reader pass yet.
 - **Indic scripts are first-class.** Self-hosted Noto fonts for nine Indic scripts, and taller line heights and zero letter spacing applied automatically from the `lang` attribute.
 - **Built for strict CSP.** UND UI's own code has no `eval` and no HTML-string sinks (ESLint bans them), and styles use constructable stylesheets. A browser test suite loads every component, then renders and opens most of them, under a strict CSP with Trusted Types enforced, in Chromium, Firefox and WebKit. Invoker commands use a small built-in fallback with no `eval` and no prototype patches, loaded only in browsers that need it. See [SECURITY.md](SECURITY.md).
-- **Size budgets.** The shared runtime (Lit, the base class and controllers) stays under a 10.8 kB gzip budget, and each component has its own budget. `pnpm size` fails in CI when one is exceeded.
+- **Size budgets.** The shared runtime (Lit, the base class and controllers) stays under a 10.65 kB gzip budget, and each component has its own budget. `pnpm size` fails in CI when one is exceeded.
 
 ## How it compares
 
