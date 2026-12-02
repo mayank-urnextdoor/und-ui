@@ -17,7 +17,7 @@ anatomy: [label, description, box, input, errorMessage]
 props:
   value:
     type: string
-    default: ""
+    default: ''
     attribute: value
     description: The time, HH:MM (24-hour), or empty; this is what a form submits.
   defaultValue:
@@ -43,7 +43,7 @@ props:
     description: BCP 47 tag for the format; defaults to the page language.
   hourCycle:
     type: enum
-    values: [auto, "12", "24"]
+    values: [auto, '12', '24']
     default: auto
     attribute: hour-cycle
     description: auto follows the locale; 12 and 24 force the clock.

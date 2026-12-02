@@ -254,14 +254,9 @@ export class UndDateTimeInput extends UndElement {
     this.#descriptionEl = description;
     this.#errorEl = error;
     this.#group = group;
-    this.addEventListener('input', this.#onPartInput);
-    this.addEventListener('und-change', this.#onPartChange);
-  }
-
-  override disconnectedCallback(): void {
-    super.disconnectedCallback();
-    this.removeEventListener('input', this.#onPartInput);
-    this.removeEventListener('und-change', this.#onPartChange);
+    // On the row, below the host: the parts' own events are stopped before they leave it.
+    group.addEventListener('input', this.#onPartInput);
+    group.addEventListener('und-change', this.#onPartChange);
   }
 
   /** @internal Form reset: restore the default value. */
@@ -282,7 +277,6 @@ export class UndDateTimeInput extends UndElement {
   };
 
   #onPartChange = (event: Event): void => {
-    if (event.target === this) return;
     // The parts' own `und-change` events are replaced by the combined one.
     event.stopPropagation();
     this.#combine();

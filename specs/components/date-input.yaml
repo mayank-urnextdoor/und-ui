@@ -18,7 +18,7 @@ anatomy: [label, description, box, input, calendarButton, popover, calendar, err
 props:
   value:
     type: string
-    default: ""
+    default: ''
     attribute: value
     description: The date, YYYY-MM-DD, or empty; this is what a form submits.
   defaultValue:
@@ -131,7 +131,7 @@ tokens:
 a11y:
   role: textbox, with a button (aria-haspopup=dialog, aria-expanded) that opens a dialog.
   name: The label prop via label[for]; the button and the dialog are named "Choose date".
-  description: Description, error and a hidden "Format: dd/mm/yyyy" hint through aria-describedby.
+  description: 'Description, error and a hidden "Format: dd/mm/yyyy" hint through aria-describedby.'
   keyboard:
     - key: Alt+ArrowDown (in the input)
       action: Opens the calendar.
@@ -155,8 +155,8 @@ a11y:
 platforms:
   web:
     element: und-date-input
-    cssClass: .und-date-field__button
-    notes: 'Light-DOM text input and button, calendar in a native popover. The CSS twin styles the button and popover; without JS use input type=date inside .und-text-field.'
+    cssClass: .und-text-field
+    notes: 'Light-DOM text input and button, calendar in a native popover. The CSS twin (date-field.css: .und-date-field__button, .und-date-field__popover) styles the button and popover; without JS use input type=date inside .und-text-field.'
   flutter:
     mapping: 'Date field on EditableText with a calendar dialog.'
   swiftui:

@@ -53,4 +53,8 @@ export * from './components/date-input/date-input.js';
 export * from './components/date-range-input/date-range-input.js';
 export * from './components/time-input/time-input.js';
 export * from './components/date-time-input/date-time-input.js';
-export { getDateStrings, setDateStrings, type DateStrings } from './components/shared/date-strings.js';
+export {
+  getDateStrings,
+  setDateStrings,
+  type DateStrings,
+} from './components/shared/date-strings.js';

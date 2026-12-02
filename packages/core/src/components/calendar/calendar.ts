@@ -91,9 +91,6 @@ export class UndCalendar extends UndElement {
     hideOutsideDays: { type: Boolean, attribute: 'hide-outside-days', reflect: true },
     today: {},
     isDateDisabled: { attribute: false },
-    _view: { state: true },
-    _focus: { state: true },
-    _hover: { state: true },
   };
 
   /**
@@ -168,9 +165,42 @@ export class UndCalendar extends UndElement {
    */
   declare isDateDisabled: ((date: string) => boolean) | undefined;
 
-  declare _view: YMD;
-  declare _focus: YMD;
-  declare _hover: string;
+  // Internal view state. Plain fields with a re-render on write, so that they stay
+  // out of the public attribute list of the Custom Elements Manifest.
+  #view: YMD = firstOfMonth(localToday());
+  #focus: YMD = localToday();
+  #hover = '';
+  #viewShown: YMD | undefined;
+
+  /** @internal */
+  protected get _view(): YMD {
+    return this.#view;
+  }
+
+  protected set _view(value: YMD) {
+    this.#view = value;
+    this.requestUpdate();
+  }
+
+  /** @internal */
+  protected get _focus(): YMD {
+    return this.#focus;
+  }
+
+  protected set _focus(value: YMD) {
+    this.#focus = value;
+    this.requestUpdate();
+  }
+
+  /** @internal */
+  protected get _hover(): string {
+    return this.#hover;
+  }
+
+  protected set _hover(value: string) {
+    this.#hover = value;
+    this.requestUpdate();
+  }
 
   #locale = new LocaleDirController(this);
   #ready = false;
@@ -183,16 +213,20 @@ export class UndCalendar extends UndElement {
     this.end = '';
     this.months = 1;
     this.hideOutsideDays = false;
-    this._hover = '';
-    const now = localToday();
-    this._focus = now;
-    this._view = firstOfMonth(now);
   }
 
   /** Moves focus to the focused day, or to the first selectable one in view. */
   async focusDay(): Promise<void> {
     await this.updateComplete;
     this.renderRoot.querySelector<HTMLElement>('.day[tabindex="0"]')?.focus();
+  }
+
+  /** Shows the selected date (or today) and makes it the focused day. */
+  resetView(): void {
+    const selected = parseIso(this.mode === 'range' ? this.start : this.value);
+    const [min, max] = this.#bounds();
+    this._focus = clampDate(selected ?? this.#today(), min, max);
+    this._view = firstOfMonth(this._focus);
   }
 
   #loc(): string {
@@ -222,14 +256,11 @@ export class UndCalendar extends UndElement {
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
-    const selected = parseIso(this.mode === 'range' ? this.start : this.value);
-    if (!this.#ready || changed.has('value') || changed.has('start')) {
-      if (selected || !this.#ready) {
-        const [min, max] = this.#bounds();
-        this._focus = clampDate(selected ?? this.#today(), min, max);
-        this._view = firstOfMonth(this._focus);
-      }
+    if (!this.#ready) {
+      this.resetView();
       this.#ready = true;
+    } else if (changed.has('value') || changed.has('start')) {
+      if (parseIso(this.mode === 'range' ? this.start : this.value)) this.resetView();
     } else if (changed.has('min') || changed.has('max')) {
       const [min, max] = this.#bounds();
       this._focus = clampDate(this._focus, min, max);
@@ -237,9 +268,11 @@ export class UndCalendar extends UndElement {
     if (changed.has('months') || changed.has('mode')) this.#showFocus();
   }
 
-  protected override updated(changed: PropertyValues<this>): void {
-    if (changed.has('_view') && changed.get('_view')) {
-      this.emit('und-view-change', { year: this._view.y, month: this._view.m });
+  protected override updated(): void {
+    const shown = this.#viewShown;
+    this.#viewShown = this.#view;
+    if (shown && monthIndex(shown) !== monthIndex(this.#view)) {
+      this.emit('und-view-change', { year: this.#view.y, month: this.#view.m });
     }
   }
 
@@ -315,7 +348,10 @@ export class UndCalendar extends UndElement {
   #dayOf(event: Event): YMD | null {
     const button = event
       .composedPath()
-      .find((node): node is HTMLElement => node instanceof HTMLElement && node.dataset.date !== undefined);
+      .find(
+        (node): node is HTMLElement =>
+          node instanceof HTMLElement && node.dataset.date !== undefined,
+      );
     return parseIso(button?.dataset.date);
   }
 
@@ -441,7 +477,12 @@ export class UndCalendar extends UndElement {
     };
   }
 
-  #renderGrid(month: YMD, index: number, context: RenderContext, multiple: boolean): TemplateResult {
+  #renderGrid(
+    month: YMD,
+    index: number,
+    context: RenderContext,
+    multiple: boolean,
+  ): TemplateResult {
     const { locale } = context;
     const firstDay = this.weekStart ?? firstDayOfWeek(locale);
     const hideOutside = this.hideOutsideDays || multiple;

@@ -30,11 +30,7 @@ const day = (el: UndDateRangeInput, iso: string): HTMLButtonElement =>
   calendarOf(el).shadowRoot!.querySelector<HTMLButtonElement>(`.day[data-date="${iso}"]`)!;
 const errorOf = (el: Element): string =>
   el.querySelector<HTMLElement>('.und-field__error')!.textContent!.replace(/\s+/g, ' ').trim();
-const nameOf = (input: HTMLInputElement): string =>
-  (input.getAttribute('aria-labelledby') ?? '')
-    .split(' ')
-    .map((id) => document.getElementById(id)?.textContent?.trim())
-    .join(' ');
+const nameOf = (input: HTMLInputElement): string => input.labels?.[0]?.textContent?.trim() ?? '';
 
 describe('und-date-range-input', () => {
   it('renders a labelled group with two named inputs and one calendar button', async () => {
@@ -96,7 +92,9 @@ describe('und-date-range-input', () => {
     await userEvent.clear(endOf(el));
     await userEvent.type(endOf(el), '20/01/2027');
     await vi.waitFor(() => expect(endOf(el).validity.valid).toBe(true));
-    await vi.waitFor(() => expect(el.querySelector('.und-field__error')!.hasAttribute('hidden')).toBe(true));
+    await vi.waitFor(() =>
+      expect(el.querySelector('.und-field__error')!.hasAttribute('hidden')).toBe(true),
+    );
   });
 
   it('applies min and max to both inputs', async () => {
@@ -173,7 +171,9 @@ describe('und-date-range-input', () => {
     );
     el.openCalendar();
     await vi.waitFor(() => expect(popoverOf(el).matches(':popover-open')).toBe(true));
-    const preset = popoverOf(el).querySelector<HTMLButtonElement>('.und-date-field__presets button')!;
+    const preset = popoverOf(el).querySelector<HTMLButtonElement>(
+      '.und-date-field__presets button',
+    )!;
     expect(preset.textContent!.trim()).toBe('First week');
     preset.click();
     await vi.waitFor(() => expect(el.start).toBe('2027-01-01'));

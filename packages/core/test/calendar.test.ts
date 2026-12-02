@@ -235,7 +235,9 @@ describe('und-calendar', () => {
     await el.updateComplete;
     expect(events.at(-1)).toMatchObject({ start: '2027-01-10', end: '', complete: false });
     el.shadowRoot!.querySelector('.months')!.dispatchEvent(new Event('pointerover'));
-    day(el, '2027-01-14').dispatchEvent(new Event('pointerover', { bubbles: true, composed: true }));
+    day(el, '2027-01-14').dispatchEvent(
+      new Event('pointerover', { bubbles: true, composed: true }),
+    );
     await el.updateComplete;
     expect(day(el, '2027-01-12').classList.contains('in-range')).toBe(true);
     day(el, '2027-01-14').click();
@@ -256,7 +258,12 @@ describe('und-calendar', () => {
 
   it('shows several months side by side with one grid each', async () => {
     const el = await fixture<UndCalendar>(
-      html`<und-calendar months="2" locale="en-US" today="2027-01-12" value="2027-01-20"></und-calendar>`,
+      html`<und-calendar
+        months="2"
+        locale="en-US"
+        today="2027-01-12"
+        value="2027-01-20"
+      ></und-calendar>`,
     );
     expect(el.shadowRoot!.querySelectorAll('table')).toHaveLength(2);
     expect(heading(el, 0)).toBe('January 2027');

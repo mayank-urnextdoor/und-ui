@@ -37,11 +37,7 @@ describe('SSR (@lit-labs/ssr), date and time', () => {
 
     const output = await collectResult(
       render(
-        html`<und-calendar
-          locale="hi-IN"
-          today="2027-01-12"
-          value="2027-01-20"
-        ></und-calendar>`,
+        html`<und-calendar locale="hi-IN" today="2027-01-12" value="2027-01-20"></und-calendar>`,
       ),
     );
 

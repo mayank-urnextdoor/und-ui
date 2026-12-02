@@ -27,7 +27,8 @@ const buttonOf = (el: UndDateInput): HTMLButtonElement =>
   el.querySelector<HTMLButtonElement>('.und-date-field__button')!;
 const popoverOf = (el: UndDateInput): HTMLElement =>
   el.querySelector<HTMLElement>('.und-date-field__popover')!;
-const calendarOf = (el: UndDateInput): UndCalendar => el.querySelector<UndCalendar>('und-calendar')!;
+const calendarOf = (el: UndDateInput): UndCalendar =>
+  el.querySelector<UndCalendar>('und-calendar')!;
 const day = (el: UndDateInput, iso: string): HTMLButtonElement =>
   calendarOf(el).shadowRoot!.querySelector<HTMLButtonElement>(`.day[data-date="${iso}"]`)!;
 const errorOf = (el: Element): string =>
@@ -168,7 +169,9 @@ describe('und-date-input', () => {
     await vi.waitFor(() => expect(errorOf(el)).toContain('Enter a date on or before'));
     await userEvent.clear(input);
     await userEvent.type(input, '15/01/2027');
-    await vi.waitFor(() => expect(el.querySelector('.und-field__error')!.hasAttribute('hidden')).toBe(true));
+    await vi.waitFor(() =>
+      expect(el.querySelector('.und-field__error')!.hasAttribute('hidden')).toBe(true),
+    );
     expect(input.validity.valid).toBe(true);
     await userEvent.clear(input);
     expect(input.validity.valueMissing).toBe(true);
@@ -221,7 +224,9 @@ describe('und-date-input', () => {
     await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
     await vi.waitFor(() => expect(popoverOf(el).matches(':popover-open')).toBe(true));
     await vi.waitFor(() =>
-      expect(calendarOf(el).shadowRoot!.activeElement?.getAttribute('data-date')).toBe('2027-01-20'),
+      expect(calendarOf(el).shadowRoot!.activeElement?.getAttribute('data-date')).toBe(
+        '2027-01-20',
+      ),
     );
     await userEvent.keyboard('{ArrowRight}{ArrowRight}{Enter}');
     await vi.waitFor(() => expect(popoverOf(el).matches(':popover-open')).toBe(false));
@@ -235,6 +240,25 @@ describe('und-date-input', () => {
     await userEvent.click(day(el, '2027-01-05'));
     await vi.waitFor(() => expect(el.value).toBe('2027-01-05'));
     expect(popoverOf(el).matches(':popover-open')).toBe(false);
+  });
+
+  it('reopens on the selected date after browsing to another month', async () => {
+    const el = await mount(
+      html`<und-date-input label="Date" locale="en-US" value="2027-01-20"></und-date-input>`,
+    );
+    el.openCalendar();
+    await vi.waitFor(() => expect(popoverOf(el).matches(':popover-open')).toBe(true));
+    const calendar = calendarOf(el);
+    await calendar.updateComplete;
+    calendar.shadowRoot!.querySelectorAll<HTMLButtonElement>('.nav')[1]!.click();
+    await calendar.updateComplete;
+    expect(calendar.shadowRoot!.querySelector('.heading')!.textContent!.trim()).toBe('February 2027');
+    el.closeCalendar();
+    await vi.waitFor(() => expect(popoverOf(el).matches(':popover-open')).toBe(false));
+    el.openCalendar();
+    await vi.waitFor(() => expect(popoverOf(el).matches(':popover-open')).toBe(true));
+    await calendar.updateComplete;
+    expect(calendar.shadowRoot!.querySelector('.heading')!.textContent!.trim()).toBe('January 2027');
   });
 
   it('closes when focus leaves the popover, and toggles with the button', async () => {

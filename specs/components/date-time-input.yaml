@@ -17,7 +17,7 @@ anatomy: [label, description, group, dateInput, timeInput, errorMessage]
 props:
   value:
     type: string
-    default: ""
+    default: ''
     attribute: value
     description: Local date-time YYYY-MM-DDTHH:MM, or empty until both parts are filled; no time zone.
   defaultValue:
@@ -38,7 +38,7 @@ props:
     description: BCP 47 tag for both parts; defaults to the page language.
   hourCycle:
     type: enum
-    values: [auto, "12", "24"]
+    values: [auto, '12', '24']
     attribute: hour-cycle
     description: auto, 12 or 24 for the time part.
   size:
@@ -119,7 +119,7 @@ a11y:
 platforms:
   web:
     element: und-date-time-input
-    cssClass: .und-date-time-input__row
+    cssClass: .und-field
     notes: 'Composes und-date-input and und-time-input; the row class lays them out. Without JS use input type=datetime-local.'
   flutter:
     mapping: 'Date and time fields with a combined date-time value.'

@@ -24,17 +24,17 @@ props:
     description: single selects one date; range selects a start and an end.
   value:
     type: string
-    default: ""
+    default: ''
     attribute: value
     description: Selected date in single mode, YYYY-MM-DD.
   start:
     type: string
-    default: ""
+    default: ''
     attribute: start
     description: Range start in range mode, YYYY-MM-DD.
   end:
     type: string
-    default: ""
+    default: ''
     attribute: end
     description: Range end in range mode, YYYY-MM-DD.
   min:
@@ -83,7 +83,7 @@ events:
 
 slots: {}
 
-states: [default, hovered, focused, selected, today, outside, disabled, inRange]
+states: [enabled, hovered, focused, selected, disabled]
 
 tokens:
   day.size: control.height.md

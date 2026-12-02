@@ -1,5 +1,5 @@
 import type { PropertyValues } from 'lit';
-import { UndElement } from '../../base/UndElement.js';
+import type { UndElement } from '../../base/UndElement.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
 import { UndCalendar, type CalendarChangeDetail } from '../calendar/calendar.js';
 import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';

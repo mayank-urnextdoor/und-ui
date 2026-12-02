@@ -46,8 +46,14 @@ export class HostAria {
    * first update. Until then a plain `aria-label` stands in (the wrapper's
    * `aria-labelledby` wins once it arrives), so the field is never nameless.
    */
-  static fallbackName(host: Element, input: HTMLInputElement, name: string, hasLabel: boolean): void {
-    if (hasLabel || input.hasAttribute('aria-label') || input.hasAttribute('aria-labelledby')) return;
+  static fallbackName(
+    host: Element,
+    input: HTMLInputElement,
+    name: string,
+    hasLabel: boolean,
+  ): void {
+    if (hasLabel || input.hasAttribute('aria-label') || input.hasAttribute('aria-labelledby'))
+      return;
     if (host.closest('und-form-field')) input.setAttribute('aria-label', name);
   }
 }

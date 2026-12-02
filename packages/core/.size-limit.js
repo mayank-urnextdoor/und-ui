@@ -355,6 +355,51 @@ const entries = [
     limit: '3 kB',
   },
   {
+    name: 'und-calendar (excl. runtime)',
+    path: 'dist/calendar.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '5.2 kB',
+  },
+  {
+    name: 'und-date-input (excl. runtime; includes und-calendar)',
+    path: 'dist/date-input.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '11.5 kB',
+  },
+  {
+    name: 'und-date-range-input (excl. runtime; includes und-calendar)',
+    path: 'dist/date-range-input.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '11.8 kB',
+  },
+  {
+    name: 'und-time-input (excl. runtime)',
+    path: 'dist/time-input.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '7 kB',
+  },
+  {
+    name: 'und-date-time-input (excl. runtime; includes date input, time input and calendar)',
+    path: 'dist/date-time-input.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '13.6 kB',
+  },
+  {
     name: 'all elements incl. runtime (CDN bundle)',
     path: 'dist/all.js',
     import: '*',
@@ -364,8 +409,10 @@ const entries = [
     // Phase D overlays near 32 kB, Phase C forms (with their light-DOM CSS) at ~41.3 kB,
     // Phase E/F (select, combobox, alert, accordion, tabs, breadcrumb, pagination,
     // table) at ~54.9 kB. The size pass (minified CSS templates, lazy positioner
-    // glue, no field base class in select/combobox) measured 54.98 kB, plus ~2%.
-    limit: '56 kB',
+    // glue, no field base class in select/combobox) measured 54.98 kB, plus ~2%. The date
+    // and time components (calendar, date input, date range input, time input, date-time
+    // input, with the shared Intl helpers) add 10.3 kB: measured 66.31 kB, plus ~3%.
+    limit: '68.3 kB',
   },
 ];
 

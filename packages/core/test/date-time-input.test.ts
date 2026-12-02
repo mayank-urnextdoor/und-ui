@@ -132,15 +132,11 @@ describe('und-date-time-input', () => {
 
   it('disables both parts and shows a group error', async () => {
     const el = await fixture<UndDateTimeInput>(
-      html`<und-date-time-input
-        label="At"
-        disabled
-        error="Choose a slot"
-      ></und-date-time-input>`,
+      html`<und-date-time-input label="At" disabled error="Choose a slot"></und-date-time-input>`,
     );
     expect(dateOf(el).disabled).toBe(true);
     expect(timeOf(el).disabled).toBe(true);
-    expect(el.querySelector('.und-field__error')!.textContent).toContain('Choose a slot');
+    expect(el.querySelector(':scope > .und-field > .und-field__error')!.textContent).toContain('Choose a slot');
   });
 
   it('has no axe violations in Hindi and right-to-left', async () => {

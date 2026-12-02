@@ -42,7 +42,13 @@ export function daysInMonth(y: number, m: number): number {
 /** True when `ymd` is a real calendar date. */
 export function isRealDate({ y, m, d }: YMD): boolean {
   return (
-    Number.isInteger(y) && y >= 1 && y <= 9999 && m >= 1 && m <= 12 && d >= 1 && d <= daysInMonth(y, m)
+    Number.isInteger(y) &&
+    y >= 1 &&
+    y <= 9999 &&
+    m >= 1 &&
+    m <= 12 &&
+    d >= 1 &&
+    d <= daysInMonth(y, m)
   );
 }
 
@@ -215,7 +221,10 @@ export function dateTextFormat(locale: string, style: 'locale' | 'iso' = 'locale
       }
       if (found.length === 3) order = found;
       // The first literal is the separator; only `/`, `.` and `-` are accepted.
-      const literal = parts.find((p) => p.type === 'literal')?.value.replace(BIDI_MARKS, '').trim();
+      const literal = parts
+        .find((p) => p.type === 'literal')
+        ?.value.replace(BIDI_MARKS, '')
+        .trim();
       separator = literal && /^[./-]$/.test(literal) ? literal : '/';
     } catch {
       order = ['d', 'm', 'y'];

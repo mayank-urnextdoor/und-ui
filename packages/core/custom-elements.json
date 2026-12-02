@@ -1949,6 +1949,637 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/calendar/calendar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A month grid for choosing a date or a date range, following the WAI-ARIA\ndate picker grid pattern: a `grid` of day buttons with one tab stop and a\nroving focus. Arrow keys move by day and week, Home and End jump to the\nstart and end of the week, Page Up and Page Down move by month (with Shift,\nby year), and Enter or Space selects. Day and month names and the first day\nof the week come from `Intl` for the current locale, and right-to-left\nlayouts mirror the arrow keys.\n\nDates are `YYYY-MM-DD` strings and are never converted between time zones.",
+          "name": "UndCalendar",
+          "cssProperties": [
+            {
+              "description": "Width and height of a day (at least 44px on coarse pointers).",
+              "name": "--und-calendar-day-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The calendar is styled with custom properties.",
+              "name": "none"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-calendar'"
+            },
+            {
+              "kind": "field",
+              "name": "mode",
+              "privacy": "public",
+              "type": {
+                "text": "'single' | 'range'"
+              },
+              "description": "`single` selects one date, `range` selects a start and an end.",
+              "attribute": "mode",
+              "default": "'single'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected date in single mode, `YYYY-MM-DD`.",
+              "attribute": "value",
+              "default": "''",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "start",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Range start in range mode, `YYYY-MM-DD`.",
+              "attribute": "start",
+              "default": "''",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "end",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Range end in range mode, `YYYY-MM-DD`.",
+              "attribute": "end",
+              "default": "''",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Earliest selectable date, `YYYY-MM-DD`.",
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Latest selectable date, `YYYY-MM-DD`.",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "months",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of months shown side by side (1 to 3).",
+              "attribute": "months",
+              "default": "1",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "BCP 47 tag for names and week data. Defaults to the language of the page.",
+              "attribute": "locale",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "weekStart",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "First day of the week, 0 (Sunday) to 6 (Saturday). Defaults to the locale's.",
+              "attribute": "week-start"
+            },
+            {
+              "kind": "field",
+              "name": "hideOutsideDays",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the days of neighbouring months (always hidden with more than one month).",
+              "attribute": "hide-outside-days",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "today",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Overrides \"today\" (`YYYY-MM-DD`), for tests and server rendering.",
+              "attribute": "today"
+            },
+            {
+              "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "((date: string) => boolean) | undefined"
+              },
+              "description": "Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`.\nDisabled days stay reachable by keyboard and are exposed as `aria-disabled`."
+            },
+            {
+              "kind": "field",
+              "name": "#view",
+              "privacy": "private",
+              "type": {
+                "text": "YMD"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#focus",
+              "privacy": "private",
+              "type": {
+                "text": "YMD"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hover",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#viewShown",
+              "privacy": "private",
+              "type": {
+                "text": "YMD | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_view",
+              "privacy": "protected"
+            },
+            {
+              "kind": "field",
+              "name": "_focus",
+              "privacy": "protected"
+            },
+            {
+              "kind": "field",
+              "name": "_hover",
+              "privacy": "protected"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#ready",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "focusDay",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "description": "Moves focus to the focused day, or to the first selectable one in view."
+            },
+            {
+              "kind": "method",
+              "name": "resetView",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Shows the selected date (or today) and makes it the focused day."
+            },
+            {
+              "kind": "method",
+              "name": "#loc",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#today",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "YMD"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#bounds",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "[YMD | null, YMD | null]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#count",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#disabled",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "ymd",
+                  "type": {
+                    "text": "YMD"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#showFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Scrolls the visible months so that the focused date is in view."
+            },
+            {
+              "kind": "method",
+              "name": "#moveFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "YMD"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#step",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "delta",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "ymd",
+                  "type": {
+                    "text": "YMD"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#dayOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "YMD | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerOver",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#context",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "RenderContext"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "locale",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderGrid",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "month",
+                  "type": {
+                    "text": "YMD"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "context",
+                  "type": {
+                    "text": "RenderContext"
+                  }
+                },
+                {
+                  "name": "multiple",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderDay",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "YMD"
+                  }
+                },
+                {
+                  "name": "outside",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "context",
+                  "type": {
+                    "text": "RenderContext"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<CalendarChangeDetail>"
+              },
+              "description": "A date was chosen. In range mode it fires after each of the two clicks.",
+              "name": "und-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ year: number; month: number }>"
+              },
+              "description": "The first visible month changed.",
+              "name": "und-view-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "mode",
+              "type": {
+                "text": "'single' | 'range'"
+              },
+              "description": "`single` selects one date, `range` selects a start and an end.",
+              "fieldName": "mode",
+              "attribute": "mode",
+              "default": "'single'"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected date in single mode, `YYYY-MM-DD`.",
+              "fieldName": "value",
+              "attribute": "value",
+              "default": "''"
+            },
+            {
+              "name": "start",
+              "type": {
+                "text": "string"
+              },
+              "description": "Range start in range mode, `YYYY-MM-DD`.",
+              "fieldName": "start",
+              "attribute": "start",
+              "default": "''"
+            },
+            {
+              "name": "end",
+              "type": {
+                "text": "string"
+              },
+              "description": "Range end in range mode, `YYYY-MM-DD`.",
+              "fieldName": "end",
+              "attribute": "end",
+              "default": "''"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Earliest selectable date, `YYYY-MM-DD`.",
+              "fieldName": "min",
+              "attribute": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Latest selectable date, `YYYY-MM-DD`.",
+              "fieldName": "max",
+              "attribute": "max"
+            },
+            {
+              "name": "months",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of months shown side by side (1 to 3).",
+              "fieldName": "months",
+              "attribute": "months",
+              "default": "1"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "BCP 47 tag for names and week data. Defaults to the language of the page.",
+              "fieldName": "locale",
+              "attribute": "locale"
+            },
+            {
+              "name": "week-start",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "First day of the week, 0 (Sunday) to 6 (Saturday). Defaults to the locale's.",
+              "fieldName": "weekStart",
+              "attribute": "week-start"
+            },
+            {
+              "name": "hide-outside-days",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the days of neighbouring months (always hidden with more than one month).",
+              "fieldName": "hideOutsideDays",
+              "attribute": "hide-outside-days",
+              "default": "false"
+            },
+            {
+              "name": "today",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Overrides \"today\" (`YYYY-MM-DD`), for tests and server rendering.",
+              "fieldName": "today",
+              "attribute": "today"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-calendar",
+          "customElement": true,
+          "summary": "A month grid for choosing a date or a date range."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndCalendar",
+          "declaration": {
+            "name": "UndCalendar",
+            "module": "src/components/calendar/calendar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/card/card.ts",
       "declarations": [
         {
@@ -4858,6 +5489,3016 @@
           "declaration": {
             "name": "UndCombobox",
             "module": "src/components/combobox/combobox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/date-input/date-input.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A date field: a real text input with locale-aware typing, plus a button that\nopens an `und-calendar` in a popover dialog. The value is an ISO\n`YYYY-MM-DD` string, and that string is what a form submits. Typing accepts\nthe locale order (`22/11/2033` for `en-IN`) or ISO, and is re-formatted when\nthe field loses focus. The native input, label, description and error live\nin the light DOM (ADR 0002), so autofill, `label for` and `und-form-field`\nkeep working. Dates are never converted between time zones.\n\nAlt+Down Arrow in the input opens the calendar. Min and max are checked\nwhile typing and in the calendar; messages show after a failed submit.",
+          "name": "UndDateInput",
+          "cssProperties": [
+            {
+              "description": "Size of the calendar button.",
+              "name": "--und-date-input-button-size"
+            },
+            {
+              "description": "Size of a day in the popover.",
+              "name": "--und-calendar-day-size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-date-input'"
+            },
+            {
+              "kind": "field",
+              "name": "lightStyles",
+              "type": {
+                "text": "readonly CSSResult[]"
+              },
+              "static": true,
+              "default": "[fieldStyles, errorSummaryStyles, textFieldStyles, dateFieldStyles]",
+              "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "typeof UndElement"
+                  }
+                },
+                {
+                  "name": "tagName",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element and `und-calendar`, which its popover uses."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The date, `YYYY-MM-DD`, or empty.",
+              "attribute": "value",
+              "default": "''",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value restored on form reset (defaults to the initial `value`).",
+              "attribute": "default-value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Earliest allowed date, `YYYY-MM-DD`.",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Latest allowed date, `YYYY-MM-DD`.",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "BCP 47 tag for the text format and the calendar. Defaults to the page language.",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "'locale' | 'iso'"
+              },
+              "description": "`locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`.",
+              "attribute": "format",
+              "default": "'locale'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the field.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the value read-only (the calendar button is disabled).",
+              "attribute": "readonly",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder. Defaults to the format pattern, such as `dd/mm/yyyy`.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Autofill hint, for example `bday`. Off by default.",
+              "attribute": "autocomplete"
+            },
+            {
+              "kind": "field",
+              "name": "weekStart",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "First day of the week in the calendar, 0 (Sunday) to 6.",
+              "attribute": "week-start"
+            },
+            {
+              "kind": "field",
+              "name": "months",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Months shown side by side in the calendar (1 to 3).",
+              "attribute": "months"
+            },
+            {
+              "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "((date: string) => boolean) | undefined"
+              },
+              "description": "Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`."
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#hostAria",
+              "privacy": "private",
+              "default": "new HostAria()"
+            },
+            {
+              "kind": "field",
+              "name": "#picker",
+              "privacy": "private",
+              "default": "new CalendarPicker(this, { getAnchor: () => this.#box ?? null, getDirection: () => this.#locale.dir, getLabel: () => this.label ?? '', configure: (calendar) => this.#configure(calendar), onChange: (detail) => this.#onCalendar(detail), })"
+            },
+            {
+              "kind": "field",
+              "name": "#box",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hidden",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hint",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#fromText",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The value last produced by typing, so a property write is told apart from it."
+            },
+            {
+              "kind": "field",
+              "name": "#shape",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#committed",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              },
+              "description": "The text input.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openCalendar",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the calendar."
+            },
+            {
+              "kind": "method",
+              "name": "closeCalendar",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the calendar."
+            },
+            {
+              "kind": "method",
+              "name": "#lang",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#textFormat",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "DateTextFormat"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "findProvidedControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "NativeControl | null"
+                }
+              },
+              "description": "A consumer-supplied native control child (progressive enhancement).",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "createControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "NativeControl"
+                }
+              },
+              "description": "Creates the native control.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "assemble",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "parts",
+                  "type": {
+                    "text": "FieldParts"
+                  }
+                }
+              ],
+              "description": "Inserts the parts into the light DOM.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#configure",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "calendar",
+                  "type": {
+                    "text": "UndCalendar"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onCalendar",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "CalendarChangeDetail"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#check",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ iso: string; message: string }"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#readText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Parses the text and updates the value and validity."
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Re-formats valid text and reports the committed value."
+            },
+            {
+              "kind": "method",
+              "name": "#validate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Resets the control to its default value (form reset).",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label text. Rich content (links) can be passed as children\ninstead on choice controls.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, referenced by `aria-describedby`.",
+              "attribute": "description",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Setting it marks the control invalid (`aria-invalid`,\n`setCustomValidity`) and shows the message, prefixed with a visually\nhidden \"Error:\". Native validation messages are shown automatically after\na failed submit and cleared once the value is valid.",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a value before the form submits (native constraint validation).",
+              "attribute": "required",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "optional",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an \"(optional)\" marker after the label (GOV.UK style). Ignored when\n`required` is set.",
+              "attribute": "optional",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` also disables it.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "control",
+              "type": {
+                "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
+              },
+              "privacy": "protected",
+              "description": "The native control. Created on first connection.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelEl",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "descriptionEl",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorEl",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasLabelContent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "Whether the consumer supplied label content as children.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "baseId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#authorDescribedBy",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#nativeError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#built",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form the control belongs to.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState | undefined"
+              },
+              "description": "The native control's validity state.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message shown when the control is invalid.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Runs native validation; fires `invalid` and shows the message when invalid.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Like `checkValidity()`, and also reports the problem to the user.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the native control.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "createLabel",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "description": "Creates the label part (a `<label for>` by default).",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shownError",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The error currently shown: the `error` property, or a native message.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncParts",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Re-renders label, description and error, and the ARIA wiring.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onEdit",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#hasOtherName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "NativeControl"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#forwardHostLabelling",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "NativeControl"
+                  }
+                }
+              ],
+              "description": "`aria-label`/`aria-labelledby` set on the host would name a generic\nelement (prohibited by ARIA); move them to the control.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The date was committed (blur, Enter, or a calendar choice). `value` is `YYYY-MM-DD`, or empty.",
+              "name": "und-change"
+            },
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "Native input event of the text input.",
+              "name": "input"
+            },
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "Native change event of the text input.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The date, `YYYY-MM-DD`, or empty.",
+              "fieldName": "value",
+              "attribute": "value",
+              "default": "''"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value restored on form reset (defaults to the initial `value`).",
+              "fieldName": "defaultValue",
+              "attribute": "default-value"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Earliest allowed date, `YYYY-MM-DD`.",
+              "fieldName": "min",
+              "attribute": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Latest allowed date, `YYYY-MM-DD`.",
+              "fieldName": "max",
+              "attribute": "max"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "BCP 47 tag for the text format and the calendar. Defaults to the page language.",
+              "fieldName": "locale",
+              "attribute": "locale"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "'locale' | 'iso'"
+              },
+              "description": "`locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`.",
+              "fieldName": "format",
+              "attribute": "format",
+              "default": "'locale'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the field.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the value read-only (the calendar button is disabled).",
+              "fieldName": "readOnly",
+              "attribute": "readonly",
+              "default": "false"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder. Defaults to the format pattern, such as `dd/mm/yyyy`.",
+              "fieldName": "placeholder",
+              "attribute": "placeholder"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Autofill hint, for example `bday`. Off by default.",
+              "fieldName": "autocomplete",
+              "attribute": "autocomplete"
+            },
+            {
+              "name": "week-start",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "First day of the week in the calendar, 0 (Sunday) to 6.",
+              "fieldName": "weekStart",
+              "attribute": "week-start"
+            },
+            {
+              "name": "months",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Months shown side by side in the calendar (1 to 3).",
+              "fieldName": "months",
+              "attribute": "months"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label text. Rich content (links) can be passed as children\ninstead on choice controls.",
+              "fieldName": "label",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, referenced by `aria-describedby`.",
+              "fieldName": "description",
+              "attribute": "description",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Setting it marks the control invalid (`aria-invalid`,\n`setCustomValidity`) and shows the message, prefixed with a visually\nhidden \"Error:\". Native validation messages are shown automatically after\na failed submit and cleared once the value is valid.",
+              "fieldName": "error",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a value before the form submits (native constraint validation).",
+              "fieldName": "required",
+              "attribute": "required",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an \"(optional)\" marker after the label (GOV.UK style). Ignored when\n`required` is set.",
+              "fieldName": "optional",
+              "attribute": "optional",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` also disables it.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data.",
+              "fieldName": "name",
+              "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UndFieldElement",
+            "module": "/src/components/form-field/field-base.js"
+          },
+          "tagName": "und-date-input",
+          "customElement": true,
+          "summary": "A text date field with a calendar popover."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndDateInput",
+          "declaration": {
+            "name": "UndDateInput",
+            "module": "src/components/date-input/date-input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/date-range-input/date-range-input.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A date range field: two text inputs (start and end) in one labelled group,\nand a button that opens a range `und-calendar` in a popover dialog. The first\ncalendar click sets the start, the second sets the end (they swap when the\nend is earlier). Values are ISO `YYYY-MM-DD` strings; a form submits them as\n`<name>-start` and `<name>-end`. Typing, formatting, min and max work as in\n`und-date-input`, and an end before the start is reported as invalid. Dates\nare never converted between time zones.\n\nElements with `slot=\"presets\"` are moved into the popover above the\ncalendar. A preset that has `data-start` and `data-end` attributes\n(`YYYY-MM-DD`) sets the range when activated.",
+          "name": "UndDateRangeInput",
+          "cssProperties": [
+            {
+              "description": "Size of the calendar button.",
+              "name": "--und-date-input-button-size"
+            },
+            {
+              "description": "Size of a day in the popover.",
+              "name": "--und-calendar-day-size"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Preset buttons shown above the calendar, such as \"Last 7 days\".",
+              "name": "presets"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-date-range-input'"
+            },
+            {
+              "kind": "field",
+              "name": "lightStyles",
+              "type": {
+                "text": "readonly CSSResult[]"
+              },
+              "static": true,
+              "default": "[fieldStyles, errorSummaryStyles, textFieldStyles, dateFieldStyles]",
+              "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "typeof UndElement"
+                  }
+                },
+                {
+                  "name": "tagName",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element and `und-calendar`, which its popover uses."
+            },
+            {
+              "kind": "field",
+              "name": "start",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Range start, `YYYY-MM-DD`, or empty.",
+              "attribute": "start",
+              "default": "''",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "end",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Range end, `YYYY-MM-DD`, or empty.",
+              "attribute": "end",
+              "default": "''",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultStart",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Start restored on form reset (defaults to the initial `start`).",
+              "attribute": "default-start"
+            },
+            {
+              "kind": "field",
+              "name": "defaultEnd",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "End restored on form reset (defaults to the initial `end`).",
+              "attribute": "default-end"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Earliest allowed date, `YYYY-MM-DD`.",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Latest allowed date, `YYYY-MM-DD`.",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "BCP 47 tag for the text format and the calendar. Defaults to the page language.",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "'locale' | 'iso'"
+              },
+              "description": "`locale` shows and parses the locale order; `iso` shows `yyyy-mm-dd`.",
+              "attribute": "format",
+              "default": "'locale'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the field.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the values read-only.",
+              "attribute": "readonly",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "weekStart",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "First day of the week in the calendar, 0 (Sunday) to 6.",
+              "attribute": "week-start"
+            },
+            {
+              "kind": "field",
+              "name": "months",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Months shown side by side in the calendar (1 to 3). Two is the default.",
+              "attribute": "months"
+            },
+            {
+              "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "((date: string) => boolean) | undefined"
+              },
+              "description": "Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`."
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#picker",
+              "privacy": "private",
+              "default": "new CalendarPicker(this, { getAnchor: () => this.#box ?? null, getDirection: () => this.#locale.dir, getLabel: () => this.label ?? '', configure: (calendar) => this.#configure(calendar), onChange: (detail) => this.#onCalendar(detail), onPreset: (start, end) => { if (parseIso(start) && parseIso(end)) this.#setRange(start, end, true); }, })"
+            },
+            {
+              "kind": "field",
+              "name": "#box",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#endInput",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hiddenStart",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hiddenEnd",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hint",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#startLabel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#endLabel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#fromText",
+              "privacy": "private",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ start: undefined as string | undefined, end: undefined as string | undefined }"
+            },
+            {
+              "kind": "field",
+              "name": "#shape",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#committed",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#endError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              },
+              "description": "The start text input.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "endInput",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              },
+              "description": "The end text input.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "openCalendar",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the calendar."
+            },
+            {
+              "kind": "method",
+              "name": "closeCalendar",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the calendar."
+            },
+            {
+              "kind": "method",
+              "name": "#lang",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#textFormat",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "DateTextFormat"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "createControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "NativeControl"
+                }
+              },
+              "description": "Creates the native control.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "createLabel",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "description": "The label is a group label, not a `<label for>`: it names both inputs together.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shownError",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The error currently shown: the `error` property, or a native message.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "assemble",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "parts",
+                  "type": {
+                    "text": "FieldParts"
+                  }
+                }
+              ],
+              "description": "Inserts the parts into the light DOM.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#refreshEndError",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#configure",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "calendar",
+                  "type": {
+                    "text": "UndCalendar"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onCalendar",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "CalendarChangeDetail"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#setRange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "start",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "end",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "commit",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Writes both texts from ISO values and reports the change as typing would."
+            },
+            {
+              "kind": "method",
+              "name": "#options",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Parameters<typeof checkDateText>[1]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#readText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Parses both texts and updates the values and validity."
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#validate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Resets the control to its default value (form reset).",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label text. Rich content (links) can be passed as children\ninstead on choice controls.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, referenced by `aria-describedby`.",
+              "attribute": "description",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Setting it marks the control invalid (`aria-invalid`,\n`setCustomValidity`) and shows the message, prefixed with a visually\nhidden \"Error:\". Native validation messages are shown automatically after\na failed submit and cleared once the value is valid.",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a value before the form submits (native constraint validation).",
+              "attribute": "required",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "optional",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an \"(optional)\" marker after the label (GOV.UK style). Ignored when\n`required` is set.",
+              "attribute": "optional",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` also disables it.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "control",
+              "type": {
+                "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
+              },
+              "privacy": "protected",
+              "description": "The native control. Created on first connection.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelEl",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "descriptionEl",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorEl",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasLabelContent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "Whether the consumer supplied label content as children.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "baseId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#authorDescribedBy",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#nativeError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#built",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form the control belongs to.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState | undefined"
+              },
+              "description": "The native control's validity state.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message shown when the control is invalid.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Runs native validation; fires `invalid` and shows the message when invalid.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Like `checkValidity()`, and also reports the problem to the user.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the native control.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "findProvidedControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "NativeControl | null"
+                }
+              },
+              "description": "A consumer-supplied native control child (progressive enhancement).",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncParts",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Re-renders label, description and error, and the ARIA wiring.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onEdit",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#hasOtherName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "NativeControl"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#forwardHostLabelling",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "NativeControl"
+                  }
+                }
+              ],
+              "description": "`aria-label`/`aria-labelledby` set on the host would name a generic\nelement (prohibited by ARIA); move them to the control.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ start: string; end: string }>"
+              },
+              "description": "The range was committed: both dates are set or both are empty.",
+              "name": "und-change"
+            },
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "Native input event of either text input.",
+              "name": "input"
+            },
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "Native change event of either text input.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "start",
+              "type": {
+                "text": "string"
+              },
+              "description": "Range start, `YYYY-MM-DD`, or empty.",
+              "fieldName": "start",
+              "attribute": "start",
+              "default": "''"
+            },
+            {
+              "name": "end",
+              "type": {
+                "text": "string"
+              },
+              "description": "Range end, `YYYY-MM-DD`, or empty.",
+              "fieldName": "end",
+              "attribute": "end",
+              "default": "''"
+            },
+            {
+              "name": "default-start",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Start restored on form reset (defaults to the initial `start`).",
+              "fieldName": "defaultStart",
+              "attribute": "default-start"
+            },
+            {
+              "name": "default-end",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "End restored on form reset (defaults to the initial `end`).",
+              "fieldName": "defaultEnd",
+              "attribute": "default-end"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Earliest allowed date, `YYYY-MM-DD`.",
+              "fieldName": "min",
+              "attribute": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Latest allowed date, `YYYY-MM-DD`.",
+              "fieldName": "max",
+              "attribute": "max"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "BCP 47 tag for the text format and the calendar. Defaults to the page language.",
+              "fieldName": "locale",
+              "attribute": "locale"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "'locale' | 'iso'"
+              },
+              "description": "`locale` shows and parses the locale order; `iso` shows `yyyy-mm-dd`.",
+              "fieldName": "format",
+              "attribute": "format",
+              "default": "'locale'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the field.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the values read-only.",
+              "fieldName": "readOnly",
+              "attribute": "readonly",
+              "default": "false"
+            },
+            {
+              "name": "week-start",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "First day of the week in the calendar, 0 (Sunday) to 6.",
+              "fieldName": "weekStart",
+              "attribute": "week-start"
+            },
+            {
+              "name": "months",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Months shown side by side in the calendar (1 to 3). Two is the default.",
+              "fieldName": "months",
+              "attribute": "months"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label text. Rich content (links) can be passed as children\ninstead on choice controls.",
+              "fieldName": "label",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, referenced by `aria-describedby`.",
+              "fieldName": "description",
+              "attribute": "description",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Setting it marks the control invalid (`aria-invalid`,\n`setCustomValidity`) and shows the message, prefixed with a visually\nhidden \"Error:\". Native validation messages are shown automatically after\na failed submit and cleared once the value is valid.",
+              "fieldName": "error",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a value before the form submits (native constraint validation).",
+              "fieldName": "required",
+              "attribute": "required",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an \"(optional)\" marker after the label (GOV.UK style). Ignored when\n`required` is set.",
+              "fieldName": "optional",
+              "attribute": "optional",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` also disables it.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data.",
+              "fieldName": "name",
+              "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UndFieldElement",
+            "module": "/src/components/form-field/field-base.js"
+          },
+          "tagName": "und-date-range-input",
+          "customElement": true,
+          "summary": "A start and end date field with a range calendar."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndDateRangeInput",
+          "declaration": {
+            "name": "UndDateRangeInput",
+            "module": "src/components/date-range-input/date-range-input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/date-time-input/date-time-input.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A date and time field: an `und-date-input` and an `und-time-input` in one\r\nlabelled group. The value is a local date-time string, `YYYY-MM-DDTHH:MM`\r\n(the same shape as `<input type=\"datetime-local\">`), and that is what a form\r\nsubmits under `name`. It is empty until both parts are filled; filling one\r\npart makes the other required, so the form reports what is missing.\r\n\r\nTime zones: version 1 applies none. The value is the wall-clock date and\r\ntime the person typed, with no offset, and is never converted to or from UTC\r\nor the browser's zone. Store the zone next to the value if you need it.\r\nDaylight-saving gaps and overlaps are not adjusted.\r\n\r\nWith `min` or `max`, the date part gets the date limits and the time part\r\ngets the time limits only on the boundary day.",
+          "name": "UndDateTimeInput",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-date-time-input'"
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "typeof UndElement"
+                  }
+                },
+                {
+                  "name": "tagName",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element and the elements it is made of."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The local date and time, `YYYY-MM-DDTHH:MM`, or empty.",
+              "attribute": "value",
+              "default": "''",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value restored on form reset (defaults to the initial `value`).",
+              "attribute": "default-value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label of the group.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text, referenced by `aria-describedby`.",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message shown under the group, after a visually hidden \"Error:\".",
+              "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires both parts.",
+              "attribute": "required",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables both parts.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes both parts read-only.",
+              "attribute": "readonly",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data (`YYYY-MM-DDTHH:MM`).",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Earliest allowed date-time, `YYYY-MM-DDTHH:MM`.",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Latest allowed date-time, `YYYY-MM-DDTHH:MM`.",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "BCP 47 tag for both parts. Defaults to the page language.",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "hourCycle",
+              "privacy": "public",
+              "type": {
+                "text": "'auto' | '12' | '24' | undefined"
+              },
+              "description": "`auto`, `12` or `24` for the time part.",
+              "attribute": "hour-cycle"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of both parts.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "weekStart",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "First day of the week in the calendar.",
+              "attribute": "week-start"
+            },
+            {
+              "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "((date: string) => boolean) | undefined"
+              },
+              "description": "Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`."
+            },
+            {
+              "kind": "field",
+              "name": "#baseId",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#built",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#date",
+              "privacy": "private",
+              "type": {
+                "text": "UndDateInput | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#time",
+              "privacy": "private",
+              "type": {
+                "text": "UndTimeInput | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hidden",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#labelEl",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#descriptionEl",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#errorEl",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#group",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#fromParts",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#committed",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "dateInput",
+              "type": {
+                "text": "UndDateInput | undefined"
+              },
+              "description": "The date part.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "timeInput",
+              "type": {
+                "text": "UndTimeInput | undefined"
+              },
+              "description": "The time part.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "True when both parts are valid."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Like `checkValidity()`, and also reports the first problem to the user."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the date part."
+            },
+            {
+              "kind": "field",
+              "name": "#onPartInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPartChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#combine",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Combines the two parts into `value`."
+            },
+            {
+              "kind": "method",
+              "name": "#linkParts",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Each part becomes required once the other one has a value; time limits follow the date."
+            },
+            {
+              "kind": "method",
+              "name": "#syncParts",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "A part was committed and the combined value changed. `value` is `YYYY-MM-DDTHH:MM`, or empty.",
+              "name": "und-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The local date and time, `YYYY-MM-DDTHH:MM`, or empty.",
+              "fieldName": "value",
+              "attribute": "value",
+              "default": "''"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value restored on form reset (defaults to the initial `value`).",
+              "fieldName": "defaultValue",
+              "attribute": "default-value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label of the group.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text, referenced by `aria-describedby`.",
+              "fieldName": "description",
+              "attribute": "description"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message shown under the group, after a visually hidden \"Error:\".",
+              "fieldName": "error",
+              "attribute": "error"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires both parts.",
+              "fieldName": "required",
+              "attribute": "required",
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables both parts.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes both parts read-only.",
+              "fieldName": "readOnly",
+              "attribute": "readonly",
+              "default": "false"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data (`YYYY-MM-DDTHH:MM`).",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Earliest allowed date-time, `YYYY-MM-DDTHH:MM`.",
+              "fieldName": "min",
+              "attribute": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Latest allowed date-time, `YYYY-MM-DDTHH:MM`.",
+              "fieldName": "max",
+              "attribute": "max"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "BCP 47 tag for both parts. Defaults to the page language.",
+              "fieldName": "locale",
+              "attribute": "locale"
+            },
+            {
+              "name": "hour-cycle",
+              "type": {
+                "text": "'auto' | '12' | '24' | undefined"
+              },
+              "description": "`auto`, `12` or `24` for the time part.",
+              "fieldName": "hourCycle",
+              "attribute": "hour-cycle"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of both parts.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "week-start",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "First day of the week in the calendar.",
+              "fieldName": "weekStart",
+              "attribute": "week-start"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-date-time-input",
+          "customElement": true,
+          "summary": "A date and a time field in one group, with a local date-time value."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndDateTimeInput",
+          "declaration": {
+            "name": "UndDateTimeInput",
+            "module": "src/components/date-time-input/date-time-input.ts"
           }
         }
       ]
@@ -12485,6 +16126,1076 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/shared/calendar-picker.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "CalendarPicker",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#host",
+              "privacy": "private",
+              "type": {
+                "text": "Host"
+              },
+              "readonly": true,
+              "default": "host"
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "CalendarPickerOptions"
+              },
+              "readonly": true,
+              "default": "options"
+            },
+            {
+              "kind": "field",
+              "name": "#positioner",
+              "privacy": "private",
+              "type": {
+                "text": "PositionerController"
+              },
+              "readonly": true,
+              "default": "new PositionerController(host, { getAnchor: options.getAnchor, getFloating: () => this.popover ?? null, getDirection: options.getDirection, placement: 'bottom-start', offset: 4, })"
+            },
+            {
+              "kind": "field",
+              "name": "button",
+              "type": {
+                "text": "HTMLButtonElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "popover",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "presets",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "calendar",
+              "type": {
+                "text": "UndCalendar"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#returnTo",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "default": "null",
+              "description": "Where focus goes on close: the element that was focused when it opened (the button on a click)."
+            },
+            {
+              "kind": "field",
+              "name": "isOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "hostConnected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "build",
+              "return": {
+                "type": {
+                  "text": "{ button: HTMLButtonElement; popover: HTMLElement }"
+                }
+              },
+              "description": "Creates the button and the popover (the caller places them)."
+            },
+            {
+              "kind": "method",
+              "name": "refreshLabels",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Re-applies the accessible names (call when the label or strings change)."
+            },
+            {
+              "kind": "method",
+              "name": "setDisabled",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "open",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hostDisconnected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onBeforeToggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onToggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#focusReturn",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPresetClick",
+              "privacy": "private"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CalendarPicker",
+          "declaration": {
+            "name": "CalendarPicker",
+            "module": "src/components/shared/calendar-picker.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/shared/date-check.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "datePattern",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "format",
+              "type": {
+                "text": "DateTextFormat"
+              }
+            }
+          ],
+          "description": "The pattern shown to people, for example `dd/mm/yyyy`."
+        },
+        {
+          "kind": "function",
+          "name": "checkDateText",
+          "return": {
+            "type": {
+              "text": "DateCheck"
+            }
+          },
+          "parameters": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "options",
+              "type": {
+                "text": "DateCheckOptions"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "datePattern",
+          "declaration": {
+            "name": "datePattern",
+            "module": "src/components/shared/date-check.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "checkDateText",
+          "declaration": {
+            "name": "checkDateText",
+            "module": "src/components/shared/date-check.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/shared/date-strings.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "setDateStrings",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "next",
+              "type": {
+                "text": "Partial<DateStrings>"
+              }
+            }
+          ],
+          "description": "Replaces built-in strings. Only known keys with string values are read."
+        },
+        {
+          "kind": "function",
+          "name": "getDateStrings",
+          "return": {
+            "type": {
+              "text": "Readonly<DateStrings>"
+            }
+          },
+          "description": "The current built-in strings."
+        },
+        {
+          "kind": "function",
+          "name": "fillMessage",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "message",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "values",
+              "type": {
+                "text": "Record<string, string>"
+              }
+            }
+          ],
+          "description": "Fills `{name}` placeholders."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "setDateStrings",
+          "declaration": {
+            "name": "setDateStrings",
+            "module": "src/components/shared/date-strings.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getDateStrings",
+          "declaration": {
+            "name": "getDateStrings",
+            "module": "src/components/shared/date-strings.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "fillMessage",
+          "declaration": {
+            "name": "fillMessage",
+            "module": "src/components/shared/date-strings.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/shared/date-utils.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "daysInMonth",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "y",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "m",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "isRealDate",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "{ y, m, d }",
+              "type": {
+                "text": "YMD"
+              }
+            }
+          ],
+          "description": "True when `ymd` is a real calendar date."
+        },
+        {
+          "kind": "function",
+          "name": "toIso",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "{ y, m, d }",
+              "type": {
+                "text": "YMD"
+              }
+            }
+          ],
+          "description": "`YYYY-MM-DD`."
+        },
+        {
+          "kind": "function",
+          "name": "parseIso",
+          "return": {
+            "type": {
+              "text": "YMD | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string | null | undefined"
+              }
+            }
+          ],
+          "description": "Parses a strict `YYYY-MM-DD` string; `null` when it is not a real date."
+        },
+        {
+          "kind": "function",
+          "name": "compareDates",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "text": "YMD"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "text": "YMD"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "sameDate",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "text": "YMD | null | undefined"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "text": "YMD | null | undefined"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "addDays",
+          "return": {
+            "type": {
+              "text": "YMD"
+            }
+          },
+          "parameters": [
+            {
+              "name": "ymd",
+              "type": {
+                "text": "YMD"
+              }
+            },
+            {
+              "name": "days",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "addMonths",
+          "return": {
+            "type": {
+              "text": "YMD"
+            }
+          },
+          "parameters": [
+            {
+              "name": "ymd",
+              "type": {
+                "text": "YMD"
+              }
+            },
+            {
+              "name": "months",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Moves by whole months, keeping the day where it exists and clamping it otherwise."
+        },
+        {
+          "kind": "function",
+          "name": "weekday",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "ymd",
+              "type": {
+                "text": "YMD"
+              }
+            }
+          ],
+          "description": "Day of the week, 0 = Sunday."
+        },
+        {
+          "kind": "function",
+          "name": "today",
+          "return": {
+            "type": {
+              "text": "YMD"
+            }
+          },
+          "description": "Today in the local time zone."
+        },
+        {
+          "kind": "function",
+          "name": "clampDate",
+          "return": {
+            "type": {
+              "text": "YMD"
+            }
+          },
+          "parameters": [
+            {
+              "name": "ymd",
+              "type": {
+                "text": "YMD"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "YMD | null"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "YMD | null"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "resolveLocale",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "tag",
+              "type": {
+                "text": "string | null | undefined"
+              }
+            }
+          ],
+          "description": "A valid BCP 47 tag for `Intl`, falling back to English for junk input."
+        },
+        {
+          "kind": "function",
+          "name": "firstDayOfWeek",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "First day of the week for `locale`, 0 = Sunday."
+        },
+        {
+          "kind": "function",
+          "name": "formatMonthYear",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "m",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "`January 2027` in the locale (Hindi: `जनवरी 2027`)."
+        },
+        {
+          "kind": "function",
+          "name": "weekdayName",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "dow",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "'short' | 'long' | 'narrow'"
+              }
+            }
+          ],
+          "description": "Weekday name; 2027-01-03 is a Sunday."
+        },
+        {
+          "kind": "function",
+          "name": "formatDayNumber",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "d",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "The day number as the locale writes it."
+        },
+        {
+          "kind": "function",
+          "name": "formatFullDate",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "ymd",
+              "type": {
+                "text": "YMD"
+              }
+            }
+          ],
+          "description": "`Tuesday, 12 January 2027`: the accessible name of a day."
+        },
+        {
+          "kind": "function",
+          "name": "formatMediumDate",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "ymd",
+              "type": {
+                "text": "YMD"
+              }
+            }
+          ],
+          "description": "`12 Jan 2027`, for messages."
+        },
+        {
+          "kind": "function",
+          "name": "dateTextFormat",
+          "return": {
+            "type": {
+              "text": "DateTextFormat"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "style",
+              "default": "'locale'",
+              "type": {
+                "text": "'locale' | 'iso'"
+              }
+            }
+          ],
+          "description": "Field order and separator come from `Intl`: `en-IN` gives day, month, year with `/`.\n`iso` forces `YYYY-MM-DD`. Digits are always Latin on input and output, so the\ntext stays easy to type; `hi-IN` uses Latin digits in CLDR already."
+        },
+        {
+          "kind": "function",
+          "name": "timeTextFormat",
+          "return": {
+            "type": {
+              "text": "TimeTextFormat"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "cycle",
+              "default": "'auto'",
+              "type": {
+                "text": "HourCycle"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "toTimeIso",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "{ h, m }",
+              "type": {
+                "text": "HM"
+              }
+            }
+          ],
+          "description": "`HH:MM`."
+        },
+        {
+          "kind": "function",
+          "name": "parseTimeIso",
+          "return": {
+            "type": {
+              "text": "HM | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string | null | undefined"
+              }
+            }
+          ],
+          "description": "Parses a strict `HH:MM` value."
+        },
+        {
+          "kind": "function",
+          "name": "timeToMinutes",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "{ h, m }",
+              "type": {
+                "text": "HM"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "minutesToTime",
+          "return": {
+            "type": {
+              "text": "HM"
+            }
+          },
+          "parameters": [
+            {
+              "name": "minutes",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "daysInMonth",
+          "declaration": {
+            "name": "daysInMonth",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isRealDate",
+          "declaration": {
+            "name": "isRealDate",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toIso",
+          "declaration": {
+            "name": "toIso",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parseIso",
+          "declaration": {
+            "name": "parseIso",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "compareDates",
+          "declaration": {
+            "name": "compareDates",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "sameDate",
+          "declaration": {
+            "name": "sameDate",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "addDays",
+          "declaration": {
+            "name": "addDays",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "addMonths",
+          "declaration": {
+            "name": "addMonths",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "weekday",
+          "declaration": {
+            "name": "weekday",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "today",
+          "declaration": {
+            "name": "today",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "clampDate",
+          "declaration": {
+            "name": "clampDate",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveLocale",
+          "declaration": {
+            "name": "resolveLocale",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "firstDayOfWeek",
+          "declaration": {
+            "name": "firstDayOfWeek",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatMonthYear",
+          "declaration": {
+            "name": "formatMonthYear",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "weekdayName",
+          "declaration": {
+            "name": "weekdayName",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatDayNumber",
+          "declaration": {
+            "name": "formatDayNumber",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatFullDate",
+          "declaration": {
+            "name": "formatFullDate",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatMediumDate",
+          "declaration": {
+            "name": "formatMediumDate",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "dateTextFormat",
+          "declaration": {
+            "name": "dateTextFormat",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeTextFormat",
+          "declaration": {
+            "name": "timeTextFormat",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toTimeIso",
+          "declaration": {
+            "name": "toTimeIso",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parseTimeIso",
+          "declaration": {
+            "name": "parseTimeIso",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "timeToMinutes",
+          "declaration": {
+            "name": "timeToMinutes",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "minutesToTime",
+          "declaration": {
+            "name": "minutesToTime",
+            "module": "src/components/shared/date-utils.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/shared/field-parts.ts",
       "declarations": [
         {
@@ -12615,6 +17326,136 @@
           "declaration": {
             "name": "watchTargets",
             "module": "src/components/shared/field-parts.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/shared/host-aria.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "HOST_ARIA_ATTRIBUTES",
+          "type": {
+            "text": "['aria-labelledby', 'aria-describedby']"
+          },
+          "default": "['aria-labelledby', 'aria-describedby']"
+        },
+        {
+          "kind": "class",
+          "description": "",
+          "name": "HostAria",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#labelledBy",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#describedBy",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "method",
+              "name": "absorb",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "host",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ],
+              "description": "Takes the attributes off the host (call from `updated` and on attribute changes)."
+            },
+            {
+              "kind": "method",
+              "name": "applyTo",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "input",
+                  "type": {
+                    "text": "HTMLInputElement"
+                  }
+                }
+              ],
+              "description": "Adds the absorbed references to `input` (after the field wrote its own)."
+            },
+            {
+              "kind": "method",
+              "name": "fallbackName",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "host",
+                  "type": {
+                    "text": "Element"
+                  }
+                },
+                {
+                  "name": "input",
+                  "type": {
+                    "text": "HTMLInputElement"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "hasLabel",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Inside `und-form-field` the wrapper names the field only after its own\nfirst update. Until then a plain `aria-label` stands in (the wrapper's\n`aria-labelledby` wins once it arrives), so the field is never nameless."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "HOST_ARIA_ATTRIBUTES",
+          "declaration": {
+            "name": "HOST_ARIA_ATTRIBUTES",
+            "module": "src/components/shared/host-aria.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HostAria",
+          "declaration": {
+            "name": "HostAria",
+            "module": "src/components/shared/host-aria.ts"
           }
         }
       ]
@@ -17634,6 +22475,1069 @@
           "declaration": {
             "name": "UndTextarea",
             "module": "src/components/textarea/textarea.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/time-input/time-input.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A time field: one real text input that shows and parses the time the way the\nlocale writes it (`14:30` on a 24-hour clock, `2:30 pm` on a 12-hour one) and\naccepts short forms such as `930`, `9.30` and `2 pm`. The value is a 24-hour\n`HH:MM` string, and that string is what a form submits.\n\nIt is a single masked-free text input rather than separate spinbutton\nsegments: autofill, IME, screen readers, copy and paste and `label for` work\nas on any text field, and the format is the same on every engine. Up and\nDown Arrow step the time by `step` minutes, and Page Up and Page Down by an\nhour. No time zone is applied.",
+          "name": "UndTimeInput",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-time-input'"
+            },
+            {
+              "kind": "field",
+              "name": "lightStyles",
+              "type": {
+                "text": "readonly CSSResult[]"
+              },
+              "static": true,
+              "default": "[fieldStyles, errorSummaryStyles, textFieldStyles, dateFieldStyles]",
+              "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The time, `HH:MM` (24-hour), or empty.",
+              "attribute": "value",
+              "default": "''",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value restored on form reset (defaults to the initial `value`).",
+              "attribute": "default-value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Earliest allowed time, `HH:MM`.",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Latest allowed time, `HH:MM`.",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minutes added or removed by the Up and Down Arrow keys.",
+              "attribute": "step",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "BCP 47 tag for the format. Defaults to the page language.",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "hourCycle",
+              "privacy": "public",
+              "type": {
+                "text": "'auto' | '12' | '24'"
+              },
+              "description": "`auto` follows the locale (`en-IN` is 12-hour, `de` is 24-hour); `12` and `24` force it.",
+              "attribute": "hour-cycle",
+              "default": "'auto'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the field.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the value read-only.",
+              "attribute": "readonly",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder. Defaults to the format pattern, such as `hh:mm am`.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Autofill hint. Off by default.",
+              "attribute": "autocomplete"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#hostAria",
+              "privacy": "private",
+              "default": "new HostAria()"
+            },
+            {
+              "kind": "field",
+              "name": "#box",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hidden",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hint",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#fromText",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#shape",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#committed",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              },
+              "description": "The text input.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#lang",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#textFormat",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TimeTextFormat"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "findProvidedControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "NativeControl | null"
+                }
+              },
+              "description": "A consumer-supplied native control child (progressive enhancement).",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "createControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "NativeControl"
+                }
+              },
+              "description": "Creates the native control.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "assemble",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "parts",
+                  "type": {
+                    "text": "FieldParts"
+                  }
+                }
+              ],
+              "description": "Inserts the parts into the light DOM.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#check",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ iso: string; message: string }"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#readText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#validate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Resets the control to its default value (form reset).",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label text. Rich content (links) can be passed as children\ninstead on choice controls.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, referenced by `aria-describedby`.",
+              "attribute": "description",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Setting it marks the control invalid (`aria-invalid`,\n`setCustomValidity`) and shows the message, prefixed with a visually\nhidden \"Error:\". Native validation messages are shown automatically after\na failed submit and cleared once the value is valid.",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a value before the form submits (native constraint validation).",
+              "attribute": "required",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "optional",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an \"(optional)\" marker after the label (GOV.UK style). Ignored when\n`required` is set.",
+              "attribute": "optional",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` also disables it.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "control",
+              "type": {
+                "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
+              },
+              "privacy": "protected",
+              "description": "The native control. Created on first connection.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelEl",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "descriptionEl",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorEl",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasLabelContent",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "Whether the consumer supplied label content as children.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "baseId",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#authorDescribedBy",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#nativeError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#built",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form the control belongs to.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState | undefined"
+              },
+              "description": "The native control's validity state.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message shown when the control is invalid.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Runs native validation; fires `invalid` and shows the message when invalid.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Like `checkValidity()`, and also reports the problem to the user.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the native control.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "createLabel",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "description": "Creates the label part (a `<label for>` by default).",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shownError",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The error currently shown: the `error` property, or a native message.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncParts",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Re-renders label, description and error, and the ARIA wiring.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onEdit",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#hasOtherName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "NativeControl"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#forwardHostLabelling",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "control",
+                  "type": {
+                    "text": "NativeControl"
+                  }
+                }
+              ],
+              "description": "`aria-label`/`aria-labelledby` set on the host would name a generic\nelement (prohibited by ARIA); move them to the control.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The time was committed (blur, Enter, or a key step). `value` is `HH:MM`, or empty.",
+              "name": "und-change"
+            },
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "Native input event of the text input.",
+              "name": "input"
+            },
+            {
+              "type": {
+                "text": "Event"
+              },
+              "description": "Native change event of the text input.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The time, `HH:MM` (24-hour), or empty.",
+              "fieldName": "value",
+              "attribute": "value",
+              "default": "''"
+            },
+            {
+              "name": "default-value",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value restored on form reset (defaults to the initial `value`).",
+              "fieldName": "defaultValue",
+              "attribute": "default-value"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Earliest allowed time, `HH:MM`.",
+              "fieldName": "min",
+              "attribute": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Latest allowed time, `HH:MM`.",
+              "fieldName": "max",
+              "attribute": "max"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Minutes added or removed by the Up and Down Arrow keys.",
+              "fieldName": "step",
+              "attribute": "step",
+              "default": "1"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "BCP 47 tag for the format. Defaults to the page language.",
+              "fieldName": "locale",
+              "attribute": "locale"
+            },
+            {
+              "name": "hour-cycle",
+              "type": {
+                "text": "'auto' | '12' | '24'"
+              },
+              "description": "`auto` follows the locale (`en-IN` is 12-hour, `de` is 24-hour); `12` and `24` force it.",
+              "fieldName": "hourCycle",
+              "attribute": "hour-cycle",
+              "default": "'auto'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the field.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the value read-only.",
+              "fieldName": "readOnly",
+              "attribute": "readonly",
+              "default": "false"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder. Defaults to the format pattern, such as `hh:mm am`.",
+              "fieldName": "placeholder",
+              "attribute": "placeholder"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Autofill hint. Off by default.",
+              "fieldName": "autocomplete",
+              "attribute": "autocomplete"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label text. Rich content (links) can be passed as children\ninstead on choice controls.",
+              "fieldName": "label",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, referenced by `aria-describedby`.",
+              "fieldName": "description",
+              "attribute": "description",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Setting it marks the control invalid (`aria-invalid`,\n`setCustomValidity`) and shows the message, prefixed with a visually\nhidden \"Error:\". Native validation messages are shown automatically after\na failed submit and cleared once the value is valid.",
+              "fieldName": "error",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a value before the form submits (native constraint validation).",
+              "fieldName": "required",
+              "attribute": "required",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows an \"(optional)\" marker after the label (GOV.UK style). Ignored when\n`required` is set.",
+              "fieldName": "optional",
+              "attribute": "optional",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` also disables it.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data.",
+              "fieldName": "name",
+              "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UndFieldElement",
+            "module": "/src/components/form-field/field-base.js"
+          },
+          "tagName": "und-time-input",
+          "customElement": true,
+          "summary": "A text time field with a locale-aware 12 or 24-hour format."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndTimeInput",
+          "declaration": {
+            "name": "UndTimeInput",
+            "module": "src/components/time-input/time-input.ts"
           }
         }
       ]

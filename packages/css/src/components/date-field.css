@@ -127,8 +127,14 @@
 
   @media (pointer: coarse) {
     .und-date-field__button {
-      inline-size: max(var(--und-date-input-button-size, 1.75rem), var(--und-target-min-coarse, 44px));
-      block-size: max(var(--und-date-input-button-size, 1.75rem), var(--und-target-min-coarse, 44px));
+      inline-size: max(
+        var(--und-date-input-button-size, 1.75rem),
+        var(--und-target-min-coarse, 44px)
+      );
+      block-size: max(
+        var(--und-date-input-button-size, 1.75rem),
+        var(--und-target-min-coarse, 44px)
+      );
     }
   }
 

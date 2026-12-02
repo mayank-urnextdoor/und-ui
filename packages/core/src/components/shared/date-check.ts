@@ -49,7 +49,7 @@ export function checkDateText(text: string, options: DateCheckOptions): DateChec
   } else if (max && compareDates(date, max) > 0) {
     message = fillMessage(strings.dateAfterMax, { date: formatMediumDate(options.locale, max) });
   } else {
-    let unavailable = false;
+    let unavailable: boolean;
     try {
       unavailable = Boolean(options.isDisabled?.(iso));
     } catch {

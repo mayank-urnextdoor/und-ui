@@ -133,8 +133,11 @@ export class CalendarPicker implements ReactiveController {
     if ((event as Event & { newState?: string }).newState === 'open') {
       const active = deepActiveElement();
       this.#returnTo =
-        active instanceof HTMLElement && containsComposed(this.#host, active) ? active : this.button;
+        active instanceof HTMLElement && containsComposed(this.#host, active)
+          ? active
+          : this.button;
       this.#options.configure(this.calendar);
+      this.calendar.resetView();
     }
   };
 

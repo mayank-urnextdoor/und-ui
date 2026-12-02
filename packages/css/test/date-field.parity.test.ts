@@ -30,9 +30,7 @@ describe('date-field.css parity', () => {
   });
 
   it('styles the calendar button the same with and without JavaScript', async () => {
-    const el = await fixture<UndDateInput>(
-      html`<und-date-input label="Date"></und-date-input>`,
-    );
+    const el = await fixture<UndDateInput>(html`<und-date-input label="Date"></und-date-input>`);
     const component = el.querySelector<HTMLElement>('.und-date-field__button')!;
     const host = await fixture<HTMLDivElement>(html`<div></div>`);
     const root = host.attachShadow({ mode: 'open' });

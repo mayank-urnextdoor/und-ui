@@ -1,5 +1,5 @@
 import type { PropertyValues } from 'lit';
-import { UndElement } from '../../base/UndElement.js';
+import type { UndElement } from '../../base/UndElement.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
 import { UndCalendar, type CalendarChangeDetail } from '../calendar/calendar.js';
 import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';
@@ -240,14 +240,14 @@ export class UndDateRangeInput extends UndFieldElement {
     const group = createPart('div', 'und-date-field__range', 'range');
     group.setAttribute('role', 'group');
     group.setAttribute('aria-labelledby', parts.label.id);
-    const startLabel = createPart('span', 'und-date-field__sr', 'start-label');
-    startLabel.id = `${this.baseId}-start-label`;
-    const endLabel = createPart('span', 'und-date-field__sr', 'end-label');
-    endLabel.id = `${this.baseId}-end-label`;
+    // Real (visually hidden) labels: each input is named "Start date" or "End date",
+    // and the group's label names the pair.
+    const startLabel = createPart('label', 'und-date-field__sr', 'start-label');
+    startLabel.htmlFor = start.id;
+    const endLabel = createPart('label', 'und-date-field__sr', 'end-label');
+    endLabel.htmlFor = end.id;
     this.#startLabel = startLabel;
     this.#endLabel = endLabel;
-    start.setAttribute('aria-labelledby', startLabel.id);
-    end.setAttribute('aria-labelledby', endLabel.id);
     const separator = createPart('span', 'und-date-field__separator', 'separator');
     separator.setAttribute('aria-hidden', 'true');
     separator.textContent = '–';

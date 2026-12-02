@@ -166,7 +166,10 @@ export const calendarStyles = css`
 
     @media (pointer: coarse) {
       :host {
-        --_day: max(var(--und-calendar-day-size, var(--und-control-height-md, 2.5rem)), var(--und-target-min-coarse, 44px));
+        --_day: max(
+          var(--und-calendar-day-size, var(--und-control-height-md, 2.5rem)),
+          var(--und-target-min-coarse, 44px)
+        );
       }
     }
 
