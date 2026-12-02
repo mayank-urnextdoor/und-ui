@@ -2,7 +2,7 @@
 
 **One design system for every stack.** 118 accessible web components, a CSS-only layer for plain HTML, wrappers for five frameworks, and native packages for Flutter, SwiftUI, Jetpack Compose and React Native. All of it is built from one set of design tokens and component specs. Open source, MIT.
 
-[![CI](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@und-ui/core?label=%40und-ui%2Fcore)](https://www.npmjs.com/package/@und-ui/core) [![Release](https://img.shields.io/github/v/release/mayank-urnextdoor/und-ui?filter=npm-v*&label=release)](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![CI](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@und-ui/core?label=%40und-ui%2Fcore)](https://www.npmjs.com/package/@und-ui/core) [![pub.dev](https://img.shields.io/pub/v/und_ui?label=pub.dev%20und_ui)](https://pub.dev/packages/und_ui) [![Release](https://img.shields.io/github/v/release/mayank-urnextdoor/und-ui?filter=npm-v*&label=release)](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 ![Six UND UI theme cards (Ujala, Kesar, Neem, Mitti, Raat, Sutra) above a panel of components: text field, switch, checkbox, slider, tabs, badges, progress bar and buttons.](docs/assets/hero.svg)
 
@@ -86,15 +86,10 @@ exclusiveContent {
 implementation("com.github.mayank-urnextdoor.und-ui:und-ui-compose:android-v0.1.0")
 ```
 
-**Flutter** (Flutter 3.47+, Dart 3.9+), as a git dependency until the pub.dev release:
+**Flutter** (Flutter 3.47+, Dart 3.9+), from [pub.dev](https://pub.dev/packages/und_ui):
 
-```yaml
-dependencies:
-  und_ui:
-    git:
-      url: https://github.com/mayank-urnextdoor/und-ui.git
-      path: native/flutter
-      ref: flutter-v0.1.0
+```sh
+flutter pub add und_ui
 ```
 
 **Load only what you use.** Every stack can load just the components a page uses: element
@@ -311,7 +306,6 @@ v0.1.0, the first public release, shipped earlier the same day with 41 elements 
 Next:
 
 - A docs and playground site with live examples at ui.urnextdoor.com
-- Flutter on pub.dev
 - Visual regression tests
 - A manual screen reader pass (NVDA, JAWS, VoiceOver, TalkBack)
 - A rich text editor

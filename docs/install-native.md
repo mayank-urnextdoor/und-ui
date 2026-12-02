@@ -5,7 +5,7 @@ platform's standard package manager, straight from this repository, with no mirr
 
 | Platform                     | Package                           | Channels                                       |
 | ---------------------------- | --------------------------------- | ---------------------------------------------- |
-| Flutter (all six platforms)  | `und_ui`                          | pub.dev (once published), git dependency       |
+| Flutter (all six platforms)  | `und_ui`                          | pub.dev, git dependency                        |
 | iOS, iPadOS, macOS, visionOS | `UndUI` Swift package             | Swift Package Manager (Xcode or Package.swift) |
 | Android (Jetpack Compose)    | `und-ui-compose`, `und-ui-tokens` | JitPack now, Maven Central once published      |
 | React Native                 | `@und-ui/react-native`            | npm (see its own install doc)                  |
@@ -55,7 +55,7 @@ Requirements: Flutter 3.47 or later, Dart 3.9 or later.
 
 ### From pub.dev
 
-Once `und_ui` is published:
+`und_ui` is on [pub.dev](https://pub.dev/packages/und_ui):
 
 ```sh
 flutter pub add und_ui

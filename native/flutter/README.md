@@ -1,7 +1,6 @@
 # und_ui (Flutter)
 
-**Status: 0.1.0 preview.** Ready for pub.dev but not published yet. Install it from git (see
-below). All install routes: [`docs/install-native.md`](../../docs/install-native.md).
+**Status: 0.1.0 preview, on [pub.dev](https://pub.dev/packages/und_ui).** All install routes: [`docs/install-native.md`](../../docs/install-native.md).
 
 UND UI widgets for Flutter. The package imports only `package:flutter/widgets.dart`, so it has no
 Material or Cupertino dependency. That keeps it clear of the Material/Cupertino split out of the
@@ -19,7 +18,7 @@ SDK and keeps the UND look the same on Android, iOS, web, Windows, macOS and Lin
 
 ## Install
 
-**From pub.dev** (once published):
+**From pub.dev:**
 
 ```sh
 flutter pub add und_ui
