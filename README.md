@@ -253,6 +253,7 @@ Each component has a YAML spec in [`specs/components`](specs/components) that de
 
 **Chat and content**: [chat layout](specs/components/chat-layout.yaml), [chat message](specs/components/chat-message.yaml), [chat composer](specs/components/chat-composer.yaml), [citation](specs/components/citation.yaml), [markdown](specs/components/markdown.yaml) (safe subset, no HTML sinks), [collapsible](specs/components/collapsible.yaml), [carousel](specs/components/carousel.yaml), [timer](specs/components/timer.yaml). A rich text editor and voice dictation are planned.
 **Navigation (wave 2)**: [side-nav](specs/components/side-nav.yaml) (with section, heading and item), [top-nav](specs/components/top-nav.yaml) (with item and menu), [mobile-nav](specs/components/mobile-nav.yaml), [outline](specs/components/outline.yaml), [overflow-list](specs/components/overflow-list.yaml), [tree-list](specs/components/tree-list.yaml) (with `und-tree-item`), [tab-menu](specs/components/tab-menu.yaml)
+**Date and time**: [calendar](specs/components/calendar.yaml), [date input](specs/components/date-input.yaml), [date range input](specs/components/date-range-input.yaml), [time input](specs/components/time-input.yaml), [date-time input](specs/components/date-time-input.yaml)
 
 ## Theming
 

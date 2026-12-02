@@ -449,7 +449,27 @@
       "default": "./dist/utils/*.js"
     },
     "./custom-elements.json": "./custom-elements.json",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./calendar.js": {
+      "types": "./dist/calendar.d.ts",
+      "default": "./dist/calendar.js"
+    },
+    "./date-input.js": {
+      "types": "./dist/date-input.d.ts",
+      "default": "./dist/date-input.js"
+    },
+    "./date-range-input.js": {
+      "types": "./dist/date-range-input.d.ts",
+      "default": "./dist/date-range-input.js"
+    },
+    "./time-input.js": {
+      "types": "./dist/time-input.d.ts",
+      "default": "./dist/time-input.js"
+    },
+    "./date-time-input.js": {
+      "types": "./dist/date-time-input.d.ts",
+      "default": "./dist/date-time-input.js"
+    }
   },
   "customElements": "custom-elements.json",
   "sideEffects": [

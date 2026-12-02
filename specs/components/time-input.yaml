@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: time-input
+name: Time input
+tag: und-time-input
+specVersion: 0.1.0
+summary: A text time field with a locale-aware 12 or 24-hour format.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [label, description, box, input, errorMessage]
+
+props:
+  value:
+    type: string
+    default: ''
+    attribute: value
+    description: The time, HH:MM (24-hour), or empty; this is what a form submits.
+  defaultValue:
+    type: string
+    attribute: default-value
+    description: Value restored on form reset.
+  min:
+    type: string
+    attribute: min
+    description: Earliest allowed time, HH:MM.
+  max:
+    type: string
+    attribute: max
+    description: Latest allowed time, HH:MM.
+  step:
+    type: number
+    default: 1
+    attribute: step
+    description: Minutes moved by the Up and Down Arrow keys.
+  locale:
+    type: string
+    attribute: locale
+    description: BCP 47 tag for the format; defaults to the page language.
+  hourCycle:
+    type: enum
+    values: [auto, '12', '24']
+    default: auto
+    attribute: hour-cycle
+    description: auto follows the locale; 12 and 24 force the clock.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Size of the field.
+  readOnly:
+    type: boolean
+    default: False
+    attribute: readonly
+    description: Read-only value.
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: Placeholder; defaults to the format pattern.
+  autocomplete:
+    type: string
+    attribute: autocomplete
+    description: Autofill hint; off by default.
+  label:
+    type: string
+    attribute: label
+    description: Visible label text.
+  description:
+    type: string
+    attribute: description
+    description: Help text, referenced by aria-describedby.
+  error:
+    type: string
+    attribute: error
+    description: Error message; marks the control invalid and sets custom validity.
+  required:
+    type: boolean
+    default: False
+    attribute: required
+    description: Requires a value (native constraint validation).
+  optional:
+    type: boolean
+    default: False
+    attribute: optional
+    description: Shows an "(optional)" marker after the label.
+  disabled:
+    type: boolean
+    default: False
+    attribute: disabled
+    description: Disables the control.
+  name:
+    type: string
+    attribute: name
+    description: Name submitted with the form data.
+
+events:
+  - name: und-change
+    description: The time was committed (blur, Enter or a key step).
+    detail: '{ value: string }'
+  - name: input
+    description: Native input event of the text input.
+  - name: change
+    description: Native change event of the text input.
+
+slots: {}
+
+states: [enabled, hovered, focused, disabled, readonly, invalid]
+
+tokens:
+  box.border: border.control
+  box.background: bg.surface
+  box.radius: shape.control
+  focusRing.color: focus.ring
+
+a11y:
+  role: textbox
+  name: The label prop via label[for].
+  description: Description, error and a hidden format hint through aria-describedby.
+  keyboard:
+    - key: ArrowUp / ArrowDown
+      action: Steps the time by step minutes.
+    - key: PageUp / PageDown
+      action: Steps the time by one hour.
+  minTarget:
+    web: 24px (WCAG 2.5.8), 44px on coarse pointers
+    ios: 44pt
+    android: 48dp
+  notes:
+    - One text input rather than spinbutton segments, so autofill, IME, paste and label[for] work; parsing accepts 14:30, 2:30 pm, 2.30pm, 1430 and 9.
+    - A hidden input carries the HH:MM value for forms.
+    - No time zone is applied.
+
+platforms:
+  web:
+    element: und-time-input
+    cssClass: .und-text-field
+    notes: 'Light-DOM text input styled by .und-text-field; without JS use input type=time.'
+  flutter:
+    mapping: 'Time field on EditableText with a time picker dialog.'
+  swiftui:
+    mapping: 'DatePicker with the hourAndMinute components.'
+  compose:
+    mapping: 'TimeInput and TimePicker (Material 3).'
+  react-native:
+    mapping: 'TextInput with a time picker modal.'

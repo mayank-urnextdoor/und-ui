@@ -1,0 +1,178 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: date-range-input
+name: Date range input
+tag: und-date-range-input
+specVersion: 0.1.0
+summary: A start and end date field with a range calendar popover.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/
+anatomy:
+  [
+    label,
+    description,
+    group,
+    startInput,
+    separator,
+    endInput,
+    calendarButton,
+    popover,
+    presets,
+    calendar,
+    errorMessage,
+  ]
+
+props:
+  start:
+    type: string
+    default: ''
+    attribute: start
+    description: Range start, YYYY-MM-DD, or empty; submitted as name-start.
+  end:
+    type: string
+    default: ''
+    attribute: end
+    description: Range end, YYYY-MM-DD, or empty; submitted as name-end.
+  defaultStart:
+    type: string
+    attribute: default-start
+    description: Start restored on form reset.
+  defaultEnd:
+    type: string
+    attribute: default-end
+    description: End restored on form reset.
+  min:
+    type: string
+    attribute: min
+    description: Earliest allowed date, YYYY-MM-DD.
+  max:
+    type: string
+    attribute: max
+    description: Latest allowed date, YYYY-MM-DD.
+  locale:
+    type: string
+    attribute: locale
+    description: BCP 47 tag; defaults to the page language.
+  format:
+    type: enum
+    values: [locale, iso]
+    default: locale
+    attribute: format
+    description: locale shows and parses the locale order (en-IN dd/mm/yyyy); iso shows yyyy-mm-dd.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Size of the field.
+  readOnly:
+    type: boolean
+    default: False
+    attribute: readonly
+    description: Read-only values.
+  weekStart:
+    type: number
+    attribute: week-start
+    description: First day of the week in the calendar.
+  months:
+    type: number
+    attribute: months
+    description: Months shown in the calendar (1 to 3); two by default.
+  isDateDisabled:
+    type: string
+    attribute: null
+    description: Callback returning true for a date that cannot be chosen (property only).
+    platforms: [web]
+  label:
+    type: string
+    attribute: label
+    description: Visible label text.
+  description:
+    type: string
+    attribute: description
+    description: Help text, referenced by aria-describedby.
+  error:
+    type: string
+    attribute: error
+    description: Error message; marks the control invalid and sets custom validity.
+  required:
+    type: boolean
+    default: False
+    attribute: required
+    description: Requires a value (native constraint validation).
+  optional:
+    type: boolean
+    default: False
+    attribute: optional
+    description: Shows an "(optional)" marker after the label.
+  disabled:
+    type: boolean
+    default: False
+    attribute: disabled
+    description: Disables the control.
+  name:
+    type: string
+    attribute: name
+    description: Name submitted with the form data.
+
+events:
+  - name: und-change
+    description: The range was committed; both dates are set or both are empty.
+    detail: '{ start: string; end: string }'
+  - name: input
+    description: Native input event of either text input.
+  - name: change
+    description: Native change event of either text input.
+
+slots:
+  presets: Preset buttons shown above the calendar; those with data-start and data-end set the range.
+
+states: [enabled, hovered, focused, disabled, readonly, invalid, open]
+
+tokens:
+  box.border: border.control
+  box.background: bg.surface
+  box.radius: shape.control
+  popover.background: bg.raised
+  popover.shadow: shadow.2
+  focusRing.color: focus.ring
+
+a11y:
+  role: group containing two textboxes, and a button that opens a dialog.
+  name: The group is named by the label prop; the inputs are named "Start date" and "End date".
+  description: Description and error through aria-describedby on both inputs.
+  keyboard:
+    - key: Alt+ArrowDown (in an input)
+      action: Opens the range calendar.
+    - key: Enter / Space (on a day)
+      action: The first choice sets the start, the second sets the end and closes the calendar.
+    - key: Escape
+      action: Closes the calendar and returns focus to the control that opened it.
+  minTarget:
+    web: 24px button, 44px on coarse pointers
+    ios: 44pt
+    android: 48dp
+  notes:
+    - An end before the start is invalid (custom validity message).
+    - Hidden inputs submit name-start and name-end as YYYY-MM-DD.
+    - No time zone is applied.
+
+platforms:
+  web:
+    element: und-date-range-input
+    cssClass: .und-text-field
+    notes: 'Two light-DOM text inputs in a role=group; the calendar opens in a native popover.'
+  flutter:
+    mapping: 'Two date fields with DateRangePicker.'
+  swiftui:
+    mapping: 'Two DatePickers with a range constraint.'
+  compose:
+    mapping: 'DateRangePicker.'
+  react-native:
+    mapping: 'Two TextInputs with a range calendar modal.'

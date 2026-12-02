@@ -5,7 +5,7 @@
 // UND UI form controls. Import from `@und-ui/angular/forms` (needs @angular/forms).
 import { DestroyRef, Directive, type DoCheck, ElementRef, forwardRef, inject, Input } from '@angular/core';
 import { ControlContainer, NG_VALUE_ACCESSOR, NgControl, type AbstractControl, type ControlValueAccessor, type ValidationErrors } from '@angular/forms';
-import type { UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndMultiSelect as UndMultiSelectElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSlider as UndSliderElement, UndSwitch as UndSwitchElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndTokenizer as UndTokenizerElement, UndTypeahead as UndTypeaheadElement } from '@und-ui/core';
+import type { UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDateInput as UndDateInputElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSlider as UndSliderElement, UndSwitch as UndSwitchElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndTimeInput as UndTimeInputElement } from '@und-ui/core';
 
 /** Connects `<und-checkbox>` to Angular forms through `checked`. */
 @Directive({
@@ -86,28 +86,28 @@ export class UndComboboxValueAccessor implements ControlValueAccessor {
   }
 }
 
-/** Connects `<und-multi-select>` to Angular forms through `value`. */
+/** Connects `<und-date-input>` to Angular forms through `value`. */
 @Directive({
-  selector: 'und-multi-select[ngModel], und-multi-select[formControl], und-multi-select[formControlName]',
+  selector: 'und-date-input[ngModel], und-date-input[formControl], und-date-input[formControlName]',
   host: {
     '(input)': 'onUserChange($event)',
     '(compositionend)': 'onUserChange($event)',
     '(focusout)': 'onTouched()',
   },
   providers: [
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UndMultiSelectValueAccessor), multi: true },
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UndDateInputValueAccessor), multi: true },
   ],
 })
-export class UndMultiSelectValueAccessor implements ControlValueAccessor {
-  readonly #el: UndMultiSelectElement = inject<ElementRef<UndMultiSelectElement>>(ElementRef).nativeElement;
-  #onChange: (value: UndMultiSelectElement['value']) => void = () => {};
+export class UndDateInputValueAccessor implements ControlValueAccessor {
+  readonly #el: UndDateInputElement = inject<ElementRef<UndDateInputElement>>(ElementRef).nativeElement;
+  #onChange: (value: UndDateInputElement['value']) => void = () => {};
   onTouched: () => void = () => {};
 
-  writeValue(value: UndMultiSelectElement['value'] | null): void {
-    this.#el.value = value ?? [];
+  writeValue(value: UndDateInputElement['value'] | null): void {
+    this.#el.value = value ?? '';
   }
 
-  registerOnChange(fn: (value: UndMultiSelectElement['value']) => void): void {
+  registerOnChange(fn: (value: UndDateInputElement['value']) => void): void {
     this.#onChange = fn;
   }
 
@@ -365,68 +365,28 @@ export class UndTextareaValueAccessor implements ControlValueAccessor {
   }
 }
 
-/** Connects `<und-tokenizer>` to Angular forms through `value`. */
+/** Connects `<und-time-input>` to Angular forms through `value`. */
 @Directive({
-  selector: 'und-tokenizer[ngModel], und-tokenizer[formControl], und-tokenizer[formControlName]',
+  selector: 'und-time-input[ngModel], und-time-input[formControl], und-time-input[formControlName]',
   host: {
     '(input)': 'onUserChange($event)',
     '(compositionend)': 'onUserChange($event)',
     '(focusout)': 'onTouched()',
   },
   providers: [
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UndTokenizerValueAccessor), multi: true },
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UndTimeInputValueAccessor), multi: true },
   ],
 })
-export class UndTokenizerValueAccessor implements ControlValueAccessor {
-  readonly #el: UndTokenizerElement = inject<ElementRef<UndTokenizerElement>>(ElementRef).nativeElement;
-  #onChange: (value: UndTokenizerElement['value']) => void = () => {};
+export class UndTimeInputValueAccessor implements ControlValueAccessor {
+  readonly #el: UndTimeInputElement = inject<ElementRef<UndTimeInputElement>>(ElementRef).nativeElement;
+  #onChange: (value: UndTimeInputElement['value']) => void = () => {};
   onTouched: () => void = () => {};
 
-  writeValue(value: UndTokenizerElement['value'] | null): void {
-    this.#el.value = value ?? [];
-  }
-
-  registerOnChange(fn: (value: UndTokenizerElement['value']) => void): void {
-    this.#onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(disabled: boolean): void {
-    this.#el.disabled = disabled;
-  }
-
-  /** @internal IME: composing input events are skipped; compositionend commits. */
-  onUserChange(event: Event): void {
-    if ((event as InputEvent).isComposing) return;
-    this.#onChange(this.#el.value);
-  }
-}
-
-/** Connects `<und-typeahead>` to Angular forms through `value`. */
-@Directive({
-  selector: 'und-typeahead[ngModel], und-typeahead[formControl], und-typeahead[formControlName]',
-  host: {
-    '(input)': 'onUserChange($event)',
-    '(compositionend)': 'onUserChange($event)',
-    '(focusout)': 'onTouched()',
-  },
-  providers: [
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UndTypeaheadValueAccessor), multi: true },
-  ],
-})
-export class UndTypeaheadValueAccessor implements ControlValueAccessor {
-  readonly #el: UndTypeaheadElement = inject<ElementRef<UndTypeaheadElement>>(ElementRef).nativeElement;
-  #onChange: (value: UndTypeaheadElement['value']) => void = () => {};
-  onTouched: () => void = () => {};
-
-  writeValue(value: UndTypeaheadElement['value'] | null): void {
+  writeValue(value: UndTimeInputElement['value'] | null): void {
     this.#el.value = value ?? '';
   }
 
-  registerOnChange(fn: (value: UndTypeaheadElement['value']) => void): void {
+  registerOnChange(fn: (value: UndTimeInputElement['value']) => void): void {
     this.#onChange = fn;
   }
 
@@ -469,7 +429,7 @@ export type UndControlErrorMessages =
  * `[error]="name.invalid && name.touched ? 'Enter your name' : ''"`.
  */
 @Directive({
-  selector: 'und-checkbox[undControlError], und-combobox[undControlError], und-multi-select[undControlError], und-radio-group[undControlError], und-select[undControlError], und-slider[undControlError], und-switch[undControlError], und-text-field[undControlError], und-textarea[undControlError], und-tokenizer[undControlError], und-typeahead[undControlError]',
+  selector: 'und-checkbox[undControlError], und-combobox[undControlError], und-date-input[undControlError], und-radio-group[undControlError], und-select[undControlError], und-slider[undControlError], und-switch[undControlError], und-text-field[undControlError], und-textarea[undControlError], und-time-input[undControlError]',
 })
 export class UndControlError implements DoCheck {
   /** The message(s) to show; keys without a message fall back to "Invalid value". */
@@ -517,4 +477,4 @@ export class UndControlError implements DoCheck {
 }
 
 /** Every value accessor and `UndControlError`, for a standalone component's `imports`. */
-export const UND_UI_FORMS = [UndCheckboxValueAccessor, UndComboboxValueAccessor, UndMultiSelectValueAccessor, UndRadioGroupValueAccessor, UndSelectValueAccessor, UndSliderValueAccessor, UndSwitchValueAccessor, UndTextFieldValueAccessor, UndTextareaValueAccessor, UndTokenizerValueAccessor, UndTypeaheadValueAccessor, UndControlError] as const;
+export const UND_UI_FORMS = [UndCheckboxValueAccessor, UndComboboxValueAccessor, UndDateInputValueAccessor, UndRadioGroupValueAccessor, UndSelectValueAccessor, UndSliderValueAccessor, UndSwitchValueAccessor, UndTextFieldValueAccessor, UndTextareaValueAccessor, UndTimeInputValueAccessor, UndControlError] as const;

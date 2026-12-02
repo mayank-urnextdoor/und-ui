@@ -45,6 +45,7 @@ export const LIGHT_STYLES = {
   'switch.css': ['src/components/switch/switch.styles.ts', 'switchStyles'],
   'slider.css': ['src/components/slider/slider.styles.ts', 'sliderStyles'],
   'form-layout.css': ['src/components/form-layout/form-layout.styles.ts', 'formLayoutStyles'],
+  'date-field.css': ['src/components/shared/date-field.styles.ts', 'dateFieldStyles'],
 };
 
 /**

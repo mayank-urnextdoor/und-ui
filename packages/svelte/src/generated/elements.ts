@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased name resolves to
 // the augmented module, so tsc drops the import from the emitted .d.ts.
 import type { HTMLAttributes as SvelteHTMLAttributes } from 'svelte/elements';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMobileNav as UndMobileNavElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndTimeInput as UndTimeInputElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module 'svelte/elements' {
   export interface SvelteHTMLElements {
@@ -126,6 +126,36 @@ declare module 'svelte/elements' {
       commandfor?: UndButtonElement['commandFor'];
       'onund-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
     };
+    'und-calendar': Omit<SvelteHTMLAttributes<UndCalendarElement>, 'mode' | 'value' | 'start' | 'end' | 'min' | 'max' | 'months' | 'locale' | 'weekStart' | 'week-start' | 'hideOutsideDays' | 'hide-outside-days' | 'today' | 'isDateDisabled'> & {
+      /** `single` selects one date, `range` selects a start and an end. */
+      mode?: UndCalendarElement['mode'];
+      /** Selected date in single mode, `YYYY-MM-DD`. */
+      value?: UndCalendarElement['value'];
+      /** Range start in range mode, `YYYY-MM-DD`. */
+      start?: UndCalendarElement['start'];
+      /** Range end in range mode, `YYYY-MM-DD`. */
+      end?: UndCalendarElement['end'];
+      /** Earliest selectable date, `YYYY-MM-DD`. */
+      min?: UndCalendarElement['min'];
+      /** Latest selectable date, `YYYY-MM-DD`. */
+      max?: UndCalendarElement['max'];
+      /** Number of months shown side by side (1 to 3). */
+      months?: UndCalendarElement['months'];
+      /** BCP 47 tag for names and week data. Defaults to the language of the page. */
+      locale?: UndCalendarElement['locale'];
+      /** First day of the week, 0 (Sunday) to 6 (Saturday). Defaults to the locale's. */
+      weekStart?: UndCalendarElement['weekStart'];
+      /** Hides the days of neighbouring months (always hidden with more than one month). */
+      hideOutsideDays?: UndCalendarElement['hideOutsideDays'];
+      /** Overrides "today" (`YYYY-MM-DD`), for tests and server rendering. */
+      today?: UndCalendarElement['today'];
+      /** Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`. Disabled days stay reachable by keyboard and are exposed as `aria-disabled`. */
+      isDateDisabled?: UndCalendarElement['isDateDisabled'];
+      'week-start'?: UndCalendarElement['weekStart'];
+      'hide-outside-days'?: boolean;
+      'onund-change'?: (event: CustomEvent<unknown>) => void;
+      'onund-view-change'?: (event: CustomEvent<{ year: number; month: number }>) => void;
+    };
     'und-card': Omit<SvelteHTMLAttributes<UndCardElement>, 'variant' | 'headingLevel' | 'heading-level' | 'href' | 'target' | 'rel'> & {
       /** Surface style. */
       variant?: UndCardElement['variant'];
@@ -212,6 +242,142 @@ declare module 'svelte/elements' {
       'oninput'?: (event: Event) => void;
       'onund-search'?: (event: CustomEvent<unknown>) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-date-input': Omit<SvelteHTMLAttributes<UndDateInputElement>, 'value' | 'defaultValue' | 'default-value' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'weekStart' | 'week-start' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+      /** The date, `YYYY-MM-DD`, or empty. */
+      value?: UndDateInputElement['value'];
+      /** Value restored on form reset (defaults to the initial `value`). */
+      defaultValue?: UndDateInputElement['defaultValue'];
+      /** Earliest allowed date, `YYYY-MM-DD`. */
+      min?: UndDateInputElement['min'];
+      /** Latest allowed date, `YYYY-MM-DD`. */
+      max?: UndDateInputElement['max'];
+      /** BCP 47 tag for the text format and the calendar. Defaults to the page language. */
+      locale?: UndDateInputElement['locale'];
+      /** `locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`. */
+      format?: UndDateInputElement['format'];
+      /** Size of the field. */
+      size?: UndDateInputElement['size'];
+      /** Makes the value read-only (the calendar button is disabled). */
+      readOnly?: UndDateInputElement['readOnly'];
+      /** Placeholder. Defaults to the format pattern, such as `dd/mm/yyyy`. */
+      placeholder?: UndDateInputElement['placeholder'];
+      /** Autofill hint, for example `bday`. Off by default. */
+      autocomplete?: UndDateInputElement['autocomplete'];
+      /** First day of the week in the calendar, 0 (Sunday) to 6. */
+      weekStart?: UndDateInputElement['weekStart'];
+      /** Months shown side by side in the calendar (1 to 3). */
+      months?: UndDateInputElement['months'];
+      /** Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`. */
+      isDateDisabled?: UndDateInputElement['isDateDisabled'];
+      /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+      label?: UndDateInputElement['label'];
+      /** Help text under the label, referenced by `aria-describedby`. */
+      description?: UndDateInputElement['description'];
+      /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+      error?: UndDateInputElement['error'];
+      /** Requires a value before the form submits (native constraint validation). */
+      required?: UndDateInputElement['required'];
+      /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+      optional?: UndDateInputElement['optional'];
+      /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+      disabled?: UndDateInputElement['disabled'];
+      /** Name submitted with the form data. */
+      name?: UndDateInputElement['name'];
+      'default-value'?: UndDateInputElement['defaultValue'];
+      readonly?: boolean;
+      'week-start'?: UndDateInputElement['weekStart'];
+      'onund-change'?: (event: CustomEvent<{ value: string }>) => void;
+      'oninput'?: (event: Event) => void;
+      'onchange'?: (event: Event) => void;
+    };
+    'und-date-range-input': Omit<SvelteHTMLAttributes<UndDateRangeInputElement>, 'start' | 'end' | 'defaultStart' | 'default-start' | 'defaultEnd' | 'default-end' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'readonly' | 'weekStart' | 'week-start' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+      /** Range start, `YYYY-MM-DD`, or empty. */
+      start?: UndDateRangeInputElement['start'];
+      /** Range end, `YYYY-MM-DD`, or empty. */
+      end?: UndDateRangeInputElement['end'];
+      /** Start restored on form reset (defaults to the initial `start`). */
+      defaultStart?: UndDateRangeInputElement['defaultStart'];
+      /** End restored on form reset (defaults to the initial `end`). */
+      defaultEnd?: UndDateRangeInputElement['defaultEnd'];
+      /** Earliest allowed date, `YYYY-MM-DD`. */
+      min?: UndDateRangeInputElement['min'];
+      /** Latest allowed date, `YYYY-MM-DD`. */
+      max?: UndDateRangeInputElement['max'];
+      /** BCP 47 tag for the text format and the calendar. Defaults to the page language. */
+      locale?: UndDateRangeInputElement['locale'];
+      /** `locale` shows and parses the locale order; `iso` shows `yyyy-mm-dd`. */
+      format?: UndDateRangeInputElement['format'];
+      /** Size of the field. */
+      size?: UndDateRangeInputElement['size'];
+      /** Makes the values read-only. */
+      readOnly?: UndDateRangeInputElement['readOnly'];
+      /** First day of the week in the calendar, 0 (Sunday) to 6. */
+      weekStart?: UndDateRangeInputElement['weekStart'];
+      /** Months shown side by side in the calendar (1 to 3). Two is the default. */
+      months?: UndDateRangeInputElement['months'];
+      /** Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`. */
+      isDateDisabled?: UndDateRangeInputElement['isDateDisabled'];
+      /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+      label?: UndDateRangeInputElement['label'];
+      /** Help text under the label, referenced by `aria-describedby`. */
+      description?: UndDateRangeInputElement['description'];
+      /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+      error?: UndDateRangeInputElement['error'];
+      /** Requires a value before the form submits (native constraint validation). */
+      required?: UndDateRangeInputElement['required'];
+      /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+      optional?: UndDateRangeInputElement['optional'];
+      /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+      disabled?: UndDateRangeInputElement['disabled'];
+      /** Name submitted with the form data. */
+      name?: UndDateRangeInputElement['name'];
+      'default-start'?: UndDateRangeInputElement['defaultStart'];
+      'default-end'?: UndDateRangeInputElement['defaultEnd'];
+      readonly?: boolean;
+      'week-start'?: UndDateRangeInputElement['weekStart'];
+      'onund-change'?: (event: CustomEvent<{ start: string; end: string }>) => void;
+      'oninput'?: (event: Event) => void;
+      'onchange'?: (event: Event) => void;
+    };
+    'und-date-time-input': Omit<SvelteHTMLAttributes<UndDateTimeInputElement>, 'value' | 'defaultValue' | 'default-value' | 'label' | 'description' | 'error' | 'required' | 'disabled' | 'readOnly' | 'readonly' | 'name' | 'min' | 'max' | 'locale' | 'hourCycle' | 'hour-cycle' | 'size' | 'weekStart' | 'week-start' | 'isDateDisabled'> & {
+      /** The local date and time, `YYYY-MM-DDTHH:MM`, or empty. */
+      value?: UndDateTimeInputElement['value'];
+      /** Value restored on form reset (defaults to the initial `value`). */
+      defaultValue?: UndDateTimeInputElement['defaultValue'];
+      /** Visible label of the group. */
+      label?: UndDateTimeInputElement['label'];
+      /** Help text, referenced by `aria-describedby`. */
+      description?: UndDateTimeInputElement['description'];
+      /** Error message shown under the group, after a visually hidden "Error:". */
+      error?: UndDateTimeInputElement['error'];
+      /** Requires both parts. */
+      required?: UndDateTimeInputElement['required'];
+      /** Disables both parts. */
+      disabled?: UndDateTimeInputElement['disabled'];
+      /** Makes both parts read-only. */
+      readOnly?: UndDateTimeInputElement['readOnly'];
+      /** Name submitted with the form data (`YYYY-MM-DDTHH:MM`). */
+      name?: UndDateTimeInputElement['name'];
+      /** Earliest allowed date-time, `YYYY-MM-DDTHH:MM`. */
+      min?: UndDateTimeInputElement['min'];
+      /** Latest allowed date-time, `YYYY-MM-DDTHH:MM`. */
+      max?: UndDateTimeInputElement['max'];
+      /** BCP 47 tag for both parts. Defaults to the page language. */
+      locale?: UndDateTimeInputElement['locale'];
+      /** `auto`, `12` or `24` for the time part. */
+      hourCycle?: UndDateTimeInputElement['hourCycle'];
+      /** Size of both parts. */
+      size?: UndDateTimeInputElement['size'];
+      /** First day of the week in the calendar. */
+      weekStart?: UndDateTimeInputElement['weekStart'];
+      /** Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`. */
+      isDateDisabled?: UndDateTimeInputElement['isDateDisabled'];
+      'default-value'?: UndDateTimeInputElement['defaultValue'];
+      readonly?: boolean;
+      'hour-cycle'?: UndDateTimeInputElement['hourCycle'];
+      'week-start'?: UndDateTimeInputElement['weekStart'];
+      'onund-change'?: (event: CustomEvent<{ value: string }>) => void;
     };
     'und-dialog': Omit<SvelteHTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
       /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
@@ -386,50 +552,6 @@ declare module 'svelte/elements' {
     };
     'und-menu-separator': Omit<SvelteHTMLAttributes<UndMenuSeparatorElement>, never> & {
     };
-    'und-mobile-nav': Omit<SvelteHTMLAttributes<UndMobileNavElement>, 'open' | 'label' | 'toggleLabel' | 'toggle-label' | 'closeLabel' | 'close-label' | 'placement'> & {
-      /** Whether the panel is open. */
-      open?: UndMobileNavElement['open'];
-      /** The panel title. */
-      label?: UndMobileNavElement['label'];
-      /** Accessible name of the toggle button (localise it). */
-      toggleLabel?: UndMobileNavElement['toggleLabel'];
-      /** Accessible name of the panel's close button. */
-      closeLabel?: UndMobileNavElement['closeLabel'];
-      /** The edge the panel slides from; follows the text direction. */
-      placement?: UndMobileNavElement['placement'];
-      'toggle-label'?: UndMobileNavElement['toggleLabel'];
-      'close-label'?: UndMobileNavElement['closeLabel'];
-      'onund-open-change'?: (event: CustomEvent<unknown>) => void;
-    };
-    'und-outline': Omit<SvelteHTMLAttributes<UndOutlineElement>, 'label' | 'heading' | 'target' | 'minLevel' | 'min-level' | 'maxLevel' | 'max-level' | 'current' | 'items' | 'targetElement'> & {
-      /** Accessible name of the navigation landmark (localise it). */
-      label?: UndOutlineElement['label'];
-      /** Visible title above the list. Empty hides it (the landmark keeps `label`). */
-      heading?: UndOutlineElement['heading'];
-      /** CSS selector of the container whose headings are listed, resolved in the tree that holds this element. Ignored when `items` or `targetElement` is set. */
-      target?: UndOutlineElement['target'];
-      /** Shallowest heading level to list (default 2, so `h1` page titles are skipped). */
-      minLevel?: UndOutlineElement['minLevel'];
-      /** Deepest heading level to list. */
-      maxLevel?: UndOutlineElement['maxLevel'];
-      /** `id` of the current section. Updated while reading; set it to override. */
-      current?: UndOutlineElement['current'];
-      /** Entries to show instead of scanning headings. Property only. */
-      items?: UndOutlineElement['items'];
-      /** The container to scan, as an element. Property only; wins over `target`. */
-      targetElement?: UndOutlineElement['targetElement'];
-      'min-level'?: UndOutlineElement['minLevel'];
-      'max-level'?: UndOutlineElement['maxLevel'];
-      'onund-current-change'?: (event: CustomEvent<unknown>) => void;
-    };
-    'und-overflow-list': Omit<SvelteHTMLAttributes<UndOverflowListElement>, 'moreLabel' | 'more-label' | 'open'> & {
-      /** The word after the count on the button ("+3 more"). Localise it; the number is formatted for the page language. */
-      moreLabel?: UndOverflowListElement['moreLabel'];
-      /** Whether the panel of collapsed items is open. */
-      open?: UndOverflowListElement['open'];
-      'more-label'?: UndOverflowListElement['moreLabel'];
-      'onund-overflow-change'?: (event: CustomEvent<unknown>) => void;
-    };
     'und-pagination': Omit<SvelteHTMLAttributes<UndPaginationElement>, 'page' | 'total' | 'siblings' | 'boundaries' | 'hrefTemplate' | 'href-template' | 'label' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'pageLabel' | 'page-label'> & {
       /** The current page (1-based). */
       page?: UndPaginationElement['page'];
@@ -552,48 +674,6 @@ declare module 'svelte/elements' {
       'onchange'?: (event: Event) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-side-nav': Omit<SvelteHTMLAttributes<UndSideNavElement>, 'label' | 'collapsed' | 'collapsible' | 'collapseLabel' | 'collapse-label' | 'expandLabel' | 'expand-label'> & {
-      /** Accessible name of the navigation landmark (localise it). */
-      label?: UndSideNavElement['label'];
-      /** Collapsed to an icon rail. */
-      collapsed?: UndSideNavElement['collapsed'];
-      /** Shows the button that collapses and expands the nav. */
-      collapsible?: UndSideNavElement['collapsible'];
-      /** Name of the collapse button while the nav is expanded. */
-      collapseLabel?: UndSideNavElement['collapseLabel'];
-      /** Name of the collapse button while the nav is collapsed. */
-      expandLabel?: UndSideNavElement['expandLabel'];
-      'collapse-label'?: UndSideNavElement['collapseLabel'];
-      'expand-label'?: UndSideNavElement['expandLabel'];
-      'onund-collapse-change'?: (event: CustomEvent<unknown>) => void;
-    };
-    'und-side-nav-heading': Omit<SvelteHTMLAttributes<UndSideNavHeadingElement>, 'rail'> & {
-      /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
-      rail?: UndSideNavHeadingElement['rail'];
-    };
-    'und-side-nav-item': Omit<SvelteHTMLAttributes<UndSideNavItemElement>, 'href' | 'current' | 'disabled' | 'label' | 'target' | 'rail'> & {
-      /** Link target. Without it the item renders as a button. */
-      href?: UndSideNavItemElement['href'];
-      /** Marks the item as the current page (`aria-current="page"`). */
-      current?: UndSideNavItemElement['current'];
-      /** Disables the item. */
-      disabled?: UndSideNavItemElement['disabled'];
-      /** Accessible name when it differs from the text content (icon-only items). */
-      label?: UndSideNavItemElement['label'];
-      /** Where to open the link (`_blank` adds `rel="noopener noreferrer"`). */
-      target?: UndSideNavItemElement['target'];
-      /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
-      rail?: UndSideNavItemElement['rail'];
-    };
-    'und-side-nav-section': Omit<SvelteHTMLAttributes<UndSideNavSectionElement>, 'label' | 'expanded' | 'rail'> & {
-      /** The text of the section button. */
-      label?: UndSideNavSectionElement['label'];
-      /** Whether the nested items are shown. */
-      expanded?: UndSideNavSectionElement['expanded'];
-      /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
-      rail?: UndSideNavSectionElement['rail'];
-      'onund-toggle'?: (event: CustomEvent<unknown>) => void;
-    };
     'und-skeleton': Omit<SvelteHTMLAttributes<UndSkeletonElement>, 'shape' | 'lines'> & {
       /** Placeholder shape. */
       shape?: UndSkeletonElement['shape'];
@@ -684,12 +764,6 @@ declare module 'svelte/elements' {
       disabled?: UndTabElement['disabled'];
       /** Whether the tab is selected. Managed by `und-tabs`; set `value` on the parent instead. */
       selected?: UndTabElement['selected'];
-    };
-    'und-tab-menu': Omit<SvelteHTMLAttributes<UndTabMenuElement>, 'label' | 'orientation'> & {
-      /** Accessible name of the navigation landmark (localise it). */
-      label?: UndTabMenuElement['label'];
-      /** Layout of the links. */
-      orientation?: UndTabMenuElement['orientation'];
     };
     'und-tab-panel': Omit<SvelteHTMLAttributes<UndTabPanelElement>, 'value'> & {
       /** Matches the `value` of the tab that controls this panel. Defaults to the panel's position. */
@@ -824,6 +898,50 @@ declare module 'svelte/elements' {
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
+    'und-time-input': Omit<SvelteHTMLAttributes<UndTimeInputElement>, 'value' | 'defaultValue' | 'default-value' | 'min' | 'max' | 'step' | 'locale' | 'hourCycle' | 'hour-cycle' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+      /** The time, `HH:MM` (24-hour), or empty. */
+      value?: UndTimeInputElement['value'];
+      /** Value restored on form reset (defaults to the initial `value`). */
+      defaultValue?: UndTimeInputElement['defaultValue'];
+      /** Earliest allowed time, `HH:MM`. */
+      min?: UndTimeInputElement['min'];
+      /** Latest allowed time, `HH:MM`. */
+      max?: UndTimeInputElement['max'];
+      /** Minutes added or removed by the Up and Down Arrow keys. */
+      step?: UndTimeInputElement['step'];
+      /** BCP 47 tag for the format. Defaults to the page language. */
+      locale?: UndTimeInputElement['locale'];
+      /** `auto` follows the locale (`en-IN` is 12-hour, `de` is 24-hour); `12` and `24` force it. */
+      hourCycle?: UndTimeInputElement['hourCycle'];
+      /** Size of the field. */
+      size?: UndTimeInputElement['size'];
+      /** Makes the value read-only. */
+      readOnly?: UndTimeInputElement['readOnly'];
+      /** Placeholder. Defaults to the format pattern, such as `hh:mm am`. */
+      placeholder?: UndTimeInputElement['placeholder'];
+      /** Autofill hint. Off by default. */
+      autocomplete?: UndTimeInputElement['autocomplete'];
+      /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+      label?: UndTimeInputElement['label'];
+      /** Help text under the label, referenced by `aria-describedby`. */
+      description?: UndTimeInputElement['description'];
+      /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+      error?: UndTimeInputElement['error'];
+      /** Requires a value before the form submits (native constraint validation). */
+      required?: UndTimeInputElement['required'];
+      /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+      optional?: UndTimeInputElement['optional'];
+      /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+      disabled?: UndTimeInputElement['disabled'];
+      /** Name submitted with the form data. */
+      name?: UndTimeInputElement['name'];
+      'default-value'?: UndTimeInputElement['defaultValue'];
+      'hour-cycle'?: UndTimeInputElement['hourCycle'];
+      readonly?: boolean;
+      'onund-change'?: (event: CustomEvent<{ value: string }>) => void;
+      'oninput'?: (event: Event) => void;
+      'onchange'?: (event: Event) => void;
+    };
     'und-toast': Omit<SvelteHTMLAttributes<UndToastElement>, 'label' | 'tone' | 'duration' | 'priority' | 'dismissible' | 'closeLabel' | 'close-label'> & {
       /** The title. */
       label?: UndToastElement['label'];
@@ -868,51 +986,6 @@ declare module 'svelte/elements' {
       'close-delay'?: UndTooltipElement['closeDelay'];
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
     };
-    'und-top-nav': Omit<SvelteHTMLAttributes<UndTopNavElement>, 'label'> & {
-      /** Accessible name of the navigation landmark (localise it). */
-      label?: UndTopNavElement['label'];
-    };
-    'und-top-nav-item': Omit<SvelteHTMLAttributes<UndTopNavItemElement>, 'href' | 'current'> & {
-      /** Link target. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`); anything else renders without `href`. */
-      href?: UndTopNavItemElement['href'];
-      /** Marks this item as the current page. */
-      current?: UndTopNavItemElement['current'];
-    };
-    'und-top-nav-menu': Omit<SvelteHTMLAttributes<UndTopNavMenuElement>, 'open' | 'label' | 'variant'> & {
-      /** Whether the panel is open. */
-      open?: UndTopNavMenuElement['open'];
-      /** The button label. Use the `label` slot for rich content. */
-      label?: UndTopNavMenuElement['label'];
-      /** `dropdown` is a small panel under the button; `mega` spans the bar with columns and an optional featured card. */
-      variant?: UndTopNavMenuElement['variant'];
-      'onund-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
-    };
-    'und-tree-item': Omit<SvelteHTMLAttributes<UndTreeItemElement>, 'value' | 'expanded' | 'selected' | 'disabled' | 'lazy' | 'loading'> & {
-      /** Identifies the item in `und-select` events. Defaults to its label text. */
-      value?: UndTreeItemElement['value'];
-      /** Whether the branch is open. */
-      expanded?: UndTreeItemElement['expanded'];
-      /** Whether the item is selected (see `selection` on the tree). */
-      selected?: UndTreeItemElement['selected'];
-      /** Disables the item: it is skipped by the arrow keys and cannot be selected. */
-      disabled?: UndTreeItemElement['disabled'];
-      /** The item has children that are not in the DOM yet. Opening it fires `und-load-children`. */
-      lazy?: UndTreeItemElement['lazy'];
-      /** Children are loading: shows a spinner and sets `aria-busy`. Set by the element when it asks for children; clear it when they arrive or fail. */
-      loading?: UndTreeItemElement['loading'];
-      'onund-expand-change'?: (event: CustomEvent<unknown>) => void;
-      'onund-load-children'?: (event: CustomEvent<{ value: string }>) => void;
-      'onund-activate'?: (event: CustomEvent<{ value: string }>) => void;
-    };
-    'und-tree-list': Omit<SvelteHTMLAttributes<UndTreeListElement>, 'label' | 'selection' | 'value'> & {
-      /** Accessible name of the tree (localise it). */
-      label?: UndTreeListElement['label'];
-      /** `single` keeps one selected item, `multiple` allows many, `none` turns selection off (items are only expanded and activated). */
-      selection?: UndTreeListElement['selection'];
-      /** The values of the selected items. Setting it selects the items with those values. */
-      value?: UndTreeListElement['value'];
-      'onund-select'?: (event: CustomEvent<unknown>) => void;
-    };
     'und-visually-hidden': Omit<SvelteHTMLAttributes<UndVisuallyHiddenElement>, 'focusable'> & {
       /** Show the content while something inside it has focus (skip links). */
       focusable?: UndVisuallyHiddenElement['focusable'];
@@ -921,4 +994,4 @@ declare module 'svelte/elements' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-mobile-nav', 'und-outline', 'und-overflow-list', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-tree-item', 'und-tree-list', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-calendar', 'und-card', 'und-checkbox', 'und-combobox', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-time-input', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
