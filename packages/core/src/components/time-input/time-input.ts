@@ -19,6 +19,7 @@ import {
   type TimeTextFormat,
 } from '../shared/date-utils.js';
 
+export type { HourCycle };
 export type TimeInputSize = 'sm' | 'md' | 'lg';
 
 /**

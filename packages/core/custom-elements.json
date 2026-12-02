@@ -23534,6 +23534,14 @@
       "exports": [
         {
           "kind": "js",
+          "name": "HourCycle",
+          "declaration": {
+            "name": "HourCycle",
+            "module": "src/components/time-input/time-input.ts"
+          }
+        },
+        {
+          "kind": "js",
           "name": "UndTimeInput",
           "declaration": {
             "name": "UndTimeInput",
