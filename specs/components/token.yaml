@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: token
+name: Token
+tag: und-token
+specVersion: 0.1.0
+summary: A compact tag or chip with an optional remove button.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [base, label, removeButton]
+
+props:
+  value:
+    type: string
+    attribute: value
+    description: Identifies the token in und-remove; defaults to its text.
+  removable:
+    type: boolean
+    default: false
+    attribute: removable
+    description: Shows the remove button.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the remove button.
+  removeLabel:
+    type: string
+    default: 'Remove {label}'
+    attribute: remove-label
+    description: Accessible name of the remove button; {label} is replaced by the token text.
+
+events:
+  - name: und-remove
+    description: The remove button was activated. The token stays in the DOM until the owner removes it.
+    detail: '{ value: string }'
+
+slots:
+  default: The token text.
+
+states: [enabled, hovered, focused, disabled]
+
+tokens:
+  token.background: bg.muted
+  token.foreground: fg.default
+  token.border: border.default
+  token.radius: shape.chip
+  removeButton.hover.background: bg.muted-hover
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: none on the token (text); the remove control is a native button
+  name: The remove button is named "Remove {label}" from the token text (localisable through removeLabel).
+  keyboard:
+    - key: Tab
+      action: Moves to the remove button (a normal tab stop).
+    - key: Enter / Space
+      action: Activates the remove button.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - A static token is plain text; it has no role and is not focusable.
+    - The remove button is a real button, so it works with voice control and switch access without custom key handling.
+    - Removal is up to the owner; und-tokenizer removes the value and returns focus to its input.
+
+platforms:
+  web:
+    element: und-token
+    cssClass: .und-token
+    notes: The CSS-only twin styles a static token and a remove button; removing needs your own script.
+  flutter:
+    mapping: InputChip / Chip with a delete icon and a Semantics label "Remove {label}".
+  swiftui:
+    mapping: A capsule label with an optional Button for removal.
+  compose:
+    mapping: InputChip with a trailing icon button.
+  react-native:
+    mapping: Pressable pill with accessibilityLabel "Remove {label}" on the remove control.
