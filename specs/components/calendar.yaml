@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: calendar
+name: Calendar
+tag: und-calendar
+specVersion: 0.1.0
+summary: A month grid for choosing a date or a date range.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/
+anatomy: [previousButton, heading, nextButton, grid, weekdayHeader, day]
+
+props:
+  mode:
+    type: enum
+    values: [single, range]
+    default: single
+    attribute: mode
+    description: single selects one date; range selects a start and an end.
+  value:
+    type: string
+    default: ""
+    attribute: value
+    description: Selected date in single mode, YYYY-MM-DD.
+  start:
+    type: string
+    default: ""
+    attribute: start
+    description: Range start in range mode, YYYY-MM-DD.
+  end:
+    type: string
+    default: ""
+    attribute: end
+    description: Range end in range mode, YYYY-MM-DD.
+  min:
+    type: string
+    attribute: min
+    description: Earliest allowed date, YYYY-MM-DD.
+  max:
+    type: string
+    attribute: max
+    description: Latest allowed date, YYYY-MM-DD.
+  months:
+    type: number
+    default: 1
+    attribute: months
+    description: Number of months shown side by side (1 to 3).
+  locale:
+    type: string
+    attribute: locale
+    description: BCP 47 tag for names and week data; defaults to the page language.
+  weekStart:
+    type: number
+    attribute: week-start
+    description: First day of the week, 0 (Sunday) to 6; defaults to the locale.
+  hideOutsideDays:
+    type: boolean
+    default: False
+    attribute: hide-outside-days
+    description: Hides days of neighbouring months.
+  today:
+    type: string
+    attribute: today
+    description: Overrides today (YYYY-MM-DD) for tests and server rendering.
+  isDateDisabled:
+    type: string
+    attribute: null
+    description: Callback returning true for a date that cannot be chosen (property only).
+    platforms: [web]
+
+events:
+  - name: und-change
+    description: A date was chosen. In range mode it fires after each of the two clicks.
+    detail: '{ value: string; start: string; end: string; complete: boolean }'
+  - name: und-view-change
+    description: The first visible month changed.
+    detail: '{ year: number; month: number }'
+
+slots: {}
+
+states: [default, hovered, focused, selected, today, outside, disabled, inRange]
+
+tokens:
+  day.size: control.height.md
+  day.selected.background: accent.solid
+  day.selected.foreground: fg.on-accent
+  day.range.background: accent.bg
+  day.today.border: border.strong
+  focusRing.color: focus.ring
+
+a11y:
+  role: grid (a table with role=grid), day buttons in gridcells.
+  name: Each month grid is named by its month and year heading (aria-labelledby).
+  keyboard:
+    - key: ArrowLeft / ArrowRight
+      action: Previous or next day (mirrored in right-to-left).
+    - key: ArrowUp / ArrowDown
+      action: Previous or next week.
+    - key: Home / End
+      action: First or last day of the week.
+    - key: PageUp / PageDown
+      action: Previous or next month, keeping the day where it exists.
+    - key: Shift+PageUp / Shift+PageDown
+      action: Previous or next year.
+    - key: Enter / Space
+      action: Selects the focused day.
+    - key: Tab
+      action: One tab stop in the grid (the focused day), plus the month buttons.
+  minTarget:
+    web: 40px day buttons, 44px on coarse pointers
+    ios: 44pt
+    android: 48dp
+  notes:
+    - Roving focus; only the focused day is in the tab order.
+    - aria-selected on gridcells, aria-current="date" on today, aria-disabled on unavailable days (they stay focusable).
+    - The month heading is a polite live region, so changing month is announced.
+    - Day and month names and the first weekday come from Intl; Hindi names render in Devanagari.
+    - No time zone is applied; dates are plain YYYY-MM-DD.
+
+platforms:
+  web:
+    element: und-calendar
+    notes: 'Shadow DOM grid. No CSS-only twin: the grid needs the element; use a native input type=date without JS.'
+  flutter:
+    mapping: 'Custom grid with Semantics and a calendar date picker mapping.'
+  swiftui:
+    mapping: 'DatePicker with the graphical style.'
+  compose:
+    mapping: 'DatePicker and DateRangePicker (Material 3).'
+  react-native:
+    mapping: 'Custom grid with accessibilityRole=grid.'
