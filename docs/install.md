@@ -114,7 +114,7 @@ request (`.github/workflows/pack-check.yml`).
 
 ## From a CDN
 
-`<script type="module">` from jsDelivr. The autoloader (about 1 kB) loads only the elements the
+`<script type="module">` from jsDelivr. The autoloader (under 2 kB gzip) loads only the elements the
 page uses, as they appear:
 
 ```html
@@ -128,7 +128,7 @@ page uses, as they appear:
 <und-button variant="solid" tone="primary">Save</und-button>
 ```
 
-Or every element in one file (about 50 kB):
+Or all 118 elements in one file (under 138 kB gzip, the CI budget):
 
 ```html
 <script
