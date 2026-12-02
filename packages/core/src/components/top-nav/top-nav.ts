@@ -8,19 +8,20 @@ import { topNavItemStyles, topNavMenuStyles, topNavStyles } from './top-nav.styl
 
 export type TopNavMenuVariant = 'dropdown' | 'mega';
 
-const chevron = (): TemplateResult => html`<svg
-  class="chevron"
-  viewBox="0 0 16 16"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  focusable="false"
-  aria-hidden="true"
->
-  <path d="m3.5 6 4.5 4.5L12.5 6" />
-</svg>`;
+const chevron = (): TemplateResult =>
+  html`<svg
+    class="chevron"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+    aria-hidden="true"
+  >
+    <path d="m3.5 6 4.5 4.5L12.5 6" />
+  </svg>`;
 
 /**
  * A site header navigation bar: a navigation landmark named by `label`
@@ -71,7 +72,9 @@ export class UndTopNav extends UndElement {
 
   protected override render(): TemplateResult {
     return html`<nav part="nav" aria-label=${this.label}>
-      <ul part="list" class="list"><slot></slot></ul>
+      <ul part="list" class="list">
+        <slot></slot>
+      </ul>
     </nav>`;
   }
 }

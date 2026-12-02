@@ -35,7 +35,13 @@ describe('SSR (@lit-labs/ssr)', () => {
     const { html } = await import('lit');
     await import('../../src/mobile-nav.js');
 
-    const output = await collectResult(render(html`<und-mobile-nav toggle-label="Open menu"><nav aria-label="Site"><a href="/">Home</a></nav></und-mobile-nav>`));
+    const output = await collectResult(
+      render(
+        html`<und-mobile-nav toggle-label="Open menu"
+          ><nav aria-label="Site"><a href="/">Home</a></nav></und-mobile-nav
+        >`,
+      ),
+    );
 
     expect(output).toContain('shadowrootmode="open"');
     expect(output).toMatch(/aria-expanded="false"/);

@@ -20,7 +20,8 @@ afterEach(cleanupFixtures);
 
 const toggle = (el: UndMobileNav): HTMLButtonElement =>
   el.shadowRoot!.querySelector<HTMLButtonElement>('.toggle')!;
-const drawer = (el: UndMobileNav): UndDrawer => el.shadowRoot!.querySelector<UndDrawer>('und-drawer')!;
+const drawer = (el: UndMobileNav): UndDrawer =>
+  el.shadowRoot!.querySelector<UndDrawer>('und-drawer')!;
 
 async function mount(dir = 'ltr'): Promise<UndMobileNav> {
   const wrapper = await fixture<HTMLDivElement>(
@@ -56,11 +57,7 @@ describe('und-mobile-nav', () => {
     expect(toggle(el).getAttribute('aria-expanded')).toBe('true');
     const native = drawer(el).shadowRoot!.querySelector('dialog')!;
     await vi.waitFor(() => expect(native.open).toBe(true));
-    await vi.waitFor(() =>
-      expect(drawer(el).contains(deepActiveElement()) || native.contains(deepActiveElement())).toBe(
-        true,
-      ),
-    );
+    await vi.waitFor(() => expect(deepActiveElement()).toBe(el.querySelector('#home')));
     expect(drawer(el).getAttribute('placement')).toBe('start');
   });
 
@@ -134,9 +131,7 @@ describe('und-mobile-nav', () => {
     await expectNoAxeViolations(el.parentElement!);
     el.open = true;
     await el.updateComplete;
-    await vi.waitFor(() =>
-      expect(drawer(el).shadowRoot!.querySelector('dialog')!.open).toBe(true),
-    );
+    await vi.waitFor(() => expect(drawer(el).shadowRoot!.querySelector('dialog')!.open).toBe(true));
     await expectNoAxeViolations(el.parentElement!);
   });
 

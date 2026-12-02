@@ -35,7 +35,13 @@ describe('SSR (@lit-labs/ssr)', () => {
     const { html } = await import('lit');
     await import('../../src/overflow-list.js');
 
-    const output = await collectResult(render(html`<und-overflow-list more-label="more"><span>One</span><span>Two</span></und-overflow-list>`));
+    const output = await collectResult(
+      render(
+        html`<und-overflow-list more-label="more"
+          ><span>One</span><span>Two</span></und-overflow-list
+        >`,
+      ),
+    );
 
     expect(output).toContain('shadowrootmode="open"');
     expect(output).toContain('One');

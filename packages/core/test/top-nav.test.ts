@@ -74,17 +74,12 @@ describe('und-top-nav', () => {
 
   it('marks the current page and sanitises hrefs', async () => {
     const el = await mount();
-    const [home, , , bad] = [...el.querySelectorAll<UndTopNavItem>('und-top-nav-item')] as [
-      UndTopNavItem,
-      UndTopNavMenu,
-      UndTopNavMenu,
-      UndTopNavItem,
-    ];
-    const link = home.shadowRoot!.querySelector('a')!;
+    const [home, bad] = [...el.querySelectorAll<UndTopNavItem>(':scope > und-top-nav-item')];
+    const link = home!.shadowRoot!.querySelector('a')!;
     expect(link.getAttribute('aria-current')).toBe('page');
     expect(link.getAttribute('href')).toBe('/');
-    expect(bad.shadowRoot!.querySelector('a')!.hasAttribute('href')).toBe(false);
-    expect(bad.shadowRoot!.querySelector('a')!.hasAttribute('aria-current')).toBe(false);
+    expect(bad!.shadowRoot!.querySelector('a')!.hasAttribute('href')).toBe(false);
+    expect(bad!.shadowRoot!.querySelector('a')!.hasAttribute('aria-current')).toBe(false);
   });
 
   it('uses a disclosure button, not role=menu', async () => {

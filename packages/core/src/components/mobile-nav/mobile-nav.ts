@@ -129,8 +129,7 @@ export class UndMobileNav extends UndElement {
   #onClick = (event: MouseEvent): void => {
     if (!this.open) return;
     const link = event.composedPath().find((n) => n instanceof HTMLAnchorElement) as
-      | HTMLAnchorElement
-      | undefined;
+      HTMLAnchorElement | undefined;
     if (!link || !link.hasAttribute('href') || !this.contains(link)) return;
     if (link.target && link.target !== '_self') return;
     this.#request(false, 'navigation');

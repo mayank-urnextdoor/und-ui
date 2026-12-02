@@ -172,7 +172,7 @@
     background: var(--und-bg-subtle, #f3f4f7);
   }
 
-  @media (min-width: 48em) {
+  @media (width >= 48em) {
     .und-top-nav__panel--mega:has(.und-top-nav__featured) {
       grid-template-columns: minmax(0, 1fr) var(--und-top-nav-featured-width, 16rem);
     }

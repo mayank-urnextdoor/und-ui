@@ -16,16 +16,14 @@ afterEach(cleanupFixtures);
 const names = ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon', 'Zeta'];
 
 async function mount(width: number, dir = 'ltr', labels = names): Promise<UndOverflowList> {
-  const wrapper = await fixture<HTMLDivElement>(
-    html`<div dir=${dir} id="box"></div>`,
-  );
+  const wrapper = await fixture<HTMLDivElement>(html`<div dir=${dir} id="box"></div>`);
   wrapper.style.inlineSize = `${width}px`;
   const el = document.createElement('und-overflow-list') as UndOverflowList;
   for (const label of labels) {
     const a = document.createElement('a');
     a.href = `#${label}`;
     a.textContent = label;
-    a.style.paddingInline = '8px';
+    a.style.cssText = 'padding-inline:8px;display:inline-block;min-block-size:24px';
     el.append(a);
   }
   wrapper.append(el);
@@ -42,7 +40,9 @@ const trigger = (el: UndOverflowList): HTMLButtonElement =>
 describe('und-overflow-list', () => {
   it('shows everything when it fits and hides the button', async () => {
     const el = await mount(1200);
-    await vi.waitFor(() => expect(el.shadowRoot!.querySelector<HTMLElement>('.more')!.hidden).toBe(true));
+    await vi.waitFor(() =>
+      expect(el.shadowRoot!.querySelector<HTMLElement>('.more')!.hidden).toBe(true),
+    );
     expect(collapsed(el)).toEqual([]);
     expect(el.count).toBe(0);
   });
@@ -131,16 +131,14 @@ describe('und-overflow-list', () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div lang="hi" style="inline-size:200px">
         <und-overflow-list more-label="और">
-          ${names.map((n) => html`<a href="#x" style="padding-inline:8px">${n}</a>`)}
+          ${names.map((n) => html`<a href="#x" style="padding-inline:8px;display:inline-block;min-block-size:24px">${n}</a>`)}
         </und-overflow-list>
       </div>`,
     );
     const el = wrapper.querySelector<UndOverflowList>('und-overflow-list')!;
     await vi.waitFor(() => expect(el.count).toBeGreaterThan(0));
     expect(trigger(el).textContent).toContain('और');
-    expect(trigger(el).textContent).toContain(
-      new Intl.NumberFormat('hi').format(el.count),
-    );
+    expect(trigger(el).textContent).toContain(new Intl.NumberFormat('hi').format(el.count));
   });
 
   it('collapses the inline-end items in RTL and anchors the panel to the end', async () => {

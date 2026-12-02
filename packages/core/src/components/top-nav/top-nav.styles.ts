@@ -29,58 +29,58 @@ export const topNavStyles = css`
 `;
 
 /** Shared look of a top-level link or disclosure button. */
-const control = `
-      box-sizing: border-box;
-      display: inline-flex;
-      gap: 0.4em;
-      align-items: center;
-      min-block-size: var(--und-top-nav-item-height, 2.5rem);
-      min-inline-size: var(--und-target-min, 24px);
-      padding-block: 0;
-      padding-inline: var(--und-top-nav-item-padding-inline, 0.75rem);
-      border: 0;
-      border-block-end: var(--und-top-nav-indicator-width, 2px) solid var(--_indicator);
-      border-radius: 0;
-      background: transparent;
-      color: var(--und-fg-muted, #4a5059);
-      font: inherit;
-      font-weight: var(--und-top-nav-font-weight, 600);
-      line-height: 1.5;
-      text-decoration: none;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
+const control = css`
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+  min-block-size: var(--und-top-nav-item-height, 2.5rem);
+  min-inline-size: var(--und-target-min, 24px);
+  padding-block: 0;
+  padding-inline: var(--und-top-nav-item-padding-inline, 0.75rem);
+  border: 0;
+  border-block-end: var(--und-top-nav-indicator-width, 2px) solid var(--_indicator);
+  border-radius: 0;
+  background: transparent;
+  color: var(--und-fg-muted, #4a5059);
+  font: inherit;
+  font-weight: var(--und-top-nav-font-weight, 600);
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 `;
 
-const controlStates = `
-    .control:hover {
-      color: var(--und-fg-default, #1a1d21);
+const controlStates = css`
+  .control:hover {
+    color: var(--und-fg-default, #1a1d21);
+  }
+
+  .control:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+  }
+
+  @media (pointer: coarse) {
+    .control {
+      min-block-size: var(--und-target-min-coarse, 44px);
+      min-inline-size: var(--und-target-min-coarse, 44px);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .control {
+      color: LinkText;
+    }
+
+    .control[aria-current] {
+      border-block-end-color: Highlight;
     }
 
     .control:focus-visible {
-      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-      outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+      outline-color: Highlight;
     }
-
-    @media (pointer: coarse) {
-      .control {
-        min-block-size: var(--und-target-min-coarse, 44px);
-        min-inline-size: var(--und-target-min-coarse, 44px);
-      }
-    }
-
-    @media (forced-colors: active) {
-      .control {
-        color: LinkText;
-      }
-
-      .control[aria-current] {
-        border-block-end-color: Highlight;
-      }
-
-      .control:focus-visible {
-        outline-color: Highlight;
-      }
-    }
+  }
 `;
 
 export const topNavItemStyles = css`
@@ -99,7 +99,9 @@ export const topNavItemStyles = css`
       --_indicator: var(--und-top-nav-indicator-color, var(--und-accent-solid, #504bf2));
     }
 
-    .control {${control}}
+    .control {
+      ${control}
+    }
 
     .control[aria-current] {
       color: var(--und-fg-default, #1a1d21);
@@ -131,7 +133,9 @@ export const topNavMenuStyles = css`
       --_indicator: var(--und-top-nav-indicator-color, var(--und-accent-solid, #504bf2));
     }
 
-    .control {${control}}
+    .control {
+      ${control}
+    }
 
     :host([open]) .control {
       color: var(--und-fg-default, #1a1d21);
@@ -189,7 +193,10 @@ export const topNavMenuStyles = css`
 
     :host([variant='mega']) .body {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(var(--und-top-nav-mega-column-min, 12rem), 1fr));
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(var(--und-top-nav-mega-column-min, 12rem), 1fr)
+      );
       gap: var(--und-top-nav-mega-gap, 1.5rem);
     }
 
