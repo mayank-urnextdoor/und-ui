@@ -252,13 +252,17 @@ describe('und-date-input', () => {
     await calendar.updateComplete;
     calendar.shadowRoot!.querySelectorAll<HTMLButtonElement>('.nav')[1]!.click();
     await calendar.updateComplete;
-    expect(calendar.shadowRoot!.querySelector('.heading')!.textContent!.trim()).toBe('February 2027');
+    expect(calendar.shadowRoot!.querySelector('.heading')!.textContent!.trim()).toBe(
+      'February 2027',
+    );
     el.closeCalendar();
     await vi.waitFor(() => expect(popoverOf(el).matches(':popover-open')).toBe(false));
     el.openCalendar();
     await vi.waitFor(() => expect(popoverOf(el).matches(':popover-open')).toBe(true));
     await calendar.updateComplete;
-    expect(calendar.shadowRoot!.querySelector('.heading')!.textContent!.trim()).toBe('January 2027');
+    expect(calendar.shadowRoot!.querySelector('.heading')!.textContent!.trim()).toBe(
+      'January 2027',
+    );
   });
 
   it('closes when focus leaves the popover, and toggles with the button', async () => {

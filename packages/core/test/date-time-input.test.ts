@@ -136,7 +136,9 @@ describe('und-date-time-input', () => {
     );
     expect(dateOf(el).disabled).toBe(true);
     expect(timeOf(el).disabled).toBe(true);
-    expect(el.querySelector(':scope > .und-field > .und-field__error')!.textContent).toContain('Choose a slot');
+    expect(el.querySelector(':scope > .und-field > .und-field__error')!.textContent).toContain(
+      'Choose a slot',
+    );
   });
 
   it('has no axe violations in Hindi and right-to-left', async () => {
