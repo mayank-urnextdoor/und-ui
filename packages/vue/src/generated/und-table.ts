@@ -6,7 +6,7 @@ import '@und-ui/core/table.js';
 import type { UndTable as UndTableElement } from '@und-ui/core';
 import { nativeListenerProps } from './native-listeners.js';
 
-/** A styled native table with responsive overflow and sortable headers. */
+/** A styled native table with responsive overflow, sorting, selection, resizing and expandable rows. */
 export const UndTable = defineComponent({
   name: 'UndTable',
   props: {
@@ -19,6 +19,14 @@ export const UndTable = defineComponent({
     striped: { type: Boolean as PropType<UndTableElement['striped']>, default: undefined },
     /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
     stickyHeader: { type: Boolean as PropType<UndTableElement['stickyHeader']>, default: undefined },
+    /** Keeps the first column visible while the region scrolls horizontally. */
+    stickyFirstColumn: { type: Boolean as PropType<UndTableElement['stickyFirstColumn']>, default: undefined },
+    /** Adds a keyboard- and pointer-operable resize handle to each header cell (cells with `data-resize="false"` or a column span are skipped). */
+    resizable: { type: Boolean as PropType<UndTableElement['resizable']>, default: undefined },
+    /** Text of the selected-count status; `{count}` is replaced. */
+    selectionMessage: { type: String as PropType<UndTableElement['selectionMessage']>, default: undefined },
+    /** Accessible name of a resize handle; `{column}` is replaced by the header text. */
+    resizeLabel: { type: String as PropType<UndTableElement['resizeLabel']>, default: undefined },
     /** Announcement after sorting; `{column}` and `{direction}` are replaced. */
     sortMessage: { type: String as PropType<UndTableElement['sortMessage']>, default: undefined },
     /** Word used for `{direction}` when sorting ascending. */
@@ -28,6 +36,9 @@ export const UndTable = defineComponent({
   },
   emits: {
     'und-sort': (_event: CustomEvent<unknown>) => true,
+    'und-selection-change': (_event: CustomEvent<unknown>) => true,
+    'und-column-resize': (_event: CustomEvent<unknown>) => true,
+    'und-expand-change': (_event: CustomEvent<unknown>) => true,
   },
   setup(props, { slots, emit }) {
     return () => {
@@ -40,6 +51,9 @@ export const UndTable = defineComponent({
         {
           ...defined,
         onUndSort: (event: CustomEvent<unknown>) => emit('und-sort', event),
+        onUndSelectionChange: (event: CustomEvent<unknown>) => emit('und-selection-change', event),
+        onUndColumnResize: (event: CustomEvent<unknown>) => emit('und-column-resize', event),
+        onUndExpandChange: (event: CustomEvent<unknown>) => emit('und-expand-change', event),
         },
         slots.default?.(),
       );

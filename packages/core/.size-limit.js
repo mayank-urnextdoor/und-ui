@@ -346,13 +346,51 @@ const entries = [
     limit: '3 kB',
   },
   {
+    // Wave 2 data pass: selection, resize, expandable rows and the sort helper
+    // (the budget was 3 kB). Measured 5.58 kB, plus ~3%.
     name: 'und-table (excl. runtime)',
     path: 'dist/table.js',
     import: '*',
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '3 kB',
+    limit: '5.75 kB',
+  },
+  {
+    name: 'und-multi-select (excl. runtime; includes und-token and the und-select styles)',
+    path: 'dist/multi-select.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '7.65 kB',
+  },
+  {
+    name: 'und-token (excl. runtime)',
+    path: 'dist/token.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '1.65 kB',
+  },
+  {
+    name: 'und-tokenizer (excl. runtime; includes und-token)',
+    path: 'dist/tokenizer.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '7.6 kB',
+  },
+  {
+    name: 'und-typeahead (excl. runtime; includes und-combobox)',
+    path: 'dist/typeahead.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '7.5 kB',
   },
   {
     name: 'all elements incl. runtime (CDN bundle)',
@@ -365,7 +403,7 @@ const entries = [
     // Phase E/F (select, combobox, alert, accordion, tabs, breadcrumb, pagination,
     // table) at ~54.9 kB. The size pass (minified CSS templates, lazy positioner
     // glue, no field base class in select/combobox) measured 54.98 kB, plus ~2%.
-    limit: '56 kB',
+    limit: '65.2 kB',
   },
 ];
 

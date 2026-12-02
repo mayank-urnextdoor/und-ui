@@ -23,6 +23,7 @@ import { UndMenu } from './und-menu.js';
 import { UndMenuGroup } from './und-menu-group.js';
 import { UndMenuItem } from './und-menu-item.js';
 import { UndMenuSeparator } from './und-menu-separator.js';
+import { UndMultiSelect } from './und-multi-select.js';
 import { UndPagination } from './und-pagination.js';
 import { UndPopover } from './und-popover.js';
 import { UndProgress } from './und-progress.js';
@@ -41,7 +42,10 @@ import { UndTextField } from './und-text-field.js';
 import { UndTextarea } from './und-textarea.js';
 import { UndToast } from './und-toast.js';
 import { UndToaster } from './und-toaster.js';
+import { UndToken } from './und-token.js';
+import { UndTokenizer } from './und-tokenizer.js';
 import { UndTooltip } from './und-tooltip.js';
+import { UndTypeahead } from './und-typeahead.js';
 import { UndVisuallyHidden } from './und-visually-hidden.js';
 
 export { UndAccordion } from './und-accordion.js';
@@ -65,6 +69,7 @@ export { UndMenu } from './und-menu.js';
 export { UndMenuGroup } from './und-menu-group.js';
 export { UndMenuItem } from './und-menu-item.js';
 export { UndMenuSeparator } from './und-menu-separator.js';
+export { UndMultiSelect } from './und-multi-select.js';
 export { UndPagination } from './und-pagination.js';
 export { UndPopover } from './und-popover.js';
 export { UndProgress } from './und-progress.js';
@@ -83,11 +88,14 @@ export { UndTextField } from './und-text-field.js';
 export { UndTextarea } from './und-textarea.js';
 export { UndToast } from './und-toast.js';
 export { UndToaster } from './und-toaster.js';
+export { UndToken } from './und-token.js';
+export { UndTokenizer } from './und-tokenizer.js';
 export { UndTooltip } from './und-tooltip.js';
+export { UndTypeahead } from './und-typeahead.js';
 export { UndVisuallyHidden } from './und-visually-hidden.js';
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-multi-select', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-token', 'und-tokenizer', 'und-tooltip', 'und-typeahead', 'und-visually-hidden'] as const;
 
 /**
  * For `compilerOptions.isCustomElement` (Vite: `vue({ template: { compilerOptions } })`)
@@ -119,6 +127,7 @@ export const UndUi: Plugin = {
     app.component('UndMenuGroup', UndMenuGroup);
     app.component('UndMenuItem', UndMenuItem);
     app.component('UndMenuSeparator', UndMenuSeparator);
+    app.component('UndMultiSelect', UndMultiSelect);
     app.component('UndPagination', UndPagination);
     app.component('UndPopover', UndPopover);
     app.component('UndProgress', UndProgress);
@@ -137,7 +146,10 @@ export const UndUi: Plugin = {
     app.component('UndTextarea', UndTextarea);
     app.component('UndToast', UndToast);
     app.component('UndToaster', UndToaster);
+    app.component('UndToken', UndToken);
+    app.component('UndTokenizer', UndTokenizer);
     app.component('UndTooltip', UndTooltip);
+    app.component('UndTypeahead', UndTypeahead);
     app.component('UndVisuallyHidden', UndVisuallyHidden);
   },
 };
@@ -165,6 +177,7 @@ declare module 'vue' {
     UndMenuGroup: typeof UndMenuGroup;
     UndMenuItem: typeof UndMenuItem;
     UndMenuSeparator: typeof UndMenuSeparator;
+    UndMultiSelect: typeof UndMultiSelect;
     UndPagination: typeof UndPagination;
     UndPopover: typeof UndPopover;
     UndProgress: typeof UndProgress;
@@ -183,7 +196,10 @@ declare module 'vue' {
     UndTextarea: typeof UndTextarea;
     UndToast: typeof UndToast;
     UndToaster: typeof UndToaster;
+    UndToken: typeof UndToken;
+    UndTokenizer: typeof UndTokenizer;
     UndTooltip: typeof UndTooltip;
+    UndTypeahead: typeof UndTypeahead;
     UndVisuallyHidden: typeof UndVisuallyHidden;
   }
 }

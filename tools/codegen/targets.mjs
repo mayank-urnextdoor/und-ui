@@ -601,11 +601,14 @@ ${models
     const selector = ['ngModel', 'formControl', 'formControlName']
       .map((attr) => `${c.tagName}[${attr}]`)
       .join(', ');
+    const valueType = String(c.props.find((p) => p.name === 'value')?.type ?? '');
     const empty = model.isBoolean
       ? 'false'
-      : model.prop === 'value' && c.props.find((p) => p.name === 'value')?.type === 'number'
+      : model.prop === 'value' && valueType === 'number'
         ? '0'
-        : "''";
+        : model.prop === 'value' && valueType.endsWith('[]')
+          ? '[]'
+          : "''";
     return `
 /** Connects \`<${c.tagName}>\` to Angular forms through \`${model.prop}\`. */
 @Directive({

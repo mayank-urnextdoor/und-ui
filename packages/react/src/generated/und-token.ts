@@ -1,0 +1,32 @@
+'use client';
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
+import '@und-ui/core/token.js';
+import type { UndToken as UndTokenElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
+
+export interface UndTokenProps
+  extends Omit<HTMLAttributes<UndTokenElement>, 'value' | 'removable' | 'disabled' | 'removeLabel' | 'onUndRemove'> {
+  /** Identifies the token in `und-remove`; defaults to its text. */
+  value?: UndTokenElement['value'];
+  /** Shows the remove button. */
+  removable?: UndTokenElement['removable'];
+  /** Disables the remove button. */
+  disabled?: UndTokenElement['disabled'];
+  /** Accessible name of the remove button; `{label}` is replaced by the token text. */
+  removeLabel?: UndTokenElement['removeLabel'];
+  /** The remove button was activated. */
+  onUndRemove?: (event: UndEvent<CustomEvent<unknown>, UndTokenElement>) => void;
+  ref?: Ref<UndTokenElement>;
+}
+
+/** A tag or chip with an optional remove button. */
+export function UndToken(props: UndTokenProps): ReactElement {
+  const { onUndRemove, ...rest } = props;
+  return createElement('und-token', {
+    ...rest,
+    'onund-remove': onUndRemove,
+  });
+}

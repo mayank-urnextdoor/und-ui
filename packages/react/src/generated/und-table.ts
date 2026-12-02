@@ -8,7 +8,7 @@ import type { UndTable as UndTableElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndTableProps
-  extends Omit<HTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'stickyHeader' | 'sortMessage' | 'ascendingLabel' | 'descendingLabel' | 'onUndSort'> {
+  extends Omit<HTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'stickyHeader' | 'stickyFirstColumn' | 'resizable' | 'selectionMessage' | 'resizeLabel' | 'sortMessage' | 'ascendingLabel' | 'descendingLabel' | 'onUndSort' | 'onUndSelectionChange' | 'onUndColumnResize' | 'onUndExpandChange'> {
   /** Accessible name of the scroll region. Defaults to the caption text. */
   label?: UndTableElement['label'];
   /** Cell spacing. */
@@ -17,6 +17,14 @@ export interface UndTableProps
   striped?: UndTableElement['striped'];
   /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
   stickyHeader?: UndTableElement['stickyHeader'];
+  /** Keeps the first column visible while the region scrolls horizontally. */
+  stickyFirstColumn?: UndTableElement['stickyFirstColumn'];
+  /** Adds a keyboard- and pointer-operable resize handle to each header cell (cells with `data-resize="false"` or a column span are skipped). */
+  resizable?: UndTableElement['resizable'];
+  /** Text of the selected-count status; `{count}` is replaced. */
+  selectionMessage?: UndTableElement['selectionMessage'];
+  /** Accessible name of a resize handle; `{column}` is replaced by the header text. */
+  resizeLabel?: UndTableElement['resizeLabel'];
   /** Announcement after sorting; `{column}` and `{direction}` are replaced. */
   sortMessage?: UndTableElement['sortMessage'];
   /** Word used for `{direction}` when sorting ascending. */
@@ -25,14 +33,23 @@ export interface UndTableProps
   descendingLabel?: UndTableElement['descendingLabel'];
   /** A sortable header was activated. Cancel it to sort the data yourself; `aria-sort` and the announcement still update. */
   onUndSort?: (event: UndEvent<CustomEvent<unknown>, UndTableElement>) => void;
+  /** The user changed the row selection. */
+  onUndSelectionChange?: (event: UndEvent<CustomEvent<unknown>, UndTableElement>) => void;
+  /** The user resized a column. */
+  onUndColumnResize?: (event: UndEvent<CustomEvent<unknown>, UndTableElement>) => void;
+  /** The user expanded or collapsed a row. */
+  onUndExpandChange?: (event: UndEvent<CustomEvent<unknown>, UndTableElement>) => void;
   ref?: Ref<UndTableElement>;
 }
 
-/** A styled native table with responsive overflow and sortable headers. */
+/** A styled native table with responsive overflow, sorting, selection, resizing and expandable rows. */
 export function UndTable(props: UndTableProps): ReactElement {
-  const { onUndSort, ...rest } = props;
+  const { onUndSort, onUndSelectionChange, onUndColumnResize, onUndExpandChange, ...rest } = props;
   return createElement('und-table', {
     ...rest,
     'onund-sort': onUndSort,
+    'onund-selection-change': onUndSelectionChange,
+    'onund-column-resize': onUndColumnResize,
+    'onund-expand-change': onUndExpandChange,
   });
 }

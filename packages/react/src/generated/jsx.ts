@@ -4,7 +4,7 @@
 // Types for the raw `<und-*>` tags in TSX. The wrappers are still preferred:
 // they map `onUndOpenChange` to `und-open-change` and support controlled props.
 import type { HTMLAttributes } from 'react';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMultiSelect as UndMultiSelectElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndTooltip as UndTooltipElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 import type { UndEvent } from './shared.js';
 import type { UndAccordionProps } from './und-accordion.js';
 import type { UndAlertProps } from './und-alert.js';
@@ -27,6 +27,7 @@ import type { UndMenuProps } from './und-menu.js';
 import type { UndMenuGroupProps } from './und-menu-group.js';
 import type { UndMenuItemProps } from './und-menu-item.js';
 import type { UndMenuSeparatorProps } from './und-menu-separator.js';
+import type { UndMultiSelectProps } from './und-multi-select.js';
 import type { UndPaginationProps } from './und-pagination.js';
 import type { UndPopoverProps } from './und-popover.js';
 import type { UndProgressProps } from './und-progress.js';
@@ -45,7 +46,10 @@ import type { UndTextFieldProps } from './und-text-field.js';
 import type { UndTextareaProps } from './und-textarea.js';
 import type { UndToastProps } from './und-toast.js';
 import type { UndToasterProps } from './und-toaster.js';
+import type { UndTokenProps } from './und-token.js';
+import type { UndTokenizerProps } from './und-tokenizer.js';
 import type { UndTooltipProps } from './und-tooltip.js';
+import type { UndTypeaheadProps } from './und-typeahead.js';
 import type { UndVisuallyHiddenProps } from './und-visually-hidden.js';
 
 /** Props of every raw `<und-*>` tag, merged into `React.JSX.IntrinsicElements`. */
@@ -106,6 +110,11 @@ export interface UndIntrinsicElements {
   'und-menu-group': UndMenuGroupProps;
   'und-menu-item': UndMenuItemProps;
   'und-menu-separator': UndMenuSeparatorProps;
+  'und-multi-select': Omit<UndMultiSelectProps, 'onInput' | 'onChange' | 'onUndOpenChange'> &
+    Pick<HTMLAttributes<UndMultiSelectElement>, 'onInput' | 'onChange'> & {
+    /** The listbox opened or closed. */
+    'onund-open-change'?: (event: UndEvent<CustomEvent<unknown>, UndMultiSelectElement>) => void;
+  };
   'und-pagination': Omit<UndPaginationProps, 'onUndPageChange'> & {
     /** Before the page changes. Cancelable: call `preventDefault()` to handle navigation yourself. */
     'onund-page-change'?: (event: UndEvent<CustomEvent<unknown>, UndPaginationElement>) => void;
@@ -135,9 +144,15 @@ export interface UndIntrinsicElements {
     Pick<HTMLAttributes<UndSwitchElement>, 'onInput' | 'onChange'>;
   'und-tab': UndTabProps;
   'und-tab-panel': UndTabPanelProps;
-  'und-table': Omit<UndTableProps, 'onUndSort'> & {
+  'und-table': Omit<UndTableProps, 'onUndSort' | 'onUndSelectionChange' | 'onUndColumnResize' | 'onUndExpandChange'> & {
     /** A sortable header was activated. Cancel it to sort the data yourself; `aria-sort` and the announcement still update. */
     'onund-sort'?: (event: UndEvent<CustomEvent<unknown>, UndTableElement>) => void;
+    /** The user changed the row selection. */
+    'onund-selection-change'?: (event: UndEvent<CustomEvent<unknown>, UndTableElement>) => void;
+    /** The user resized a column. */
+    'onund-column-resize'?: (event: UndEvent<CustomEvent<unknown>, UndTableElement>) => void;
+    /** The user expanded or collapsed a row. */
+    'onund-expand-change'?: (event: UndEvent<CustomEvent<unknown>, UndTableElement>) => void;
   };
   'und-tabs': Omit<UndTabsProps, 'onUndChange'> & {
     /** The user selected another tab. */
@@ -152,9 +167,27 @@ export interface UndIntrinsicElements {
     'onund-dismiss'?: (event: UndEvent<CustomEvent<{ reason: string }>, UndToastElement>) => void;
   };
   'und-toaster': UndToasterProps;
+  'und-token': Omit<UndTokenProps, 'onUndRemove'> & {
+    /** The remove button was activated. */
+    'onund-remove'?: (event: UndEvent<CustomEvent<unknown>, UndTokenElement>) => void;
+  };
+  'und-tokenizer': Omit<UndTokenizerProps, 'onInput' | 'onChange' | 'onUndChange' | 'onUndOpenChange'> &
+    Pick<HTMLAttributes<UndTokenizerElement>, 'onInput' | 'onChange'> & {
+    /** Tokens were added or removed; the detail says which. (`change` fires as well.) */
+    'onund-change'?: (event: UndEvent<CustomEvent<unknown>, UndTokenizerElement>) => void;
+    /** The suggestions opened or closed. */
+    'onund-open-change'?: (event: UndEvent<CustomEvent<{ open: boolean }>, UndTokenizerElement>) => void;
+  };
   'und-tooltip': Omit<UndTooltipProps, 'onUndOpenChange'> & {
     /** The tooltip was shown or hidden. */
     'onund-open-change'?: (event: UndEvent<CustomEvent<{ open: boolean; reason: string }>, UndTooltipElement>) => void;
+  };
+  'und-typeahead': Omit<UndTypeaheadProps, 'onUndSearch' | 'onChange' | 'onInput' | 'onUndOpenChange'> &
+    Pick<HTMLAttributes<UndTypeaheadElement>, 'onChange' | 'onInput'> & {
+    /** The user typed; load options for `detail.query`. `detail.signal` aborts when the search is superseded. */
+    'onund-search'?: (event: UndEvent<CustomEvent<unknown>, UndTypeaheadElement>) => void;
+    /** The listbox opened or closed. */
+    'onund-open-change'?: (event: UndEvent<CustomEvent<unknown>, UndTypeaheadElement>) => void;
   };
   'und-visually-hidden': UndVisuallyHiddenProps;
 }

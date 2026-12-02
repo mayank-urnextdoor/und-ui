@@ -297,6 +297,7 @@
       background: Highlight;
       color: HighlightText;
     }
+
     .und-table-scroll:focus-visible,
     .und-table > thead > tr > th[aria-sort] > button:focus-visible {
       outline-color: Highlight;
