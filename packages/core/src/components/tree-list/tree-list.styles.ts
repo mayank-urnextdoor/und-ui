@@ -51,7 +51,7 @@ export const treeItemStyles = css`
     }
 
     :host([selected]) > .row {
-      background: var(--und-tree-list-selected-bg, var(--und-accent-subtle, #e6e5fd));
+      background: var(--und-tree-list-selected-bg, var(--und-accent-bg, #e6e5fd));
       font-weight: 600;
     }
 
