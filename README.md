@@ -35,21 +35,21 @@ yarn add @und-ui/core @und-ui/css @und-ui/tokens
 bun add @und-ui/core @und-ui/css @und-ui/tokens
 ```
 
-**CDN, no build step** (one HTML file):
+**CDN, no build step** (one HTML file). The autoloader loads only the elements on the page:
 
 ```html
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@und-ui/tokens@0.1.0/dist/css/tokens.css"
-/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/css@0.1.0/dist/und.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/tokens@0.2.0/dist/css/base.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/css@0.2.0/dist/undefined.css" />
 <script
   type="module"
-  src="https://cdn.jsdelivr.net/npm/@und-ui/core@0.1.0/dist/all.js/+esm"
+  src="https://cdn.jsdelivr.net/npm/@und-ui/core@0.2.0/dist/cdn/autoloader.js"
 ></script>
 
 <und-button variant="solid" tone="primary">Hello</und-button>
 ```
+
+Everything in one file instead: `dist/cdn/all.js` (core), `dist/und.css` (CSS) and
+`dist/css/tokens.css` (all themes).
 
 **Frameworks and other web stacks.** Each wrapper brings `@und-ui/core` with it.
 
@@ -94,6 +94,11 @@ dependencies:
       path: native/flutter
       ref: flutter-v0.1.0
 ```
+
+**Load only what you use.** Every stack can load just the components a page uses: element
+entries and per-component wrapper imports for bundlers, the autoloader for CDN and server-rendered
+pages, one CSS file per component and one tokens file per theme. CI fails if one component starts
+pulling in the others. See [docs/performance.md](docs/performance.md).
 
 More options (release tarballs with `SHA256SUMS`, version catalogs, `tag_pattern` for Flutter): [docs/install.md](docs/install.md) for JavaScript and [docs/install-native.md](docs/install-native.md) for native.
 

@@ -36,9 +36,18 @@ import '@und-ui/css'; // the bundled stylesheet, all layers
 | Import                                 | What it is                                         |
 | -------------------------------------- | -------------------------------------------------- |
 | `@und-ui/css` or `@und-ui/css/und.css` | Everything in one file                             |
-| `@und-ui/css/base.css`                 | Base layer                                         |
+| `@und-ui/css/base.css`                 | Layer order and base layer (load it first)         |
+| `@und-ui/css/<name>.css`               | One component on its own, for example `button.css` |
 | `@und-ui/css/undefined.css`            | `:not(:defined)` styles for the web components     |
-| `@und-ui/css/components/<name>.css`    | One component, for example `components/button.css` |
+| `@und-ui/css/components/<name>.css`    | One component, without the layer order             |
+
+Load only what you use: `base.css` once, then one file per component (form controls also use
+`form-field.css` for the `.und-field` label, hint and error):
+
+```css
+@import '@und-ui/css/base.css';
+@import '@und-ui/css/button.css';
+```
 
 Every rule sits in a cascade layer (`und.tokens`, `und.base`, `und.components`, `und.utilities`), so
 your own unlayered CSS wins without `!important`.
