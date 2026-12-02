@@ -4,7 +4,10 @@ import { announce } from '../../controllers/live-announcer.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
+import { compareValues } from './sort.js';
 import { tableLightStyles, tableStyles } from './table.styles.js';
+
+export { compareValues, sortData } from './sort.js';
 
 export type TableDensity = 'comfortable' | 'compact';
 export type TableSortDirection = 'ascending' | 'descending';
@@ -16,6 +19,35 @@ export interface TableSortDetail {
   /** Zero-based column index (column spans counted). */
   column: number;
 }
+
+export interface TableSelectionDetail {
+  /** Number of selected rows. */
+  count: number;
+  /** `value` of each checked row checkbox, in document order. */
+  values: string[];
+}
+
+export interface TableColumnResizeDetail {
+  /** Zero-based column index. */
+  column: number;
+  /** New width in CSS pixels. */
+  width: number;
+}
+
+export interface TableExpandDetail {
+  /** `id` of the row whose disclosure button was activated. */
+  id: string;
+  expanded: boolean;
+}
+
+const SELECT_ROW = 'input[data-select-row]';
+const SELECT_ALL = 'input[data-select-all]';
+const RESIZER = '[data-und-resizer]';
+/** Pixels per arrow key press on a resize handle (Shift multiplies it). */
+const RESIZE_STEP = 16;
+const RESIZE_STEP_LARGE = 5;
+const DEFAULT_MIN_WIDTH = 48;
+const DEFAULT_MAX_WIDTH = 800;
 
 /** Column position of `cell` in its row, counting column spans. */
 function columnOf(cell: HTMLTableCellElement): number {
@@ -53,14 +85,36 @@ const sortValue = (cell: HTMLTableCellElement | undefined): string =>
  * the body rows by each cell's `data-sort-value` or text (numbers numerically,
  * text with `Intl.Collator`). The change is announced in a polite live region.
  *
- * @summary A styled native table with responsive overflow and sortable headers.
+ * Row selection: put `<input type="checkbox" data-select-row value="id">` in
+ * each row and `<input type="checkbox" data-select-all>` in the header. The
+ * element keeps the header checkbox checked or indeterminate, marks selected
+ * rows with `data-selected`, shows the `selection` slot (bulk actions) while
+ * rows are selected and announces "N selected" in a live region.
+ *
+ * Expandable and tree rows: a `<button data-expand aria-expanded="false">` in
+ * a row toggles the rows whose `data-parent` is that row's `id` (detail rows
+ * and child rows, to any depth). Child rows carry `data-level` (2, 3, ...);
+ * mark the cell to indent with `data-tree-cell`. This stays a plain table,
+ * not a treegrid: `aria-level` is not allowed on rows of a table, so the level
+ * is conveyed by indentation and by each button's `aria-expanded` state.
+ *
+ * Column resize (`resizable`): each header cell gets a focusable handle with
+ * `role="separator"`; arrow keys, Home and End resize it, and so does
+ * dragging.
+ *
+ * @summary A styled native table with responsive overflow, sorting, selection, resizing and expandable rows.
  * @tag und-table
  *
  * @slot - A native `<table>` (with a `<caption>` or the `label` attribute).
+ * @slot selection - Bulk actions, shown above the table while rows are selected.
  *
  * @csspart scroll - The scroll container (`role="region"` when named).
+ * @csspart selection - The bar that holds the selected count and the `selection` slot.
  *
  * @fires {CustomEvent<TableSortDetail>} und-sort - A sortable header was activated. Cancel it to sort the data yourself; `aria-sort` and the announcement still update.
+ * @fires {CustomEvent<TableSelectionDetail>} und-selection-change - The user changed the row selection.
+ * @fires {CustomEvent<TableColumnResizeDetail>} und-column-resize - The user resized a column.
+ * @fires {CustomEvent<TableExpandDetail>} und-expand-change - The user expanded or collapsed a row.
  *
  * @cssprop [--und-table-max-height] - Maximum block size of the scroll container (use with `sticky-header`).
  * @cssprop [--und-table-font-size] - Font size of the table.
@@ -70,6 +124,10 @@ const sortValue = (cell: HTMLTableCellElement | undefined): string =>
  * @cssprop [--und-table-cell-padding-inline-compact] - Inline padding of cells (compact).
  * @cssprop [--und-table-header-bg] - Header row background.
  * @cssprop [--und-table-stripe-bg] - Background of even body rows (striped).
+ * @cssprop [--und-table-selected-bg] - Background of selected rows.
+ * @cssprop [--und-table-toolbar-bg] - Background of the selection bar.
+ * @cssprop [--und-table-indent] - Indent per tree level.
+ * @cssprop [--und-table-resizer-color] - Color of the column resize handle.
  */
 export class UndTable extends UndElement {
   static override tagName = 'und-table';
@@ -80,6 +138,10 @@ export class UndTable extends UndElement {
     density: { reflect: true },
     striped: { type: Boolean, reflect: true },
     stickyHeader: { type: Boolean, reflect: true, attribute: 'sticky-header' },
+    stickyFirstColumn: { type: Boolean, reflect: true, attribute: 'sticky-first-column' },
+    resizable: { type: Boolean, reflect: true },
+    selectionMessage: { attribute: 'selection-message' },
+    resizeLabel: { attribute: 'resize-label' },
     sortMessage: { attribute: 'sort-message' },
     ascendingLabel: { attribute: 'ascending-label' },
     descendingLabel: { attribute: 'descending-label' },
@@ -111,6 +173,31 @@ export class UndTable extends UndElement {
   declare stickyHeader: boolean;
 
   /**
+   * Keeps the first column visible while the region scrolls horizontally.
+   * @attr sticky-first-column
+   */
+  declare stickyFirstColumn: boolean;
+
+  /**
+   * Adds a keyboard- and pointer-operable resize handle to each header cell
+   * (cells with `data-resize="false"` or a column span are skipped).
+   * @attr resizable
+   */
+  declare resizable: boolean;
+
+  /**
+   * Text of the selected-count status; `{count}` is replaced.
+   * @attr selection-message
+   */
+  declare selectionMessage: string;
+
+  /**
+   * Accessible name of a resize handle; `{column}` is replaced by the header text.
+   * @attr resize-label
+   */
+  declare resizeLabel: string;
+
+  /**
    * Announcement after sorting; `{column}` and `{direction}` are replaced.
    * @attr sort-message
    */
@@ -130,6 +217,12 @@ export class UndTable extends UndElement {
 
   readonly #locale = new LocaleDirController(this);
   #scrollable = false;
+  #selected: string[] = [];
+  #count = 0;
+  #fixed = false;
+  /** Widths set by resizing, in CSS pixels. */
+  #widths = new Map<HTMLTableCellElement, number>();
+  #drag: { th: HTMLTableCellElement; start: number; width: number } | undefined;
   #mutations: MutationObserver | undefined;
   #resize: ResizeObserver | undefined;
 
@@ -138,6 +231,10 @@ export class UndTable extends UndElement {
     this.density = 'comfortable';
     this.striped = false;
     this.stickyHeader = false;
+    this.stickyFirstColumn = false;
+    this.resizable = false;
+    this.selectionMessage = '{count} selected';
+    this.resizeLabel = 'Resize {column} column';
     this.sortMessage = 'Sorted by {column}, {direction}';
     this.ascendingLabel = 'ascending';
     this.descendingLabel = 'descending';
@@ -153,7 +250,14 @@ export class UndTable extends UndElement {
     if (isServer) return;
     adoptLightStyles(this, tableLightStyles);
     this.addEventListener('click', this.#onClick);
+    this.addEventListener('change', this.#onChange);
+    this.addEventListener('keydown', this.#onKeydown);
+    this.addEventListener('pointerdown', this.#onPointerDown);
+    this.addEventListener('pointermove', this.#onPointerMove);
+    this.addEventListener('pointerup', this.#onPointerEnd);
+    this.addEventListener('pointercancel', this.#onPointerEnd);
     this.#mutations ??= new MutationObserver(() => {
+      this.#syncFeatures();
       this.requestUpdate();
       this.#observeTable();
       this.#measure();
@@ -165,6 +269,12 @@ export class UndTable extends UndElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.removeEventListener('click', this.#onClick);
+    this.removeEventListener('change', this.#onChange);
+    this.removeEventListener('keydown', this.#onKeydown);
+    this.removeEventListener('pointerdown', this.#onPointerDown);
+    this.removeEventListener('pointermove', this.#onPointerMove);
+    this.removeEventListener('pointerup', this.#onPointerEnd);
+    this.removeEventListener('pointercancel', this.#onPointerEnd);
     this.#mutations?.disconnect();
     this.#resize?.disconnect();
   }
@@ -172,6 +282,262 @@ export class UndTable extends UndElement {
   protected override firstUpdated(): void {
     this.#observeTable();
   }
+
+  protected override updated(): void {
+    this.#syncFeatures();
+  }
+
+  /** Re-applies selection, expanded rows and resize handles to the table. */
+  #syncFeatures(): void {
+    if (isServer || !this.table) return;
+    this.#syncRows();
+    this.#syncSelection();
+    this.#syncHandles();
+  }
+
+  /** The selected row values, in document order. */
+  get selectedValues(): string[] {
+    return [...this.#selected];
+  }
+
+  /** Unchecks every row and the select-all checkbox. */
+  clearSelection(): void {
+    for (const box of this.querySelectorAll<HTMLInputElement>(`${SELECT_ROW}, ${SELECT_ALL}`)) {
+      box.checked = false;
+    }
+    this.#syncSelection();
+  }
+
+  #syncSelection(): void {
+    const boxes = [...this.querySelectorAll<HTMLInputElement>(SELECT_ROW)];
+    const checked = boxes.filter((box) => box.checked);
+    const enabled = boxes.filter((box) => !box.disabled);
+    for (const box of boxes) box.closest('tr')?.toggleAttribute('data-selected', box.checked);
+    for (const all of this.querySelectorAll<HTMLInputElement>(SELECT_ALL)) {
+      const full = enabled.length > 0 && enabled.every((box) => box.checked);
+      all.checked = full;
+      all.indeterminate = checked.length > 0 && !full;
+    }
+    const values = checked.map((box) => box.value);
+    const changed = values.join('\u0000') !== this.#selected.join('\u0000');
+    this.#selected = values;
+    if (checked.length !== this.#count || changed) {
+      this.#count = checked.length;
+      this.requestUpdate();
+    }
+  }
+
+  #onChange = (event: Event): void => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    if (target.matches(SELECT_ALL)) {
+      for (const box of this.querySelectorAll<HTMLInputElement>(SELECT_ROW)) {
+        if (!box.disabled) box.checked = target.checked;
+      }
+    } else if (!target.matches(SELECT_ROW)) {
+      return;
+    }
+    this.#syncSelection();
+    this.emit<TableSelectionDetail>('und-selection-change', {
+      count: this.#count,
+      values: this.selectedValues,
+    });
+  };
+
+  /** Shows a row only while every ancestor row (by `data-parent`) is expanded. */
+  #syncRows(): void {
+    const rows = [
+      ...(this.table?.querySelectorAll<HTMLTableRowElement>(':scope > tbody > tr') ?? []),
+    ];
+    if (!rows.some((row) => row.hasAttribute('data-parent'))) return;
+    const byId = new Map(rows.filter((row) => row.id).map((row) => [row.id, row]));
+    const open = (row: HTMLTableRowElement, depth = 0): boolean => {
+      const toggle = row.querySelector('button[data-expand]');
+      if (toggle && toggle.getAttribute('aria-expanded') !== 'true') return false;
+      const parent = byId.get(row.getAttribute('data-parent') ?? '');
+      return !parent || depth > rows.length || open(parent, depth + 1);
+    };
+    for (const row of rows) {
+      const parent = byId.get(row.getAttribute('data-parent') ?? '');
+      if (parent) {
+        const hidden = !open(parent);
+        if (row.hidden !== hidden) row.hidden = hidden;
+      }
+    }
+  }
+
+  #toggleRow(button: HTMLElement): void {
+    const expanded = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(expanded));
+    this.#syncRows();
+    this.emit<TableExpandDetail>('und-expand-change', {
+      id: button.closest('tr')?.id ?? '',
+      expanded,
+    });
+  }
+
+  /** Header cells that can be resized: one-column cells of the last header row. */
+  #resizableCells(): HTMLTableCellElement[] {
+    const head = this.table?.tHead;
+    const row = head?.rows.item(head.rows.length - 1);
+    return [...(row?.cells ?? [])].filter(
+      (cell) => cell.localName === 'th' && cell.colSpan === 1 && cell.dataset.resize !== 'false',
+    );
+  }
+
+  #syncHandles(): void {
+    const cells = this.resizable ? this.#resizableCells() : [];
+    for (const handle of this.querySelectorAll(RESIZER)) {
+      if (!cells.includes(handle.parentElement as HTMLTableCellElement)) handle.remove();
+    }
+    for (const th of cells) {
+      let handle = th.querySelector<HTMLElement>(`:scope > ${RESIZER}`);
+      if (!handle) {
+        handle = document.createElement('span');
+        handle.setAttribute('data-und-resizer', '');
+        handle.setAttribute('role', 'separator');
+        handle.setAttribute('aria-orientation', 'vertical');
+        handle.tabIndex = 0;
+        th.append(handle);
+      }
+      const label = this.resizeLabel.replace('{column}', this.#headerText(th));
+      if (handle.getAttribute('aria-label') !== label) handle.setAttribute('aria-label', label);
+      this.#syncHandleValue(th, handle, th.getBoundingClientRect().width);
+    }
+  }
+
+  #headerText(th: HTMLTableCellElement): string {
+    let text = '';
+    for (const node of th.childNodes) {
+      if (!(node instanceof HTMLElement && node.matches(RESIZER))) text += node.textContent ?? '';
+    }
+    return text.trim();
+  }
+
+  #limits(th: HTMLTableCellElement): [number, number] {
+    const min = Number(th.dataset.minWidth);
+    const max = Number(th.dataset.maxWidth);
+    return [min > 0 ? min : DEFAULT_MIN_WIDTH, max > 0 ? max : DEFAULT_MAX_WIDTH];
+  }
+
+  #syncHandleValue(th: HTMLTableCellElement, handle: HTMLElement, width: number): void {
+    const [min, max] = this.#limits(th);
+    const values = {
+      'aria-valuemin': min,
+      'aria-valuemax': max,
+      'aria-valuenow': Math.round(width),
+    };
+    for (const [name, value] of Object.entries(values)) {
+      if (handle.getAttribute(name) !== String(value)) handle.setAttribute(name, String(value));
+    }
+  }
+
+  /** Freezes every column at its current width so one column can change alone. */
+  #fixLayout(): void {
+    const table = this.table;
+    if (!table || this.#fixed) return;
+    this.#fixed = true;
+    for (const th of this.#resizableCells()) {
+      const width = th.getBoundingClientRect().width;
+      th.style.inlineSize = `${width}px`;
+      this.#widths.set(th, width);
+    }
+    table.style.tableLayout = 'fixed';
+    this.#fitTable();
+  }
+
+  /** The table is exactly as wide as its columns, so no column gets the slack. */
+  #fitTable(): void {
+    let total = 0;
+    for (const width of this.#widths.values()) total += width;
+    if (this.table) this.table.style.inlineSize = `${total}px`;
+  }
+
+  /**
+   * Sets the width of a column (zero-based index among the resizable header
+   * cells), clamped to its `data-min-width` / `data-max-width`. Use it to
+   * offer a resize control that does not need dragging.
+   */
+  resizeColumn(column: number, width: number, notify = false): void {
+    const th = this.#resizableCells()[column];
+    if (!th) return;
+    this.#fixLayout();
+    const [min, max] = this.#limits(th);
+    const next = Math.min(max, Math.max(min, Math.round(width)));
+    th.style.inlineSize = `${next}px`;
+    this.#widths.set(th, next);
+    this.#fitTable();
+    const handle = th.querySelector<HTMLElement>(RESIZER);
+    if (handle) this.#syncHandleValue(th, handle, next);
+    if (notify) this.emit<TableColumnResizeDetail>('und-column-resize', { column, width: next });
+  }
+
+  #resizerOf(event: Event): { th: HTMLTableCellElement; handle: HTMLElement } | undefined {
+    const target = event.target;
+    const handle = target instanceof Element ? target.closest<HTMLElement>(RESIZER) : null;
+    const th = handle?.parentElement;
+    return handle && th instanceof HTMLTableCellElement ? { th, handle } : undefined;
+  }
+
+  #onKeydown = (event: KeyboardEvent): void => {
+    const found = this.#resizerOf(event);
+    if (!found) return;
+    const { th } = found;
+    const [min, max] = this.#limits(th);
+    const width = th.getBoundingClientRect().width;
+    const rtl = this.#locale.dir === 'rtl';
+    const step = RESIZE_STEP * (event.shiftKey ? RESIZE_STEP_LARGE : 1);
+    let next: number;
+    switch (event.key) {
+      case 'ArrowRight':
+        next = width + (rtl ? -step : step);
+        break;
+      case 'ArrowLeft':
+        next = width + (rtl ? step : -step);
+        break;
+      case 'Home':
+        next = min;
+        break;
+      case 'End':
+        next = max;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    this.resizeColumn(this.#resizableCells().indexOf(th), next, true);
+  };
+
+  #onPointerDown = (event: PointerEvent): void => {
+    const found = this.#resizerOf(event);
+    if (!found || event.button !== 0) return;
+    event.preventDefault();
+    this.#fixLayout();
+    found.handle.focus();
+    try {
+      found.handle.setPointerCapture(event.pointerId);
+    } catch {
+      // Not an active pointer (synthetic events); moves still reach this element.
+    }
+    this.#drag = {
+      th: found.th,
+      start: event.clientX,
+      width: found.th.getBoundingClientRect().width,
+    };
+    found.handle.toggleAttribute('data-dragging', true);
+  };
+
+  #onPointerMove = (event: PointerEvent): void => {
+    const drag = this.#drag;
+    if (!drag) return;
+    const delta = (event.clientX - drag.start) * (this.#locale.dir === 'rtl' ? -1 : 1);
+    this.resizeColumn(this.#resizableCells().indexOf(drag.th), drag.width + delta, true);
+  };
+
+  #onPointerEnd = (): void => {
+    this.#drag = undefined;
+    for (const handle of this.querySelectorAll(RESIZER)) handle.removeAttribute('data-dragging');
+  };
 
   #observeTable(): void {
     this.#resize ??= new ResizeObserver(() => this.#measure());
@@ -204,7 +570,13 @@ export class UndTable extends UndElement {
   #onClick = (event: MouseEvent): void => {
     const table = this.table;
     const target = event.target;
-    if (!table?.tHead || !(target instanceof Element)) return;
+    if (!table || !(target instanceof Element)) return;
+    const expander = target.closest<HTMLElement>('button[data-expand]');
+    if (expander) {
+      this.#toggleRow(expander);
+      return;
+    }
+    if (!table.tHead) return;
     const button = target.closest('button');
     const header = button?.parentElement;
     if (
@@ -244,19 +616,23 @@ export class UndTable extends UndElement {
       sensitivity: 'base',
     });
     const sign = direction === 'ascending' ? 1 : -1;
-    const compare = (a: string, b: string): number => {
-      const x = a === '' ? NaN : Number(a);
-      const y = b === '' ? NaN : Number(b);
-      return Number.isFinite(x) && Number.isFinite(y) ? x - y : collator.compare(a, b);
-    };
     for (const body of table.tBodies) {
-      const rows = [...body.rows].map((row, index) => ({
-        row,
-        index,
-        value: sortValue(cellAt(row, column)),
-      }));
-      rows.sort((a, b) => sign * compare(a.value, b.value) || a.index - b.index);
-      body.append(...rows.map(({ row }) => row));
+      // Rows with data-parent (detail and child rows) travel with their parent.
+      const groups: { row: HTMLTableRowElement; index: number; value: string; rest: Element[] }[] =
+        [];
+      for (const row of body.rows) {
+        const group = groups.at(-1);
+        if (row.hasAttribute('data-parent') && group) group.rest.push(row);
+        else
+          groups.push({
+            row,
+            index: groups.length,
+            value: sortValue(cellAt(row, column)),
+            rest: [],
+          });
+      }
+      groups.sort((a, b) => sign * compareValues(a.value, b.value, collator) || a.index - b.index);
+      body.append(...groups.flatMap(({ row, rest }) => [row, ...rest]));
     }
   }
 
@@ -268,15 +644,21 @@ export class UndTable extends UndElement {
         '<und-table> needs a <caption> or a label attribute to name its scroll region.',
       );
     }
-    return html`<div
-      part="scroll"
-      class="scroll"
-      role=${name ? 'region' : nothing}
-      aria-label=${name || nothing}
-      tabindex=${this.#scrollable ? '0' : nothing}
-    >
-      <slot></slot>
-    </div>`;
+    const status = this.#count ? this.selectionMessage.replace('{count}', String(this.#count)) : '';
+    return html`<div role="status" class="visually-hidden">${status}</div>
+      <div part="selection" class="selection" ?hidden=${!this.#count}>
+        <span class="selection-count" aria-hidden="true">${status}</span>
+        <slot name="selection"></slot>
+      </div>
+      <div
+        part="scroll"
+        class="scroll"
+        role=${name ? 'region' : nothing}
+        aria-label=${name || nothing}
+        tabindex=${this.#scrollable ? '0' : nothing}
+      >
+        <slot></slot>
+      </div>`;
   }
 }
 
