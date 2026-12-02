@@ -207,8 +207,11 @@ describe('und-bottom-sheet', () => {
     document.body.append(toaster);
     await openSheet(el);
     expect(native(el).matches(':modal')).toBe(false);
+    // A click reaches the page behind it (a modal sheet would make it inert).
+    let clicks = 0;
+    wrapper.querySelector('#page')!.addEventListener('click', () => (clicks += 1));
     await userEvent.click(wrapper.querySelector('#page')!);
-    expect(document.activeElement).toBe(wrapper.querySelector('#page'));
+    expect(clicks).toBe(1);
     toast({ label: 'Saved' }, toaster);
     await vi.waitFor(() => expect(toaster.matches(':popover-open')).toBe(true));
     expect(el.open).toBe(true);

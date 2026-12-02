@@ -18,18 +18,37 @@ afterEach(cleanupFixtures);
 
 const isOpen = (el: Element): boolean => el.matches(':popover-open');
 
-const make = (attrs = html``) =>
+const build = () =>
   fixture<HTMLDivElement>(
     html`<div>
-      <a href="#asha" id="trigger">Asha Rao</a>
+      <button type="button" id="trigger">Asha Rao</button>
       <und-hover-card label="Asha Rao, profile preview" open-delay="0" close-delay="0">
         <p>Asha Rao is a maintainer.</p>
-        <a href="#profile" id="inside">View profile</a>
+        <button type="button" id="inside">View profile</button>
       </und-hover-card>
-      ${attrs}
       <button type="button" id="after">After</button>
+      <div
+        id="park"
+        style="position: fixed; inset-block-end: 0; inset-inline-end: 0; inline-size: 8px; block-size: 8px"
+      ></div>
     </div>`,
   );
+
+/**
+ * Moves the real mouse to a corner away from the content: a pointer left over
+ * the page by an earlier test would otherwise hover the new trigger (Firefox
+ * dispatches pointer events when content appears under a still mouse).
+ */
+async function park(wrapper: HTMLElement): Promise<void> {
+  await userEvent.hover(wrapper.querySelector('#park')!);
+  await new Promise((resolve) => setTimeout(resolve, 60));
+}
+
+const make = async (): Promise<HTMLDivElement> => {
+  const wrapper = await build();
+  await park(wrapper);
+  return wrapper;
+};
 
 const hover = (el: Element, type: 'pointerenter' | 'pointerleave', pointerType = 'mouse') =>
   el.dispatchEvent(new PointerEvent(type, { pointerType, bubbles: false }));
@@ -133,8 +152,13 @@ describe('und-hover-card', () => {
         <und-hover-card open-delay="0" close-delay="0"><p>Card A</p></und-hover-card>
         <a href="#b" id="b">B</a>
         <und-hover-card open-delay="0" close-delay="0"><p>Card B</p></und-hover-card>
+        <div
+          id="park"
+          style="position: fixed; inset-block-end: 0; inset-inline-end: 0; inline-size: 8px; block-size: 8px"
+        ></div>
       </div>`,
     );
+    await park(wrapper);
     const [cardA, cardB] = [...wrapper.querySelectorAll<UndHoverCard>('und-hover-card')];
     const reasons: string[] = [];
     cardA!.addEventListener('und-open-change', (event) =>
@@ -153,8 +177,13 @@ describe('und-hover-card', () => {
       html`<div dir="rtl">
         <a href="#a" id="a">آشا</a>
         <und-hover-card open-delay="0" close-delay="0"><p>بطاقة المعاينة</p></und-hover-card>
+        <div
+          id="park"
+          style="position: fixed; inset-block-end: 0; inset-inline-end: 0; inline-size: 8px; block-size: 8px"
+        ></div>
       </div>`,
     );
+    await park(wrapper);
     const card = wrapper.querySelector<UndHoverCard>('und-hover-card')!;
     hover(wrapper.querySelector('#a')!, 'pointerenter');
     await vi.waitFor(() => expect(isOpen(card)).toBe(true));
