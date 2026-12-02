@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: form-layout
+name: Form layout
+tag: und-form-layout
+specVersion: 0.1.0
+summary: 'Aligns form fields in label and field columns, stacked on narrow screens.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [container, row, labelColumn, fieldColumn]
+
+props:
+  labels:
+    type: enum
+    values: [side, top]
+    default: side
+    attribute: labels
+    description: 'Label position: a label column (side) or always stacked (top).'
+
+slots:
+  default: 'Form rows: und-form-field elements or .und-form-layout__row wrappers.'
+
+states: [enabled]
+
+tokens:
+  gap: gap.stack.lg
+  column.gap: gap.inline.lg
+
+a11y:
+  role: none (layout only)
+  name: Not named; it adds no landmark and no semantics.
+  keyboard: []
+  notes:
+    - 'Pure layout: children keep their own roles and tab order.'
+    - 'Uses logical properties, so it mirrors in right-to-left.'
+    - 'Rows keep their own label wiring (for, aria-describedby); the layout only moves boxes.'
+    - 'Source order stays label then field, so the reading and tab order match the visual order in both the side and the stacked layout.'
+    - 'Stacks under 36em of the layout width (a container query), so it also stacks in a narrow column on a wide screen and reflows at 320 px.'
+    - 'Light-DOM element: it adds no shadow root, so labels and controls stay in the page tree.'
+
+platforms:
+  web:
+    element: und-form-layout
+    cssClass: .und-form-layout
+    notes: Light-DOM flex column of grid rows with a container query. The CSS twin is .und-form-layout with .und-form-layout__row and --stacked.
+  flutter:
+    mapping: 'Column of Rows (label, field) switching to stacked under a width breakpoint.'
+  swiftui:
+    mapping: 'Form with LabeledContent, stacked on compact width.'
+  compose:
+    mapping: Column of Rows switching on WindowSizeClass.
+  react-native:
+    mapping: View rows with flexDirection chosen from the window width.

@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: app-shell
+name: App shell
+tag: und-app-shell
+specVersion: 0.1.0
+summary: 'An app frame with header, side panel, main and footer landmarks.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [skipLink, header, toggle, panel, main, footer]
+
+props:
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the side panel is open on a narrow layout. Wide layouts always show it.
+  panelRole:
+    type: enum
+    values: [navigation, complementary]
+    default: navigation
+    attribute: panel-role
+    description: Role of the side panel landmark.
+  panelLabel:
+    type: string
+    default: Side panel
+    attribute: panel-label
+    description: Accessible name of the side panel landmark (English default; override per locale).
+  skipLabel:
+    type: string
+    default: Skip to main content
+    attribute: skip-label
+    description: Text of the skip link (English default; override per locale).
+  toggleLabel:
+    type: string
+    default: Menu
+    attribute: toggle-label
+    description: Text of the button that opens the panel on narrow layouts (English default; override per locale).
+
+events:
+  - name: und-panel-toggle
+    description: The panel was opened or closed on a narrow layout.
+    detail: '{ open: boolean }'
+
+slots:
+  default: The main content.
+  header: Content of the banner.
+  panel: 'Content of the side panel (navigation links, filters).'
+  footer: Content of the footer.
+
+states: [enabled, expanded]
+
+tokens:
+  panel.size: space.16
+  border: border.subtle
+  background: bg.canvas
+  toggle.border: border.control
+
+a11y:
+  role: 'banner, navigation or complementary, main and contentinfo landmarks'
+  name: The panel is named by panel-label; the other landmarks are unique and need no name.
+  keyboard:
+    - key: Tab
+      action: 'The skip link is the first tab stop; then header, toggle, panel, main, footer in reading order.'
+    - key: Enter / Space
+      action: 'On the skip link, moves focus to the main landmark. On the toggle, opens or closes the panel.'
+    - key: Escape
+      action: Closes an open panel on a narrow layout and returns focus to the toggle.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'The shell renders every landmark itself; slotting your own header, nav, main or footer would duplicate them.'
+    - An empty slot renders no landmark.
+    - The panel stays out of the reading order and tab order while closed on a narrow layout.
+    - 'The skip link sits inside the shadow root, so the click handler moves focus (a fragment link cannot reach the main landmark).'
+    - 'The layout follows the container width (48em, the md breakpoint), not the viewport, and reflows to one column at 320 px.'
+
+platforms:
+  web:
+    element: und-app-shell
+    cssClass: .und-app-shell
+    notes: Shadow-DOM grid with a size container. The CSS twin styles native landmark elements; the author wires the toggle button and the open modifier.
+  flutter:
+    mapping: 'Scaffold with AppBar, Drawer (collapsible) and body, semantics per region.'
+  swiftui:
+    mapping: NavigationSplitView with a toolbar.
+  compose:
+    mapping: Scaffold with ModalNavigationDrawer on compact widths.
+  react-native:
+    mapping: Drawer navigator with a header and a content region.

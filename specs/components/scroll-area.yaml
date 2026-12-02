@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: scroll-area
+name: Scroll area
+tag: und-scroll-area
+specVersion: 0.1.0
+summary: 'A scroll container that is focusable when it overflows, with edge fades.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [viewport, edgeFade, focusRing]
+
+props:
+  orientation:
+    type: enum
+    values: [vertical, horizontal, both]
+    default: vertical
+    attribute: orientation
+    description: Scroll direction. Edge fades follow the main axis (the block axis for both).
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name; with it, an overflowing area is exposed as a region landmark.'
+
+slots:
+  default: The scrolling content.
+
+states: [enabled]
+
+tokens:
+  fade.size: space.6
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: 'region when it overflows and has a label, otherwise none'
+  name: The label prop.
+  keyboard:
+    - key: Tab
+      action: Focuses the viewport only while its content overflows.
+    - key: Arrow keys / Page Up / Page Down / Home / End
+      action: Scroll natively while the viewport is focused.
+  notes:
+    - 'tabindex 0 is set only while the content overflows (WCAG 2.1.1, axe scrollable-region-focusable), so a region that fits adds no tab stop.'
+    - Fades mark an edge with more content; they never hide the only way to reach content.
+    - In right-to-left the horizontal start edge is the right edge.
+    - 'The CSS twin cannot detect overflow: the author adds tabindex 0 and a name only on areas that overflow.'
+
+platforms:
+  web:
+    element: und-scroll-area
+    cssClass: .und-scroll-area
+    notes: A shadow-DOM viewport with a ResizeObserver for overflow and a mask-image fade. The CSS twin uses scroll-driven animation for the fades where supported.
+  flutter:
+    mapping: SingleChildScrollView or ListView inside Scrollbar with a ShaderMask fade.
+  swiftui:
+    mapping: ScrollView with a mask gradient.
+  compose:
+    mapping: verticalScroll with a graphicsLayer fade.
+  react-native:
+    mapping: ScrollView with a gradient overlay.

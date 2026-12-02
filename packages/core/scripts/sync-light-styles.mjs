@@ -44,6 +44,7 @@ export const LIGHT_STYLES = {
   'radio.css': ['src/components/radio-group/radio.styles.ts', 'radioStyles'],
   'switch.css': ['src/components/switch/switch.styles.ts', 'switchStyles'],
   'slider.css': ['src/components/slider/slider.styles.ts', 'sliderStyles'],
+  'form-layout.css': ['src/components/form-layout/form-layout.styles.ts', 'formLayoutStyles'],
 };
 
 /**

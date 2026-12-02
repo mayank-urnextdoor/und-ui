@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: resize-handle
+name: Resize handle
+tag: und-resize-handle
+specVersion: 0.1.0
+summary: A keyboard and pointer splitter that resizes the adjacent pane.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
+anatomy: [hitArea, line, focusRing]
+
+props:
+  orientation:
+    type: enum
+    values: [vertical, horizontal]
+    default: vertical
+    attribute: orientation
+    description: 'vertical: a vertical bar that resizes width. horizontal: a horizontal bar that resizes height.'
+  value:
+    type: number
+    attribute: value
+    description: 'Size of the resized element as a percentage of its container. Unset: measured from the layout.'
+  min:
+    type: number
+    default: 10
+    attribute: min
+    description: 'Smallest size, in percent.'
+  max:
+    type: number
+    default: 90
+    attribute: max
+    description: 'Largest size, in percent.'
+  step:
+    type: number
+    default: 5
+    attribute: step
+    description: Percent moved by one arrow key press.
+  collapsible:
+    type: boolean
+    default: false
+    attribute: collapsible
+    description: Lets Enter collapse the element to nothing and restore it.
+  collapsed:
+    type: boolean
+    default: false
+    attribute: collapsed
+    description: The element is collapsed (size zero).
+  for:
+    type: string
+    attribute: for
+    description: 'Id of the element to resize. Default: the previous sibling.'
+  label:
+    type: string
+    default: Resize
+    attribute: label
+    description: Accessible name (English default; override per locale). An aria-label or aria-labelledby attribute wins.
+
+events:
+  - name: und-resize
+    description: 'The user changed the size, by keys or by dragging.'
+    detail: '{ value: number, collapsed: boolean }'
+
+slots:
+  default: 'None: the line is drawn by the element.'
+
+states: [enabled, hovered, focused]
+
+tokens:
+  hit.size: space.6
+  line.size: border-width.thick
+  line.color: border.control
+  line.color.hover: border.strong
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: 'separator (focusable window splitter) with aria-orientation, aria-valuenow, aria-valuemin and aria-valuemax'
+  name: 'The label prop, or an aria-label or aria-labelledby attribute.'
+  keyboard:
+    - key: Right Arrow / Left Arrow
+      action: Grows / shrinks the pane by step (vertical bar; mirrored in RTL).
+    - key: Down Arrow / Up Arrow
+      action: Grows / shrinks the pane by step (horizontal bar).
+    - key: Home / End
+      action: Smallest / largest allowed size.
+    - key: Enter
+      action: 'Collapses the pane, or restores it (collapsible handles).'
+  minTarget:
+    web: 24px hit area (WCAG 2.5.8)
+  notes:
+    - 'The host is the separator, so aria-controls can point at the pane in the same tree.'
+    - aria-valuenow is the pane size as a percentage of its container; aria-valuemin is 0 when collapsible.
+    - 'Pointer drag is never the only way to resize (WCAG 2.5.7): every size is reachable with the keyboard.'
+    - Forced colours draw the line in ButtonBorder and the hover and drag state in Highlight.
+
+platforms:
+  web:
+    element: und-resize-handle
+    notes: 'No CSS twin: a splitter has no behaviour without script, so a style-only class would ship a control that cannot be operated.'
+  flutter:
+    mapping: A GestureDetector divider with Semantics(slider-like value) and key handling on desktop.
+  swiftui:
+    mapping: HSplitView or a draggable Divider with accessibilityAdjustableAction.
+  compose:
+    mapping: A draggable divider with semantics progressBarRangeInfo and setProgress.
+  react-native:
+    mapping: A PanResponder divider with accessibilityRole adjustable and accessibilityActions.
