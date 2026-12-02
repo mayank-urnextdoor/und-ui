@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: thumbnail
+name: 'Thumbnail'
+tag: und-thumbnail
+specVersion: 0.1.0
+summary: 'An image with a fixed aspect ratio and a fallback.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [box, image, fallback]
+
+props:
+  src:
+    type: string
+    attribute: src
+    description: 'Image URL. Only http(s), blob, data:image/ and relative URLs load.'
+  alt:
+    type: string
+    attribute: alt
+    description: 'Text alternative. Required; an empty string marks the image decorative.'
+  ratio:
+    type: string
+    attribute: ratio
+    description: 'Aspect ratio as 16/9, 4:3 or a number (width over height). Default 1.'
+  fit:
+    type: enum
+    values: [cover, contain]
+    default: 'cover'
+    attribute: fit
+    description: 'How the image fills the box.'
+  loading:
+    type: enum
+    values: [lazy, eager]
+    default: 'lazy'
+    attribute: loading
+    description: 'Image loading strategy.'
+
+events:
+  - name: und-load
+    description: 'The image loaded.'
+  - name: und-error
+    description: 'The image failed; the fallback is shown.'
+
+slots:
+  fallback: 'Shown when the image is missing or fails (default: a picture icon).'
+
+states: [enabled]
+
+tokens:
+  background: bg.muted
+  radius: radius.md
+
+a11y:
+  role: 'img'
+  name: 'alt'
+  keyboard: []
+  notes:
+    - 'The box reserves its aspect ratio, so there is no layout shift while loading (CLS 0).'
+    - 'The fallback keeps the image name (role img with the alt text).'
+    - 'Warns once in development when alt is missing.'
+
+platforms:
+  web:
+    element: und-thumbnail
+    cssClass: .und-thumbnail
+    notes: 'The src goes through safe-url (safeImageSrc). The CSS twin has no load-error fallback.'
+  flutter:
+    mapping: 'UndThumbnail widget; AspectRatio with Image.network and errorBuilder.'
+  swiftui:
+    mapping: 'UndThumbnail view; AsyncImage with a placeholder.'
+  compose:
+    mapping: 'UndThumbnail composable; AsyncImage with a fallback painter.'
+  react-native:
+    mapping: 'UndThumbnail; Image with onError fallback.'

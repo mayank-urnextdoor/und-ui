@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: metadata-list
+name: 'Metadata list'
+tag: und-metadata-list
+specVersion: 0.1.0
+summary: 'Label and value pairs rendered as a description list.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [list, row, label, value]
+
+props:
+  layout:
+    type: enum
+    values: [stacked, inline]
+    default: 'stacked'
+    attribute: layout
+    description: 'stacked puts the label above the value; inline puts it beside the value and wraps on narrow screens.'
+  divided:
+    type: boolean
+    default: false
+    attribute: divided
+    description: 'Draws a rule between rows.'
+
+slots:
+  default: 'The und-metadata-item elements. The list gives them slot names (row-0, row-1 and so on); do not set slot yourself.'
+
+states: [enabled]
+
+tokens:
+  gap: space.3
+  label.color: fg.muted
+  divider: border.subtle
+
+a11y:
+  role: 'list of term and definition pairs (dl, dt, dd)'
+  name: 'n/a'
+  keyboard: []
+  notes:
+    - 'One dl with a dt and a dd per row, built in the same shadow root so the pairs are valid.'
+    - 'Labels are plain text (the label attribute of each item).'
+
+platforms:
+  web:
+    element: und-metadata-list
+    cssClass: .und-metadata-list
+    notes: 'Items are projected into the dd of their row; a MutationObserver keeps rows in step with the children.'
+  flutter:
+    mapping: 'UndMetadataList widget; Table of label and value rows.'
+  swiftui:
+    mapping: 'UndMetadataList view; LabeledContent rows.'
+  compose:
+    mapping: 'UndMetadataList composable; Row pairs.'
+  react-native:
+    mapping: 'UndMetadataList; View rows.'

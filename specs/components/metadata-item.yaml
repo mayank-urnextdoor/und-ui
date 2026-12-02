@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: metadata-item
+name: 'Metadata item'
+tag: und-metadata-item
+specVersion: 0.1.0
+summary: 'One label and value pair of an und-metadata-list.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [item]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: 'The term (plain text).'
+
+slots:
+  default: 'The value (text, a link, a badge).'
+
+states: [enabled]
+
+tokens:
+  foreground: fg.default
+
+a11y:
+  role: 'none (its parent list draws the pair)'
+  name: 'label'
+  keyboard: []
+  notes:
+    - 'Only meaningful inside an und-metadata-list.'
+
+platforms:
+  web:
+    element: und-metadata-item
+    notes: 'Renders only a slot; the parent list renders the dt and dd.'
+  flutter:
+    mapping: 'UndMetadataItem widget.'
+  swiftui:
+    mapping: 'UndMetadataItem view.'
+  compose:
+    mapping: 'UndMetadataItem composable.'
+  react-native:
+    mapping: 'UndMetadataItem view.'

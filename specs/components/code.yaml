@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: code
+name: 'Code'
+tag: und-code
+specVersion: 0.1.0
+summary: 'Inline code as a real code element.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [code]
+
+props: {}
+
+slots:
+  default: 'The code text.'
+
+states: [enabled]
+
+tokens:
+  background: bg.muted
+  foreground: fg.default
+  fontFamily: typeface.code
+
+a11y:
+  role: 'none (code text)'
+  name: 'n/a (the code is the content)'
+  keyboard: []
+  notes:
+    - 'Long tokens wrap (overflow-wrap anywhere) so they never force sideways scrolling at 320px.'
+
+platforms:
+  web:
+    element: und-code
+    cssClass: .und-code
+    notes: 'The code element lives in the shadow root; the text is slotted. For several lines use und-code-block.'
+  flutter:
+    mapping: 'UndCode widget; Text with the code typeface.'
+  swiftui:
+    mapping: 'UndCode view; Text with the monospaced design.'
+  compose:
+    mapping: 'UndCode composable; Text with FontFamily.Monospace.'
+  react-native:
+    mapping: 'UndCode; Text with a monospace fontFamily.'

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: info-tip
+name: 'Info tip'
+tag: und-info-tip
+specVersion: 0.1.0
+summary: 'A small "i" button that opens a non-modal help popover.'
+status:
+  web: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+anatomy: [trigger, popover, content]
+
+props:
+  label:
+    type: string
+    default: 'More information'
+    attribute: label
+    description: 'Accessible name of the button and the popover (localisable).'
+  placement:
+    type: enum
+    values:
+      [
+        top,
+        top-start,
+        top-end,
+        bottom,
+        bottom-start,
+        bottom-end,
+        left,
+        left-start,
+        left-end,
+        right,
+        right-start,
+        right-end,
+      ]
+    default: 'bottom'
+    attribute: placement
+    description: 'Preferred side of the popover relative to the button; it flips when there is no room.'
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: 'Whether the popover is open.'
+
+events:
+  - name: und-open-change
+    description: 'The popover is about to open or close (from und-popover); cancelable only when opening.'
+    cancelable: true
+    detail: '{ open: boolean; reason: string }'
+
+slots:
+  default: 'The help text (plain text and links).'
+
+states: [enabled, focused, open]
+
+tokens:
+  color: fg.muted
+  size: icon.size
+
+a11y:
+  role: 'button that controls a non-modal dialog'
+  name: 'label'
+  keyboard:
+    - key: 'Enter / Space'
+      action: 'Opens or closes the popover'
+    - key: 'Escape'
+      action: 'Closes it and returns focus to the button'
+    - key: 'Tab'
+      action: 'Moves into the popover content (links) and on; it is not a focus trap'
+  minTarget:
+    web: '24px (WCAG 2.5.8)'
+    webCoarsePointer: '44px'
+  notes:
+    - 'Unlike a tooltip, it opens on activation, so it works with a keyboard and on touch, and can hold links (WCAG 1.4.13 does not apply because nothing opens on hover).'
+    - 'Built on und-popover: top layer, anchor positioning, light dismiss; focus returns to the button on close.'
+    - 'Use it for optional help; text people must read to finish a task belongs in the page.'
+
+platforms:
+  web:
+    element: und-info-tip
+    notes: 'No CSS twin: positioning and light dismiss need the popover element and script.'
+  flutter:
+    mapping: 'UndInfoTip widget; IconButton opening a popup.'
+  swiftui:
+    mapping: 'UndInfoTip view; Button with popover.'
+  compose:
+    mapping: 'UndInfoTip composable; IconButton with Popup.'
+  react-native:
+    mapping: 'UndInfoTip; Pressable with a popover Modal.'

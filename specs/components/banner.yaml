@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: banner
+name: 'Banner'
+tag: und-banner
+specVersion: 0.1.0
+summary: 'A full-width, page-level message bar with optional actions and a dismiss button.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [bar, icon, message, actions, dismissButton]
+
+props:
+  tone:
+    type: enum
+    values: [info, success, warning, danger, neutral]
+    default: 'info'
+    attribute: tone
+    description: 'Color intent and default icon.'
+  live:
+    type: enum
+    values: ['off', polite, assertive]
+    default: 'off'
+    attribute: live
+    description: 'Live region behaviour; off for a banner present on load.'
+  dismissible:
+    type: boolean
+    default: false
+    attribute: dismissible
+    description: 'Shows a dismiss button; pressing it fires und-dismiss and hides the banner.'
+  sticky:
+    type: boolean
+    default: false
+    attribute: sticky
+    description: 'Keeps the banner at the top of its scroll container while scrolling.'
+  label:
+    type: string
+    attribute: label
+    description: 'Makes the banner a named region (role region) so it is listed among the landmarks.'
+  dismissLabel:
+    type: string
+    default: 'Dismiss'
+    attribute: dismiss-label
+    description: 'Accessible name of the dismiss button (localisable).'
+
+events:
+  - name: und-dismiss
+    description: 'Fired before the banner hides after the dismiss button is pressed.'
+    cancelable: true
+    detail: '{ reason: "button" }'
+
+slots:
+  default: 'The message.'
+  icon: 'Replaces the default decorative tone icon.'
+  actions: 'Buttons or links related to the message.'
+
+states: [enabled, focused]
+
+tokens:
+  background.info: status.info.bg
+  border.info: status.info.border
+  icon.color.info: status.info.fg
+
+a11y:
+  role: 'none by default; region with a label; status (live polite) or alert (live assertive)'
+  name: 'label (region only)'
+  keyboard:
+    - key: 'Tab'
+      action: 'Moves to the actions and the dismiss button (no keyboard handling of its own)'
+    - key: 'Enter / Space (dismiss button)'
+      action: 'Dismiss'
+  minTarget:
+    web: '24px (WCAG 2.5.8)'
+    webCoarsePointer: '44px'
+  announce:
+    live: 'Only banners with live polite or assertive announce, and only when inserted or changed after load.'
+  notes:
+    - 'Banner versus alert: und-alert is an in-flow, rounded message for one part of the page (a form, a card). und-banner is a full-width, square bar for something true of the whole page or app (maintenance, offline, verify your email); it can stick to the top and can be a named region. Neither moves focus.'
+    - 'The tone icon is decorative; the text carries the meaning.'
+    - 'It is not the ARIA banner landmark (that is the page header).'
+
+platforms:
+  web:
+    element: und-banner
+    cssClass: .und-banner
+    notes: 'Role and aria-label are attributes on the host. Dismissal in the CSS twin needs your own script.'
+  flutter:
+    mapping: 'UndBanner widget; MaterialBanner style with Semantics(liveRegion) when live.'
+  swiftui:
+    mapping: 'UndBanner view; full-width HStack, AccessibilityNotification when live.'
+  compose:
+    mapping: 'UndBanner composable; Row with liveRegion semantics.'
+  react-native:
+    mapping: 'UndBanner view; accessibilityLiveRegion when live.'

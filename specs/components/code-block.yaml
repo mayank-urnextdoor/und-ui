@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: code-block
+name: 'Code block'
+tag: und-code-block
+specVersion: 0.1.0
+summary: 'A block of code with optional line numbers, a wrap toggle and a copy button.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [block, toolbar, language, wrapButton, copyButton, pre, code, line, lineNumber]
+
+props:
+  code:
+    type: string
+    attribute: code
+    description: 'The code as a string; wins over the element text.'
+  language:
+    type: string
+    attribute: language
+    description: 'Language name. Reflected, shown in the toolbar and exposed to styles as a hook for a later highlighter; it does not change rendering in v1.'
+  lineNumbers:
+    type: boolean
+    default: false
+    attribute: line-numbers
+    description: 'Shows line numbers (not part of the copied or selected text).'
+  startLine:
+    type: number
+    default: 1
+    attribute: start-line
+    description: 'Number of the first line with line-numbers.'
+  wrap:
+    type: boolean
+    default: false
+    attribute: wrap
+    description: 'Wraps long lines instead of scrolling sideways.'
+  wrapToggle:
+    type: boolean
+    default: false
+    attribute: wrap-toggle
+    description: 'Shows a button that toggles wrap.'
+  copyable:
+    type: boolean
+    default: false
+    attribute: copyable
+    description: 'Shows a copy button (Clipboard API).'
+  label:
+    type: string
+    default: 'Code'
+    attribute: label
+    description: 'Accessible name of the scrolling code area (localisable).'
+  copyLabel:
+    type: string
+    default: 'Copy'
+    attribute: copy-label
+    description: 'Text of the copy button (localisable).'
+  copiedLabel:
+    type: string
+    default: 'Copied'
+    attribute: copied-label
+    description: 'Text shown and announced after a successful copy (localisable).'
+  copyFailedLabel:
+    type: string
+    default: 'Copy failed'
+    attribute: copy-failed-label
+    description: 'Message announced when the clipboard refuses the text (localisable).'
+  wrapLabel:
+    type: string
+    default: 'Wrap lines'
+    attribute: wrap-label
+    description: 'Text of the wrap toggle (localisable).'
+
+events:
+  - name: und-copy
+    description: 'The copy button was used; success tells whether the clipboard accepted the text.'
+    detail: '{ success: boolean }'
+  - name: und-wrap-change
+    description: 'The wrap toggle changed wrap.'
+    detail: '{ wrap: boolean }'
+
+slots:
+  default: 'The code as plain text (a common indent and surrounding blank lines are removed). Use the code property for server rendering.'
+
+states: [enabled, focused, pressed]
+
+tokens:
+  background: bg.subtle
+  border: border.subtle
+  fontFamily: typeface.code
+  token.keyword: accent.fg (hook)
+
+a11y:
+  role: 'group (scrolling code area) containing code'
+  name: 'label (default "Code")'
+  keyboard:
+    - key: 'Tab'
+      action: 'Moves to the toggle buttons and the code area'
+    - key: 'Arrow keys / Page keys'
+      action: 'Scroll the focused code area'
+    - key: 'Enter / Space (button)'
+      action: 'Wrap toggle or copy'
+  minTarget:
+    web: '24px (WCAG 2.5.8)'
+    webCoarsePointer: '44px'
+  announce:
+    copy: 'Polite live region: "Copied" or "Copy failed" (localisable).'
+  notes:
+    - 'The code is rendered as text, never as HTML; markup in the code is shown, not run.'
+    - 'The scrolling area is focusable so keyboard users can scroll it (WCAG 2.1.1).'
+    - 'The wrap toggle is a button with aria-pressed.'
+    - 'No syntax highlighting engine in v1: language and the --und-code-token-* properties with .tok-* classes are the hook for one later.'
+
+platforms:
+  web:
+    element: und-code-block
+    cssClass: .und-code-block
+    notes: 'pre and code live in the shadow root. The CSS twin has no copy button, wrap toggle or line numbers (they need script).'
+  flutter:
+    mapping: 'UndCodeBlock widget; SelectableText with a copy IconButton.'
+  swiftui:
+    mapping: 'UndCodeBlock view; Text with textSelection and a copy Button.'
+  compose:
+    mapping: 'UndCodeBlock composable; SelectionContainer with a copy IconButton.'
+  react-native:
+    mapping: 'UndCodeBlock; Text selectable with a copy Pressable.'

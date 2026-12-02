@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: empty-state
+name: 'Empty state'
+tag: und-empty-state
+specVersion: 0.1.0
+summary: 'A placeholder for a list, table or page that has nothing to show yet.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [container, icon, heading, description, actions]
+
+props:
+  heading:
+    type: string
+    attribute: heading
+    description: 'Heading text (use the heading slot for rich content).'
+  headingLevel:
+    type: number
+    default: 2
+    attribute: heading-level
+    description: 'Outline level of the heading, 1 to 6.'
+
+slots:
+  icon: 'A decorative illustration or icon.'
+  heading: 'Rich heading content; replaces the heading attribute.'
+  default: 'The explanation.'
+  actions: 'Buttons or links.'
+
+states: [enabled]
+
+tokens:
+  padding: space.8
+  heading.foreground: fg.default
+  foreground: fg.muted
+
+a11y:
+  role: 'none (a real heading, text and actions)'
+  name: 'n/a'
+  keyboard: []
+  notes:
+    - 'The heading is a real h1 to h6; pick the level that fits the page outline.'
+    - 'Parts without content are not rendered.'
+    - 'Give the icon aria-hidden unless it carries meaning of its own.'
+    - 'It does not announce itself; if it replaces content after a search or filter, announce the result count separately.'
+
+platforms:
+  web:
+    element: und-empty-state
+    cssClass: .und-empty-state
+    notes: 'Slot content is detected with slotchange; empty parts are hidden.'
+  flutter:
+    mapping: 'UndEmptyState widget; centered Column.'
+  swiftui:
+    mapping: 'UndEmptyState view; ContentUnavailableView style.'
+  compose:
+    mapping: 'UndEmptyState composable; centered Column.'
+  react-native:
+    mapping: 'UndEmptyState view; centered View.'
