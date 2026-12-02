@@ -1,0 +1,209 @@
+import { css, html, svg, type PropertyValues, type TemplateResult } from 'lit';
+import { UndElement, warnOnce } from '../../base/UndElement.js';
+import { UndPopover, type PopoverPlacement } from '../popover/popover.js';
+
+const INFO_GLYPH = svg`<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>`;
+
+/**
+ * A small "i" button that opens a non-modal popover with help text. Unlike a
+ * tooltip it works with a keyboard (Enter or Space on the button, Escape to
+ * close) and on touch (tap to open, tap outside to close), and its content
+ * can hold links. Built on `und-popover`: top layer, anchor positioning,
+ * light dismiss, focus returns to the button.
+ *
+ * Name the button with `label` ("About this setting"): it is the accessible
+ * name of both the button and the popover. Use it for help that is a nice to
+ * have; anything people must read to finish the task belongs in the page.
+ *
+ * @summary An "i" button that opens a help popover.
+ * @tag und-info-tip
+ *
+ * @slot - The help text (plain text and links).
+ *
+ * @csspart trigger - The "i" button.
+ * @csspart popover - The und-popover element.
+ *
+ * @cssprop [--und-info-tip-size] - Visible size of the icon.
+ * @cssprop [--und-info-tip-color] - Icon color.
+ *
+ * @fires {CustomEvent<{ open: boolean; reason: string }>} und-open-change - The popover is about to open or close (from `und-popover`).
+ */
+export class UndInfoTip extends UndElement {
+  static override tagName = 'und-info-tip';
+
+  /** Registers the element and the popover it is built on. */
+  static override define(this: typeof UndElement, tagName?: string): void {
+    super.define(tagName);
+    UndPopover.define();
+  }
+
+  static override properties = {
+    label: {},
+    placement: { reflect: true },
+    open: { type: Boolean, reflect: true },
+  };
+
+  static override styles = css`
+    @layer und.components {
+      :host {
+        display: inline-flex;
+        vertical-align: middle;
+      }
+
+      :host([hidden]) {
+        display: none;
+      }
+
+      .trigger {
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-inline-size: var(--und-target-min, 24px);
+        min-block-size: var(--und-target-min, 24px);
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--und-info-tip-color, var(--und-fg-muted, #62646e));
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .trigger:hover {
+        background-color: var(--und-bg-muted-hover, #e9eaef);
+        color: var(--und-fg-default, #23252c);
+      }
+
+      .trigger:focus-visible {
+        outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+        outline-offset: var(--und-focus-ring-offset, 2px);
+      }
+
+      .trigger svg {
+        inline-size: var(--und-info-tip-size, 1.125em);
+        block-size: var(--und-info-tip-size, 1.125em);
+      }
+
+      .content {
+        font-size: var(--und-text-body-sm-size, 0.875rem);
+        line-height: var(--und-text-body-sm-lh, 1.45);
+      }
+
+      @media (pointer: coarse) {
+        .trigger {
+          min-inline-size: var(--und-target-min-coarse, 44px);
+          min-block-size: var(--und-target-min-coarse, 44px);
+        }
+      }
+
+      @media (forced-colors: active) {
+        .trigger {
+          color: ButtonText;
+        }
+
+        .trigger:focus-visible {
+          outline-color: Highlight;
+        }
+      }
+    }
+  `;
+
+  /**
+   * Accessible name of the button and the popover (localise it).
+   * @attr label
+   */
+  declare label: string;
+
+  /**
+   * Preferred side of the popover relative to the button.
+   * @attr placement
+   */
+  declare placement: PopoverPlacement;
+
+  /**
+   * Whether the popover is open.
+   * @attr open
+   */
+  declare open: boolean;
+
+  constructor() {
+    super();
+    this.label = 'More information';
+    this.placement = 'bottom';
+    this.open = false;
+  }
+
+  /** Opens the popover. */
+  show(): void {
+    this.open = true;
+  }
+
+  /** Closes the popover. */
+  hide(): void {
+    this.open = false;
+  }
+
+  get #popover(): UndPopover | null {
+    return this.renderRoot.querySelector<UndPopover>('und-popover');
+  }
+
+  protected override firstUpdated(): void {
+    if (!this.label) warnOnce('info-tip-label', '<und-info-tip> needs a `label`.');
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    const popover = this.#popover;
+    if (!popover || !changed.has('open')) return;
+    if (this.open === popover.open) return;
+    if (this.open) popover.show();
+    else popover.hide();
+  }
+
+  /** Keeps `open` in step when the popover opens or closes on its own. */
+  #onAfterOpen = (): void => {
+    this.open = true;
+  };
+
+  #onAfterClose = (): void => {
+    this.open = false;
+  };
+
+  protected override render(): TemplateResult {
+    return html`<button
+        id="trigger"
+        part="trigger"
+        class="trigger"
+        type="button"
+        aria-label=${this.label}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          ${INFO_GLYPH}
+        </svg></button
+      ><und-popover
+        part="popover"
+        for="trigger"
+        label=${this.label}
+        placement=${this.placement}
+        @und-after-open=${this.#onAfterOpen}
+        @und-after-close=${this.#onAfterClose}
+        ><div class="content"><slot></slot></div
+      ></und-popover>`;
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'und-info-tip': UndInfoTip;
+  }
+}
