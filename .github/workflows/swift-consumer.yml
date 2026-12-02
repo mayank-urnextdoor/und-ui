@@ -1,0 +1,152 @@
+name: swift-consumer
+
+# Acts as a brand-new SwiftPM consumer: a fresh package outside this repository depends on
+#   .package(url: "https://github.com/mayank-urnextdoor/und-ui", from: "0.1.0")
+# exactly as docs/install-native.md says, then resolves and builds it. That proves the published
+# tags resolve (including the X.Y.Z@swift-6 tag rule) and the tagged sources build for someone who
+# is not inside this checkout. Nothing here uses the local tree (no checkout, no `path:`).
+#
+# Runs weekly (toolchain drift on the runner image), on demand, and when a Swift release tag is
+# pushed. On a tag push the consumer asks for `from: "<that tag>"` so the new release is the one
+# that must resolve. One macOS job only: macOS runners are scarce (see swift.yml); if the job is
+# cancelled because no runner picked it up, re-run it.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1' # Mondays 04:17 UTC
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swift-consumer-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  consumer:
+    name: Fresh SwiftPM consumer (resolve + build from the git tag)
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      PACKAGE_URL: https://github.com/mayank-urnextdoor/und-ui
+      # The version docs/install-native.md tells users to write; a tag push overrides it below.
+      DOC_FROM: '0.1.0'
+      REF_TYPE: ${{ github.ref_type }}
+      REF_NAME: ${{ github.ref_name }}
+    steps:
+      - run: xcodebuild -version && swift --version
+
+      - name: Work out the expected version
+        id: want
+        run: |
+          from="$DOC_FROM"
+          if [ "$REF_TYPE" = tag ]; then from="$REF_NAME"; fi
+          major="${from%%.*}"
+          # Swift 6 toolchains resolve from X.Y.Z@swift-6 tags only when any exist (see the docs).
+          # `from:` means up to the next major, so the newest @swift-6 tag in [from, major+1) wins.
+          tags=$(git ls-remote --tags "$PACKAGE_URL" | sed -n 's#.*refs/tags/\([0-9]*\.[0-9]*\.[0-9]*\)@swift-6$#\1#p')
+          echo "Swift 6 release tags: $(echo $tags)"
+          expected=$(printf '%s\n' $tags | awk -F. -v m="$major" '$1 == m' | sort -t. -k1,1n -k2,2n -k3,3n \
+            | awk -v f="$from" 'found || $0 == f { found = 1; last = $0 } END { print last }')
+          if ! printf '%s\n' $tags | grep -qx "$from"; then
+            echo "::error::No ${from}@swift-6 tag on $PACKAGE_URL. Swift 6 consumers cannot resolve ${from}."
+            exit 1
+          fi
+          # Annotated tags: the peeled ^{} line is the commit; fall back to the tag line if lightweight.
+          revision=$(git ls-remote --tags "$PACKAGE_URL" "refs/tags/${expected}" "refs/tags/${expected}^{}" \
+            | awk '{ sha[$2] = $1 } END { p = sha["refs/tags/" e "^{}"]; print (p != "" ? p : sha["refs/tags/" e]) }' e="$expected")
+          echo "from=$from expected=$expected revision=$revision"
+          {
+            echo "from=$from"
+            echo "expected=$expected"
+            echo "revision=$revision"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Create a fresh executable package
+        env:
+          FROM: ${{ steps.want.outputs.from }}
+        run: |
+          dir="$RUNNER_TEMP/MyApp"
+          rm -rf "$dir" && mkdir -p "$dir" && cd "$dir"
+          swift package init --type executable --name MyApp
+          rm -rf Sources
+          mkdir -p Sources/MyApp
+          # Same manifest shape as docs/install-native.md (Package.swift section), as an executable.
+          cat > Package.swift <<EOF
+          // swift-tools-version: 6.0
+          import PackageDescription
+
+          let package = Package(
+              name: "MyApp",
+              platforms: [.iOS(.v17), .macOS(.v14)],
+              dependencies: [
+                  .package(url: "$PACKAGE_URL", from: "$FROM"),
+              ],
+              targets: [
+                  .executableTarget(
+                      name: "MyApp",
+                      dependencies: [.product(name: "UndUI", package: "und-ui")]
+                  ),
+              ]
+          )
+          EOF
+          # SwiftUI-free use of public API: package metadata, tokens re-exported by `import UndUI`,
+          # and the Foundation-level tone enum.
+          cat > Sources/MyApp/main.swift <<'EOF'
+          import UndUI
+
+          print("UndUI.version=\(UndUI.version)")
+          print("UndUI.specVersion=\(UndUI.specVersion)")
+          print("UndTokens.version=\(UndTokens.version)")
+          print("themes=\(UndThemeName.allCases.map(\.rawValue).joined(separator: ","))")
+          print("tones=\(UndTone.allCases.map(\.rawValue).joined(separator: ","))")
+          let c = UndRGBA(0.1, 0.2, 0.3)
+          precondition(c.alpha == 1, "UndRGBA default alpha changed")
+          EOF
+          cat Package.swift
+
+      - name: swift package resolve
+        working-directory: ${{ runner.temp }}/MyApp
+        run: swift package resolve
+
+      - name: Resolved version
+        working-directory: ${{ runner.temp }}/MyApp
+        env:
+          EXPECTED: ${{ steps.want.outputs.expected }}
+          EXPECTED_REVISION: ${{ steps.want.outputs.revision }}
+        run: |
+          swift package show-dependencies
+          swift package show-dependencies --format json | jq -c '.dependencies[] | {identity, url, version}'
+          cat Package.resolved
+          pin=$(jq -c '.pins[] | select(.identity == "und-ui") | .state' Package.resolved)
+          version=$(jq -r '.version // empty' <<<"$pin")
+          revision=$(jq -r '.revision' <<<"$pin")
+          echo "Resolved und-ui $version at $revision (expected $EXPECTED at $EXPECTED_REVISION)"
+          if [ "$version" != "$EXPECTED" ]; then
+            echo "::error::Resolved und-ui '$version', expected $EXPECTED"; exit 1
+          fi
+          if [ "$revision" != "$EXPECTED_REVISION" ]; then
+            echo "::error::Resolved revision $revision is not the commit of tag $EXPECTED ($EXPECTED_REVISION)"; exit 1
+          fi
+          echo "### SwiftPM consumer resolved und-ui $version (\`${revision:0:7}\`)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: swift build
+        working-directory: ${{ runner.temp }}/MyApp
+        run: swift build
+
+      - name: Run it
+        working-directory: ${{ runner.temp }}/MyApp
+        env:
+          EXPECTED: ${{ steps.want.outputs.expected }}
+        run: |
+          out=$(swift run --skip-build MyApp)
+          echo "$out"
+          grep -qx "UndUI.version=$EXPECTED" <<<"$out" \
+            || { echo "::error::UndUI.version does not match the resolved tag $EXPECTED"; exit 1; }
