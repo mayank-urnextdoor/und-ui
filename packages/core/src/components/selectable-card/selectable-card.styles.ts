@@ -123,7 +123,8 @@ export const selectableCardStyles = css`
     }
 
     @media (forced-colors: active) {
-      .und-selectable-card {
+      .und-selectable-card,
+      .und-selectable-card:hover {
         border-color: CanvasText;
       }
 

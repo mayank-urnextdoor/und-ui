@@ -66,7 +66,8 @@ export const radioListStyles = css`
     }
 
     @media (forced-colors: active) {
-      :is(.und-radio-list, und-radio-list) .und-radio {
+      :is(.und-radio-list, und-radio-list) .und-radio,
+      :is(.und-radio-list, und-radio-list) .und-radio:hover {
         border-color: CanvasText;
       }
 

@@ -53,7 +53,11 @@ describe('und-button-group', () => {
       </und-button-group>`,
     );
     await group.updateComplete;
-    const [a, b, c] = [...group.querySelectorAll('und-button')] as [Element, Element, Element];
+    const [a, b, c] = [...group.querySelectorAll('und-button')] as unknown as [
+      Element,
+      Element,
+      Element,
+    ];
     const [ra, rb, rc] = [radius(a), radius(b), radius(c)];
     expect(rb).toBe('0px');
     expect(ra).not.toBe(rb);
@@ -70,7 +74,7 @@ describe('und-button-group', () => {
       </und-button-group>`,
     );
     await group.updateComplete;
-    const [a, b] = [...group.querySelectorAll('und-button')] as [Element, Element];
+    const [a, b] = [...group.querySelectorAll('und-button')] as unknown as [Element, Element];
     expect(getComputedStyle(group).columnGap).not.toBe('0px');
     expect(b.getBoundingClientRect().left - a.getBoundingClientRect().right).toBeGreaterThan(2);
     expect(radius(a)).toBe(radius(b));
@@ -94,12 +98,15 @@ describe('und-button-group', () => {
       UndButtonGroup,
     ];
     await Promise.all([rtl.updateComplete, vertical.updateComplete]);
-    const [first] = [...rtl.querySelectorAll('und-button')] as [Element];
+    const [first] = [...rtl.querySelectorAll('und-button')] as unknown as [Element];
     // In RTL the first button is at the right, so its right corners are round.
     const corners = radius(first).split(' ');
     expect(corners.length).toBeGreaterThan(1);
     expect(getComputedStyle(vertical).flexDirection).toBe('column');
-    const [one, two] = [...vertical.querySelectorAll('und-button')] as [Element, Element];
+    const [one, two] = [...vertical.querySelectorAll('und-button')] as unknown as [
+      Element,
+      Element,
+    ];
     expect(one.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       two.getBoundingClientRect().top + 1,
     );

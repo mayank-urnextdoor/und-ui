@@ -50,6 +50,7 @@ export class UndSelectableCard extends UndCheckableElement {
   constructor() {
     super();
     this.type = 'checkbox';
+    this.addEventListener('keydown', this.#onKeydown);
   }
 
   protected override findProvidedControl(): NativeControl | null {
@@ -82,6 +83,46 @@ export class UndSelectableCard extends UndCheckableElement {
     super.updated(changed);
     if (changed.has('checked')) this.#syncSiblings();
   }
+
+  /** The enabled radio cards that share this card's name and form, in DOM order. */
+  #radioGroup(): UndSelectableCard[] {
+    const root = this.getRootNode() as Document | ShadowRoot;
+    return [...root.querySelectorAll<UndSelectableCard>('und-selectable-card')].filter(
+      (card) =>
+        card.input?.type === 'radio' &&
+        card.name === this.name &&
+        card.form === this.form &&
+        !card.input.disabled,
+    );
+  }
+
+  /**
+   * Arrow keys move and select across radio cards. The browser does this for
+   * radios of one name, but not in every engine across separate elements, so
+   * it is done here (mirrored in RTL), like `und-radio-group` does.
+   */
+  #onKeydown = (event: KeyboardEvent): void => {
+    const input = this.input;
+    if (!input || input.type !== 'radio' || event.target !== input || !input.name) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    let step = (
+      { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>
+    )[event.key];
+    if (!step) return;
+    const horizontal = event.key === 'ArrowLeft' || event.key === 'ArrowRight';
+    if (horizontal && getComputedStyle(input).direction === 'rtl') step = -step;
+    const group = this.#radioGroup();
+    const index = group.indexOf(this);
+    if (index === -1) return;
+    event.preventDefault();
+    const next = group[(index + step + group.length) % group.length]?.input;
+    if (!next || next === input) return;
+    next.focus();
+    if (next.checked) return;
+    next.checked = true;
+    next.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    next.dispatchEvent(new Event('change', { bubbles: true }));
+  };
 
   /** Radio cards: when one becomes checked, the others of the group are not. */
   #syncSiblings(): void {

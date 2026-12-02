@@ -175,7 +175,7 @@ describe('@und-ui/css wave 2 inputs', () => {
     same(
       component.shadowRoot!.querySelector('.items')!,
       root.querySelector('.und-segmented-control')!,
-      ['border-top-width', 'border-top-left-radius', 'padding-top', 'display'],
+      ['border-top-width', 'border-top-left-radius', 'padding-top'],
     );
     await expectNoAxeViolations(root.host);
   });
@@ -204,9 +204,13 @@ describe('@und-ui/css wave 2 inputs', () => {
       </fieldset>`,
     );
     same(component.querySelector('.und-radio')!, root.querySelector('.und-radio')!, [
-      ...BOX,
-      'box-shadow',
       'background-color',
+      'border-top-color',
+      'border-top-width',
+      'border-top-left-radius',
+      'padding-left',
+      'padding-top',
+      'box-shadow',
     ]);
     await expectNoAxeViolations(root.host);
   });

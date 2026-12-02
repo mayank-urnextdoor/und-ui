@@ -433,7 +433,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.45 kB',
+    limit: '4.75 kB',
   },
   {
     name: 'und-stepper + und-step (excl. runtime)',

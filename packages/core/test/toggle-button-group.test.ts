@@ -61,7 +61,10 @@ describe('und-toggle-button-group', () => {
     const group = form.querySelector<UndToggleButtonGroup>('und-toggle-button-group')!;
     group.addEventListener('und-change', (event) => onChange((event as CustomEvent).detail));
     await group.updateComplete;
-    const [bold, italic] = [...group.querySelectorAll('und-button')] as [HTMLElement, HTMLElement];
+    const [bold, italic] = [...group.querySelectorAll('und-button')] as unknown as [
+      HTMLElement,
+      HTMLElement,
+    ];
     await userEvent.click(bold);
     expect(group.value).toEqual(['bold']);
     await userEvent.click(italic);

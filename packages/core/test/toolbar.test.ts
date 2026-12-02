@@ -7,7 +7,7 @@ import {
   resetMedia,
 } from '@und-ui/test-utils';
 import { html } from 'lit';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import '../src/button.js';
 import '../src/icon-button.js';
@@ -39,6 +39,18 @@ const editor = () =>
     </div>`,
   );
 
+/** Waits for the toolbar and the buttons in it to render, so `focus()` reaches the inner buttons. */
+async function ready(toolbar: UndToolbar): Promise<void> {
+  await toolbar.updateComplete;
+  await Promise.all(
+    [
+      ...toolbar.querySelectorAll<HTMLElement & { updateComplete?: Promise<unknown> }>(
+        'und-button',
+      ),
+    ].map((button) => button.updateComplete),
+  );
+}
+
 const active = (): string => (document.activeElement as HTMLElement | null)?.id ?? '';
 const byId = (root: ParentNode, id: string): HTMLElement =>
   root.querySelector<HTMLElement>(`#${id}`)!;
@@ -47,7 +59,7 @@ describe('und-toolbar', () => {
   it('is a named toolbar and one tab stop', async () => {
     const root = await editor();
     const toolbar = root.querySelector<UndToolbar>('und-toolbar')!;
-    await toolbar.updateComplete;
+    await ready(toolbar);
     expect(toolbar.getAttribute('role')).toBe('toolbar');
     await expectRoleAndName(toolbar, 'toolbar', 'Formatting');
     expect(toolbar.hasAttribute('aria-orientation')).toBe(false);
@@ -62,7 +74,7 @@ describe('und-toolbar', () => {
   it('moves with arrow keys, Home and End, skipping disabled controls and wrapping', async () => {
     const root = await editor();
     const toolbar = root.querySelector<UndToolbar>('und-toolbar')!;
-    await toolbar.updateComplete;
+    await ready(toolbar);
     byId(root, 'b1').focus();
     await userEvent.keyboard('{ArrowRight}');
     expect(active()).toBe('b2');
@@ -75,7 +87,7 @@ describe('und-toolbar', () => {
   it('leaves arrow keys to selects and text inputs, and returns to the last focused control', async () => {
     const root = await editor();
     const toolbar = root.querySelector<UndToolbar>('und-toolbar')!;
-    await toolbar.updateComplete;
+    await ready(toolbar);
     byId(root, 'help').focus();
     await userEvent.keyboard('{ArrowRight}');
     expect(active()).toBe('find');
@@ -101,7 +113,7 @@ describe('und-toolbar', () => {
         </und-toolbar>
       </div>`,
     );
-    await wrapper.querySelector<UndToolbar>('und-toolbar')!.updateComplete;
+    await ready(wrapper.querySelector<UndToolbar>('und-toolbar')!);
     byId(wrapper, 'r1').focus();
     await userEvent.keyboard('{ArrowLeft}');
     expect(active()).toBe('r2');
@@ -117,13 +129,17 @@ describe('und-toolbar', () => {
       </und-toolbar>`,
     );
     const toolbar = wrapper as unknown as UndToolbar;
-    await toolbar.updateComplete;
+    await ready(toolbar);
     expect(toolbar.getAttribute('aria-orientation')).toBe('vertical');
     byId(toolbar, 'v1').focus();
+    await vi.waitFor(() => expect(active()).toBe('v1'));
+    // The cross-axis arrow does not move the tab stop.
     await userEvent.keyboard('{ArrowRight}');
-    expect(active()).toBe('v1');
+    expect(toolbar.items.map((item) => item.tabIndex)).toEqual([0, -1]);
+    byId(toolbar, 'v1').focus();
+    await vi.waitFor(() => expect(active()).toBe('v1'));
     await userEvent.keyboard('{ArrowDown}');
-    expect(active()).toBe('v2');
+    await vi.waitFor(() => expect(active()).toBe('v2'));
     await userEvent.keyboard('{ArrowUp}');
     expect(active()).toBe('v1');
   });
@@ -131,7 +147,7 @@ describe('und-toolbar', () => {
   it('keeps one tab stop when controls are added, removed or disabled later', async () => {
     const root = await editor();
     const toolbar = root.querySelector<UndToolbar>('und-toolbar')!;
-    await toolbar.updateComplete;
+    await ready(toolbar);
     const extra = document.createElement('und-button');
     extra.id = 'late';
     extra.textContent = 'Late';
@@ -152,7 +168,7 @@ describe('und-toolbar', () => {
   it('honours forced colors', async () => {
     const root = await editor();
     const toolbar = root.querySelector<UndToolbar>('und-toolbar')!;
-    await toolbar.updateComplete;
+    await ready(toolbar);
     await emulateMedia({ forcedColors: 'active' });
     if (matchMedia('(forced-colors: active)').matches) {
       expect(getComputedStyle(toolbar).borderTopColor).toBe(systemColor('CanvasText'));

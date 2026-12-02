@@ -89,7 +89,8 @@ export const checkboxListStyles = css`
     }
 
     @media (forced-colors: active) {
-      :is(.und-checkbox-list, und-checkbox-list) .und-checkbox {
+      :is(.und-checkbox-list, und-checkbox-list) .und-checkbox,
+      :is(.und-checkbox-list, und-checkbox-list) .und-checkbox:hover {
         border-color: CanvasText;
       }
 

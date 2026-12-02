@@ -19282,6 +19282,23 @@
             },
             {
               "kind": "method",
+              "name": "#radioGroup",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UndSelectableCard[]"
+                }
+              },
+              "description": "The enabled radio cards that share this card's name and form, in DOM order."
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "description": "Arrow keys move and select across radio cards. The browser does this for\nradios of one name, but not in every engine across separate elements, so\nit is done here (mirrored in RTL), like `und-radio-group` does."
+            },
+            {
+              "kind": "method",
               "name": "#syncSiblings",
               "privacy": "private",
               "return": {
