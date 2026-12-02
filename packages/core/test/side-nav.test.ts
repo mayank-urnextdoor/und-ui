@@ -64,6 +64,9 @@ const items = (el: UndSideNav): UndSideNavItem[] => [
 const section = (el: UndSideNav): UndSideNavSection =>
   el.querySelector<UndSideNavSection>('und-side-nav-section')!;
 
+const tabSkipsLinks =
+  /AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent); // Safari's Tab skips links and buttons by default
+
 describe('und-side-nav', () => {
   it('is a labelled navigation landmark with aria-current on the active link', async () => {
     const el = await mount();
@@ -141,7 +144,7 @@ describe('und-side-nav', () => {
     expect(section(nav).expanded).toBe(true);
   });
 
-  it('moves through links and buttons with Tab (no roving)', async () => {
+  it.skipIf(tabSkipsLinks)('moves through links and buttons with Tab (no roving)', async () => {
     const el = await mount();
     const [home, inbox] = items(el);
     home!.shadowRoot!.querySelector('a')!.focus();
@@ -179,22 +182,25 @@ describe('und-side-nav', () => {
     expect(el.getBoundingClientRect().width).toBeLessThan(expandedWidth);
   });
 
-  it('shows a hint in the rail on focus and dismisses it with Escape', async () => {
-    const el = await mount('ltr', 'collapsed');
-    const [home] = items(el);
-    const tip = home!.shadowRoot!.querySelector<HTMLElement>('.tip')!;
-    expect(tip.textContent?.trim()).toBe('Home');
-    expect(tip.getAttribute('aria-hidden')).toBe('true');
-    expect(getComputedStyle(tip).display).toBe('none');
-    const before = document.createElement('button');
-    before.textContent = 'B';
-    el.parentElement!.prepend(before);
-    before.focus();
-    await userEvent.keyboard('{Tab}');
-    expect(getComputedStyle(tip).display).toBe('block');
-    await userEvent.keyboard('{Escape}');
-    expect(getComputedStyle(tip).display).toBe('none');
-  });
+  it.skipIf(tabSkipsLinks)(
+    'shows a hint in the rail on focus and dismisses it with Escape',
+    async () => {
+      const el = await mount('ltr', 'collapsed');
+      const [home] = items(el);
+      const tip = home!.shadowRoot!.querySelector<HTMLElement>('.tip')!;
+      expect(tip.textContent?.trim()).toBe('Home');
+      expect(tip.getAttribute('aria-hidden')).toBe('true');
+      expect(getComputedStyle(tip).display).toBe('none');
+      const before = document.createElement('button');
+      before.textContent = 'B';
+      el.parentElement!.prepend(before);
+      before.focus();
+      await userEvent.keyboard('{Tab}');
+      expect(getComputedStyle(tip).display).toBe('block');
+      await userEvent.keyboard('{Escape}');
+      expect(getComputedStyle(tip).display).toBe('none');
+    },
+  );
 
   it('opening a section from the rail widens the nav first', async () => {
     const el = await mount('ltr', 'collapsed');

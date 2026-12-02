@@ -161,7 +161,7 @@ export class UndSideNav extends UndElement {
   protected override render(): TemplateResult {
     const toggleLabel = this.collapsed ? this.expandLabel : this.collapseLabel;
     return html`<nav part="nav" class="nav" aria-label=${this.label}>
-      <div part="list" class="list" role="list">
+      <div part="list" class="list" role="list" tabindex="-1">
         <slot @slotchange=${this.#syncRail}></slot>
       </div>
       ${

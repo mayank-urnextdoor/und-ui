@@ -63,7 +63,7 @@ export class UndTabMenu extends UndElement {
 
   protected override render(): TemplateResult {
     return html`<nav part="nav" aria-label=${this.label}>
-      <div part="list" class="list"><slot></slot></div>
+      <div part="list" class="list" tabindex="-1"><slot></slot></div>
     </nav>`;
   }
 }
