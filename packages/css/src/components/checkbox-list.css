@@ -80,6 +80,18 @@
     z-index: 1;
   }
 
+  /* A disabled row dims its control and label, not its description (which stays readable). */
+  :is(.und-checkbox-list, und-checkbox-list) .und-checkbox:has(.und-checkbox__input:disabled) {
+    background: var(--und-bg-muted, #f1f2f6);
+    opacity: 1;
+  }
+
+  :is(.und-checkbox-list, und-checkbox-list)
+    .und-checkbox:has(.und-checkbox__input:disabled)
+    :is(.und-checkbox__control, .und-checkbox__label) {
+    opacity: var(--und-disabled-opacity, 0.55);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     :is(.und-checkbox-list, und-checkbox-list) .und-checkbox {
       transition: none;

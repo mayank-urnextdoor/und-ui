@@ -100,7 +100,9 @@ describe('und-button-group', () => {
     expect(corners.length).toBeGreaterThan(1);
     expect(getComputedStyle(vertical).flexDirection).toBe('column');
     const [one, two] = [...vertical.querySelectorAll('und-button')] as [Element, Element];
-    expect(one.getBoundingClientRect().bottom).toBeLessThanOrEqual(two.getBoundingClientRect().top + 1);
+    expect(one.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      two.getBoundingClientRect().top + 1,
+    );
   });
 
   it('honours forced colors without losing the border line', async () => {

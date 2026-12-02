@@ -47,6 +47,18 @@ export const radioListStyles = css`
       z-index: 1;
     }
 
+    /* A disabled row dims its control and label, not its description (which stays readable). */
+    :is(.und-radio-list, und-radio-list) .und-radio:has(.und-radio__input:disabled) {
+      background: var(--und-bg-muted, #f1f2f6);
+      opacity: 1;
+    }
+
+    :is(.und-radio-list, und-radio-list)
+      .und-radio:has(.und-radio__input:disabled)
+      :is(.und-radio__control, .und-radio__label) {
+      opacity: var(--und-disabled-opacity, 0.55);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       :is(.und-radio-list, und-radio-list) .und-radio {
         transition: none;

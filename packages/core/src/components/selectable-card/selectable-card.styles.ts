@@ -101,7 +101,13 @@ export const selectableCardStyles = css`
       border-color: var(--und-status-danger-fg, #b81e27);
     }
 
+    /* A disabled card dims its control and title, not its description (which stays readable). */
     .und-selectable-card:has(.und-selectable-card__input:disabled) {
+      background: var(--und-bg-muted, #f1f2f6);
+    }
+
+    .und-selectable-card:has(.und-selectable-card__input:disabled)
+      :is(.und-selectable-card__control, .und-selectable-card__label) {
       opacity: var(--und-disabled-opacity, 0.55);
     }
 
@@ -145,7 +151,6 @@ export const selectableCardStyles = css`
 
       .und-selectable-card:has(.und-selectable-card__input:disabled) {
         border-color: GrayText;
-        opacity: 1;
       }
     }
   }

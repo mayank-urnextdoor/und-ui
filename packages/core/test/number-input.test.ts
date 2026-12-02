@@ -20,7 +20,8 @@ afterEach(async () => {
   await resetMedia();
 });
 
-const inputOf = (el: UndNumberInput): HTMLInputElement => el.querySelector('.und-number-input__input')!;
+const inputOf = (el: UndNumberInput): HTMLInputElement =>
+  el.querySelector('.und-number-input__input')!;
 
 /** A form holding one number input built from `attrs` (a string of attributes) before it connects. */
 async function mount(attrs = ''): Promise<HTMLFormElement> {
