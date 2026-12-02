@@ -171,7 +171,11 @@ export function parseMarkdown(source: string, depth = 0): BlockNode[] {
         const b = BULLET.exec(current);
         const o = ORDERED.exec(current);
         const match = isOrdered ? o : b;
-        if (match && !HR.test(current) && (itemLines === null || leadingSpaces(current) < contentIndent)) {
+        if (
+          match &&
+          !HR.test(current) &&
+          (itemLines === null || leadingSpaces(current) < contentIndent)
+        ) {
           flush();
           const marker = isOrdered ? `${match[2] ?? ''}${match[3] ?? ''}` : (match[2] ?? '-');
           contentIndent = (match[1]?.length ?? 0) + marker.length + 1;
@@ -474,11 +478,7 @@ interface LinkMatch {
 }
 
 /** Parses `[label](destination "title")` starting at `start` (the `[`). */
-function parseLink(
-  text: string,
-  start: number,
-  budget: { left: number },
-): LinkMatch | null {
+function parseLink(text: string, start: number, budget: { left: number }): LinkMatch | null {
   if (budget.left <= 0) return null;
   // Matching bracket (balanced, escapes skipped).
   let nesting = 0;
@@ -506,7 +506,7 @@ function parseLink(
 
   let p = close + 2;
   while (text[p] === ' ' || text[p] === '\t') p += 1;
-  let href = '';
+  let href: string;
   if (text[p] === '<') {
     const end = text.indexOf('>', p + 1);
     if (end === -1 || text.slice(p + 1, end).includes('\n')) return null;

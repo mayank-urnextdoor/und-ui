@@ -150,7 +150,10 @@ describe('SSR (@lit-labs/ssr): chat kit and companions', () => {
     const { html } = await import('lit');
     await import('../../src/carousel.js');
     const output = await renderToString(
-      html`<und-carousel label="Offers"><div>One</div><div>Two</div></und-carousel>`,
+      html`<und-carousel label="Offers"
+        ><div>One</div>
+        <div>Two</div></und-carousel
+      >`,
     );
     expect(output).toContain('shadowrootmode="open"');
     expect(output).toContain('One');

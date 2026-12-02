@@ -14,7 +14,9 @@ import componentStyles from '../../core/src/components/accordion/accordion.style
 const sheet = new CSSStyleSheet();
 
 beforeAll(() => {
-  sheet.replaceSync(`@layer und.tokens, und.base, und.components, und.utilities;\n${collapsibleCss}`);
+  sheet.replaceSync(
+    `@layer und.tokens, und.base, und.components, und.utilities;\n${collapsibleCss}`,
+  );
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 });
 

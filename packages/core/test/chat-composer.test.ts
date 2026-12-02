@@ -1,9 +1,4 @@
-import {
-  ariaSnapshot,
-  cleanupFixtures,
-  expectNoAxeViolations,
-  fixture,
-} from '@und-ui/test-utils';
+import { ariaSnapshot, cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html, type TemplateResult } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
@@ -32,7 +27,9 @@ const button = (el: UndChatComposer, part: 'send' | 'stop'): HTMLButtonElement |
 
 function collectSends(el: UndChatComposer): string[] {
   const sent: string[] = [];
-  el.addEventListener('und-send', (event) => sent.push((event as CustomEvent<{ value: string }>).detail.value));
+  el.addEventListener('und-send', (event) =>
+    sent.push((event as CustomEvent<{ value: string }>).detail.value),
+  );
   return sent;
 }
 
@@ -241,7 +238,11 @@ describe('und-chat-composer', () => {
   it('exposes value, name and maxlength and joins an enclosing form', async () => {
     const form = await fixture<HTMLFormElement>(
       html`<form>
-        <und-chat-composer name="message" maxlength="12" placeholder="Ask anything"></und-chat-composer>
+        <und-chat-composer
+          name="message"
+          maxlength="12"
+          placeholder="Ask anything"
+        ></und-chat-composer>
       </form>`,
     );
     const el = form.querySelector<UndChatComposer>('und-chat-composer')!;
@@ -278,7 +279,9 @@ describe('und-chat-composer', () => {
     );
     await vi.waitFor(() => {
       for (const name of ['attachments', 'leading', 'hint']) {
-        expect(el.shadowRoot!.querySelector(`.${name}`)!.classList.contains('has-content')).toBe(true);
+        expect(el.shadowRoot!.querySelector(`.${name}`)!.classList.contains('has-content')).toBe(
+          true,
+        );
       }
     });
     await expectNoAxeViolations(el);

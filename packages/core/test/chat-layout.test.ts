@@ -1,9 +1,4 @@
-import {
-  ariaSnapshot,
-  cleanupFixtures,
-  expectNoAxeViolations,
-  fixture,
-} from '@und-ui/test-utils';
+import { ariaSnapshot, cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands } from 'vitest/browser';

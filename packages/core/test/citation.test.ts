@@ -1,9 +1,4 @@
-import {
-  ariaSnapshot,
-  cleanupFixtures,
-  expectNoAxeViolations,
-  fixture,
-} from '@und-ui/test-utils';
+import { ariaSnapshot, cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
@@ -40,7 +35,12 @@ describe('und-citation', () => {
   });
 
   it('drops unsafe or missing hrefs to plain text', async () => {
-    for (const href of ['javascript:alert(1)', ' JavaScript:alert(1)', 'data:text/html,x', undefined]) {
+    for (const href of [
+      'javascript:alert(1)',
+      ' JavaScript:alert(1)',
+      'data:text/html,x',
+      undefined,
+    ]) {
       const el = await fixture<UndCitation>(html`<und-citation index="1"></und-citation>`);
       el.href = href;
       await el.updateComplete;
@@ -92,7 +92,9 @@ describe('und-citation', () => {
 
   it('formats the number for the page language and mirrors in RTL', async () => {
     const wrapper = await fixture<HTMLDivElement>(
-      html`<div lang="hi-IN-u-nu-deva" dir="rtl"><und-citation index="12" href="/a"></und-citation></div>`,
+      html`<div lang="hi-IN-u-nu-deva" dir="rtl">
+        <und-citation index="12" href="/a"></und-citation>
+      </div>`,
     );
     const el = wrapper.querySelector<UndCitation>('und-citation')!;
     await el.updateComplete;

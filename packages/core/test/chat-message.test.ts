@@ -1,9 +1,4 @@
-import {
-  ariaSnapshot,
-  cleanupFixtures,
-  expectNoAxeViolations,
-  fixture,
-} from '@und-ui/test-utils';
+import { ariaSnapshot, cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
@@ -21,7 +16,9 @@ const part = (el: UndChatMessage, selector: string): HTMLElement | null =>
   el.shadowRoot!.querySelector<HTMLElement>(selector);
 const markdown = (el: UndChatMessage): UndMarkdown => part(el, 'und-markdown') as UndMarkdown;
 
-async function mount(template = html`<und-chat-message></und-chat-message>`): Promise<UndChatMessage> {
+async function mount(
+  template = html`<und-chat-message></und-chat-message>`,
+): Promise<UndChatMessage> {
   const el = await fixture<UndChatMessage>(template);
   await el.updateComplete;
   return el;
@@ -135,7 +132,9 @@ describe('und-chat-message', () => {
 
   it('stops the cursor animation under reduced motion', async () => {
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
-    const el = await mount(html`<und-chat-message variant="user" streaming text="a"></und-chat-message>`);
+    const el = await mount(
+      html`<und-chat-message variant="user" streaming text="a"></und-chat-message>`,
+    );
     expect(getComputedStyle(part(el, '.cursor')!).animationName).toBe('none');
   });
 
@@ -152,7 +151,12 @@ describe('und-chat-message', () => {
     const el = await mount();
     el.toolCalls = [
       { name: 'search_orders', status: 'running', input: '{"q":"chai"}' },
-      { name: 'send_email', status: 'error', input: '<b>x</b>', output: '<img src=x onerror=alert(1)>' },
+      {
+        name: 'send_email',
+        status: 'error',
+        input: '<b>x</b>',
+        output: '<img src=x onerror=alert(1)>',
+      },
     ];
     await el.updateComplete;
     const tools = el.shadowRoot!.querySelectorAll('details.tool');

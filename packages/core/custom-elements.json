@@ -2210,7 +2210,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A carousel after the WAI-ARIA Authoring Practices pattern. Each direct child\r\nis one slide; only the current slide is visible. The host is a `region` with\r\n`aria-roledescription=\"carousel\"`, every slide is a `group` (or `tabpanel`\r\nwith the tab picker) with `aria-roledescription=\"slide\"` and a label such as\r\n\"2 of 5\". Previous and next buttons and a slide picker (tabs by default)\r\nmove between slides; touch users can swipe.\r\n\r\nAutomatic rotation is OFF by default. With `autoplay` it shows a\r\nstart/stop button, stops when the pointer is over the carousel, stops for\r\ngood when keyboard focus enters it (until the reader presses start), does\r\nnot start under `prefers-reduced-motion`, and makes the slide area\r\n`aria-live=\"off\"` while rotating (`polite` otherwise).",
+          "description": "A carousel after the WAI-ARIA Authoring Practices pattern. Each direct child\nis one slide; only the current slide is visible. The host is a `region` with\n`aria-roledescription=\"carousel\"`, every slide is a `group` (or `tabpanel`\nwith the tab picker) with `aria-roledescription=\"slide\"` and a label such as\n\"2 of 5\". Previous and next buttons and a slide picker (tabs by default)\nmove between slides; touch users can swipe.\n\nAutomatic rotation is OFF by default. With `autoplay` it shows a\nstart/stop button, stops when the pointer is over the carousel, stops for\ngood when keyboard focus enters it (until the reader presses start), does\nnot start under `prefers-reduced-motion`, and makes the slide area\n`aria-live=\"off\"` while rotating (`polite` otherwise).",
           "name": "UndCarousel",
           "cssProperties": [
             {
@@ -2421,8 +2421,7 @@
               "type": {
                 "text": "number"
               },
-              "default": "0",
-              "attribute": "count"
+              "default": "0"
             },
             {
               "kind": "field",
@@ -2431,8 +2430,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "playing"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -2812,22 +2810,6 @@
               "fieldName": "pauseLabel",
               "attribute": "pause-label",
               "default": "'Stop automatic slide show'"
-            },
-            {
-              "name": "count",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "fieldName": "count"
-            },
-            {
-              "name": "playing",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "playing"
             }
           ],
           "superclass": {
@@ -2856,7 +2838,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The message box of a conversation: a textarea that grows with its text, a\r\nsend button and, while a reply is being generated, a stop button. The\r\n`<textarea>` is a real light-DOM element (native spellcheck, autofill,\r\npassword managers and form participation through `name`).\r\n\r\nEnter sends and Shift+Enter inserts a newline (`send-key=\"mod-enter\"`\r\nflips that, `none` leaves sending to the button). Input method editors\r\nare respected: a key pressed while composing (`isComposing`, keyCode 229,\r\nor between `compositionstart` and `compositionend`) never sends.\r\n\r\n`und-send` is cancelable: the composer clears itself after it unless the\r\nhandler calls `preventDefault()`.",
+          "description": "The message box of a conversation: a textarea that grows with its text, a\nsend button and, while a reply is being generated, a stop button. The\n`<textarea>` is a real light-DOM element (native spellcheck, autofill,\npassword managers and form participation through `name`).\n\nEnter sends and Shift+Enter inserts a newline (`send-key=\"mod-enter\"`\nflips that, `none` leaves sending to the button). Input method editors\nare respected: a key pressed while composing (`isComposing`, keyCode 229,\nor between `compositionstart` and `compositionend`) never sends.\n\n`und-send` is cancelable: the composer clears itself after it unless the\nhandler calls `preventDefault()`.",
           "name": "UndChatComposer",
           "cssProperties": [
             {
@@ -2968,7 +2950,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "A send is in flight: the send button shows a spinner, reports `aria-busy`\r\nand ignores activation (it stays focusable).",
+              "description": "A send is in flight: the send button shows a spinner, reports `aria-busy`\nand ignores activation (it stays focusable).",
               "attribute": "loading",
               "default": "false",
               "reflects": true
@@ -2980,7 +2962,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "A reply is being generated: the stop button replaces the send button and\r\nsending is blocked.",
+              "description": "A reply is being generated: the stop button replaces the send button and\nsending is blocked.",
               "attribute": "generating",
               "default": "false",
               "reflects": true
@@ -3036,8 +3018,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "hasText"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -3046,8 +3027,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "hasAttachments"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -3056,8 +3036,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "hasLeading"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -3066,8 +3045,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "hasHint"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -3129,7 +3107,7 @@
                   "text": "boolean"
                 }
               },
-              "description": "Sends the current text as if the user pressed the send key. Returns\r\n`false` when nothing was sent (empty, disabled, busy, generating, or a\r\nlistener cancelled `und-send`, in which case the text is kept)."
+              "description": "Sends the current text as if the user pressed the send key. Returns\n`false` when nothing was sent (empty, disabled, busy, generating, or a\nlistener cancelled `und-send`, in which case the text is kept)."
             },
             {
               "kind": "method",
@@ -3256,7 +3234,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "A send is in flight: the send button shows a spinner, reports `aria-busy`\r\nand ignores activation (it stays focusable).",
+              "description": "A send is in flight: the send button shows a spinner, reports `aria-busy`\nand ignores activation (it stays focusable).",
               "fieldName": "loading",
               "attribute": "loading",
               "default": "false"
@@ -3266,7 +3244,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "A reply is being generated: the stop button replaces the send button and\r\nsending is blocked.",
+              "description": "A reply is being generated: the stop button replaces the send button and\nsending is blocked.",
               "fieldName": "generating",
               "attribute": "generating",
               "default": "false"
@@ -3309,38 +3287,6 @@
               "description": "Maximum length of the message (UTF-16 code units, native).",
               "fieldName": "maxLength",
               "attribute": "maxlength"
-            },
-            {
-              "name": "hasText",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasText"
-            },
-            {
-              "name": "hasAttachments",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasAttachments"
-            },
-            {
-              "name": "hasLeading",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasLeading"
-            },
-            {
-              "name": "hasHint",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasHint"
             }
           ],
           "superclass": {
@@ -3369,7 +3315,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The frame of a conversation: a scrolling message list and a composer\r\nregion. The list is a `role=\"log\"` region. It follows new content while the\r\nreader is at the bottom, stops following as soon as they scroll up, and then\r\nshows a \"Jump to latest\" button.\r\n\r\nStreaming does not spam screen readers: while any `und-chat-message` inside\r\nis `streaming`, the log is `aria-live=\"off\"` and `aria-busy`. When the\r\nmessage completes, the log announces it once (author and the start of the\r\ntext, through the shared live announcer). Messages that are not streamed\r\nare announced by the log itself (`polite`).\r\n\r\nGive the element a height (`--und-chat-layout-height`, or a sized parent):\r\nthe list scrolls inside it and the composer stays at the bottom.",
+          "description": "The frame of a conversation: a scrolling message list and a composer\nregion. The list is a `role=\"log\"` region. It follows new content while the\nreader is at the bottom, stops following as soon as they scroll up, and then\nshows a \"Jump to latest\" button.\n\nStreaming does not spam screen readers: while any `und-chat-message` inside\nis `streaming`, the log is `aria-live=\"off\"` and `aria-busy`. When the\nmessage completes, the log announces it once (author and the start of the\ntext, through the shared live announcer). Messages that are not streamed\nare announced by the log itself (`polite`).\n\nGive the element a height (`--und-chat-layout-height`, or a sized parent):\nthe list scrolls inside it and the composer stays at the bottom.",
           "name": "UndChatLayout",
           "cssProperties": [
             {
@@ -3482,8 +3428,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "true",
-              "attribute": "pinned"
+              "default": "true"
             },
             {
               "kind": "field",
@@ -3492,8 +3437,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "busy"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -3502,8 +3446,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "hasHeader"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -3512,8 +3455,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "hasComposer"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -3684,38 +3626,6 @@
               "fieldName": "noAnnounce",
               "attribute": "no-announce",
               "default": "false"
-            },
-            {
-              "name": "pinned",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "true",
-              "fieldName": "pinned"
-            },
-            {
-              "name": "busy",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "busy"
-            },
-            {
-              "name": "hasHeader",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasHeader"
-            },
-            {
-              "name": "hasComposer",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasComposer"
             }
           ],
           "superclass": {
@@ -3744,7 +3654,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "One message in a conversation: avatar, author, time, status, a bubble, an\r\noptional list of tool calls and a list of sources. Content is the `text`\r\nproperty (plain or safe Markdown) and/or the default slot.\r\n\r\nFor streaming, set `streaming`, call `appendText(chunk)` for every chunk and\r\n`finish()` (or clear `streaming`) at the end. A typing cursor shows while\r\nstreaming (still under reduced motion). On completion the element fires\r\n`und-message-complete`, which `und-chat-layout` turns into one screen reader\r\nannouncement instead of a stream of partial updates.",
+          "description": "One message in a conversation: avatar, author, time, status, a bubble, an\noptional list of tool calls and a list of sources. Content is the `text`\nproperty (plain or safe Markdown) and/or the default slot.\n\nFor streaming, set `streaming`, call `appendText(chunk)` for every chunk and\n`finish()` (or clear `streaming`) at the end. A typing cursor shows while\nstreaming (still under reduced motion). On completion the element fires\n`und-message-complete`, which `und-chat-layout` turns into one screen reader\nannouncement instead of a stream of partial updates.",
           "name": "UndChatMessage",
           "cssProperties": [
             {
@@ -3844,7 +3754,7 @@
               "type": {
                 "text": "string | number | Date | undefined"
               },
-              "description": "When the message was sent: an ISO 8601 string or epoch milliseconds.\r\nFormatted with `Intl.DateTimeFormat` in the page language.",
+              "description": "When the message was sent: an ISO 8601 string or epoch milliseconds.\nFormatted with `Intl.DateTimeFormat` in the page language.",
               "attribute": "time"
             },
             {
@@ -3876,7 +3786,7 @@
               "type": {
                 "text": "'auto' | 'markdown' | 'plain'"
               },
-              "description": "`markdown` renders safe Markdown, `plain` keeps the text as typed; `auto`\r\n(default) is `plain` for user messages and `markdown` for the rest.",
+              "description": "`markdown` renders safe Markdown, `plain` keeps the text as typed; `auto`\n(default) is `plain` for user messages and `markdown` for the rest.",
               "attribute": "format",
               "default": "'auto'"
             },
@@ -3929,8 +3839,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "hasAvatar"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -3939,8 +3848,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "hasSlotted"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -4148,7 +4056,7 @@
               "type": {
                 "text": "string | number | Date | undefined"
               },
-              "description": "When the message was sent: an ISO 8601 string or epoch milliseconds.\r\nFormatted with `Intl.DateTimeFormat` in the page language.",
+              "description": "When the message was sent: an ISO 8601 string or epoch milliseconds.\nFormatted with `Intl.DateTimeFormat` in the page language.",
               "fieldName": "time",
               "attribute": "time"
             },
@@ -4176,7 +4084,7 @@
               "type": {
                 "text": "'auto' | 'markdown' | 'plain'"
               },
-              "description": "`markdown` renders safe Markdown, `plain` keeps the text as typed; `auto`\r\n(default) is `plain` for user messages and `markdown` for the rest.",
+              "description": "`markdown` renders safe Markdown, `plain` keeps the text as typed; `auto`\n(default) is `plain` for user messages and `markdown` for the rest.",
               "fieldName": "format",
               "attribute": "format",
               "default": "'auto'"
@@ -4190,22 +4098,6 @@
               "fieldName": "streaming",
               "attribute": "streaming",
               "default": "false"
-            },
-            {
-              "name": "hasAvatar",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasAvatar"
-            },
-            {
-              "name": "hasSlotted",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasSlotted"
             }
           ],
           "superclass": {
@@ -5990,8 +5882,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "hasPreview"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -6000,8 +5891,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "dismissed"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -6080,22 +5970,6 @@
               "description": "Title of the source, used in the accessible name.",
               "fieldName": "sourceTitle",
               "attribute": "source-title"
-            },
-            {
-              "name": "hasPreview",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "hasPreview"
-            },
-            {
-              "name": "dismissed",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "dismissed"
             }
           ],
           "superclass": {
@@ -6124,7 +5998,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A single disclosure on a native `<details>` and `<summary>`, so it works\r\nbefore JavaScript loads and is found by find-in-page. It is the one-item\r\nsibling of `und-accordion` and shares its styles and custom properties.\r\n`open` stays in sync with the `details` in both directions.",
+          "description": "A single disclosure on a native `<details>` and `<summary>`, so it works\nbefore JavaScript loads and is found by find-in-page. It is the one-item\nsibling of `und-accordion` and shares its styles and custom properties.\n`open` stays in sync with the `details` in both directions.",
           "name": "UndCollapsible",
           "cssProperties": [
             {
@@ -11534,7 +11408,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Renders a safe subset of Markdown (headings, paragraphs, emphasis, links,\r\nlists, inline code, code blocks, block quotes, tables) to DOM nodes inside\r\nits shadow root. The element never uses HTML strings: raw HTML in the\r\nMarkdown is shown as text, links go through the URL allowlist (so\r\n`javascript:` links lose their link) and get `rel=\"nofollow ugc\"` plus\r\n`noopener noreferrer` when they open a new tab. Images are shown as links,\r\nnever loaded.\r\n\r\nSet `streaming` while text arrives with `appendText()`: the element\r\nre-renders at most once per animation frame and shows a typing cursor\r\n(still, under reduced motion). Code blocks render as plain `pre` and `code`\r\n(planned: reuse `und-code-block` with syntax highlighting and a copy\r\nbutton once it ships).",
+          "description": "Renders a safe subset of Markdown (headings, paragraphs, emphasis, links,\nlists, inline code, code blocks, block quotes, tables) to DOM nodes inside\nits shadow root. The element never uses HTML strings: raw HTML in the\nMarkdown is shown as text, links go through the URL allowlist (so\n`javascript:` links lose their link) and get `rel=\"nofollow ugc\"` plus\n`noopener noreferrer` when they open a new tab. Images are shown as links,\nnever loaded.\n\nSet `streaming` while text arrives with `appendText()`: the element\nre-renders at most once per animation frame and shows a typing cursor\n(still, under reduced motion). Code blocks render as plain `pre` and `code`\n(planned: reuse `und-code-block` with syntax highlighting and a copy\nbutton once it ships).",
           "name": "UndMarkdown",
           "cssProperties": [
             {
@@ -11595,7 +11469,7 @@
               "type": {
                 "text": "number"
               },
-              "description": "Added to heading levels so a `#` does not compete with the page's own\r\n`h1` (default 2: `#` renders as `h3`; the result is capped at `h6`).",
+              "description": "Added to heading levels so a `#` does not compete with the page's own\n`h1` (default 2: `#` renders as `h3`; the result is capped at `h6`).",
               "attribute": "heading-offset",
               "default": "2"
             },
@@ -11717,7 +11591,7 @@
               "type": {
                 "text": "number"
               },
-              "description": "Added to heading levels so a `#` does not compete with the page's own\r\n`h1` (default 2: `#` renders as `h3`; the result is capped at `h6`).",
+              "description": "Added to heading levels so a `#` does not compete with the page's own\n`h1` (default 2: `#` renders as `h3`; the result is capped at `h6`).",
               "fieldName": "headingOffset",
               "attribute": "heading-offset",
               "default": "2"
@@ -20437,7 +20311,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Counts up (`elapsed`) or down (`countdown`). The host has `role=\"timer\"`,\r\nwhich is not a live region, so assistive technology does not read every\r\nsecond. Opt in to spoken updates with `announce-every` (seconds); a\r\ncountdown always announces once when it reaches zero. Time is measured with\r\n`performance.now()`, so background throttling does not drift it.",
+          "description": "Counts up (`elapsed`) or down (`countdown`). The host has `role=\"timer\"`,\nwhich is not a live region, so assistive technology does not read every\nsecond. Opt in to spoken updates with `announce-every` (seconds); a\ncountdown always announces once when it reaches zero. Time is measured with\n`performance.now()`, so background throttling does not drift it.",
           "name": "UndTimer",
           "cssProperties": [
             {
@@ -20539,8 +20413,7 @@
               "type": {
                 "text": "boolean"
               },
-              "default": "false",
-              "attribute": "running"
+              "default": "false"
             },
             {
               "kind": "field",
@@ -20549,8 +20422,7 @@
               "type": {
                 "text": "number"
               },
-              "default": "0",
-              "attribute": "shown"
+              "default": "0"
             },
             {
               "kind": "field",
@@ -20800,22 +20672,6 @@
               "fieldName": "announceEvery",
               "attribute": "announce-every",
               "default": "0"
-            },
-            {
-              "name": "running",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "running"
-            },
-            {
-              "name": "shown",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "fieldName": "shown"
             }
           ],
           "superclass": {

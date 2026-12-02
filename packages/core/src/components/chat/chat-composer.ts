@@ -60,10 +60,10 @@ export class UndChatComposer extends UndElement {
     sendLabel: { attribute: 'send-label' },
     stopLabel: { attribute: 'stop-label' },
     maxLength: { type: Number, attribute: 'maxlength' },
-    hasText: { state: true },
-    hasAttachments: { state: true },
-    hasLeading: { state: true },
-    hasHint: { state: true },
+    hasText: { state: true, attribute: false },
+    hasAttachments: { state: true, attribute: false },
+    hasLeading: { state: true, attribute: false },
+    hasHint: { state: true, attribute: false },
   };
 
   /**
@@ -302,31 +302,35 @@ export class UndChatComposer extends UndElement {
           <slot name="leading" @slotchange=${this.#slotFlag('hasLeading')}></slot>
         </div>
         <div class="field"><slot name="input"></slot></div>
-        ${this.generating
-          ? html`<button
-              class="action stop"
-              part="stop"
-              type="button"
-              aria-label=${this.stopLabel}
-              ?disabled=${this.disabled}
-              @click=${this.#onStop}
-            >
-              ${svg`<svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>`}
-            </button>`
-          : html`<button
-              class="action send"
-              part="send"
-              type="button"
-              aria-label=${this.sendLabel}
-              ?disabled=${sendDisabled && !this.loading}
-              aria-disabled=${this.loading ? 'true' : nothing}
-              aria-busy=${this.loading ? 'true' : nothing}
-              @click=${this.#onSend}
-            >
-              ${this.loading
-                ? html`<span class="spinner" aria-hidden="true"></span>`
-                : svg`<svg class="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>`}
-            </button>`}
+        ${
+          this.generating
+            ? html`<button
+                class="action stop"
+                part="stop"
+                type="button"
+                aria-label=${this.stopLabel}
+                ?disabled=${this.disabled}
+                @click=${this.#onStop}
+              >
+                ${svg`<svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>`}
+              </button>`
+            : html`<button
+                class="action send"
+                part="send"
+                type="button"
+                aria-label=${this.sendLabel}
+                ?disabled=${sendDisabled && !this.loading}
+                aria-disabled=${this.loading ? 'true' : nothing}
+                aria-busy=${this.loading ? 'true' : nothing}
+                @click=${this.#onSend}
+              >
+                ${
+                  this.loading
+                    ? html`<span class="spinner" aria-hidden="true"></span>`
+                    : svg`<svg class="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>`
+                }
+              </button>`
+        }
       </div>
       <div class="hint ${this.hasHint ? 'has-content' : ''}" part="hint">
         <slot name="hint" @slotchange=${this.#slotFlag('hasHint')}></slot>

@@ -45,8 +45,8 @@ export class UndTimer extends UndElement {
     label: {},
     completeLabel: { attribute: 'complete-label' },
     announceEvery: { type: Number, attribute: 'announce-every' },
-    running: { state: true },
-    shown: { state: true },
+    running: { state: true, attribute: false },
+    shown: { state: true, attribute: false },
   };
 
   /**

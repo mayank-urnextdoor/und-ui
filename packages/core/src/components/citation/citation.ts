@@ -30,8 +30,8 @@ export class UndCitation extends UndElement {
     target: {},
     label: {},
     sourceTitle: { attribute: 'source-title' },
-    hasPreview: { state: true },
-    dismissed: { state: true },
+    hasPreview: { state: true, attribute: false },
+    dismissed: { state: true, attribute: false },
   };
 
   static override styles = css`
@@ -191,18 +191,20 @@ export class UndCitation extends UndElement {
     const name = this.label.replaceAll('{n}', number);
     const label = this.sourceTitle ? `${name}: ${this.sourceTitle}` : name;
     const text = `[${number}]`;
-    return html`${href === undefined
-        ? html`<span class="ref" part="link">${text}</span>`
-        : html`<a
-            class="ref"
-            part="link"
-            href=${href}
-            target=${this.target || nothing}
-            rel=${linkRel(this.target, undefined) ?? nothing}
-            aria-label=${label}
-            aria-describedby=${this.hasPreview ? this.#previewId : nothing}
-            >${text}</a
-          >`}<span
+    return html`${
+        href === undefined
+          ? html`<span class="ref" part="link">${text}</span>`
+          : html`<a
+              class="ref"
+              part="link"
+              href=${href}
+              target=${this.target || nothing}
+              rel=${linkRel(this.target, undefined) ?? nothing}
+              aria-label=${label}
+              aria-describedby=${this.hasPreview ? this.#previewId : nothing}
+              >${text}</a
+            >`
+      }<span
         class=${this.dismissed ? 'preview dismissed' : 'preview'}
         part="preview"
         id=${this.#previewId}

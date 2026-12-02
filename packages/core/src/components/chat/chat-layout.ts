@@ -51,10 +51,10 @@ export class UndChatLayout extends UndElement {
     jumpLabel: { attribute: 'jump-label' },
     announceMaxLength: { type: Number, attribute: 'announce-max-length' },
     noAnnounce: { type: Boolean, attribute: 'no-announce' },
-    pinned: { state: true },
-    busy: { state: true },
-    hasHeader: { state: true },
-    hasComposer: { state: true },
+    pinned: { state: true, attribute: false },
+    busy: { state: true, attribute: false },
+    hasHeader: { state: true, attribute: false },
+    hasComposer: { state: true, attribute: false },
   };
 
   /**
@@ -170,7 +170,8 @@ export class UndChatLayout extends UndElement {
   };
 
   #prune(): void {
-    for (const element of this.#streaming) if (!element.isConnected) this.#streaming.delete(element);
+    for (const element of this.#streaming)
+      if (!element.isConnected) this.#streaming.delete(element);
     this.busy = this.#streaming.size > 0;
   }
 

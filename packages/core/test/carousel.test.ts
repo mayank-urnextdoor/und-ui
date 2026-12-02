@@ -1,9 +1,4 @@
-import {
-  ariaSnapshot,
-  cleanupFixtures,
-  expectNoAxeViolations,
-  fixture,
-} from '@und-ui/test-utils';
+import { ariaSnapshot, cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html, type TemplateResult } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
@@ -212,7 +207,9 @@ describe('und-carousel', () => {
       await userEvent.unhover(el);
       el.dispatchEvent(new PointerEvent('pointerleave'));
     };
-    const auto = html`<und-carousel autoplay interval="1000" loop label="Auto">${SLIDES}</und-carousel>`;
+    const auto = html`<und-carousel autoplay interval="1000" loop label="Auto"
+      >${SLIDES}</und-carousel
+    >`;
 
     it('rotates, shows a stop button and silences the live region', async () => {
       const el = await mount(auto);

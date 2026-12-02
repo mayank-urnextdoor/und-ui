@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: citation
+name: Citation
+tag: und-citation
+specVersion: 0.1.0
+summary: Numbered source reference that links out, with an optional preview.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [link, preview, focusRing]
+
+props:
+  index:
+    type: number
+    default: 1
+    attribute: index
+    description: The citation number (1-based), shown as [n] in the page language.
+  href:
+    type: string
+    attribute: href
+    description: Link to the source. Only http, https, mailto, tel and relative URLs render as a link; anything else shows the number as plain text.
+  target:
+    type: string
+    default: _blank
+    attribute: target
+    description: Link target. A target that opens a new tab also adds noopener noreferrer.
+  label:
+    type: string
+    default: Source {n}
+    attribute: label
+    description: Accessible name of the link, with {n} for the number.
+  sourceTitle:
+    type: string
+    attribute: source-title
+    description: Title of the source, appended to the accessible name.
+
+slots:
+  preview: Optional preview content (title, snippet) shown on hover or keyboard focus.
+
+states: [enabled, hovered, focused]
+
+tokens:
+  link.foreground: accent.fg
+  link.background: bg.muted
+  preview.background: bg.raised
+  preview.border: border.subtle
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: link (a native anchor); a span when there is no safe href
+  name: 'label with {n} replaced, plus ": " and the source title when set (for example "Source 3: Annual report").'
+  keyboard:
+    - key: Enter
+      action: Follows the link.
+    - key: Escape
+      action: Hides the preview until focus leaves and returns.
+  minTarget:
+    web: Inline superscript link, covered by the WCAG 2.5.8 inline exception.
+  notes:
+    - The preview is a role tooltip that describes the link (aria-describedby) and shows on hover and on focus. It is supplementary; the link works without it.
+    - The preview bubble opens below the number and does not flip at viewport edges yet. Planned - use the shared positioner.
+    - Links go through the shared URL allowlist; javascript, vbscript and data URLs never become links.
+
+platforms:
+  web:
+    element: und-citation
+    notes: No CSS twin; use a plain link with your own superscript style without JavaScript.
+  flutter:
+    mapping: Superscript WidgetSpan with a tappable chip and Semantics(link true).
+  swiftui:
+    mapping: A Link inside Text with superscript baseline offset.
+  compose:
+    mapping: LinkAnnotation inside an AnnotatedString with a superscript SpanStyle.
+  react-native:
+    mapping: Nested Text with onPress and accessibilityRole link.

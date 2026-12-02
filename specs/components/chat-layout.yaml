@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-layout
+name: Chat layout
+tag: und-chat-layout
+specVersion: 0.1.0
+summary: Scrolling conversation frame with stick-to-bottom, a jump button and a composer region.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [header, scroller, content, jumpButton, composer, focusRing]
+
+props:
+  label:
+    type: string
+    default: Conversation
+    attribute: label
+    description: Accessible name of the message log.
+  jumpLabel:
+    type: string
+    default: Jump to latest
+    attribute: jump-label
+    description: Text of the jump button.
+  announceMaxLength:
+    type: number
+    default: 400
+    attribute: announce-max-length
+    description: Longest text announced when a streamed message completes, in characters. Longer text is cut with an ellipsis.
+  noAnnounce:
+    type: boolean
+    default: false
+    attribute: no-announce
+    description: Turns off the completion announcement, for apps that announce on their own.
+
+events:
+  - name: und-scroll-state
+    description: The reader scrolled away from the bottom (pinned false) or back to it (pinned true).
+    detail: '{ pinned: boolean }'
+
+slots:
+  default: und-chat-message elements, oldest first.
+  header: Optional header above the list.
+  composer: The composer (und-chat-composer) below the list.
+
+states: [enabled, focused]
+
+tokens:
+  background: bg.canvas
+  composer.border: border.subtle
+  jump.background: bg.raised
+  jump.border: border.default
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: log (on the scroller), named by the label property
+  name: label property.
+  keyboard:
+    - key: Tab
+      action: Focuses the log so arrow keys, Page Up/Down, Home and End scroll it; then the jump button when shown; then the composer.
+    - key: Enter / Space
+      action: On the jump button, scrolls to the newest message and returns focus to the log.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  announce:
+    live: 'The log is aria-live polite and announces added messages natively. While any und-chat-message inside is streaming, the log is aria-live off and aria-busy true, so partial text is never read. When the message completes, the log announces once, "author: first 400 characters", through the shared live announcer.'
+  notes:
+    - Follows new content only while the reader is within 24px of the bottom. The first upward scroll stops following; the jump button appears. Content growth (streaming) never fights a reader who scrolled up.
+    - Programmatic scrolling is instant while following (no smooth scroll while text streams); the jump button scrolls smoothly unless prefers-reduced-motion is set.
+    - Needs a height (the --und-chat-layout-height custom property or a sized parent); the list scrolls inside it and the composer stays at the bottom.
+    - A message removed while streaming is forgotten, so the log cannot get stuck busy.
+
+platforms:
+  web:
+    element: und-chat-layout
+    notes: No CSS twin; stick-to-bottom, the streaming-aware live region and the jump button need JavaScript.
+  flutter:
+    mapping: ListView with a ScrollController (reverse or stick-to-bottom) and Semantics(liveRegion) toggled while streaming.
+  swiftui:
+    mapping: ScrollViewReader with scrollTo on the last message; accessibility announcements via AccessibilityNotification.Announcement.
+  compose:
+    mapping: LazyColumn with a LazyListState that follows the end, liveRegion Polite toggled while streaming.
+  react-native:
+    mapping: FlatList with maintainVisibleContentPosition, AccessibilityInfo.announceForAccessibility on completion.

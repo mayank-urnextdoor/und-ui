@@ -104,8 +104,8 @@ export class UndChatMessage extends UndElement {
     citations: { attribute: false },
     toolCalls: { attribute: false },
     strings: { attribute: false },
-    hasAvatar: { state: true },
-    hasSlotted: { state: true },
+    hasAvatar: { state: true, attribute: false },
+    hasSlotted: { state: true, attribute: false },
   };
 
   /**
@@ -245,7 +245,11 @@ export class UndChatMessage extends UndElement {
   #renderStatus(strings: ChatMessageStrings): TemplateResult | typeof nothing {
     if (!this.status) return nothing;
     const label =
-      this.status === 'sending' ? strings.sending : this.status === 'error' ? strings.error : strings.sent;
+      this.status === 'sending'
+        ? strings.sending
+        : this.status === 'error'
+          ? strings.error
+          : strings.sent;
     return html`<span class="status" part="status" data-status=${this.status}>${label}</span>`;
   }
 
@@ -257,9 +261,11 @@ export class UndChatMessage extends UndElement {
           ?streaming=${this.streaming}
           heading-offset="3"
         ></und-markdown>`
-      : html`<div class="plain" part="text">${this.text}${this.streaming
-            ? html`<span class="cursor" aria-hidden="true"></span>`
-            : nothing}</div>`;
+      : html`<div class="plain" part="text">
+          ${this.text}${
+            this.streaming ? html`<span class="cursor" aria-hidden="true"></span>` : nothing
+          }
+        </div>`;
   }
 
   #renderTools(strings: ChatMessageStrings): TemplateResult | typeof nothing {
@@ -268,21 +274,29 @@ export class UndChatMessage extends UndElement {
       ${this.toolCalls.map((call) => {
         const status = call.status ?? 'done';
         const label =
-          status === 'running' ? strings.toolRunning : status === 'error' ? strings.toolError : strings.toolDone;
+          status === 'running'
+            ? strings.toolRunning
+            : status === 'error'
+              ? strings.toolError
+              : strings.toolDone;
         return html`<details class="tool">
           <summary>
             <span class="tool-name" dir="auto">${call.name}</span>
             <span class="tool-status" data-status=${status}>${label}</span>
           </summary>
           <div class="tool-body">
-            ${call.input === undefined
-              ? nothing
-              : html`<h4>${strings.toolInput}</h4>
-                  <pre dir="auto">${call.input}</pre>`}
-            ${call.output === undefined
-              ? nothing
-              : html`<h4>${strings.toolOutput}</h4>
-                  <pre dir="auto">${call.output}</pre>`}
+            ${
+              call.input === undefined
+                ? nothing
+                : html`<h4>${strings.toolInput}</h4>
+                    <pre dir="auto">${call.input}</pre>`
+            }
+            ${
+              call.output === undefined
+                ? nothing
+                : html`<h4>${strings.toolOutput}</h4>
+                    <pre dir="auto">${call.output}</pre>`
+            }
           </div>
         </details>`;
       })}
@@ -298,15 +312,17 @@ export class UndChatMessage extends UndElement {
           const href = safeHref(citation.href);
           const label = citation.title ?? citation.href ?? '';
           return html`<li>
-            ${href === undefined
-              ? label
-              : html`<a
-                  href=${href}
-                  target="_blank"
-                  rel=${linkRel('_blank', 'nofollow ugc') ?? 'noopener noreferrer'}
-                  referrerpolicy="no-referrer"
-                  >${label}</a
-                >`}
+            ${
+              href === undefined
+                ? label
+                : html`<a
+                    href=${href}
+                    target="_blank"
+                    rel=${linkRel('_blank', 'nofollow ugc') ?? 'noopener noreferrer'}
+                    referrerpolicy="no-referrer"
+                    >${label}</a
+                  >`
+            }
           </li>`;
         })}
       </ol>
@@ -322,21 +338,29 @@ export class UndChatMessage extends UndElement {
       </div>
       <div class="main">
         <div class="header" part="header">
-          ${this.author
-            ? html`<span class="author" part="author" dir="auto">${this.author}</span>`
-            : nothing}
-          ${date
-            ? html`<time
-                part="time"
-                datetime=${date.toISOString()}
-                title=${this.#formatTime(date, true)}
-                >${this.#formatTime(date, false)}</time
-              >`
-            : nothing}
+          ${
+            this.author
+              ? html`<span class="author" part="author" dir="auto">${this.author}</span>`
+              : nothing
+          }
+          ${
+            date
+              ? html`<time
+                  part="time"
+                  datetime=${date.toISOString()}
+                  title=${this.#formatTime(date, true)}
+                  >${this.#formatTime(date, false)}</time
+                >`
+              : nothing
+          }
           ${this.#renderStatus(strings)}
-          ${this.streaming
-            ? html`<span class="status" part="status" data-status="streaming">${strings.streaming}</span>`
-            : nothing}
+          ${
+            this.streaming
+              ? html`<span class="status" part="status" data-status="streaming"
+                  >${strings.streaming}</span
+                >`
+              : nothing
+          }
         </div>
         <div
           class="bubble ${this.text === '' && !this.streaming && !this.hasSlotted ? 'empty' : ''}"

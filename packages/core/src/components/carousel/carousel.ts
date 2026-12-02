@@ -65,8 +65,8 @@ export class UndCarousel extends UndElement {
     slideLabel: { attribute: 'slide-label' },
     playLabel: { attribute: 'play-label' },
     pauseLabel: { attribute: 'pause-label' },
-    count: { state: true },
-    playing: { state: true },
+    count: { state: true, attribute: false },
+    playing: { state: true, attribute: false },
   };
 
   /**
@@ -230,9 +230,12 @@ export class UndCarousel extends UndElement {
     clearTimeout(this.#timer);
     if (isServer || !this.autoplay || !this.playing || this.#hovering) return;
     if (this.slides.length < 2) return;
-    this.#timer = setTimeout(() => {
-      this.next();
-    }, Math.max(1000, this.interval));
+    this.#timer = setTimeout(
+      () => {
+        this.next();
+      },
+      Math.max(1000, this.interval),
+    );
   }
 
   #syncSlides(updateCount = false): void {
@@ -304,7 +307,7 @@ export class UndCarousel extends UndElement {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const rtl = this.#locale.isRtl;
     const total = this.slides.length;
-    let target = -1;
+    let target: number;
     if (event.key === 'ArrowRight') target = this.index + (rtl ? -1 : 1);
     else if (event.key === 'ArrowLeft') target = this.index + (rtl ? 1 : -1);
     else if (event.key === 'Home') target = 0;
@@ -349,28 +352,30 @@ export class UndCarousel extends UndElement {
           @keydown=${this.#onTabKeydown}
         >
           ${dots.map(
-            (i) => html`<button
-              class="dot"
-              part="dot"
-              type="button"
-              role="tab"
-              aria-label=${name(i)}
-              aria-selected=${i === this.index ? 'true' : 'false'}
-              tabindex=${i === this.index ? '0' : '-1'}
-              @click=${() => this.goTo(i)}
-            ></button>`,
+            (i) =>
+              html`<button
+                class="dot"
+                part="dot"
+                type="button"
+                role="tab"
+                aria-label=${name(i)}
+                aria-selected=${i === this.index ? 'true' : 'false'}
+                tabindex=${i === this.index ? '0' : '-1'}
+                @click=${() => this.goTo(i)}
+              ></button>`,
           )}
         </div>`
       : html`<div class="picker" part="picker" role="group" aria-label=${this.pickerLabel}>
           ${dots.map(
-            (i) => html`<button
-              class="dot"
-              part="dot"
-              type="button"
-              aria-label=${name(i)}
-              aria-current=${i === this.index ? 'true' : 'false'}
-              @click=${() => this.goTo(i)}
-            ></button>`,
+            (i) =>
+              html`<button
+                class="dot"
+                part="dot"
+                type="button"
+                aria-label=${name(i)}
+                aria-current=${i === this.index ? 'true' : 'false'}
+                @click=${() => this.goTo(i)}
+              ></button>`,
           )}
         </div>`;
   }
@@ -378,20 +383,23 @@ export class UndCarousel extends UndElement {
   protected override render(): TemplateResult {
     const total = this.slides.length;
     const rotating = this.autoplay && this.playing;
-    const arrow = (direction: -1 | 1, label: string): TemplateResult => html`<button
-      class="step"
-      part=${direction === -1 ? 'previous' : 'next'}
-      type="button"
-      aria-label=${label}
-      aria-disabled=${this.#canStep(direction) ? nothing : 'true'}
-      @click=${() => {
-        if (this.#canStep(direction)) this.#step(direction);
-      }}
-    >
-      ${direction === -1
-        ? svg`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>`
-        : svg`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>`}
-    </button>`;
+    const arrow = (direction: -1 | 1, label: string): TemplateResult =>
+      html`<button
+        class="step"
+        part=${direction === -1 ? 'previous' : 'next'}
+        type="button"
+        aria-label=${label}
+        aria-disabled=${this.#canStep(direction) ? nothing : 'true'}
+        @click=${() => {
+          if (this.#canStep(direction)) this.#step(direction);
+        }}
+      >
+        ${
+          direction === -1
+            ? svg`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>`
+            : svg`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>`
+        }
+      </button>`;
     return html`<div class="rotation ${this.autoplay ? 'has-rotation' : ''}" part="rotation">
         <button
           class="rotate"
@@ -399,9 +407,11 @@ export class UndCarousel extends UndElement {
           aria-label=${rotating ? this.pauseLabel : this.playLabel}
           @click=${() => (this.playing = !this.playing)}
         >
-          ${rotating
-            ? svg`<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="fill" x="6" y="5" width="4" height="14" rx="1"></rect><rect class="fill" x="14" y="5" width="4" height="14" rx="1"></rect></svg>`
-            : svg`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5v14l11-7z"></path></svg>`}
+          ${
+            rotating
+              ? svg`<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="fill" x="6" y="5" width="4" height="14" rx="1"></rect><rect class="fill" x="14" y="5" width="4" height="14" rx="1"></rect></svg>`
+              : svg`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5v14l11-7z"></path></svg>`
+          }
         </button>
       </div>
       <div

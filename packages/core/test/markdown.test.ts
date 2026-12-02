@@ -1,9 +1,4 @@
-import {
-  ariaSnapshot,
-  cleanupFixtures,
-  expectNoAxeViolations,
-  fixture,
-} from '@und-ui/test-utils';
+import { ariaSnapshot, cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands } from 'vitest/browser';
@@ -257,10 +252,44 @@ describe('und-markdown rendering', () => {
 
   it('survives fuzzed combinations of Markdown and HTML fragments', async () => {
     const fragments = [
-      '<', '>', '"', "'", '`', '```', '~~~', '*', '**', '_', '~~', '[', ']', '(', ')', '![',
-      '](', 'javascript:', 'alert(1)', ' onerror=', '<img src=x>', '<script>', '</script>',
-      '\n', '\n\n', '> ', '- ', '1. ', '| a | b |\n| - | - |\n', '# ', '\\', '&amp;', 'http://e.com',
-      ' ', '\t', 'Namaste नमस्ते', '‮', '\u0000',
+      '<',
+      '>',
+      '"',
+      "'",
+      '`',
+      '```',
+      '~~~',
+      '*',
+      '**',
+      '_',
+      '~~',
+      '[',
+      ']',
+      '(',
+      ')',
+      '![',
+      '](',
+      'javascript:',
+      'alert(1)',
+      ' onerror=',
+      '<img src=x>',
+      '<script>',
+      '</script>',
+      '\n',
+      '\n\n',
+      '> ',
+      '- ',
+      '1. ',
+      '| a | b |\n| - | - |\n',
+      '# ',
+      '\\',
+      '&amp;',
+      'http://e.com',
+      ' ',
+      '\t',
+      'Namaste नमस्ते',
+      '‮',
+      '\u0000',
     ];
     // A small seeded generator keeps failures reproducible.
     let seed = 20261202;
@@ -278,7 +307,9 @@ describe('und-markdown rendering', () => {
       el.value = source;
       await el.updateComplete;
       expectSafeTree(content(el));
-      expect(content(el).querySelector('script, img, svg, iframe, style, object, embed')).toBeNull();
+      expect(
+        content(el).querySelector('script, img, svg, iframe, style, object, embed'),
+      ).toBeNull();
     }
   });
 
@@ -316,7 +347,13 @@ describe('und-markdown rendering', () => {
 
   it('renders RTL content with logical styles', async () => {
     const wrapper = await fixture<HTMLDivElement>(
-      html`<div dir="rtl"><und-markdown value="> مرحبا\n\n- واحد"></und-markdown></div>`,
+      html`<div dir="rtl">
+        <und-markdown
+          value="> مرحبا
+
+- واحد"
+        ></und-markdown>
+      </div>`,
     );
     const el = wrapper.querySelector<UndMarkdown>('und-markdown')!;
     await el.updateComplete;
@@ -346,7 +383,9 @@ describe('und-markdown rendering', () => {
   it('stops the cursor animation under reduced motion', async () => {
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
     const el = await mount('typing', { streaming: true });
-    await vi.waitFor(() => expect(content(el).querySelector('.und-markdown__cursor')).not.toBeNull());
+    await vi.waitFor(() =>
+      expect(content(el).querySelector('.und-markdown__cursor')).not.toBeNull(),
+    );
     const cursor = content(el).querySelector('.und-markdown__cursor')!;
     expect(getComputedStyle(cursor).animationName).toBe('none');
   });
