@@ -1,0 +1,11 @@
+<!-- example: Single file -->
+<und-file-input label="Aadhaar scan" name="aadhaar" description="PDF only, up to 2 MB." accept=".pdf" max-size="2097152" required></und-file-input>
+
+<!-- example: Multiple images with limits -->
+<und-file-input label="Product photos" name="photos" description="Up to 4 images, 5 MB each." accept="image/*" multiple max-files="4" max-size="5242880" optional></und-file-input>
+
+<!-- example: Error and disabled -->
+<und-stack gap="4">
+  <und-file-input label="Resume" name="resume" accept=".pdf,.docx" error="Attach your resume before applying."></und-file-input>
+  <und-file-input label="Invoice upload" name="invoice" disabled description="Uploads open after the order is shipped."></und-file-input>
+</und-stack>

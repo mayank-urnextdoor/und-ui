@@ -1,0 +1,13 @@
+<!-- example: Popover from a button -->
+<und-button id="popover-demo-trigger-1" command="toggle-popover" commandfor="popover-demo-1" variant="outline">Delivery details</und-button>
+<und-popover id="popover-demo-1" for="popover-demo-trigger-1" label="Delivery details" placement="bottom-start">
+  <p>Arrives in Pune by <strong>Friday, 4 Dec</strong>.</p>
+  <p>Free delivery on orders above ₹ 499.</p>
+</und-popover>
+
+<!-- example: Placement and manual mode -->
+<und-button id="popover-demo-trigger-2" command="toggle-popover" commandfor="popover-demo-2" variant="outline">Share</und-button>
+<und-popover id="popover-demo-2" for="popover-demo-trigger-2" label="Share this page" placement="right" mode="manual">
+  <p>Send this page to Vikram Singh.</p>
+  <und-button variant="solid" tone="primary">Copy link</und-button>
+</und-popover>

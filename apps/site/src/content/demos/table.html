@@ -1,0 +1,39 @@
+<!-- example: Sortable, striped table -->
+<und-table id="table-demo-1" striped label="Students">
+  <table>
+    <caption>Students and scores</caption>
+    <thead>
+      <tr>
+        <th scope="col" aria-sort="ascending"><button type="button">Name</button></th>
+        <th scope="col">City</th>
+        <th scope="col" aria-sort="none"><button type="button">Score</button></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Asha Rao</td><td>Pune</td><td>92</td></tr>
+      <tr><td>Meera Iyer</td><td>Bengaluru</td><td>88</td></tr>
+      <tr><td>Rohan Gupta</td><td>Patna</td><td>76</td></tr>
+      <tr><td>Vikram Singh</td><td>Jaipur</td><td>81</td></tr>
+    </tbody>
+  </table>
+</und-table>
+
+<!-- example: Row selection, compact -->
+<und-table id="table-demo-2" density="compact" label="Orders">
+  <table>
+    <caption>Open orders</caption>
+    <thead>
+      <tr>
+        <th scope="col"><input type="checkbox" data-select-all aria-label="Select all orders"></th>
+        <th scope="col">Order</th>
+        <th scope="col">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><input type="checkbox" data-select-row value="1041" aria-label="Select order 1041"></td><td>#1041</td><td>₹ 1,299</td></tr>
+      <tr><td><input type="checkbox" data-select-row value="1042" aria-label="Select order 1042"></td><td>#1042</td><td>₹ 2,450</td></tr>
+      <tr><td><input type="checkbox" data-select-row value="1043" aria-label="Select order 1043"></td><td>#1043</td><td>₹ 899</td></tr>
+    </tbody>
+  </table>
+  <und-button slot="selection" variant="outline">Mark as shipped</und-button>
+</und-table>

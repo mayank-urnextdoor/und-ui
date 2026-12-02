@@ -1,0 +1,22 @@
+<!-- example: Single selection -->
+<und-tree-list id="tree-list-demo-1" label="Offices" selection="single">
+  <und-tree-item value="india" expanded>India
+    <und-tree-item value="maharashtra" expanded>Maharashtra
+      <und-tree-item value="pune" selected>Pune</und-tree-item>
+      <und-tree-item value="mumbai">Mumbai</und-tree-item>
+    </und-tree-item>
+    <und-tree-item value="bihar">Bihar
+      <und-tree-item value="patna">Patna</und-tree-item>
+    </und-tree-item>
+    <und-tree-item value="karnataka" disabled>Karnataka</und-tree-item>
+  </und-tree-item>
+</und-tree-list>
+
+<!-- example: Multiple selection -->
+<und-tree-list id="tree-list-demo-2" label="Folders" selection="multiple">
+  <und-tree-item value="docs" expanded>Documents
+    <und-tree-item value="invoices">Invoices</und-tree-item>
+    <und-tree-item value="reports">Reports</und-tree-item>
+  </und-tree-item>
+  <und-tree-item value="photos">Photos</und-tree-item>
+</und-tree-list>

@@ -1,0 +1,23 @@
+<!-- example: Resizable panes -->
+<und-stack id="resize-handle-demo-row" direction="row" align-items="stretch">
+  <div id="resize-handle-demo-pane-1">
+    <p><strong>Inbox</strong></p>
+    <p>Asha Rao, Vikram Singh, Meera Iyer</p>
+  </div>
+  <und-resize-handle id="resize-handle-demo-1" for="resize-handle-demo-pane-1" value="40" min="20" max="70" label="Resize inbox panel"></und-resize-handle>
+  <div id="resize-handle-demo-pane-2">
+    <p>Select a conversation to read it.</p>
+  </div>
+</und-stack>
+
+<!-- example: Collapsible handle -->
+<und-stack id="resize-handle-demo-row-2" direction="row" align-items="stretch">
+  <div id="resize-handle-demo-pane-3">
+    <p><strong>Filters</strong></p>
+    <p>City, price, rating</p>
+  </div>
+  <und-resize-handle id="resize-handle-demo-2" for="resize-handle-demo-pane-3" value="30" min="15" max="50" collapsible label="Resize filters panel"></und-resize-handle>
+  <div id="resize-handle-demo-pane-4">
+    <p>Showing 128 flats in Bengaluru.</p>
+  </div>
+</und-stack>

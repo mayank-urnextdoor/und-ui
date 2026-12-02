@@ -1,0 +1,41 @@
+<!-- example: Variants -->
+<und-stack direction="row" gap="3" wrap>
+  <und-button variant="solid">Solid</und-button>
+  <und-button variant="soft">Soft</und-button>
+  <und-button variant="outline">Outline</und-button>
+  <und-button variant="ghost">Ghost</und-button>
+  <und-button variant="link">Link</und-button>
+</und-stack>
+
+<!-- example: Tones -->
+<und-stack direction="row" gap="3" wrap>
+  <und-button tone="primary">Pay ₹1,499</und-button>
+  <und-button tone="neutral">Cancel</und-button>
+  <und-button tone="success">Confirm order</und-button>
+  <und-button tone="warning">Review</und-button>
+  <und-button tone="danger" variant="outline">Delete account</und-button>
+</und-stack>
+
+<!-- example: Sizes and slots -->
+<und-stack direction="row" gap="3" align-items="center" wrap>
+  <und-button size="sm">Small</und-button>
+  <und-button size="md">Medium</und-button>
+  <und-button size="lg">Large</und-button>
+  <und-button>
+    <span slot="start">+</span>
+    Add address
+  </und-button>
+  <und-button variant="outline">
+    Next
+    <span slot="end">&rarr;</span>
+  </und-button>
+</und-stack>
+
+<!-- example: Loading, disabled and toggle -->
+<und-stack direction="row" gap="3" align-items="center" wrap>
+  <und-button loading loading-label="Placing order">Place order</und-button>
+  <und-button disabled>Unavailable</und-button>
+  <und-button disabled-focusable>Out of stock</und-button>
+  <und-button toggle variant="outline" pressed>Following</und-button>
+  <und-button href="#pricing" variant="link">View pricing</und-button>
+</und-stack>

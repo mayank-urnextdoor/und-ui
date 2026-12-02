@@ -1,0 +1,12 @@
+<!-- example: Default -->
+<und-chat-composer label="Message" placeholder="Ask about your order" name="msg-default">
+  <span slot="hint">Press Enter to send, Shift+Enter for a new line.</span>
+</und-chat-composer>
+
+<!-- example: Generating state -->
+<und-chat-composer id="chat-composer-gen" label="Message" generating send-key="mod-enter" placeholder="Reply">
+  <span slot="hint">Ctrl or Cmd with Enter sends.</span>
+</und-chat-composer>
+
+<!-- example: Disabled with length limit -->
+<und-chat-composer label="Message" disabled maxlength="500" placeholder="Chat is closed after 9 pm"></und-chat-composer>
