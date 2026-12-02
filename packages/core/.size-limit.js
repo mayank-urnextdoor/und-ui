@@ -609,6 +609,69 @@ const entries = [
     limit: '1.49 kB',
   },
   {
+    name: 'und-more-menu (incl. und-menu) (excl. runtime)',
+    path: 'dist/more-menu.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '5.3 kB',
+  },
+  {
+    name: 'und-context-menu (incl. und-menu) (excl. runtime)',
+    path: 'dist/context-menu.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '5.6 kB',
+  },
+  {
+    name: 'und-hover-card (excl. runtime)',
+    path: 'dist/hover-card.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '2.6 kB',
+  },
+  {
+    name: 'und-command-palette (incl. und-dialog) (excl. runtime)',
+    path: 'dist/command-palette.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '7.2 kB',
+  },
+  {
+    name: 'und-bottom-sheet (incl. und-drawer, und-dialog) (excl. runtime)',
+    path: 'dist/bottom-sheet.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '6.2 kB',
+  },
+  {
+    name: 'und-lightbox (incl. und-dialog) (excl. runtime)',
+    path: 'dist/lightbox.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '6.35 kB',
+  },
+  {
+    name: 'alert-dialog helpers (incl. und-dialog, und-button) (excl. runtime)',
+    path: 'dist/alert-dialog.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '7.5 kB',
+  },
+  {
     name: 'all elements incl. runtime (CDN bundle)',
     path: 'dist/all.js',
     import: '*',
@@ -619,9 +682,7 @@ const entries = [
     // Phase E/F (select, combobox, alert, accordion, tabs, breadcrumb, pagination,
     // table) at ~54.9 kB, the layout primitives add ~4.1 kB (60.14 kB). The size pass (minified CSS templates, lazy positioner
     // glue, no field base class in select/combobox) measured 54.98 kB, plus ~2%.
-    // Wave 2 (layout, data, content, ...) grows it further; the final budget is set after the
-    // last wave 2 merge. Pages should load per-component entries or the autoloader instead.
-    limit: '81 kB',
+    limit: '140 kB',
   },
 ];
 

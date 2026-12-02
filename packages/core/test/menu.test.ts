@@ -270,4 +270,42 @@ describe('und-menu', () => {
     await userEvent.click(menu.querySelector('und-menu-item')!);
     expect(isOpen(menu)).toBe(true);
   });
+  it('keeps a submenu open while the pointer travels toward it (safe triangle), then switches', async () => {
+    const menu = await fileMenu();
+    await userEvent.click(trigger(menu));
+    const share = [...menu.querySelectorAll<UndMenuItem>(':scope > und-menu-item')].find(
+      (item) => item.labelText === 'Share',
+    )!;
+    const quit = menu.querySelector<UndMenuItem>('[value="quit"]')!;
+    const submenu = share.submenu as UndMenu;
+    const move = (target: Element, x: number, y: number) =>
+      target.dispatchEvent(
+        new PointerEvent('pointermove', {
+          bubbles: true,
+          composed: true,
+          clientX: x,
+          clientY: y,
+          pointerType: 'mouse',
+        }),
+      );
+    const rect = share.getBoundingClientRect();
+    const from = { x: rect.left + 20, y: rect.top + rect.height / 2 };
+    move(share, from.x - 5, from.y);
+    move(share, from.x, from.y);
+    await expect.poll(() => isOpen(submenu)).toBe(true);
+    const box = surface(submenu).getBoundingClientRect();
+    const edge = box.left >= from.x ? box.left : box.right;
+    // The centre of the triangle between the pointer and the submenu's near edge.
+    const inside = { x: (from.x + 2 * edge) / 3, y: (from.y + box.top + box.bottom) / 3 };
+    move(quit, inside.x, inside.y);
+    expect(isOpen(submenu)).toBe(true);
+    // Once the pointer settles there, hover wins and the submenu closes.
+    await expect.poll(() => isOpen(submenu), { timeout: 3000 }).toBe(false);
+    expect(focused()).toBe('Quit');
+    // Moving away from the submenu (not toward it) switches at once.
+    move(share, from.x, from.y);
+    await expect.poll(() => isOpen(submenu)).toBe(true);
+    move(quit, from.x - 10, from.y + 80);
+    await expect.poll(() => isOpen(submenu), { timeout: 1000 }).toBe(false);
+  });
 });

@@ -1,0 +1,167 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
+import '@und-ui/core/bottom-sheet.js';
+import type { UndBottomSheet as UndBottomSheetElement } from '@und-ui/core';
+
+/** A dialog that rises from the bottom edge, with drag snap points. */
+@Component({
+  selector: 'und-bottom-sheet',
+  template: '<ng-content></ng-content>',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class UndBottomSheet {
+  readonly #el: UndBottomSheetElement = inject<ElementRef<UndBottomSheetElement>>(ElementRef).nativeElement;
+
+  /** Heights the sheet snaps to, as fractions of the viewport height (`0.4,0.9`), lowest first. Without snap points the sheet has one height (`--und-drawer-size`) and can only be dismissed by swiping. */
+  @Input()
+  set snapPoints(value: UndBottomSheetElement['snapPoints']) {
+    this.#el.snapPoints = value;
+  }
+  get snapPoints(): UndBottomSheetElement['snapPoints'] {
+    return this.#el.snapPoints;
+  }
+
+  /** Index into `snap-points` of the current height. */
+  @Input()
+  set snap(value: UndBottomSheetElement['snap']) {
+    this.#el.snap = value;
+  }
+  get snap(): UndBottomSheetElement['snap'] {
+    return this.#el.snap;
+  }
+
+  /** Accessible name of the resize handle (shown only with several snap points). */
+  @Input()
+  set handleLabel(value: UndBottomSheetElement['handleLabel']) {
+    this.#el.handleLabel = value;
+  }
+  get handleLabel(): UndBottomSheetElement['handleLabel'] {
+    return this.#el.handleLabel;
+  }
+
+  /** The edge the drawer is attached to. `start` and `end` follow the text direction. */
+  @Input()
+  set placement(value: UndBottomSheetElement['placement']) {
+    this.#el.placement = value;
+  }
+  get placement(): UndBottomSheetElement['placement'] {
+    return this.#el.placement;
+  }
+
+  /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
+  @Input({ transform: booleanAttribute })
+  set open(value: boolean) {
+    this.#el.open = value;
+  }
+  get open(): UndBottomSheetElement['open'] {
+    return this.#el.open;
+  }
+
+  /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
+  @Input({ transform: booleanAttribute })
+  set modal(value: boolean) {
+    this.#el.modal = value;
+  }
+  get modal(): UndBottomSheetElement['modal'] {
+    return this.#el.modal;
+  }
+
+  /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+  @Input()
+  set variant(value: UndBottomSheetElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndBottomSheetElement['variant'] {
+    return this.#el.variant;
+  }
+
+  /** Preferred width. */
+  @Input()
+  set size(value: UndBottomSheetElement['size']) {
+    this.#el.size = value;
+  }
+  get size(): UndBottomSheetElement['size'] {
+    return this.#el.size;
+  }
+
+  /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
+  @Input()
+  set closedBy(value: UndBottomSheetElement['closedBy']) {
+    this.#el.closedBy = value;
+  }
+  get closedBy(): UndBottomSheetElement['closedBy'] {
+    return this.#el.closedBy;
+  }
+
+  /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
+  @Input()
+  set label(value: UndBottomSheetElement['label']) {
+    this.#el.label = value;
+  }
+  get label(): UndBottomSheetElement['label'] {
+    return this.#el.label;
+  }
+
+  /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+  @Input()
+  set initialFocus(value: UndBottomSheetElement['initialFocus']) {
+    this.#el.initialFocus = value;
+  }
+  get initialFocus(): UndBottomSheetElement['initialFocus'] {
+    return this.#el.initialFocus;
+  }
+
+  /** Accessible name of the close button. */
+  @Input()
+  set closeLabel(value: UndBottomSheetElement['closeLabel']) {
+    this.#el.closeLabel = value;
+  }
+  get closeLabel(): UndBottomSheetElement['closeLabel'] {
+    return this.#el.closeLabel;
+  }
+
+  /** Hides the close button. Make sure another way to close remains. */
+  @Input({ transform: booleanAttribute })
+  set noCloseButton(value: boolean) {
+    this.#el.noCloseButton = value;
+  }
+  get noCloseButton(): UndBottomSheetElement['noCloseButton'] {
+    return this.#el.noCloseButton;
+  }
+
+  /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
+  @Input()
+  set returnValue(value: UndBottomSheetElement['returnValue']) {
+    this.#el.returnValue = value;
+  }
+  get returnValue(): UndBottomSheetElement['returnValue'] {
+    return this.#el.returnValue;
+  }
+
+  /** The sheet settled on another snap point. */
+  @Output() readonly undSnapChange = new EventEmitter<CustomEvent<{ index: number; fraction: number }>>();
+  /** The user asked to open or close the sheet (`reason` is `swipe` for a swipe down). Cancelable. */
+  @Output() readonly undOpenChange = new EventEmitter<CustomEvent<{ open: boolean; reason: string }>>();
+  /** The sheet opened and its entry animation finished. */
+  @Output() readonly undAfterOpen = new EventEmitter<CustomEvent<undefined>>();
+  /** The sheet closed and its exit animation finished. */
+  @Output() readonly undAfterClose = new EventEmitter<CustomEvent<undefined>>();
+
+  constructor() {
+    const zone = inject(NgZone);
+    this.#el.addEventListener('und-snap-change', (event) =>
+      zone.run(() => this.undSnapChange.emit(event as CustomEvent<{ index: number; fraction: number }>)),
+    );
+    this.#el.addEventListener('und-open-change', (event) =>
+      zone.run(() => this.undOpenChange.emit(event as CustomEvent<{ open: boolean; reason: string }>)),
+    );
+    this.#el.addEventListener('und-after-open', (event) =>
+      zone.run(() => this.undAfterOpen.emit(event as CustomEvent<undefined>)),
+    );
+    this.#el.addEventListener('und-after-close', (event) =>
+      zone.run(() => this.undAfterClose.emit(event as CustomEvent<undefined>)),
+    );
+  }
+}

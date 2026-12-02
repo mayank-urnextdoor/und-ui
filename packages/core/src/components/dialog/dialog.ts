@@ -17,7 +17,7 @@ export type DialogVariant = 'default' | 'alert';
 export type DialogSize = 'sm' | 'md' | 'lg' | 'full';
 export type DialogClosedBy = 'any' | 'closerequest' | 'none';
 export type DialogChangeReason =
-  'escape' | 'backdrop' | 'outside' | 'close-button' | 'command' | 'form';
+  'escape' | 'backdrop' | 'outside' | 'close-button' | 'command' | 'form' | 'select' | 'swipe';
 
 export interface DialogOpenChangeDetail {
   open: boolean;
@@ -164,9 +164,9 @@ export class UndDialog extends UndElement {
     this.#layer = new DismissableLayerController(this, {
       onDismiss: (reason) => {
         if (reason === 'escape') {
-          if (this.#closedBy !== 'none') this.#requestOpen(false, 'escape');
+          if (this.#closedBy !== 'none') this.requestOpen(false, 'escape');
         } else if (this.#closedBy === 'any') {
-          this.#requestOpen(false, 'outside');
+          this.requestOpen(false, 'outside');
         }
       },
       // Modal dialogs make the page inert; their backdrop click is handled below.
@@ -222,8 +222,11 @@ export class UndDialog extends UndElement {
     if (changed.has('open')) void this.#syncOpen();
   }
 
-  /** Asks to change the open state on behalf of the user. */
-  #requestOpen(open: boolean, reason: DialogChangeReason): void {
+  /**
+   * Asks to change the open state on behalf of the user.
+   * @internal
+   */
+  protected requestOpen(open: boolean, reason: DialogChangeReason): void {
     if (open === this.open) return;
     const allowed = this.emit<DialogOpenChangeDetail>(
       'und-open-change',
@@ -293,9 +296,9 @@ export class UndDialog extends UndElement {
     const source = (event as Event & { source?: Element | null }).source;
     const opening = OPEN_COMMANDS.has(command) || (command === '--und-toggle' && !this.open);
     if (opening && source instanceof HTMLElement) this.#invoker = source;
-    if (OPEN_COMMANDS.has(command)) this.#requestOpen(true, 'command');
-    else if (CLOSE_COMMANDS.has(command)) this.#requestOpen(false, 'command');
-    else if (command === '--und-toggle') this.#requestOpen(!this.open, 'command');
+    if (OPEN_COMMANDS.has(command)) this.requestOpen(true, 'command');
+    else if (CLOSE_COMMANDS.has(command)) this.requestOpen(false, 'command');
+    else if (command === '--und-toggle') this.requestOpen(!this.open, 'command');
   };
 
   /** `<form method="dialog">` only reaches a light-DOM `<dialog>` ancestor; emulate it. */
@@ -308,7 +311,7 @@ export class UndDialog extends UndElement {
     const submitter = event.submitter as HTMLButtonElement | null;
     const previous = this.returnValue;
     this.returnValue = submitter?.value ?? '';
-    this.#requestOpen(false, 'form');
+    this.requestOpen(false, 'form');
     if (this.open) this.returnValue = previous;
   };
 
@@ -338,7 +341,7 @@ export class UndDialog extends UndElement {
     // Escape is handled by the dismissable layer (which also suppresses this
     // event). Other close requests, such as the Android back gesture, land here.
     event.preventDefault();
-    if (this.#layer.isTopLayer && this.#closedBy !== 'none') this.#requestOpen(false, 'escape');
+    if (this.#layer.isTopLayer && this.#closedBy !== 'none') this.requestOpen(false, 'escape');
   };
 
   #onClose = (): void => {
@@ -371,7 +374,7 @@ export class UndDialog extends UndElement {
   #onClick = (event: MouseEvent): void => {
     const onBackdrop = this.#pointerDownOnBackdrop && this.#isOnBackdrop(event);
     this.#pointerDownOnBackdrop = false;
-    if (onBackdrop && this.modal && this.#closedBy === 'any') this.#requestOpen(false, 'backdrop');
+    if (onBackdrop && this.modal && this.#closedBy === 'any') this.requestOpen(false, 'backdrop');
   };
 
   #onSlotChange = (event: Event): void => {
@@ -392,7 +395,7 @@ export class UndDialog extends UndElement {
       part="close-button"
       class="close"
       aria-label=${this.closeLabel}
-      @click=${() => this.#requestOpen(false, 'close-button')}
+      @click=${() => this.requestOpen(false, 'close-button')}
     >
       <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path
@@ -403,6 +406,28 @@ export class UndDialog extends UndElement {
         />
       </svg>
     </button>`;
+  }
+
+  /**
+   * The content of the native `<dialog>`. Subclasses (drawer-like and
+   * search-like dialogs) replace it; the dialog keeps handling focus, keys and
+   * dismissal. Keep an element with `id="title"` for the accessible name.
+   * @internal
+   */
+  protected renderContent(): TemplateResult {
+    return html`<div part="header" class="header">
+        <h2 id="title" part="title" class="title" tabindex="-1">
+          <slot name="label">${this.label}</slot>
+        </h2>
+        ${this.renderCloseButton()}
+      </div>
+      <div id="description" part="description" class="description" ?hidden=${!this.#hasDescription}>
+        <slot name="description" @slotchange=${this.#onSlotChange}></slot>
+      </div>
+      <div part="body" class="body"><slot></slot></div>
+      <div part="footer" class="footer" ?hidden=${!this.#hasFooter}>
+        <slot name="footer" @slotchange=${this.#onSlotChange}></slot>
+      </div>`;
   }
 
   protected override render(): TemplateResult {
@@ -418,19 +443,7 @@ export class UndDialog extends UndElement {
       @pointerdown=${this.#onPointerDown}
       @click=${this.#onClick}
     >
-      <div part="header" class="header">
-        <h2 id="title" part="title" class="title" tabindex="-1">
-          <slot name="label">${this.label}</slot>
-        </h2>
-        ${this.renderCloseButton()}
-      </div>
-      <div id="description" part="description" class="description" ?hidden=${!this.#hasDescription}>
-        <slot name="description" @slotchange=${this.#onSlotChange}></slot>
-      </div>
-      <div part="body" class="body"><slot></slot></div>
-      <div part="footer" class="footer" ?hidden=${!this.#hasFooter}>
-        <slot name="footer" @slotchange=${this.#onSlotChange}></slot>
-      </div>
+      ${this.renderContent()}
     </dialog>`;
   }
 }

@@ -324,6 +324,34 @@
       "types": "./dist/timestamp.d.ts",
       "default": "./dist/timestamp.js"
     },
+    "./alert-dialog.js": {
+      "types": "./dist/alert-dialog.d.ts",
+      "default": "./dist/alert-dialog.js"
+    },
+    "./bottom-sheet.js": {
+      "types": "./dist/bottom-sheet.d.ts",
+      "default": "./dist/bottom-sheet.js"
+    },
+    "./command-palette.js": {
+      "types": "./dist/command-palette.d.ts",
+      "default": "./dist/command-palette.js"
+    },
+    "./context-menu.js": {
+      "types": "./dist/context-menu.d.ts",
+      "default": "./dist/context-menu.js"
+    },
+    "./hover-card.js": {
+      "types": "./dist/hover-card.d.ts",
+      "default": "./dist/hover-card.js"
+    },
+    "./lightbox.js": {
+      "types": "./dist/lightbox.d.ts",
+      "default": "./dist/lightbox.js"
+    },
+    "./more-menu.js": {
+      "types": "./dist/more-menu.d.ts",
+      "default": "./dist/more-menu.js"
+    },
     "./base/*": {
       "types": "./dist/base/*.d.ts",
       "default": "./dist/base/*.js"
@@ -409,7 +437,14 @@
     "./dist/status-dot.js",
     "./dist/text.js",
     "./dist/thumbnail.js",
-    "./dist/timestamp.js"
+    "./dist/timestamp.js",
+    "./dist/alert-dialog.js",
+    "./dist/bottom-sheet.js",
+    "./dist/command-palette.js",
+    "./dist/context-menu.js",
+    "./dist/hover-card.js",
+    "./dist/lightbox.js",
+    "./dist/more-menu.js"
   ],
   "files": [
     "dist",

@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: command-palette
+name: Command palette
+tag: und-command-palette
+specVersion: 0.1.0
+summary: A modal dialog with a search field and a filtered list of commands (combobox with listbox popup); opened with an opt-in Ctrl or Cmd+K.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
+anatomy:
+  [backdrop, panel, searchField, list, group, groupLabel, option, shortcut, emptyState, hints]
+
+props:
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the dialog is open. Setting it does not fire und-open-change.
+  modal:
+    type: boolean
+    default: true
+    attribute: modal
+    description: Modal dialogs make the page inert and lock scrolling. modal="false" gives a non-modal dialog.
+  variant:
+    type: enum
+    values: [default, alert]
+    default: default
+    attribute: variant
+    description: alert renders role=alertdialog.
+  size:
+    type: enum
+    values: [sm, md, lg, full]
+    default: md
+    attribute: size
+    description: Preferred width.
+  closedBy:
+    type: enum
+    values: [any, closerequest, none]
+    attribute: closedby
+    description: Which user actions close the dialog (default any).
+  label:
+    type: string
+    attribute: label
+    description: The title; it names the dialog.
+  initialFocus:
+    type: string
+    attribute: initial-focus
+    description: Selector of the element to focus on open.
+    platforms: [web]
+  closeLabel:
+    type: string
+    default: Close
+    attribute: close-label
+    description: Accessible name of the close button.
+  noCloseButton:
+    type: boolean
+    default: false
+    attribute: no-close-button
+    description: Hides the close button.
+  placeholder:
+    type: string
+    default: Type a command or search…
+    attribute: placeholder
+    description: Placeholder of the search field.
+  searchLabel:
+    type: string
+    default: Search commands
+    attribute: search-label
+    description: Accessible name of the search field.
+  emptyLabel:
+    type: string
+    default: No results found
+    attribute: empty-label
+    description: Text shown and announced when nothing matches.
+  hotkey:
+    type: boolean
+    default: false
+    attribute: hotkey
+    description: Opens and closes the palette with a keyboard shortcut anywhere on the page. Opt-in.
+  hotkeyCombo:
+    type: string
+    default: mod+k
+    attribute: hotkey-combo
+    description: The shortcut used when hotkey is set; mod is Ctrl or Cmd.
+
+events:
+  - name: und-select
+    description: A command was chosen. Cancelable to keep the palette open.
+    cancelable: true
+    detail: '{ value: string; label: string }'
+  - name: und-query-change
+    description: The search text changed.
+    detail: '{ query: string }'
+  - name: und-open-change
+    description: The user asked to open or close the palette.
+    cancelable: true
+    detail: '{ open: boolean; reason: string }'
+  - name: und-after-open
+    description: Opened, entry animation finished.
+  - name: und-after-close
+    description: Closed, exit animation finished.
+
+slots:
+  default: option and optgroup elements that declare the commands (data-shortcut, data-keywords).
+  footer: Replaces the keyboard hints.
+
+states: [open]
+
+tokens:
+  panel.background: bg.raised
+  panel.radius: shape.dialog
+  panel.shadow: shadow.4
+  backdrop.color: bg.overlay
+  option.activeBackground: bg.muted-hover
+
+a11y:
+  role: dialog containing a combobox (aria-autocomplete=list, aria-activedescendant) and a listbox of options in groups
+  name: The label attribute (a visually hidden heading); the search field has its own name.
+  keyboard:
+    - key: Ctrl or Cmd+K (opt-in)
+      action: Open, or close when open.
+    - key: Down Arrow / Up Arrow
+      action: Next / previous enabled command, wrapping.
+    - key: Page Down / Page Up
+      action: Jump six commands.
+    - key: Enter
+      action: Run the active command, close and return focus.
+    - key: Escape
+      action: Close and return focus to the opener.
+  notes:
+    - Focus stays in the search field; the active command is exposed through aria-activedescendant.
+    - The result count (or the empty message) is announced through a status region as the text changes.
+    - Filtering is pluggable (filter property); the default compares with Intl.Collator (usage search, sensitivity base), so case, accents and Indic scripts compare per locale.
+
+platforms:
+  web:
+    element: und-command-palette
+    notes: Extends und-dialog; commands come from option children or the commands property.
+  flutter:
+    mapping: showDialog with a SearchAnchor.
+  swiftui:
+    mapping: A .searchable sheet with a list.
+  compose:
+    mapping: A full-screen Dialog with a SearchBar.
+  react-native:
+    mapping: Modal with a TextInput and a FlatList.
