@@ -80,7 +80,7 @@ interface ControlOptions {
  * @csspart page - Each page link or button.
  * @csspart previous - The previous-page control.
  * @csspart next - The next-page control.
- * @csspart gap - The ellipsis between page runs (hidden from assistive technology).
+ * @csspart gap - The ellipsis between page runs (its list item is hidden from assistive technology).
  *
  * @cssprop [--und-pagination-gap] - Gap between items.
  * @cssprop [--und-pagination-item-size] - Minimum inline and block size of each item.
@@ -260,7 +260,7 @@ export class UndPagination extends UndElement {
         </li>
         ${items.map((item) =>
           item === 'gap'
-            ? html`<li><span part="gap" class="item gap" aria-hidden="true">…</span></li>`
+            ? html`<li aria-hidden="true"><span part="gap" class="item gap">…</span></li>`
             : html`<li>
                 ${this.#control(item, this.#format(item), {
                   part: 'page',

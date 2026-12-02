@@ -6,7 +6,7 @@
  *       <li><a class="und-pagination__item" href="?page=1" aria-label="Previous page">‹</a></li>
  *       <li><a class="und-pagination__item" href="?page=1" aria-label="Page 1">1</a></li>
  *       <li><a class="und-pagination__item" href="?page=2" aria-label="Page 2" aria-current="page">2</a></li>
- *       <li><span class="und-pagination__item und-pagination__gap" aria-hidden="true">…</span></li>
+ *       <li aria-hidden="true"><span class="und-pagination__item und-pagination__gap">…</span></li>
  *     </ul>
  *   </nav>
  *
