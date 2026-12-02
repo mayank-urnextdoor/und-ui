@@ -15,8 +15,6 @@ export const UndOverflowList = defineComponent({
     moreLabel: { type: String as PropType<UndOverflowListElement['moreLabel']>, default: undefined },
     /** Whether the panel of collapsed items is open. */
     open: { type: Boolean as PropType<UndOverflowListElement['open']>, default: undefined },
-    /** Number of collapsed items. */
-    count: { type: Number as PropType<UndOverflowListElement['count']>, default: undefined },
   },
   emits: {
     'und-overflow-change': (_event: CustomEvent<unknown>) => true,

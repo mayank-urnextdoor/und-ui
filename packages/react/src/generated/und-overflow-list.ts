@@ -8,13 +8,11 @@ import type { UndOverflowList as UndOverflowListElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndOverflowListProps
-  extends Omit<HTMLAttributes<UndOverflowListElement>, 'moreLabel' | 'open' | 'count' | 'onUndOverflowChange'> {
+  extends Omit<HTMLAttributes<UndOverflowListElement>, 'moreLabel' | 'open' | 'onUndOverflowChange'> {
   /** The word after the count on the button ("+3 more"). Localise it; the number is formatted for the page language. */
   moreLabel?: UndOverflowListElement['moreLabel'];
   /** Whether the panel of collapsed items is open. */
   open?: UndOverflowListElement['open'];
-  /** Number of collapsed items. */
-  count?: UndOverflowListElement['count'];
   /** The number of collapsed items changed. */
   onUndOverflowChange?: (event: UndEvent<CustomEvent<unknown>, UndOverflowListElement>) => void;
   ref?: Ref<UndOverflowListElement>;

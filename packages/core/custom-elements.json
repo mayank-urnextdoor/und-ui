@@ -10197,7 +10197,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A table of contents (\"on this page\"). It lists the headings of a target\ncontainer (or the `items` you give it), nests them by heading level and\nmarks the section being read with `aria-current=\"location\"`, using an\n`IntersectionObserver`. Choosing an entry scrolls to the heading (instantly\nwhen the user prefers reduced motion) and moves focus to it.\n\nHeadings without an `id` get one (a slug of their text), because the links\nneed a target.",
+          "description": "A table of contents (\"on this page\"). It lists the headings of a target\r\ncontainer (or the `items` you give it), nests them by heading level and\r\nmarks the section being read with `aria-current=\"location\"`, using an\r\n`IntersectionObserver`. Choosing an entry scrolls to the heading (instantly\r\nwhen the user prefers reduced motion) and moves focus to it.\r\n\r\nHeadings without an `id` get one (a slug of their text), because the links\r\nneed a target.",
           "name": "UndOutline",
           "cssProperties": [
             {
@@ -10274,7 +10274,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "CSS selector of the container whose headings are listed, resolved in the\ntree that holds this element. Ignored when `items` or `targetElement` is set.",
+              "description": "CSS selector of the container whose headings are listed, resolved in the\r\ntree that holds this element. Ignored when `items` or `targetElement` is set.",
               "attribute": "target"
             },
             {
@@ -10331,13 +10331,12 @@
             },
             {
               "kind": "field",
-              "name": "_scanned",
-              "privacy": "public",
+              "name": "#scanned",
+              "privacy": "private",
               "type": {
                 "text": "OutlineItem[]"
               },
-              "default": "[]",
-              "attribute": "_scanned"
+              "default": "[]"
             },
             {
               "kind": "field",
@@ -10565,7 +10564,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "CSS selector of the container whose headings are listed, resolved in the\ntree that holds this element. Ignored when `items` or `targetElement` is set.",
+              "description": "CSS selector of the container whose headings are listed, resolved in the\r\ntree that holds this element. Ignored when `items` or `targetElement` is set.",
               "fieldName": "target",
               "attribute": "target"
             },
@@ -10598,14 +10597,6 @@
               "fieldName": "current",
               "attribute": "current",
               "default": "''"
-            },
-            {
-              "name": "_scanned",
-              "type": {
-                "text": "OutlineItem[]"
-              },
-              "default": "[]",
-              "fieldName": "_scanned"
             }
           ],
           "superclass": {
@@ -10634,7 +10625,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Shows as many of its children as fit on one line and collapses the rest\ninto a \"+N more\" disclosure. Collapsed children are the same elements\n(moved to the panel's slot), so their listeners and state survive. Resizing\nthe container, adding or removing items recomputes the split. Without\nscript, or before upgrade, every item is shown.\n\nThe button is a disclosure (`aria-expanded`), not a menu: the panel holds\nwhatever the items are (links, buttons, tags) and Tab moves through them.",
+          "description": "Shows as many of its children as fit on one line and collapses the rest\r\ninto a \"+N more\" disclosure. Collapsed children are the same elements\r\n(moved to the panel's slot), so their listeners and state survive. Resizing\r\nthe container, adding or removing items recomputes the split. Without\r\nscript, or before upgrade, every item is shown.\r\n\r\nThe button is a disclosure (`aria-expanded`), not a menu: the panel holds\r\nwhatever the items are (links, buttons, tags) and Tab moves through them.",
           "name": "UndOverflowList",
           "cssProperties": [
             {
@@ -10703,7 +10694,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "The word after the count on the button (\"+3 more\"). Localise it; the\nnumber is formatted for the page language.",
+              "description": "The word after the count on the button (\"+3 more\"). Localise it; the\r\nnumber is formatted for the page language.",
               "attribute": "more-label",
               "default": "'more'"
             },
@@ -10721,14 +10712,21 @@
             },
             {
               "kind": "field",
-              "name": "count",
-              "privacy": "public",
+              "name": "#count",
+              "privacy": "private",
               "type": {
                 "text": "number"
               },
-              "description": "Number of collapsed items.",
-              "default": "0",
-              "attribute": "count"
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of collapsed items (read-only).",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -10894,7 +10892,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "The word after the count on the button (\"+3 more\"). Localise it; the\nnumber is formatted for the page language.",
+              "description": "The word after the count on the button (\"+3 more\"). Localise it; the\r\nnumber is formatted for the page language.",
               "fieldName": "moreLabel",
               "attribute": "more-label",
               "default": "'more'"
@@ -10908,15 +10906,6 @@
               "fieldName": "open",
               "attribute": "open",
               "default": "false"
-            },
-            {
-              "name": "count",
-              "type": {
-                "text": "number"
-              },
-              "description": "Number of collapsed items.",
-              "default": "0",
-              "fieldName": "count"
             }
           ],
           "superclass": {

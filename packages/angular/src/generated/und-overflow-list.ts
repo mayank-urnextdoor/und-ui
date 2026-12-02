@@ -32,15 +32,6 @@ export class UndOverflowList {
     return this.#el.open;
   }
 
-  /** Number of collapsed items. */
-  @Input()
-  set count(value: UndOverflowListElement['count']) {
-    this.#el.count = value;
-  }
-  get count(): UndOverflowListElement['count'] {
-    return this.#el.count;
-  }
-
   /** The number of collapsed items changed. */
   @Output() readonly undOverflowChange = new EventEmitter<CustomEvent<unknown>>();
 

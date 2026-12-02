@@ -87,7 +87,6 @@ export class UndOutline extends UndElement {
     current: { reflect: true },
     items: { attribute: false },
     targetElement: { attribute: false },
-    _scanned: { state: true },
   };
 
   /**
@@ -133,7 +132,7 @@ export class UndOutline extends UndElement {
   /** The container to scan, as an element. Property only; wins over `target`. */
   declare targetElement: HTMLElement | null | undefined;
 
-  declare _scanned: OutlineItem[];
+  #scanned: OutlineItem[] = [];
 
   #io: IntersectionObserver | undefined;
   #mo: MutationObserver | undefined;
@@ -148,12 +147,11 @@ export class UndOutline extends UndElement {
     this.minLevel = 2;
     this.maxLevel = 3;
     this.current = '';
-    this._scanned = [];
   }
 
   /** The entries currently shown (given or scanned). */
   get entries(): readonly OutlineItem[] {
-    return this.items ?? this._scanned;
+    return this.items ?? this.#scanned;
   }
 
   override connectedCallback(): void {
@@ -203,7 +201,10 @@ export class UndOutline extends UndElement {
     const container = this.#container();
     this.#watch(container);
     if (!container) {
-      if (this._scanned.length > 0) this._scanned = [];
+      if (this.#scanned.length > 0) {
+        this.#scanned = [];
+        this.requestUpdate();
+      }
       return;
     }
     const min = Math.max(1, Math.min(6, this.minLevel));
@@ -224,12 +225,15 @@ export class UndOutline extends UndElement {
       found.push({ id: heading.id, label, level: Number(heading.localName.slice(1)) });
     }
     const same =
-      found.length === this._scanned.length &&
+      found.length === this.#scanned.length &&
       found.every((f, i) => {
-        const old = this._scanned[i];
+        const old = this.#scanned[i];
         return old?.id === f.id && old.label === f.label && old.level === f.level;
       });
-    if (!same) this._scanned = found;
+    if (!same) {
+      this.#scanned = found;
+      this.requestUpdate();
+    }
   }
 
   #watch(container: Element | null): void {

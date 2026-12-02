@@ -422,13 +422,11 @@ declare module 'svelte/elements' {
       'max-level'?: UndOutlineElement['maxLevel'];
       'onund-current-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-overflow-list': Omit<SvelteHTMLAttributes<UndOverflowListElement>, 'moreLabel' | 'more-label' | 'open' | 'count'> & {
+    'und-overflow-list': Omit<SvelteHTMLAttributes<UndOverflowListElement>, 'moreLabel' | 'more-label' | 'open'> & {
       /** The word after the count on the button ("+3 more"). Localise it; the number is formatted for the page language. */
       moreLabel?: UndOverflowListElement['moreLabel'];
       /** Whether the panel of collapsed items is open. */
       open?: UndOverflowListElement['open'];
-      /** Number of collapsed items. */
-      count?: UndOverflowListElement['count'];
       'more-label'?: UndOverflowListElement['moreLabel'];
       'onund-overflow-change'?: (event: CustomEvent<unknown>) => void;
     };

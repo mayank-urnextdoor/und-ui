@@ -557,9 +557,6 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Whether the panel of collapsed items is open. */
         open?: boolean;
         'prop:open'?: UndOverflowListElement['open'];
-        /** Number of collapsed items. */
-        count?: UndOverflowListElement['count'];
-        'prop:count'?: UndOverflowListElement['count'];
         'onUnd-overflow-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-pagination': SolidJSX.HTMLAttributes<UndPaginationElement> & {

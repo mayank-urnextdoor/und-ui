@@ -49,7 +49,6 @@ export class UndOverflowList extends UndElement {
   static override properties = {
     moreLabel: { attribute: 'more-label' },
     open: { type: Boolean, reflect: true },
-    count: { state: true },
   };
 
   /**
@@ -65,8 +64,12 @@ export class UndOverflowList extends UndElement {
    */
   declare open: boolean;
 
-  /** Number of collapsed items. */
-  declare count: number;
+  #count = 0;
+
+  /** Number of collapsed items (read-only). */
+  get count(): number {
+    return this.#count;
+  }
 
   readonly #ids = new IdController(this, 'und-overflow-list');
   readonly #locale = new LocaleDirController(this);
@@ -84,7 +87,6 @@ export class UndOverflowList extends UndElement {
     super();
     this.moreLabel = 'more';
     this.open = false;
-    this.count = 0;
   }
 
   /** The items (children not placed in another named slot by the author). */
@@ -164,8 +166,9 @@ export class UndOverflowList extends UndElement {
       const count = items.length - fit;
       more.hidden = count === 0;
       if (count === 0 && this.open) this.open = false;
-      if (count !== this.count) {
-        this.count = count;
+      if (count !== this.#count) {
+        this.#count = count;
+        this.requestUpdate();
         this.emit<OverflowChangeDetail>('und-overflow-change', { count });
       }
     } finally {
@@ -204,16 +207,16 @@ export class UndOverflowList extends UndElement {
   #formatCount(): string {
     const lang = this.#locale.lang || undefined;
     try {
-      return new Intl.NumberFormat(lang).format(this.count);
+      return new Intl.NumberFormat(lang).format(this.#count);
     } catch {
-      return String(this.count);
+      return String(this.#count);
     }
   }
 
   protected override render(): TemplateResult {
     const panelId = this.#ids.part('panel');
     return html`<div part="list" class="list"><slot @slotchange=${this.#onSlotChange}></slot></div>
-      <div class="more" ?hidden=${this.count === 0}>
+      <div class="more" ?hidden=${this.#count === 0}>
         <button
           part="trigger"
           class="trigger"
