@@ -1,5 +1,21 @@
 # @und-ui/solid
 
+## 0.2.0
+
+### Patch Changes
+
+- Updated dependencies [5ff3b4c]
+- Updated dependencies [65ac9f4]
+- Updated dependencies [4ba1275]
+- Updated dependencies [b70cc92]
+- Updated dependencies [33235fe]
+- Updated dependencies [208793f]
+- Updated dependencies [10c6fca]
+- Updated dependencies [84e6cba]
+- Updated dependencies [7020662]
+- Updated dependencies [9a11158]
+  - @und-ui/core@0.2.0
+
 ## 0.1.0
 
 ### Minor Changes

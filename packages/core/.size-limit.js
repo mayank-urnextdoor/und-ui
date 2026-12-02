@@ -974,7 +974,7 @@ const entries = [
     import: '*',
     gzip: true,
     modifyRolldownConfig: excludeElementEntries,
-    // Grows ~8-10 B per element (static tag -> import map). 1.75 kB with ~140 elements after wave 2.
+    // Grows ~8-10 B per element (static tag -> import map). 1.75 kB with 118 elements after wave 2.
     // 0.8 kB with 41; each element adds about 10 bytes.
     limit: '1.85 kB',
   },
@@ -984,7 +984,7 @@ const entries = [
     import: '*',
     ignore: lazy,
     gzip: true,
-    // Every element at once (~140 after wave 2): 134.07 kB measured, plus ~3%. This is the
+    // Every element at once (118 elements after wave 2): 134.07 kB measured, plus ~3%. This is the
     // 'everything' option; pages should use per-component entries or the autoloader, which
     // load only the elements a page uses.
     limit: '138 kB',

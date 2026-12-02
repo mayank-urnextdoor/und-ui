@@ -3,7 +3,7 @@
 Releases are tagged `android-vX.Y.Z` and install through JitPack. See
 [docs/install-native.md](../../docs/install-native.md).
 
-## Unreleased
+## 0.2.0 (2026-12-02)
 
 ### Changed requirements for apps
 

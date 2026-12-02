@@ -1,5 +1,30 @@
 # @und-ui/css
 
+## 0.2.0
+
+### Minor Changes
+
+- 65ac9f4: Add the chat kit and companions: `und-chat-layout` (a `role="log"` frame with stick-to-bottom, a jump button and a streaming-aware live region), `und-chat-message` (author, time, status, tool calls, sources, `appendText()` streaming), `und-chat-composer` (IME-safe, auto-growing, send and stop), `und-citation`, `und-markdown` (a safe Markdown subset built with DOM APIs, never HTML strings), `und-collapsible` (shares the accordion styles, with a `.und-collapsible` CSS twin), `und-carousel` (APG carousel, rotation off by default) and `und-timer`.
+- 4ba1275: Add the content and typography components: `und-heading`, `und-text`, `und-kbd`, `und-code`, `und-blockquote`, `und-code-block` (copy button, wrap toggle, line numbers, highlight hook), `und-list` and `und-list-item`, `und-metadata-list` and `und-metadata-item`, `und-empty-state`, `und-status-dot`, `und-timestamp`, `und-thumbnail`, `und-icon` (with `registerIcons`), `und-banner` and `und-info-tip`. All but `und-timestamp` and `und-info-tip` have a CSS-only twin in `@und-ui/css`.
+- b70cc92: Add data entry and data display components. New `und-token`, `und-tokenizer` (tag input with suggestions and one form entry per token), `und-multi-select` (multiple-choice select with tokens or a count) and `und-typeahead` (async search suggestions over `und-combobox`, with an abortable `und-search`). `und-table` gains row selection (select-all with indeterminate state and a `selection` slot), column resize with separator handles, a sticky first column, expandable and tree rows, and an exported `sortData` helper. `@und-ui/css` adds `.und-token`, `.und-multi-select` and the matching `.und-table` modifiers.
+- 33235fe: Add the date and time components: `und-calendar` (month grid with roving focus, min/max, disabled dates, single and range selection, several months, RTL and `Intl` names), `und-date-input` (locale-aware text field with a calendar popover and an ISO `YYYY-MM-DD` value), `und-date-range-input`, `und-time-input` (12 or 24 hour from the locale, `HH:MM` value) and `und-date-time-input` (local `YYYY-MM-DDTHH:MM` value, no time zone conversion). `@und-ui/css` gains `date-field.css` for the calendar button, popover and range and date-time layout.
+- 208793f: Add the wave 2 input components: `und-button-group`, `und-toggle-button-group`, `und-toolbar`, `und-segmented-control` (with `und-segmented-control-item`), `und-checkbox-list`, `und-radio-list`, `und-number-input`, `und-file-input`, `und-input-group`, `und-clickable-card`, `und-selectable-card` and `und-stepper` (with `und-step`). The form-associated ones keep a real native control in the light DOM and work with the same `label`, `description`, `error` and `required` attributes as `und-text-field`. Each has a CSS twin in `@und-ui/css` where it can work without JavaScript, and replaceable built-in strings (`setNumberInputStrings`, `setFileInputStrings`, `setStepperStrings`, `setToggleButtonGroupStrings`, `setCheckboxListStrings`).
+  
+  `und-radio-group` and `und-radio` gain `itemSelector`, `lightStyles` and `block` statics so that `und-radio-list` and `und-segmented-control` extend them instead of duplicating them, and `und-card` gains two protected hooks (`isInteractive`, `renderControl`) for `und-clickable-card`'s button mode. Existing behaviour does not change.
+- 10c6fca: Add the layout primitives: `und-stack` (row or column with token gaps), `und-grid` and `und-grid-item` (responsive columns and spans), `und-center`, `und-aspect-ratio`, `und-section` (a named region landmark when labelled), `und-scroll-area` (focusable only when it overflows, with edge fades), `und-app-shell` (banner, side panel, main and footer landmarks with a skip link and a collapsible panel), `und-form-layout` (label and field columns that stack on narrow containers) and `und-resize-handle` (a keyboard and pointer window splitter). Every one except the resize handle has a CSS-only twin in `@und-ui/css`.
+- 84e6cba: Load only what you use. `@und-ui/core/autoloader.js` loads only the `<und-*>` elements a page uses,
+  from a map generated from the Custom Elements Manifest, and `dist/cdn/` is a self-contained build
+  for `<script>` tags and static hosting (one shared runtime, no bare imports). `@und-ui/css` has one
+  standalone file per component (`@und-ui/css/button.css`) and `base.css` now declares the layer
+  order. The React, Vue and Angular wrappers have per-component subpaths (`@und-ui/react/button`).
+  See docs/performance.md.
+- 7020662: Add the navigation components: `und-side-nav` (with section, heading and item, collapsible rail), `und-top-nav` (with item and menu, disclosure dropdowns and mega menu), `und-mobile-nav`, `und-outline`, `und-overflow-list`, `und-tree-list` (with `und-tree-item`) and `und-tab-menu`. CSS twins ship for side-nav, top-nav, outline and tab-menu.
+- 9a11158: Add overlays and menus: `und-more-menu`, `und-context-menu` (right-click, long press, Shift+F10 and the Menu key), `und-hover-card`, `und-command-palette` (filtered command list with an opt-in Ctrl or Cmd+K), `und-bottom-sheet` (snap points, swipe to dismiss, modal or non-modal), `und-lightbox`, and the promise helpers `undConfirm()` and `undAlert()` (`@und-ui/core/alert-dialog.js`). `und-menu` gains hover intent for submenus (a safe triangle toward an open submenu), and `und-dialog` gains overridable `renderContent()` and `requestOpen()` hooks for subclasses.
+
+### Patch Changes
+
+- 5ff3b4c: Pagination: the ellipsis list item is now `aria-hidden` (the `<li>`, not only its text), so assistive technology no longer announces an empty list item between page runs. The `.und-pagination` markup in the CSS docs uses the same pattern.
+
 ## 0.1.0
 
 ### Minor Changes

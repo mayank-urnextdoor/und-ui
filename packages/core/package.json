@@ -1,6 +1,6 @@
 {
   "name": "@und-ui/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "UND UI web components: Lit 3 custom elements, the Custom Elements Manifest and shared controllers.",
   "license": "MIT",
   "keywords": [

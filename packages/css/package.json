@@ -1,6 +1,6 @@
 {
   "name": "@und-ui/css",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "UND UI CSS-only layer: @layer und.* stylesheets and .und-* classes for server-rendered HTML, plus :not(:defined) styles for the web components.",
   "license": "MIT",
   "keywords": [

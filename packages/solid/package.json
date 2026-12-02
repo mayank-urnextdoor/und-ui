@@ -1,6 +1,6 @@
 {
   "name": "@und-ui/solid",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Solid 2 JSX typings for UND UI web components (generated from the Custom Elements Manifest).",
   "license": "MIT",
   "keywords": [

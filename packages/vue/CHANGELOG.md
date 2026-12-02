@@ -1,5 +1,30 @@
 # @und-ui/vue
 
+## 0.2.0
+
+### Minor Changes
+
+- 84e6cba: Load only what you use. `@und-ui/core/autoloader.js` loads only the `<und-*>` elements a page uses,
+  from a map generated from the Custom Elements Manifest, and `dist/cdn/` is a self-contained build
+  for `<script>` tags and static hosting (one shared runtime, no bare imports). `@und-ui/css` has one
+  standalone file per component (`@und-ui/css/button.css`) and `base.css` now declares the layer
+  order. The React, Vue and Angular wrappers have per-component subpaths (`@und-ui/react/button`).
+  See docs/performance.md.
+
+### Patch Changes
+
+- Updated dependencies [5ff3b4c]
+- Updated dependencies [65ac9f4]
+- Updated dependencies [4ba1275]
+- Updated dependencies [b70cc92]
+- Updated dependencies [33235fe]
+- Updated dependencies [208793f]
+- Updated dependencies [10c6fca]
+- Updated dependencies [84e6cba]
+- Updated dependencies [7020662]
+- Updated dependencies [9a11158]
+  - @und-ui/core@0.2.0
+
 ## 0.1.0
 
 ### Minor Changes
