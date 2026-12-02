@@ -244,6 +244,8 @@ Each component has a YAML spec in [`specs/components`](specs/components) that de
 
 **Navigation and data**: [alert](specs/components/alert.yaml), [accordion](specs/components/accordion.yaml), [tabs](specs/components/tabs.yaml) (with `und-tab` and `und-tab-panel`), [breadcrumb](specs/components/breadcrumb.yaml) (with `und-breadcrumb-item`), [pagination](specs/components/pagination.yaml), [table](specs/components/table.yaml)
 
+**Layout**: [stack](specs/components/stack.yaml), [grid](specs/components/grid.yaml) (with [grid item](specs/components/grid-item.yaml)), [center](specs/components/center.yaml), [aspect ratio](specs/components/aspect-ratio.yaml), [section](specs/components/section.yaml), [scroll area](specs/components/scroll-area.yaml), [app shell](specs/components/app-shell.yaml), [form layout](specs/components/form-layout.yaml), [resize handle](specs/components/resize-handle.yaml)
+
 ## Theming
 
 The design language is "quiet precision, warm motion, every script": neutral surfaces, one accent colour, motion from springs, and real support for Indic scripts. Colours are generated as 12-step OKLCH scales.

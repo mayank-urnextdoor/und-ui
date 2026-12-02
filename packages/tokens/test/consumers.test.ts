@@ -14,7 +14,8 @@ const CONSUMERS = ['core/src', 'css/src', 'tailwind']
   .map((p) => join(PACKAGES, p))
   .filter((p) => existsSync(p));
 const COMPONENT_HOOKS =
-  /^--und-(button|input|dialog|drawer|popover|tooltip|menu|toast|tabs|card|badge|switch|checkbox|avatar|icon-button|link|divider|spinner|progress|skeleton|field|text-field|textarea|radio|radio-group|slider|accordion|alert|breadcrumb|pagination|table|listbox)-/;
+  /^--und-(button|input|dialog|drawer|popover|tooltip|menu|toast|tabs|card|badge|switch|checkbox|avatar|icon-button|link|divider|spinner|progress|skeleton|field|text-field|textarea|radio|radio-group|slider|accordion|alert|breadcrumb|pagination|table|aspect-ratio|listbox|stack|grid|center|section|scroll-area|app-shell|form-layout|resize-handle)-/;
+const COMPONENT_HOOK_BARE = /^--und-aspect-ratio$/;
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {
@@ -37,7 +38,9 @@ describe.runIf(CONSUMERS.length > 0 && existsSync(join(ROOT, 'dist/css/tokens.cs
             used.add(m[1]!);
         }
       }
-      const missing = [...used].filter((u) => !COMPONENT_HOOKS.test(u) && !declared.has(u)).sort();
+      const missing = [...used]
+        .filter((u) => !COMPONENT_HOOKS.test(u) && !COMPONENT_HOOK_BARE.test(u) && !declared.has(u))
+        .sort();
       expect(used.size).toBeGreaterThan(10);
       expect(missing).toEqual([]);
     });

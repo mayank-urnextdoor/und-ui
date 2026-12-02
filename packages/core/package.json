@@ -200,6 +200,46 @@
       "types": "./dist/table.d.ts",
       "default": "./dist/table.js"
     },
+    "./stack.js": {
+      "types": "./dist/stack.d.ts",
+      "default": "./dist/stack.js"
+    },
+    "./grid.js": {
+      "types": "./dist/grid.d.ts",
+      "default": "./dist/grid.js"
+    },
+    "./grid-item.js": {
+      "types": "./dist/grid-item.d.ts",
+      "default": "./dist/grid-item.js"
+    },
+    "./center.js": {
+      "types": "./dist/center.d.ts",
+      "default": "./dist/center.js"
+    },
+    "./aspect-ratio.js": {
+      "types": "./dist/aspect-ratio.d.ts",
+      "default": "./dist/aspect-ratio.js"
+    },
+    "./section.js": {
+      "types": "./dist/section.d.ts",
+      "default": "./dist/section.js"
+    },
+    "./scroll-area.js": {
+      "types": "./dist/scroll-area.d.ts",
+      "default": "./dist/scroll-area.js"
+    },
+    "./app-shell.js": {
+      "types": "./dist/app-shell.d.ts",
+      "default": "./dist/app-shell.js"
+    },
+    "./form-layout.js": {
+      "types": "./dist/form-layout.d.ts",
+      "default": "./dist/form-layout.js"
+    },
+    "./resize-handle.js": {
+      "types": "./dist/resize-handle.d.ts",
+      "default": "./dist/resize-handle.js"
+    },
     "./base/*": {
       "types": "./dist/base/*.d.ts",
       "default": "./dist/base/*.js"
@@ -258,7 +298,17 @@
     "./dist/breadcrumb.js",
     "./dist/breadcrumb-item.js",
     "./dist/pagination.js",
-    "./dist/table.js"
+    "./dist/table.js",
+    "./dist/stack.js",
+    "./dist/grid.js",
+    "./dist/grid-item.js",
+    "./dist/center.js",
+    "./dist/aspect-ratio.js",
+    "./dist/section.js",
+    "./dist/scroll-area.js",
+    "./dist/app-shell.js",
+    "./dist/form-layout.js",
+    "./dist/resize-handle.js"
   ],
   "files": [
     "dist",

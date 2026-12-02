@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased JSX resolves to
 // the augmenting namespace, so tsc drops the import from the emitted .d.ts.
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCenter as UndCenterElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module '@solidjs/web/jsx-runtime' {
   namespace JSX {
@@ -30,6 +30,32 @@ declare module '@solidjs/web/jsx-runtime' {
         'dismiss-label'?: UndAlertElement['dismissLabel'];
         'prop:dismissLabel'?: UndAlertElement['dismissLabel'];
         'onUnd-dismiss'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-app-shell': SolidJSX.HTMLAttributes<UndAppShellElement> & {
+        /** Whether the side panel is open on a narrow layout. Wide layouts always show it. */
+        open?: boolean;
+        'prop:open'?: UndAppShellElement['open'];
+        /** Role of the side panel: `navigation` (default) or `complementary`. */
+        'panel-role'?: UndAppShellElement['panelRole'];
+        'prop:panelRole'?: UndAppShellElement['panelRole'];
+        /** Accessible name of the side panel landmark. */
+        'panel-label'?: UndAppShellElement['panelLabel'];
+        'prop:panelLabel'?: UndAppShellElement['panelLabel'];
+        /** Text of the skip link. */
+        'skip-label'?: UndAppShellElement['skipLabel'];
+        'prop:skipLabel'?: UndAppShellElement['skipLabel'];
+        /** Text of the button that opens the panel on narrow layouts. */
+        'toggle-label'?: UndAppShellElement['toggleLabel'];
+        'prop:toggleLabel'?: UndAppShellElement['toggleLabel'];
+        'onUnd-panel-toggle'?: (event: CustomEvent<{open: boolean}>) => void;
+      };
+      'und-aspect-ratio': SolidJSX.HTMLAttributes<UndAspectRatioElement> & {
+        /** Width over height: `16/9`, `4:3` or a number such as `1.5`. */
+        ratio?: UndAspectRatioElement['ratio'];
+        'prop:ratio'?: UndAspectRatioElement['ratio'];
+        /** How an image or video fills the box: `cover` (default), `contain`, `fill`. */
+        fit?: UndAspectRatioElement['fit'];
+        'prop:fit'?: UndAspectRatioElement['fit'];
       };
       'und-avatar': SolidJSX.HTMLAttributes<UndAvatarElement> & {
         /** Image URL. Loaded lazily; on error the initials are shown. Only http(s), blob, `data:image/...` and relative URLs are loaded (see `setAllowedUrlSchemes()`). */
@@ -180,6 +206,17 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Link relationship (with `href`). */
         rel?: UndCardElement['rel'];
         'prop:rel'?: UndCardElement['rel'];
+      };
+      'und-center': SolidJSX.HTMLAttributes<UndCenterElement> & {
+        /** Maximum width: `content` (default), `prose`, `wide`, or `none`. */
+        max?: UndCenterElement['max'];
+        'prop:max'?: UndCenterElement['max'];
+        /** Centers each child by its own width instead of stretching it. */
+        intrinsic?: boolean;
+        'prop:intrinsic'?: UndCenterElement['intrinsic'];
+        /** Centers the text too. */
+        text?: boolean;
+        'prop:text'?: UndCenterElement['text'];
       };
       'und-checkbox': SolidJSX.HTMLAttributes<UndCheckboxElement> & {
         /** Mixed state (`aria-checked="mixed"`), for a parent of partly checked children. Cleared when the user toggles the checkbox. */
@@ -378,6 +415,36 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Shows an "(optional)" marker after the label. */
         optional?: boolean;
         'prop:optional'?: UndFormFieldElement['optional'];
+      };
+      'und-form-layout': SolidJSX.HTMLAttributes<UndFormLayoutElement> & {
+        /** Label position: `side` (default, a label column) or `top` (always stacked). */
+        labels?: UndFormLayoutElement['labels'];
+        'prop:labels'?: UndFormLayoutElement['labels'];
+      };
+      'und-grid': SolidJSX.HTMLAttributes<UndGridElement> & {
+        /** A fixed number of equal columns (1 to 12). Unset: columns adapt to `min`. */
+        columns?: UndGridElement['columns'];
+        'prop:columns'?: UndGridElement['columns'];
+        /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`. */
+        min?: UndGridElement['min'];
+        'prop:min'?: UndGridElement['min'];
+        /** Gap between cells, a space token step (`0` to `32`). */
+        gap?: UndGridElement['gap'];
+        'prop:gap'?: UndGridElement['gap'];
+        /** Cross-axis alignment of the items. */
+        'align-items'?: UndGridElement['alignItems'];
+        'prop:alignItems'?: UndGridElement['alignItems'];
+        /** Back-fills holes left by wide items (visual order may differ from DOM order). */
+        dense?: boolean;
+        'prop:dense'?: UndGridElement['dense'];
+      };
+      'und-grid-item': SolidJSX.HTMLAttributes<UndGridItemElement> & {
+        /** Columns to span (1 to 12), or `full` for the whole row. */
+        span?: UndGridItemElement['span'];
+        'prop:span'?: UndGridItemElement['span'];
+        /** Rows to span (1 to 6). */
+        'row-span'?: UndGridItemElement['rowSpan'];
+        'prop:rowSpan'?: UndGridItemElement['rowSpan'];
       };
       'und-icon-button': SolidJSX.HTMLAttributes<UndIconButtonElement> & {
         /** Visual style. */
@@ -629,6 +696,55 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
+      'und-resize-handle': SolidJSX.HTMLAttributes<UndResizeHandleElement> & {
+        /** `vertical` (default): a vertical bar that resizes width. `horizontal`: a horizontal bar that resizes height. */
+        orientation?: UndResizeHandleElement['orientation'];
+        'prop:orientation'?: UndResizeHandleElement['orientation'];
+        /** Size of the resized element as a percentage of its container. Unset: measured from the layout. */
+        value?: UndResizeHandleElement['value'];
+        'prop:value'?: UndResizeHandleElement['value'];
+        /** Smallest size, in percent. */
+        min?: UndResizeHandleElement['min'];
+        'prop:min'?: UndResizeHandleElement['min'];
+        /** Largest size, in percent. */
+        max?: UndResizeHandleElement['max'];
+        'prop:max'?: UndResizeHandleElement['max'];
+        /** Percent moved by one arrow key press. */
+        step?: UndResizeHandleElement['step'];
+        'prop:step'?: UndResizeHandleElement['step'];
+        /** Lets Enter collapse the element to nothing and restore it. */
+        collapsible?: boolean;
+        'prop:collapsible'?: UndResizeHandleElement['collapsible'];
+        /** The element is collapsed (size zero). */
+        collapsed?: boolean;
+        'prop:collapsed'?: UndResizeHandleElement['collapsed'];
+        /** Id of the element to resize. Default: the previous sibling. */
+        for?: UndResizeHandleElement['for'];
+        'prop:for'?: UndResizeHandleElement['for'];
+        /** Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins. */
+        label?: UndResizeHandleElement['label'];
+        'prop:label'?: UndResizeHandleElement['label'];
+        'onUnd-resize'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-scroll-area': SolidJSX.HTMLAttributes<UndScrollAreaElement> & {
+        /** Scroll direction: `vertical` (default), `horizontal`, or `both`. Edge fades follow the main axis (the block axis for `both`). */
+        orientation?: UndScrollAreaElement['orientation'];
+        'prop:orientation'?: UndScrollAreaElement['orientation'];
+        /** Accessible name. With it, an overflowing area is exposed as a region landmark. */
+        label?: UndScrollAreaElement['label'];
+        'prop:label'?: UndScrollAreaElement['label'];
+      };
+      'und-section': SolidJSX.HTMLAttributes<UndSectionElement> & {
+        /** Accessible name of the region. Takes precedence over the heading text. */
+        label?: UndSectionElement['label'];
+        'prop:label'?: UndSectionElement['label'];
+        /** Inner padding, a space token step (`0` to `32`). */
+        padding?: UndSectionElement['padding'];
+        'prop:padding'?: UndSectionElement['padding'];
+        /** Background: `default` (none) or `subtle`. */
+        tone?: UndSectionElement['tone'];
+        'prop:tone'?: UndSectionElement['tone'];
+      };
       'und-select': SolidJSX.HTMLAttributes<UndSelectElement> & {
         /** `auto` chooses per browser; `native` always keeps the native select; `custom` always renders the ARIA listbox. */
         mode?: UndSelectElement['mode'];
@@ -743,6 +859,26 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Hides the spinner from assistive technology, for places that already expose the busy state (a loading button, an `aria-busy` region). */
         decorative?: boolean;
         'prop:decorative'?: UndSpinnerElement['decorative'];
+      };
+      'und-stack': SolidJSX.HTMLAttributes<UndStackElement> & {
+        /** Main axis: `column` (vertical) or `row` (horizontal). */
+        direction?: UndStackElement['direction'];
+        'prop:direction'?: UndStackElement['direction'];
+        /** Gap between items, a space token step (`0` to `32`, for example `4`). */
+        gap?: UndStackElement['gap'];
+        'prop:gap'?: UndStackElement['gap'];
+        /** Cross-axis alignment. */
+        'align-items'?: UndStackElement['alignItems'];
+        'prop:alignItems'?: UndStackElement['alignItems'];
+        /** Main-axis distribution. */
+        'justify-content'?: UndStackElement['justifyContent'];
+        'prop:justifyContent'?: UndStackElement['justifyContent'];
+        /** Lets items wrap onto further lines. */
+        wrap?: boolean;
+        'prop:wrap'?: UndStackElement['wrap'];
+        /** Shrinks to its content instead of filling the line. */
+        inline?: boolean;
+        'prop:inline'?: UndStackElement['inline'];
       };
       'und-switch': SolidJSX.HTMLAttributes<UndSwitchElement> & {
         /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
@@ -1024,4 +1160,4 @@ declare module '@solidjs/web/jsx-runtime' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-center', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-stack', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;

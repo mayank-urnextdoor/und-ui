@@ -354,6 +354,404 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/app-shell/app-shell.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The page frame: a banner (`header` slot), a side panel (`panel` slot), the\nmain content (default slot) and a footer (`footer` slot), with a skip link\nas the first tab stop. On narrow containers the panel collapses behind a\ntoggle button and the layout becomes one column (it reflows at 320 px).\n\nThe shell renders the landmarks itself (`banner`, `navigation` or\n`complementary`, `main`, `contentinfo`), so slot plain content and do not\nadd your own `<header>`, `<nav>`, `<main>` or `<footer>` around it: that\nwould duplicate the landmarks. An empty slot renders no landmark.",
+          "name": "UndAppShell",
+          "cssProperties": [
+            {
+              "description": "Panel width on wide layouts.",
+              "name": "--und-app-shell-panel-size"
+            },
+            {
+              "description": "Minimum block size of the shell.",
+              "name": "--und-app-shell-min-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The skip link.",
+              "name": "skip-link"
+            },
+            {
+              "description": "The banner.",
+              "name": "header"
+            },
+            {
+              "description": "The button that opens and closes the panel on narrow layouts.",
+              "name": "toggle"
+            },
+            {
+              "description": "The side panel.",
+              "name": "panel"
+            },
+            {
+              "description": "The main landmark.",
+              "name": "main"
+            },
+            {
+              "description": "The footer.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The main content.",
+              "name": ""
+            },
+            {
+              "description": "Content of the banner.",
+              "name": "header"
+            },
+            {
+              "description": "Content of the side panel (navigation links, filters).",
+              "name": "panel"
+            },
+            {
+              "description": "Content of the footer.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-app-shell'"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the side panel is open on a narrow layout. Wide layouts always show it.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "panelRole",
+              "privacy": "public",
+              "type": {
+                "text": "'navigation' | 'complementary'"
+              },
+              "description": "Role of the side panel: `navigation` (default) or `complementary`.",
+              "attribute": "panel-role",
+              "default": "'navigation'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "panelLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the side panel landmark.",
+              "attribute": "panel-label",
+              "default": "'Side panel'"
+            },
+            {
+              "kind": "field",
+              "name": "skipLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the skip link.",
+              "attribute": "skip-label",
+              "default": "'Skip to main content'"
+            },
+            {
+              "kind": "field",
+              "name": "toggleLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the button that opens the panel on narrow layouts.",
+              "attribute": "toggle-label",
+              "default": "'Menu'"
+            },
+            {
+              "kind": "field",
+              "name": "_hasHeader",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "_hasPanel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "_hasFooter",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#ids",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new IdController(this, 'und-app-shell')"
+            },
+            {
+              "kind": "method",
+              "name": "#has",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "slot",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#skip",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#toggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#setOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "open",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{open: boolean}>"
+              },
+              "description": "The panel was opened or closed on a narrow layout.",
+              "name": "und-panel-toggle"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the side panel is open on a narrow layout. Wide layouts always show it.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            },
+            {
+              "name": "panel-role",
+              "type": {
+                "text": "'navigation' | 'complementary'"
+              },
+              "description": "Role of the side panel: `navigation` (default) or `complementary`.",
+              "fieldName": "panelRole",
+              "attribute": "panel-role",
+              "default": "'navigation'"
+            },
+            {
+              "name": "panel-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the side panel landmark.",
+              "fieldName": "panelLabel",
+              "attribute": "panel-label",
+              "default": "'Side panel'"
+            },
+            {
+              "name": "skip-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the skip link.",
+              "fieldName": "skipLabel",
+              "attribute": "skip-label",
+              "default": "'Skip to main content'"
+            },
+            {
+              "name": "toggle-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the button that opens the panel on narrow layouts.",
+              "fieldName": "toggleLabel",
+              "attribute": "toggle-label",
+              "default": "'Menu'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-app-shell",
+          "customElement": true,
+          "summary": "An app frame with header, side panel, main and footer landmarks."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndAppShell",
+          "declaration": {
+            "name": "UndAppShell",
+            "module": "src/components/app-shell/app-shell.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/aspect-ratio/aspect-ratio.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Keeps its box at a fixed width-to-height ratio and makes slotted media\n(image, video, iframe, canvas or any element) fill it. Use it to reserve\nspace so a late-loading image does not shift the page.\n\nPresets (`1/1`, `4/3`, `3/2`, `16/9`, `21/9`, `9/16`, `3/4`, `2/3`) are\nplain CSS and work before the element upgrades; any other ratio is\napplied by script.",
+          "name": "UndAspectRatio",
+          "cssProperties": [
+            {
+              "description": "The ratio as a CSS value, e.g. `16 / 9` (overrides `ratio`).",
+              "name": "--und-aspect-ratio"
+            },
+            {
+              "description": "How media fills the box (`cover` by default).",
+              "name": "--und-aspect-ratio-fit"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The media or content to fit.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-aspect-ratio'"
+            },
+            {
+              "kind": "field",
+              "name": "ratio",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Width over height: `16/9`, `4:3` or a number such as `1.5`.",
+              "attribute": "ratio",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "fit",
+              "privacy": "public",
+              "type": {
+                "text": "'cover' | 'contain' | 'fill' | undefined"
+              },
+              "description": "How an image or video fills the box: `cover` (default), `contain`, `fill`.",
+              "attribute": "fit",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "ratio",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Width over height: `16/9`, `4:3` or a number such as `1.5`.",
+              "fieldName": "ratio",
+              "attribute": "ratio"
+            },
+            {
+              "name": "fit",
+              "type": {
+                "text": "'cover' | 'contain' | 'fill' | undefined"
+              },
+              "description": "How an image or video fills the box: `cover` (default), `contain`, `fill`.",
+              "fieldName": "fit",
+              "attribute": "fit"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-aspect-ratio",
+          "customElement": true,
+          "summary": "A box with a fixed aspect ratio that fills slotted media."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndAspectRatio",
+          "declaration": {
+            "name": "UndAspectRatio",
+            "module": "src/components/aspect-ratio/aspect-ratio.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/avatar/avatar-group.ts",
       "declarations": [
         {
@@ -2200,6 +2598,127 @@
           "declaration": {
             "name": "UndCard",
             "module": "src/components/card/card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/center/center.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Centers a column of content horizontally with a readable maximum width\nand side gutters. Pure layout: no role, no semantics.",
+          "name": "UndCenter",
+          "cssProperties": [
+            {
+              "description": "Maximum inline size (overrides `max`).",
+              "name": "--und-center-max"
+            },
+            {
+              "description": "Inline padding on each side.",
+              "name": "--und-center-gutter"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The content to center.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-center'"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "'prose' | 'content' | 'wide' | 'none' | undefined"
+              },
+              "description": "Maximum width: `content` (default), `prose`, `wide`, or `none`.",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "intrinsic",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Centers each child by its own width instead of stretching it.",
+              "attribute": "intrinsic",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Centers the text too.",
+              "attribute": "text",
+              "default": "false",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "max",
+              "type": {
+                "text": "'prose' | 'content' | 'wide' | 'none' | undefined"
+              },
+              "description": "Maximum width: `content` (default), `prose`, `wide`, or `none`.",
+              "fieldName": "max",
+              "attribute": "max"
+            },
+            {
+              "name": "intrinsic",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Centers each child by its own width instead of stretching it.",
+              "fieldName": "intrinsic",
+              "attribute": "intrinsic",
+              "default": "false"
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Centers the text too.",
+              "fieldName": "text",
+              "attribute": "text",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-center",
+          "customElement": true,
+          "summary": "Centers content with a maximum width and gutters."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndCenter",
+          "declaration": {
+            "name": "UndCenter",
+            "module": "src/components/center/center.ts"
           }
         }
       ]
@@ -7544,6 +8063,333 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/form-layout/form-layout.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays form rows out in a label column and a field column, and stacks them\non narrow containers (under 36em, measured on the layout, not the\nviewport). Rows are `und-form-field` elements or `.und-form-layout__row`\nwrappers. Pure layout: no role, no semantics; the rows keep their own\nlabel wiring. Group related fields with a native `<fieldset>` and\n`<legend>` inside a row.\n\nLike the form controls it works in the light DOM, so the labels and\ncontrols stay in the page's own tree.",
+          "name": "UndFormLayout",
+          "cssProperties": [
+            {
+              "description": "Space between rows.",
+              "name": "--und-form-layout-gap"
+            },
+            {
+              "description": "Space between the label and field columns.",
+              "name": "--und-form-layout-column-gap"
+            },
+            {
+              "description": "Width of the label column.",
+              "name": "--und-form-layout-label-size"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Form rows.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-form-layout'"
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "privacy": "public",
+              "type": {
+                "text": "'side' | 'top' | undefined"
+              },
+              "description": "Label position: `side` (default, a label column) or `top` (always stacked).",
+              "attribute": "labels",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "labels",
+              "type": {
+                "text": "'side' | 'top' | undefined"
+              },
+              "description": "Label position: `side` (default, a label column) or `top` (always stacked).",
+              "fieldName": "labels",
+              "attribute": "labels"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-form-layout",
+          "customElement": true,
+          "summary": "Aligns form fields in label and field columns, stacked on narrow screens."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndFormLayout",
+          "declaration": {
+            "name": "UndFormLayout",
+            "module": "src/components/form-layout/form-layout.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/grid/grid-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A grid cell that can span several columns or rows. Any element works as a\ngrid child; this one adds the `span` and `row-span` attributes.",
+          "name": "UndGridItem",
+          "slots": [
+            {
+              "description": "Cell content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-grid-item'"
+            },
+            {
+              "kind": "field",
+              "name": "span",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Columns to span (1 to 12), or `full` for the whole row.",
+              "attribute": "span",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rowSpan",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Rows to span (1 to 6).",
+              "attribute": "row-span",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "span",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Columns to span (1 to 12), or `full` for the whole row.",
+              "fieldName": "span",
+              "attribute": "span"
+            },
+            {
+              "name": "row-span",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Rows to span (1 to 6).",
+              "fieldName": "rowSpan",
+              "attribute": "row-span"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-grid-item",
+          "customElement": true,
+          "summary": "A grid cell with column and row span control."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndGridItem",
+          "declaration": {
+            "name": "UndGridItem",
+            "module": "src/components/grid/grid-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/grid/grid.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A grid whose columns adapt to the space: each column is at least `min`\nwide (`--und-grid-min`, 16rem by default) and the row fits as many as it\ncan, down to one column at 320 px. Set `columns` for a fixed count\ninstead. Pure layout: no role, no semantics.",
+          "name": "UndGrid",
+          "cssProperties": [
+            {
+              "description": "Gap between cells (overrides the `gap` attribute).",
+              "name": "--und-grid-gap"
+            },
+            {
+              "description": "Minimum column width for the responsive grid.",
+              "name": "--und-grid-min"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Grid items. Use `und-grid-item` (or any element) and `span` to widen one.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-grid'"
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A fixed number of equal columns (1 to 12). Unset: columns adapt to `min`.",
+              "attribute": "columns",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | undefined"
+              },
+              "description": "Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`.",
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Gap between cells, a space token step (`0` to `32`).",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "alignItems",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'stretch' | undefined"
+              },
+              "description": "Cross-axis alignment of the items.",
+              "attribute": "align-items",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dense",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Back-fills holes left by wide items (visual order may differ from DOM order).",
+              "attribute": "dense",
+              "default": "false",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "columns",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A fixed number of equal columns (1 to 12). Unset: columns adapt to `min`.",
+              "fieldName": "columns",
+              "attribute": "columns"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | undefined"
+              },
+              "description": "Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`.",
+              "fieldName": "min",
+              "attribute": "min"
+            },
+            {
+              "name": "gap",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Gap between cells, a space token step (`0` to `32`).",
+              "fieldName": "gap",
+              "attribute": "gap"
+            },
+            {
+              "name": "align-items",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'stretch' | undefined"
+              },
+              "description": "Cross-axis alignment of the items.",
+              "fieldName": "alignItems",
+              "attribute": "align-items"
+            },
+            {
+              "name": "dense",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Back-fills holes left by wide items (visual order may differ from DOM order).",
+              "fieldName": "dense",
+              "attribute": "dense",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-grid",
+          "customElement": true,
+          "summary": "A responsive grid with a minimum column width or a fixed column count."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndGrid",
+          "declaration": {
+            "name": "UndGrid",
+            "module": "src/components/grid/grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/icon-button/icon-button.ts",
       "declarations": [
         {
@@ -11660,6 +12506,763 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/resize-handle/resize-handle.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A draggable divider that resizes the element before it (or the element\nnamed by `for`), following the WAI-ARIA window splitter pattern: the host\nis a focusable `separator` whose `aria-valuenow` is the size of that\nelement as a percentage of its container.\n\n`orientation=\"vertical\"` (default) is a vertical bar between side-by-side\npanes: Left and Right arrows resize it (mirrored in RTL). `horizontal` is\na horizontal bar between stacked panes: Up and Down. Home and End jump to\nthe minimum and maximum, Enter collapses and restores a `collapsible`\nhandle. Dragging is never the only way: every size is reachable with keys.\n\nThe resized element gets its `inline-size` (vertical bar) or `block-size`\n(horizontal bar) set as a percentage. Give it `flex: none` or lay both\npanes out in a flex row or column.\n\nAlways give the handle a name (`label`, `aria-label` or `aria-labelledby`).",
+          "name": "UndResizeHandle",
+          "cssProperties": [
+            {
+              "description": "Hit area thickness (24 px, the WCAG minimum, by default).",
+              "name": "--und-resize-handle-size"
+            },
+            {
+              "description": "Visible line thickness.",
+              "name": "--und-resize-handle-line"
+            },
+            {
+              "description": "Line color.",
+              "name": "--und-resize-handle-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The visible line.",
+              "name": "line"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-resize-handle'"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'vertical' | 'horizontal'"
+              },
+              "description": "`vertical` (default): a vertical bar that resizes width. `horizontal`: a horizontal bar that resizes height.",
+              "attribute": "orientation",
+              "default": "'vertical'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Size of the resized element as a percentage of its container. Unset: measured from the layout.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Smallest size, in percent.",
+              "attribute": "min",
+              "default": "10"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Largest size, in percent.",
+              "attribute": "max",
+              "default": "90"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Percent moved by one arrow key press.",
+              "attribute": "step",
+              "default": "5"
+            },
+            {
+              "kind": "field",
+              "name": "collapsible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets Enter collapse the element to nothing and restore it.",
+              "attribute": "collapsible",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The element is collapsed (size zero).",
+              "attribute": "collapsed",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "for",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of the element to resize. Default: the previous sibling.",
+              "attribute": "for",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins.",
+              "attribute": "label",
+              "default": "'Resize'"
+            },
+            {
+              "kind": "field",
+              "name": "_dragging",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#dir",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#restore",
+              "privacy": "private",
+              "type": {
+                "text": "number | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#ownLabel",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The element this handle resizes.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#vertical",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#ariaMin",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "description": "Smallest value the ARIA range advertises (zero when the handle can collapse).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#containerSize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#measure",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number | undefined"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#clamp",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#apply",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Writes the size to the target (CSSOM, never a style attribute string)."
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "collapsed",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#toggleCollapse",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerEnd",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<ResizeDetail>"
+              },
+              "description": "The user changed the size, by keys or by dragging.",
+              "name": "und-resize"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'vertical' | 'horizontal'"
+              },
+              "description": "`vertical` (default): a vertical bar that resizes width. `horizontal`: a horizontal bar that resizes height.",
+              "fieldName": "orientation",
+              "attribute": "orientation",
+              "default": "'vertical'"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Size of the resized element as a percentage of its container. Unset: measured from the layout.",
+              "fieldName": "value",
+              "attribute": "value"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "description": "Smallest size, in percent.",
+              "fieldName": "min",
+              "attribute": "min",
+              "default": "10"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Largest size, in percent.",
+              "fieldName": "max",
+              "attribute": "max",
+              "default": "90"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "Percent moved by one arrow key press.",
+              "fieldName": "step",
+              "attribute": "step",
+              "default": "5"
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets Enter collapse the element to nothing and restore it.",
+              "fieldName": "collapsible",
+              "attribute": "collapsible",
+              "default": "false"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The element is collapsed (size zero).",
+              "fieldName": "collapsed",
+              "attribute": "collapsed",
+              "default": "false"
+            },
+            {
+              "name": "for",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of the element to resize. Default: the previous sibling.",
+              "fieldName": "for",
+              "attribute": "for"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins.",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Resize'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-resize-handle",
+          "customElement": true,
+          "summary": "A keyboard and pointer splitter that resizes the adjacent pane."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndResizeHandle",
+          "declaration": {
+            "name": "UndResizeHandle",
+            "module": "src/components/resize-handle/resize-handle.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/scroll-area/scroll-area.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A scrollable region. The viewport is keyboard focusable (and named as a\nregion when it has a `label`) only while its content overflows, so a\nregion that fits adds no tab stop. Soft fades mark an edge with more\ncontent beyond it. Left and right edges follow the writing direction.\n\nGive the host a height (`block-size` or `max-block-size`) for vertical\nscrolling, or let it fill a constrained parent.",
+          "name": "UndScrollArea",
+          "cssProperties": [
+            {
+              "description": "Size of the edge fades (`0` turns them off).",
+              "name": "--und-scroll-area-fade"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The scrolling element.",
+              "name": "viewport"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The scrolling content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-scroll-area'"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'vertical' | 'horizontal' | 'both'"
+              },
+              "description": "Scroll direction: `vertical` (default), `horizontal`, or `both`. Edge fades follow the main axis (the block axis for `both`).",
+              "attribute": "orientation",
+              "default": "'vertical'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name. With it, an overflowing area is exposed as a region landmark.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "_overflowing",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "_atStart",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "_atEnd",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#observed",
+              "privacy": "private",
+              "default": "new Set<Element>()"
+            },
+            {
+              "kind": "field",
+              "name": "#viewport",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#observeContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#measure",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'vertical' | 'horizontal' | 'both'"
+              },
+              "description": "Scroll direction: `vertical` (default), `horizontal`, or `both`. Edge fades follow the main axis (the block axis for `both`).",
+              "fieldName": "orientation",
+              "attribute": "orientation",
+              "default": "'vertical'"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name. With it, an overflowing area is exposed as a region landmark.",
+              "fieldName": "label",
+              "attribute": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-scroll-area",
+          "customElement": true,
+          "summary": "A scroll container that is focusable when it overflows, with edge fades."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndScrollArea",
+          "declaration": {
+            "name": "UndScrollArea",
+            "module": "src/components/scroll-area/scroll-area.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/section/section.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A page section. A `<section>` is only a landmark (role `region`) when it\nhas an accessible name, so this element names itself from `label`, or from\nthe text of its `heading` slot. Without either it is a plain grouping\nelement and adds nothing to the landmark list.\n\nName only the sections that matter for navigation: too many regions make\nthe landmark list noisy.",
+          "name": "UndSection",
+          "cssProperties": [
+            {
+              "description": "Inner padding (overrides `padding`).",
+              "name": "--und-section-padding"
+            },
+            {
+              "description": "Space between heading and content.",
+              "name": "--und-section-gap"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<section>` element.",
+              "name": "base"
+            },
+            {
+              "description": "The heading wrapper.",
+              "name": "heading"
+            },
+            {
+              "description": "The content wrapper.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Section content.",
+              "name": ""
+            },
+            {
+              "description": "The visible heading (use an `h2` to `h6`); its text names the region.",
+              "name": "heading"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-section'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the region. Takes precedence over the heading text.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "padding",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inner padding, a space token step (`0` to `32`).",
+              "attribute": "padding",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'subtle' | undefined"
+              },
+              "description": "Background: `default` (none) or `subtle`.",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_headingText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#onHeadingSlot",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the region. Takes precedence over the heading text.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "padding",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inner padding, a space token step (`0` to `32`).",
+              "fieldName": "padding",
+              "attribute": "padding"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'default' | 'subtle' | undefined"
+              },
+              "description": "Background: `default` (none) or `subtle`.",
+              "fieldName": "tone",
+              "attribute": "tone"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-section",
+          "customElement": true,
+          "summary": "A page section that becomes a named region landmark when labelled."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndSection",
+          "declaration": {
+            "name": "UndSection",
+            "module": "src/components/section/section.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/select/select.ts",
       "declarations": [
         {
@@ -12615,6 +14218,108 @@
           "declaration": {
             "name": "watchTargets",
             "module": "src/components/shared/field-parts.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/shared/layout.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "SPACE_STEPS",
+          "type": {
+            "text": "[\n  '0',\n  '1',\n  '2',\n  '3',\n  '4',\n  '5',\n  '6',\n  '8',\n  '10',\n  '12',\n  '16',\n  '20',\n  '24',\n  '32',\n]"
+          },
+          "default": "[ '0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16', '20', '24', '32', ]",
+          "description": "The space token steps a `gap` or `padding` attribute accepts (`--und-space-<step>`)."
+        },
+        {
+          "kind": "function",
+          "name": "spaceRules",
+          "return": {
+            "type": {
+              "text": "CSSResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "selector",
+              "type": {
+                "text": "(step: string) => string"
+              }
+            },
+            {
+              "name": "property",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "override",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "One declaration per space step, e.g. `:host([gap='4']) { gap: var(--und-space-4, 1rem) }`."
+        },
+        {
+          "kind": "function",
+          "name": "countRules",
+          "return": {
+            "type": {
+              "text": "CSSResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "selector",
+              "type": {
+                "text": "(n: number) => string"
+              }
+            },
+            {
+              "name": "declaration",
+              "type": {
+                "text": "(n: number) => string"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Rules for a numeric attribute, e.g. `columns='3'` for 1..12."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SPACE_STEPS",
+          "declaration": {
+            "name": "SPACE_STEPS",
+            "module": "src/components/shared/layout.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "spaceRules",
+          "declaration": {
+            "name": "spaceRules",
+            "module": "src/components/shared/layout.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "countRules",
+          "declaration": {
+            "name": "countRules",
+            "module": "src/components/shared/layout.ts"
           }
         }
       ]
@@ -13985,6 +15690,185 @@
           "declaration": {
             "name": "UndSpinner",
             "module": "src/components/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/stack/stack.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays children out in one direction with a token-based gap. A column by\ndefault (a vertical stack); `direction=\"row\"` makes a horizontal stack.\nPure layout: it adds no role and no semantics.",
+          "name": "UndStack",
+          "cssProperties": [
+            {
+              "description": "Gap between items (overrides the `gap` attribute).",
+              "name": "--und-stack-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The items to stack.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-stack'"
+            },
+            {
+              "kind": "field",
+              "name": "direction",
+              "privacy": "public",
+              "type": {
+                "text": "'column' | 'row'"
+              },
+              "description": "Main axis: `column` (vertical) or `row` (horizontal).",
+              "attribute": "direction",
+              "default": "'column'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Gap between items, a space token step (`0` to `32`, for example `4`).",
+              "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "alignItems",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'stretch' | 'baseline' | undefined"
+              },
+              "description": "Cross-axis alignment.",
+              "attribute": "align-items",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "justifyContent",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | undefined"
+              },
+              "description": "Main-axis distribution.",
+              "attribute": "justify-content",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "wrap",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets items wrap onto further lines.",
+              "attribute": "wrap",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "inline",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shrinks to its content instead of filling the line.",
+              "attribute": "inline",
+              "default": "false",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "direction",
+              "type": {
+                "text": "'column' | 'row'"
+              },
+              "description": "Main axis: `column` (vertical) or `row` (horizontal).",
+              "fieldName": "direction",
+              "attribute": "direction",
+              "default": "'column'"
+            },
+            {
+              "name": "gap",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Gap between items, a space token step (`0` to `32`, for example `4`).",
+              "fieldName": "gap",
+              "attribute": "gap"
+            },
+            {
+              "name": "align-items",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'stretch' | 'baseline' | undefined"
+              },
+              "description": "Cross-axis alignment.",
+              "fieldName": "alignItems",
+              "attribute": "align-items"
+            },
+            {
+              "name": "justify-content",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | undefined"
+              },
+              "description": "Main-axis distribution.",
+              "fieldName": "justifyContent",
+              "attribute": "justify-content"
+            },
+            {
+              "name": "wrap",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets items wrap onto further lines.",
+              "fieldName": "wrap",
+              "attribute": "wrap",
+              "default": "false"
+            },
+            {
+              "name": "inline",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shrinks to its content instead of filling the line.",
+              "fieldName": "inline",
+              "attribute": "inline",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-stack",
+          "customElement": true,
+          "summary": "Stacks children in a row or column with a consistent gap."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndStack",
+          "declaration": {
+            "name": "UndStack",
+            "module": "src/components/stack/stack.ts"
           }
         }
       ]
