@@ -54,10 +54,7 @@
   }
 
   .und-outline__link[aria-current='location'] {
-    border-inline-start-color: var(
-      --und-outline-indicator-color,
-      var(--und-accent-solid, #504bf2)
-    );
+    border-inline-start-color: var(--und-outline-indicator-color, var(--und-accent-solid, #504bf2));
     color: var(--und-fg-default, #1a1d21);
     font-weight: 600;
   }

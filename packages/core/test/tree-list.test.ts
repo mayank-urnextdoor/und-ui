@@ -10,17 +10,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import '../src/tree-list.js';
 import type { UndTreeItem, UndTreeList } from '../src/tree-list.js';
-import {
-  treeItemStyles,
-  treeListStyles,
-} from '../src/components/tree-list/tree-list.styles.js';
+import { treeItemStyles, treeListStyles } from '../src/components/tree-list/tree-list.styles.js';
 
 afterEach(cleanupFixtures);
 
 async function settled(el: UndTreeList): Promise<void> {
   for (let i = 0; i < 3; i += 1) {
     await el.updateComplete;
-    await Promise.all([...el.querySelectorAll<UndTreeItem>('und-tree-item')].map((n) => n.updateComplete));
+    await Promise.all(
+      [...el.querySelectorAll<UndTreeItem>('und-tree-item')].map((n) => n.updateComplete),
+    );
   }
 }
 
@@ -29,7 +28,9 @@ async function mount(
 ): Promise<{ tree: UndTreeList; wrapper: HTMLElement }> {
   const wrapper = await fixture<HTMLDivElement>(
     html`<div dir=${options.dir ?? 'ltr'} style="background:#fff;color:#111">
-      <button type="button" id="before">Before</button>
+      <button type="button" id="before" style="min-block-size:44px;min-inline-size:44px">
+        Before
+      </button>
       <und-tree-list label="Files" selection=${options.selection ?? 'single'}>
         <und-tree-item value="src">
           Source
@@ -73,7 +74,6 @@ describe('und-tree-list', () => {
     expect(src.getAttribute('aria-setsize')).toBe('4');
     expect(src.getAttribute('aria-posinset')).toBe('1');
     expect(src.getAttribute('aria-expanded')).toBe('false');
-    expect(src.getAttribute('aria-label')).toBe('Source');
     expect(item(tree, 'readme').hasAttribute('aria-expanded')).toBe(false);
     expect(item(tree, 'readme').getAttribute('aria-posinset')).toBe('3');
     const util = item(tree, 'util');
@@ -182,8 +182,11 @@ describe('und-tree-list', () => {
     await enter(tree);
     await userEvent.keyboard('t');
     expect(focusedValue()).toBe('tests');
+    await new Promise((resolve) => setTimeout(resolve, 600));
     await userEvent.keyboard('d');
+    // "Docs" is disabled, so the search finds nothing and focus stays.
     expect(focusedValue()).toBe('tests');
+    await new Promise((resolve) => setTimeout(resolve, 600));
     await userEvent.keyboard('r');
     expect(focusedValue()).toBe('readme');
   });

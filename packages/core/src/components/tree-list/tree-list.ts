@@ -115,8 +115,8 @@ export class UndTreeItem extends UndElement {
    */
   declare loading: boolean;
 
-  #ownLabel = false;
   #loadRequested = false;
+  #announceLoad = false;
   #tree: UndTreeList | null = null;
 
   constructor() {
@@ -149,7 +149,8 @@ export class UndTreeItem extends UndElement {
     let text = '';
     for (const node of this.childNodes) {
       if (node.nodeType === Node.TEXT_NODE) text += node.textContent ?? '';
-      else if (node instanceof Element && !node.hasAttribute('slot')) text += node.textContent ?? '';
+      else if (node instanceof Element && !node.hasAttribute('slot'))
+        text += node.textContent ?? '';
     }
     return text.replace(/\s+/g, ' ').trim();
   }
@@ -185,6 +186,19 @@ export class UndTreeItem extends UndElement {
     this.emit('und-activate', { value: this.itemValue });
   }
 
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    if (isServer) return;
+    if (changed.has('expanded')) {
+      if (!this.expanded) this.#loadRequested = false;
+      else if (this.lazy && !this.#loadRequested && this.childItems.length === 0) {
+        this.#loadRequested = true;
+        this.loading = true;
+        this.#announceLoad = true;
+      }
+    }
+    if (this.loading && this.childItems.length > 0) this.loading = false;
+  }
+
   protected override updated(changed: PropertyValues<this>): void {
     const expandable = this.expandable;
     if (expandable) this.setAttribute('aria-expanded', String(this.expanded));
@@ -193,24 +207,19 @@ export class UndTreeItem extends UndElement {
     else this.removeAttribute('aria-busy');
     if (this.disabled) this.setAttribute('aria-disabled', 'true');
     else this.removeAttribute('aria-disabled');
-    this.#syncName();
     this.setCustomState('expanded', this.expanded);
     this.setCustomState('selected', this.selected);
     this.setCustomState('loading', this.loading);
 
-    if (changed.has('expanded')) {
-      if (!this.expanded) {
-        this.#loadRequested = false;
-        // Focus inside a branch that just closed would be lost.
-        const active = deepActiveElement();
-        if (active && active !== this && containsComposed(this, active)) this.focus();
-      } else if (this.lazy && !this.#loadRequested && this.childItems.length === 0) {
-        this.#loadRequested = true;
-        this.loading = true;
-        this.emit('und-load-children', { value: this.itemValue });
-      }
+    if (changed.has('expanded') && !this.expanded) {
+      // Focus inside a branch that just closed would be lost.
+      const active = deepActiveElement();
+      if (active && active !== this && containsComposed(this, active)) this.focus();
     }
-    if (this.loading && this.childItems.length > 0) this.loading = false;
+    if (this.#announceLoad) {
+      this.#announceLoad = false;
+      this.emit('und-load-children', { value: this.itemValue });
+    }
     if (
       changed.has('expanded') ||
       changed.has('selected') ||
@@ -218,16 +227,6 @@ export class UndTreeItem extends UndElement {
       changed.has('lazy')
     ) {
       this.tree?.requestSync();
-    }
-  }
-
-  #syncName(): void {
-    if (this.hasAttribute('aria-label') && !this.#ownLabel) return;
-    if (this.hasAttribute('aria-labelledby')) return;
-    const text = this.labelText;
-    if (text) {
-      this.setAttribute('aria-label', text);
-      this.#ownLabel = true;
     }
   }
 
@@ -484,7 +483,7 @@ export class UndTreeList extends UndElement {
       item.selected = !item.selected;
     }
     for (const other of this.#items()) {
-      if (this.selection !== 'none') other.setAttribute('aria-selected', String(other.selected));
+      other.setAttribute('aria-selected', String(other.selected));
     }
     this.emit<TreeSelectDetail>('und-select', { value: this.value, item });
   }

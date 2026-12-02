@@ -45,7 +45,7 @@ props:
   items:
     type: string
     attribute: null
-    description: "Entries to show instead of scanning headings, as an array of { id, label, level?, href? } (property only)."
+    description: 'Entries to show instead of scanning headings, as an array of { id, label, level?, href? } (property only).'
   targetElement:
     type: string
     attribute: null

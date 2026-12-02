@@ -68,16 +68,16 @@ describe('@und-ui/css .und-outline', () => {
     await component.updateComplete;
     const links = [...component.shadowRoot!.querySelectorAll('.link')];
     const cssLinks = [...wrapper.querySelectorAll('.und-outline__link')];
-    compare(component.shadowRoot!.querySelector('.list')!, wrapper.querySelector('.und-outline__list')!, [
-      'margin-top',
-      'padding-left',
-      'list-style-type',
-      'font-size',
-      'line-height',
-    ]);
-    compare(component.shadowRoot!.querySelector('.list .list')!, wrapper.querySelector('.und-outline__list .und-outline__list')!, [
-      'padding-left',
-    ]);
+    compare(
+      component.shadowRoot!.querySelector('.list')!,
+      wrapper.querySelector('.und-outline__list')!,
+      ['margin-top', 'padding-left', 'list-style-type', 'font-size', 'line-height'],
+    );
+    compare(
+      component.shadowRoot!.querySelector('.list .list')!,
+      wrapper.querySelector('.und-outline__list .und-outline__list')!,
+      ['padding-left'],
+    );
     const props = [
       'display',
       'min-height',

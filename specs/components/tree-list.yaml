@@ -29,7 +29,7 @@ props:
   value:
     type: string
     attribute: null
-    description: "Values of the selected items, as an array (property only). Setting it selects the items with those values. Item props: value, expanded, selected, disabled, lazy, loading."
+    description: 'Values of the selected items, as an array (property only). Setting it selects the items with those values. Item props: value, expanded, selected, disabled, lazy, loading.'
 
 events:
   - name: und-select
@@ -60,7 +60,7 @@ tokens:
 
 a11y:
   role: tree (host of und-tree-list); each und-tree-item is a treeitem; child items sit in a group
-  name: The label prop names the tree; each item is named by its label text (set as aria-label on the item).
+  name: The label prop names the tree; each item is named by its own label text (name from content; nested items form a separate group and are not part of the name). Set aria-label on an item to override.
   keyboard:
     - key: Tab
       action: Moves focus into the tree (the selected item, else the first), and out of it. One item is in the tab order.
@@ -72,7 +72,7 @@ a11y:
       action: On an open branch, closes it; otherwise moves to the parent.
     - key: Home / End
       action: First / last visible item.
-    - key: "* (asterisk)"
+    - key: '* (asterisk)'
       action: Opens every closed branch at the current level.
     - key: Enter
       action: Selects the item in single mode and fires und-activate.

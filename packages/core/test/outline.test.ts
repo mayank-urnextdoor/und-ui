@@ -84,9 +84,7 @@ describe('und-outline', () => {
   });
 
   it('accepts items and sanitises hrefs', async () => {
-    const el = await fixture<UndOutline>(
-      html`<und-outline label="Sections"></und-outline>`,
-    );
+    const el = await fixture<UndOutline>(html`<und-outline label="Sections"></und-outline>`);
     el.items = [
       { id: 'a', label: 'Alpha' },
       { id: 'b', label: 'Beta', level: 3 },
