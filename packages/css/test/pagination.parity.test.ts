@@ -53,7 +53,7 @@ const cssMarkup = html`<nav class="und-pagination" aria-label="Pagination CSS">
       <a class="und-pagination__item" href="#p1" aria-label="Page 1" aria-current="page">1</a>
     </li>
     <li><a class="und-pagination__item" href="#p2" aria-label="Page 2">2</a></li>
-    <li><span class="und-pagination__item und-pagination__gap" aria-hidden="true">…</span></li>
+    <li aria-hidden="true"><span class="und-pagination__item und-pagination__gap">…</span></li>
     <li><a class="und-pagination__item" href="#p9" aria-label="Page 9">9</a></li>
     <li><a class="und-pagination__item" href="#p2" aria-label="Next page">›</a></li>
   </ul>

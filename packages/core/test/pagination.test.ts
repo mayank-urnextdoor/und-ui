@@ -65,6 +65,20 @@ describe('und-pagination', () => {
     expect(current[0]!.textContent!.trim()).toBe('5');
   });
 
+  it('hides the ellipsis items from the accessibility tree, leaving no empty list items', async () => {
+    const el = await fixture<UndPagination>(
+      html`<und-pagination page="5" total="10"></und-pagination>`,
+    );
+    const snapshot = await ariaSnapshot(el);
+    // Every remaining listitem has content: no bare "- listitem" lines.
+    expect(snapshot).not.toMatch(/- listitem\s*$/m);
+    // 7 slots minus 2 gaps, plus previous and next.
+    expect(snapshot.match(/- listitem/g)).toHaveLength(7);
+    for (const gap of root(el).querySelectorAll('[part="gap"]')) {
+      expect(gap.closest('li')!.getAttribute('aria-hidden')).toBe('true');
+    }
+  });
+
   it('changes page on click and fires und-page-change', async () => {
     const onChange = vi.fn();
     const el = await fixture<UndPagination>(

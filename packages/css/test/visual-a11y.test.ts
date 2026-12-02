@@ -108,8 +108,8 @@ describe('forced colors', () => {
     const wrapper = await fixture<HTMLElement>(
       html`<nav class="und-pagination" aria-label="Pages">
         <ul class="und-pagination__list">
-          <li>
-            <span class="und-pagination__item und-pagination__gap" aria-hidden="true">…</span>
+          <li aria-hidden="true">
+            <span class="und-pagination__item und-pagination__gap">…</span>
           </li>
         </ul>
       </nav>`,
