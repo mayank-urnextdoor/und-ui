@@ -5,7 +5,9 @@ import org.gradle.plugins.signing.SigningExtension
 
 plugins {
     alias(libs.plugins.android.library) apply false
-    alias(libs.plugins.kotlin.android) apply false
+    // AGP 9 compiles Kotlin itself (built-in Kotlin), so there is no org.jetbrains.kotlin.android
+    // plugin. Declaring the Compose compiler plugin here also aligns the Kotlin Gradle plugin AGP
+    // uses to the catalog's kotlin version instead of AGP's bundled default.
     alias(libs.plugins.kotlin.compose) apply false
 }
 

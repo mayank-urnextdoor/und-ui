@@ -15674,7 +15674,7 @@
               "name": "next"
             },
             {
-              "description": "The ellipsis between page runs (hidden from assistive technology).",
+              "description": "The ellipsis between page runs (its list item is hidden from assistive technology).",
               "name": "gap"
             }
           ],
