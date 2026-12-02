@@ -9,3 +9,7 @@
 # Generated files: collapse in diffs, still reviewed via the CEM drift check.
 packages/core/custom-elements.json linguist-generated=true
 packages/*/src/generated/** linguist-generated=true
+
+# Windows batch scripts need CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
