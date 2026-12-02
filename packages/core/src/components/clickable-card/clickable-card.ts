@@ -19,8 +19,6 @@ import { UndCard } from '../card/card.js';
  * @slot heading - Heading text: the name of the link or button. Use a `span`.
  * @slot footer - Meta information and optional separate actions.
  *
- * @fires {MouseEvent} click - The card was activated (button mode; in link mode the link navigates).
- *
  * @csspart base - The card surface.
  * @csspart link - The heading link or button.
  *

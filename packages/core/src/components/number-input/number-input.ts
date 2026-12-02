@@ -204,6 +204,8 @@ export class UndNumberInput extends UndFieldElement {
   #holdRepeated = false;
   /** Set while this element dispatches its own `input` and `change`. */
   #dispatching = false;
+  /** True while the user has typed text that is not committed (and reformatted) yet. */
+  #editing = false;
 
   constructor() {
     super();
@@ -294,8 +296,9 @@ export class UndNumberInput extends UndFieldElement {
     });
     input.addEventListener('change', this.#onChange);
     input.addEventListener('keydown', this.#onKeydown);
-    input.addEventListener('input', () => {
-      if (!this.#dispatching) this.#badInput = false;
+    input.addEventListener('input', this.#onInput);
+    input.addEventListener('blur', () => {
+      if (this.#editing) this.#onChange();
     });
   }
 
@@ -346,6 +349,7 @@ export class UndNumberInput extends UndFieldElement {
   protected override resetControl(): void {
     this.value = this.defaultValue ?? null;
     this.#badInput = false;
+    this.#editing = false;
     this.#writeText();
   }
 
@@ -373,6 +377,7 @@ export class UndNumberInput extends UndFieldElement {
     const changed = value !== this.value;
     this.value = value;
     this.#badInput = false;
+    this.#editing = false;
     this.#writeText();
     this.#dispatching = true;
     try {
@@ -384,16 +389,31 @@ export class UndNumberInput extends UndFieldElement {
     if (changed) this.emit<NumberValueChangeDetail>('und-value-change', { value });
   }
 
+  /** Typing keeps `value` current (so forms see it) without reformatting the text. */
+  #onInput = (): void => {
+    const input = this.input;
+    if (!input || this.#dispatching) return;
+    const parsed = parseNumber(input.value, this.#formatOptions);
+    const next = parsed === null || Number.isNaN(parsed) ? null : parsed;
+    this.#badInput = false;
+    this.#editing = true;
+    if (next === this.value) return;
+    this.value = next;
+    this.emit<NumberValueChangeDetail>('und-value-change', { value: next });
+  };
+
   #onChange = (): void => {
     if (this.#dispatching) return;
+    this.#editing = false;
     const input = this.input;
     if (!input) return;
     const parsed = parseNumber(input.value, this.#formatOptions);
     if (parsed !== null && Number.isNaN(parsed)) {
+      const had = this.value !== null;
       this.#badInput = true;
       this.value = null;
       this.requestUpdate();
-      this.emit<NumberValueChangeDetail>('und-value-change', { value: null });
+      if (had) this.emit<NumberValueChangeDetail>('und-value-change', { value: null });
       return;
     }
     const next = parsed === null ? null : this.#clamp(parsed);
@@ -487,7 +507,7 @@ export class UndNumberInput extends UndFieldElement {
       changed.has('noGrouping') ||
       changed.has('step')
     ) {
-      this.#writeText();
+      if (!this.#editing) this.#writeText();
     }
     this.#syncSpinbutton(input);
     this.#syncValidity(input);

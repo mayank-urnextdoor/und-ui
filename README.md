@@ -244,6 +244,12 @@ Each component has a YAML spec in [`specs/components`](specs/components) that de
 
 **Navigation and data**: [alert](specs/components/alert.yaml), [accordion](specs/components/accordion.yaml), [tabs](specs/components/tabs.yaml) (with `und-tab` and `und-tab-panel`), [breadcrumb](specs/components/breadcrumb.yaml) (with `und-breadcrumb-item`), [pagination](specs/components/pagination.yaml), [table](specs/components/table.yaml)
 
+**Buttons, toolbars and steps**: [button group](specs/components/button-group.yaml), [toggle button group](specs/components/toggle-button-group.yaml), [toolbar](specs/components/toolbar.yaml), [stepper](specs/components/stepper.yaml) (with `und-step`)
+
+**Inputs and choice lists**: [number input](specs/components/number-input.yaml), [file input](specs/components/file-input.yaml), [input group](specs/components/input-group.yaml), [segmented control](specs/components/segmented-control.yaml) (with `und-segmented-control-item`), [checkbox list](specs/components/checkbox-list.yaml), [radio list](specs/components/radio-list.yaml)
+
+**Interactive cards**: [clickable card](specs/components/clickable-card.yaml), [selectable card](specs/components/selectable-card.yaml)
+
 ## Theming
 
 The design language is "quiet precision, warm motion, every script": neutral surfaces, one accent colour, motion from springs, and real support for Indic scripts. Colours are generated as 12-step OKLCH scales.

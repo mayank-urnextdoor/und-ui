@@ -1,0 +1,55 @@
+'use client';
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
+import '@und-ui/core/selectable-card.js';
+import type { UndSelectableCard as UndSelectableCardElement } from '@und-ui/core';
+import { useControlledProp, type UndEvent } from './shared.js';
+
+export interface UndSelectableCardProps
+  extends Omit<HTMLAttributes<UndSelectableCardElement>, 'type' | 'checked' | 'defaultChecked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'onInput' | 'onChange'> {
+  /** `checkbox` toggles on its own; `radio` selects one card of those that share a `name`. */
+  type?: UndSelectableCardElement['type'];
+  /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
+  checked?: UndSelectableCardElement['checked'];
+  /** Checked state restored on form reset (defaults to the initial `checked`). */
+  defaultChecked?: UndSelectableCardElement['defaultChecked'];
+  /** Value submitted with `name` when checked. */
+  value?: UndSelectableCardElement['value'];
+  /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+  label?: UndSelectableCardElement['label'];
+  /** Help text under the label, referenced by `aria-describedby`. */
+  description?: UndSelectableCardElement['description'];
+  /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+  error?: UndSelectableCardElement['error'];
+  /** Requires a value before the form submits (native constraint validation). */
+  required?: UndSelectableCardElement['required'];
+  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  optional?: UndSelectableCardElement['optional'];
+  /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+  disabled?: UndSelectableCardElement['disabled'];
+  /** Name submitted with the form data. */
+  name?: UndSelectableCardElement['name'];
+  /** Native `input` from the inner input. */
+  onInput?: (event: UndEvent<InputEvent, UndSelectableCardElement>) => void;
+  /** Native `change` after the user selects or clears the card. */
+  onChange?: (event: UndEvent<Event, UndSelectableCardElement>) => void;
+  ref?: Ref<UndSelectableCardElement>;
+}
+
+/** A card that is a checkbox or radio, selectable anywhere on the card. */
+export function UndSelectableCard(props: UndSelectableCardProps): ReactElement {
+  const { onInput, onChange, ref, ...rest } = props;
+  // Controlled when `checked` is set: a change the handler rejects is undone.
+  const controlled = useControlledProp<UndSelectableCardElement, 'checked'>('checked', props.checked, ref);
+  return createElement('und-selectable-card', {
+    ...rest,
+    ref: controlled.ref,
+    'oninput': onInput,
+    'onchange': (event: UndEvent<Event, UndSelectableCardElement>) => {
+      onChange?.(event);
+      controlled.settle();
+    },
+  });
+}

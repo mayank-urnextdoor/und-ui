@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: number-input
+name: Number input
+tag: und-number-input
+specVersion: 0.1.0
+summary: 'A labelled number input with steppers and locale-aware formatting.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/
+anatomy:
+  [label, requiredIndicator, description, box, decreaseButton, input, increaseButton, errorMessage]
+
+props:
+  value:
+    type: number
+    attribute: value
+    description: 'The numeric value, or null when empty. The attribute also sets the reset default.'
+  defaultValue:
+    type: number
+    attribute: default-value
+    description: 'Value restored on form reset.'
+    platforms: [web, css]
+  min:
+    type: number
+    attribute: min
+    description: 'Smallest allowed value; typed values are clamped to it on commit.'
+  max:
+    type: number
+    attribute: max
+    description: 'Largest allowed value; typed values are clamped to it on commit.'
+  step:
+    type: number
+    default: 1
+    attribute: step
+    description: 'Amount of Up, Down and the stepper buttons.'
+  largeStep:
+    type: number
+    attribute: large-step
+    description: 'Amount of Page Up and Page Down (default: ten steps).'
+  locale:
+    type: string
+    attribute: locale
+    description: 'BCP 47 locale used to format and parse (en-IN groups 12,34,567). Defaults to the page language.'
+    platforms: [web, css]
+  currency:
+    type: string
+    attribute: currency
+    description: 'ISO 4217 currency code: formats as money.'
+  minimumFractionDigits:
+    type: number
+    attribute: minimum-fraction-digits
+    description: 'Fewest fraction digits shown.'
+  maximumFractionDigits:
+    type: number
+    attribute: maximum-fraction-digits
+    description: 'Most fraction digits shown (default 3, or the digits of step).'
+  noGrouping:
+    type: boolean
+    default: false
+    attribute: no-grouping
+    description: 'Turns thousands grouping off.'
+  noSteppers:
+    type: boolean
+    default: false
+    attribute: no-steppers
+    description: 'Hides the stepper buttons.'
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: 'Size of the field.'
+  readOnly:
+    type: boolean
+    default: false
+    attribute: readonly
+    description: 'Read-only value (focusable and submitted).'
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: 'Placeholder hint; never a substitute for the label.'
+  label:
+    type: string
+    attribute: label
+    description: 'Visible label text.'
+  description:
+    type: string
+    attribute: description
+    description: 'Help text under the label, referenced by aria-describedby.'
+  error:
+    type: string
+    attribute: error
+    description: 'Error message; marks the control invalid. Shown after a visually hidden "Error:" prefix.'
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: 'Requires a value (native constraint validation) and shows a "(required)" marker.'
+  optional:
+    type: boolean
+    default: false
+    attribute: optional
+    description: 'Shows an "(optional)" marker after the label.'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Disables the control; a disabled fieldset also disables it.'
+  name:
+    type: string
+    attribute: name
+    description: 'Name submitted with the form data.'
+    platforms: [web, css]
+
+events:
+  - name: input
+    description: 'Native input event from the light-DOM control (typing, and each step).'
+  - name: change
+    description: 'Native change event when a value is committed (typed text, or a step).'
+  - name: und-value-change
+    description: 'The numeric value changed by user input.'
+    detail: '{ value: number | null }'
+
+states: [enabled, hovered, focused, disabled, readonly, invalid]
+
+tokens:
+  box.border: border.control
+  box.minHeight.md: control.height.md
+  button.hoverBackground: bg.muted
+
+a11y:
+  role: 'spinbutton'
+  name: 'The label prop via a native label for the input.'
+  description: 'Description and error via aria-describedby. aria-valuenow, aria-valuemin, aria-valuemax and aria-valuetext (the formatted number) are kept in sync.'
+  keyboard:
+    - key: 'Up Arrow / Down Arrow'
+      action: 'Increase / decrease by step.'
+    - key: 'Page Up / Page Down'
+      action: 'Increase / decrease by large-step (default ten steps).'
+    - key: 'Home / End'
+      action: 'Jump to min / max when set (otherwise move the caret).'
+    - key: 'Enter'
+      action: 'Commits typed text, then submits the form as usual.'
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'Native input type text with inputmode decimal, not type number: type number cannot show or accept locale grouping (Indian 12,34,567), formats by the browser UI language, and is announced inconsistently.'
+    - 'Typed text is parsed with the locale symbols (separators, digits such as Devanagari, minus) through Intl.NumberFormat, committed on blur or Enter, clamped and reformatted.'
+    - 'A hidden input submits the plain number (1234567.5), never the formatted text.'
+    - 'Stepper buttons are out of the tab order (the input handles the keys), labelled "Increase/Decrease {label}", and repeat while held.'
+
+platforms:
+  web:
+    element: und-number-input
+    cssClass: .und-number-input
+    notes: 'Native text input with role spinbutton inside the .und-text-field box with stepper buttons; the CSS twin styles the box and buttons, behaviour needs script.'
+  flutter:
+    mapping: 'UndNumberInput (TextField with Semantics increase and decrease actions).'
+  swiftui:
+    mapping: 'UndNumberInput (TextField with accessibilityAdjustableAction).'
+  compose:
+    mapping: 'UndNumberInput (OutlinedTextField with progressBarRangeInfo and setProgress).'
+  react-native:
+    mapping: 'UndNumberInput (TextInput with accessibilityRole adjustable).'

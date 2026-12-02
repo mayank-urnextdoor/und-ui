@@ -1,0 +1,100 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
+import '@und-ui/core/segmented-control.js';
+import type { UndSegmentedControl as UndSegmentedControlElement } from '@und-ui/core';
+
+/** A single-choice control of adjacent segments with an animated indicator.
+ *
+ * Native events (`input`, `change`) are not outputs: bind them on the
+ * element as usual, for example `(input)="..."`. */
+@Component({
+  selector: 'und-segmented-control',
+  template: '<ng-content></ng-content>',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class UndSegmentedControl {
+  readonly #el: UndSegmentedControlElement = inject<ElementRef<UndSegmentedControlElement>>(ElementRef).nativeElement;
+
+  /** Visible group label (referenced by `aria-labelledby`). */
+  @Input()
+  set label(value: UndSegmentedControlElement['label']) {
+    this.#el.label = value;
+  }
+  get label(): UndSegmentedControlElement['label'] {
+    return this.#el.label;
+  }
+
+  /** Help text for the group, referenced by `aria-describedby`. */
+  @Input()
+  set description(value: UndSegmentedControlElement['description']) {
+    this.#el.description = value;
+  }
+  get description(): UndSegmentedControlElement['description'] {
+    return this.#el.description;
+  }
+
+  /** Error message for the group. Setting it marks the group invalid. */
+  @Input()
+  set error(value: UndSegmentedControlElement['error']) {
+    this.#el.error = value;
+  }
+  get error(): UndSegmentedControlElement['error'] {
+    return this.#el.error;
+  }
+
+  /** Value of the checked option (`''` when none is checked). */
+  @Input()
+  set value(value: UndSegmentedControlElement['value']) {
+    this.#el.value = value;
+  }
+  get value(): UndSegmentedControlElement['value'] {
+    return this.#el.value;
+  }
+
+  /** Value checked after a form reset (defaults to the initial value). */
+  @Input()
+  set defaultValue(value: UndSegmentedControlElement['defaultValue']) {
+    this.#el.defaultValue = value;
+  }
+  get defaultValue(): UndSegmentedControlElement['defaultValue'] {
+    return this.#el.defaultValue;
+  }
+
+  /** Name shared by the options and submitted with the form data. */
+  @Input()
+  set name(value: UndSegmentedControlElement['name']) {
+    this.#el.name = value;
+  }
+  get name(): UndSegmentedControlElement['name'] {
+    return this.#el.name;
+  }
+
+  /** Requires a choice before the form submits. */
+  @Input({ transform: booleanAttribute })
+  set required(value: boolean) {
+    this.#el.required = value;
+  }
+  get required(): UndSegmentedControlElement['required'] {
+    return this.#el.required;
+  }
+
+  /** Disables every option. */
+  @Input({ transform: booleanAttribute })
+  set disabled(value: boolean) {
+    this.#el.disabled = value;
+  }
+  get disabled(): UndSegmentedControlElement['disabled'] {
+    return this.#el.disabled;
+  }
+
+  /** Layout of the options. Arrow keys work in both directions either way. */
+  @Input()
+  set orientation(value: UndSegmentedControlElement['orientation']) {
+    this.#el.orientation = value;
+  }
+  get orientation(): UndSegmentedControlElement['orientation'] {
+    return this.#el.orientation;
+  }
+}

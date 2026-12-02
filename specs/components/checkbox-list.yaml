@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: checkbox-list
+name: Checkbox list
+tag: und-checkbox-list
+specVersion: 0.1.0
+summary: 'A labelled list of checkbox options as card-like rows with descriptions.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
+anatomy: [label, requiredIndicator, description, items, row, errorMessage]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: 'Visible group label (aria-labelledby).'
+  description:
+    type: string
+    attribute: description
+    description: 'Group help text (aria-describedby).'
+  error:
+    type: string
+    attribute: error
+    description: 'Group error message; marks the options invalid.'
+  name:
+    type: string
+    attribute: name
+    description: 'Name shared by the options and submitted with the form, one entry per checked option.'
+    platforms: [web, css]
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: 'Requires at least one checked option.'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Disables every option.'
+
+events:
+  - name: change
+    description: 'Native change event from the checkbox the user toggled.'
+
+slots:
+  default: 'und-checkbox options, each with a label and a description.'
+
+states: [enabled, hovered, focused, checked, disabled, invalid]
+
+tokens:
+  row.border: border.subtle
+  row.borderChecked: accent.solid
+  row.backgroundChecked: accent.bg
+  row.radius: shape.control
+
+a11y:
+  role: 'group'
+  name: 'The label prop via aria-labelledby (same light-DOM tree).'
+  description: 'Description and error via aria-describedby on the group.'
+  keyboard:
+    - key: 'Tab / Shift+Tab'
+      action: 'Visits every enabled checkbox in turn.'
+    - key: 'Space'
+      action: 'Toggles the focused checkbox.'
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'Options are real checkboxes in the light DOM, so each submits natively under the shared name.'
+    - 'required means at least one checked; it is reported through ElementInternals (valueMissing) with one group message, and the first enabled option takes focus.'
+    - 'The value property reads and sets the checked values.'
+    - 'The whole row is clickable through the label box; the row shows state with a thicker border and tint, not colour alone.'
+
+platforms:
+  web:
+    element: und-checkbox-list
+    cssClass: .und-checkbox-list
+    notes: 'role group on the host; options are und-checkbox elements. The CSS twin is a fieldset and legend with .und-checkbox rows.'
+  flutter:
+    mapping: 'UndCheckboxList of UndCheckbox in a Semantics container.'
+  swiftui:
+    mapping: 'UndCheckboxList with Toggle rows in a Section.'
+  compose:
+    mapping: 'UndCheckboxList with Role.Checkbox rows and toggleable.'
+  react-native:
+    mapping: 'UndCheckboxList with accessibilityRole checkbox rows.'

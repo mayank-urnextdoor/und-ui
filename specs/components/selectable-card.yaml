@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: selectable-card
+name: Selectable card
+tag: und-selectable-card
+specVersion: 0.1.0
+summary: 'A card that is a checkbox or radio, selectable anywhere on the card.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
+anatomy: [container, indicator, label, description, errorMessage]
+
+props:
+  type:
+    type: enum
+    values: [checkbox, radio]
+    default: checkbox
+    attribute: type
+    description: 'checkbox toggles on its own; radio selects one card of those that share a name.'
+  checked:
+    type: boolean
+    default: false
+    attribute: checked
+    description: 'Checked state; the attribute also sets the reset default.'
+  defaultChecked:
+    type: boolean
+    attribute: default-checked
+    description: 'Checked state restored on form reset.'
+    platforms: [web, css]
+  value:
+    type: string
+    default: on
+    attribute: value
+    description: 'Value submitted when checked.'
+    platforms: [web, css]
+  label:
+    type: string
+    attribute: label
+    description: 'Visible label text.'
+  description:
+    type: string
+    attribute: description
+    description: 'Help text under the label, referenced by aria-describedby.'
+  error:
+    type: string
+    attribute: error
+    description: 'Error message; marks the control invalid. Shown after a visually hidden "Error:" prefix.'
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: 'Requires a value (native constraint validation) and shows a "(required)" marker.'
+  optional:
+    type: boolean
+    default: false
+    attribute: optional
+    description: 'Shows an "(optional)" marker after the label.'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Disables the control; a disabled fieldset also disables it.'
+  name:
+    type: string
+    attribute: name
+    description: 'Name submitted with the form data.'
+    platforms: [web, css]
+
+events:
+  - name: input
+    description: 'Native input event from the inner input.'
+  - name: change
+    description: 'Native change event after the user selects or clears the card.'
+
+slots:
+  default: 'Card title (used as the label when the label attribute is not set).'
+
+states: [enabled, hovered, focused, checked, disabled, invalid]
+
+tokens:
+  card.border: border.subtle
+  card.borderChecked: accent.solid
+  card.backgroundChecked: accent.bg
+  card.radius: shape.card
+
+a11y:
+  role: 'checkbox or radio (the native input)'
+  name: 'The label prop, or the children, via a native label for the input.'
+  description: 'The description prop via aria-describedby.'
+  keyboard:
+    - key: 'Tab / Shift+Tab'
+      action: 'Focuses the card input (one tab stop per radio group).'
+    - key: 'Space'
+      action: 'Toggles a checkbox card.'
+    - key: 'Arrow keys'
+      action: 'Move between radio cards that share a name and select (native).'
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'The label box is stretched over the card so a click anywhere selects it; no interactive content may be placed inside.'
+    - 'Selection shows as a thicker border and tint plus the filled indicator, not colour alone.'
+    - 'Use und-clickable-card for navigation.'
+
+platforms:
+  web:
+    element: und-selectable-card
+    cssClass: .und-selectable-card
+    notes: 'Native input in the light DOM; the CSS twin is the same markup.'
+  flutter:
+    mapping: 'UndSelectableCard (Semantics checked or inMutuallyExclusiveGroup on a Card).'
+  swiftui:
+    mapping: 'UndSelectableCard (Toggle with a card style).'
+  compose:
+    mapping: 'UndSelectableCard (Card with selectable or toggleable and the right Role).'
+  react-native:
+    mapping: 'UndSelectableCard (Pressable accessibilityRole checkbox or radio).'

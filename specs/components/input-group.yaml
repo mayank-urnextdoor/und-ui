@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: input-group
+name: Input group
+tag: und-input-group
+specVersion: 0.1.0
+summary: 'A text field with prefix and suffix text or buttons.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [label, requiredIndicator, description, group, prefix, box, suffix, errorMessage]
+
+props:
+  type:
+    type: enum
+    values: [text, email, url, tel, password, search, number]
+    default: text
+    attribute: type
+    description: 'Input type.'
+  value:
+    type: string
+    default: ''
+    attribute: value
+    description: 'Current value; the attribute also sets the reset default.'
+  defaultValue:
+    type: string
+    attribute: default-value
+    description: 'Value restored on form reset.'
+    platforms: [web, css]
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: 'Size of the field.'
+  readOnly:
+    type: boolean
+    default: false
+    attribute: readonly
+    description: 'Read-only value (focusable and submitted).'
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: 'Placeholder hint; never a substitute for the label.'
+  autocomplete:
+    type: string
+    attribute: autocomplete
+    description: 'Autofill hint, passed through (WCAG 1.3.5).'
+    platforms: [web, css]
+  inputMode:
+    type: string
+    attribute: inputmode
+    description: 'Virtual keyboard hint.'
+  enterKeyHint:
+    type: string
+    attribute: enterkeyhint
+    description: 'Label of the virtual keyboard Enter key.'
+  minLength:
+    type: number
+    attribute: minlength
+    description: 'Minimum length (native validation).'
+  maxLength:
+    type: number
+    attribute: maxlength
+    description: 'Maximum length (native, UTF-16 code units).'
+  pattern:
+    type: string
+    attribute: pattern
+    description: 'Pattern the value must match.'
+    platforms: [web, css]
+  min:
+    type: string
+    attribute: min
+    description: 'Minimum for type number.'
+  max:
+    type: string
+    attribute: max
+    description: 'Maximum for type number.'
+  step:
+    type: string
+    attribute: step
+    description: 'Step for type number.'
+  label:
+    type: string
+    attribute: label
+    description: 'Visible label text.'
+  description:
+    type: string
+    attribute: description
+    description: 'Help text under the label, referenced by aria-describedby.'
+  error:
+    type: string
+    attribute: error
+    description: 'Error message; marks the control invalid. Shown after a visually hidden "Error:" prefix.'
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: 'Requires a value (native constraint validation) and shows a "(required)" marker.'
+  optional:
+    type: boolean
+    default: false
+    attribute: optional
+    description: 'Shows an "(optional)" marker after the label.'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Disables the control; a disabled fieldset also disables it.'
+  name:
+    type: string
+    attribute: name
+    description: 'Name submitted with the form data.'
+    platforms: [web, css]
+
+events:
+  - name: input
+    description: 'Native input event from the light-DOM control, bubbling through the host.'
+  - name: change
+    description: 'Native change event when the value is committed; never fired mid IME composition.'
+
+slots:
+  prefix: 'Text (a span) or a button before the field.'
+  suffix: 'Text (a span) or a button after the field.'
+  start: 'Leading adornment inside the field border.'
+  end: 'Trailing adornment inside the field border.'
+
+states: [enabled, hovered, focused, disabled, readonly, invalid]
+
+tokens:
+  addon.background: bg.muted
+  addon.border: border.control
+  addon.foreground: fg.muted
+
+a11y:
+  role: 'textbox'
+  name: 'The label prop via a native label for the input; text add-ons are not part of the name.'
+  description: 'Description, error and the text add-ons (https://, kg, a currency sign) via aria-describedby. Button add-ons keep their own accessible name.'
+  keyboard:
+    - key: 'Tab / Shift+Tab'
+      action: 'Into the input, then each button add-on in DOM order.'
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'Extends und-text-field: same label, description, error, validation and form value.'
+    - 'Add-ons are read once, when the element connects.'
+
+platforms:
+  web:
+    element: und-input-group
+    cssClass: .und-input-group
+    notes: 'The CSS twin wraps a .und-text-field box with .und-input-group__addon siblings; link text add-ons with aria-describedby yourself.'
+  flutter:
+    mapping: 'UndInputGroup (TextField with prefix and suffix widgets and merged semantics).'
+  swiftui:
+    mapping: 'UndInputGroup (HStack with accessibility hints for add-ons).'
+  compose:
+    mapping: 'UndInputGroup (OutlinedTextField with prefix and suffix).'
+  react-native:
+    mapping: 'UndInputGroup (TextInput with add-on views and accessibilityHint).'

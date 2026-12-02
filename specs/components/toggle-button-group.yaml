@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: toggle-button-group
+name: Toggle button group
+tag: und-toggle-button-group
+specVersion: 0.1.0
+summary: 'A group of toggle buttons with single or multiple selection.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/button/
+anatomy: [group, toggleButton]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name of the group (aria-label).'
+  variant:
+    type: enum
+    values: [attached, separated]
+    default: attached
+    attribute: variant
+    description: 'attached joins the buttons into one strip; separated spaces them.'
+  orientation:
+    type: enum
+    values: [horizontal, vertical]
+    default: horizontal
+    attribute: orientation
+    description: 'Direction the buttons are laid out in.'
+  multiple:
+    type: boolean
+    default: false
+    attribute: multiple
+    description: 'Allows more than one pressed item.'
+  value:
+    type: string
+    attribute: value
+    description: 'Values of the pressed items; as an attribute, space-separated. The initial value is the reset default.'
+    platforms: [web, css]
+  name:
+    type: string
+    attribute: name
+    description: 'Name submitted with the form data, once per pressed item.'
+    platforms: [web, css]
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: 'Requires a selection: the pressed item cannot be cleared in single mode, and the form needs one.'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Disables every item.'
+
+events:
+  - name: und-change
+    description: 'The user changed the selection.'
+    detail: '{ value: string[] }'
+
+slots:
+  default: 'und-button, und-icon-button or button elements with a value.'
+
+states: [enabled, hovered, focused, pressed, disabled, invalid]
+
+tokens:
+  group.radius: shape.control
+  group.gap: space.2
+
+a11y:
+  role: 'group of buttons, each with aria-pressed'
+  name: 'The label prop sets aria-label on the group; each item is named by its content.'
+  keyboard:
+    - key: 'Tab / Shift+Tab'
+      action: 'One tab stop: into the group at the last focused item, out of the group.'
+    - key: 'Right Arrow / Left Arrow'
+      action: 'Next / previous enabled item, wrapping (mirrored in RTL). Down and Up work too.'
+    - key: 'Home / End'
+      action: 'First / last enabled item.'
+    - key: 'Space / Enter'
+      action: 'Presses or releases the focused item.'
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'Items are real buttons with aria-pressed; the group owns the pressed state (controlled).'
+    - 'Single mode: pressing the pressed item clears it unless required.'
+    - 'The form value is set through ElementInternals (one entry per pressed item); required reports valueMissing.'
+    - 'Inside und-toolbar the toolbar owns the arrow keys and the tab stop.'
+
+platforms:
+  web:
+    element: und-toggle-button-group
+    cssClass: .und-button-group
+    notes: 'The CSS twin styles the look (.und-button-group with aria-pressed buttons); selection and the roving tab stop need script.'
+  flutter:
+    mapping: 'UndToggleButtonGroup (ToggleButtons with Semantics(toggled)).'
+  swiftui:
+    mapping: 'UndToggleButtonGroup (Toggle with the button style in a ControlGroup).'
+  compose:
+    mapping: 'UndToggleButtonGroup (multi-choice segmented button row semantics).'
+  react-native:
+    mapping: 'UndToggleButtonGroup (accessibilityState selected on each item).'

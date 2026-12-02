@@ -1,0 +1,58 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { defineComponent, h, type PropType } from 'vue';
+import '@und-ui/core/file-input.js';
+import type { UndFileInput as UndFileInputElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
+
+/** A labelled file input with drop zone, file list and validation messages. */
+export const UndFileInput = defineComponent({
+  name: 'UndFileInput',
+  props: {
+    ...nativeListenerProps,
+    /** Accepted file types, as on a native file input: extensions (`.pdf`), MIME types (`image/png`) or wildcards (`image/*`), comma-separated. */
+    accept: { type: String as PropType<UndFileInputElement['accept']>, default: undefined },
+    /** Allows choosing and dropping several files. */
+    multiple: { type: Boolean as PropType<UndFileInputElement['multiple']>, default: undefined },
+    /** Largest accepted size of one file, in bytes. */
+    maxSize: { type: Number as PropType<UndFileInputElement['maxSize']>, default: undefined },
+    /** Largest number of files (with `multiple`). */
+    maxFiles: { type: Number as PropType<UndFileInputElement['maxFiles']>, default: undefined },
+    /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+    label: { type: String as PropType<UndFileInputElement['label']>, default: undefined },
+    /** Help text under the label, referenced by `aria-describedby`. */
+    description: { type: String as PropType<UndFileInputElement['description']>, default: undefined },
+    /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+    error: { type: String as PropType<UndFileInputElement['error']>, default: undefined },
+    /** Requires a value before the form submits (native constraint validation). */
+    required: { type: Boolean as PropType<UndFileInputElement['required']>, default: undefined },
+    /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+    optional: { type: Boolean as PropType<UndFileInputElement['optional']>, default: undefined },
+    /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+    disabled: { type: Boolean as PropType<UndFileInputElement['disabled']>, default: undefined },
+    /** Name submitted with the form data. */
+    name: { type: String as PropType<UndFileInputElement['name']>, default: undefined },
+  },
+  emits: {
+    'change': (_event: Event) => true,
+    'und-reject': (_event: CustomEvent<unknown>) => true,
+  },
+  setup(props, { slots, emit }) {
+    return () => {
+      // Only defined props are forwarded, so element defaults still apply.
+      const defined = Object.fromEntries(
+        Object.entries(props).filter(([, value]) => value !== undefined),
+      );
+      return h(
+        'und-file-input',
+        {
+          ...defined,
+        onChange: (event: Event) => emit('change', event),
+        onUndReject: (event: CustomEvent<unknown>) => emit('und-reject', event),
+        },
+        slots.default?.(),
+      );
+    };
+  },
+});

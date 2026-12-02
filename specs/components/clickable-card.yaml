@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: clickable-card
+name: Clickable card
+tag: und-clickable-card
+specVersion: 0.1.0
+summary: 'A whole-card link or button without nested interactive elements.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [container, media, heading, control, body, footer]
+
+props:
+  variant:
+    type: enum
+    values: [elevated, outlined, filled]
+    default: elevated
+    attribute: variant
+    description: 'Surface style.'
+  headingLevel:
+    type: number
+    default: 3
+    attribute: heading-level
+    description: 'Level of the heading (1 to 6), so the card fits the page outline.'
+  href:
+    type: string
+    attribute: href
+    description: 'Makes the card a link: the heading link covers the card. Without it the card is a button.'
+  target:
+    type: string
+    attribute: target
+    description: 'Link target (with href).'
+  rel:
+    type: string
+    attribute: rel
+    description: 'Link relationship (with href).'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Disables the card: a button is disabled natively; a link is not rendered.'
+
+slots:
+  default: 'Body content (text only; keep links and buttons in the footer).'
+  media: 'Image or video at the top.'
+  heading: 'Heading text: the name of the link or button.'
+  footer: 'Meta information and optional separate actions.'
+
+states: [enabled, hovered, focused, disabled]
+
+tokens:
+  card.border: border.subtle
+  card.radius: shape.card
+  focusRing.width: focus-ring.width
+
+a11y:
+  role: 'link (with href) or button, inside a heading'
+  name: 'The heading text.'
+  keyboard:
+    - key: 'Tab / Shift+Tab'
+      action: 'Focuses the card control, then any footer actions.'
+    - key: 'Enter'
+      action: 'Activates the link or button.'
+    - key: 'Space'
+      action: 'Activates the button.'
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'Block-link pattern: the one real a or button wraps only the heading text, and its box is stretched over the card, so no interactive element contains another.'
+    - 'Footer actions sit above the stretched area and stay separately clickable.'
+
+platforms:
+  web:
+    element: und-clickable-card
+    cssClass: .und-card
+    notes: 'Extends und-card. The CSS twin is .und-card with .und-card__link (link) or a button with .und-clickable-card__button.'
+  flutter:
+    mapping: 'UndClickableCard (InkWell over a Card with button or link Semantics).'
+  swiftui:
+    mapping: 'UndClickableCard (Button or Link with a card style).'
+  compose:
+    mapping: 'UndClickableCard (Card with onClick and Role.Button).'
+  react-native:
+    mapping: 'UndClickableCard (Pressable accessibilityRole button or link).'

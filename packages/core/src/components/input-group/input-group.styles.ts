@@ -38,32 +38,17 @@ export const inputGroupStyles = css`
     }
 
     /* Neighbours share one border line and only the outer corners are round. */
+    .und-input-group > * {
+      border-radius: var(--und-shape-control, 0.375rem);
+    }
+
     .und-input-group > :not(:first-child) {
       margin-inline-start: calc(-1 * var(--und-border-width, 1px));
-    }
-
-    .und-input-group > :first-child:not(:last-child),
-    .und-input-group > :not(:first-child):not(:last-child) {
-      border-start-end-radius: 0;
-      border-end-end-radius: 0;
-    }
-
-    .und-input-group > :not(:first-child) {
       border-start-start-radius: 0;
       border-end-start-radius: 0;
     }
 
-    .und-input-group > :first-child {
-      border-start-start-radius: var(--und-shape-control, 0.375rem);
-      border-end-start-radius: var(--und-shape-control, 0.375rem);
-    }
-
-    .und-input-group > :last-child {
-      border-start-end-radius: var(--und-shape-control, 0.375rem);
-      border-end-end-radius: var(--und-shape-control, 0.375rem);
-    }
-
-    .und-input-group > :first-child:not(:last-child) {
+    .und-input-group > :not(:last-child) {
       border-start-end-radius: 0;
       border-end-end-radius: 0;
     }

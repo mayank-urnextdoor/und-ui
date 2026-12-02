@@ -150,6 +150,23 @@ describe('und-number-input', () => {
     expect(submitForm(form)?.get('qty')).toBe('12500');
   });
 
+  it('keeps value current while typing, so form libraries read it on every input event', async () => {
+    const seen: (number | null)[] = [];
+    const form = await mount('locale="en-IN"');
+    const el = form.querySelector<UndNumberInput>('und-number-input')!;
+    el.addEventListener('input', () => seen.push(el.value));
+    await el.updateComplete;
+    const input = inputOf(el);
+    input.focus();
+    await userEvent.keyboard('1234');
+    expect(seen.at(-1)).toBe(1234);
+    // The text is not reformatted until the value is committed.
+    expect(input.value).toBe('1234');
+    await userEvent.keyboard('{Tab}');
+    expect(input.value).toBe('1,234');
+    expect(el.value).toBe(1234);
+  });
+
   it('flags text that is not a number and clears it when fixed', async () => {
     const form = await mount();
     const el = form.querySelector<UndNumberInput>('und-number-input')!;

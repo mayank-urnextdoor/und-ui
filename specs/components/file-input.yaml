@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: file-input
+name: File input
+tag: und-file-input
+specVersion: 0.1.0
+summary: 'A labelled file input with drop zone, file list and validation messages.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy:
+  [
+    label,
+    requiredIndicator,
+    description,
+    zone,
+    input,
+    prompt,
+    fileList,
+    file,
+    removeButton,
+    errorMessage,
+  ]
+
+props:
+  accept:
+    type: string
+    attribute: accept
+    description: 'Accepted file types: extensions (.pdf), MIME types or wildcards (image/*), comma-separated.'
+    platforms: [web, css]
+  multiple:
+    type: boolean
+    default: false
+    attribute: multiple
+    description: 'Allows choosing and dropping several files.'
+  maxSize:
+    type: number
+    attribute: max-size
+    description: 'Largest accepted size of one file, in bytes.'
+  maxFiles:
+    type: number
+    attribute: max-files
+    description: 'Largest number of files (with multiple).'
+  label:
+    type: string
+    attribute: label
+    description: 'Visible label text.'
+  description:
+    type: string
+    attribute: description
+    description: 'Help text under the label, referenced by aria-describedby.'
+  error:
+    type: string
+    attribute: error
+    description: 'Error message; marks the control invalid. Shown after a visually hidden "Error:" prefix.'
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: 'Requires a value (native constraint validation) and shows a "(required)" marker.'
+  optional:
+    type: boolean
+    default: false
+    attribute: optional
+    description: 'Shows an "(optional)" marker after the label.'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Disables the control; a disabled fieldset also disables it.'
+  name:
+    type: string
+    attribute: name
+    description: 'Name submitted with the form data.'
+    platforms: [web, css]
+
+events:
+  - name: change
+    description: 'The selection changed (pick, drop or remove).'
+  - name: und-reject
+    description: 'Some files were left out; the detail names them and why.'
+    detail: '{ rejections: { name: string, reason: string }[] }'
+
+states: [enabled, hovered, focused, disabled, invalid]
+
+tokens:
+  zone.border: border.control
+  zone.borderDragging: accent.solid
+  zone.backgroundDragging: accent.bg
+
+a11y:
+  role: 'button (the native file input)'
+  name: 'The label prop via a native label for the input.'
+  description: 'Description and error via aria-describedby.'
+  keyboard:
+    - key: 'Tab / Shift+Tab'
+      action: 'Focuses the native input, then each Remove button.'
+    - key: 'Enter / Space'
+      action: 'Opens the file picker on the input; presses a Remove button.'
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'The native input type file stays visible in the light DOM and submits its files natively; dropping on the zone sets the same input.'
+    - 'Files that fail accept, max-size or max-files are left out; a message names each one and is announced.'
+    - 'Remove buttons are named "Remove {file name}" and focus moves to the next one (or the input).'
+
+platforms:
+  web:
+    element: und-file-input
+    cssClass: .und-file-input
+    notes: 'The CSS twin styles the zone, the native input button and the list; dropping and the list need script.'
+  flutter:
+    mapping: 'UndFileInput (picker button with Semantics and a removable file list).'
+  swiftui:
+    mapping: 'UndFileInput (fileImporter button with list rows).'
+  compose:
+    mapping: 'UndFileInput (button with Role.Button and a content picker).'
+  react-native:
+    mapping: 'UndFileInput (Pressable accessibilityRole button with a removable list).'

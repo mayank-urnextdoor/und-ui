@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: toolbar
+name: Toolbar
+tag: und-toolbar
+specVersion: 0.1.0
+summary: 'A single tab stop with arrow-key navigation across its controls.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
+anatomy: [container, control, separator]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name of the toolbar (aria-label).'
+  orientation:
+    type: enum
+    values: [horizontal, vertical]
+    default: horizontal
+    attribute: orientation
+    description: 'Layout and arrow-key axis.'
+
+slots:
+  default: 'The controls and und-divider separators.'
+
+states: [enabled, focused, disabled]
+
+tokens:
+  container.border: border.subtle
+  container.radius: shape.control
+  container.gap: space.2
+
+a11y:
+  role: 'toolbar'
+  name: 'The label prop sets aria-label on the toolbar.'
+  keyboard:
+    - key: 'Tab / Shift+Tab'
+      action: 'One tab stop: into the toolbar at the last focused control, out of the toolbar.'
+    - key: 'Right Arrow / Left Arrow'
+      action: 'Next / previous control, wrapping (horizontal; mirrored in RTL).'
+    - key: 'Down Arrow / Up Arrow'
+      action: 'Next / previous control, wrapping (vertical).'
+    - key: 'Home / End'
+      action: 'First / last control.'
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'Controls are found by selector (buttons, links, inputs, selects), including those inside und-toggle-button-group and und-button-group.'
+    - 'Arrow keys pressed inside text inputs, selects and textareas stay with them.'
+    - 'aria-orientation is set only for the vertical layout (horizontal is the toolbar default).'
+
+platforms:
+  web:
+    element: und-toolbar
+    cssClass: .und-toolbar
+    notes: 'role toolbar on the host with a roving tab stop. The CSS twin styles the container only; the roving tabindex needs script.'
+  flutter:
+    mapping: 'UndToolbar (FocusTraversalGroup with a Semantics container).'
+  swiftui:
+    mapping: 'UndToolbar (ToolbarItemGroup semantics).'
+  compose:
+    mapping: 'UndToolbar (Row with focusGroup).'
+  react-native:
+    mapping: 'UndToolbar (View with accessibilityRole toolbar).'

@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased JSX resolves to
 // the augmenting namespace, so tsc drops the import from the emitted .d.ts.
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndClickableCard as UndClickableCardElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFileInput as UndFileInputElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndInputGroup as UndInputGroupElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndNumberInput as UndNumberInputElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndSegmentedControl as UndSegmentedControlElement, UndSegmentedControlItem as UndSegmentedControlItemElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndStep as UndStepElement, UndStepper as UndStepperElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module '@solidjs/web/jsx-runtime' {
   namespace JSX {
@@ -229,6 +229,50 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
+      'und-checkbox-list': SolidJSX.HTMLAttributes<UndCheckboxListElement> & {
+        /** Visible group label (referenced by `aria-labelledby`). */
+        label?: UndCheckboxListElement['label'];
+        'prop:label'?: UndCheckboxListElement['label'];
+        /** Help text for the group, referenced by `aria-describedby`. */
+        description?: UndCheckboxListElement['description'];
+        'prop:description'?: UndCheckboxListElement['description'];
+        /** Error message for the group. Setting it marks the options invalid. */
+        error?: UndCheckboxListElement['error'];
+        'prop:error'?: UndCheckboxListElement['error'];
+        /** Name shared by the options and submitted with the form data (one entry per checked option). */
+        name?: UndCheckboxListElement['name'];
+        'prop:name'?: UndCheckboxListElement['name'];
+        /** Requires at least one checked option before the form submits. */
+        required?: boolean;
+        'prop:required'?: UndCheckboxListElement['required'];
+        /** Disables every option. */
+        disabled?: boolean;
+        'prop:disabled'?: UndCheckboxListElement['disabled'];
+        /** Values of the checked options, in DOM order. Setting it checks exactly those options. */
+        value?: UndCheckboxListElement['value'];
+        'prop:value'?: UndCheckboxListElement['value'];
+        'onChange'?: (event: Event) => void;
+      };
+      'und-clickable-card': SolidJSX.HTMLAttributes<UndClickableCardElement> & {
+        /** Disables the card. A button is disabled natively; a link is not rendered. */
+        disabled?: boolean;
+        'prop:disabled'?: UndClickableCardElement['disabled'];
+        /** Surface style. */
+        variant?: UndClickableCardElement['variant'];
+        'prop:variant'?: UndClickableCardElement['variant'];
+        /** Level of the heading (1 to 6), so the card fits the page outline. */
+        'heading-level'?: UndClickableCardElement['headingLevel'];
+        'prop:headingLevel'?: UndClickableCardElement['headingLevel'];
+        /** Makes the card interactive: the heading becomes a link whose hit area covers the card. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
+        href?: UndClickableCardElement['href'];
+        'prop:href'?: UndClickableCardElement['href'];
+        /** Link target (with `href`). Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
+        target?: UndClickableCardElement['target'];
+        'prop:target'?: UndClickableCardElement['target'];
+        /** Link relationship (with `href`). */
+        rel?: UndClickableCardElement['rel'];
+        'prop:rel'?: UndClickableCardElement['rel'];
+      };
       'und-combobox': SolidJSX.HTMLAttributes<UndComboboxElement> & {
         /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
         value?: UndComboboxElement['value'];
@@ -373,6 +417,43 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-after-open'?: (event: CustomEvent<undefined>) => void;
         'onUnd-after-close'?: (event: CustomEvent<undefined>) => void;
       };
+      'und-file-input': SolidJSX.HTMLAttributes<UndFileInputElement> & {
+        /** Accepted file types, as on a native file input: extensions (`.pdf`), MIME types (`image/png`) or wildcards (`image/*`), comma-separated. */
+        accept?: UndFileInputElement['accept'];
+        'prop:accept'?: UndFileInputElement['accept'];
+        /** Allows choosing and dropping several files. */
+        multiple?: boolean;
+        'prop:multiple'?: UndFileInputElement['multiple'];
+        /** Largest accepted size of one file, in bytes. */
+        'max-size'?: UndFileInputElement['maxSize'];
+        'prop:maxSize'?: UndFileInputElement['maxSize'];
+        /** Largest number of files (with `multiple`). */
+        'max-files'?: UndFileInputElement['maxFiles'];
+        'prop:maxFiles'?: UndFileInputElement['maxFiles'];
+        /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+        label?: UndFileInputElement['label'];
+        'prop:label'?: UndFileInputElement['label'];
+        /** Help text under the label, referenced by `aria-describedby`. */
+        description?: UndFileInputElement['description'];
+        'prop:description'?: UndFileInputElement['description'];
+        /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+        error?: UndFileInputElement['error'];
+        'prop:error'?: UndFileInputElement['error'];
+        /** Requires a value before the form submits (native constraint validation). */
+        required?: boolean;
+        'prop:required'?: UndFileInputElement['required'];
+        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        optional?: boolean;
+        'prop:optional'?: UndFileInputElement['optional'];
+        /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+        disabled?: boolean;
+        'prop:disabled'?: UndFileInputElement['disabled'];
+        /** Name submitted with the form data. */
+        name?: UndFileInputElement['name'];
+        'prop:name'?: UndFileInputElement['name'];
+        'onChange'?: (event: Event) => void;
+        'onUnd-reject'?: (event: CustomEvent<unknown>) => void;
+      };
       'und-form-field': SolidJSX.HTMLAttributes<UndFormFieldElement> & {
         /** Visible label text. */
         label?: UndFormFieldElement['label'];
@@ -453,6 +534,76 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:commandFor'?: UndIconButtonElement['commandFor'];
         'onUnd-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
       };
+      'und-input-group': SolidJSX.HTMLAttributes<UndInputGroupElement> & {
+        /** Input type. */
+        type?: UndInputGroupElement['type'];
+        'prop:type'?: UndInputGroupElement['type'];
+        /** Current value. The `value` attribute also sets the default value that a form reset restores, as on a native input. */
+        value?: UndInputGroupElement['value'];
+        'prop:value'?: UndInputGroupElement['value'];
+        /** Value restored on form reset (defaults to the initial `value`). */
+        'default-value'?: UndInputGroupElement['defaultValue'];
+        'prop:defaultValue'?: UndInputGroupElement['defaultValue'];
+        /** Size of the field. */
+        size?: UndInputGroupElement['size'];
+        'prop:size'?: UndInputGroupElement['size'];
+        /** Makes the value read-only (still focusable and submitted). */
+        readonly?: boolean;
+        'prop:readOnly'?: UndInputGroupElement['readOnly'];
+        /** Placeholder hint. Never a substitute for a label. */
+        placeholder?: UndInputGroupElement['placeholder'];
+        'prop:placeholder'?: UndInputGroupElement['placeholder'];
+        /** Autofill hint, passed through (WCAG 1.3.5), for example `email` or `name`. */
+        autocomplete?: UndInputGroupElement['autocomplete'];
+        'prop:autocomplete'?: UndInputGroupElement['autocomplete'];
+        /** Virtual keyboard hint (`numeric`, `decimal`, `tel`, `email`, ...). */
+        inputmode?: UndInputGroupElement['inputMode'];
+        'prop:inputMode'?: UndInputGroupElement['inputMode'];
+        /** Label of the virtual keyboard's Enter key (`search`, `next`, `send`, ...). */
+        enterkeyhint?: UndInputGroupElement['enterKeyHint'];
+        'prop:enterKeyHint'?: UndInputGroupElement['enterKeyHint'];
+        /** Minimum length (native validation). */
+        minlength?: UndInputGroupElement['minLength'];
+        'prop:minLength'?: UndInputGroupElement['minLength'];
+        /** Maximum length (native, counted in UTF-16 code units). */
+        maxlength?: UndInputGroupElement['maxLength'];
+        'prop:maxLength'?: UndInputGroupElement['maxLength'];
+        /** Pattern the value must match (native validation). */
+        pattern?: UndInputGroupElement['pattern'];
+        'prop:pattern'?: UndInputGroupElement['pattern'];
+        /** Minimum for `type="number"`. */
+        min?: UndInputGroupElement['min'];
+        'prop:min'?: UndInputGroupElement['min'];
+        /** Maximum for `type="number"`. */
+        max?: UndInputGroupElement['max'];
+        'prop:max'?: UndInputGroupElement['max'];
+        /** Step for `type="number"`. */
+        step?: UndInputGroupElement['step'];
+        'prop:step'?: UndInputGroupElement['step'];
+        /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+        label?: UndInputGroupElement['label'];
+        'prop:label'?: UndInputGroupElement['label'];
+        /** Help text under the label, referenced by `aria-describedby`. */
+        description?: UndInputGroupElement['description'];
+        'prop:description'?: UndInputGroupElement['description'];
+        /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+        error?: UndInputGroupElement['error'];
+        'prop:error'?: UndInputGroupElement['error'];
+        /** Requires a value before the form submits (native constraint validation). */
+        required?: boolean;
+        'prop:required'?: UndInputGroupElement['required'];
+        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        optional?: boolean;
+        'prop:optional'?: UndInputGroupElement['optional'];
+        /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+        disabled?: boolean;
+        'prop:disabled'?: UndInputGroupElement['disabled'];
+        /** Name submitted with the form data. */
+        name?: UndInputGroupElement['name'];
+        'prop:name'?: UndInputGroupElement['name'];
+        'onInput'?: (event: InputEvent) => void;
+        'onChange'?: (event: Event) => void;
+      };
       'und-link': SolidJSX.HTMLAttributes<UndLinkElement> & {
         /** Destination URL. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
         href?: UndLinkElement['href'];
@@ -515,6 +666,77 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:keepOpen'?: UndMenuItemElement['keepOpen'];
       };
       'und-menu-separator': SolidJSX.HTMLAttributes<UndMenuSeparatorElement> & {
+      };
+      'und-number-input': SolidJSX.HTMLAttributes<UndNumberInputElement> & {
+        /** The numeric value, or `null` when empty. The `value` attribute also sets the default that a form reset restores. */
+        value?: UndNumberInputElement['value'];
+        'prop:value'?: UndNumberInputElement['value'];
+        /** Value restored on form reset (defaults to the initial `value`). */
+        'default-value'?: UndNumberInputElement['defaultValue'];
+        'prop:defaultValue'?: UndNumberInputElement['defaultValue'];
+        /** Smallest allowed value. Typed values are clamped to it on commit. */
+        min?: UndNumberInputElement['min'];
+        'prop:min'?: UndNumberInputElement['min'];
+        /** Largest allowed value. Typed values are clamped to it on commit. */
+        max?: UndNumberInputElement['max'];
+        'prop:max'?: UndNumberInputElement['max'];
+        /** Amount of Up, Down and the stepper buttons. */
+        step?: UndNumberInputElement['step'];
+        'prop:step'?: UndNumberInputElement['step'];
+        /** Amount of Page Up and Page Down (default: ten steps). */
+        'large-step'?: UndNumberInputElement['largeStep'];
+        'prop:largeStep'?: UndNumberInputElement['largeStep'];
+        /** BCP 47 locale used to format and parse (for example `en-IN`, `de-DE`, `hi-IN-u-nu-deva`). Defaults to the page language. */
+        locale?: UndNumberInputElement['locale'];
+        'prop:locale'?: UndNumberInputElement['locale'];
+        /** ISO 4217 currency code (`INR`): formats as money. */
+        currency?: UndNumberInputElement['currency'];
+        'prop:currency'?: UndNumberInputElement['currency'];
+        /** Fewest fraction digits shown. */
+        'minimum-fraction-digits'?: UndNumberInputElement['minimumFractionDigits'];
+        'prop:minimumFractionDigits'?: UndNumberInputElement['minimumFractionDigits'];
+        /** Most fraction digits shown (default 3, or the digits of `step`). */
+        'maximum-fraction-digits'?: UndNumberInputElement['maximumFractionDigits'];
+        'prop:maximumFractionDigits'?: UndNumberInputElement['maximumFractionDigits'];
+        /** Turns thousands grouping off. */
+        'no-grouping'?: boolean;
+        'prop:noGrouping'?: UndNumberInputElement['noGrouping'];
+        /** Hides the stepper buttons (keyboard and wheel-free stepping still work). */
+        'no-steppers'?: boolean;
+        'prop:noSteppers'?: UndNumberInputElement['noSteppers'];
+        /** Size of the field. */
+        size?: UndNumberInputElement['size'];
+        'prop:size'?: UndNumberInputElement['size'];
+        /** Makes the value read-only (still focusable and submitted). */
+        readonly?: boolean;
+        'prop:readOnly'?: UndNumberInputElement['readOnly'];
+        /** Placeholder hint. Never a substitute for a label. */
+        placeholder?: UndNumberInputElement['placeholder'];
+        'prop:placeholder'?: UndNumberInputElement['placeholder'];
+        /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+        label?: UndNumberInputElement['label'];
+        'prop:label'?: UndNumberInputElement['label'];
+        /** Help text under the label, referenced by `aria-describedby`. */
+        description?: UndNumberInputElement['description'];
+        'prop:description'?: UndNumberInputElement['description'];
+        /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+        error?: UndNumberInputElement['error'];
+        'prop:error'?: UndNumberInputElement['error'];
+        /** Requires a value before the form submits (native constraint validation). */
+        required?: boolean;
+        'prop:required'?: UndNumberInputElement['required'];
+        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        optional?: boolean;
+        'prop:optional'?: UndNumberInputElement['optional'];
+        /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+        disabled?: boolean;
+        'prop:disabled'?: UndNumberInputElement['disabled'];
+        /** Name submitted with the form data. */
+        name?: UndNumberInputElement['name'];
+        'prop:name'?: UndNumberInputElement['name'];
+        'onInput'?: (event: InputEvent) => void;
+        'onChange'?: (event: Event) => void;
+        'onUnd-value-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-pagination': SolidJSX.HTMLAttributes<UndPaginationElement> & {
         /** The current page (1-based). */
@@ -640,6 +862,85 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
+      'und-radio-list': SolidJSX.HTMLAttributes<UndRadioListElement> & {
+        /** Visible group label (referenced by `aria-labelledby`). */
+        label?: UndRadioListElement['label'];
+        'prop:label'?: UndRadioListElement['label'];
+        /** Help text for the group, referenced by `aria-describedby`. */
+        description?: UndRadioListElement['description'];
+        'prop:description'?: UndRadioListElement['description'];
+        /** Error message for the group. Setting it marks the group invalid. */
+        error?: UndRadioListElement['error'];
+        'prop:error'?: UndRadioListElement['error'];
+        /** Value of the checked option (`''` when none is checked). */
+        value?: UndRadioListElement['value'];
+        'prop:value'?: UndRadioListElement['value'];
+        /** Value checked after a form reset (defaults to the initial value). */
+        'default-value'?: UndRadioListElement['defaultValue'];
+        'prop:defaultValue'?: UndRadioListElement['defaultValue'];
+        /** Name shared by the options and submitted with the form data. */
+        name?: UndRadioListElement['name'];
+        'prop:name'?: UndRadioListElement['name'];
+        /** Requires a choice before the form submits. */
+        required?: boolean;
+        'prop:required'?: UndRadioListElement['required'];
+        /** Disables every option. */
+        disabled?: boolean;
+        'prop:disabled'?: UndRadioListElement['disabled'];
+        /** Layout of the options. Arrow keys work in both directions either way. */
+        orientation?: UndRadioListElement['orientation'];
+        'prop:orientation'?: UndRadioListElement['orientation'];
+        'onInput'?: (event: InputEvent) => void;
+        'onChange'?: (event: Event) => void;
+      };
+      'und-segmented-control': SolidJSX.HTMLAttributes<UndSegmentedControlElement> & {
+        /** Visible group label (referenced by `aria-labelledby`). */
+        label?: UndSegmentedControlElement['label'];
+        'prop:label'?: UndSegmentedControlElement['label'];
+        /** Help text for the group, referenced by `aria-describedby`. */
+        description?: UndSegmentedControlElement['description'];
+        'prop:description'?: UndSegmentedControlElement['description'];
+        /** Error message for the group. Setting it marks the group invalid. */
+        error?: UndSegmentedControlElement['error'];
+        'prop:error'?: UndSegmentedControlElement['error'];
+        /** Value of the checked option (`''` when none is checked). */
+        value?: UndSegmentedControlElement['value'];
+        'prop:value'?: UndSegmentedControlElement['value'];
+        /** Value checked after a form reset (defaults to the initial value). */
+        'default-value'?: UndSegmentedControlElement['defaultValue'];
+        'prop:defaultValue'?: UndSegmentedControlElement['defaultValue'];
+        /** Name shared by the options and submitted with the form data. */
+        name?: UndSegmentedControlElement['name'];
+        'prop:name'?: UndSegmentedControlElement['name'];
+        /** Requires a choice before the form submits. */
+        required?: boolean;
+        'prop:required'?: UndSegmentedControlElement['required'];
+        /** Disables every option. */
+        disabled?: boolean;
+        'prop:disabled'?: UndSegmentedControlElement['disabled'];
+        /** Layout of the options. Arrow keys work in both directions either way. */
+        orientation?: UndSegmentedControlElement['orientation'];
+        'prop:orientation'?: UndSegmentedControlElement['orientation'];
+        'onInput'?: (event: InputEvent) => void;
+        'onChange'?: (event: Event) => void;
+      };
+      'und-segmented-control-item': SolidJSX.HTMLAttributes<UndSegmentedControlItemElement> & {
+        /** Value submitted, and the group's `value`, when this option is checked. */
+        value?: UndSegmentedControlItemElement['value'];
+        'prop:value'?: UndSegmentedControlItemElement['value'];
+        /** Visible label text (or pass the label as children). */
+        label?: UndSegmentedControlItemElement['label'];
+        'prop:label'?: UndSegmentedControlItemElement['label'];
+        /** Help text under the option label. */
+        description?: UndSegmentedControlItemElement['description'];
+        'prop:description'?: UndSegmentedControlItemElement['description'];
+        /** Whether this option is checked. The group keeps it in sync; as an attribute it marks the option checked by default. */
+        checked?: boolean;
+        'prop:checked'?: UndSegmentedControlItemElement['checked'];
+        /** Disables this option only. */
+        disabled?: boolean;
+        'prop:disabled'?: UndSegmentedControlItemElement['disabled'];
+      };
       'und-select': SolidJSX.HTMLAttributes<UndSelectElement> & {
         /** `auto` chooses per browser; `native` always keeps the native select; `custom` always renders the ARIA listbox. */
         mode?: UndSelectElement['mode'];
@@ -677,6 +978,43 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: Event) => void;
         'onChange'?: (event: Event) => void;
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-selectable-card': SolidJSX.HTMLAttributes<UndSelectableCardElement> & {
+        /** `checkbox` toggles on its own; `radio` selects one card of those that share a `name`. */
+        type?: UndSelectableCardElement['type'];
+        'prop:type'?: UndSelectableCardElement['type'];
+        /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
+        checked?: boolean;
+        'prop:checked'?: UndSelectableCardElement['checked'];
+        /** Checked state restored on form reset (defaults to the initial `checked`). */
+        'default-checked'?: UndSelectableCardElement['defaultChecked'];
+        'prop:defaultChecked'?: UndSelectableCardElement['defaultChecked'];
+        /** Value submitted with `name` when checked. */
+        value?: UndSelectableCardElement['value'];
+        'prop:value'?: UndSelectableCardElement['value'];
+        /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+        label?: UndSelectableCardElement['label'];
+        'prop:label'?: UndSelectableCardElement['label'];
+        /** Help text under the label, referenced by `aria-describedby`. */
+        description?: UndSelectableCardElement['description'];
+        'prop:description'?: UndSelectableCardElement['description'];
+        /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+        error?: UndSelectableCardElement['error'];
+        'prop:error'?: UndSelectableCardElement['error'];
+        /** Requires a value before the form submits (native constraint validation). */
+        required?: boolean;
+        'prop:required'?: UndSelectableCardElement['required'];
+        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        optional?: boolean;
+        'prop:optional'?: UndSelectableCardElement['optional'];
+        /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+        disabled?: boolean;
+        'prop:disabled'?: UndSelectableCardElement['disabled'];
+        /** Name submitted with the form data. */
+        name?: UndSelectableCardElement['name'];
+        'prop:name'?: UndSelectableCardElement['name'];
+        'onInput'?: (event: InputEvent) => void;
+        'onChange'?: (event: Event) => void;
       };
       'und-skeleton': SolidJSX.HTMLAttributes<UndSkeletonElement> & {
         /** Placeholder shape. */
@@ -754,6 +1092,47 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Hides the spinner from assistive technology, for places that already expose the busy state (a loading button, an `aria-busy` region). */
         decorative?: boolean;
         'prop:decorative'?: UndSpinnerElement['decorative'];
+      };
+      'und-step': SolidJSX.HTMLAttributes<UndStepElement> & {
+        /** Visible label (or pass the label as children). */
+        label?: UndStepElement['label'];
+        'prop:label'?: UndStepElement['label'];
+        /** Supporting text under the label. */
+        description?: UndStepElement['description'];
+        'prop:description'?: UndStepElement['description'];
+        /** Set to `error` to flag the step. Otherwise the stepper derives the state. */
+        status?: UndStepElement['status'];
+        'prop:status'?: UndStepElement['status'];
+        /** The step's state, managed by `und-stepper`. */
+        state?: UndStepElement['state'];
+        'prop:state'?: UndStepElement['state'];
+        /** Layout, managed by `und-stepper`. */
+        orientation?: UndStepElement['orientation'];
+        'prop:orientation'?: UndStepElement['orientation'];
+        index?: UndStepElement['index'];
+        'prop:index'?: UndStepElement['index'];
+        total?: UndStepElement['total'];
+        'prop:total'?: UndStepElement['total'];
+        clickable?: boolean;
+        'prop:clickable'?: UndStepElement['clickable'];
+      };
+      'und-stepper': SolidJSX.HTMLAttributes<UndStepperElement> & {
+        /** Zero-based position of the current step. A value past the last step marks every step completed. */
+        current?: UndStepperElement['current'];
+        'prop:current'?: UndStepperElement['current'];
+        /** Layout of the steps. */
+        orientation?: UndStepperElement['orientation'];
+        'prop:orientation'?: UndStepperElement['orientation'];
+        /** Accessible name of the list (`aria-label`), for example "Checkout progress". */
+        label?: UndStepperElement['label'];
+        'prop:label'?: UndStepperElement['label'];
+        /** Makes the steps the user can go to buttons. */
+        clickable?: boolean;
+        'prop:clickable'?: UndStepperElement['clickable'];
+        /** With `clickable`, lets the user go to any step, not only completed ones. */
+        'non-linear'?: boolean;
+        'prop:nonLinear'?: UndStepperElement['nonLinear'];
+        'onUnd-step-select'?: (event: CustomEvent<unknown>) => void;
       };
       'und-switch': SolidJSX.HTMLAttributes<UndSwitchElement> & {
         /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
@@ -1070,4 +1449,4 @@ declare module '@solidjs/web/jsx-runtime' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-toggle-button-group', 'und-toolbar', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-card', 'und-checkbox', 'und-checkbox-list', 'und-clickable-card', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-file-input', 'und-form-field', 'und-icon-button', 'und-input-group', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-number-input', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-skeleton', 'und-slider', 'und-spinner', 'und-step', 'und-stepper', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-toggle-button-group', 'und-toolbar', 'und-tooltip', 'und-visually-hidden'] as const;

@@ -78,16 +78,16 @@ export const segmentedControlStyles = css`
       color: var(--und-fg-default, #23252c);
     }
 
+    .und-segmented-item:has(.und-segmented-item__input:focus-visible) .und-segmented-item__label {
+      outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
+      outline-offset: var(--und-focus-offset, 2px);
+    }
+
     [data-und-indicator]
       .und-segmented-item:has(.und-segmented-item__input:checked)
       .und-segmented-item__label {
       background: transparent;
       box-shadow: none;
-    }
-
-    .und-segmented-item:has(.und-segmented-item__input:focus-visible) .und-segmented-item__label {
-      outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
-      outline-offset: var(--und-focus-offset, 2px);
     }
 
     .und-segmented-item:has(.und-segmented-item__input:disabled) {

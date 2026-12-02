@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: segmented-control
+name: Segmented control
+tag: und-segmented-control
+specVersion: 0.1.0
+summary: 'A single-choice control of adjacent segments with an animated indicator.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
+anatomy: [label, description, track, indicator, segment, errorMessage]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: 'Visible group label (aria-labelledby).'
+  description:
+    type: string
+    attribute: description
+    description: 'Group help text (aria-describedby).'
+  error:
+    type: string
+    attribute: error
+    description: 'Group error message; marks the options invalid.'
+  value:
+    type: string
+    default: ''
+    attribute: value
+    description: 'Value of the checked segment.'
+  defaultValue:
+    type: string
+    attribute: default-value
+    description: 'Value checked after a form reset (defaults to the initial value).'
+    platforms: [web, css]
+  name:
+    type: string
+    attribute: name
+    description: 'Name shared by the segments and submitted with the form.'
+    platforms: [web, css]
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: 'Requires a choice (native radio validation).'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Disables every segment.'
+  orientation:
+    type: enum
+    values: [vertical, horizontal]
+    default: vertical
+    attribute: orientation
+    description: 'Layout of the segments; the arrow keys work in both directions either way.'
+
+events:
+  - name: input
+    description: 'Native input event from the segment that became checked.'
+  - name: change
+    description: 'Native change event from the segment that became checked.'
+
+slots:
+  default: 'und-segmented-control-item segments.'
+
+states: [enabled, hovered, focused, checked, disabled, invalid]
+
+tokens:
+  track.background: bg.muted
+  indicator.background: bg.surface
+  track.radius: shape.control
+  focusRing.width: focus-ring.width
+
+a11y:
+  role: 'radiogroup'
+  name: 'The label prop via aria-labelledby (same light-DOM tree).'
+  description: 'Description and error via aria-describedby on the group.'
+  keyboard:
+    - key: 'Tab / Shift+Tab'
+      action: 'Into the control focuses the checked segment (or the first enabled one); out of the control.'
+    - key: 'Right Arrow / Down Arrow'
+      action: 'Next enabled segment, selects it, wraps (Left and Right swap in RTL).'
+    - key: 'Left Arrow / Up Arrow'
+      action: 'Previous enabled segment, selects it, wraps.'
+    - key: 'Space'
+      action: 'Selects the focused segment.'
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'Segments are native radios that share a name, stretched over their segment (the whole segment is the click and touch target).'
+    - 'The indicator slides behind the checked segment and is skipped under prefers-reduced-motion; under forced colors the checked segment gets an outline instead.'
+    - 'Use tabs when the choice switches panels of content.'
+
+platforms:
+  web:
+    element: und-segmented-control
+    cssClass: .und-segmented-control
+    notes: 'Extends und-radio-group; segments are und-segmented-control-item (an und-radio with another block). The CSS twin is a radiogroup div with .und-segmented-item rows and no sliding indicator. The orientation default is vertical for the group base but a segmented control lays out horizontally.'
+  flutter:
+    mapping: 'UndSegmentedControl (SegmentedButton with Semantics(inMutuallyExclusiveGroup)).'
+  swiftui:
+    mapping: 'UndSegmentedControl (Picker with the segmented style).'
+  compose:
+    mapping: 'UndSegmentedControl (single-choice segmented button row, Role.RadioButton).'
+  react-native:
+    mapping: 'UndSegmentedControl (accessibilityRole radiogroup, radio items).'

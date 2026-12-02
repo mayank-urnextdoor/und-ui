@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: button-group
+name: Button group
+tag: und-button-group
+specVersion: 0.1.0
+summary: 'Groups related buttons visually and as a named group.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [group, button]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name of the group (aria-label).'
+  variant:
+    type: enum
+    values: [attached, separated]
+    default: attached
+    attribute: variant
+    description: 'attached joins the buttons into one strip; separated spaces them.'
+  orientation:
+    type: enum
+    values: [horizontal, vertical]
+    default: horizontal
+    attribute: orientation
+    description: 'Direction the buttons are laid out in.'
+
+slots:
+  default: 'und-button or und-icon-button elements (or native buttons).'
+
+states: [enabled, focused, disabled]
+
+tokens:
+  group.radius: shape.control
+  group.gap: space.2
+
+a11y:
+  role: 'group'
+  name: 'The label prop sets aria-label on the group (or use aria-labelledby on the host).'
+  keyboard:
+    - key: 'Tab / Shift+Tab'
+      action: 'Visits every button in turn; the group adds no arrow-key navigation (use a toolbar for that).'
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'A layout and labelling component: it does not change how its buttons behave.'
+    - 'Attached buttons share one border line and only the outer corners are round (mirrored in RTL).'
+
+platforms:
+  web:
+    element: und-button-group
+    cssClass: .und-button-group
+    notes: 'role group on the host; children are und-button elements. The CSS twin styles .und-button children.'
+  flutter:
+    mapping: 'UndButtonGroup (Row of buttons in a Semantics container).'
+  swiftui:
+    mapping: 'UndButtonGroup (ControlGroup styling).'
+  compose:
+    mapping: 'UndButtonGroup (segmented button row styling, no selection).'
+  react-native:
+    mapping: 'UndButtonGroup (View with accessibilityRole group).'

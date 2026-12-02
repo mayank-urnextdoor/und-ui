@@ -1,0 +1,85 @@
+/*
+ * .und-button-group: the CSS-only twin of <und-button-group>, and of the
+ * look of <und-toggle-button-group> (toggle buttons are .und-button with
+ * aria-pressed; the selection logic needs script). Direct children are
+ * .und-button elements.
+ *
+ *   <div class="und-button-group" role="group" aria-label="Text style">
+ *     <button class="und-button und-button--outline und-button--neutral" type="button">Bold</button>
+ *     <button class="und-button und-button--outline und-button--neutral" type="button">Italic</button>
+ *   </div>
+ *
+ * Modifiers: .und-button-group--separated (gap instead of a joined strip),
+ * .und-button-group--vertical.
+ */
+@layer und.components {
+  .und-button-group {
+    --_r: var(--und-button-group-radius, var(--und-shape-control, 0.375rem));
+
+    display: inline-flex;
+    flex-direction: row;
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  .und-button-group--vertical {
+    flex-direction: column;
+  }
+
+  .und-button-group--separated {
+    flex-wrap: wrap;
+    gap: var(--und-button-group-gap, var(--und-space-2, 0.5rem));
+  }
+
+  /* Attached: neighbours share one border line and only the outer corners are round. */
+  .und-button-group:not(.und-button-group--separated) > * {
+    --und-button-radius: 0;
+  }
+
+  .und-button-group:not(.und-button-group--separated) > :first-child {
+    --und-button-radius: var(--_r) 0 0 var(--_r);
+  }
+
+  .und-button-group:not(.und-button-group--separated) > :last-child {
+    --und-button-radius: 0 var(--_r) var(--_r) 0;
+  }
+
+  .und-button-group:not(.und-button-group--separated) > :only-child {
+    --und-button-radius: var(--_r);
+  }
+
+  .und-button-group:not(.und-button-group--separated):dir(rtl) > :first-child {
+    --und-button-radius: 0 var(--_r) var(--_r) 0;
+  }
+
+  .und-button-group:not(.und-button-group--separated):dir(rtl) > :last-child {
+    --und-button-radius: var(--_r) 0 0 var(--_r);
+  }
+
+  .und-button-group:not(.und-button-group--separated) > :not(:first-child) {
+    margin-inline-start: calc(-1 * var(--und-border-width, 1px));
+  }
+
+  .und-button-group:not(.und-button-group--separated) > :hover,
+  .und-button-group:not(.und-button-group--separated) > :focus-within {
+    position: relative;
+    z-index: 1;
+  }
+
+  .und-button-group--vertical:not(.und-button-group--separated) > :first-child {
+    --und-button-radius: var(--_r) var(--_r) 0 0;
+  }
+
+  .und-button-group--vertical:not(.und-button-group--separated) > :last-child {
+    --und-button-radius: 0 0 var(--_r) var(--_r);
+  }
+
+  .und-button-group--vertical:not(.und-button-group--separated) > :only-child {
+    --und-button-radius: var(--_r);
+  }
+
+  .und-button-group--vertical:not(.und-button-group--separated) > :not(:first-child) {
+    margin-block-start: calc(-1 * var(--und-border-width, 1px));
+    margin-inline-start: 0;
+  }
+}
