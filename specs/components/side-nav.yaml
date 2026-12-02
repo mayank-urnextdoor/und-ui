@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: side-nav
+name: Side navigation
+tag: und-side-nav
+specVersion: 0.1.0
+summary: Vertical site navigation with headings, collapsible sections and a collapsible icon rail.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
+anatomy:
+  [
+    landmark,
+    list,
+    heading,
+    section,
+    sectionToggle,
+    item,
+    link,
+    indicator,
+    collapseButton,
+    railTip,
+    focusRing,
+  ]
+
+props:
+  label:
+    type: string
+    default: Main
+    attribute: label
+    description: Accessible name of the navigation landmark (localisable).
+  collapsed:
+    type: boolean
+    default: false
+    attribute: collapsed
+    description: Collapsed to an icon rail. Labels stay in the accessibility tree and a hint shows on hover and focus.
+  collapsible:
+    type: boolean
+    default: false
+    attribute: collapsible
+    description: Shows the button that collapses and expands the nav.
+  collapseLabel:
+    type: string
+    default: Collapse sidebar
+    attribute: collapse-label
+    description: Name of the collapse button while the nav is expanded (localisable).
+  expandLabel:
+    type: string
+    default: Expand sidebar
+    attribute: expand-label
+    description: Name of the collapse button while the nav is collapsed (localisable).
+
+events:
+  - name: und-collapse-change
+    description: The user collapsed or expanded the nav with the collapse button (or by opening a section from the rail).
+    detail: '{ collapsed: boolean }'
+
+slots:
+  default: und-side-nav-item, und-side-nav-section and und-side-nav-heading elements.
+
+states: [enabled, hovered, focused, disabled, expanded]
+
+tokens:
+  item.foreground: fg.muted
+  item.foreground.current: fg.default
+  item.background.hover: bg.subtle
+  indicator.color: accent.solid
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: navigation landmark (shadow nav) containing a list; headings, sections and items are listitem children.
+  name: The label prop names the landmark. Each item is named by its content (or its label); in the rail the text is visually hidden but still the name.
+  keyboard:
+    - key: Tab / Shift+Tab
+      action: Moves through links, section buttons and the collapse button (disclosure navigation, not a tree and not a roving tab stop).
+    - key: Enter / Space
+      action: Follows the focused link, toggles the focused section button, or collapses the nav (collapse button).
+    - key: Escape
+      action: Dismisses the rail hint of the focused item without moving focus (WCAG 1.4.13).
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - This is the APG disclosure navigation pattern. Do not use role=menu or role=tree.
+    - 'und-side-nav-item props: href (safe URLs only: http, https, mailto, tel, relative; an unsafe URL renders no link), current (aria-current="page" on the inner link), disabled, label (accessible name for icon-only items), target (opens with rel noopener noreferrer). Without href the item renders a button.'
+    - 'und-side-nav-item slots: default (label), icon, end (badge). In the rail the icon is shown alone, so rail items need an icon.'
+    - 'und-side-nav-section props: label, expanded. The button has aria-expanded and aria-controls and the section opens by itself when a nested item is current. Event und-toggle with { expanded: boolean }. Opening a section from the rail first widens the nav.'
+    - und-side-nav-heading is plain text, hidden in the rail.
+    - The nav sets a reflected rail attribute on its items, sections and headings while collapsed.
+    - Mirrors in RTL (indicator, indent, chevrons, hint side).
+    - Reduced motion removes the width and chevron transitions; forced colours use system colours and a double-width current indicator.
+
+platforms:
+  web:
+    element: und-side-nav
+    cssClass: .und-side-nav
+    notes: Shadow nav with slotted und-side-nav-item, und-side-nav-section (disclosure button plus panel) and und-side-nav-heading children that carry role listitem. The CSS twin uses details and summary for sections.
+  flutter:
+    mapping: UndSideNav on NavigationDrawer or NavigationRail with Semantics(container, explicitChildNodes) and selected state for the current page.
+  swiftui:
+    mapping: NavigationSplitView sidebar List with DisclosureGroup sections and accessibilityAddTraits(.isSelected) for the current page.
+  compose:
+    mapping: NavigationDrawer or NavigationRail with NavigationDrawerItem (selected semantics) and an expand/collapse toggle with stateDescription.
+  react-native:
+    mapping: Pressable links in a view with accessibilityRole link, accessibilityState selected for the current page and expanded for sections.

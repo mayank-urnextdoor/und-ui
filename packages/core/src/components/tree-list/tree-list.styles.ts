@@ -1,0 +1,172 @@
+import { css } from 'lit';
+
+/** Shadow styles for `und-tree-list` (the host only; items are light DOM children). */
+export const treeListStyles = css`
+  @layer und.components {
+    :host {
+      display: block;
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+  }
+`;
+
+/**
+ * Shadow styles for `und-tree-item`. The row carries the indent, so a focus
+ * ring and the selected background wrap the row, not the whole subtree.
+ */
+export const treeItemStyles = css`
+  @layer und.components {
+    :host {
+      display: block;
+      outline: none;
+      color: var(--und-fg-default, #1a1d21);
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+
+    .row {
+      box-sizing: border-box;
+      display: flex;
+      gap: 0.375rem;
+      align-items: center;
+      min-block-size: var(--und-tree-list-row-height, var(--und-target-min, 24px));
+      padding-block: 0.125rem;
+      padding-inline-end: 0.5rem;
+      padding-inline-start: calc(
+        0.5rem + (var(--_level, 1) - 1) * var(--und-tree-list-indent, 1rem)
+      );
+      border-radius: var(--und-tree-list-radius, 4px);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .row:hover {
+      background: var(--und-tree-list-hover-bg, var(--und-bg-subtle, #f0f1f4));
+    }
+
+    :host([selected]) > .row {
+      background: var(--und-tree-list-selected-bg, var(--und-accent-bg, #e6e5fd));
+      font-weight: 600;
+    }
+
+    :host(:focus-visible) > .row {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+    }
+
+    :host([disabled]) > .row {
+      cursor: not-allowed;
+      opacity: var(--und-disabled-opacity, 0.55);
+    }
+
+    :host([disabled]) > .row:hover {
+      background: transparent;
+    }
+
+    .toggle {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      color: var(--und-fg-muted, #4a5059);
+    }
+
+    .toggle svg {
+      inline-size: 1em;
+      block-size: 1em;
+      transition: transform var(--und-duration-fast, 120ms) ease;
+    }
+
+    :host([expanded]) .toggle svg {
+      transform: rotate(90deg);
+    }
+
+    :host(:dir(rtl)) .toggle svg {
+      transform: scaleX(-1);
+    }
+
+    :host(:dir(rtl)[expanded]) .toggle svg {
+      transform: scaleX(-1) rotate(90deg);
+    }
+
+    .toggle[hidden] {
+      visibility: hidden;
+      display: inline-flex;
+    }
+
+    .spinner {
+      box-sizing: border-box;
+      inline-size: 0.875em;
+      block-size: 0.875em;
+      border: 2px solid currentcolor;
+      border-inline-end-color: transparent;
+      border-radius: 50%;
+      animation: und-tree-spin 0.8s linear infinite;
+    }
+
+    .label {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      line-height: 1.5;
+    }
+
+    ::slotted([slot='icon']) {
+      flex: none;
+      color: var(--und-fg-muted, #4a5059);
+    }
+
+    .group[hidden] {
+      display: none;
+    }
+
+    @keyframes und-tree-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (pointer: coarse) {
+      .row {
+        min-block-size: var(--und-target-min-coarse, 44px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toggle svg {
+        transition: none;
+      }
+
+      .spinner {
+        animation: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      :host([selected]) > .row {
+        background: Highlight;
+        color: HighlightText;
+      }
+
+      :host(:focus-visible) > .row {
+        outline-color: CanvasText;
+      }
+
+      .toggle {
+        color: inherit;
+      }
+
+      :host([disabled]) > .row {
+        color: GrayText;
+        opacity: 1;
+      }
+    }
+  }
+`;

@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: tab-menu
+name: Tab menu
+tag: und-tab-menu
+specVersion: 0.1.0
+summary: Tab-styled navigation between pages, built from links with aria-current.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/
+anatomy: [landmark, list, link, indicator, focusRing]
+
+props:
+  label:
+    type: string
+    default: Page sections
+    attribute: label
+    description: Accessible name of the navigation landmark (localisable).
+  orientation:
+    type: enum
+    values: [horizontal, vertical]
+    default: horizontal
+    attribute: orientation
+    description: Layout of the links. Horizontal scrolls when the links do not fit.
+
+slots:
+  default: Plain a elements. Put aria-current="page" on the one for the current page.
+
+states: [enabled, hovered, focused, disabled]
+
+tokens:
+  link.foreground: fg.muted
+  link.foreground.current: fg.default
+  indicator.color: accent.solid
+  list.border: border.subtle
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: navigation landmark; the slotted links are ordinary links (not ARIA tabs).
+  name: The label prop names the landmark; each link is named by its content.
+  keyboard:
+    - key: Tab / Shift+Tab
+      action: Moves through the links, as for any navigation. There is no arrow-key roving.
+    - key: Enter
+      action: Follows the focused link.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - 'When to use it versus und-tabs: use und-tab-menu when each entry has its own URL and choosing one loads another page or route (Profile, Billing and Team pages of an account). The current page is shown with aria-current="page". Use und-tabs when the entries switch panels of content on the same page: it has role=tablist, arrow-key navigation and tabpanels. Never put role=tab on links.'
+    - The links are authored by the page, so their href values are not rewritten by the component; validate them like any other link. Set aria-current on the active link yourself or let your router do it.
+    - Looks the same as und-tabs (indicator, height, colours) so a page can mix both.
+    - Forced colours use LinkText and a double-width Highlight indicator, so the current page is not shown by colour alone.
+
+platforms:
+  web:
+    element: und-tab-menu
+    cssClass: .und-tab-menu
+    notes: Shadow nav with a slotted list of links styled with ::slotted(a). The CSS twin is plain nav and anchors.
+  flutter:
+    mapping: UndTabMenu as a row of link-semantics buttons (Semantics link, selected for the current page), not a TabBar.
+  swiftui:
+    mapping: HStack of Link or NavigationLink with accessibilityAddTraits(.isLink) and .isSelected for the current page.
+  compose:
+    mapping: Row of clickable items with Role.Button or link semantics and selected state, not TabRow.
+  react-native:
+    mapping: Pressable links with accessibilityRole link and accessibilityState selected for the current page.

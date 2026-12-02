@@ -252,6 +252,7 @@ Each component has a YAML spec in [`specs/components`](specs/components) that de
 **Navigation and data**: [alert](specs/components/alert.yaml), [accordion](specs/components/accordion.yaml), [tabs](specs/components/tabs.yaml) (with `und-tab` and `und-tab-panel`), [breadcrumb](specs/components/breadcrumb.yaml) (with `und-breadcrumb-item`), [pagination](specs/components/pagination.yaml), [table](specs/components/table.yaml)
 
 **Chat and content**: [chat layout](specs/components/chat-layout.yaml), [chat message](specs/components/chat-message.yaml), [chat composer](specs/components/chat-composer.yaml), [citation](specs/components/citation.yaml), [markdown](specs/components/markdown.yaml) (safe subset, no HTML sinks), [collapsible](specs/components/collapsible.yaml), [carousel](specs/components/carousel.yaml), [timer](specs/components/timer.yaml). A rich text editor and voice dictation are planned.
+**Navigation (wave 2)**: [side-nav](specs/components/side-nav.yaml) (with section, heading and item), [top-nav](specs/components/top-nav.yaml) (with item and menu), [mobile-nav](specs/components/mobile-nav.yaml), [outline](specs/components/outline.yaml), [overflow-list](specs/components/overflow-list.yaml), [tree-list](specs/components/tree-list.yaml) (with `und-tree-item`), [tab-menu](specs/components/tab-menu.yaml)
 
 ## Theming
 

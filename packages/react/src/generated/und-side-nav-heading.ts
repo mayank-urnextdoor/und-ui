@@ -1,0 +1,19 @@
+'use client';
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
+import '@und-ui/core/side-nav-heading.js';
+import type { UndSideNavHeading as UndSideNavHeadingElement } from '@und-ui/core';
+
+export interface UndSideNavHeadingProps
+  extends Omit<HTMLAttributes<UndSideNavHeadingElement>, 'rail'> {
+  /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
+  rail?: UndSideNavHeadingElement['rail'];
+  ref?: Ref<UndSideNavHeadingElement>;
+}
+
+/** A group heading. */
+export function UndSideNavHeading(props: UndSideNavHeadingProps): ReactElement {
+  return createElement('und-side-nav-heading', props);
+}

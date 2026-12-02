@@ -65,3 +65,7 @@
 @import url('./components/text.css');
 @import url('./components/thumbnail.css');
 @import url('./components/collapsible.css');
+@import url('./components/outline.css');
+@import url('./components/side-nav.css');
+@import url('./components/tab-menu.css');
+@import url('./components/top-nav.css');

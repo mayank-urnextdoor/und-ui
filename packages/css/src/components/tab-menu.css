@@ -1,0 +1,131 @@
+/*
+ * .und-tab-menu: the CSS-only twin of <und-tab-menu>: tab-styled links to
+ * other pages. Not ARIA tabs; mark the current page with aria-current.
+ *
+ *   <nav class="und-tab-menu" aria-label="Account">
+ *     <a class="und-tab-menu__link" href="/profile" aria-current="page">Profile</a>
+ *     <a class="und-tab-menu__link" href="/billing">Billing</a>
+ *   </nav>
+ *
+ * Modifier: .und-tab-menu--vertical. It reads the same --und-* custom
+ * properties as the component.
+ */
+@layer und.components {
+  .und-tab-menu {
+    display: flex;
+    gap: var(--und-tab-menu-gap, 0.25rem);
+    border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
+    overflow-x: auto;
+  }
+
+  .und-tab-menu--vertical {
+    flex-direction: column;
+    border-block-end: 0;
+    border-inline-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
+    overflow: visible;
+  }
+
+  .und-tab-menu__link {
+    --_indicator: transparent;
+
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    gap: 0.5em;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--und-tab-menu-height, 2.5rem);
+    min-inline-size: var(--und-target-min, 24px);
+    margin-block-end: calc(-1 * var(--und-border-width, 1px));
+    padding-block: 0;
+    padding-inline: var(--und-tab-menu-padding-inline, 1rem);
+    border-block-end: var(--und-tab-menu-indicator-width, 2px) solid var(--_indicator);
+    color: var(--und-fg-muted, #5b616e);
+    font-weight: var(--und-tab-menu-font-weight, 600);
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color var(--und-duration-fast, 120ms) ease,
+      border-color var(--und-duration-fast, 120ms) ease;
+  }
+
+  .und-tab-menu--vertical .und-tab-menu__link {
+    justify-content: flex-start;
+    margin-block-end: 0;
+    margin-inline-end: calc(-1 * var(--und-border-width, 1px));
+    border-block-end-width: 0;
+    border-inline-end: var(--und-tab-menu-indicator-width, 2px) solid var(--_indicator);
+  }
+
+  .und-tab-menu__link:hover {
+    color: var(--und-fg-default, #1b1d22);
+  }
+
+  .und-tab-menu__link[aria-current]:not([aria-current='false']) {
+    --_indicator: var(--und-tab-menu-indicator-color, var(--und-accent-solid, #504bf2));
+
+    color: var(--und-fg-default, #1b1d22);
+  }
+
+  .und-tab-menu__link:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+  }
+
+  .und-tab-menu__link[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: var(--und-disabled-opacity, 0.55);
+  }
+
+  @media (pointer: coarse) {
+    .und-tab-menu__link {
+      min-block-size: max(var(--und-tab-menu-height, 2.5rem), var(--und-target-min-coarse, 44px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .und-tab-menu__link {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-tab-menu__link {
+      --_indicator: Canvas;
+
+      color: LinkText;
+    }
+
+    .und-tab-menu__link[aria-current]:not([aria-current='false']) {
+      --_indicator: Highlight;
+
+      border-block-end-width: calc(var(--und-tab-menu-indicator-width, 2px) * 2);
+    }
+
+    .und-tab-menu--vertical .und-tab-menu__link[aria-current]:not([aria-current='false']) {
+      border-block-end-width: 0;
+      border-inline-end-width: calc(var(--und-tab-menu-indicator-width, 2px) * 2);
+    }
+
+    .und-tab-menu__link:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .und-tab-menu__link[aria-disabled='true'] {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}
+
+/* <und-tab-menu> before it upgrades: a plain row of links, no layout shift. */
+@layer und.base {
+  und-tab-menu:not(:defined) {
+    display: flex;
+    gap: 0.25rem;
+    min-block-size: 2.5rem;
+    align-items: center;
+  }
+}

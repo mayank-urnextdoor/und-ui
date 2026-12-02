@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: outline
+name: Outline
+tag: und-outline
+specVersion: 0.1.0
+summary: A table of contents that lists the headings of a page and marks the section being read.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [nav, title, list, link, indicator, focusRing]
+
+props:
+  label:
+    type: string
+    default: On this page
+    attribute: label
+    description: Accessible name of the navigation landmark (localise it).
+  heading:
+    type: string
+    attribute: heading
+    description: Visible title above the list. Empty hides it.
+  target:
+    type: string
+    attribute: target
+    description: CSS selector of the container whose headings are listed. Ignored when items or targetElement is set.
+  minLevel:
+    type: number
+    default: 2
+    attribute: min-level
+    description: Shallowest heading level to list.
+  maxLevel:
+    type: number
+    default: 3
+    attribute: max-level
+    description: Deepest heading level to list.
+  current:
+    type: string
+    attribute: current
+    description: id of the current section. Updated while reading; set it to override.
+  items:
+    type: string
+    attribute: null
+    description: 'Entries to show instead of scanning headings, as an array of { id, label, level?, href? } (property only).'
+  targetElement:
+    type: string
+    attribute: null
+    description: The container to scan, as an element (property only). Wins over target.
+
+events:
+  - name: und-current-change
+    description: The current section changed while scrolling, or after the user chose an entry.
+    detail: '{ id: string }'
+
+states: [enabled, hovered, focused, selected]
+
+tokens:
+  link.foreground: fg.muted
+  link.foreground.current: fg.default
+  indicator.color: accent.solid
+  indicator.track: border.subtle
+  focusRing.width: focus-ring.width
+  focusRing.color: focus-ring.color
+
+a11y:
+  role: navigation landmark containing nested ordered lists of links
+  name: The label prop names the landmark; each link is named by the heading text.
+  keyboard:
+    - key: Tab
+      action: Moves through the links in reading order.
+    - key: Enter
+      action: Follows the link; scrolls to the heading and moves focus to it.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  notes:
+    - The current section is exposed with aria-current="location" on its link, not with a colour alone (a bold weight and a marker line change too).
+    - Headings without an id receive a slug id, because the links need a target. Ids are unique within the document.
+    - Choosing an entry scrolls instantly when the user prefers reduced motion, and smoothly otherwise; the heading receives focus so keyboard and screen reader users land on it.
+    - The current section is tracked with an IntersectionObserver on a band at the top of the viewport; a MutationObserver rescans the target when its content changes.
+    - Entry hrefs go through the safe-URL allowlist.
+    - Use und-outline for in-page sections. Use und-side-nav for site navigation and und-breadcrumb for location in a hierarchy.
+
+platforms:
+  web:
+    element: und-outline
+    cssClass: .und-outline
+    notes: The CSS twin styles a static table of contents (nested lists of links); tracking the current section needs the element or your own script.
+  flutter:
+    mapping: UndOutline as a column of links with Semantics(selected) for the current entry, driven by a ScrollController.
+  swiftui:
+    mapping: List of Buttons with accessibilityAddTraits(.isSelected) for the current entry, using ScrollViewReader to scroll.
+  compose:
+    mapping: LazyColumn of clickable rows with selected semantics, scrolling through LazyListState.
+  react-native:
+    mapping: Pressable rows with accessibilityState selected that scroll a ScrollView ref.
