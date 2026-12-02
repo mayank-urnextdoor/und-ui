@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: hover-card
+name: Hover card
+tag: und-hover-card
+specVersion: 0.1.0
+summary: A rich preview shown when the pointer rests on a trigger or keyboard focus reaches it; a supplement, never the only home of information.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: n/a
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
+anatomy: [trigger, card]
+
+props:
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the card is visible.
+  htmlFor:
+    type: string
+    attribute: for
+    description: Id of the trigger (default the previous sibling element).
+    platforms: [web]
+  placement:
+    type: enum
+    values:
+      [
+        top,
+        top-start,
+        top-end,
+        bottom,
+        bottom-start,
+        bottom-end,
+        left,
+        left-start,
+        left-end,
+        right,
+        right-start,
+        right-end,
+      ]
+    default: bottom
+    attribute: placement
+    description: Preferred side; flips when there is not enough room.
+  offset:
+    type: number
+    default: 8
+    attribute: offset
+    description: Gap between the trigger and the card, in pixels.
+    platforms: [web]
+  openDelay:
+    type: number
+    default: 700
+    attribute: open-delay
+    description: Hover or focus delay before showing, in ms.
+    platforms: [web]
+  closeDelay:
+    type: number
+    default: 300
+    attribute: close-delay
+    description: Delay before hiding after the pointer or focus leaves, in ms.
+    platforms: [web]
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Stops the card from showing.
+  label:
+    type: string
+    attribute: label
+    description: Accessible name of the card.
+
+events:
+  - name: und-open-change
+    description: The card was shown or hidden.
+    detail: '{ open: boolean; reason: string }'
+
+slots:
+  default: The card content, which may hold links and buttons.
+
+states: [open]
+
+tokens:
+  card.background: bg.raised
+  card.radius: shape.popover
+  card.shadow: shadow.2
+  motion.enter: motion.menu-enter
+  motion.exit: motion.menu-exit
+
+a11y:
+  role: group (named by label); the trigger's aria-details points at it
+  name: The label attribute.
+  keyboard:
+    - key: Tab (to the trigger)
+      action: Open the card after the delay.
+    - key: Tab (from the trigger)
+      action: Move into the card, which follows the trigger in the tab order.
+    - key: Escape
+      action: Close; focus stays on the trigger, or returns to it from inside the card.
+  notes:
+    - 'WCAG 1.4.13: dismissible with Escape, hoverable (the pointer can move onto it), persistent until the pointer or focus leaves.'
+    - 'Touch decision: the card is not offered on touch screens (no hover; a tap must keep doing what the trigger does). Never put essential content in it.'
+    - Only one hover card is visible at a time.
+
+platforms:
+  web:
+    element: und-hover-card
+    notes: A manual popover in the top layer, positioned by the shared positioner.
+  flutter:
+    mapping: Tooltip with rich content, or an OverlayPortal on hover.
+  swiftui:
+    mapping: .popover on hover (macOS and iPadOS pointer).
+  compose:
+    mapping: RichTooltip.
+  react-native:
+    mapping: 'n/a: no hover on touch.'

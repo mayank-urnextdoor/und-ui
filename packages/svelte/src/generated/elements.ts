@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased name resolves to
 // the augmented module, so tsc drops the import from the emitted .d.ts.
 import type { HTMLAttributes as SvelteHTMLAttributes } from 'svelte/elements';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndContextMenu as UndContextMenuElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndHoverCard as UndHoverCardElement, UndIconButton as UndIconButtonElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMoreMenu as UndMoreMenuElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module 'svelte/elements' {
   export interface SvelteHTMLElements {
@@ -68,6 +68,46 @@ declare module 'svelte/elements' {
       size?: UndBadgeElement['size'];
       /** Shows a status dot before the text (decorative; the text carries the meaning). */
       dot?: UndBadgeElement['dot'];
+    };
+    'und-bottom-sheet': Omit<SvelteHTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap-points' | 'snap' | 'handleLabel' | 'handle-label' | 'placement' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+      /** Heights the sheet snaps to, as fractions of the viewport height (`0.4,0.9`), lowest first. Without snap points the sheet has one height (`--und-drawer-size`) and can only be dismissed by swiping. */
+      snapPoints?: UndBottomSheetElement['snapPoints'];
+      /** Index into `snap-points` of the current height. */
+      snap?: UndBottomSheetElement['snap'];
+      /** Accessible name of the resize handle (shown only with several snap points). */
+      handleLabel?: UndBottomSheetElement['handleLabel'];
+      /** The edge the drawer is attached to. `start` and `end` follow the text direction. */
+      placement?: UndBottomSheetElement['placement'];
+      /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
+      open?: UndBottomSheetElement['open'];
+      /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
+      modal?: UndBottomSheetElement['modal'];
+      /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+      variant?: UndBottomSheetElement['variant'];
+      /** Preferred width. */
+      size?: UndBottomSheetElement['size'];
+      /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
+      closedBy?: UndBottomSheetElement['closedBy'];
+      /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
+      label?: UndBottomSheetElement['label'];
+      /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+      initialFocus?: UndBottomSheetElement['initialFocus'];
+      /** Accessible name of the close button. */
+      closeLabel?: UndBottomSheetElement['closeLabel'];
+      /** Hides the close button. Make sure another way to close remains. */
+      noCloseButton?: UndBottomSheetElement['noCloseButton'];
+      /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
+      returnValue?: UndBottomSheetElement['returnValue'];
+      'snap-points'?: UndBottomSheetElement['snapPoints'];
+      'handle-label'?: UndBottomSheetElement['handleLabel'];
+      closedby?: UndBottomSheetElement['closedBy'];
+      'initial-focus'?: UndBottomSheetElement['initialFocus'];
+      'close-label'?: UndBottomSheetElement['closeLabel'];
+      'no-close-button'?: boolean;
+      'onund-snap-change'?: (event: CustomEvent<{ index: number; fraction: number }>) => void;
+      'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+      'onund-after-open'?: (event: CustomEvent<undefined>) => void;
+      'onund-after-close'?: (event: CustomEvent<undefined>) => void;
     };
     'und-breadcrumb': Omit<SvelteHTMLAttributes<UndBreadcrumbElement>, 'label'> & {
       /** Accessible name of the navigation landmark (localise it). */
@@ -213,6 +253,73 @@ declare module 'svelte/elements' {
       'onund-search'?: (event: CustomEvent<unknown>) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
+    'und-command-palette': Omit<SvelteHTMLAttributes<UndCommandPaletteElement>, 'commands' | 'filter' | 'hints' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'search-label' | 'emptyLabel' | 'empty-label' | 'hotkey' | 'hotkeyCombo' | 'hotkey-combo' | 'label' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+      /** The commands, instead of `<option>` children. */
+      commands?: UndCommandPaletteElement['commands'];
+      /** Decides which commands match the typed text. Defaults to defaultPaletteFilter. */
+      filter?: UndCommandPaletteElement['filter'];
+      /** Texts of the footer hints. */
+      hints?: UndCommandPaletteElement['hints'];
+      /** Builds the spoken result count ("3 results"), announced as the search text changes. */
+      resultCountLabel?: UndCommandPaletteElement['resultCountLabel'];
+      /** Placeholder of the search field. */
+      placeholder?: UndCommandPaletteElement['placeholder'];
+      /** Accessible name of the search field. */
+      searchLabel?: UndCommandPaletteElement['searchLabel'];
+      /** Text shown (and announced) when nothing matches. */
+      emptyLabel?: UndCommandPaletteElement['emptyLabel'];
+      /** Opens and closes the palette with a keyboard shortcut anywhere on the page. Off unless set. */
+      hotkey?: UndCommandPaletteElement['hotkey'];
+      /** The shortcut used when `hotkey` is set. `mod` is Ctrl or Cmd. */
+      hotkeyCombo?: UndCommandPaletteElement['hotkeyCombo'];
+      /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
+      label?: UndCommandPaletteElement['label'];
+      /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
+      open?: UndCommandPaletteElement['open'];
+      /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
+      modal?: UndCommandPaletteElement['modal'];
+      /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+      variant?: UndCommandPaletteElement['variant'];
+      /** Preferred width. */
+      size?: UndCommandPaletteElement['size'];
+      /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
+      closedBy?: UndCommandPaletteElement['closedBy'];
+      /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+      initialFocus?: UndCommandPaletteElement['initialFocus'];
+      /** Accessible name of the close button. */
+      closeLabel?: UndCommandPaletteElement['closeLabel'];
+      /** Hides the close button. Make sure another way to close remains. */
+      noCloseButton?: UndCommandPaletteElement['noCloseButton'];
+      /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
+      returnValue?: UndCommandPaletteElement['returnValue'];
+      'search-label'?: UndCommandPaletteElement['searchLabel'];
+      'empty-label'?: UndCommandPaletteElement['emptyLabel'];
+      'hotkey-combo'?: UndCommandPaletteElement['hotkeyCombo'];
+      closedby?: UndCommandPaletteElement['closedBy'];
+      'initial-focus'?: UndCommandPaletteElement['initialFocus'];
+      'close-label'?: UndCommandPaletteElement['closeLabel'];
+      'no-close-button'?: boolean;
+      'onund-select'?: (event: CustomEvent<{ value: string; label: string }>) => void;
+      'onund-query-change'?: (event: CustomEvent<{ query: string }>) => void;
+      'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+      'onund-after-open'?: (event: CustomEvent<undefined>) => void;
+      'onund-after-close'?: (event: CustomEvent<undefined>) => void;
+    };
+    'und-context-menu': Omit<SvelteHTMLAttributes<UndContextMenuElement>, 'htmlFor' | 'for' | 'disabled' | 'label' | 'open' | 'placement'> & {
+      /** Id of the element that opens the menu, in the same tree. Defaults to the parent element. */
+      htmlFor?: UndContextMenuElement['htmlFor'];
+      /** Leaves the browser's own context menu alone. */
+      disabled?: UndContextMenuElement['disabled'];
+      /** Accessible name of the menu. Defaults to the trigger's name. */
+      label?: UndContextMenuElement['label'];
+      /** Whether the menu is open. */
+      open?: UndContextMenuElement['open'];
+      /** Preferred position relative to the trigger; flips when there is no room. Submenus always open beside their item. */
+      placement?: UndContextMenuElement['placement'];
+      for?: UndContextMenuElement['htmlFor'];
+      'onund-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
+      'onund-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
+    };
     'und-dialog': Omit<SvelteHTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
       /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
       open?: UndDialogElement['open'];
@@ -291,6 +398,28 @@ declare module 'svelte/elements' {
       /** Shows an "(optional)" marker after the label. */
       optional?: UndFormFieldElement['optional'];
     };
+    'und-hover-card': Omit<SvelteHTMLAttributes<UndHoverCardElement>, 'open' | 'htmlFor' | 'for' | 'placement' | 'offset' | 'openDelay' | 'open-delay' | 'closeDelay' | 'close-delay' | 'disabled' | 'label'> & {
+      /** Whether the card is visible. Set it to show or hide the card from code. */
+      open?: UndHoverCardElement['open'];
+      /** Id of the trigger element, in the same tree. Defaults to the previous sibling element. */
+      htmlFor?: UndHoverCardElement['htmlFor'];
+      /** Preferred side; flips when there is not enough room. */
+      placement?: UndHoverCardElement['placement'];
+      /** Gap between the trigger and the card, in pixels. */
+      offset?: UndHoverCardElement['offset'];
+      /** Hover delay before showing, in ms. Keyboard focus shows it after the same delay. */
+      openDelay?: UndHoverCardElement['openDelay'];
+      /** Delay before hiding after the pointer or focus leaves, in ms. */
+      closeDelay?: UndHoverCardElement['closeDelay'];
+      /** Stops the card from showing. */
+      disabled?: UndHoverCardElement['disabled'];
+      /** Accessible name of the card (for example "Asha Rao, profile preview"). */
+      label?: UndHoverCardElement['label'];
+      for?: UndHoverCardElement['htmlFor'];
+      'open-delay'?: UndHoverCardElement['openDelay'];
+      'close-delay'?: UndHoverCardElement['closeDelay'];
+      'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+    };
     'und-icon-button': Omit<SvelteHTMLAttributes<UndIconButtonElement>, 'variant' | 'tone' | 'size' | 'type' | 'disabled' | 'disabledFocusable' | 'disabled-focusable' | 'loading' | 'loadingLabel' | 'loading-label' | 'label' | 'name' | 'value' | 'fullWidth' | 'full-width' | 'toggle' | 'pressed' | 'href' | 'target' | 'rel' | 'download' | 'command' | 'commandFor' | 'commandfor'> & {
       /** Visual style. */
       variant?: UndIconButtonElement['variant'];
@@ -337,6 +466,58 @@ declare module 'svelte/elements' {
       'full-width'?: boolean;
       commandfor?: UndIconButtonElement['commandFor'];
       'onund-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
+    };
+    'und-lightbox': Omit<SvelteHTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'zoomLabel' | 'zoom-label' | 'errorLabel' | 'error-label' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'no-close-button' | 'open' | 'modal' | 'variant' | 'closedBy' | 'closedby' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'returnValue'> & {
+      /** The images, instead of `<img>` children. */
+      images?: UndLightboxElement['images'];
+      /** Index of the shown image. */
+      index?: UndLightboxElement['index'];
+      /** Adds the zoom button and click-to-zoom. */
+      zoomable?: UndLightboxElement['zoomable'];
+      /** Whether the image is shown at 200%. */
+      zoomed?: UndLightboxElement['zoomed'];
+      /** Accessible name of the Previous button. */
+      previousLabel?: UndLightboxElement['previousLabel'];
+      /** Accessible name of the Next button. */
+      nextLabel?: UndLightboxElement['nextLabel'];
+      /** Accessible name of the zoom button. */
+      zoomLabel?: UndLightboxElement['zoomLabel'];
+      /** Text shown when an image cannot be loaded. */
+      errorLabel?: UndLightboxElement['errorLabel'];
+      /** Builds the position text ("2 of 5"), shown and announced on every change. */
+      counterLabel?: UndLightboxElement['counterLabel'];
+      /** Preferred width. */
+      size?: UndLightboxElement['size'];
+      /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
+      label?: UndLightboxElement['label'];
+      /** Hides the close button. Make sure another way to close remains. */
+      noCloseButton?: UndLightboxElement['noCloseButton'];
+      /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
+      open?: UndLightboxElement['open'];
+      /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
+      modal?: UndLightboxElement['modal'];
+      /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+      variant?: UndLightboxElement['variant'];
+      /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
+      closedBy?: UndLightboxElement['closedBy'];
+      /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+      initialFocus?: UndLightboxElement['initialFocus'];
+      /** Accessible name of the close button. */
+      closeLabel?: UndLightboxElement['closeLabel'];
+      /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
+      returnValue?: UndLightboxElement['returnValue'];
+      'previous-label'?: UndLightboxElement['previousLabel'];
+      'next-label'?: UndLightboxElement['nextLabel'];
+      'zoom-label'?: UndLightboxElement['zoomLabel'];
+      'error-label'?: UndLightboxElement['errorLabel'];
+      'no-close-button'?: boolean;
+      closedby?: UndLightboxElement['closedBy'];
+      'initial-focus'?: UndLightboxElement['initialFocus'];
+      'close-label'?: UndLightboxElement['closeLabel'];
+      'onund-index-change'?: (event: CustomEvent<{ index: number }>) => void;
+      'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+      'onund-after-open'?: (event: CustomEvent<undefined>) => void;
+      'onund-after-close'?: (event: CustomEvent<undefined>) => void;
     };
     'und-link': Omit<SvelteHTMLAttributes<UndLinkElement>, 'href' | 'target' | 'rel' | 'download' | 'variant' | 'underline' | 'newTabLabel' | 'new-tab-label'> & {
       /** Destination URL. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
@@ -385,6 +566,19 @@ declare module 'svelte/elements' {
       'keep-open'?: boolean;
     };
     'und-menu-separator': Omit<SvelteHTMLAttributes<UndMenuSeparatorElement>, never> & {
+    };
+    'und-more-menu': Omit<SvelteHTMLAttributes<UndMoreMenuElement>, 'triggerLabel' | 'trigger-label' | 'placement' | 'open' | 'label'> & {
+      /** Accessible name of the icon button. */
+      triggerLabel?: UndMoreMenuElement['triggerLabel'];
+      /** Preferred position relative to the trigger; flips when there is no room. Submenus always open beside their item. */
+      placement?: UndMoreMenuElement['placement'];
+      /** Whether the menu is open. */
+      open?: UndMoreMenuElement['open'];
+      /** Accessible name of the menu. Defaults to the trigger's name. */
+      label?: UndMoreMenuElement['label'];
+      'trigger-label'?: UndMoreMenuElement['triggerLabel'];
+      'onund-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
+      'onund-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
     };
     'und-pagination': Omit<SvelteHTMLAttributes<UndPaginationElement>, 'page' | 'total' | 'siblings' | 'boundaries' | 'hrefTemplate' | 'href-template' | 'label' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'pageLabel' | 'page-label'> & {
       /** The current page (1-based). */
@@ -784,4 +978,4 @@ declare module 'svelte/elements' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-command-palette', 'und-context-menu', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-hover-card', 'und-icon-button', 'und-lightbox', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-more-menu', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;

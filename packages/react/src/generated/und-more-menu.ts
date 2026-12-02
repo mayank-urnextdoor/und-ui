@@ -1,0 +1,35 @@
+'use client';
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
+import '@und-ui/core/more-menu.js';
+import type { UndMoreMenu as UndMoreMenuElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
+
+export interface UndMoreMenuProps
+  extends Omit<HTMLAttributes<UndMoreMenuElement>, 'triggerLabel' | 'placement' | 'open' | 'label' | 'onUndOpenChange' | 'onUndSelect'> {
+  /** Accessible name of the icon button. */
+  triggerLabel?: UndMoreMenuElement['triggerLabel'];
+  /** Preferred position relative to the trigger; flips when there is no room. Submenus always open beside their item. */
+  placement?: UndMoreMenuElement['placement'];
+  /** Whether the menu is open. */
+  open?: UndMoreMenuElement['open'];
+  /** Accessible name of the menu. Defaults to the trigger's name. */
+  label?: UndMoreMenuElement['label'];
+  /** The menu opened or closed. */
+  onUndOpenChange?: (event: UndEvent<CustomEvent<{ open: boolean }>, UndMoreMenuElement>) => void;
+  /** An item was chosen (dispatched on the item, bubbles). Cancelable. */
+  onUndSelect?: (event: UndEvent<CustomEvent<{ value: string; checked: boolean }>, UndMoreMenuElement>) => void;
+  ref?: Ref<UndMoreMenuElement>;
+}
+
+/** An icon button that opens a menu of extra actions. */
+export function UndMoreMenu(props: UndMoreMenuProps): ReactElement {
+  const { onUndOpenChange, onUndSelect, ...rest } = props;
+  return createElement('und-more-menu', {
+    ...rest,
+    'onund-open-change': onUndOpenChange,
+    'onund-select': onUndSelect,
+  });
+}

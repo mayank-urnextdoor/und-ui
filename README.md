@@ -242,6 +242,8 @@ Each component has a YAML spec in [`specs/components`](specs/components) that de
 
 **Overlays**: [dialog](specs/components/dialog.yaml), [drawer](specs/components/drawer.yaml), [popover](specs/components/popover.yaml), [tooltip](specs/components/tooltip.yaml), [menu](specs/components/menu.yaml) (with `und-menu-group` and `und-menu-separator`), [menu item](specs/components/menu-item.yaml), [toast](specs/components/toast.yaml), [toaster](specs/components/toaster.yaml)
 
+**Menus and overlays (wave 2)**: [more menu](specs/components/more-menu.yaml), [context menu](specs/components/context-menu.yaml), [hover card](specs/components/hover-card.yaml), [command palette](specs/components/command-palette.yaml), [bottom sheet](specs/components/bottom-sheet.yaml), [lightbox](specs/components/lightbox.yaml), plus the `undConfirm()` and `undAlert()` helpers (`@und-ui/core/alert-dialog.js`, an alert-variant `und-dialog` behind a promise)
+
 **Navigation and data**: [alert](specs/components/alert.yaml), [accordion](specs/components/accordion.yaml), [tabs](specs/components/tabs.yaml) (with `und-tab` and `und-tab-panel`), [breadcrumb](specs/components/breadcrumb.yaml) (with `und-breadcrumb-item`), [pagination](specs/components/pagination.yaml), [table](specs/components/table.yaml)
 
 ## Theming

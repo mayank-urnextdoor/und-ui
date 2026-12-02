@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: lightbox
+name: Lightbox
+tag: und-lightbox
+specVersion: 0.1.0
+summary: A full-screen modal image viewer with next and previous, captions, focus return and optional zoom.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+anatomy:
+  [backdrop, panel, bar, counter, previous, next, zoom, viewport, image, caption, closeButton]
+
+props:
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the dialog is open. Setting it does not fire und-open-change.
+  modal:
+    type: boolean
+    default: true
+    attribute: modal
+    description: Modal dialogs make the page inert and lock scrolling. modal="false" gives a non-modal dialog.
+  variant:
+    type: enum
+    values: [default, alert]
+    default: default
+    attribute: variant
+    description: alert renders role=alertdialog.
+  size:
+    type: enum
+    values: [sm, md, lg, full]
+    default: md
+    attribute: size
+    description: Preferred width.
+  closedBy:
+    type: enum
+    values: [any, closerequest, none]
+    attribute: closedby
+    description: Which user actions close the dialog (default any).
+  label:
+    type: string
+    attribute: label
+    description: The title; it names the dialog.
+  initialFocus:
+    type: string
+    attribute: initial-focus
+    description: Selector of the element to focus on open.
+    platforms: [web]
+  closeLabel:
+    type: string
+    default: Close
+    attribute: close-label
+    description: Accessible name of the close button.
+  noCloseButton:
+    type: boolean
+    default: false
+    attribute: no-close-button
+    description: Hides the close button.
+  index:
+    type: number
+    default: 0
+    attribute: index
+    description: Index of the shown image.
+  zoomable:
+    type: boolean
+    default: false
+    attribute: zoomable
+    description: Adds the zoom button and click-to-zoom.
+  zoomed:
+    type: boolean
+    default: false
+    attribute: zoomed
+    description: Whether the image is shown at 200%.
+  previousLabel:
+    type: string
+    default: Previous image
+    attribute: previous-label
+    description: Accessible name of the Previous button.
+  nextLabel:
+    type: string
+    default: Next image
+    attribute: next-label
+    description: Accessible name of the Next button.
+  zoomLabel:
+    type: string
+    default: Zoom
+    attribute: zoom-label
+    description: Accessible name of the zoom button.
+  errorLabel:
+    type: string
+    default: This image could not be loaded.
+    attribute: error-label
+    description: Text shown when an image cannot be loaded.
+
+events:
+  - name: und-index-change
+    description: The shown image changed.
+    detail: '{ index: number }'
+  - name: und-open-change
+    description: The user asked to open or close the lightbox.
+    cancelable: true
+    detail: '{ open: boolean; reason: string }'
+  - name: und-after-open
+    description: Opened, entry animation finished.
+  - name: und-after-close
+    description: Closed, exit animation finished.
+
+slots:
+  default: img elements (alt, optional data-caption) that declare the images.
+
+states: [open]
+
+tokens:
+  stage.background: lightbox.bg
+  stage.foreground: lightbox.fg
+
+a11y:
+  role: dialog (modal)
+  name: The label attribute (a visually hidden heading).
+  keyboard:
+    - key: Right Arrow / Left Arrow
+      action: Next / previous image (mirrored in RTL); they scroll the image while it is zoomed.
+    - key: Home / End
+      action: First / last image.
+    - key: Escape
+      action: Close and return focus to the opener.
+  notes:
+    - The position ("2 of 5") is announced on every change; the image keeps its alt text and caption.
+    - Image URLs go through the image scheme allowlist; an unsafe or broken image shows a message.
+    - Previous and Next use aria-disabled at the ends so focus is never lost.
+
+platforms:
+  web:
+    element: und-lightbox
+    notes: Extends und-dialog (full size).
+  flutter:
+    mapping: Dialog.fullscreen with a PageView and InteractiveViewer.
+  swiftui:
+    mapping: fullScreenCover with a TabView page style.
+  compose:
+    mapping: Dialog with a HorizontalPager and a zoomable image.
+  react-native:
+    mapping: Modal with a paging FlatList of images.

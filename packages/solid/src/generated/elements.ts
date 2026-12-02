@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased JSX resolves to
 // the augmenting namespace, so tsc drops the import from the emitted .d.ts.
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndContextMenu as UndContextMenuElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndHoverCard as UndHoverCardElement, UndIconButton as UndIconButtonElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMoreMenu as UndMoreMenuElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module '@solidjs/web/jsx-runtime' {
   namespace JSX {
@@ -87,6 +87,54 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Shows a status dot before the text (decorative; the text carries the meaning). */
         dot?: boolean;
         'prop:dot'?: UndBadgeElement['dot'];
+      };
+      'und-bottom-sheet': SolidJSX.HTMLAttributes<UndBottomSheetElement> & {
+        /** Heights the sheet snaps to, as fractions of the viewport height (`0.4,0.9`), lowest first. Without snap points the sheet has one height (`--und-drawer-size`) and can only be dismissed by swiping. */
+        'snap-points'?: UndBottomSheetElement['snapPoints'];
+        'prop:snapPoints'?: UndBottomSheetElement['snapPoints'];
+        /** Index into `snap-points` of the current height. */
+        snap?: UndBottomSheetElement['snap'];
+        'prop:snap'?: UndBottomSheetElement['snap'];
+        /** Accessible name of the resize handle (shown only with several snap points). */
+        'handle-label'?: UndBottomSheetElement['handleLabel'];
+        'prop:handleLabel'?: UndBottomSheetElement['handleLabel'];
+        /** The edge the drawer is attached to. `start` and `end` follow the text direction. */
+        placement?: UndBottomSheetElement['placement'];
+        'prop:placement'?: UndBottomSheetElement['placement'];
+        /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
+        open?: boolean;
+        'prop:open'?: UndBottomSheetElement['open'];
+        /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
+        modal?: boolean;
+        'prop:modal'?: UndBottomSheetElement['modal'];
+        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+        variant?: UndBottomSheetElement['variant'];
+        'prop:variant'?: UndBottomSheetElement['variant'];
+        /** Preferred width. */
+        size?: UndBottomSheetElement['size'];
+        'prop:size'?: UndBottomSheetElement['size'];
+        /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
+        closedby?: UndBottomSheetElement['closedBy'];
+        'prop:closedBy'?: UndBottomSheetElement['closedBy'];
+        /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
+        label?: UndBottomSheetElement['label'];
+        'prop:label'?: UndBottomSheetElement['label'];
+        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+        'initial-focus'?: UndBottomSheetElement['initialFocus'];
+        'prop:initialFocus'?: UndBottomSheetElement['initialFocus'];
+        /** Accessible name of the close button. */
+        'close-label'?: UndBottomSheetElement['closeLabel'];
+        'prop:closeLabel'?: UndBottomSheetElement['closeLabel'];
+        /** Hides the close button. Make sure another way to close remains. */
+        'no-close-button'?: boolean;
+        'prop:noCloseButton'?: UndBottomSheetElement['noCloseButton'];
+        /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
+        returnValue?: UndBottomSheetElement['returnValue'];
+        'prop:returnValue'?: UndBottomSheetElement['returnValue'];
+        'onUnd-snap-change'?: (event: CustomEvent<{ index: number; fraction: number }>) => void;
+        'onUnd-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+        'onUnd-after-open'?: (event: CustomEvent<undefined>) => void;
+        'onUnd-after-close'?: (event: CustomEvent<undefined>) => void;
       };
       'und-breadcrumb': SolidJSX.HTMLAttributes<UndBreadcrumbElement> & {
         /** Accessible name of the navigation landmark (localise it). */
@@ -281,6 +329,89 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-search'?: (event: CustomEvent<unknown>) => void;
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
       };
+      'und-command-palette': SolidJSX.HTMLAttributes<UndCommandPaletteElement> & {
+        /** The commands, instead of `<option>` children. */
+        commands?: UndCommandPaletteElement['commands'];
+        'prop:commands'?: UndCommandPaletteElement['commands'];
+        /** Decides which commands match the typed text. Defaults to defaultPaletteFilter. */
+        filter?: UndCommandPaletteElement['filter'];
+        'prop:filter'?: UndCommandPaletteElement['filter'];
+        /** Texts of the footer hints. */
+        hints?: UndCommandPaletteElement['hints'];
+        'prop:hints'?: UndCommandPaletteElement['hints'];
+        /** Builds the spoken result count ("3 results"), announced as the search text changes. */
+        resultCountLabel?: UndCommandPaletteElement['resultCountLabel'];
+        'prop:resultCountLabel'?: UndCommandPaletteElement['resultCountLabel'];
+        /** Placeholder of the search field. */
+        placeholder?: UndCommandPaletteElement['placeholder'];
+        'prop:placeholder'?: UndCommandPaletteElement['placeholder'];
+        /** Accessible name of the search field. */
+        'search-label'?: UndCommandPaletteElement['searchLabel'];
+        'prop:searchLabel'?: UndCommandPaletteElement['searchLabel'];
+        /** Text shown (and announced) when nothing matches. */
+        'empty-label'?: UndCommandPaletteElement['emptyLabel'];
+        'prop:emptyLabel'?: UndCommandPaletteElement['emptyLabel'];
+        /** Opens and closes the palette with a keyboard shortcut anywhere on the page. Off unless set. */
+        hotkey?: boolean;
+        'prop:hotkey'?: UndCommandPaletteElement['hotkey'];
+        /** The shortcut used when `hotkey` is set. `mod` is Ctrl or Cmd. */
+        'hotkey-combo'?: UndCommandPaletteElement['hotkeyCombo'];
+        'prop:hotkeyCombo'?: UndCommandPaletteElement['hotkeyCombo'];
+        /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
+        label?: UndCommandPaletteElement['label'];
+        'prop:label'?: UndCommandPaletteElement['label'];
+        /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
+        open?: boolean;
+        'prop:open'?: UndCommandPaletteElement['open'];
+        /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
+        modal?: boolean;
+        'prop:modal'?: UndCommandPaletteElement['modal'];
+        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+        variant?: UndCommandPaletteElement['variant'];
+        'prop:variant'?: UndCommandPaletteElement['variant'];
+        /** Preferred width. */
+        size?: UndCommandPaletteElement['size'];
+        'prop:size'?: UndCommandPaletteElement['size'];
+        /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
+        closedby?: UndCommandPaletteElement['closedBy'];
+        'prop:closedBy'?: UndCommandPaletteElement['closedBy'];
+        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+        'initial-focus'?: UndCommandPaletteElement['initialFocus'];
+        'prop:initialFocus'?: UndCommandPaletteElement['initialFocus'];
+        /** Accessible name of the close button. */
+        'close-label'?: UndCommandPaletteElement['closeLabel'];
+        'prop:closeLabel'?: UndCommandPaletteElement['closeLabel'];
+        /** Hides the close button. Make sure another way to close remains. */
+        'no-close-button'?: boolean;
+        'prop:noCloseButton'?: UndCommandPaletteElement['noCloseButton'];
+        /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
+        returnValue?: UndCommandPaletteElement['returnValue'];
+        'prop:returnValue'?: UndCommandPaletteElement['returnValue'];
+        'onUnd-select'?: (event: CustomEvent<{ value: string; label: string }>) => void;
+        'onUnd-query-change'?: (event: CustomEvent<{ query: string }>) => void;
+        'onUnd-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+        'onUnd-after-open'?: (event: CustomEvent<undefined>) => void;
+        'onUnd-after-close'?: (event: CustomEvent<undefined>) => void;
+      };
+      'und-context-menu': SolidJSX.HTMLAttributes<UndContextMenuElement> & {
+        /** Id of the element that opens the menu, in the same tree. Defaults to the parent element. */
+        for?: UndContextMenuElement['htmlFor'];
+        'prop:htmlFor'?: UndContextMenuElement['htmlFor'];
+        /** Leaves the browser's own context menu alone. */
+        disabled?: boolean;
+        'prop:disabled'?: UndContextMenuElement['disabled'];
+        /** Accessible name of the menu. Defaults to the trigger's name. */
+        label?: UndContextMenuElement['label'];
+        'prop:label'?: UndContextMenuElement['label'];
+        /** Whether the menu is open. */
+        open?: boolean;
+        'prop:open'?: UndContextMenuElement['open'];
+        /** Preferred position relative to the trigger; flips when there is no room. Submenus always open beside their item. */
+        placement?: UndContextMenuElement['placement'];
+        'prop:placement'?: UndContextMenuElement['placement'];
+        'onUnd-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
+        'onUnd-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
+      };
       'und-dialog': SolidJSX.HTMLAttributes<UndDialogElement> & {
         /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
         open?: boolean;
@@ -379,6 +510,33 @@ declare module '@solidjs/web/jsx-runtime' {
         optional?: boolean;
         'prop:optional'?: UndFormFieldElement['optional'];
       };
+      'und-hover-card': SolidJSX.HTMLAttributes<UndHoverCardElement> & {
+        /** Whether the card is visible. Set it to show or hide the card from code. */
+        open?: boolean;
+        'prop:open'?: UndHoverCardElement['open'];
+        /** Id of the trigger element, in the same tree. Defaults to the previous sibling element. */
+        for?: UndHoverCardElement['htmlFor'];
+        'prop:htmlFor'?: UndHoverCardElement['htmlFor'];
+        /** Preferred side; flips when there is not enough room. */
+        placement?: UndHoverCardElement['placement'];
+        'prop:placement'?: UndHoverCardElement['placement'];
+        /** Gap between the trigger and the card, in pixels. */
+        offset?: UndHoverCardElement['offset'];
+        'prop:offset'?: UndHoverCardElement['offset'];
+        /** Hover delay before showing, in ms. Keyboard focus shows it after the same delay. */
+        'open-delay'?: UndHoverCardElement['openDelay'];
+        'prop:openDelay'?: UndHoverCardElement['openDelay'];
+        /** Delay before hiding after the pointer or focus leaves, in ms. */
+        'close-delay'?: UndHoverCardElement['closeDelay'];
+        'prop:closeDelay'?: UndHoverCardElement['closeDelay'];
+        /** Stops the card from showing. */
+        disabled?: boolean;
+        'prop:disabled'?: UndHoverCardElement['disabled'];
+        /** Accessible name of the card (for example "Asha Rao, profile preview"). */
+        label?: UndHoverCardElement['label'];
+        'prop:label'?: UndHoverCardElement['label'];
+        'onUnd-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+      };
       'und-icon-button': SolidJSX.HTMLAttributes<UndIconButtonElement> & {
         /** Visual style. */
         variant?: UndIconButtonElement['variant'];
@@ -442,6 +600,69 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:commandFor'?: UndIconButtonElement['commandFor'];
         'onUnd-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
       };
+      'und-lightbox': SolidJSX.HTMLAttributes<UndLightboxElement> & {
+        /** The images, instead of `<img>` children. */
+        images?: UndLightboxElement['images'];
+        'prop:images'?: UndLightboxElement['images'];
+        /** Index of the shown image. */
+        index?: UndLightboxElement['index'];
+        'prop:index'?: UndLightboxElement['index'];
+        /** Adds the zoom button and click-to-zoom. */
+        zoomable?: boolean;
+        'prop:zoomable'?: UndLightboxElement['zoomable'];
+        /** Whether the image is shown at 200%. */
+        zoomed?: boolean;
+        'prop:zoomed'?: UndLightboxElement['zoomed'];
+        /** Accessible name of the Previous button. */
+        'previous-label'?: UndLightboxElement['previousLabel'];
+        'prop:previousLabel'?: UndLightboxElement['previousLabel'];
+        /** Accessible name of the Next button. */
+        'next-label'?: UndLightboxElement['nextLabel'];
+        'prop:nextLabel'?: UndLightboxElement['nextLabel'];
+        /** Accessible name of the zoom button. */
+        'zoom-label'?: UndLightboxElement['zoomLabel'];
+        'prop:zoomLabel'?: UndLightboxElement['zoomLabel'];
+        /** Text shown when an image cannot be loaded. */
+        'error-label'?: UndLightboxElement['errorLabel'];
+        'prop:errorLabel'?: UndLightboxElement['errorLabel'];
+        /** Builds the position text ("2 of 5"), shown and announced on every change. */
+        counterLabel?: UndLightboxElement['counterLabel'];
+        'prop:counterLabel'?: UndLightboxElement['counterLabel'];
+        /** Preferred width. */
+        size?: UndLightboxElement['size'];
+        'prop:size'?: UndLightboxElement['size'];
+        /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
+        label?: UndLightboxElement['label'];
+        'prop:label'?: UndLightboxElement['label'];
+        /** Hides the close button. Make sure another way to close remains. */
+        'no-close-button'?: boolean;
+        'prop:noCloseButton'?: UndLightboxElement['noCloseButton'];
+        /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
+        open?: boolean;
+        'prop:open'?: UndLightboxElement['open'];
+        /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
+        modal?: boolean;
+        'prop:modal'?: UndLightboxElement['modal'];
+        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+        variant?: UndLightboxElement['variant'];
+        'prop:variant'?: UndLightboxElement['variant'];
+        /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
+        closedby?: UndLightboxElement['closedBy'];
+        'prop:closedBy'?: UndLightboxElement['closedBy'];
+        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+        'initial-focus'?: UndLightboxElement['initialFocus'];
+        'prop:initialFocus'?: UndLightboxElement['initialFocus'];
+        /** Accessible name of the close button. */
+        'close-label'?: UndLightboxElement['closeLabel'];
+        'prop:closeLabel'?: UndLightboxElement['closeLabel'];
+        /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
+        returnValue?: UndLightboxElement['returnValue'];
+        'prop:returnValue'?: UndLightboxElement['returnValue'];
+        'onUnd-index-change'?: (event: CustomEvent<{ index: number }>) => void;
+        'onUnd-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+        'onUnd-after-open'?: (event: CustomEvent<undefined>) => void;
+        'onUnd-after-close'?: (event: CustomEvent<undefined>) => void;
+      };
       'und-link': SolidJSX.HTMLAttributes<UndLinkElement> & {
         /** Destination URL. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
         href?: UndLinkElement['href'];
@@ -504,6 +725,22 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:keepOpen'?: UndMenuItemElement['keepOpen'];
       };
       'und-menu-separator': SolidJSX.HTMLAttributes<UndMenuSeparatorElement> & {
+      };
+      'und-more-menu': SolidJSX.HTMLAttributes<UndMoreMenuElement> & {
+        /** Accessible name of the icon button. */
+        'trigger-label'?: UndMoreMenuElement['triggerLabel'];
+        'prop:triggerLabel'?: UndMoreMenuElement['triggerLabel'];
+        /** Preferred position relative to the trigger; flips when there is no room. Submenus always open beside their item. */
+        placement?: UndMoreMenuElement['placement'];
+        'prop:placement'?: UndMoreMenuElement['placement'];
+        /** Whether the menu is open. */
+        open?: boolean;
+        'prop:open'?: UndMoreMenuElement['open'];
+        /** Accessible name of the menu. Defaults to the trigger's name. */
+        label?: UndMoreMenuElement['label'];
+        'prop:label'?: UndMoreMenuElement['label'];
+        'onUnd-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
+        'onUnd-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
       };
       'und-pagination': SolidJSX.HTMLAttributes<UndPaginationElement> & {
         /** The current page (1-based). */
@@ -1024,4 +1261,4 @@ declare module '@solidjs/web/jsx-runtime' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-command-palette', 'und-context-menu', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-hover-card', 'und-icon-button', 'und-lightbox', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-more-menu', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;

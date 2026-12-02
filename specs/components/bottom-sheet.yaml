@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: bottom-sheet
+name: Bottom sheet
+tag: und-bottom-sheet
+specVersion: 0.1.0
+summary: A dialog that rises from the bottom edge, modal or non-modal, with drag snap points and swipe to dismiss.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+anatomy: [backdrop, panel, handle, header, title, description, body, footer, closeButton]
+
+props:
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the dialog is open. Setting it does not fire und-open-change.
+  modal:
+    type: boolean
+    default: true
+    attribute: modal
+    description: Modal dialogs make the page inert and lock scrolling. modal="false" gives a non-modal dialog.
+  variant:
+    type: enum
+    values: [default, alert]
+    default: default
+    attribute: variant
+    description: alert renders role=alertdialog.
+  size:
+    type: enum
+    values: [sm, md, lg, full]
+    default: md
+    attribute: size
+    description: Preferred width.
+  closedBy:
+    type: enum
+    values: [any, closerequest, none]
+    attribute: closedby
+    description: Which user actions close the dialog (default any).
+  label:
+    type: string
+    attribute: label
+    description: The title; it names the dialog.
+  initialFocus:
+    type: string
+    attribute: initial-focus
+    description: Selector of the element to focus on open.
+    platforms: [web]
+  closeLabel:
+    type: string
+    default: Close
+    attribute: close-label
+    description: Accessible name of the close button.
+  noCloseButton:
+    type: boolean
+    default: false
+    attribute: no-close-button
+    description: Hides the close button.
+  placement:
+    type: enum
+    values: [start, end, top, bottom]
+    default: bottom
+    attribute: placement
+    description: Fixed to bottom by the bottom sheet.
+  snapPoints:
+    type: string
+    attribute: snap-points
+    description: Heights the sheet snaps to, as fractions of the viewport height, lowest first ("0.4, 0.9"). Also a number array property.
+  snap:
+    type: number
+    default: 0
+    attribute: snap
+    description: Index into snap-points of the current height.
+  handleLabel:
+    type: string
+    default: Sheet height
+    attribute: handle-label
+    description: Accessible name of the resize handle (shown with several snap points).
+
+events:
+  - name: und-snap-change
+    description: The sheet settled on another snap point.
+    detail: '{ index: number; fraction: number }'
+  - name: und-open-change
+    description: The user asked to open or close the sheet (reason swipe for a swipe down).
+    cancelable: true
+    detail: '{ open: boolean; reason: string }'
+  - name: und-after-open
+    description: Opened, entry animation finished.
+  - name: und-after-close
+    description: Closed, exit animation finished.
+
+slots:
+  default: Body.
+  label: Rich title.
+  description: Short description, announced with the title.
+  footer: Actions.
+
+states: [open]
+
+tokens:
+  panel.background: bg.raised
+  panel.radius: shape.dialog
+  panel.shadow: shadow.4
+  backdrop.color: bg.overlay
+  motion.enter: spring.gentle
+  motion.exit: motion.sheet-exit
+  motion.settle: motion.sheet-settle
+
+a11y:
+  role: dialog (modal by default; modal="false" leaves the page usable)
+  name: The title (label attribute or label slot).
+  keyboard:
+    - key: Up Arrow / Down Arrow (handle, with several snap points)
+      action: Next / previous snap point. Home and End jump to the first and last.
+    - key: Escape
+      action: Close (unless closedby="none").
+  notes:
+    - 'Swiping is a shortcut only: the close button, Escape and the focusable handle do the same by keyboard.'
+    - Only the handle and the header start a drag, so content scrolling is never turned into a swipe.
+    - Reduced motion removes the settle animation.
+
+platforms:
+  web:
+    element: und-bottom-sheet
+    notes: Extends und-drawer (placement bottom); the drag resizes the panel through a custom property.
+  flutter:
+    mapping: showModalBottomSheet / DraggableScrollableSheet.
+  swiftui:
+    mapping: .sheet with presentationDetents.
+  compose:
+    mapping: ModalBottomSheet / BottomSheetScaffold with SheetState.
+  react-native:
+    mapping: Modal with a slide animation or a bottom-sheet library.

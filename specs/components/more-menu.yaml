@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: more-menu
+name: More menu
+tag: und-more-menu
+specVersion: 0.1.0
+summary: An icon button ("More actions") that opens a menu; an und-menu with a built-in trigger.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
+anatomy: [trigger, menu, item, checkboxItem, radioItem, group, separator, submenu]
+
+props:
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the menu is open.
+  placement:
+    type: enum
+    values:
+      [
+        top,
+        top-start,
+        top-end,
+        bottom,
+        bottom-start,
+        bottom-end,
+        left,
+        left-start,
+        left-end,
+        right,
+        right-start,
+        right-end,
+      ]
+    default: bottom-end
+    attribute: placement
+    description: Preferred position relative to the button; flips when there is no room.
+  label:
+    type: string
+    attribute: label
+    description: Accessible name of the menu (default the name of the button).
+  triggerLabel:
+    type: string
+    default: More actions
+    attribute: trigger-label
+    description: Accessible name of the icon button. Say what the actions are for ("More actions for Asha Rao").
+
+events:
+  - name: und-open-change
+    description: The menu opened or closed.
+    detail: '{ open: boolean }'
+  - name: und-select
+    description: An item was chosen (dispatched on the item, bubbles). Cancelable to keep the menu open.
+    cancelable: true
+    detail: '{ value: string; checked: boolean }'
+
+slots:
+  default: und-menu-item, und-menu-group and und-menu-separator elements.
+
+states: [open]
+
+tokens:
+  menu.background: bg.raised
+  menu.radius: shape.popover
+  menu.shadow: shadow.2
+
+a11y:
+  role: menu, opened by a button with aria-haspopup=menu and aria-expanded
+  name: The button has its own name (trigger-label); the menu is named by the button.
+  keyboard:
+    - key: Enter / Space / Down Arrow (button)
+      action: Open and focus the first item.
+    - key: Up Arrow (button)
+      action: Open and focus the last item.
+    - key: Arrow keys, Home, End, typeahead, Right and Left Arrow for submenus
+      action: As und-menu.
+    - key: Escape
+      action: Close and focus the button.
+  notes:
+    - The button is 36 px, 44 px on coarse pointers.
+
+platforms:
+  web:
+    element: und-more-menu
+    notes: Extends und-menu; the button is in the shadow root, so the menu surface and its anchor share a tree and use CSS anchor positioning.
+  flutter:
+    mapping: MenuAnchor with an IconButton (more_vert) as the anchor.
+  swiftui:
+    mapping: Menu with a Label of an ellipsis image.
+  compose:
+    mapping: DropdownMenu opened from an IconButton (MoreVert).
+  react-native:
+    mapping: Platform action sheet or a Modal list.

@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: context-menu
+name: Context menu
+tag: und-context-menu
+specVersion: 0.1.0
+summary: A menu opened at the pointer by right-click or long-press, or from the keyboard with Shift+F10 or the Menu key.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
+anatomy: [target, menu, item, checkboxItem, radioItem, group, separator, submenu]
+
+props:
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the menu is open.
+  placement:
+    type: enum
+    values:
+      [
+        top,
+        top-start,
+        top-end,
+        bottom,
+        bottom-start,
+        bottom-end,
+        left,
+        left-start,
+        left-end,
+        right,
+        right-start,
+        right-end,
+      ]
+    default: bottom-start
+    attribute: placement
+    description: Position relative to the pointer point; flips when there is no room.
+  label:
+    type: string
+    default: Context menu
+    attribute: label
+    description: Accessible name of the menu.
+  htmlFor:
+    type: string
+    attribute: for
+    description: Id of the element that opens the menu (default the parent element).
+    platforms: [web]
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Leaves the browser's own context menu alone.
+
+events:
+  - name: und-open-change
+    description: The menu opened or closed.
+    detail: '{ open: boolean }'
+  - name: und-select
+    description: An item was chosen (dispatched on the item, bubbles). Cancelable to keep the menu open.
+    cancelable: true
+    detail: '{ value: string; checked: boolean }'
+
+slots:
+  default: und-menu-item, und-menu-group and und-menu-separator elements.
+
+states: [open]
+
+tokens:
+  menu.background: bg.raised
+  menu.radius: shape.popover
+  menu.shadow: shadow.2
+
+a11y:
+  role: menu
+  name: The label attribute.
+  keyboard:
+    - key: Shift+F10 / Menu key (on the target)
+      action: Open at the focused element and focus the first item.
+    - key: Arrow keys, Home, End, typeahead, Right and Left Arrow for submenus
+      action: As und-menu.
+    - key: Escape
+      action: Close and return focus to the element that had it.
+  notes:
+    - 'A context menu is a shortcut: every command must also be reachable another way.'
+    - iOS Safari sends no contextmenu event; give those users a visible control such as und-more-menu.
+    - Positioned at a virtual anchor (a zero-size element in the shadow root moved to the pointer).
+
+platforms:
+  web:
+    element: und-context-menu
+    notes: Extends und-menu; listens for contextmenu and the menu keys on the target.
+  flutter:
+    mapping: ContextMenuRegion / MenuAnchor opened at the secondary tap position.
+  swiftui:
+    mapping: .contextMenu(menuItems:) modifier.
+  compose:
+    mapping: DropdownMenu with a long-click or right-click pointer input.
+  react-native:
+    mapping: Platform context menu (long press).
