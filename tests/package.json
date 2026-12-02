@@ -26,7 +26,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node csp/run.mjs"
+    "test": "node csp/run.mjs && node autoload/run.mjs"
   },
   "dependencies": {
     "axe-core": "^4.14.1",

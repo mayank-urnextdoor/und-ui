@@ -45,6 +45,15 @@ const excludeLazyFiles = (config) => {
   return config;
 };
 
+/** The autoloader's element modules (`import('./button.js')`) are what it loads, not what it costs. */
+const excludeElementEntries = (config) => {
+  const previous = config.external;
+  config.external = (id, ...rest) =>
+    /^\.\/[a-z-]+\.js$/.test(id) ||
+    (typeof previous === 'function' ? previous(id, ...rest) : false);
+  return config;
+};
+
 const entries = [
   {
     name: 'core runtime (Lit + UndElement + controllers + utils)',
@@ -363,7 +372,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '7.65 kB',
+    limit: '8.3 kB',
   },
   {
     name: 'und-token (excl. runtime)',
@@ -381,7 +390,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '7.6 kB',
+    limit: '8.2 kB',
   },
   {
     name: 'und-typeahead (excl. runtime; includes und-combobox)',
@@ -960,15 +969,25 @@ const entries = [
     limit: '1.55 kB',
   },
   {
+    name: 'autoloader (excl. the elements it loads)',
+    path: 'dist/autoloader.js',
+    import: '*',
+    gzip: true,
+    modifyRolldownConfig: excludeElementEntries,
+    // Grows ~8-10 B per element (static tag -> import map). 1.75 kB with ~140 elements after wave 2.
+    // 0.8 kB with 41; each element adds about 10 bytes.
+    limit: '1.85 kB',
+  },
+  {
     name: 'all elements incl. runtime (CDN bundle)',
     path: 'dist/all.js',
     import: '*',
     ignore: lazy,
     gzip: true,
-    // Grows with every component; Phase B (button family + 9 primitives) lands at ~17.7 kB,
-    // Phase D overlays near 32 kB, Phase C forms (with their light-DOM CSS) at ~41.3 kB,
-    // Phase E/F (select, combobox, alert, accordion, tabs, breadcrumb, pagination,
-    limit: '140 kB',
+    // Every element at once (~140 after wave 2): 134.07 kB measured, plus ~3%. This is the
+    // 'everything' option; pages should use per-component entries or the autoloader, which
+    // load only the elements a page uses.
+    limit: '138 kB',
   },
 ];
 

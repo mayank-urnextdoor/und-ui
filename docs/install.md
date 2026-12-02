@@ -55,6 +55,9 @@ import '@und-ui/tokens/css'; // --und-* custom properties (with a CSS-aware bund
 import '@und-ui/css'; // :not(:defined) styles and the CSS-only layer
 ```
 
+To load less, see [Load only what you use](performance.md): one CSS file per component
+(`@und-ui/css/button.css`) and one tokens file per theme.
+
 With Tailwind CSS v4: `@import '@und-ui/tailwind';` in your CSS.
 
 ## From a GitHub Release
@@ -111,34 +114,42 @@ request (`.github/workflows/pack-check.yml`).
 
 ## From a CDN
 
-`<script type="module">` from jsDelivr, **once the packages are on npm**:
+`<script type="module">` from jsDelivr. The autoloader (about 1 kB) loads only the elements the
+page uses, as they appear:
 
 ```html
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@und-ui/tokens@0.1.0/dist/css/tokens.css"
-/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/css@0.1.0/dist/und.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/tokens@0.2.0/dist/css/base.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/css@0.2.0/dist/undefined.css" />
 <script
   type="module"
-  src="https://cdn.jsdelivr.net/npm/@und-ui/core@0.1.0/dist/all.js/+esm"
+  src="https://cdn.jsdelivr.net/npm/@und-ui/core@0.2.0/dist/cdn/autoloader.js"
 ></script>
 
 <und-button variant="solid" tone="primary">Save</und-button>
 ```
 
-Or register only what you use:
+Or every element in one file (about 50 kB):
 
 ```html
-<script type="module">
-  import 'https://cdn.jsdelivr.net/npm/@und-ui/core@0.1.0/dist/button.js/+esm';
-</script>
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/@und-ui/core@0.2.0/dist/cdn/all.js"
+></script>
 ```
 
 - Always pin an exact version in CDN URLs.
-- The `/+esm` suffix asks jsDelivr to rewrite the bare imports (`lit`, `@floating-ui/dom`) to CDN
-  URLs. Those files are generated, so don't use Subresource Integrity (SRI) hashes on `/+esm`
-  URLs. The plain CSS files are served unchanged, so SRI works for them.
+- `dist/cdn/` is a self-contained build (Lit bundled, minified) with no bare imports, so it works
+  from jsDelivr, unpkg or your own static files without `/+esm` or an import map, and the
+  elements share one copy of the runtime. It is served unchanged, so SRI works for the files you
+  link directly.
+- Use `/+esm` (`https://cdn.jsdelivr.net/npm/@und-ui/core@0.1.0/dist/all.js/+esm`) only for a
+  single file such as `all.js`: jsDelivr bundles each `/+esm` file on its own, so two element
+  files loaded that way each carry their own runtime. `/+esm` files are generated, so don't use
+  SRI hashes on them.
+- v0.1.0 has no `dist/cdn/`; use `https://cdn.jsdelivr.net/npm/@und-ui/core@0.1.0/dist/all.js/+esm`
+  there.
+- Per stack (bundlers, each framework, CSS per component, tokens per theme):
+  [Load only what you use](performance.md).
 
 ### Why the CDN goes through npm (decision)
 

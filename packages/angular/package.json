@@ -30,6 +30,10 @@
       "types": "./dist/forms.d.ts",
       "default": "./dist/forms.js"
     },
+    "./*": {
+      "types": "./dist/generated/und-*.d.ts",
+      "default": "./dist/generated/und-*.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

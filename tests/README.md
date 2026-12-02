@@ -14,6 +14,10 @@ Shared test utilities (private workspace package).
   error.
 - `@und-ui/test-utils/static-server`: `startStaticServer()`, a small Node static server that sends
   fixed headers (Vitest browser mode cannot set a CSP on its pages).
+- `autoload/run.mjs`: the autoloader suite. It serves the CDN build (`packages/core/dist/cdn`) under
+  the same strict CSP and checks in Chromium, Firefox and WebKit that a page with only `<und-button>`
+  requests only the button module, and that elements added later (document or a shadow root passed to
+  `discover()`) load too.
 - `csp/run.mjs` (`pnpm test` here): the strict CSP + Trusted Types suite. It bundles
   `@und-ui/core/all.js`, serves `csp/page` with
   `default-src 'self'; script-src 'self'; style-src 'self'; require-trusted-types-for 'script'; trusted-types lit-html`,

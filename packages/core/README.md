@@ -35,6 +35,10 @@ import '@und-ui/core/all.js';
 <und-button variant="solid" tone="primary">Save</und-button>
 ```
 
+Without a bundler (CDN, PHP, Django, Rails), load `dist/cdn/autoloader.js` and it imports only the
+elements on the page. See
+[Load only what you use](https://github.com/mayank-urnextdoor/und-ui/blob/main/docs/performance.md).
+
 The root entry (`@und-ui/core`) has no side effects. It exports the component classes, types and the
 runtime, so you can call `UndButton.define()` yourself.
 
@@ -45,6 +49,8 @@ runtime, so you can call `UndButton.define()` yourself.
 | `@und-ui/core`                          | Classes, types and runtime (no registration)       |
 | `@und-ui/core/all.js`                   | Registers every element                            |
 | `@und-ui/core/<element>.js`             | Registers one element, for example `button.js`     |
+| `@und-ui/core/autoloader.js`            | Loads the elements a page uses, when they appear   |
+| `@und-ui/core/cdn/*`                    | Self-contained build for `<script>` tags and CDNs  |
 | `@und-ui/core/controllers/*`, `utils/*` | Shared Lit controllers and helpers                 |
 | `@und-ui/core/custom-elements.json`     | The Custom Elements Manifest (public API contract) |
 

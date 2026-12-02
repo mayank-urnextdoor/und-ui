@@ -1,0 +1,223 @@
+/**
+ * "Load only what you use": bundles one-component consumers of every framework
+ * package with esbuild and checks that they contain that element and no other,
+ * within a byte budget; checks the generated autoloader map and the per-file
+ * CSS entries. Reads the built packages (turbo builds them first).
+ *
+ * Everything is derived from custom-elements.json, so new components are
+ * covered without editing this file.
+ */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import { build } from 'esbuild';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { getComponents, readManifest } from '../codegen/manifest.mjs';
+
+const tools = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const packages = join(tools, '../packages');
+const components = getComponents(readManifest(join(packages, 'core/custom-elements.json')));
+const allTags = components.map((c) => c.tagName);
+
+/** Framework peers stay external: we measure UND UI, not React. */
+const external = ['react', 'react/*', 'react-dom', 'vue', '@angular/*', 'rxjs', 'rxjs/*', 'tslib'];
+
+interface Output {
+  text: string;
+  gzip: number;
+}
+
+/**
+ * Bundles many consumers in one esbuild pass (one parse of the packages):
+ * each entry is a separate, self-contained bundle (no code splitting).
+ */
+async function bundleAll(consumers: Record<string, string>): Promise<Map<string, Output>> {
+  const result = await build({
+    entryPoints: Object.keys(consumers).map((name) => ({ in: `consumer:${name}`, out: name })),
+    plugins: [
+      {
+        name: 'consumers',
+        setup(b) {
+          b.onResolve({ filter: /^consumer:/ }, (args) => ({
+            path: args.path.slice('consumer:'.length),
+            namespace: 'consumer',
+          }));
+          b.onLoad({ filter: /.*/, namespace: 'consumer' }, (args) => ({
+            contents: consumers[args.path],
+            resolveDir: tools,
+            loader: 'js',
+          }));
+        },
+      },
+    ],
+    outdir: join(tools, '.bundles'),
+    bundle: true,
+    minify: true,
+    format: 'esm',
+    platform: 'browser',
+    write: false,
+    external,
+    logLevel: 'silent',
+  });
+  const outputs = new Map<string, Output>();
+  for (const file of result.outputFiles) {
+    const name = basename(file.path, '.js');
+    outputs.set(name, { text: file.text, gzip: gzipSync(file.text).length });
+  }
+  return outputs;
+}
+
+/** Tag names that appear as string literals (`static tagName = 'und-x'`). */
+const tagsIn = (text: string): string[] =>
+  allTags.filter((tag) => new RegExp(`["'\`]${tag}["'\`]`).test(text));
+
+type Case = (c: (typeof components)[number]) => string;
+const short = (tag: string): string => tag.replace(/^und-/, '');
+
+/** One consumer per way of using one component. */
+const consumers: Record<string, Case> = {
+  'core entry': (c) => `import '${c.entry}';`,
+  'react (index)': (c) =>
+    `import { ${c.className} } from '@und-ui/react'; export { ${c.className} };`,
+  'react (subpath)': (c) =>
+    `import { ${c.className} } from '@und-ui/react/${short(c.tagName)}'; export { ${c.className} };`,
+  'vue (index)': (c) => `import { ${c.className} } from '@und-ui/vue'; export { ${c.className} };`,
+  'vue (subpath)': (c) =>
+    `import { ${c.className} } from '@und-ui/vue/${short(c.tagName)}'; export { ${c.className} };`,
+  'angular (index)': (c) =>
+    `import { ${c.className} } from '@und-ui/angular'; export { ${c.className} };`,
+  'angular (subpath)': (c) =>
+    `import { ${c.className} } from '@und-ui/angular/${short(c.tagName)}'; export { ${c.className} };`,
+  // Svelte and Solid ship types only; the element comes from its core entry.
+  svelte: (c) => `import '@und-ui/svelte'; import '${c.entry}';`,
+  solid: (c) => `import '@und-ui/solid'; import '${c.entry}';`,
+};
+
+describe('one-component imports tree-shake', () => {
+  it('finds the components in the manifest', () => {
+    expect(allTags).toContain('und-button');
+    expect(allTags.length).toBeGreaterThan(10);
+  });
+
+  // Budget for one button through any framework wrapper (minified + gzip,
+  // framework excluded): the core entry (runtime + button, ~11.2 kB) plus a
+  // small wrapper. A wrapper index that pulled every element would be ~60 kB.
+  const BUTTON_BUDGET = 12_800;
+
+  /** consumer name -> component tag -> bundle, built once for all tests below. */
+  let outputs: Map<string, Output>;
+  const output = (consumer: string, tag: string): Output => {
+    const found = outputs.get(`${consumer.replace(/\W+/g, '_')}__${tag}`);
+    if (!found) throw new Error(`no bundle for ${consumer} / ${tag}`);
+    return found;
+  };
+
+  beforeAll(async () => {
+    const entries: Record<string, string> = {};
+    for (const [name, consumer] of Object.entries(consumers)) {
+      // Every component through the core entry and each wrapper index; the
+      // other ways (subpaths, svelte, solid) for und-button.
+      const all = name === 'core entry' || name.endsWith('(index)');
+      for (const c of components) {
+        if (all || c.tagName === 'und-button') {
+          entries[`${name.replace(/\W+/g, '_')}__${c.tagName}`] = consumer(c);
+        }
+      }
+    }
+    outputs = await bundleAll(entries);
+  }, 300_000);
+
+  for (const name of Object.keys(consumers)) {
+    it(`${name}: und-button alone is in the bundle, within budget`, () => {
+      const { text, gzip } = output(name, 'und-button');
+      expect(tagsIn(text)).toEqual(['und-button']);
+      expect(gzip).toBeLessThan(BUTTON_BUDGET);
+    });
+  }
+
+  // Every component: a wrapper brings exactly the elements its core entry
+  // defines (und-menu brings its items, und-drawer brings und-dialog), and
+  // costs at most a little more than that entry.
+  for (const framework of ['react', 'vue', 'angular'] as const) {
+    it(`${framework}: every wrapper brings only its own element(s)`, () => {
+      const failures: string[] = [];
+      for (const c of components) {
+        const core = output('core entry', c.tagName);
+        const wrapped = output(`${framework} (index)`, c.tagName);
+        const expected = tagsIn(core.text);
+        const actual = tagsIn(wrapped.text);
+        if (!expected.includes(c.tagName)) {
+          failures.push(`${c.tagName}: the core entry does not define it`);
+        }
+        if (actual.join() !== expected.join()) {
+          failures.push(`${c.tagName}: expected ${expected.join(', ')}; got ${actual.join(', ')}`);
+        }
+        if (wrapped.gzip > core.gzip + 1_500) {
+          failures.push(`${c.tagName}: the wrapper adds ${wrapped.gzip - core.gzip} B gzip`);
+        }
+      }
+      expect(failures).toEqual([]);
+    });
+  }
+});
+
+describe('autoloader', () => {
+  const dist = join(packages, 'core/dist');
+  const source = readFileSync(join(dist, 'autoloader.js'), 'utf8');
+
+  it('maps every element to a static import of an existing entry module', () => {
+    const map = new Map(
+      [...source.matchAll(/'(und-[a-z0-9-]+)': \(\) => import\('\.\/([a-z0-9-]+\.js)'\)/g)].map(
+        (m) => [m[1] ?? '', m[2] ?? ''],
+      ),
+    );
+    expect([...map.keys()].sort()).toEqual([...allTags].sort());
+    for (const [, file] of map) {
+      expect(existsSync(join(dist, file)), file).toBe(true);
+      expect(existsSync(join(dist, 'cdn', file)), `cdn/${file}`).toBe(true);
+    }
+    // CSP: only string-literal dynamic imports, no eval or Function.
+    const imports = [...source.matchAll(/import\(([^)]*)\)/g)].map((m) => m[1]);
+    expect(imports.every((arg) => /^'\.\/[a-z0-9-]+\.js'$/.test(arg ?? ''))).toBe(true);
+    expect(source).not.toMatch(/\beval\(|new Function/);
+  });
+
+  it('the CDN build has no bare imports (works from any static host)', () => {
+    const cdn = join(dist, 'cdn');
+    const files = [
+      ...readdirSync(cdn).filter((f) => f.endsWith('.js')),
+      ...readdirSync(join(cdn, 'chunks')).map((f) => `chunks/${f}`),
+    ];
+    for (const file of files) {
+      const text = readFileSync(join(cdn, file), 'utf8');
+      // Minified esbuild output: `from"./x.js"`, `import"./x.js"`, `import("./x.js")`.
+      const specifiers = [...text.matchAll(/\b(?:from|import\(?)"([^"\n]{0,200})"/g)].map(
+        (m) => m[1] ?? '',
+      );
+      for (const specifier of specifiers) expect(specifier, file).toMatch(/^\.\.?\//);
+    }
+  }, 60_000);
+});
+
+describe('CSS per component', () => {
+  const css = join(packages, 'css');
+  const layers = '@layer und.tokens, und.base, und.components, und.utilities;';
+
+  it('every component has a standalone entry that declares the layer order first', () => {
+    const names = readdirSync(join(css, 'src/components')).filter((f) => f.endsWith('.css'));
+    expect(names.length).toBeGreaterThan(10);
+    for (const name of names) {
+      const text = readFileSync(join(css, 'dist', name), 'utf8');
+      expect(text.startsWith(layers), name).toBe(true);
+      expect(text).toContain(readFileSync(join(css, 'src/components', name), 'utf8'));
+    }
+    expect(readFileSync(join(css, 'dist/base.css'), 'utf8')).toContain(layers);
+  });
+
+  it('tokens ship a shared base plus one file per theme', () => {
+    const themes = join(packages, 'tokens/dist/css/themes');
+    expect(existsSync(join(packages, 'tokens/dist/css/base.css'))).toBe(true);
+    expect(readdirSync(themes).filter((f) => f.endsWith('.css')).length).toBeGreaterThanOrEqual(6);
+  });
+});

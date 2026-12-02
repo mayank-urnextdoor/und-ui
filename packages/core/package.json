@@ -36,6 +36,10 @@
       "types": "./dist/all.d.ts",
       "default": "./dist/all.js"
     },
+    "./autoloader.js": {
+      "types": "./dist/autoloader.d.ts",
+      "default": "./dist/autoloader.js"
+    },
     "./button.js": {
       "types": "./dist/button.d.ts",
       "default": "./dist/button.js"
@@ -525,11 +529,13 @@
     "./date-time-input.js": {
       "types": "./dist/date-time-input.d.ts",
       "default": "./dist/date-time-input.js"
-    }
+    },
+    "./cdn/*": "./dist/cdn/*"
   },
   "customElements": "custom-elements.json",
   "sideEffects": [
     "./dist/all.js",
+    "./dist/autoloader.js",
     "./dist/button.js",
     "./dist/dialog.js",
     "./dist/drawer.js",
@@ -639,7 +645,17 @@
     "./dist/citation.js",
     "./dist/collapsible.js",
     "./dist/markdown.js",
-    "./dist/timer.js"
+    "./dist/timer.js",
+    "./dist/cdn/**",
+    "./dist/multi-select.js",
+    "./dist/token.js",
+    "./dist/tokenizer.js",
+    "./dist/typeahead.js",
+    "./dist/calendar.js",
+    "./dist/date-input.js",
+    "./dist/date-range-input.js",
+    "./dist/time-input.js",
+    "./dist/date-time-input.js"
   ],
   "files": [
     "dist",
@@ -649,7 +665,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node scripts/sync-light-styles.mjs --check && tsc -p tsconfig.build.json && node scripts/minify-css.mjs && cem analyze --config custom-elements-manifest.config.mjs",
+    "build": "node scripts/sync-light-styles.mjs --check && tsc -p tsconfig.build.json && node scripts/minify-css.mjs && cem analyze --config custom-elements-manifest.config.mjs && node scripts/build-autoloader.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --project ssr && vitest run --project browser",
     "size": "size-limit",
@@ -667,6 +683,7 @@
     "@und-ui/test-utils": "workspace:*",
     "@vitest/browser-playwright": "^4.1.12",
     "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
     "playwright": "^1.65.1",
     "size-limit": "^14.3.0",
     "vitest": "^4.1.12"

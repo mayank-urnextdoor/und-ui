@@ -48,7 +48,19 @@
       "name": "@und-ui/css (all layers)",
       "path": "dist/und.css",
       "gzip": true,
-      "limit": "45 kB"
+      "limit": "43 kB"
+    },
+    {
+      "name": "@und-ui/css/base.css (layer order + base)",
+      "path": "dist/base.css",
+      "gzip": true,
+      "limit": "0.5 kB"
+    },
+    {
+      "name": "@und-ui/css/button.css (one component, standalone)",
+      "path": "dist/button.css",
+      "gzip": true,
+      "limit": "2.9 kB"
     }
   ],
   "devDependencies": {

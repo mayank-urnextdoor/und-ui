@@ -1,7 +1,12 @@
 /*
  * Opt-in classless styles, scoped to .und-prose so they never leak into an
  * application by accident. Placeholder: real typography comes with tokens.
+ *
+ * The layer order comes first, so this file can be the first one a page loads
+ * when it picks single components (`@und-ui/css/base.css` + `button.css`).
  */
+@layer und.tokens, und.base, und.components, und.utilities;
+
 @layer und.base {
   .und-prose {
     line-height: var(--und-line-height-body, 1.5);

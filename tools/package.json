@@ -12,7 +12,14 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
+    "@und-ui/angular": "workspace:*",
+    "@und-ui/core": "workspace:*",
+    "@und-ui/react": "workspace:*",
+    "@und-ui/solid": "workspace:*",
+    "@und-ui/svelte": "workspace:*",
+    "@und-ui/vue": "workspace:*",
     "ajv": "^8.20.0",
+    "esbuild": "^0.28.2",
     "vitest": "^4.1.12",
     "yaml": "^2.9.1"
   }

@@ -26,6 +26,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./*": {
+      "types": "./dist/generated/und-*.d.ts",
+      "default": "./dist/generated/und-*.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
