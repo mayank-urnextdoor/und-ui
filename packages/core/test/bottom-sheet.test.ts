@@ -18,13 +18,13 @@ import { toast, type UndToaster } from '../src/toast.js';
 
 beforeEach(() => {
   instantMotion();
-  document.documentElement.style.setProperty('--und-motion-sheet-settle', '0ms');
+  document.documentElement.style.setProperty('--und-bottom-sheet-settle', '0ms');
 });
 
 afterEach(async () => {
   cleanupFixtures();
   for (const region of document.querySelectorAll('und-toaster')) region.remove();
-  document.documentElement.style.removeProperty('--und-motion-sheet-settle');
+  document.documentElement.style.removeProperty('--und-bottom-sheet-settle');
   await resetMedia();
 });
 

@@ -8,7 +8,7 @@ import { css } from 'lit';
 export const bottomSheetStyles = css`
   @layer und.components {
     .dialog {
-      --_settle: var(--und-motion-sheet-settle, 220ms);
+      --_settle: var(--und-bottom-sheet-settle, 220ms);
     }
 
     :host([placement='bottom']) .dialog {

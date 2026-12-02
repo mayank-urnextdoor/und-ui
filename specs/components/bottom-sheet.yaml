@@ -111,7 +111,7 @@ tokens:
   backdrop.color: bg.overlay
   motion.enter: spring.gentle
   motion.exit: motion.sheet-exit
-  motion.settle: motion.sheet-settle
+  motion.settle: bottom-sheet-settle
 
 a11y:
   role: dialog (modal by default; modal="false" leaves the page usable)
