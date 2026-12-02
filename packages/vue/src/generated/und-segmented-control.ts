@@ -11,6 +11,8 @@ export const UndSegmentedControl = defineComponent({
   name: 'UndSegmentedControl',
   props: {
     ...nativeListenerProps,
+    /** Layout of the segments. Unlike a plain radio group, a segmented control is horizontal by default. The arrow keys work in both directions either way. */
+    orientation: { type: String as PropType<UndSegmentedControlElement['orientation']>, default: undefined },
     /** Visible group label (referenced by `aria-labelledby`). */
     label: { type: String as PropType<UndSegmentedControlElement['label']>, default: undefined },
     /** Help text for the group, referenced by `aria-describedby`. */
@@ -27,8 +29,6 @@ export const UndSegmentedControl = defineComponent({
     required: { type: Boolean as PropType<UndSegmentedControlElement['required']>, default: undefined },
     /** Disables every option. */
     disabled: { type: Boolean as PropType<UndSegmentedControlElement['disabled']>, default: undefined },
-    /** Layout of the options. Arrow keys work in both directions either way. */
-    orientation: { type: String as PropType<UndSegmentedControlElement['orientation']>, default: undefined },
     /** `v-model` value, bound to `value`. */
     modelValue: { type: String as PropType<UndSegmentedControlElement['value']>, default: undefined },
   },

@@ -17,6 +17,15 @@ import type { UndSegmentedControl as UndSegmentedControlElement } from '@und-ui/
 export class UndSegmentedControl {
   readonly #el: UndSegmentedControlElement = inject<ElementRef<UndSegmentedControlElement>>(ElementRef).nativeElement;
 
+  /** Layout of the segments. Unlike a plain radio group, a segmented control is horizontal by default. The arrow keys work in both directions either way. */
+  @Input()
+  set orientation(value: UndSegmentedControlElement['orientation']) {
+    this.#el.orientation = value;
+  }
+  get orientation(): UndSegmentedControlElement['orientation'] {
+    return this.#el.orientation;
+  }
+
   /** Visible group label (referenced by `aria-labelledby`). */
   @Input()
   set label(value: UndSegmentedControlElement['label']) {
@@ -87,14 +96,5 @@ export class UndSegmentedControl {
   }
   get disabled(): UndSegmentedControlElement['disabled'] {
     return this.#el.disabled;
-  }
-
-  /** Layout of the options. Arrow keys work in both directions either way. */
-  @Input()
-  set orientation(value: UndSegmentedControlElement['orientation']) {
-    this.#el.orientation = value;
-  }
-  get orientation(): UndSegmentedControlElement['orientation'] {
-    return this.#el.orientation;
   }
 }

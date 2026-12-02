@@ -8,7 +8,9 @@ import type { UndSegmentedControl as UndSegmentedControlElement } from '@und-ui/
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndSegmentedControlProps
-  extends Omit<HTMLAttributes<UndSegmentedControlElement>, 'label' | 'description' | 'error' | 'value' | 'defaultValue' | 'name' | 'required' | 'disabled' | 'orientation' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndSegmentedControlElement>, 'orientation' | 'label' | 'description' | 'error' | 'value' | 'defaultValue' | 'name' | 'required' | 'disabled' | 'onInput' | 'onChange'> {
+  /** Layout of the segments. Unlike a plain radio group, a segmented control is horizontal by default. The arrow keys work in both directions either way. */
+  orientation?: UndSegmentedControlElement['orientation'];
   /** Visible group label (referenced by `aria-labelledby`). */
   label?: UndSegmentedControlElement['label'];
   /** Help text for the group, referenced by `aria-describedby`. */
@@ -25,8 +27,6 @@ export interface UndSegmentedControlProps
   required?: UndSegmentedControlElement['required'];
   /** Disables every option. */
   disabled?: UndSegmentedControlElement['disabled'];
-  /** Layout of the options. Arrow keys work in both directions either way. */
-  orientation?: UndSegmentedControlElement['orientation'];
   /** Native `input` from the segment that became checked. */
   onInput?: (event: UndEvent<InputEvent, UndSegmentedControlElement>) => void;
   /** Native `change` from the segment that became checked. */

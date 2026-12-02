@@ -512,8 +512,8 @@ const entries = [
     // table) at ~54.9 kB. The size pass (minified CSS templates, lazy positioner
     // glue, no field base class in select/combobox) measured 54.98 kB, plus ~2%.
     // Wave 2 inputs (button groups, toolbar, stepper, number/file inputs, lists, cards) measured
-    // 67.82 kB, plus ~3%.
-    limit: '70 kB',
+    // 67.82 kB, plus ~3%. After merging main (data and layout components too): 76.33 kB, plus ~3%.
+    limit: '78.6 kB',
   },
 ];
 
