@@ -13,7 +13,19 @@ status:
   compose: planned
   react-native: planned
 apg: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
-anatomy: [nav, list, item, link, disclosureButton, panel, column, featuredCard, currentIndicator, focusRing]
+anatomy:
+  [
+    nav,
+    list,
+    item,
+    link,
+    disclosureButton,
+    panel,
+    column,
+    featuredCard,
+    currentIndicator,
+    focusRing,
+  ]
 
 props:
   label:
@@ -24,13 +36,13 @@ props:
 
 events:
   - name: und-open-change
-    description: "und-top-nav-menu: the panel opened or closed through a user action. Opening one menu closes the others."
+    description: 'und-top-nav-menu: the panel opened or closed through a user action. Opening one menu closes the others.'
     detail: '{ open: boolean }'
 
 slots:
-  default: "und-top-nav-item and und-top-nav-menu elements (und-top-nav); links or columns of links (und-top-nav-menu); the label (und-top-nav-item)."
-  label: "und-top-nav-menu: button label (overrides the label attribute)."
-  featured: "und-top-nav-menu: optional featured card beside the columns of a mega panel."
+  default: 'und-top-nav-item and und-top-nav-menu elements (und-top-nav); links or columns of links (und-top-nav-menu); the label (und-top-nav-item).'
+  label: 'und-top-nav-menu: button label (overrides the label attribute).'
+  featured: 'und-top-nav-menu: optional featured card beside the columns of a mega panel.'
 
 states: [enabled, hovered, focused, selected, expanded, open]
 
@@ -57,7 +69,7 @@ a11y:
     web: 24px (WCAG 2.5.8)
     webCoarsePointer: 44px
   notes:
-    - "Child elements: und-top-nav-item has href (safe-url, only http(s), mailto, tel and relative URLs are linked) and current (aria-current=page). und-top-nav-menu has open, label (the button text, or use the label slot) and variant (dropdown or mega)."
+    - 'Child elements: und-top-nav-item has href (safe-url, only http(s), mailto, tel and relative URLs are linked) and current (aria-current=page). und-top-nav-menu has open, label (the button text, or use the label slot) and variant (dropdown or mega).'
     - Follows APG disclosure navigation, which is for site navigation; role=menu is for application menus (use und-menu for actions).
     - Only one menu is open at a time; moving focus out of a menu or pressing outside closes it.
     - und-top-nav-item and und-top-nav-menu carry role=listitem as host attributes.
