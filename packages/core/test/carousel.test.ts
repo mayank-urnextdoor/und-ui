@@ -1,8 +1,9 @@
 import { ariaSnapshot, cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html, type TemplateResult } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { commands, server, userEvent } from 'vitest/browser';
 import '../src/carousel.js';
+import { carouselStyles } from '../src/components/carousel/carousel.styles.js';
 import type { UndCarousel } from '../src/carousel.js';
 
 afterEach(async () => {
@@ -216,8 +217,8 @@ describe('und-carousel', () => {
       await unhover(el);
       expect(rotate(el)!.getAttribute('aria-label')).toBe('Stop automatic slide show');
       expect(el.shadowRoot!.querySelector('.viewport')!.getAttribute('aria-live')).toBe('off');
-      await vi.waitFor(() => expect(el.index).toBe(1), { timeout: 3000 });
       await expectNoAxeViolations(el);
+      await vi.waitFor(() => expect(el.index).toBe(1), { timeout: 3000 });
     });
 
     it('stops with the button and starts again on request', async () => {
@@ -257,6 +258,21 @@ describe('und-carousel', () => {
       expect(el.index).toBe(0);
     });
 
+    it('ships a reduced-motion rule for the slide fade', () => {
+      expect(carouselStyles.cssText).toContain('@media (prefers-reduced-motion: reduce)');
+    });
+
+    // WebKit does not re-evaluate @media in constructable sheets after an emulated media change.
+    it.runIf(server.browser !== 'webkit')(
+      'removes the slide fade under reduced motion',
+      async () => {
+        await commands.undEmulateMedia({ reducedMotion: 'reduce' });
+        const el = await mount(auto);
+        const slide = el.slides[0]!;
+        await vi.waitFor(() => expect(getComputedStyle(slide).animationName).toBe('none'));
+      },
+    );
+
     it('does not start under reduced motion until asked', async () => {
       await commands.undEmulateMedia({ reducedMotion: 'reduce' });
       const el = await mount(auto);
@@ -264,8 +280,6 @@ describe('und-carousel', () => {
       expect(rotate(el)!.getAttribute('aria-label')).toBe('Start automatic slide show');
       await new Promise((resolve) => setTimeout(resolve, 1500));
       expect(el.index).toBe(0);
-      const slide = el.slides[0]!;
-      expect(getComputedStyle(slide).animationName).toBe('none');
     });
   });
 

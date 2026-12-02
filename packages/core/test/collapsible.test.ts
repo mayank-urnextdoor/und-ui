@@ -88,7 +88,10 @@ describe('und-collapsible', () => {
   it('Enter and Space toggle the summary (native) and show a focus ring', async () => {
     const el = await mount();
     const summary = el.querySelector('summary')!;
-    summary.focus();
+    // Reach it with the keyboard so :focus-visible matches in every engine.
+    document.body.focus();
+    await userEvent.tab();
+    expect(document.activeElement).toBe(summary);
     await userEvent.keyboard('{Enter}');
     await vi.waitFor(() => expect(el.open).toBe(true));
     await userEvent.keyboard('{ }');

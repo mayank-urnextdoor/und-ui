@@ -1,8 +1,9 @@
 import { ariaSnapshot, cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { commands } from 'vitest/browser';
+import { commands, server } from 'vitest/browser';
 import '../src/markdown.js';
+import { markdownStyles } from '../src/components/markdown/markdown.styles.js';
 import { parseInline, parseMarkdown } from '../src/components/markdown/parser.js';
 import type { UndMarkdown } from '../src/markdown.js';
 
@@ -380,15 +381,24 @@ describe('und-markdown rendering', () => {
     expect(content(el).querySelector('.und-markdown__cursor')).toBeNull();
   });
 
-  it('stops the cursor animation under reduced motion', async () => {
-    await commands.undEmulateMedia({ reducedMotion: 'reduce' });
-    const el = await mount('typing', { streaming: true });
-    await vi.waitFor(() =>
-      expect(content(el).querySelector('.und-markdown__cursor')).not.toBeNull(),
-    );
-    const cursor = content(el).querySelector('.und-markdown__cursor')!;
-    expect(getComputedStyle(cursor).animationName).toBe('none');
+  it('ships reduced-motion and forced-colors rules for the cursor', () => {
+    expect(markdownStyles.cssText).toContain('@media (prefers-reduced-motion: reduce)');
+    expect(markdownStyles.cssText).toContain('@media (forced-colors: active)');
   });
+
+  // WebKit does not re-evaluate @media in constructable sheets after an emulated media change.
+  it.runIf(server.browser !== 'webkit')(
+    'stops the cursor animation under reduced motion',
+    async () => {
+      await commands.undEmulateMedia({ reducedMotion: 'reduce' });
+      const el = await mount('typing', { streaming: true });
+      await vi.waitFor(() =>
+        expect(content(el).querySelector('.und-markdown__cursor')).not.toBeNull(),
+      );
+      const cursor = content(el).querySelector('.und-markdown__cursor')!;
+      await vi.waitFor(() => expect(getComputedStyle(cursor).animationName).toBe('none'));
+    },
+  );
 
   it('uses system colours in forced-colors mode', async () => {
     await commands.undEmulateMedia({ forcedColors: 'active' });

@@ -1,9 +1,10 @@
 import { ariaSnapshot, cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { commands, server, userEvent } from 'vitest/browser';
 import '../src/avatar.js';
 import '../src/chat-message.js';
+import { chatMessageStyles } from '../src/components/chat/chat-message.styles.js';
 import type { UndChatMessage } from '../src/chat-message.js';
 import type { UndMarkdown } from '../src/markdown.js';
 
@@ -130,13 +131,23 @@ describe('und-chat-message', () => {
     expect(part(el, '.plain')!.textContent!.length).toBe(1000);
   });
 
-  it('stops the cursor animation under reduced motion', async () => {
-    await commands.undEmulateMedia({ reducedMotion: 'reduce' });
-    const el = await mount(
-      html`<und-chat-message variant="user" streaming text="a"></und-chat-message>`,
-    );
-    expect(getComputedStyle(part(el, '.cursor')!).animationName).toBe('none');
+  it('ships a reduced-motion rule for the cursor', () => {
+    expect(chatMessageStyles.cssText).toContain('@media (prefers-reduced-motion: reduce)');
   });
+
+  // WebKit does not re-evaluate @media in constructable sheets after an emulated media change.
+  it.runIf(server.browser !== 'webkit')(
+    'stops the cursor animation under reduced motion',
+    async () => {
+      await commands.undEmulateMedia({ reducedMotion: 'reduce' });
+      const el = await mount(
+        html`<und-chat-message variant="user" streaming text="a"></und-chat-message>`,
+      );
+      await vi.waitFor(() =>
+        expect(getComputedStyle(part(el, '.cursor')!).animationName).toBe('none'),
+      );
+    },
+  );
 
   it('shows the system variant centred and muted', async () => {
     const el = await mount(
