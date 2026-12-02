@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: list-item
+name: 'List item'
+tag: und-list-item
+specVersion: 0.1.0
+summary: 'One entry of an und-list with optional leading and trailing content.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [item, marker, leading, content, trailing]
+
+props: {}
+
+slots:
+  default: 'The item content (text, or text and a nested und-list).'
+  leading: 'Content before the text; replaces the marker.'
+  trailing: 'Content after the text.'
+
+states: [enabled]
+
+tokens:
+  foreground: fg.default
+  marker.color: fg.muted
+
+a11y:
+  role: 'listitem'
+  name: 'n/a (the content is the name)'
+  keyboard: []
+  notes:
+    - 'Only valid inside an und-list.'
+    - 'A leading icon or avatar should be decorative or named on its own.'
+
+platforms:
+  web:
+    element: und-list-item
+    notes: 'Role listitem is set as an attribute on the host.'
+  flutter:
+    mapping: 'UndListItem widget.'
+  swiftui:
+    mapping: 'UndListItem view.'
+  compose:
+    mapping: 'UndListItem composable.'
+  react-native:
+    mapping: 'UndListItem view.'

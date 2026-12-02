@@ -1,0 +1,46 @@
+/*
+ * .und-icon: the CSS-only twin of <und-icon>. Size and stroke for an inline
+ * svg on the 24 grid (Lucide style).
+ *
+ *   <svg class="und-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
+ *   <svg class="und-icon und-icon--lg" role="img" aria-label="Saved" viewBox="0 0 24 24">...</svg>
+ *
+ * Decorative by default (aria-hidden); name it with role="img" and
+ * aria-label when it carries meaning. Sizes: --sm, --md, --lg, --xl; the
+ * default is 1em. --flip-rtl mirrors it in right-to-left text.
+ */
+@layer und.components {
+  .und-icon {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--und-icon-size, 1em);
+    block-size: var(--und-icon-size, 1em);
+    color: var(--und-icon-color, inherit);
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: var(--und-icon-stroke-width, 2);
+    vertical-align: -0.125em;
+  }
+
+  .und-icon--sm {
+    --und-icon-size: 1rem;
+  }
+
+  .und-icon--md {
+    --und-icon-size: 1.25rem;
+  }
+
+  .und-icon--lg {
+    --und-icon-size: 1.5rem;
+  }
+
+  .und-icon--xl {
+    --und-icon-size: 2rem;
+  }
+
+  .und-icon--flip-rtl:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}

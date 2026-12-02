@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: blockquote
+name: 'Blockquote'
+tag: und-blockquote
+specVersion: 0.1.0
+summary: 'A quotation with an optional source and attribution.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [figure, quote, caption]
+
+props:
+  cite:
+    type: string
+    attribute: cite
+    description: 'URL of the source, set on the blockquote. Checked like a link: http(s), mailto, tel and relative URLs only.'
+
+slots:
+  default: 'The quoted text.'
+  caption: 'The attribution (author, title of the work).'
+
+states: [enabled]
+
+tokens:
+  accent: border.default
+  foreground: fg.default
+  caption.foreground: fg.muted
+
+a11y:
+  role: 'figure with blockquote and figcaption'
+  name: 'The figcaption (attribution)'
+  keyboard: []
+  notes:
+    - 'The quote and its attribution are one figure, so they are read together.'
+    - 'No italics: faux italics hurt Indic scripts.'
+
+platforms:
+  web:
+    element: und-blockquote
+    cssClass: .und-blockquote
+    notes: 'figure, blockquote and figcaption live in the shadow root; both slots are projected.'
+  flutter:
+    mapping: 'UndBlockquote widget; Semantics container with an accent border.'
+  swiftui:
+    mapping: 'UndBlockquote view; accessibilityElement(children: .combine).'
+  compose:
+    mapping: 'UndBlockquote composable; Column with mergeDescendants.'
+  react-native:
+    mapping: 'UndBlockquote view with accessible set.'

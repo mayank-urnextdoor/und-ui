@@ -1,0 +1,23 @@
+/*
+ * .und-code: the CSS-only twin of <und-code>. Use it on a real code element.
+ *
+ *   Run <code class="und-code">pnpm install</code> first.
+ */
+@layer und.components {
+  .und-code {
+    padding-block: 0.0625em;
+    padding-inline: 0.35em;
+    border-radius: var(--und-code-radius, var(--und-radius-sm, 0.25rem));
+    background-color: var(--und-code-bg, var(--und-bg-muted, #f1f2f6));
+    color: var(--und-code-fg, var(--und-fg-default, #23252c));
+    font-family: var(--und-typeface-code, ui-monospace, monospace);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+
+  @media (forced-colors: active) {
+    .und-code {
+      border: 1px solid CanvasText;
+    }
+  }
+}

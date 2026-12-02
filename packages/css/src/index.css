@@ -51,3 +51,16 @@
 @import url('./components/scroll-area.css');
 @import url('./components/app-shell.css');
 @import url('./components/form-layout.css');
+@import url('./components/banner.css');
+@import url('./components/blockquote.css');
+@import url('./components/code.css');
+@import url('./components/code-block.css');
+@import url('./components/empty-state.css');
+@import url('./components/heading.css');
+@import url('./components/icon.css');
+@import url('./components/kbd.css');
+@import url('./components/list.css');
+@import url('./components/metadata-list.css');
+@import url('./components/status-dot.css');
+@import url('./components/text.css');
+@import url('./components/thumbnail.css');

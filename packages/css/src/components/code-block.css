@@ -1,0 +1,88 @@
+/*
+ * .und-code-block: the CSS-only twin of <und-code-block> (no copy button, wrap
+ * toggle or line numbers: those need script; use the element for them).
+ *
+ *   <div class="und-code-block">
+ *     <pre class="und-code-block__pre" tabindex="0" role="group" aria-label="Code"><code class="und-code-block__code">npm i @und-ui/css</code></pre>
+ *   </div>
+ *
+ * Add --wrap to wrap long lines. The pre is focusable so the keyboard can
+ * scroll it. Highlight hook: wrap tokens in spans with .und-code-block__tok--keyword
+ * (or --string, --number, --comment, --function).
+ */
+@layer und.components {
+  .und-code-block {
+    box-sizing: border-box;
+    display: block;
+    overflow: hidden;
+    border: var(--und-border-width-thin, 1px) solid
+      var(--und-code-block-border, var(--und-border-subtle, #d6d8dd));
+    border-radius: var(--und-code-block-radius, var(--und-radius-md, 0.5rem));
+    background-color: var(--und-code-block-bg, var(--und-bg-subtle, #f9f9fb));
+    color: var(--und-code-block-fg, var(--und-fg-default, #23252c));
+  }
+
+  .und-code-block__pre {
+    --_lh: var(--und-code-block-line-height, 1.6);
+
+    margin: 0;
+    padding-block: var(--und-space-3, 0.75rem);
+    padding-inline: var(--und-space-4, 1rem);
+    overflow: auto;
+    font-family: var(--und-typeface-code, ui-monospace, monospace);
+    font-size: var(--und-code-block-font-size, 0.875rem);
+    line-height: var(--_lh);
+    tab-size: 2;
+    white-space: pre;
+  }
+
+  .und-code-block__pre:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: calc(var(--und-focus-ring-width, 2px) * -1);
+  }
+
+  .und-code-block--wrap .und-code-block__pre {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .und-code-block__code {
+    display: block;
+    min-inline-size: max-content;
+    font: inherit;
+  }
+
+  .und-code-block--wrap .und-code-block__code {
+    min-inline-size: 0;
+  }
+
+  .und-code-block__tok--keyword {
+    color: var(--und-code-token-keyword, #4b4dd5);
+  }
+
+  .und-code-block__tok--string {
+    color: var(--und-code-token-string, #03793c);
+  }
+
+  .und-code-block__tok--number {
+    color: var(--und-code-token-number, #835d02);
+  }
+
+  .und-code-block__tok--comment {
+    color: var(--und-code-token-comment, #62646e);
+  }
+
+  .und-code-block__tok--function {
+    color: var(--und-code-token-function, #0065b7);
+  }
+
+  @media (forced-colors: active) {
+    .und-code-block {
+      border-color: CanvasText;
+    }
+
+    .und-code-block__pre:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

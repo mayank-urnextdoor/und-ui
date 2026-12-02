@@ -48,7 +48,7 @@
       "name": "@und-ui/css (all layers)",
       "path": "dist/und.css",
       "gzip": true,
-      "limit": "25 kB"
+      "limit": "32.5 kB"
     }
   ],
   "devDependencies": {

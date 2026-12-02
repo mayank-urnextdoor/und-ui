@@ -1,0 +1,31 @@
+/*
+ * .und-kbd: the CSS-only twin of <und-kbd>. Use it on a real kbd element.
+ *
+ *   <kbd class="und-kbd">Ctrl</kbd> + <kbd class="und-kbd">K</kbd>
+ */
+@layer und.components {
+  .und-kbd {
+    box-sizing: border-box;
+    display: inline-block;
+    min-inline-size: 1.5em;
+    padding-block: 0.0625em;
+    padding-inline: 0.4em;
+    border: var(--und-border-width-thin, 1px) solid
+      var(--und-kbd-border, var(--und-border-default, #c8c9d1));
+    border-block-end-width: 2px;
+    border-radius: var(--und-kbd-radius, var(--und-radius-sm, 0.25rem));
+    background-color: var(--und-kbd-bg, var(--und-bg-muted, #f1f2f6));
+    color: var(--und-kbd-fg, var(--und-fg-default, #23252c));
+    font-family: var(--und-typeface-code, ui-monospace, monospace);
+    font-size: 0.875em;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  @media (forced-colors: active) {
+    .und-kbd {
+      border-color: ButtonText;
+    }
+  }
+}

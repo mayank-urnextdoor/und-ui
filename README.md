@@ -246,6 +246,8 @@ Each component has a YAML spec in [`specs/components`](specs/components) that de
 
 **Layout**: [stack](specs/components/stack.yaml), [grid](specs/components/grid.yaml) (with [grid item](specs/components/grid-item.yaml)), [center](specs/components/center.yaml), [aspect ratio](specs/components/aspect-ratio.yaml), [section](specs/components/section.yaml), [scroll area](specs/components/scroll-area.yaml), [app shell](specs/components/app-shell.yaml), [form layout](specs/components/form-layout.yaml), [resize handle](specs/components/resize-handle.yaml)
 
+**Content and typography**: [heading](specs/components/heading.yaml), [text](specs/components/text.yaml), [kbd](specs/components/kbd.yaml), [code](specs/components/code.yaml), [blockquote](specs/components/blockquote.yaml), [code block](specs/components/code-block.yaml), [list](specs/components/list.yaml) (with [list item](specs/components/list-item.yaml)), [metadata list](specs/components/metadata-list.yaml) (with [metadata item](specs/components/metadata-item.yaml)), [empty state](specs/components/empty-state.yaml), [status dot](specs/components/status-dot.yaml), [timestamp](specs/components/timestamp.yaml), [thumbnail](specs/components/thumbnail.yaml), [icon](specs/components/icon.yaml), [banner](specs/components/banner.yaml), [info tip](specs/components/info-tip.yaml)
+
 ## Theming
 
 The design language is "quiet precision, warm motion, every script": neutral surfaces, one accent colour, motion from springs, and real support for Indic scripts. Colours are generated as 12-step OKLCH scales.

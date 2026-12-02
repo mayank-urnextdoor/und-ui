@@ -1,0 +1,57 @@
+/*
+ * .und-thumbnail: the CSS-only twin of <und-thumbnail>. A box with a fixed
+ * aspect ratio around an img (no fallback on load error: that needs script).
+ *
+ *   <div class="und-thumbnail und-thumbnail--16x9">
+ *     <img class="und-thumbnail__image" src="/photo.jpg" alt="Rangoli at the entrance" loading="lazy" />
+ *   </div>
+ *
+ * Ratios: --1x1 (default), --4x3, --3x2, --16x9. Or set --_ratio yourself.
+ * --contain letterboxes the image instead of cropping it.
+ */
+@layer und.components {
+  .und-thumbnail {
+    --_ratio: 1 / 1;
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--und-thumbnail-width, 100%);
+    max-inline-size: 100%;
+    aspect-ratio: var(--_ratio);
+    overflow: hidden;
+    border-radius: var(--und-thumbnail-radius, var(--und-radius-md, 0.5rem));
+    background-color: var(--und-thumbnail-bg, var(--und-bg-muted, #f1f2f6));
+    color: var(--und-fg-subtle, #62646e);
+  }
+
+  .und-thumbnail--4x3 {
+    --_ratio: 4 / 3;
+  }
+
+  .und-thumbnail--3x2 {
+    --_ratio: 3 / 2;
+  }
+
+  .und-thumbnail--16x9 {
+    --_ratio: 16 / 9;
+  }
+
+  .und-thumbnail__image {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .und-thumbnail--contain .und-thumbnail__image {
+    object-fit: contain;
+  }
+
+  @media (forced-colors: active) {
+    .und-thumbnail {
+      border: 1px solid CanvasText;
+    }
+  }
+}

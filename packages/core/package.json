@@ -256,6 +256,74 @@
       "types": "./dist/resize-handle.d.ts",
       "default": "./dist/resize-handle.js"
     },
+    "./banner.js": {
+      "types": "./dist/banner.d.ts",
+      "default": "./dist/banner.js"
+    },
+    "./blockquote.js": {
+      "types": "./dist/blockquote.d.ts",
+      "default": "./dist/blockquote.js"
+    },
+    "./code.js": {
+      "types": "./dist/code.d.ts",
+      "default": "./dist/code.js"
+    },
+    "./code-block.js": {
+      "types": "./dist/code-block.d.ts",
+      "default": "./dist/code-block.js"
+    },
+    "./empty-state.js": {
+      "types": "./dist/empty-state.d.ts",
+      "default": "./dist/empty-state.js"
+    },
+    "./heading.js": {
+      "types": "./dist/heading.d.ts",
+      "default": "./dist/heading.js"
+    },
+    "./icon.js": {
+      "types": "./dist/icon.d.ts",
+      "default": "./dist/icon.js"
+    },
+    "./info-tip.js": {
+      "types": "./dist/info-tip.d.ts",
+      "default": "./dist/info-tip.js"
+    },
+    "./kbd.js": {
+      "types": "./dist/kbd.d.ts",
+      "default": "./dist/kbd.js"
+    },
+    "./list.js": {
+      "types": "./dist/list.d.ts",
+      "default": "./dist/list.js"
+    },
+    "./list-item.js": {
+      "types": "./dist/list-item.d.ts",
+      "default": "./dist/list-item.js"
+    },
+    "./metadata-item.js": {
+      "types": "./dist/metadata-item.d.ts",
+      "default": "./dist/metadata-item.js"
+    },
+    "./metadata-list.js": {
+      "types": "./dist/metadata-list.d.ts",
+      "default": "./dist/metadata-list.js"
+    },
+    "./status-dot.js": {
+      "types": "./dist/status-dot.d.ts",
+      "default": "./dist/status-dot.js"
+    },
+    "./text.js": {
+      "types": "./dist/text.d.ts",
+      "default": "./dist/text.js"
+    },
+    "./thumbnail.js": {
+      "types": "./dist/thumbnail.d.ts",
+      "default": "./dist/thumbnail.js"
+    },
+    "./timestamp.js": {
+      "types": "./dist/timestamp.d.ts",
+      "default": "./dist/timestamp.js"
+    },
     "./base/*": {
       "types": "./dist/base/*.d.ts",
       "default": "./dist/base/*.js"
@@ -324,7 +392,24 @@
     "./dist/scroll-area.js",
     "./dist/app-shell.js",
     "./dist/form-layout.js",
-    "./dist/resize-handle.js"
+    "./dist/resize-handle.js",
+    "./dist/banner.js",
+    "./dist/blockquote.js",
+    "./dist/code.js",
+    "./dist/code-block.js",
+    "./dist/empty-state.js",
+    "./dist/heading.js",
+    "./dist/icon.js",
+    "./dist/info-tip.js",
+    "./dist/kbd.js",
+    "./dist/list.js",
+    "./dist/list-item.js",
+    "./dist/metadata-item.js",
+    "./dist/metadata-list.js",
+    "./dist/status-dot.js",
+    "./dist/text.js",
+    "./dist/thumbnail.js",
+    "./dist/timestamp.js"
   ],
   "files": [
     "dist",

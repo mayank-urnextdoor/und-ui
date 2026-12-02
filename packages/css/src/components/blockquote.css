@@ -1,0 +1,57 @@
+/*
+ * .und-blockquote: the CSS-only twin of <und-blockquote>.
+ *
+ *   <figure class="und-blockquote">
+ *     <blockquote class="und-blockquote__quote" cite="https://example.com/post">
+ *       <p>Small steps, every day.</p>
+ *     </blockquote>
+ *     <figcaption class="und-blockquote__caption">Asha Rao, <cite>Notes</cite></figcaption>
+ *   </figure>
+ */
+@layer und.components {
+  .und-blockquote {
+    margin: 0;
+    padding-inline-start: var(--und-space-4, 1rem);
+    border-inline-start: var(--und-blockquote-accent-width, 4px) solid
+      var(--und-blockquote-accent, var(--und-border-default, #c8c9d1));
+    color: var(--und-fg-default, #23252c);
+  }
+
+  .und-blockquote__quote {
+    --_lh-indic: var(--und-text-body-lg-lh-indic, 1.8);
+
+    margin: 0;
+    font-size: var(--und-text-body-lg-size, 1.125rem);
+    line-height: var(--und-text-body-lg-lh, 1.55);
+  }
+
+  .und-blockquote__quote:is(
+    :lang(hi),
+    :lang(mr),
+    :lang(ne),
+    :lang(bn),
+    :lang(gu),
+    :lang(pa),
+    :lang(ta),
+    :lang(te),
+    :lang(kn),
+    :lang(ml),
+    :lang(or),
+    :lang(as),
+    :lang(sa),
+    :lang(kok)
+  ) {
+    line-height: var(--_lh-indic);
+  }
+
+  .und-blockquote__caption {
+    margin-block-start: var(--und-space-2, 0.5rem);
+    color: var(--und-fg-muted, #62646e);
+    font-size: var(--und-text-body-sm-size, 0.875rem);
+    line-height: var(--und-text-body-sm-lh, 1.45);
+  }
+
+  .und-blockquote__caption::before {
+    content: '\2014\00a0' / '';
+  }
+}

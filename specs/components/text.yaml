@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: text
+name: 'Text'
+tag: und-text
+specVersion: 0.1.0
+summary: 'Body text with a size, weight, tone and optional line clamping.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [text]
+
+props:
+  size:
+    type: enum
+    values: [inherit, xs, sm, md, lg]
+    default: 'md'
+    attribute: size
+    description: 'Type scale step; inherit keeps the surrounding size and line height.'
+  weight:
+    type: enum
+    values: [regular, medium, semibold, bold]
+    attribute: weight
+    description: 'Font weight; unset keeps the weight of the size.'
+  tone:
+    type: enum
+    values: [default, muted, subtle, accent, success, warning, danger]
+    default: 'default'
+    attribute: tone
+    description: 'Color intent.'
+  lines:
+    type: number
+    attribute: lines
+    description: 'Clamps the text to this many lines with an ellipsis. Visual only; the full text stays in the DOM and the accessibility tree. No title tooltip is added.'
+  block:
+    type: boolean
+    default: false
+    attribute: block
+    description: 'Lays the text out as a block instead of inline.'
+
+slots:
+  default: 'The text.'
+
+states: [enabled]
+
+tokens:
+  color: fg.default
+  fontSize: text.body.*.size
+  lineHeightIndic: text.body.*.lh-indic
+
+a11y:
+  role: 'none (text)'
+  name: 'n/a (the text is the content)'
+  keyboard: []
+  notes:
+    - 'Clamping never removes text from the DOM, so assistive technology reads all of it.'
+    - 'No tooltip: it would not work on touch or for keyboard users. Show the full text somewhere reachable when it matters.'
+    - 'Indic line heights keep matras visible, also inside a clamped box.'
+    - 'Tone is never the only signal; pair it with words or an icon.'
+
+platforms:
+  web:
+    element: und-text
+    cssClass: .und-text
+    notes: 'Inline by default; lines or block make it a block. The line count is written to a private custom property through the CSSOM.'
+  flutter:
+    mapping: 'UndText widget; Text with maxLines and overflow ellipsis.'
+  swiftui:
+    mapping: 'UndText view; Text with lineLimit.'
+  compose:
+    mapping: 'UndText composable; Text with maxLines and TextOverflow.Ellipsis.'
+  react-native:
+    mapping: 'UndText; Text with numberOfLines.'

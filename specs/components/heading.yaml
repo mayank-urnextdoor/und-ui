@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: heading
+name: 'Heading'
+tag: und-heading
+specVersion: 0.1.0
+summary: 'A real h1 to h6 with a visual size that is independent of its level.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [heading]
+
+props:
+  level:
+    type: number
+    default: 2
+    attribute: level
+    description: 'Outline level, 1 to 6; it becomes the h1 to h6 element. Anything else falls back to 2.'
+  size:
+    type: enum
+    values: [sm, md, lg, xl, 2xl]
+    attribute: size
+    description: 'Visual size. Defaults by level (1 xl, 2 lg, 3 md, 4 to 6 sm).'
+  tone:
+    type: enum
+    values: [default, muted]
+    default: 'default'
+    attribute: tone
+    description: 'Color intent.'
+
+slots:
+  default: 'The heading text.'
+
+states: [enabled]
+
+tokens:
+  color: fg.default
+  fontFamily: typeface.heading
+  fontSize: text.heading.*.size
+  lineHeightIndic: text.heading.*.lh-indic
+
+a11y:
+  role: 'heading (h1 to h6)'
+  name: 'The heading text'
+  keyboard: []
+  notes:
+    - 'The level is the element, so heading navigation and the outline are correct; the size never changes the level.'
+    - 'Indic scripts (lang hi, mr, ta, bn and others) switch to the taller Indic line height tokens so vowel signs are not clipped.'
+    - 'Do not skip levels to get a size; use size instead.'
+
+platforms:
+  web:
+    element: und-heading
+    cssClass: .und-heading
+    notes: 'The h1 to h6 lives in the shadow root; the text is slotted. The CSS twin is a class on a real heading element.'
+  flutter:
+    mapping: 'UndHeading widget; Semantics(header true) with the Text style for the size.'
+  swiftui:
+    mapping: 'UndHeading view; accessibilityAddTraits(.isHeader) and accessibilityHeading(level).'
+  compose:
+    mapping: 'UndHeading composable; semantics { heading() }.'
+  react-native:
+    mapping: 'UndHeading text; accessibilityRole="header" (level is not expressible).'

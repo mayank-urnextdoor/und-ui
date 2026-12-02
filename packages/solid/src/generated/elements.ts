@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased JSX resolves to
 // the augmenting namespace, so tsc drops the import from the emitted .d.ts.
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCenter as UndCenterElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMultiSelect as UndMultiSelectElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndTooltip as UndTooltipElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCenter as UndCenterElement, UndCheckbox as UndCheckboxElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndInfoTip as UndInfoTipElement, UndKbd as UndKbdElement, UndLink as UndLinkElement, UndList as UndListElement, UndListItem as UndListItemElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMultiSelect as UndMultiSelectElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndTooltip as UndTooltipElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module '@solidjs/web/jsx-runtime' {
   namespace JSX {
@@ -113,6 +113,32 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Shows a status dot before the text (decorative; the text carries the meaning). */
         dot?: boolean;
         'prop:dot'?: UndBadgeElement['dot'];
+      };
+      'und-banner': SolidJSX.HTMLAttributes<UndBannerElement> & {
+        /** Color intent and default icon. */
+        tone?: UndBannerElement['tone'];
+        'prop:tone'?: UndBannerElement['tone'];
+        /** Live region behaviour. `off` for a banner that is there on load; `polite` (role `status`) or `assertive` (role `alert`) for one that appears or changes later. A live banner is not also a region. */
+        live?: UndBannerElement['live'];
+        'prop:live'?: UndBannerElement['live'];
+        /** Shows a dismiss button; pressing it fires `und-dismiss` and hides the banner. */
+        dismissible?: boolean;
+        'prop:dismissible'?: UndBannerElement['dismissible'];
+        /** Keeps the banner at the top of its scroll container while scrolling. */
+        sticky?: boolean;
+        'prop:sticky'?: UndBannerElement['sticky'];
+        /** Makes the banner a named region (`role="region"`) so it is listed among the page landmarks. Leave it out for a short-lived banner. */
+        label?: UndBannerElement['label'];
+        'prop:label'?: UndBannerElement['label'];
+        /** Accessible name of the dismiss button (localise it). */
+        'dismiss-label'?: UndBannerElement['dismissLabel'];
+        'prop:dismissLabel'?: UndBannerElement['dismissLabel'];
+        'onUnd-dismiss'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-blockquote': SolidJSX.HTMLAttributes<UndBlockquoteElement> & {
+        /** URL of the source, set on the `blockquote`. Only http(s), mailto, tel and relative URLs are used; anything else is dropped. */
+        cite?: UndBlockquoteElement['cite'];
+        'prop:cite'?: UndBlockquoteElement['cite'];
       };
       'und-breadcrumb': SolidJSX.HTMLAttributes<UndBreadcrumbElement> & {
         /** Accessible name of the navigation landmark (localise it). */
@@ -254,6 +280,48 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:name'?: UndCheckboxElement['name'];
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
+      };
+      'und-code': SolidJSX.HTMLAttributes<UndCodeElement> & {
+      };
+      'und-code-block': SolidJSX.HTMLAttributes<UndCodeBlockElement> & {
+        /** The code as a string. Wins over the element's text. */
+        code?: UndCodeBlockElement['code'];
+        'prop:code'?: UndCodeBlockElement['code'];
+        /** Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar, and exposed to styles and a future highlighter; it does not change how the code is rendered in v1. */
+        language?: UndCodeBlockElement['language'];
+        'prop:language'?: UndCodeBlockElement['language'];
+        /** Shows line numbers (not part of the copied text). */
+        'line-numbers'?: boolean;
+        'prop:lineNumbers'?: UndCodeBlockElement['lineNumbers'];
+        /** Number of the first line with `line-numbers`. */
+        'start-line'?: UndCodeBlockElement['startLine'];
+        'prop:startLine'?: UndCodeBlockElement['startLine'];
+        /** Wraps long lines instead of scrolling sideways. */
+        wrap?: boolean;
+        'prop:wrap'?: UndCodeBlockElement['wrap'];
+        /** Shows a button that toggles `wrap`. */
+        'wrap-toggle'?: boolean;
+        'prop:wrapToggle'?: UndCodeBlockElement['wrapToggle'];
+        /** Shows a copy button. */
+        copyable?: boolean;
+        'prop:copyable'?: UndCodeBlockElement['copyable'];
+        /** Accessible name of the scrolling code area (localise it). */
+        label?: UndCodeBlockElement['label'];
+        'prop:label'?: UndCodeBlockElement['label'];
+        /** Text of the copy button (localise it). */
+        'copy-label'?: UndCodeBlockElement['copyLabel'];
+        'prop:copyLabel'?: UndCodeBlockElement['copyLabel'];
+        /** Text shown and announced after a successful copy (localise it). */
+        'copied-label'?: UndCodeBlockElement['copiedLabel'];
+        'prop:copiedLabel'?: UndCodeBlockElement['copiedLabel'];
+        /** Message announced when the clipboard refuses the text (localise it). */
+        'copy-failed-label'?: UndCodeBlockElement['copyFailedLabel'];
+        'prop:copyFailedLabel'?: UndCodeBlockElement['copyFailedLabel'];
+        /** Text of the wrap toggle (localise it). */
+        'wrap-label'?: UndCodeBlockElement['wrapLabel'];
+        'prop:wrapLabel'?: UndCodeBlockElement['wrapLabel'];
+        'onUnd-copy'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-wrap-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-combobox': SolidJSX.HTMLAttributes<UndComboboxElement> & {
         /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
@@ -399,6 +467,14 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-after-open'?: (event: CustomEvent<undefined>) => void;
         'onUnd-after-close'?: (event: CustomEvent<undefined>) => void;
       };
+      'und-empty-state': SolidJSX.HTMLAttributes<UndEmptyStateElement> & {
+        /** Heading text (use the `heading` slot for rich content). */
+        heading?: UndEmptyStateElement['heading'];
+        'prop:heading'?: UndEmptyStateElement['heading'];
+        /** Outline level of the heading, 1 to 6. */
+        'heading-level'?: UndEmptyStateElement['headingLevel'];
+        'prop:headingLevel'?: UndEmptyStateElement['headingLevel'];
+      };
       'und-form-field': SolidJSX.HTMLAttributes<UndFormFieldElement> & {
         /** Visible label text. */
         label?: UndFormFieldElement['label'];
@@ -445,6 +521,34 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Rows to span (1 to 6). */
         'row-span'?: UndGridItemElement['rowSpan'];
         'prop:rowSpan'?: UndGridItemElement['rowSpan'];
+      };
+      'und-heading': SolidJSX.HTMLAttributes<UndHeadingElement> & {
+        /** Outline level, 1 to 6. It becomes the element (`h1` to `h6`); anything else falls back to 2. */
+        level?: UndHeadingElement['level'];
+        'prop:level'?: UndHeadingElement['level'];
+        /** Visual size. Defaults by level (1 `xl`, 2 `lg`, 3 `md`, 4 to 6 `sm`). */
+        size?: UndHeadingElement['size'];
+        'prop:size'?: UndHeadingElement['size'];
+        /** Color intent. */
+        tone?: UndHeadingElement['tone'];
+        'prop:tone'?: UndHeadingElement['tone'];
+      };
+      'und-icon': SolidJSX.HTMLAttributes<UndIconElement> & {
+        /** Name of a registered icon. */
+        name?: UndIconElement['name'];
+        'prop:name'?: UndIconElement['name'];
+        /** An icon given directly (property only): path data, an array of `[tag, attributes]` nodes or `{ viewBox, nodes }`. Wins over `name`. */
+        definition?: UndIconElement['definition'];
+        'prop:definition'?: UndIconElement['definition'];
+        /** Accessible name. Without it the icon is decorative and hidden from assistive technology. */
+        label?: UndIconElement['label'];
+        'prop:label'?: UndIconElement['label'];
+        /** Fixed size; without it the icon is `1em` (or `--und-icon-size`). */
+        size?: UndIconElement['size'];
+        'prop:size'?: UndIconElement['size'];
+        /** Mirrors the icon in right-to-left text (arrows, chevrons, "back"). */
+        'flip-rtl'?: boolean;
+        'prop:flipRtl'?: UndIconElement['flipRtl'];
       };
       'und-icon-button': SolidJSX.HTMLAttributes<UndIconButtonElement> & {
         /** Visual style. */
@@ -509,6 +613,20 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:commandFor'?: UndIconButtonElement['commandFor'];
         'onUnd-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
       };
+      'und-info-tip': SolidJSX.HTMLAttributes<UndInfoTipElement> & {
+        /** Accessible name of the button and the popover (localise it). */
+        label?: UndInfoTipElement['label'];
+        'prop:label'?: UndInfoTipElement['label'];
+        /** Preferred side of the popover relative to the button. */
+        placement?: UndInfoTipElement['placement'];
+        'prop:placement'?: UndInfoTipElement['placement'];
+        /** Whether the popover is open. */
+        open?: boolean;
+        'prop:open'?: UndInfoTipElement['open'];
+        'onUnd-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+      };
+      'und-kbd': SolidJSX.HTMLAttributes<UndKbdElement> & {
+      };
       'und-link': SolidJSX.HTMLAttributes<UndLinkElement> & {
         /** Destination URL. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
         href?: UndLinkElement['href'];
@@ -531,6 +649,18 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Text appended for assistive technology when `target="_blank"`. Localize it. */
         'new-tab-label'?: UndLinkElement['newTabLabel'];
         'prop:newTabLabel'?: UndLinkElement['newTabLabel'];
+      };
+      'und-list': SolidJSX.HTMLAttributes<UndListElement> & {
+        /** Marker kind: bullets, numbers or none. */
+        type?: UndListElement['type'];
+        'prop:type'?: UndListElement['type'];
+        /** Number of the first item when `type` is `ordered`. */
+        start?: UndListElement['start'];
+        'prop:start'?: UndListElement['start'];
+      };
+      'und-list-item': SolidJSX.HTMLAttributes<UndListItemElement> & {
+        context?: UndListItemElement['context'];
+        'prop:context'?: UndListItemElement['context'];
       };
       'und-menu': SolidJSX.HTMLAttributes<UndMenuElement> & {
         /** Whether the menu is open. */
@@ -571,6 +701,19 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:keepOpen'?: UndMenuItemElement['keepOpen'];
       };
       'und-menu-separator': SolidJSX.HTMLAttributes<UndMenuSeparatorElement> & {
+      };
+      'und-metadata-item': SolidJSX.HTMLAttributes<UndMetadataItemElement> & {
+        /** The term (plain text). */
+        label?: UndMetadataItemElement['label'];
+        'prop:label'?: UndMetadataItemElement['label'];
+      };
+      'und-metadata-list': SolidJSX.HTMLAttributes<UndMetadataListElement> & {
+        /** Label column placement: `stacked` puts the label above the value, `inline` puts it beside the value. */
+        layout?: UndMetadataListElement['layout'];
+        'prop:layout'?: UndMetadataListElement['layout'];
+        /** Draws a rule between rows. */
+        divided?: boolean;
+        'prop:divided'?: UndMetadataListElement['divided'];
       };
       'und-multi-select': SolidJSX.HTMLAttributes<UndMultiSelectElement> & {
         /** The chosen values. Until it is set, options marked `selected` are the chosen ones. */
@@ -930,6 +1073,14 @@ declare module '@solidjs/web/jsx-runtime' {
         inline?: boolean;
         'prop:inline'?: UndStackElement['inline'];
       };
+      'und-status-dot': SolidJSX.HTMLAttributes<UndStatusDotElement> & {
+        /** Color intent and shape. */
+        tone?: UndStatusDotElement['tone'];
+        'prop:tone'?: UndStatusDotElement['tone'];
+        /** Accessible name of a dot that has no visible text ("Online"). Ignored when the element has text. */
+        label?: UndStatusDotElement['label'];
+        'prop:label'?: UndStatusDotElement['label'];
+      };
       'und-switch': SolidJSX.HTMLAttributes<UndSwitchElement> & {
         /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
         checked?: boolean;
@@ -1033,6 +1184,23 @@ declare module '@solidjs/web/jsx-runtime' {
         label?: UndTabsElement['label'];
         'prop:label'?: UndTabsElement['label'];
         'onUnd-change'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-text': SolidJSX.HTMLAttributes<UndTextElement> & {
+        /** Type scale step. `inherit` keeps the surrounding font size and line height. */
+        size?: UndTextElement['size'];
+        'prop:size'?: UndTextElement['size'];
+        /** Font weight. Unset keeps the weight of the size. */
+        weight?: UndTextElement['weight'];
+        'prop:weight'?: UndTextElement['weight'];
+        /** Color intent. */
+        tone?: UndTextElement['tone'];
+        'prop:tone'?: UndTextElement['tone'];
+        /** Clamps the text to this many lines and ends it with an ellipsis (visual only; the full text stays available to assistive technology). Unset or 0 shows all of it. A clamped text is block level. */
+        lines?: UndTextElement['lines'];
+        'prop:lines'?: UndTextElement['lines'];
+        /** Lays the text out as a block instead of inline. */
+        block?: boolean;
+        'prop:block'?: UndTextElement['block'];
       };
       'und-text-field': SolidJSX.HTMLAttributes<UndTextFieldElement> & {
         /** Input type. */
@@ -1158,6 +1326,54 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:name'?: UndTextareaElement['name'];
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
+      };
+      'und-thumbnail': SolidJSX.HTMLAttributes<UndThumbnailElement> & {
+        /** Image URL. Only http(s), blob, `data:image/...` and relative URLs load. */
+        src?: UndThumbnailElement['src'];
+        'prop:src'?: UndThumbnailElement['src'];
+        /** Text alternative. Required; `""` marks the image decorative. */
+        alt?: UndThumbnailElement['alt'];
+        'prop:alt'?: UndThumbnailElement['alt'];
+        /** Aspect ratio as `16/9`, `4:3` or a number (width over height). Default 1. */
+        ratio?: UndThumbnailElement['ratio'];
+        'prop:ratio'?: UndThumbnailElement['ratio'];
+        /** How the image fills the box. */
+        fit?: UndThumbnailElement['fit'];
+        'prop:fit'?: UndThumbnailElement['fit'];
+        /** Image loading strategy. */
+        loading?: UndThumbnailElement['loading'];
+        'prop:loading'?: UndThumbnailElement['loading'];
+        'onUnd-load'?: (event: CustomEvent<undefined>) => void;
+        'onUnd-error'?: (event: CustomEvent<undefined>) => void;
+      };
+      'und-timestamp': SolidJSX.HTMLAttributes<UndTimestampElement> & {
+        /** The moment: an ISO 8601 string, a `Date` or epoch milliseconds. */
+        datetime?: UndTimestampElement['datetime'];
+        'prop:datetime'?: UndTimestampElement['datetime'];
+        /** `absolute` writes the date and time, `relative` writes "3 hours ago" and keeps it current while the element is visible. */
+        mode?: UndTimestampElement['mode'];
+        'prop:mode'?: UndTimestampElement['mode'];
+        /** What an absolute timestamp shows. */
+        format?: UndTimestampElement['format'];
+        'prop:format'?: UndTimestampElement['format'];
+        /** `Intl.DateTimeFormat` date style (default `medium`). */
+        'date-style'?: UndTimestampElement['dateStyle'];
+        'prop:dateStyle'?: UndTimestampElement['dateStyle'];
+        /** `Intl.DateTimeFormat` time style (default `short`). */
+        'time-style'?: UndTimestampElement['timeStyle'];
+        'prop:timeStyle'?: UndTimestampElement['timeStyle'];
+        /** Width of relative text ("3 hours ago", "3 hr. ago", "3h ago"). */
+        'relative-style'?: UndTimestampElement['relativeStyle'];
+        'prop:relativeStyle'?: UndTimestampElement['relativeStyle'];
+        /** `auto` says "yesterday" and "now"; `always` says "1 day ago" and "0 seconds ago". */
+        numeric?: UndTimestampElement['numeric'];
+        'prop:numeric'?: UndTimestampElement['numeric'];
+        /** IANA time zone for absolute text (`Asia/Kolkata`). Default: the viewer's. */
+        'time-zone'?: UndTimestampElement['timeZone'];
+        'prop:timeZone'?: UndTimestampElement['timeZone'];
+        /** BCP 47 language tag. Default: the `lang` of the page or an ancestor. */
+        locale?: UndTimestampElement['locale'];
+        'prop:locale'?: UndTimestampElement['locale'];
       };
       'und-toast': SolidJSX.HTMLAttributes<UndToastElement> & {
         /** The title. */
@@ -1375,4 +1591,4 @@ declare module '@solidjs/web/jsx-runtime' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-center', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-multi-select', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-stack', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-token', 'und-tokenizer', 'und-tooltip', 'und-typeahead', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-banner', 'und-blockquote', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-center', 'und-checkbox', 'und-code', 'und-code-block', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-icon', 'und-icon-button', 'und-info-tip', 'und-kbd', 'und-link', 'und-list', 'und-list-item', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-multi-select', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-stack', 'und-status-dot', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-timestamp', 'und-toast', 'und-toaster', 'und-token', 'und-tokenizer', 'und-tooltip', 'und-typeahead', 'und-visually-hidden'] as const;
