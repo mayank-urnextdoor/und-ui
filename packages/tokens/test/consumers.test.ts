@@ -14,7 +14,7 @@ const CONSUMERS = ['core/src', 'css/src', 'tailwind']
   .map((p) => join(PACKAGES, p))
   .filter((p) => existsSync(p));
 const COMPONENT_HOOKS =
-  /^--und-(button|input|dialog|drawer|popover|tooltip|menu|toast|tabs|card|badge|switch|checkbox|avatar|icon-button|link|divider|spinner|progress|skeleton|field|text-field|textarea|radio|radio-group|slider|accordion|alert|breadcrumb|pagination|table|listbox)-/;
+  /^--und-(button|input|dialog|drawer|popover|tooltip|menu|toast|tabs|card|badge|switch|checkbox|avatar|icon-button|link|divider|spinner|progress|skeleton|field|text-field|textarea|radio|radio-group|slider|accordion|alert|breadcrumb|pagination|table|listbox|calendar|date-input)-/;
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {
