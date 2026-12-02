@@ -1,0 +1,170 @@
+import { html, type TemplateResult } from 'lit';
+import { UndElement } from '../../base/UndElement.js';
+import { isServer } from '../../utils/ssr-safe.js';
+import { markdownStyles } from './markdown.styles.js';
+import { parseMarkdown } from './parser.js';
+import { renderMarkdownBlocks } from './render.js';
+
+/** Default cap on the input size; longer text is cut (see `maxLength`). */
+const DEFAULT_MAX_LENGTH = 100_000;
+
+/**
+ * Renders a safe subset of Markdown (headings, paragraphs, emphasis, links,
+ * lists, inline code, code blocks, block quotes, tables) to DOM nodes inside
+ * its shadow root. The element never uses HTML strings: raw HTML in the
+ * Markdown is shown as text, links go through the URL allowlist (so
+ * `javascript:` links lose their link) and get `rel="nofollow ugc"` plus
+ * `noopener noreferrer` when they open a new tab. Images are shown as links,
+ * never loaded.
+ *
+ * Set `streaming` while text arrives with `appendText()`: the element
+ * re-renders at most once per animation frame and shows a typing cursor
+ * (still, under reduced motion). Code blocks render as plain `pre` and `code`
+ * (planned: reuse `und-code-block` with syntax highlighting and a copy
+ * button once it ships).
+ *
+ * @summary Safe Markdown to DOM, built for streaming chat output.
+ * @tag und-markdown
+ *
+ * @csspart content - The wrapper around the rendered nodes.
+ *
+ * @cssprop [--und-markdown-block-gap] - Space between blocks.
+ * @cssprop [--und-markdown-heading-gap] - Space above headings.
+ * @cssprop [--und-markdown-code-padding] - Padding of code blocks.
+ */
+export class UndMarkdown extends UndElement {
+  static override tagName = 'und-markdown';
+  static override styles = markdownStyles;
+
+  static override properties = {
+    value: {},
+    linkTarget: { attribute: 'link-target' },
+    headingOffset: { type: Number, attribute: 'heading-offset' },
+    maxLength: { type: Number, attribute: 'max-length' },
+    streaming: { type: Boolean, reflect: true },
+    codeLabel: { attribute: 'code-label' },
+    tableLabel: { attribute: 'table-label' },
+  };
+
+  /**
+   * The Markdown source.
+   * @attr value
+   */
+  declare value: string;
+
+  /**
+   * `target` for links. `_blank` (default) also adds `noopener noreferrer`.
+   * @attr link-target
+   */
+  declare linkTarget: string;
+
+  /**
+   * Added to heading levels so a `#` does not compete with the page's own
+   * `h1` (default 2: `#` renders as `h3`; the result is capped at `h6`).
+   * @attr heading-offset
+   */
+  declare headingOffset: number;
+
+  /**
+   * Longest input rendered, in UTF-16 code units. The rest is dropped.
+   * @attr max-length
+   */
+  declare maxLength: number;
+
+  /**
+   * Shows a typing cursor and batches re-renders to one per frame.
+   * @attr streaming
+   */
+  declare streaming: boolean;
+
+  /**
+   * Accessible name of scrollable code blocks.
+   * @attr code-label
+   */
+  declare codeLabel: string;
+
+  /**
+   * Accessible name of scrollable tables.
+   * @attr table-label
+   */
+  declare tableLabel: string;
+
+  #frame = 0;
+  #renderedKey = '';
+
+  constructor() {
+    super();
+    this.value = '';
+    this.linkTarget = '_blank';
+    this.headingOffset = 2;
+    this.maxLength = DEFAULT_MAX_LENGTH;
+    this.streaming = false;
+    this.codeLabel = 'Code';
+    this.tableLabel = 'Table';
+  }
+
+  /** Appends a chunk to `value` (streaming). */
+  appendText(chunk: string): void {
+    this.value += chunk;
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    if (this.#frame) cancelAnimationFrame(this.#frame);
+    this.#frame = 0;
+  }
+
+  protected override updated(): void {
+    if (isServer) return;
+    if (!this.streaming) {
+      if (this.#frame) cancelAnimationFrame(this.#frame);
+      this.#frame = 0;
+      this.#paint();
+    } else if (!this.#frame) {
+      this.#frame = requestAnimationFrame(() => {
+        this.#frame = 0;
+        this.#paint();
+      });
+    }
+  }
+
+  #paint(): void {
+    const container = this.renderRoot.querySelector<HTMLElement>('.content');
+    if (!container) return;
+    const source =
+      this.value.length > this.maxLength ? this.value.slice(0, this.maxLength) : this.value;
+    const key = [
+      this.linkTarget,
+      this.headingOffset,
+      this.streaming,
+      this.codeLabel,
+      this.tableLabel,
+      source,
+    ].join('\u0000');
+    if (key === this.#renderedKey) return;
+    this.#renderedKey = key;
+    container.replaceChildren(
+      renderMarkdownBlocks(
+        parseMarkdown(source),
+        {
+          linkTarget: this.linkTarget,
+          headingOffset: this.headingOffset,
+          codeLabel: this.codeLabel,
+          tableLabel: this.tableLabel,
+          cursor: this.streaming,
+        },
+        this.ownerDocument,
+      ),
+    );
+  }
+
+  protected override render(): TemplateResult {
+    return html`<div class="content" part="content"></div>`;
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'und-markdown': UndMarkdown;
+  }
+}
