@@ -215,9 +215,10 @@ function main() {
 
       if (!CSS_ONLY.has(pkg.name)) {
         // attw only understands JS and declarations: leave out subpaths that
-        // map to stylesheets (wildcard subpaths are skipped by attw itself).
+        // map to stylesheets or text files such as llms.txt (wildcard
+        // subpaths are skipped by attw itself).
         const cssEntrypoints = Object.entries(pkg.json.exports ?? {})
-          .filter(([key, node]) => !key.includes('*') && /\.s?css$/.test(firstTarget(node)))
+          .filter(([key, node]) => !key.includes('*') && /\.(s?css|txt)$/.test(firstTarget(node)))
           .map(([key]) => key);
         const attwArgs = [
           'pnpm',

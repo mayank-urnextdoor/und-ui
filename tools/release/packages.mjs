@@ -20,6 +20,7 @@ export const PUBLISHABLE = [
   'packages/angular',
   'packages/svelte',
   'packages/solid',
+  'packages/cli',
   'native/react-native',
 ];
 
