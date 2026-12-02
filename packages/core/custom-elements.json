@@ -22958,9 +22958,14 @@
             },
             {
               "kind": "field",
-              "name": "#onAfterOpen",
+              "name": "#onToggle",
               "privacy": "private",
-              "description": "Keeps `open` in step when the popover opens or closes on its own."
+              "description": "Keeps `open` in step as soon as the native popover state changes (the\n`toggle` event), not after the entry animation (`und-after-open`)."
+            },
+            {
+              "kind": "field",
+              "name": "#onAfterOpen",
+              "privacy": "private"
             },
             {
               "kind": "field",

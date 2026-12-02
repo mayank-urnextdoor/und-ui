@@ -161,7 +161,14 @@ export class UndInfoTip extends UndElement {
     else popover.hide();
   }
 
-  /** Keeps `open` in step when the popover opens or closes on its own. */
+  /**
+   * Keeps `open` in step as soon as the native popover state changes (the
+   * `toggle` event), not after the entry animation (`und-after-open`).
+   */
+  #onToggle = (event: Event): void => {
+    this.open = (event as Event & { newState?: string }).newState === 'open';
+  };
+
   #onAfterOpen = (): void => {
     this.open = true;
   };
@@ -195,6 +202,7 @@ export class UndInfoTip extends UndElement {
         for="trigger"
         label=${this.label}
         placement=${this.placement}
+        @toggle=${this.#onToggle}
         @und-after-open=${this.#onAfterOpen}
         @und-after-close=${this.#onAfterClose}
         ><div class="content"><slot></slot></div

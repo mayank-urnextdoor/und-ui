@@ -43,12 +43,12 @@ describe('und-info-tip', () => {
     trigger(el).focus();
     await userEvent.keyboard('{Enter}');
     await vi.waitFor(() => expect(isOpen(el)).toBe(true));
-    expect(el.open).toBe(true);
+    await vi.waitFor(() => expect(el.open).toBe(true));
     expect(popover(el).getAttribute('aria-label') ?? popover(el).label).toBe('Help');
     await userEvent.keyboard('{Escape}');
     await vi.waitFor(() => expect(isOpen(el)).toBe(false));
     await vi.waitFor(() => expect(el.open).toBe(false));
-    expect(el.shadowRoot!.activeElement).toBe(trigger(el));
+    await vi.waitFor(() => expect(el.shadowRoot!.activeElement).toBe(trigger(el)));
     await userEvent.keyboard('{ }');
     await vi.waitFor(() => expect(isOpen(el)).toBe(true));
   });
