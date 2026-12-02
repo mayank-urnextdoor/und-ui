@@ -255,17 +255,15 @@ export class UndChatMessage extends UndElement {
 
   #renderContent(): TemplateResult | typeof nothing {
     if (this.text === '' && !this.streaming) return nothing;
+    // The plain text sits in a pre-wrap box: no whitespace around the bindings.
+    const cursor = this.streaming ? html`<span class="cursor" aria-hidden="true"></span>` : nothing;
     return this.#isMarkdown()
       ? html`<und-markdown
           .value=${this.text}
           ?streaming=${this.streaming}
           heading-offset="3"
         ></und-markdown>`
-      : html`<div class="plain" part="text">
-          ${this.text}${
-            this.streaming ? html`<span class="cursor" aria-hidden="true"></span>` : nothing
-          }
-        </div>`;
+      : html`<div class="plain" part="text">${this.text}${cursor}</div>`;
   }
 
   #renderTools(strings: ChatMessageStrings): TemplateResult | typeof nothing {

@@ -236,7 +236,7 @@ describe('und-carousel', () => {
 
     it('pauses while the pointer is over it', async () => {
       const el = await mount(auto);
-      await unhover(el);
+      // Hover at once: awaiting first would let the first rotation fire.
       el.dispatchEvent(new PointerEvent('pointerenter'));
       await new Promise((resolve) => setTimeout(resolve, 1500));
       expect(el.index).toBe(0);
