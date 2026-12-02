@@ -5,7 +5,7 @@
 // UND UI form controls. Import from `@und-ui/angular/forms` (needs @angular/forms).
 import { DestroyRef, Directive, type DoCheck, ElementRef, forwardRef, inject, Input } from '@angular/core';
 import { ControlContainer, NG_VALUE_ACCESSOR, NgControl, type AbstractControl, type ControlValueAccessor, type ValidationErrors } from '@angular/forms';
-import type { UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSlider as UndSliderElement, UndSwitch as UndSwitchElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement } from '@und-ui/core';
+import type { UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDateInput as UndDateInputElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSlider as UndSliderElement, UndSwitch as UndSwitchElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndTimeInput as UndTimeInputElement } from '@und-ui/core';
 
 /** Connects `<und-checkbox>` to Angular forms through `checked`. */
 @Directive({
@@ -68,6 +68,46 @@ export class UndComboboxValueAccessor implements ControlValueAccessor {
   }
 
   registerOnChange(fn: (value: UndComboboxElement['value']) => void): void {
+    this.#onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.#el.disabled = disabled;
+  }
+
+  /** @internal IME: composing input events are skipped; compositionend commits. */
+  onUserChange(event: Event): void {
+    if ((event as InputEvent).isComposing) return;
+    this.#onChange(this.#el.value);
+  }
+}
+
+/** Connects `<und-date-input>` to Angular forms through `value`. */
+@Directive({
+  selector: 'und-date-input[ngModel], und-date-input[formControl], und-date-input[formControlName]',
+  host: {
+    '(input)': 'onUserChange($event)',
+    '(compositionend)': 'onUserChange($event)',
+    '(focusout)': 'onTouched()',
+  },
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UndDateInputValueAccessor), multi: true },
+  ],
+})
+export class UndDateInputValueAccessor implements ControlValueAccessor {
+  readonly #el: UndDateInputElement = inject<ElementRef<UndDateInputElement>>(ElementRef).nativeElement;
+  #onChange: (value: UndDateInputElement['value']) => void = () => {};
+  onTouched: () => void = () => {};
+
+  writeValue(value: UndDateInputElement['value'] | null): void {
+    this.#el.value = value ?? '';
+  }
+
+  registerOnChange(fn: (value: UndDateInputElement['value']) => void): void {
     this.#onChange = fn;
   }
 
@@ -325,6 +365,46 @@ export class UndTextareaValueAccessor implements ControlValueAccessor {
   }
 }
 
+/** Connects `<und-time-input>` to Angular forms through `value`. */
+@Directive({
+  selector: 'und-time-input[ngModel], und-time-input[formControl], und-time-input[formControlName]',
+  host: {
+    '(input)': 'onUserChange($event)',
+    '(compositionend)': 'onUserChange($event)',
+    '(focusout)': 'onTouched()',
+  },
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UndTimeInputValueAccessor), multi: true },
+  ],
+})
+export class UndTimeInputValueAccessor implements ControlValueAccessor {
+  readonly #el: UndTimeInputElement = inject<ElementRef<UndTimeInputElement>>(ElementRef).nativeElement;
+  #onChange: (value: UndTimeInputElement['value']) => void = () => {};
+  onTouched: () => void = () => {};
+
+  writeValue(value: UndTimeInputElement['value'] | null): void {
+    this.#el.value = value ?? '';
+  }
+
+  registerOnChange(fn: (value: UndTimeInputElement['value']) => void): void {
+    this.#onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.#el.disabled = disabled;
+  }
+
+  /** @internal IME: composing input events are skipped; compositionend commits. */
+  onUserChange(event: Event): void {
+    if ((event as InputEvent).isComposing) return;
+    this.#onChange(this.#el.value);
+  }
+}
+
 /**
  * Messages for `undControlError`: one message for any error, a message per
  * validator key (`required`, `minlength`, ...), or a function of the errors.
@@ -349,7 +429,7 @@ export type UndControlErrorMessages =
  * `[error]="name.invalid && name.touched ? 'Enter your name' : ''"`.
  */
 @Directive({
-  selector: 'und-checkbox[undControlError], und-combobox[undControlError], und-radio-group[undControlError], und-select[undControlError], und-slider[undControlError], und-switch[undControlError], und-text-field[undControlError], und-textarea[undControlError]',
+  selector: 'und-checkbox[undControlError], und-combobox[undControlError], und-date-input[undControlError], und-radio-group[undControlError], und-select[undControlError], und-slider[undControlError], und-switch[undControlError], und-text-field[undControlError], und-textarea[undControlError], und-time-input[undControlError]',
 })
 export class UndControlError implements DoCheck {
   /** The message(s) to show; keys without a message fall back to "Invalid value". */
@@ -397,4 +477,4 @@ export class UndControlError implements DoCheck {
 }
 
 /** Every value accessor and `UndControlError`, for a standalone component's `imports`. */
-export const UND_UI_FORMS = [UndCheckboxValueAccessor, UndComboboxValueAccessor, UndRadioGroupValueAccessor, UndSelectValueAccessor, UndSliderValueAccessor, UndSwitchValueAccessor, UndTextFieldValueAccessor, UndTextareaValueAccessor, UndControlError] as const;
+export const UND_UI_FORMS = [UndCheckboxValueAccessor, UndComboboxValueAccessor, UndDateInputValueAccessor, UndRadioGroupValueAccessor, UndSelectValueAccessor, UndSliderValueAccessor, UndSwitchValueAccessor, UndTextFieldValueAccessor, UndTextareaValueAccessor, UndTimeInputValueAccessor, UndControlError] as const;

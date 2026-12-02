@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased JSX resolves to
 // the augmenting namespace, so tsc drops the import from the emitted .d.ts.
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndTimeInput as UndTimeInputElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module '@solidjs/web/jsx-runtime' {
   namespace JSX {
@@ -164,6 +164,46 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:commandFor'?: UndButtonElement['commandFor'];
         'onUnd-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
       };
+      'und-calendar': SolidJSX.HTMLAttributes<UndCalendarElement> & {
+        /** `single` selects one date, `range` selects a start and an end. */
+        mode?: UndCalendarElement['mode'];
+        'prop:mode'?: UndCalendarElement['mode'];
+        /** Selected date in single mode, `YYYY-MM-DD`. */
+        value?: UndCalendarElement['value'];
+        'prop:value'?: UndCalendarElement['value'];
+        /** Range start in range mode, `YYYY-MM-DD`. */
+        start?: UndCalendarElement['start'];
+        'prop:start'?: UndCalendarElement['start'];
+        /** Range end in range mode, `YYYY-MM-DD`. */
+        end?: UndCalendarElement['end'];
+        'prop:end'?: UndCalendarElement['end'];
+        /** Earliest selectable date, `YYYY-MM-DD`. */
+        min?: UndCalendarElement['min'];
+        'prop:min'?: UndCalendarElement['min'];
+        /** Latest selectable date, `YYYY-MM-DD`. */
+        max?: UndCalendarElement['max'];
+        'prop:max'?: UndCalendarElement['max'];
+        /** Number of months shown side by side (1 to 3). */
+        months?: UndCalendarElement['months'];
+        'prop:months'?: UndCalendarElement['months'];
+        /** BCP 47 tag for names and week data. Defaults to the language of the page. */
+        locale?: UndCalendarElement['locale'];
+        'prop:locale'?: UndCalendarElement['locale'];
+        /** First day of the week, 0 (Sunday) to 6 (Saturday). Defaults to the locale's. */
+        'week-start'?: UndCalendarElement['weekStart'];
+        'prop:weekStart'?: UndCalendarElement['weekStart'];
+        /** Hides the days of neighbouring months (always hidden with more than one month). */
+        'hide-outside-days'?: boolean;
+        'prop:hideOutsideDays'?: UndCalendarElement['hideOutsideDays'];
+        /** Overrides "today" (`YYYY-MM-DD`), for tests and server rendering. */
+        today?: UndCalendarElement['today'];
+        'prop:today'?: UndCalendarElement['today'];
+        /** Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`. Disabled days stay reachable by keyboard and are exposed as `aria-disabled`. */
+        isDateDisabled?: UndCalendarElement['isDateDisabled'];
+        'prop:isDateDisabled'?: UndCalendarElement['isDateDisabled'];
+        'onUnd-change'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-view-change'?: (event: CustomEvent<{ year: number; month: number }>) => void;
+      };
       'und-card': SolidJSX.HTMLAttributes<UndCardElement> & {
         /** Surface style. */
         variant?: UndCardElement['variant'];
@@ -280,6 +320,187 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: Event) => void;
         'onUnd-search'?: (event: CustomEvent<unknown>) => void;
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-date-input': SolidJSX.HTMLAttributes<UndDateInputElement> & {
+        /** The date, `YYYY-MM-DD`, or empty. */
+        value?: UndDateInputElement['value'];
+        'prop:value'?: UndDateInputElement['value'];
+        /** Value restored on form reset (defaults to the initial `value`). */
+        'default-value'?: UndDateInputElement['defaultValue'];
+        'prop:defaultValue'?: UndDateInputElement['defaultValue'];
+        /** Earliest allowed date, `YYYY-MM-DD`. */
+        min?: UndDateInputElement['min'];
+        'prop:min'?: UndDateInputElement['min'];
+        /** Latest allowed date, `YYYY-MM-DD`. */
+        max?: UndDateInputElement['max'];
+        'prop:max'?: UndDateInputElement['max'];
+        /** BCP 47 tag for the text format and the calendar. Defaults to the page language. */
+        locale?: UndDateInputElement['locale'];
+        'prop:locale'?: UndDateInputElement['locale'];
+        /** `locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`. */
+        format?: UndDateInputElement['format'];
+        'prop:format'?: UndDateInputElement['format'];
+        /** Size of the field. */
+        size?: UndDateInputElement['size'];
+        'prop:size'?: UndDateInputElement['size'];
+        /** Makes the value read-only (the calendar button is disabled). */
+        readonly?: boolean;
+        'prop:readOnly'?: UndDateInputElement['readOnly'];
+        /** Placeholder. Defaults to the format pattern, such as `dd/mm/yyyy`. */
+        placeholder?: UndDateInputElement['placeholder'];
+        'prop:placeholder'?: UndDateInputElement['placeholder'];
+        /** Autofill hint, for example `bday`. Off by default. */
+        autocomplete?: UndDateInputElement['autocomplete'];
+        'prop:autocomplete'?: UndDateInputElement['autocomplete'];
+        /** First day of the week in the calendar, 0 (Sunday) to 6. */
+        'week-start'?: UndDateInputElement['weekStart'];
+        'prop:weekStart'?: UndDateInputElement['weekStart'];
+        /** Months shown side by side in the calendar (1 to 3). */
+        months?: UndDateInputElement['months'];
+        'prop:months'?: UndDateInputElement['months'];
+        /** Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`. */
+        isDateDisabled?: UndDateInputElement['isDateDisabled'];
+        'prop:isDateDisabled'?: UndDateInputElement['isDateDisabled'];
+        /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+        label?: UndDateInputElement['label'];
+        'prop:label'?: UndDateInputElement['label'];
+        /** Help text under the label, referenced by `aria-describedby`. */
+        description?: UndDateInputElement['description'];
+        'prop:description'?: UndDateInputElement['description'];
+        /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+        error?: UndDateInputElement['error'];
+        'prop:error'?: UndDateInputElement['error'];
+        /** Requires a value before the form submits (native constraint validation). */
+        required?: boolean;
+        'prop:required'?: UndDateInputElement['required'];
+        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        optional?: boolean;
+        'prop:optional'?: UndDateInputElement['optional'];
+        /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+        disabled?: boolean;
+        'prop:disabled'?: UndDateInputElement['disabled'];
+        /** Name submitted with the form data. */
+        name?: UndDateInputElement['name'];
+        'prop:name'?: UndDateInputElement['name'];
+        'onUnd-change'?: (event: CustomEvent<{ value: string }>) => void;
+        'onInput'?: (event: Event) => void;
+        'onChange'?: (event: Event) => void;
+      };
+      'und-date-range-input': SolidJSX.HTMLAttributes<UndDateRangeInputElement> & {
+        /** Range start, `YYYY-MM-DD`, or empty. */
+        start?: UndDateRangeInputElement['start'];
+        'prop:start'?: UndDateRangeInputElement['start'];
+        /** Range end, `YYYY-MM-DD`, or empty. */
+        end?: UndDateRangeInputElement['end'];
+        'prop:end'?: UndDateRangeInputElement['end'];
+        /** Start restored on form reset (defaults to the initial `start`). */
+        'default-start'?: UndDateRangeInputElement['defaultStart'];
+        'prop:defaultStart'?: UndDateRangeInputElement['defaultStart'];
+        /** End restored on form reset (defaults to the initial `end`). */
+        'default-end'?: UndDateRangeInputElement['defaultEnd'];
+        'prop:defaultEnd'?: UndDateRangeInputElement['defaultEnd'];
+        /** Earliest allowed date, `YYYY-MM-DD`. */
+        min?: UndDateRangeInputElement['min'];
+        'prop:min'?: UndDateRangeInputElement['min'];
+        /** Latest allowed date, `YYYY-MM-DD`. */
+        max?: UndDateRangeInputElement['max'];
+        'prop:max'?: UndDateRangeInputElement['max'];
+        /** BCP 47 tag for the text format and the calendar. Defaults to the page language. */
+        locale?: UndDateRangeInputElement['locale'];
+        'prop:locale'?: UndDateRangeInputElement['locale'];
+        /** `locale` shows and parses the locale order; `iso` shows `yyyy-mm-dd`. */
+        format?: UndDateRangeInputElement['format'];
+        'prop:format'?: UndDateRangeInputElement['format'];
+        /** Size of the field. */
+        size?: UndDateRangeInputElement['size'];
+        'prop:size'?: UndDateRangeInputElement['size'];
+        /** Makes the values read-only. */
+        readonly?: boolean;
+        'prop:readOnly'?: UndDateRangeInputElement['readOnly'];
+        /** First day of the week in the calendar, 0 (Sunday) to 6. */
+        'week-start'?: UndDateRangeInputElement['weekStart'];
+        'prop:weekStart'?: UndDateRangeInputElement['weekStart'];
+        /** Months shown side by side in the calendar (1 to 3). Two is the default. */
+        months?: UndDateRangeInputElement['months'];
+        'prop:months'?: UndDateRangeInputElement['months'];
+        /** Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`. */
+        isDateDisabled?: UndDateRangeInputElement['isDateDisabled'];
+        'prop:isDateDisabled'?: UndDateRangeInputElement['isDateDisabled'];
+        /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+        label?: UndDateRangeInputElement['label'];
+        'prop:label'?: UndDateRangeInputElement['label'];
+        /** Help text under the label, referenced by `aria-describedby`. */
+        description?: UndDateRangeInputElement['description'];
+        'prop:description'?: UndDateRangeInputElement['description'];
+        /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+        error?: UndDateRangeInputElement['error'];
+        'prop:error'?: UndDateRangeInputElement['error'];
+        /** Requires a value before the form submits (native constraint validation). */
+        required?: boolean;
+        'prop:required'?: UndDateRangeInputElement['required'];
+        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        optional?: boolean;
+        'prop:optional'?: UndDateRangeInputElement['optional'];
+        /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+        disabled?: boolean;
+        'prop:disabled'?: UndDateRangeInputElement['disabled'];
+        /** Name submitted with the form data. */
+        name?: UndDateRangeInputElement['name'];
+        'prop:name'?: UndDateRangeInputElement['name'];
+        'onUnd-change'?: (event: CustomEvent<{ start: string; end: string }>) => void;
+        'onInput'?: (event: Event) => void;
+        'onChange'?: (event: Event) => void;
+      };
+      'und-date-time-input': SolidJSX.HTMLAttributes<UndDateTimeInputElement> & {
+        /** The local date and time, `YYYY-MM-DDTHH:MM`, or empty. */
+        value?: UndDateTimeInputElement['value'];
+        'prop:value'?: UndDateTimeInputElement['value'];
+        /** Value restored on form reset (defaults to the initial `value`). */
+        'default-value'?: UndDateTimeInputElement['defaultValue'];
+        'prop:defaultValue'?: UndDateTimeInputElement['defaultValue'];
+        /** Visible label of the group. */
+        label?: UndDateTimeInputElement['label'];
+        'prop:label'?: UndDateTimeInputElement['label'];
+        /** Help text, referenced by `aria-describedby`. */
+        description?: UndDateTimeInputElement['description'];
+        'prop:description'?: UndDateTimeInputElement['description'];
+        /** Error message shown under the group, after a visually hidden "Error:". */
+        error?: UndDateTimeInputElement['error'];
+        'prop:error'?: UndDateTimeInputElement['error'];
+        /** Requires both parts. */
+        required?: boolean;
+        'prop:required'?: UndDateTimeInputElement['required'];
+        /** Disables both parts. */
+        disabled?: boolean;
+        'prop:disabled'?: UndDateTimeInputElement['disabled'];
+        /** Makes both parts read-only. */
+        readonly?: boolean;
+        'prop:readOnly'?: UndDateTimeInputElement['readOnly'];
+        /** Name submitted with the form data (`YYYY-MM-DDTHH:MM`). */
+        name?: UndDateTimeInputElement['name'];
+        'prop:name'?: UndDateTimeInputElement['name'];
+        /** Earliest allowed date-time, `YYYY-MM-DDTHH:MM`. */
+        min?: UndDateTimeInputElement['min'];
+        'prop:min'?: UndDateTimeInputElement['min'];
+        /** Latest allowed date-time, `YYYY-MM-DDTHH:MM`. */
+        max?: UndDateTimeInputElement['max'];
+        'prop:max'?: UndDateTimeInputElement['max'];
+        /** BCP 47 tag for both parts. Defaults to the page language. */
+        locale?: UndDateTimeInputElement['locale'];
+        'prop:locale'?: UndDateTimeInputElement['locale'];
+        /** `auto`, `12` or `24` for the time part. */
+        'hour-cycle'?: UndDateTimeInputElement['hourCycle'];
+        'prop:hourCycle'?: UndDateTimeInputElement['hourCycle'];
+        /** Size of both parts. */
+        size?: UndDateTimeInputElement['size'];
+        'prop:size'?: UndDateTimeInputElement['size'];
+        /** First day of the week in the calendar. */
+        'week-start'?: UndDateTimeInputElement['weekStart'];
+        'prop:weekStart'?: UndDateTimeInputElement['weekStart'];
+        /** Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`. */
+        isDateDisabled?: UndDateTimeInputElement['isDateDisabled'];
+        'prop:isDateDisabled'?: UndDateTimeInputElement['isDateDisabled'];
+        'onUnd-change'?: (event: CustomEvent<{ value: string }>) => void;
       };
       'und-dialog': SolidJSX.HTMLAttributes<UndDialogElement> & {
         /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
@@ -958,6 +1179,65 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
+      'und-time-input': SolidJSX.HTMLAttributes<UndTimeInputElement> & {
+        /** The time, `HH:MM` (24-hour), or empty. */
+        value?: UndTimeInputElement['value'];
+        'prop:value'?: UndTimeInputElement['value'];
+        /** Value restored on form reset (defaults to the initial `value`). */
+        'default-value'?: UndTimeInputElement['defaultValue'];
+        'prop:defaultValue'?: UndTimeInputElement['defaultValue'];
+        /** Earliest allowed time, `HH:MM`. */
+        min?: UndTimeInputElement['min'];
+        'prop:min'?: UndTimeInputElement['min'];
+        /** Latest allowed time, `HH:MM`. */
+        max?: UndTimeInputElement['max'];
+        'prop:max'?: UndTimeInputElement['max'];
+        /** Minutes added or removed by the Up and Down Arrow keys. */
+        step?: UndTimeInputElement['step'];
+        'prop:step'?: UndTimeInputElement['step'];
+        /** BCP 47 tag for the format. Defaults to the page language. */
+        locale?: UndTimeInputElement['locale'];
+        'prop:locale'?: UndTimeInputElement['locale'];
+        /** `auto` follows the locale (`en-IN` is 12-hour, `de` is 24-hour); `12` and `24` force it. */
+        'hour-cycle'?: UndTimeInputElement['hourCycle'];
+        'prop:hourCycle'?: UndTimeInputElement['hourCycle'];
+        /** Size of the field. */
+        size?: UndTimeInputElement['size'];
+        'prop:size'?: UndTimeInputElement['size'];
+        /** Makes the value read-only. */
+        readonly?: boolean;
+        'prop:readOnly'?: UndTimeInputElement['readOnly'];
+        /** Placeholder. Defaults to the format pattern, such as `hh:mm am`. */
+        placeholder?: UndTimeInputElement['placeholder'];
+        'prop:placeholder'?: UndTimeInputElement['placeholder'];
+        /** Autofill hint. Off by default. */
+        autocomplete?: UndTimeInputElement['autocomplete'];
+        'prop:autocomplete'?: UndTimeInputElement['autocomplete'];
+        /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+        label?: UndTimeInputElement['label'];
+        'prop:label'?: UndTimeInputElement['label'];
+        /** Help text under the label, referenced by `aria-describedby`. */
+        description?: UndTimeInputElement['description'];
+        'prop:description'?: UndTimeInputElement['description'];
+        /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+        error?: UndTimeInputElement['error'];
+        'prop:error'?: UndTimeInputElement['error'];
+        /** Requires a value before the form submits (native constraint validation). */
+        required?: boolean;
+        'prop:required'?: UndTimeInputElement['required'];
+        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        optional?: boolean;
+        'prop:optional'?: UndTimeInputElement['optional'];
+        /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+        disabled?: boolean;
+        'prop:disabled'?: UndTimeInputElement['disabled'];
+        /** Name submitted with the form data. */
+        name?: UndTimeInputElement['name'];
+        'prop:name'?: UndTimeInputElement['name'];
+        'onUnd-change'?: (event: CustomEvent<{ value: string }>) => void;
+        'onInput'?: (event: Event) => void;
+        'onChange'?: (event: Event) => void;
+      };
       'und-toast': SolidJSX.HTMLAttributes<UndToastElement> & {
         /** The title. */
         label?: UndToastElement['label'];
@@ -1024,4 +1304,4 @@ declare module '@solidjs/web/jsx-runtime' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-calendar', 'und-card', 'und-checkbox', 'und-combobox', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-time-input', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;

@@ -4,7 +4,7 @@
 // Types for the raw `<und-*>` tags in TSX. The wrappers are still preferred:
 // they map `onUndOpenChange` to `und-open-change` and support controlled props.
 import type { HTMLAttributes } from 'react';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndTimeInput as UndTimeInputElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 import type { UndEvent } from './shared.js';
 import type { UndAccordionProps } from './und-accordion.js';
 import type { UndAlertProps } from './und-alert.js';
@@ -14,9 +14,13 @@ import type { UndBadgeProps } from './und-badge.js';
 import type { UndBreadcrumbProps } from './und-breadcrumb.js';
 import type { UndBreadcrumbItemProps } from './und-breadcrumb-item.js';
 import type { UndButtonProps } from './und-button.js';
+import type { UndCalendarProps } from './und-calendar.js';
 import type { UndCardProps } from './und-card.js';
 import type { UndCheckboxProps } from './und-checkbox.js';
 import type { UndComboboxProps } from './und-combobox.js';
+import type { UndDateInputProps } from './und-date-input.js';
+import type { UndDateRangeInputProps } from './und-date-range-input.js';
+import type { UndDateTimeInputProps } from './und-date-time-input.js';
 import type { UndDialogProps } from './und-dialog.js';
 import type { UndDividerProps } from './und-divider.js';
 import type { UndDrawerProps } from './und-drawer.js';
@@ -43,6 +47,7 @@ import type { UndTableProps } from './und-table.js';
 import type { UndTabsProps } from './und-tabs.js';
 import type { UndTextFieldProps } from './und-text-field.js';
 import type { UndTextareaProps } from './und-textarea.js';
+import type { UndTimeInputProps } from './und-time-input.js';
 import type { UndToastProps } from './und-toast.js';
 import type { UndToasterProps } from './und-toaster.js';
 import type { UndTooltipProps } from './und-tooltip.js';
@@ -64,6 +69,12 @@ export interface UndIntrinsicElements {
     /** A toggle button is about to change its pressed state. Cancelable: `preventDefault()` keeps the current state (controlled mode). */
     'onund-pressed-change'?: (event: UndEvent<CustomEvent<{ pressed: boolean }>, UndButtonElement>) => void;
   };
+  'und-calendar': Omit<UndCalendarProps, 'onUndChange' | 'onUndViewChange'> & {
+    /** A date was chosen. In range mode it fires after each of the two clicks. */
+    'onund-change'?: (event: UndEvent<CustomEvent<unknown>, UndCalendarElement>) => void;
+    /** The first visible month changed. */
+    'onund-view-change'?: (event: UndEvent<CustomEvent<{ year: number; month: number }>, UndCalendarElement>) => void;
+  };
   'und-card': UndCardProps;
   'und-checkbox': Omit<UndCheckboxProps, 'onInput' | 'onChange'> &
     Pick<HTMLAttributes<UndCheckboxElement>, 'onInput' | 'onChange'>;
@@ -73,6 +84,20 @@ export interface UndIntrinsicElements {
     'onund-search'?: (event: UndEvent<CustomEvent<unknown>, UndComboboxElement>) => void;
     /** The listbox opened or closed. */
     'onund-open-change'?: (event: UndEvent<CustomEvent<unknown>, UndComboboxElement>) => void;
+  };
+  'und-date-input': Omit<UndDateInputProps, 'onUndChange' | 'onInput' | 'onChange'> &
+    Pick<HTMLAttributes<UndDateInputElement>, 'onInput' | 'onChange'> & {
+    /** The date was committed (blur, Enter, or a calendar choice). `value` is `YYYY-MM-DD`, or empty. */
+    'onund-change'?: (event: UndEvent<CustomEvent<{ value: string }>, UndDateInputElement>) => void;
+  };
+  'und-date-range-input': Omit<UndDateRangeInputProps, 'onUndChange' | 'onInput' | 'onChange'> &
+    Pick<HTMLAttributes<UndDateRangeInputElement>, 'onInput' | 'onChange'> & {
+    /** The range was committed: both dates are set or both are empty. */
+    'onund-change'?: (event: UndEvent<CustomEvent<{ start: string; end: string }>, UndDateRangeInputElement>) => void;
+  };
+  'und-date-time-input': Omit<UndDateTimeInputProps, 'onUndChange'> & {
+    /** A part was committed and the combined value changed. `value` is `YYYY-MM-DDTHH:MM`, or empty. */
+    'onund-change'?: (event: UndEvent<CustomEvent<{ value: string }>, UndDateTimeInputElement>) => void;
   };
   'und-dialog': Omit<UndDialogProps, 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> & {
     /** The user asked to open or close the dialog (Escape, backdrop, close button, invoker command, `method="dialog"` form). Cancelable: call `preventDefault()` to keep the current state. */
@@ -147,6 +172,11 @@ export interface UndIntrinsicElements {
     Pick<HTMLAttributes<UndTextFieldElement>, 'onInput' | 'onChange'>;
   'und-textarea': Omit<UndTextareaProps, 'onInput' | 'onChange'> &
     Pick<HTMLAttributes<UndTextareaElement>, 'onInput' | 'onChange'>;
+  'und-time-input': Omit<UndTimeInputProps, 'onUndChange' | 'onInput' | 'onChange'> &
+    Pick<HTMLAttributes<UndTimeInputElement>, 'onInput' | 'onChange'> & {
+    /** The time was committed (blur, Enter, or a key step). `value` is `HH:MM`, or empty. */
+    'onund-change'?: (event: UndEvent<CustomEvent<{ value: string }>, UndTimeInputElement>) => void;
+  };
   'und-toast': Omit<UndToastProps, 'onUndDismiss'> & {
     /** The toast is closing (`timeout`, `close-button`, `escape`, `swipe` or `programmatic`). It is removed after its exit animation. */
     'onund-dismiss'?: (event: UndEvent<CustomEvent<{ reason: string }>, UndToastElement>) => void;

@@ -10,9 +10,13 @@ import { UndBadge } from './und-badge.js';
 import { UndBreadcrumb } from './und-breadcrumb.js';
 import { UndBreadcrumbItem } from './und-breadcrumb-item.js';
 import { UndButton } from './und-button.js';
+import { UndCalendar } from './und-calendar.js';
 import { UndCard } from './und-card.js';
 import { UndCheckbox } from './und-checkbox.js';
 import { UndCombobox } from './und-combobox.js';
+import { UndDateInput } from './und-date-input.js';
+import { UndDateRangeInput } from './und-date-range-input.js';
+import { UndDateTimeInput } from './und-date-time-input.js';
 import { UndDialog } from './und-dialog.js';
 import { UndDivider } from './und-divider.js';
 import { UndDrawer } from './und-drawer.js';
@@ -39,6 +43,7 @@ import { UndTable } from './und-table.js';
 import { UndTabs } from './und-tabs.js';
 import { UndTextField } from './und-text-field.js';
 import { UndTextarea } from './und-textarea.js';
+import { UndTimeInput } from './und-time-input.js';
 import { UndToast } from './und-toast.js';
 import { UndToaster } from './und-toaster.js';
 import { UndTooltip } from './und-tooltip.js';
@@ -52,9 +57,13 @@ export { UndBadge } from './und-badge.js';
 export { UndBreadcrumb } from './und-breadcrumb.js';
 export { UndBreadcrumbItem } from './und-breadcrumb-item.js';
 export { UndButton } from './und-button.js';
+export { UndCalendar } from './und-calendar.js';
 export { UndCard } from './und-card.js';
 export { UndCheckbox } from './und-checkbox.js';
 export { UndCombobox } from './und-combobox.js';
+export { UndDateInput } from './und-date-input.js';
+export { UndDateRangeInput } from './und-date-range-input.js';
+export { UndDateTimeInput } from './und-date-time-input.js';
 export { UndDialog } from './und-dialog.js';
 export { UndDivider } from './und-divider.js';
 export { UndDrawer } from './und-drawer.js';
@@ -81,13 +90,14 @@ export { UndTable } from './und-table.js';
 export { UndTabs } from './und-tabs.js';
 export { UndTextField } from './und-text-field.js';
 export { UndTextarea } from './und-textarea.js';
+export { UndTimeInput } from './und-time-input.js';
 export { UndToast } from './und-toast.js';
 export { UndToaster } from './und-toaster.js';
 export { UndTooltip } from './und-tooltip.js';
 export { UndVisuallyHidden } from './und-visually-hidden.js';
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-calendar', 'und-card', 'und-checkbox', 'und-combobox', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-time-input', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
 
 /**
  * For `compilerOptions.isCustomElement` (Vite: `vue({ template: { compilerOptions } })`)
@@ -106,9 +116,13 @@ export const UndUi: Plugin = {
     app.component('UndBreadcrumb', UndBreadcrumb);
     app.component('UndBreadcrumbItem', UndBreadcrumbItem);
     app.component('UndButton', UndButton);
+    app.component('UndCalendar', UndCalendar);
     app.component('UndCard', UndCard);
     app.component('UndCheckbox', UndCheckbox);
     app.component('UndCombobox', UndCombobox);
+    app.component('UndDateInput', UndDateInput);
+    app.component('UndDateRangeInput', UndDateRangeInput);
+    app.component('UndDateTimeInput', UndDateTimeInput);
     app.component('UndDialog', UndDialog);
     app.component('UndDivider', UndDivider);
     app.component('UndDrawer', UndDrawer);
@@ -135,6 +149,7 @@ export const UndUi: Plugin = {
     app.component('UndTabs', UndTabs);
     app.component('UndTextField', UndTextField);
     app.component('UndTextarea', UndTextarea);
+    app.component('UndTimeInput', UndTimeInput);
     app.component('UndToast', UndToast);
     app.component('UndToaster', UndToaster);
     app.component('UndTooltip', UndTooltip);
@@ -152,9 +167,13 @@ declare module 'vue' {
     UndBreadcrumb: typeof UndBreadcrumb;
     UndBreadcrumbItem: typeof UndBreadcrumbItem;
     UndButton: typeof UndButton;
+    UndCalendar: typeof UndCalendar;
     UndCard: typeof UndCard;
     UndCheckbox: typeof UndCheckbox;
     UndCombobox: typeof UndCombobox;
+    UndDateInput: typeof UndDateInput;
+    UndDateRangeInput: typeof UndDateRangeInput;
+    UndDateTimeInput: typeof UndDateTimeInput;
     UndDialog: typeof UndDialog;
     UndDivider: typeof UndDivider;
     UndDrawer: typeof UndDrawer;
@@ -181,6 +200,7 @@ declare module 'vue' {
     UndTabs: typeof UndTabs;
     UndTextField: typeof UndTextField;
     UndTextarea: typeof UndTextarea;
+    UndTimeInput: typeof UndTimeInput;
     UndToast: typeof UndToast;
     UndToaster: typeof UndToaster;
     UndTooltip: typeof UndTooltip;

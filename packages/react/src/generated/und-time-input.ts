@@ -1,0 +1,72 @@
+'use client';
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
+import '@und-ui/core/time-input.js';
+import type { UndTimeInput as UndTimeInputElement } from '@und-ui/core';
+import { useControlledProp, type UndEvent } from './shared.js';
+
+export interface UndTimeInputProps
+  extends Omit<HTMLAttributes<UndTimeInputElement>, 'value' | 'defaultValue' | 'min' | 'max' | 'step' | 'locale' | 'hourCycle' | 'size' | 'readOnly' | 'placeholder' | 'autocomplete' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'onUndChange' | 'onInput' | 'onChange'> {
+  /** The time, `HH:MM` (24-hour), or empty. */
+  value?: UndTimeInputElement['value'];
+  /** Value restored on form reset (defaults to the initial `value`). */
+  defaultValue?: UndTimeInputElement['defaultValue'];
+  /** Earliest allowed time, `HH:MM`. */
+  min?: UndTimeInputElement['min'];
+  /** Latest allowed time, `HH:MM`. */
+  max?: UndTimeInputElement['max'];
+  /** Minutes added or removed by the Up and Down Arrow keys. */
+  step?: UndTimeInputElement['step'];
+  /** BCP 47 tag for the format. Defaults to the page language. */
+  locale?: UndTimeInputElement['locale'];
+  /** `auto` follows the locale (`en-IN` is 12-hour, `de` is 24-hour); `12` and `24` force it. */
+  hourCycle?: UndTimeInputElement['hourCycle'];
+  /** Size of the field. */
+  size?: UndTimeInputElement['size'];
+  /** Makes the value read-only. */
+  readOnly?: UndTimeInputElement['readOnly'];
+  /** Placeholder. Defaults to the format pattern, such as `hh:mm am`. */
+  placeholder?: UndTimeInputElement['placeholder'];
+  /** Autofill hint. Off by default. */
+  autocomplete?: UndTimeInputElement['autocomplete'];
+  /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
+  label?: UndTimeInputElement['label'];
+  /** Help text under the label, referenced by `aria-describedby`. */
+  description?: UndTimeInputElement['description'];
+  /** Error message. Setting it marks the control invalid (`aria-invalid`, `setCustomValidity`) and shows the message, prefixed with a visually hidden "Error:". Native validation messages are shown automatically after a failed submit and cleared once the value is valid. */
+  error?: UndTimeInputElement['error'];
+  /** Requires a value before the form submits (native constraint validation). */
+  required?: UndTimeInputElement['required'];
+  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  optional?: UndTimeInputElement['optional'];
+  /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
+  disabled?: UndTimeInputElement['disabled'];
+  /** Name submitted with the form data. */
+  name?: UndTimeInputElement['name'];
+  /** The time was committed (blur, Enter, or a key step). `value` is `HH:MM`, or empty. */
+  onUndChange?: (event: UndEvent<CustomEvent<{ value: string }>, UndTimeInputElement>) => void;
+  /** Native input event of the text input. */
+  onInput?: (event: UndEvent<Event, UndTimeInputElement>) => void;
+  /** Native change event of the text input. */
+  onChange?: (event: UndEvent<Event, UndTimeInputElement>) => void;
+  ref?: Ref<UndTimeInputElement>;
+}
+
+/** A text time field with a locale-aware 12 or 24-hour format. */
+export function UndTimeInput(props: UndTimeInputProps): ReactElement {
+  const { onUndChange, onInput, onChange, ref, ...rest } = props;
+  // Controlled when `value` is set: a change the handler rejects is undone.
+  const controlled = useControlledProp<UndTimeInputElement, 'value'>('value', props.value, ref);
+  return createElement('und-time-input', {
+    ...rest,
+    ref: controlled.ref,
+    'onund-change': onUndChange,
+    'oninput': (event: UndEvent<Event, UndTimeInputElement>) => {
+      onInput?.(event);
+      controlled.settle();
+    },
+    'onchange': onChange,
+  });
+}
