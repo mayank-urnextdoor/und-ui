@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: date-time-input
+name: Date-time input
+tag: und-date-time-input
+specVersion: 0.1.0
+summary: A date and a time field in one group, with a local date-time value.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [label, description, group, dateInput, timeInput, errorMessage]
+
+props:
+  value:
+    type: string
+    default: ""
+    attribute: value
+    description: Local date-time YYYY-MM-DDTHH:MM, or empty until both parts are filled; no time zone.
+  defaultValue:
+    type: string
+    attribute: default-value
+    description: Value restored on form reset.
+  min:
+    type: string
+    attribute: min
+    description: Earliest allowed date-time, YYYY-MM-DDTHH:MM.
+  max:
+    type: string
+    attribute: max
+    description: Latest allowed date-time, YYYY-MM-DDTHH:MM.
+  locale:
+    type: string
+    attribute: locale
+    description: BCP 47 tag for both parts; defaults to the page language.
+  hourCycle:
+    type: enum
+    values: [auto, "12", "24"]
+    attribute: hour-cycle
+    description: auto, 12 or 24 for the time part.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Size of the field.
+  readOnly:
+    type: boolean
+    default: False
+    attribute: readonly
+    description: Read-only values.
+  weekStart:
+    type: number
+    attribute: week-start
+    description: First day of the week in the calendar.
+  isDateDisabled:
+    type: string
+    attribute: null
+    description: Callback returning true for a date that cannot be chosen (property only).
+    platforms: [web]
+  label:
+    type: string
+    attribute: label
+    description: Visible label of the group.
+  description:
+    type: string
+    attribute: description
+    description: Help text, referenced by aria-describedby.
+  error:
+    type: string
+    attribute: error
+    description: Error message shown under the group.
+  required:
+    type: boolean
+    default: False
+    attribute: required
+    description: Requires both parts.
+  disabled:
+    type: boolean
+    default: False
+    attribute: disabled
+    description: Disables both parts.
+  name:
+    type: string
+    attribute: name
+    description: Name submitted with the form data (YYYY-MM-DDTHH:MM).
+
+events:
+  - name: und-change
+    description: A part was committed and the combined value changed.
+    detail: '{ value: string }'
+
+slots: {}
+
+states: [enabled, disabled, invalid]
+
+tokens:
+  gap: space.3
+
+a11y:
+  role: group containing a date input and a time input.
+  name: The group is named by the label prop; the parts are named "Date" and "Time".
+  description: Description and error through aria-describedby on the group.
+  keyboard:
+    - key: Tab
+      action: Moves between the date input, its calendar button and the time input.
+  minTarget:
+    web: 24px (WCAG 2.5.8), 44px on coarse pointers
+    ios: 44pt
+    android: 48dp
+  notes:
+    - Filling one part makes the other required, so the form reports the missing part.
+    - Version 1 applies no time zone; the value is a wall-clock date and time with no offset and is never converted to or from UTC.
+    - Min and max set date limits on the date part and time limits on the boundary day only.
+
+platforms:
+  web:
+    element: und-date-time-input
+    cssClass: .und-date-time-input__row
+    notes: 'Composes und-date-input and und-time-input; the row class lays them out. Without JS use input type=datetime-local.'
+  flutter:
+    mapping: 'Date and time fields with a combined date-time value.'
+  swiftui:
+    mapping: 'DatePicker with date and hourAndMinute components.'
+  compose:
+    mapping: 'DatePicker plus TimePicker.'
+  react-native:
+    mapping: 'Date and time inputs with picker modals.'

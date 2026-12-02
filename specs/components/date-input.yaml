@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: date-input
+name: Date input
+tag: und-date-input
+specVersion: 0.1.0
+summary: A text date field with locale-aware typing and a calendar popover.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/
+anatomy: [label, description, box, input, calendarButton, popover, calendar, errorMessage]
+
+props:
+  value:
+    type: string
+    default: ""
+    attribute: value
+    description: The date, YYYY-MM-DD, or empty; this is what a form submits.
+  defaultValue:
+    type: string
+    attribute: default-value
+    description: Value restored on form reset.
+  min:
+    type: string
+    attribute: min
+    description: Earliest allowed date, YYYY-MM-DD.
+  max:
+    type: string
+    attribute: max
+    description: Latest allowed date, YYYY-MM-DD.
+  locale:
+    type: string
+    attribute: locale
+    description: BCP 47 tag for the text format and calendar; defaults to the page language.
+  format:
+    type: enum
+    values: [locale, iso]
+    default: locale
+    attribute: format
+    description: locale shows and parses the locale order (en-IN dd/mm/yyyy); iso shows yyyy-mm-dd.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Size of the field.
+  readOnly:
+    type: boolean
+    default: False
+    attribute: readonly
+    description: Read-only value; the calendar button is disabled.
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: Placeholder; defaults to the format pattern.
+  autocomplete:
+    type: string
+    attribute: autocomplete
+    description: Autofill hint, for example bday; off by default.
+  weekStart:
+    type: number
+    attribute: week-start
+    description: First day of the week in the calendar.
+  months:
+    type: number
+    attribute: months
+    description: Months shown in the calendar (1 to 3).
+  isDateDisabled:
+    type: string
+    attribute: null
+    description: Callback returning true for a date that cannot be chosen (property only).
+    platforms: [web]
+  label:
+    type: string
+    attribute: label
+    description: Visible label text.
+  description:
+    type: string
+    attribute: description
+    description: Help text, referenced by aria-describedby.
+  error:
+    type: string
+    attribute: error
+    description: Error message; marks the control invalid and sets custom validity.
+  required:
+    type: boolean
+    default: False
+    attribute: required
+    description: Requires a value (native constraint validation).
+  optional:
+    type: boolean
+    default: False
+    attribute: optional
+    description: Shows an "(optional)" marker after the label.
+  disabled:
+    type: boolean
+    default: False
+    attribute: disabled
+    description: Disables the control.
+  name:
+    type: string
+    attribute: name
+    description: Name submitted with the form data.
+
+events:
+  - name: und-change
+    description: The date was committed (blur, Enter or a calendar choice).
+    detail: '{ value: string }'
+  - name: input
+    description: Native input event of the text input.
+  - name: change
+    description: Native change event of the text input.
+
+slots: {}
+
+states: [enabled, hovered, focused, disabled, readonly, invalid, open]
+
+tokens:
+  box.border: border.control
+  box.background: bg.surface
+  box.radius: shape.control
+  popover.background: bg.raised
+  popover.shadow: shadow.2
+  focusRing.color: focus.ring
+
+a11y:
+  role: textbox, with a button (aria-haspopup=dialog, aria-expanded) that opens a dialog.
+  name: The label prop via label[for]; the button and the dialog are named "Choose date".
+  description: Description, error and a hidden "Format: dd/mm/yyyy" hint through aria-describedby.
+  keyboard:
+    - key: Alt+ArrowDown (in the input)
+      action: Opens the calendar.
+    - key: Enter / Space (on the button)
+      action: Opens the calendar and moves focus to the focused day.
+    - key: Escape
+      action: Closes the calendar and returns focus to the control that opened it (the button, or the input after Alt+ArrowDown).
+    - key: Enter / Space (on a day)
+      action: Chooses the date, closes the calendar and returns focus to the control that opened it.
+  minTarget:
+    web: 24px button, 44px on coarse pointers
+    ios: 44pt
+    android: 48dp
+  notes:
+    - The text input, label, hint and error are real light-DOM nodes, so label[for], autofill and und-form-field work.
+    - A hidden input carries the ISO value, so the form submits YYYY-MM-DD, never the typed text.
+    - Typing accepts the locale order or ISO and is re-formatted on blur; min, max and unavailable dates are reported with custom validity messages.
+    - The popover is non-modal (native popover=auto); it closes when focus leaves it.
+    - No time zone is applied.
+
+platforms:
+  web:
+    element: und-date-input
+    cssClass: .und-date-field__button
+    notes: 'Light-DOM text input and button, calendar in a native popover. The CSS twin styles the button and popover; without JS use input type=date inside .und-text-field.'
+  flutter:
+    mapping: 'Date field on EditableText with a calendar dialog.'
+  swiftui:
+    mapping: 'DatePicker (compact) with a text field fallback.'
+  compose:
+    mapping: 'OutlinedTextField with DatePickerDialog.'
+  react-native:
+    mapping: 'TextInput with a calendar modal.'
