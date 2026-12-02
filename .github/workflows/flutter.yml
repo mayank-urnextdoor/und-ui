@@ -1,7 +1,8 @@
 name: flutter
 
 # Analyze, format-check and test native/flutter (und_ui) and its example app,
-# then build the example for web and Linux. Actions are pinned to commit SHAs.
+# then build the example for web, Linux and Android (the APK build runs the example's
+# Gradle wrapper and Android Gradle plugin, which Dependabot updates). Actions are pinned to commit SHAs.
 on:
   push:
     branches: [main]
@@ -54,7 +55,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [web, linux]
+        target: [web, linux, apk]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:

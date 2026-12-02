@@ -9,8 +9,9 @@ Material 3 dependency**, so Material defaults (colours, ripple, shapes) never le
 - **Modules:** `und-ui-tokens` (generated tokens, package `dev.undui.tokens`) and `und-ui-compose`
   (theme and components, package `dev.undui.compose`). `und-ui-compose` exposes the tokens as an
   `api` dependency.
-- **Requirements:** minSdk 24, compileSdk 36, Kotlin 2.2, Compose BOM 2025.10.01 (Compose 1.9).
-- **Build:** Gradle 8.14.8 (wrapper), AGP 8.13.2, JDK 17.
+- **Requirements:** minSdk 24, compileSdk 37.1, Kotlin 2.3 or later (built with 2.4.21), Compose BOM
+  2026.11.01 (Compose 1.13).
+- **Build:** Gradle 9.9.2 (wrapper), AGP 9.5.3 with built-in Kotlin, JDK 17.
 
 ## Theme
 
@@ -105,14 +106,15 @@ built at monorepo commit `ff9b728`. SHA-256:
 
 ## Gradle wrapper (provenance)
 
-`gradle/wrapper/gradle-wrapper.jar` is the official wrapper for **Gradle 8.14.8**, extracted from
-`gradle-8.14.8-bin.zip` on services.gradle.org:
+`gradle/wrapper/gradle-wrapper.jar` is the official wrapper for **Gradle 9.9.2**, as published on
+services.gradle.org:
 
 - Distribution SHA-256 (also pinned in `gradle-wrapper.properties`):
-  `94da89692fc3ca6d2d0ce6bb48548762ea0f1897ba444286f5c7f3759c7af651`.
-- Wrapper JAR SHA-256: `ad16bca46cb71bb5887c546860d93992aeee35c1fdaf4a242b0a612375d937e0`. This
-  matches `https://services.gradle.org/distributions/gradle-8.14.8-wrapper.jar.sha256`.
-- `gradlew` and `gradlew.bat` come from the `v8.14.8` tag of `gradle/gradle`.
+  `971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b`, matching
+  `https://services.gradle.org/distributions/gradle-9.9.2-bin.zip.sha256`.
+- Wrapper JAR SHA-256: `621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8`. This
+  matches `https://services.gradle.org/distributions/gradle-9.9.2-wrapper.jar.sha256`.
+- `gradlew` and `gradlew.bat` are the scripts `gradle wrapper` 9.9.2 generates.
 
 CI validates the JAR again with `gradle/actions/setup-gradle` (`validate-wrappers: true`).
 
@@ -160,7 +162,7 @@ includeBuild("path/to/und-ui/native/compose")
 dependencies { implementation("io.github.mayank-urnextdoor:und-ui-compose:0.1.0") }
 ```
 
-Not verified yet: whether JitPack's Android image builds with compileSdk 36. Check the first
+Not verified yet: whether JitPack's Android image builds with compileSdk 37.1. Check the first
 JitPack build log at `https://jitpack.io/com/github/mayank-urnextdoor/und-ui/<tag>/build.log`.
 
 ## Not in v0.1
