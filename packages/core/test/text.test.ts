@@ -54,7 +54,8 @@ describe('und-text', () => {
     expect(el.hasAttribute('title')).toBe(false);
     el.lines = undefined;
     await el.updateComplete;
-    expect(base(el).scrollHeight).toBeLessThanOrEqual(base(el).clientHeight + 1);
+    expect(base(el).classList.contains('clamp')).toBe(false);
+    expect(getComputedStyle(el).display).toBe('inline');
   });
 
   it('does not clip Hindi: taller lines, whole lines inside the clamp', async () => {

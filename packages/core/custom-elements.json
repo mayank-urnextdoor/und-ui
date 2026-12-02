@@ -19411,20 +19411,6 @@
           "kind": "class",
           "description": "Body text with a size, weight and tone from the type scale, and optional\nline clamping (`lines`). Truncation is visual only: the whole text stays in\nthe DOM and in the accessibility tree, and there is no `title` tooltip\n(tooltips do not work on touch or for keyboard users; show the full text\nsomewhere reachable instead). Line height grows for Indic scripts so vowel\nsigns are never clipped, also when clamped.",
           "name": "UndText",
-          "cssProperties": [
-            {
-              "description": "Text color.",
-              "name": "--und-text-color"
-            },
-            {
-              "description": "Font size (overrides `size`).",
-              "name": "--und-text-font-size"
-            },
-            {
-              "description": "Font weight (overrides `weight`).",
-              "name": "--und-text-font-weight"
-            }
-          ],
           "cssParts": [
             {
               "description": "The text wrapper.",

@@ -21,9 +21,6 @@ export type TextTone = 'default' | 'muted' | 'subtle' | 'accent' | 'success' | '
  *
  * @csspart base - The text wrapper.
  *
- * @cssprop [--und-text-color] - Text color.
- * @cssprop [--und-text-font-size] - Font size (overrides `size`).
- * @cssprop [--und-text-font-weight] - Font weight (overrides `weight`).
  */
 export class UndText extends UndElement {
   static override tagName = 'und-text';

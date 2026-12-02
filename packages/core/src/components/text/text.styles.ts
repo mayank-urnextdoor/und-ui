@@ -27,9 +27,9 @@ export const textStyles = css`
       --_color: var(--und-fg-default, #23252c);
       --_weight: var(--und-font-weight-regular, 400);
 
-      color: var(--und-text-color, var(--_color));
-      font-size: var(--und-text-font-size, var(--_size));
-      font-weight: var(--und-text-font-weight, var(--_weight));
+      color: var(--_color);
+      font-size: var(--_size);
+      font-weight: var(--_weight);
       line-height: var(--_lh);
       overflow-wrap: anywhere;
     }
