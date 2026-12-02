@@ -1018,6 +1018,388 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/banner/banner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A page-level message bar: full width, square, usually at the top of the\npage or of a section (\"Scheduled maintenance on Sunday\", \"You are offline\",\n\"Verify your email\"), with optional actions and a dismiss button.\n\n`und-alert` is the other message component. Use an alert for feedback that\nbelongs to one part of the page (a form, a card), in the flow, with a\nrounded box and a tone accent. Use a banner for something that is true of\nthe whole page or app: it spans the available width, has no radius, sits in\na single row that wraps on narrow screens, can stay at the top while\nscrolling (`sticky`), and is a named region when it has a `label` so people\ncan jump to it. Like an alert it never moves focus, and `live` is `off` by\ndefault so a banner that is there on load is not announced.",
+          "name": "UndBanner",
+          "cssProperties": [
+            {
+              "description": "Block padding.",
+              "name": "--und-banner-padding-block"
+            },
+            {
+              "description": "Inline padding.",
+              "name": "--und-banner-padding-inline"
+            },
+            {
+              "description": "Gap between icon, message, actions and the button.",
+              "name": "--und-banner-gap"
+            },
+            {
+              "description": "Stacking order when `sticky`.",
+              "name": "--und-banner-z-index"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The bar.",
+              "name": "base"
+            },
+            {
+              "description": "The icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "The message wrapper.",
+              "name": "message"
+            },
+            {
+              "description": "The actions wrapper.",
+              "name": "actions"
+            },
+            {
+              "description": "The dismiss button.",
+              "name": "dismiss"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The message.",
+              "name": ""
+            },
+            {
+              "description": "Replaces the default decorative tone icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Buttons or links related to the message.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-banner'"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'info' | 'success' | 'warning' | 'danger' | 'neutral'"
+              },
+              "description": "Color intent and default icon.",
+              "attribute": "tone",
+              "default": "'info'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "live",
+              "privacy": "public",
+              "type": {
+                "text": "'off' | 'polite' | 'assertive'"
+              },
+              "description": "Live region behaviour. `off` for a banner that is there on load;\n`polite` (role `status`) or `assertive` (role `alert`) for one that\nappears or changes later. A live banner is not also a region.",
+              "attribute": "live",
+              "default": "'off'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a dismiss button; pressing it fires `und-dismiss` and hides the banner.",
+              "attribute": "dismissible",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sticky",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the banner at the top of its scroll container while scrolling.",
+              "attribute": "sticky",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Makes the banner a named region (`role=\"region\"`) so it is listed among\nthe page landmarks. Leave it out for a short-lived banner.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "dismissLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the dismiss button (localise it).",
+              "attribute": "dismiss-label",
+              "default": "'Dismiss'"
+            },
+            {
+              "kind": "field",
+              "name": "#ownedRole",
+              "privacy": "private",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#ownsLabel",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#hasActions",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "dismiss",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Hides the banner as the dismiss button does (fires `und-dismiss`)."
+            },
+            {
+              "kind": "field",
+              "name": "#onActions",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<BannerDismissDetail>"
+              },
+              "description": "Before the banner hides after the dismiss button is pressed. Cancelable: call `preventDefault()` to keep it visible.",
+              "name": "und-dismiss"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "'info' | 'success' | 'warning' | 'danger' | 'neutral'"
+              },
+              "description": "Color intent and default icon.",
+              "fieldName": "tone",
+              "attribute": "tone",
+              "default": "'info'"
+            },
+            {
+              "name": "live",
+              "type": {
+                "text": "'off' | 'polite' | 'assertive'"
+              },
+              "description": "Live region behaviour. `off` for a banner that is there on load;\n`polite` (role `status`) or `assertive` (role `alert`) for one that\nappears or changes later. A live banner is not also a region.",
+              "fieldName": "live",
+              "attribute": "live",
+              "default": "'off'"
+            },
+            {
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a dismiss button; pressing it fires `und-dismiss` and hides the banner.",
+              "fieldName": "dismissible",
+              "attribute": "dismissible",
+              "default": "false"
+            },
+            {
+              "name": "sticky",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the banner at the top of its scroll container while scrolling.",
+              "fieldName": "sticky",
+              "attribute": "sticky",
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Makes the banner a named region (`role=\"region\"`) so it is listed among\nthe page landmarks. Leave it out for a short-lived banner.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "dismiss-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the dismiss button (localise it).",
+              "fieldName": "dismissLabel",
+              "attribute": "dismiss-label",
+              "default": "'Dismiss'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-banner",
+          "customElement": true,
+          "summary": "A full-width, page-level message bar."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndBanner",
+          "declaration": {
+            "name": "UndBanner",
+            "module": "src/components/banner/banner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/blockquote/blockquote.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A quotation with an optional source. The quote is a real `blockquote`\n(its `cite` is the URL of the source, checked like any link), and the\nattribution in the `caption` slot is a `figcaption` of the surrounding\n`figure`, so assistive technology reads the quote and its author together.",
+          "name": "UndBlockquote",
+          "cssProperties": [
+            {
+              "description": "Color of the inline-start rule.",
+              "name": "--und-blockquote-accent"
+            },
+            {
+              "description": "Width of the inline-start rule.",
+              "name": "--und-blockquote-accent-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `figure` wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The `blockquote` element.",
+              "name": "quote"
+            },
+            {
+              "description": "The `figcaption` element.",
+              "name": "caption"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The quoted text.",
+              "name": ""
+            },
+            {
+              "description": "The attribution (author, title of the work).",
+              "name": "caption"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-blockquote'"
+            },
+            {
+              "kind": "field",
+              "name": "cite",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "URL of the source, set on the `blockquote`. Only http(s), mailto, tel and\nrelative URLs are used; anything else is dropped.",
+              "attribute": "cite"
+            },
+            {
+              "kind": "field",
+              "name": "#hasCaption",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#onCaption",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "cite",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "URL of the source, set on the `blockquote`. Only http(s), mailto, tel and\nrelative URLs are used; anything else is dropped.",
+              "fieldName": "cite",
+              "attribute": "cite"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-blockquote",
+          "customElement": true,
+          "summary": "A quotation with an optional attribution."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndBlockquote",
+          "declaration": {
+            "name": "UndBlockquote",
+            "module": "src/components/blockquote/blockquote.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/breadcrumb/breadcrumb.ts",
       "declarations": [
         {
@@ -3867,6 +4249,572 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/code-block/code-block.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "dedent",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "raw",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Removes blank lines at both ends and the indentation every line shares."
+        },
+        {
+          "kind": "class",
+          "description": "A block of code in `pre` and `code`, with optional line numbers, a wrap\ntoggle and a copy button. The text is rendered as text, never as HTML, so\nmarkup in the code is shown, not run. Give the code as the element's text\n(a common indent and surrounding blank lines are removed) or in `code`.\n\nThere is no syntax highlighting engine in v1. `language` is reflected, put\non the `code` element (`class=\"language-xx\"`, `data-language`) and shown in\nthe toolbar, and the `--und-code-token-*` properties with the `.tok-*`\nclasses are the hook a later highlighter plugs into.\n\nThe scrolling code area is keyboard focusable (arrow keys scroll it). The\ncopy button uses the Clipboard API and announces \"Copied\" (or the failure)\nin a polite live region.",
+          "name": "UndCodeBlock",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--und-code-block-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--und-code-block-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--und-code-block-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-code-block-radius"
+            },
+            {
+              "description": "Font size.",
+              "name": "--und-code-block-font-size"
+            },
+            {
+              "description": "Line height.",
+              "name": "--und-code-block-line-height"
+            },
+            {
+              "description": "Highlight hook: keyword color.",
+              "name": "--und-code-token-keyword"
+            },
+            {
+              "description": "Highlight hook: string color.",
+              "name": "--und-code-token-string"
+            },
+            {
+              "description": "Highlight hook: number color.",
+              "name": "--und-code-token-number"
+            },
+            {
+              "description": "Highlight hook: comment color.",
+              "name": "--und-code-token-comment"
+            },
+            {
+              "description": "Highlight hook: function color.",
+              "name": "--und-code-token-function"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The outer box.",
+              "name": "base"
+            },
+            {
+              "description": "The bar with the language and the buttons.",
+              "name": "toolbar"
+            },
+            {
+              "description": "The language label.",
+              "name": "language"
+            },
+            {
+              "description": "The wrap toggle.",
+              "name": "wrap-button"
+            },
+            {
+              "description": "The copy button.",
+              "name": "copy-button"
+            },
+            {
+              "description": "The scrolling `pre` element.",
+              "name": "pre"
+            },
+            {
+              "description": "The `code` element.",
+              "name": "code"
+            },
+            {
+              "description": "One line (only with `line-numbers`).",
+              "name": "line"
+            },
+            {
+              "description": "The line number (only with `line-numbers`).",
+              "name": "line-number"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The code, as plain text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-code-block'"
+            },
+            {
+              "kind": "field",
+              "name": "code",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The code as a string. Wins over the element's text.",
+              "attribute": "code"
+            },
+            {
+              "kind": "field",
+              "name": "language",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar,\nand exposed to styles and a future highlighter; it does not change how the\ncode is rendered in v1.",
+              "attribute": "language",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lineNumbers",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows line numbers (not part of the copied text).",
+              "attribute": "line-numbers",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "startLine",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of the first line with `line-numbers`.",
+              "attribute": "start-line",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "wrap",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Wraps long lines instead of scrolling sideways.",
+              "attribute": "wrap",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "wrapToggle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a button that toggles `wrap`.",
+              "attribute": "wrap-toggle",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "copyable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a copy button.",
+              "attribute": "copyable",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the scrolling code area (localise it).",
+              "attribute": "label",
+              "default": "'Code'"
+            },
+            {
+              "kind": "field",
+              "name": "copyLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the copy button (localise it).",
+              "attribute": "copy-label",
+              "default": "'Copy'"
+            },
+            {
+              "kind": "field",
+              "name": "copiedLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown and announced after a successful copy (localise it).",
+              "attribute": "copied-label",
+              "default": "'Copied'"
+            },
+            {
+              "kind": "field",
+              "name": "copyFailedLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Message announced when the clipboard refuses the text (localise it).",
+              "attribute": "copy-failed-label",
+              "default": "'Copy failed'"
+            },
+            {
+              "kind": "field",
+              "name": "wrapLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the wrap toggle (localise it).",
+              "attribute": "wrap-label",
+              "default": "'Wrap lines'"
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#resetTimer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#slotText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#copyState",
+              "privacy": "private",
+              "default": "'idle'"
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "The code that is shown and copied.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#readSlot",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "copy",
+              "return": {
+                "type": {
+                  "text": "Promise<boolean>"
+                }
+              },
+              "description": "Copies the code with the Clipboard API and announces the result.\nResolves to whether the clipboard accepted the text."
+            },
+            {
+              "kind": "field",
+              "name": "#toggleWrap",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderCode",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<CodeBlockCopyDetail>"
+              },
+              "description": "The copy button was used; `success` tells whether the clipboard accepted the text.",
+              "name": "und-copy"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<CodeBlockWrapDetail>"
+              },
+              "description": "The wrap toggle changed `wrap`.",
+              "name": "und-wrap-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The code as a string. Wins over the element's text.",
+              "fieldName": "code",
+              "attribute": "code"
+            },
+            {
+              "name": "language",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar,\nand exposed to styles and a future highlighter; it does not change how the\ncode is rendered in v1.",
+              "fieldName": "language",
+              "attribute": "language"
+            },
+            {
+              "name": "line-numbers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows line numbers (not part of the copied text).",
+              "fieldName": "lineNumbers",
+              "attribute": "line-numbers",
+              "default": "false"
+            },
+            {
+              "name": "start-line",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of the first line with `line-numbers`.",
+              "fieldName": "startLine",
+              "attribute": "start-line",
+              "default": "1"
+            },
+            {
+              "name": "wrap",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Wraps long lines instead of scrolling sideways.",
+              "fieldName": "wrap",
+              "attribute": "wrap",
+              "default": "false"
+            },
+            {
+              "name": "wrap-toggle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a button that toggles `wrap`.",
+              "fieldName": "wrapToggle",
+              "attribute": "wrap-toggle",
+              "default": "false"
+            },
+            {
+              "name": "copyable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a copy button.",
+              "fieldName": "copyable",
+              "attribute": "copyable",
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the scrolling code area (localise it).",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Code'"
+            },
+            {
+              "name": "copy-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the copy button (localise it).",
+              "fieldName": "copyLabel",
+              "attribute": "copy-label",
+              "default": "'Copy'"
+            },
+            {
+              "name": "copied-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown and announced after a successful copy (localise it).",
+              "fieldName": "copiedLabel",
+              "attribute": "copied-label",
+              "default": "'Copied'"
+            },
+            {
+              "name": "copy-failed-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Message announced when the clipboard refuses the text (localise it).",
+              "fieldName": "copyFailedLabel",
+              "attribute": "copy-failed-label",
+              "default": "'Copy failed'"
+            },
+            {
+              "name": "wrap-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the wrap toggle (localise it).",
+              "fieldName": "wrapLabel",
+              "attribute": "wrap-label",
+              "default": "'Wrap lines'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-code-block",
+          "customElement": true,
+          "summary": "A block of code with line numbers, wrapping and a copy button."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "dedent",
+          "declaration": {
+            "name": "dedent",
+            "module": "src/components/code-block/code-block.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndCodeBlock",
+          "declaration": {
+            "name": "UndCodeBlock",
+            "module": "src/components/code-block/code-block.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/code/code.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Inline code (a variable, a command, a file name) as a real `code` element.\nFor several lines use `und-code-block`.",
+          "name": "UndCode",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--und-code-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--und-code-fg"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-code-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `code` element.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The code text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-code'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-code",
+          "customElement": true,
+          "summary": "Inline code."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndCode",
+          "declaration": {
+            "name": "UndCode",
+            "module": "src/components/code/code.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/combobox/combobox.ts",
       "declarations": [
         {
@@ -6463,6 +7411,185 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/empty-state/empty-state.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "What to show when a list, table or page has nothing to show yet: an icon,\na heading, a short explanation and the actions that fix it (\"Create your\nfirst project\"). The heading is a real `h1` to `h6` (`heading-level`, 2 by\ndefault), so choose the level that fits the page outline. Empty parts are\nnot rendered.",
+          "name": "UndEmptyState",
+          "cssProperties": [
+            {
+              "description": "Padding around the content.",
+              "name": "--und-empty-state-padding"
+            },
+            {
+              "description": "Widest the text grows.",
+              "name": "--und-empty-state-max-width"
+            },
+            {
+              "description": "Color of the icon slot.",
+              "name": "--und-empty-state-icon-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The container.",
+              "name": "base"
+            },
+            {
+              "description": "Wrapper of the icon slot.",
+              "name": "icon"
+            },
+            {
+              "description": "The heading element.",
+              "name": "heading"
+            },
+            {
+              "description": "Wrapper of the explanation.",
+              "name": "description"
+            },
+            {
+              "description": "Wrapper of the actions.",
+              "name": "actions"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A decorative illustration or icon (give it `aria-hidden=\"true\"`).",
+              "name": "icon"
+            },
+            {
+              "description": "Rich heading content; replaces the `heading` attribute.",
+              "name": "heading"
+            },
+            {
+              "description": "The explanation.",
+              "name": ""
+            },
+            {
+              "description": "Buttons or links.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-empty-state'"
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Heading text (use the `heading` slot for rich content).",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "headingLevel",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Outline level of the heading, 1 to 6.",
+              "attribute": "heading-level",
+              "default": "2"
+            },
+            {
+              "kind": "field",
+              "name": "#filled",
+              "privacy": "private",
+              "default": "Object.freeze({})"
+            },
+            {
+              "kind": "method",
+              "name": "#onSlot",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "(event: Event) => void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "region",
+                  "type": {
+                    "text": "Region"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onIcon",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onHeading",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onDescription",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onActions",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Heading text (use the `heading` slot for rich content).",
+              "fieldName": "heading",
+              "attribute": "heading"
+            },
+            {
+              "name": "heading-level",
+              "type": {
+                "text": "number"
+              },
+              "description": "Outline level of the heading, 1 to 6.",
+              "fieldName": "headingLevel",
+              "attribute": "heading-level",
+              "default": "2"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-empty-state",
+          "customElement": true,
+          "summary": "An empty or zero-data placeholder with an icon, text and actions."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndEmptyState",
+          "declaration": {
+            "name": "UndEmptyState",
+            "module": "src/components/empty-state/empty-state.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/form-field/error-summary.ts",
       "declarations": [
         {
@@ -7544,6 +8671,137 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/heading/heading.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A real `h1` to `h6` whose visual size is independent of its level: pick the\nlevel for the document outline and the size for the design. Without `size`\nthe size follows the level. Lines grow taller for Indic scripts (Hindi,\nTamil, Bengali and so on) so vowel signs are never clipped.",
+          "name": "UndHeading",
+          "cssProperties": [
+            {
+              "description": "Text color.",
+              "name": "--und-heading-color"
+            },
+            {
+              "description": "Font size (overrides `size`).",
+              "name": "--und-heading-font-size"
+            },
+            {
+              "description": "Font weight.",
+              "name": "--und-heading-font-weight"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `h1` to `h6` element.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The heading text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-heading'"
+            },
+            {
+              "kind": "field",
+              "name": "level",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Outline level, 1 to 6. It becomes the element (`h1` to `h6`); anything\nelse falls back to 2.",
+              "attribute": "level",
+              "default": "2",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | '2xl' | undefined"
+              },
+              "description": "Visual size. Defaults by level (1 `xl`, 2 `lg`, 3 `md`, 4 to 6 `sm`).",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'muted'"
+              },
+              "description": "Color intent.",
+              "attribute": "tone",
+              "default": "'default'",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "level",
+              "type": {
+                "text": "number"
+              },
+              "description": "Outline level, 1 to 6. It becomes the element (`h1` to `h6`); anything\nelse falls back to 2.",
+              "fieldName": "level",
+              "attribute": "level",
+              "default": "2"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | '2xl' | undefined"
+              },
+              "description": "Visual size. Defaults by level (1 `xl`, 2 `lg`, 3 `md`, 4 to 6 `sm`).",
+              "fieldName": "size",
+              "attribute": "size"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'default' | 'muted'"
+              },
+              "description": "Color intent.",
+              "fieldName": "tone",
+              "attribute": "tone",
+              "default": "'default'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-heading",
+          "customElement": true,
+          "summary": "A heading with level semantics and an independent visual size."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndHeading",
+          "declaration": {
+            "name": "UndHeading",
+            "module": "src/components/heading/heading.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/icon-button/icon-button.ts",
       "declarations": [
         {
@@ -8574,6 +9832,646 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/icon/icon-registry.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "ICON_TAGS",
+          "type": {
+            "text": "[\n  'path',\n  'circle',\n  'ellipse',\n  'rect',\n  'line',\n  'polyline',\n  'polygon',\n]"
+          },
+          "default": "[ 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', ]",
+          "description": "The SVG elements an icon may use."
+        },
+        {
+          "kind": "function",
+          "name": "resolveIcon",
+          "return": {
+            "type": {
+              "text": "ResolvedIcon | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "definition",
+              "type": {
+                "text": "IconDefinition"
+              }
+            }
+          ],
+          "description": "Normalises a definition; `undefined` when it holds nothing drawable."
+        },
+        {
+          "kind": "function",
+          "name": "registerIcons",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "definitions",
+              "type": {
+                "text": "Record<string, IconDefinition>"
+              }
+            }
+          ],
+          "description": "Registers icons by name: `registerIcons({ check: 'M5 12l5 5L20 7' })`, or\nwith Lucide's data: `registerIcons({ check: Check })` where\n`import { Check } from 'lucide'`. Registering a name again replaces it;\nevery `und-icon` already showing that name redraws."
+        },
+        {
+          "kind": "function",
+          "name": "getIcon",
+          "return": {
+            "type": {
+              "text": "ResolvedIcon | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string | null | undefined"
+              }
+            }
+          ],
+          "description": "The registered icon with this name."
+        },
+        {
+          "kind": "function",
+          "name": "getIconNames",
+          "return": {
+            "type": {
+              "text": "string[]"
+            }
+          },
+          "description": "Names of all registered icons."
+        },
+        {
+          "kind": "function",
+          "name": "unregisterIcon",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Removes an icon (tests, hot reload)."
+        },
+        {
+          "kind": "function",
+          "name": "onIconsChange",
+          "return": {
+            "type": {
+              "text": "() => void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "listener",
+              "type": {
+                "text": "() => void"
+              }
+            }
+          ],
+          "description": "Runs `listener` after every registry change; returns the unsubscribe function."
+        },
+        {
+          "kind": "function",
+          "name": "buildIconNodes",
+          "return": {
+            "type": {
+              "text": "SVGElement[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "doc",
+              "type": {
+                "text": "Document"
+              }
+            },
+            {
+              "name": "nodes",
+              "type": {
+                "text": "readonly IconNode[]"
+              }
+            }
+          ],
+          "description": "Builds the SVG children for an icon with DOM calls and the attribute\nallowlist. Anything else is skipped (and `javascript:` or `href` never\nappear, since neither is an allowed attribute)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ICON_TAGS",
+          "declaration": {
+            "name": "ICON_TAGS",
+            "module": "src/components/icon/icon-registry.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "resolveIcon",
+          "declaration": {
+            "name": "resolveIcon",
+            "module": "src/components/icon/icon-registry.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerIcons",
+          "declaration": {
+            "name": "registerIcons",
+            "module": "src/components/icon/icon-registry.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getIcon",
+          "declaration": {
+            "name": "getIcon",
+            "module": "src/components/icon/icon-registry.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getIconNames",
+          "declaration": {
+            "name": "getIconNames",
+            "module": "src/components/icon/icon-registry.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "unregisterIcon",
+          "declaration": {
+            "name": "unregisterIcon",
+            "module": "src/components/icon/icon-registry.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "onIconsChange",
+          "declaration": {
+            "name": "onIconsChange",
+            "module": "src/components/icon/icon-registry.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "buildIconNodes",
+          "declaration": {
+            "name": "buildIconNodes",
+            "module": "src/components/icon/icon-registry.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/icon/icon.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Draws an icon from the registry (`registerIcons()`) or from a `definition`\nyou pass directly. Icons are path data and `[tag, attributes]` nodes, built\nwith DOM calls from an allowlist; SVG strings are not accepted, so an icon\ncan never inject markup. Lucide icons work as they are:\n`import { Check } from 'lucide'; registerIcons({ check: Check });`.\n\nIt is decorative by default (`aria-hidden`). Set `label` to give it a name\n(role `img`); an icon that is the only content of a button should be named\non the button instead. Strokes use `currentColor` and scale with the font\nsize unless `size` is set.",
+          "name": "UndIcon",
+          "cssProperties": [
+            {
+              "description": "Width and height (default 1em).",
+              "name": "--und-icon-size"
+            },
+            {
+              "description": "Stroke width on the 24 grid (default 2).",
+              "name": "--und-icon-stroke-width"
+            },
+            {
+              "description": "Color (default currentColor).",
+              "name": "--und-icon-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `svg` element.",
+              "name": "svg"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-icon'"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name of a registered icon.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "definition",
+              "privacy": "public",
+              "type": {
+                "text": "string | readonly string[] | readonly IconNode[] | { viewBox?: string; nodes: readonly (string | IconNode)[] } | undefined"
+              },
+              "description": "An icon given directly (property only): path data, an array of\n`[tag, attributes]` nodes or `{ viewBox, nodes }`. Wins over `name`."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name. Without it the icon is decorative and hidden from\nassistive technology.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | undefined"
+              },
+              "description": "Fixed size; without it the icon is `1em` (or `--und-icon-size`).",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "flipRtl",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mirrors the icon in right-to-left text (arrows, chevrons, \"back\").",
+              "attribute": "flip-rtl",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#unsubscribe",
+              "privacy": "private",
+              "type": {
+                "text": "(() => void) | undefined"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name of a registered icon.",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name. Without it the icon is decorative and hidden from\nassistive technology.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg' | 'xl' | undefined"
+              },
+              "description": "Fixed size; without it the icon is `1em` (or `--und-icon-size`).",
+              "fieldName": "size",
+              "attribute": "size"
+            },
+            {
+              "name": "flip-rtl",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Mirrors the icon in right-to-left text (arrows, chevrons, \"back\").",
+              "fieldName": "flipRtl",
+              "attribute": "flip-rtl",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-icon",
+          "customElement": true,
+          "summary": "An SVG icon drawn from registered path data."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndIcon",
+          "declaration": {
+            "name": "UndIcon",
+            "module": "src/components/icon/icon.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/info-tip/info-tip.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A small \"i\" button that opens a non-modal popover with help text. Unlike a\ntooltip it works with a keyboard (Enter or Space on the button, Escape to\nclose) and on touch (tap to open, tap outside to close), and its content\ncan hold links. Built on `und-popover`: top layer, anchor positioning,\nlight dismiss, focus returns to the button.\n\nName the button with `label` (\"About this setting\"): it is the accessible\nname of both the button and the popover. Use it for help that is a nice to\nhave; anything people must read to finish the task belongs in the page.",
+          "name": "UndInfoTip",
+          "cssProperties": [
+            {
+              "description": "Visible size of the icon.",
+              "name": "--und-info-tip-size"
+            },
+            {
+              "description": "Icon color.",
+              "name": "--und-info-tip-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The \"i\" button.",
+              "name": "trigger"
+            },
+            {
+              "description": "The und-popover element.",
+              "name": "popover"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The help text (plain text and links).",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-info-tip'"
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "typeof UndElement"
+                  }
+                },
+                {
+                  "name": "tagName",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element and the popover it is built on."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the button and the popover (localise it).",
+              "attribute": "label",
+              "default": "'More information'"
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
+              },
+              "description": "Preferred side of the popover relative to the button.",
+              "attribute": "placement",
+              "default": "'bottom'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the popover is open.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the popover."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the popover."
+            },
+            {
+              "kind": "field",
+              "name": "#popover",
+              "privacy": "private",
+              "type": {
+                "text": "UndPopover | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onAfterOpen",
+              "privacy": "private",
+              "description": "Keeps `open` in step when the popover opens or closes on its own."
+            },
+            {
+              "kind": "field",
+              "name": "#onAfterClose",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ open: boolean; reason: string }>"
+              },
+              "description": "The popover is about to open or close (from `und-popover`).",
+              "name": "und-open-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the button and the popover (localise it).",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'More information'"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
+              },
+              "description": "Preferred side of the popover relative to the button.",
+              "fieldName": "placement",
+              "attribute": "placement",
+              "default": "'bottom'"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the popover is open.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-info-tip",
+          "customElement": true,
+          "summary": "An \"i\" button that opens a help popover."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndInfoTip",
+          "declaration": {
+            "name": "UndInfoTip",
+            "module": "src/components/info-tip/info-tip.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/kbd/kbd.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A keyboard key or shortcut part (`Ctrl`, `Esc`, `K`) as a real `kbd`\nelement. Write a chord as several keys: `<und-kbd>Ctrl</und-kbd> +\n<und-kbd>K</und-kbd>`. Translate key names for your audience; they are\nplain text.",
+          "name": "UndKbd",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--und-kbd-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--und-kbd-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--und-kbd-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-kbd-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `kbd` element.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The key text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-kbd'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-kbd",
+          "customElement": true,
+          "summary": "A keyboard key."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndKbd",
+          "declaration": {
+            "name": "UndKbd",
+            "module": "src/components/kbd/kbd.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/link/link.ts",
       "declarations": [
         {
@@ -8796,6 +10694,252 @@
           "declaration": {
             "name": "UndLink",
             "module": "src/components/link/link.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/list/list-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One entry of an `und-list`. The default slot is the content; `leading` and\n`trailing` add an icon, avatar, badge or action before or after it. A\n`leading` slot replaces the bullet or number.",
+          "name": "UndListItem",
+          "cssParts": [
+            {
+              "description": "The item row.",
+              "name": "base"
+            },
+            {
+              "description": "The bullet or number (decorative).",
+              "name": "marker"
+            },
+            {
+              "description": "Wrapper of the leading slot.",
+              "name": "leading"
+            },
+            {
+              "description": "Wrapper of the content.",
+              "name": "content"
+            },
+            {
+              "description": "Wrapper of the trailing slot.",
+              "name": "trailing"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The item content (text, or text and a nested und-list).",
+              "name": ""
+            },
+            {
+              "description": "Content before the text; replaces the marker.",
+              "name": "leading"
+            },
+            {
+              "description": "Content after the text.",
+              "name": "trailing"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-list-item'"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#hasLeading",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#hasTrailing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "#marker",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onLeading",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onTrailing",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "context",
+              "privacy": "public"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-list-item",
+          "customElement": true,
+          "summary": "An entry of an und-list."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndListItem",
+          "declaration": {
+            "name": "UndListItem",
+            "module": "src/components/list/list-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/list/list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A list of `und-list-item`s: bulleted (`unordered`), numbered (`ordered`) or\nwithout markers (`plain`). The host has role `list` and the items role\n`listitem`, so assistive technology announces \"list, 3 items\". Markers are\ndecorative; numbers follow the page language (`Intl.NumberFormat`). Nested\nlists go inside an item.",
+          "name": "UndList",
+          "cssProperties": [
+            {
+              "description": "Space between items.",
+              "name": "--und-list-gap"
+            },
+            {
+              "description": "Color of the bullets and numbers.",
+              "name": "--und-list-marker-color"
+            },
+            {
+              "description": "Width reserved for the marker.",
+              "name": "--und-list-marker-width"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `und-list-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-list'"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'unordered' | 'ordered' | 'plain'"
+              },
+              "description": "Marker kind: bullets, numbers or none.",
+              "attribute": "type",
+              "default": "'unordered'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "start",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of the first item when `type` is `ordered`.",
+              "attribute": "start",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "'unordered' | 'ordered' | 'plain'"
+              },
+              "description": "Marker kind: bullets, numbers or none.",
+              "fieldName": "type",
+              "attribute": "type",
+              "default": "'unordered'"
+            },
+            {
+              "name": "start",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of the first item when `type` is `ordered`.",
+              "fieldName": "start",
+              "attribute": "start",
+              "default": "1"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-list",
+          "customElement": true,
+          "summary": "An ordered, unordered or plain list."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndList",
+          "declaration": {
+            "name": "UndList",
+            "module": "src/components/list/list.ts"
           }
         }
       ]
@@ -9942,6 +12086,231 @@
           "declaration": {
             "name": "UndMenu",
             "module": "src/components/menu/menu.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/metadata-list/metadata-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One label and value pair of an `und-metadata-list`. The `label` attribute\nis the term; the content is the value (text, a link, a badge...). The\nparent list draws both in a `dl`; on its own the item shows only its value.",
+          "name": "UndMetadataItem",
+          "slots": [
+            {
+              "description": "The value.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-metadata-item'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The term (plain text).",
+              "attribute": "label",
+              "default": "''",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The term (plain text).",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "''"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-metadata-item",
+          "customElement": true,
+          "summary": "A label and value pair of an und-metadata-list."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndMetadataItem",
+          "declaration": {
+            "name": "UndMetadataItem",
+            "module": "src/components/metadata-list/metadata-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/metadata-list/metadata-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A list of label and value pairs, rendered as one `dl` with a `dt` and a\n`dd` per `und-metadata-item` (so assistive technology reads \"term,\ndefinition\" pairs). Use `layout=\"inline\"` to put the label beside the\nvalue, which wraps below 320 px; `divided` draws a rule between rows.\n\nThe list reads the items' `label` and moves each item into its own row by\ngiving it a `slot` name (`row-0`, `row-1`, ...); do not set `slot` on the\nitems yourself.",
+          "name": "UndMetadataList",
+          "cssProperties": [
+            {
+              "description": "Space between rows.",
+              "name": "--und-metadata-list-gap"
+            },
+            {
+              "description": "Widest the label column grows (inline layout).",
+              "name": "--und-metadata-list-label-width"
+            },
+            {
+              "description": "Label color.",
+              "name": "--und-metadata-list-label-color"
+            },
+            {
+              "description": "Color of the rules (with `divided`).",
+              "name": "--und-metadata-list-divider"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `dl` element.",
+              "name": "list"
+            },
+            {
+              "description": "One label and value row.",
+              "name": "row"
+            },
+            {
+              "description": "The `dt` element.",
+              "name": "label"
+            },
+            {
+              "description": "The `dd` element.",
+              "name": "value"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `und-metadata-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-metadata-list'"
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "'stacked' | 'inline'"
+              },
+              "description": "Label column placement: `stacked` puts the label above the value,\n`inline` puts it beside the value.",
+              "attribute": "layout",
+              "default": "'stacked'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "divided",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a rule between rows.",
+              "attribute": "divided",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#items",
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#onItemChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "refresh",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Re-reads the items (labels and order). Called when the children change."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "layout",
+              "type": {
+                "text": "'stacked' | 'inline'"
+              },
+              "description": "Label column placement: `stacked` puts the label above the value,\n`inline` puts it beside the value.",
+              "fieldName": "layout",
+              "attribute": "layout",
+              "default": "'stacked'"
+            },
+            {
+              "name": "divided",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a rule between rows.",
+              "fieldName": "divided",
+              "attribute": "divided",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-metadata-list",
+          "customElement": true,
+          "summary": "Label and value pairs as a description list."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndMetadataList",
+          "declaration": {
+            "name": "UndMetadataList",
+            "module": "src/components/metadata-list/metadata-list.ts"
           }
         }
       ]
@@ -12621,6 +14990,135 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/shared/heading-tag.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "toHeadingLevel",
+          "return": {
+            "type": {
+              "text": "HeadingLevel"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "Clamps anything to a valid heading level (2 for junk)."
+        },
+        {
+          "kind": "function",
+          "name": "headingTag",
+          "return": {
+            "type": {
+              "text": "TemplateResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "level",
+              "type": {
+                "text": "HeadingLevel"
+              }
+            },
+            {
+              "name": "className",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "part",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "content",
+              "type": {
+                "text": "TemplateResult"
+              }
+            }
+          ],
+          "description": "Renders a real `<h1>` to `<h6>` (a static template per level, so no\ntemplate string is ever parsed at runtime)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "toHeadingLevel",
+          "declaration": {
+            "name": "toHeadingLevel",
+            "module": "src/components/shared/heading-tag.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "headingTag",
+          "declaration": {
+            "name": "headingTag",
+            "module": "src/components/shared/heading-tag.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/shared/indic.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "INDIC_LANGUAGES",
+          "type": {
+            "text": "[\n  'hi',\n  'mr',\n  'ne',\n  'bn',\n  'gu',\n  'pa',\n  'ta',\n  'te',\n  'kn',\n  'ml',\n  'or',\n  'as',\n  'sa',\n  'kok',\n]"
+          },
+          "default": "[ 'hi', 'mr', 'ne', 'bn', 'gu', 'pa', 'ta', 'te', 'kn', 'ml', 'or', 'as', 'sa', 'kok', ]",
+          "description": "Languages written in Indic scripts. Vowel signs and nukta hang below the\nbaseline and matras sit above the headline, so these need a taller line\nthan Latin (`--und-text-*-lh-indic` tokens; research 02 §2)."
+        },
+        {
+          "kind": "function",
+          "name": "indicLineHeight",
+          "return": {
+            "type": {
+              "text": "CSSResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "selector",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Shadow styles that switch `line-height` to `var(--_lh-indic)` for `selector`\nwhen the host (or any ancestor) is in an Indic language. The caller defines\n`--_lh-indic` next to its latin `--_lh`. Constant input only: nothing here\ncomes from the page."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "INDIC_LANGUAGES",
+          "declaration": {
+            "name": "INDIC_LANGUAGES",
+            "module": "src/components/shared/indic.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "indicLineHeight",
+          "declaration": {
+            "name": "indicLineHeight",
+            "module": "src/components/shared/indic.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/shared/light-styles.ts",
       "declarations": [
         {
@@ -12655,6 +15153,70 @@
           "declaration": {
             "name": "adoptLightStyles",
             "module": "src/components/shared/light-styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/shared/status-icons.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "TONE_GLYPHS",
+          "type": {
+            "text": "Record<StatusTone, SVGTemplateResult>"
+          },
+          "default": "{ info: svg`<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7.5v.5\"/>`, neutral: svg`<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7.5v.5\"/>`, success: svg`<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12.5 2.8 2.8L16.5 9.5\"/>`, warning: svg`<path d=\"M12 3.5 2.5 20h19z\"/><path d=\"M12 10v4.5M12 17.5v.5\"/>`, danger: svg`<path d=\"M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z\"/><path d=\"M12 7.5V13M12 16.5v.5\"/>`, }",
+          "description": "Decorative tone glyphs on the 24 grid (same as `und-alert`)."
+        },
+        {
+          "kind": "function",
+          "name": "strokeIcon",
+          "return": {
+            "type": {
+              "text": "TemplateResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "content",
+              "type": {
+                "text": "SVGTemplateResult"
+              }
+            }
+          ],
+          "description": "A decorative 24-grid stroke icon (hidden from assistive technology)."
+        },
+        {
+          "kind": "variable",
+          "name": "CLOSE_GLYPH",
+          "default": "svg`<path d=\"M6 6l12 12M18 6 6 18\"/>`"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "TONE_GLYPHS",
+          "declaration": {
+            "name": "TONE_GLYPHS",
+            "module": "src/components/shared/status-icons.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "strokeIcon",
+          "declaration": {
+            "name": "strokeIcon",
+            "module": "src/components/shared/status-icons.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CLOSE_GLYPH",
+          "declaration": {
+            "name": "CLOSE_GLYPH",
+            "module": "src/components/shared/status-icons.ts"
           }
         }
       ]
@@ -13985,6 +16547,132 @@
           "declaration": {
             "name": "UndSpinner",
             "module": "src/components/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/status-dot/status-dot.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A small status marker (online, failed, pending). The shape changes with the\ntone, so it is readable without color. Put the status in words: either as\nthe element's text (`<und-status-dot tone=\"success\">Online</und-status-dot>`,\nthe dot is then decorative) or, for a dot on its own, in `label`, which\nbecomes its accessible name.",
+          "name": "UndStatusDot",
+          "cssProperties": [
+            {
+              "description": "Size of the shape.",
+              "name": "--und-status-dot-size"
+            },
+            {
+              "description": "Color of the shape.",
+              "name": "--und-status-dot-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The shape.",
+              "name": "dot"
+            },
+            {
+              "description": "The wrapper of the visible text.",
+              "name": "text"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Optional visible status text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-status-dot'"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Color intent and shape.",
+              "attribute": "tone",
+              "default": "'neutral'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of a dot that has no visible text (\"Online\"). Ignored\nwhen the element has text.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "#hasText",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#onText",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Color intent and shape.",
+              "fieldName": "tone",
+              "attribute": "tone",
+              "default": "'neutral'"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of a dot that has no visible text (\"Online\"). Ignored\nwhen the element has text.",
+              "fieldName": "label",
+              "attribute": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-status-dot",
+          "customElement": true,
+          "summary": "A status marker whose meaning is also in its shape and name."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndStatusDot",
+          "declaration": {
+            "name": "UndStatusDot",
+            "module": "src/components/status-dot/status-dot.ts"
           }
         }
       ]
@@ -16717,6 +19405,190 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/text/text.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Body text with a size, weight and tone from the type scale, and optional\nline clamping (`lines`). Truncation is visual only: the whole text stays in\nthe DOM and in the accessibility tree, and there is no `title` tooltip\n(tooltips do not work on touch or for keyboard users; show the full text\nsomewhere reachable instead). Line height grows for Indic scripts so vowel\nsigns are never clipped, also when clamped.",
+          "name": "UndText",
+          "cssProperties": [
+            {
+              "description": "Text color.",
+              "name": "--und-text-color"
+            },
+            {
+              "description": "Font size (overrides `size`).",
+              "name": "--und-text-font-size"
+            },
+            {
+              "description": "Font weight (overrides `weight`).",
+              "name": "--und-text-font-weight"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The text wrapper.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-text'"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'inherit' | 'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Type scale step. `inherit` keeps the surrounding font size and line height.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "weight",
+              "privacy": "public",
+              "type": {
+                "text": "'regular' | 'medium' | 'semibold' | 'bold' | undefined"
+              },
+              "description": "Font weight. Unset keeps the weight of the size.",
+              "attribute": "weight",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'muted' | 'subtle' | 'accent' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Color intent.",
+              "attribute": "tone",
+              "default": "'default'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lines",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Clamps the text to this many lines and ends it with an ellipsis (visual\nonly; the full text stays available to assistive technology). Unset or 0\nshows all of it. A clamped text is block level.",
+              "attribute": "lines",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "block",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lays the text out as a block instead of inline.",
+              "attribute": "block",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "#clamp",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "description": "The valid clamp, or 0."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "'inherit' | 'xs' | 'sm' | 'md' | 'lg'"
+              },
+              "description": "Type scale step. `inherit` keeps the surrounding font size and line height.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "weight",
+              "type": {
+                "text": "'regular' | 'medium' | 'semibold' | 'bold' | undefined"
+              },
+              "description": "Font weight. Unset keeps the weight of the size.",
+              "fieldName": "weight",
+              "attribute": "weight"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'default' | 'muted' | 'subtle' | 'accent' | 'success' | 'warning' | 'danger'"
+              },
+              "description": "Color intent.",
+              "fieldName": "tone",
+              "attribute": "tone",
+              "default": "'default'"
+            },
+            {
+              "name": "lines",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Clamps the text to this many lines and ends it with an ellipsis (visual\nonly; the full text stays available to assistive technology). Unset or 0\nshows all of it. A clamped text is block level.",
+              "fieldName": "lines",
+              "attribute": "lines"
+            },
+            {
+              "name": "block",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lays the text out as a block instead of inline.",
+              "fieldName": "block",
+              "attribute": "block",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-text",
+          "customElement": true,
+          "summary": "Text with size, weight, tone and optional line clamping."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndText",
+          "declaration": {
+            "name": "UndText",
+            "module": "src/components/text/text.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/textarea/textarea.ts",
       "declarations": [
         {
@@ -17634,6 +20506,584 @@
           "declaration": {
             "name": "UndTextarea",
             "module": "src/components/textarea/textarea.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/thumbnail/thumbnail.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "toAspectRatio",
+          "return": {
+            "type": {
+              "text": "string | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string | undefined"
+              }
+            }
+          ],
+          "description": "The CSS `aspect-ratio` for a `ratio` value, or `undefined` when it is junk."
+        },
+        {
+          "kind": "class",
+          "description": "An image in a box with a fixed aspect ratio (so the page does not jump\nwhile it loads) and a fallback when there is no `src` or it fails. The\nsource goes through the URL allowlist (`http(s)`, `blob:`, `data:image/`\nand relative URLs). `alt` is required: use `alt=\"\"` only when a caption\nnext to the image already says what it shows. The fallback slot (or a\ndefault picture icon) takes the image's place and keeps its name.",
+          "name": "UndThumbnail",
+          "cssProperties": [
+            {
+              "description": "Inline size of the box.",
+              "name": "--und-thumbnail-width"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-thumbnail-radius"
+            },
+            {
+              "description": "Background behind the image and the fallback.",
+              "name": "--und-thumbnail-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The box.",
+              "name": "base"
+            },
+            {
+              "description": "The `img` element.",
+              "name": "image"
+            },
+            {
+              "description": "Wrapper of the fallback.",
+              "name": "fallback"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Shown when the image is missing or fails (default: a picture icon).",
+              "name": "fallback"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-thumbnail'"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image URL. Only http(s), blob, `data:image/...` and relative URLs load.",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "alt",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text alternative. Required; `\"\"` marks the image decorative.",
+              "attribute": "alt"
+            },
+            {
+              "kind": "field",
+              "name": "ratio",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Aspect ratio as `16/9`, `4:3` or a number (width over height). Default 1.",
+              "attribute": "ratio"
+            },
+            {
+              "kind": "field",
+              "name": "fit",
+              "privacy": "public",
+              "type": {
+                "text": "'cover' | 'contain'"
+              },
+              "description": "How the image fills the box.",
+              "attribute": "fit",
+              "default": "'cover'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "'lazy' | 'eager'"
+              },
+              "description": "Image loading strategy.",
+              "attribute": "loading",
+              "default": "'lazy'"
+            },
+            {
+              "kind": "field",
+              "name": "#failed",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#onLoad",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onError",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<undefined>"
+              },
+              "description": "The image loaded.",
+              "name": "und-load"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<undefined>"
+              },
+              "description": "The image failed; the fallback is shown.",
+              "name": "und-error"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image URL. Only http(s), blob, `data:image/...` and relative URLs load.",
+              "fieldName": "src",
+              "attribute": "src"
+            },
+            {
+              "name": "alt",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text alternative. Required; `\"\"` marks the image decorative.",
+              "fieldName": "alt",
+              "attribute": "alt"
+            },
+            {
+              "name": "ratio",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Aspect ratio as `16/9`, `4:3` or a number (width over height). Default 1.",
+              "fieldName": "ratio",
+              "attribute": "ratio"
+            },
+            {
+              "name": "fit",
+              "type": {
+                "text": "'cover' | 'contain'"
+              },
+              "description": "How the image fills the box.",
+              "fieldName": "fit",
+              "attribute": "fit",
+              "default": "'cover'"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "'lazy' | 'eager'"
+              },
+              "description": "Image loading strategy.",
+              "fieldName": "loading",
+              "attribute": "loading",
+              "default": "'lazy'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-thumbnail",
+          "customElement": true,
+          "summary": "An image with an aspect ratio and a fallback."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "toAspectRatio",
+          "declaration": {
+            "name": "toAspectRatio",
+            "module": "src/components/thumbnail/thumbnail.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndThumbnail",
+          "declaration": {
+            "name": "UndThumbnail",
+            "module": "src/components/thumbnail/thumbnail.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/timestamp/timestamp.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A date and time in a real `time` element, formatted for the reader's\nlanguage with `Intl.DateTimeFormat` (absolute) or `Intl.RelativeTimeFormat`\n(\"3 hours ago\", relative). The language is the `lang` of the page or of an\nancestor, or the `locale` attribute. In relative mode the text refreshes on\na timer that only runs while the element is connected, the tab is visible\nand the element is in the viewport; the change is not announced.\n\nGive `datetime` an ISO 8601 string (with an offset, such as\n`2026-12-02T09:30:00+05:30`), a `Date` or epoch milliseconds. The element's\nown text is shown when `datetime` is missing or invalid.",
+          "name": "UndTimestamp",
+          "cssProperties": [
+            {
+              "description": "Text color.",
+              "name": "--und-timestamp-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `time` element.",
+              "name": "time"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Fallback text shown when `datetime` is missing or invalid.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-timestamp'"
+            },
+            {
+              "kind": "field",
+              "name": "datetime",
+              "privacy": "public",
+              "type": {
+                "text": "string | number | Date | undefined"
+              },
+              "description": "The moment: an ISO 8601 string, a `Date` or epoch milliseconds.",
+              "attribute": "datetime"
+            },
+            {
+              "kind": "field",
+              "name": "mode",
+              "privacy": "public",
+              "type": {
+                "text": "'absolute' | 'relative'"
+              },
+              "description": "`absolute` writes the date and time, `relative` writes \"3 hours ago\" and\nkeeps it current while the element is visible.",
+              "attribute": "mode",
+              "default": "'absolute'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "'datetime' | 'date' | 'time'"
+              },
+              "description": "What an absolute timestamp shows.",
+              "attribute": "format",
+              "default": "'datetime'"
+            },
+            {
+              "kind": "field",
+              "name": "dateStyle",
+              "privacy": "public",
+              "type": {
+                "text": "'full' | 'long' | 'medium' | 'short' | undefined"
+              },
+              "description": "`Intl.DateTimeFormat` date style (default `medium`).",
+              "attribute": "date-style"
+            },
+            {
+              "kind": "field",
+              "name": "timeStyle",
+              "privacy": "public",
+              "type": {
+                "text": "'full' | 'long' | 'medium' | 'short' | undefined"
+              },
+              "description": "`Intl.DateTimeFormat` time style (default `short`).",
+              "attribute": "time-style"
+            },
+            {
+              "kind": "field",
+              "name": "relativeStyle",
+              "privacy": "public",
+              "type": {
+                "text": "'long' | 'short' | 'narrow'"
+              },
+              "description": "Width of relative text (\"3 hours ago\", \"3 hr. ago\", \"3h ago\").",
+              "attribute": "relative-style",
+              "default": "'long'"
+            },
+            {
+              "kind": "field",
+              "name": "numeric",
+              "privacy": "public",
+              "type": {
+                "text": "'auto' | 'always'"
+              },
+              "description": "`auto` says \"yesterday\" and \"now\"; `always` says \"1 day ago\" and \"0 seconds ago\".",
+              "attribute": "numeric",
+              "default": "'auto'"
+            },
+            {
+              "kind": "field",
+              "name": "timeZone",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "IANA time zone for absolute text (`Asia/Kolkata`). Default: the viewer's.",
+              "attribute": "time-zone"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "BCP 47 language tag. Default: the `lang` of the page or an ancestor.",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#inView",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "IntersectionObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "date",
+              "type": {
+                "text": "Date | undefined"
+              },
+              "description": "The moment as a Date, or `undefined` when it is missing or invalid.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#stop",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#schedule",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Runs only for a connected, visible, in-view relative timestamp."
+            },
+            {
+              "kind": "method",
+              "name": "#setInView",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "inView",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onVisibility",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#text",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "date",
+                  "type": {
+                    "text": "Date"
+                  }
+                }
+              ],
+              "description": "The text for the current moment."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "datetime",
+              "type": {
+                "text": "string | number | Date | undefined"
+              },
+              "description": "The moment: an ISO 8601 string, a `Date` or epoch milliseconds.",
+              "fieldName": "datetime",
+              "attribute": "datetime"
+            },
+            {
+              "name": "mode",
+              "type": {
+                "text": "'absolute' | 'relative'"
+              },
+              "description": "`absolute` writes the date and time, `relative` writes \"3 hours ago\" and\nkeeps it current while the element is visible.",
+              "fieldName": "mode",
+              "attribute": "mode",
+              "default": "'absolute'"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "'datetime' | 'date' | 'time'"
+              },
+              "description": "What an absolute timestamp shows.",
+              "fieldName": "format",
+              "attribute": "format",
+              "default": "'datetime'"
+            },
+            {
+              "name": "date-style",
+              "type": {
+                "text": "'full' | 'long' | 'medium' | 'short' | undefined"
+              },
+              "description": "`Intl.DateTimeFormat` date style (default `medium`).",
+              "fieldName": "dateStyle",
+              "attribute": "date-style"
+            },
+            {
+              "name": "time-style",
+              "type": {
+                "text": "'full' | 'long' | 'medium' | 'short' | undefined"
+              },
+              "description": "`Intl.DateTimeFormat` time style (default `short`).",
+              "fieldName": "timeStyle",
+              "attribute": "time-style"
+            },
+            {
+              "name": "relative-style",
+              "type": {
+                "text": "'long' | 'short' | 'narrow'"
+              },
+              "description": "Width of relative text (\"3 hours ago\", \"3 hr. ago\", \"3h ago\").",
+              "fieldName": "relativeStyle",
+              "attribute": "relative-style",
+              "default": "'long'"
+            },
+            {
+              "name": "numeric",
+              "type": {
+                "text": "'auto' | 'always'"
+              },
+              "description": "`auto` says \"yesterday\" and \"now\"; `always` says \"1 day ago\" and \"0 seconds ago\".",
+              "fieldName": "numeric",
+              "attribute": "numeric",
+              "default": "'auto'"
+            },
+            {
+              "name": "time-zone",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "IANA time zone for absolute text (`Asia/Kolkata`). Default: the viewer's.",
+              "fieldName": "timeZone",
+              "attribute": "time-zone"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "BCP 47 language tag. Default: the `lang` of the page or an ancestor.",
+              "fieldName": "locale",
+              "attribute": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-timestamp",
+          "customElement": true,
+          "summary": "A formatted date and time in a time element."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndTimestamp",
+          "declaration": {
+            "name": "UndTimestamp",
+            "module": "src/components/timestamp/timestamp.ts"
           }
         }
       ]

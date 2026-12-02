@@ -244,6 +244,8 @@ Each component has a YAML spec in [`specs/components`](specs/components) that de
 
 **Navigation and data**: [alert](specs/components/alert.yaml), [accordion](specs/components/accordion.yaml), [tabs](specs/components/tabs.yaml) (with `und-tab` and `und-tab-panel`), [breadcrumb](specs/components/breadcrumb.yaml) (with `und-breadcrumb-item`), [pagination](specs/components/pagination.yaml), [table](specs/components/table.yaml)
 
+**Content and typography**: [heading](specs/components/heading.yaml), [text](specs/components/text.yaml), [kbd](specs/components/kbd.yaml), [code](specs/components/code.yaml), [blockquote](specs/components/blockquote.yaml), [code block](specs/components/code-block.yaml), [list](specs/components/list.yaml) (with [list item](specs/components/list-item.yaml)), [metadata list](specs/components/metadata-list.yaml) (with [metadata item](specs/components/metadata-item.yaml)), [empty state](specs/components/empty-state.yaml), [status dot](specs/components/status-dot.yaml), [timestamp](specs/components/timestamp.yaml), [thumbnail](specs/components/thumbnail.yaml), [icon](specs/components/icon.yaml), [banner](specs/components/banner.yaml), [info tip](specs/components/info-tip.yaml)
+
 ## Theming
 
 The design language is "quiet precision, warm motion, every script": neutral surfaces, one accent colour, motion from springs, and real support for Indic scripts. Colours are generated as 12-step OKLCH scales.
