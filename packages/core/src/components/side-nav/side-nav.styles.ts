@@ -1,0 +1,446 @@
+import { css } from 'lit';
+
+/**
+ * Shadow styles for `und-side-nav`, `und-side-nav-section`,
+ * `und-side-nav-heading` and `und-side-nav-item`. `@und-ui/css`
+ * (`.und-side-nav`) reads the same custom properties; a parity test keeps the
+ * two lists in sync.
+ */
+export const sideNavStyles = css`
+  @layer und.components {
+    :host {
+      display: block;
+      box-sizing: border-box;
+      inline-size: var(--und-side-nav-width, 16rem);
+      transition: inline-size var(--und-duration-fast, 120ms) ease;
+    }
+
+    :host([collapsed]) {
+      inline-size: var(--und-side-nav-rail-width, 3.5rem);
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--und-side-nav-gap, 0.25rem);
+      box-sizing: border-box;
+      block-size: 100%;
+      padding: var(--und-side-nav-padding, 0.5rem);
+    }
+
+    .list {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: var(--und-side-nav-gap, 0.25rem);
+      min-block-size: 0;
+      overflow-y: auto;
+    }
+
+    :host([collapsed]) .list {
+      overflow: visible;
+    }
+
+    .toggle {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-end;
+      box-sizing: border-box;
+      min-block-size: var(--und-target-min, 24px);
+      min-inline-size: var(--und-target-min, 24px);
+      padding: 0.375rem;
+      border: 0;
+      border-radius: var(--und-radius-control, 6px);
+      background: transparent;
+      color: var(--und-fg-muted, #4a5059);
+      cursor: pointer;
+    }
+
+    :host([collapsed]) .toggle {
+      align-self: center;
+    }
+
+    .toggle:hover {
+      color: var(--und-fg-default, #1a1d21);
+    }
+
+    .toggle:focus-visible {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: var(--und-focus-ring-offset, 2px);
+    }
+
+    .toggle svg {
+      inline-size: 1.25em;
+      block-size: 1.25em;
+      transition: transform var(--und-duration-fast, 120ms) ease;
+    }
+
+    :host([collapsed]) .toggle svg {
+      transform: scaleX(-1);
+    }
+
+    :host(:dir(rtl)) .toggle svg {
+      transform: scaleX(-1);
+    }
+
+    :host(:dir(rtl)[collapsed]) .toggle svg {
+      transform: none;
+    }
+
+    @media (pointer: coarse) {
+      .toggle {
+        min-block-size: var(--und-target-min-coarse, 44px);
+        min-inline-size: var(--und-target-min-coarse, 44px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :host,
+      .toggle svg {
+        transition: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .toggle {
+        color: ButtonText;
+      }
+
+      .toggle:focus-visible {
+        outline-color: Highlight;
+      }
+    }
+  }
+`;
+
+export const sideNavItemStyles = css`
+  @layer und.components {
+    :host {
+      position: relative;
+      display: block;
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+
+    .link {
+      box-sizing: border-box;
+      display: flex;
+      gap: 0.75em;
+      align-items: center;
+      inline-size: 100%;
+      min-block-size: var(--und-side-nav-item-height, 2.5rem);
+      min-inline-size: var(--und-target-min, 24px);
+      margin: 0;
+      padding-block: 0;
+      padding-inline: var(--und-side-nav-item-padding-inline, 0.75rem);
+      border: 0;
+      border-inline-start: var(--und-side-nav-indicator-width, 3px) solid transparent;
+      border-radius: var(--und-radius-control, 6px);
+      background: transparent;
+      color: var(--und-fg-muted, #4a5059);
+      font: inherit;
+      font-weight: var(--und-side-nav-font-weight, 500);
+      line-height: 1.5;
+      text-align: start;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        color var(--und-duration-fast, 120ms) ease,
+        background-color var(--und-duration-fast, 120ms) ease;
+    }
+
+    .link:hover {
+      background: var(--und-bg-subtle, #f1f2f5);
+      color: var(--und-fg-default, #1a1d21);
+    }
+
+    :host([current]) .link {
+      border-inline-start-color: var(
+        --und-side-nav-indicator-color,
+        var(--und-accent-solid, #504bf2)
+      );
+      background: var(--und-bg-subtle, #f1f2f5);
+      color: var(--und-fg-default, #1a1d21);
+    }
+
+    .link:focus-visible {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+    }
+
+    :host([disabled]) .link {
+      cursor: not-allowed;
+      opacity: var(--und-disabled-opacity, 0.55);
+    }
+
+    .icon {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      inline-size: 1.25em;
+      block-size: 1.25em;
+    }
+
+    .icon[hidden] {
+      display: none;
+    }
+
+    .label {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .end {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+    }
+
+    /* Collapsed rail: the label stays in the accessibility tree, hidden visually. */
+    :host([rail]) .link {
+      justify-content: center;
+      padding-inline: 0;
+    }
+
+    :host([rail]) .label,
+    :host([rail]) .end {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .tip {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: calc(100% + 0.5rem);
+      z-index: 1;
+      display: none;
+      max-inline-size: 16rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--und-radius-control, 6px);
+      background: var(--und-fg-default, #1a1d21);
+      color: var(--und-bg-surface, #fff);
+      font-size: 0.875rem;
+      line-height: 1.4;
+      white-space: nowrap;
+      pointer-events: none;
+      transform: translateY(-50%);
+    }
+
+    :host([rail]:not([data-tip-dismissed])) .link:hover ~ .tip,
+    :host([rail]:not([data-tip-dismissed])) .link:focus-visible ~ .tip {
+      display: block;
+    }
+
+    @media (pointer: coarse) {
+      .link {
+        min-block-size: max(
+          var(--und-side-nav-item-height, 2.5rem),
+          var(--und-target-min-coarse, 44px)
+        );
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link {
+        transition: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .link {
+        color: LinkText;
+      }
+
+      :host([current]) .link {
+        border-inline-start-color: Highlight;
+        border-inline-start-width: calc(var(--und-side-nav-indicator-width, 3px) * 2);
+        background: Canvas;
+        color: LinkText;
+      }
+
+      .link:focus-visible {
+        outline-color: Highlight;
+      }
+
+      :host([disabled]) .link {
+        color: GrayText;
+        opacity: 1;
+      }
+
+      .tip {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        color: CanvasText;
+      }
+    }
+  }
+`;
+
+export const sideNavSectionStyles = css`
+  @layer und.components {
+    :host {
+      display: block;
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+
+    .toggle {
+      box-sizing: border-box;
+      display: flex;
+      gap: 0.75em;
+      align-items: center;
+      inline-size: 100%;
+      min-block-size: var(--und-side-nav-item-height, 2.5rem);
+      min-inline-size: var(--und-target-min, 24px);
+      margin: 0;
+      padding-block: 0;
+      padding-inline: var(--und-side-nav-item-padding-inline, 0.75rem);
+      border: 0;
+      border-inline-start: var(--und-side-nav-indicator-width, 3px) solid transparent;
+      border-radius: var(--und-radius-control, 6px);
+      background: transparent;
+      color: var(--und-fg-muted, #4a5059);
+      font: inherit;
+      font-weight: var(--und-side-nav-font-weight, 500);
+      line-height: 1.5;
+      text-align: start;
+      cursor: pointer;
+    }
+
+    .toggle:hover {
+      background: var(--und-bg-subtle, #f1f2f5);
+      color: var(--und-fg-default, #1a1d21);
+    }
+
+    .toggle:focus-visible {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+    }
+
+    .icon {
+      display: inline-flex;
+      flex: none;
+      inline-size: 1.25em;
+      block-size: 1.25em;
+    }
+
+    .icon[hidden] {
+      display: none;
+    }
+
+    .label {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+    }
+
+    .chevron {
+      flex: none;
+      inline-size: 1em;
+      block-size: 1em;
+      transform: rotate(90deg);
+      transition: transform var(--und-duration-fast, 120ms) ease;
+    }
+
+    :host([expanded]) .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--und-side-nav-gap, 0.25rem);
+      margin-block-start: var(--und-side-nav-gap, 0.25rem);
+      padding-inline-start: var(--und-side-nav-nested-indent, 1.5rem);
+    }
+
+    .panel[hidden] {
+      display: none;
+    }
+
+    :host([rail]) .label,
+    :host([rail]) .chevron {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    :host([rail]) .toggle {
+      justify-content: center;
+      padding-inline: 0;
+    }
+
+    @media (pointer: coarse) {
+      .toggle {
+        min-block-size: max(
+          var(--und-side-nav-item-height, 2.5rem),
+          var(--und-target-min-coarse, 44px)
+        );
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chevron {
+        transition: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .toggle {
+        color: ButtonText;
+      }
+
+      .toggle:focus-visible {
+        outline-color: Highlight;
+      }
+    }
+  }
+`;
+
+export const sideNavHeadingStyles = css`
+  @layer und.components {
+    :host {
+      display: block;
+      padding-block: 0.75rem 0.25rem;
+      padding-inline: var(--und-side-nav-item-padding-inline, 0.75rem);
+      color: var(--und-fg-muted, #4a5059);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    :host([hidden]),
+    :host([rail]) {
+      display: none;
+    }
+
+    @media (forced-colors: active) {
+      :host {
+        color: CanvasText;
+      }
+    }
+  }
+`;
