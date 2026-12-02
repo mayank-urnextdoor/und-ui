@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: grid-item
+name: Grid item
+tag: und-grid-item
+specVersion: 0.1.0
+summary: A grid cell with column and row span control.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [cell]
+
+props:
+  span:
+    type: string
+    attribute: span
+    description: 'Columns to span (1 to 12), or full for the whole row.'
+  rowSpan:
+    type: number
+    attribute: row-span
+    description: Rows to span (1 to 6).
+
+slots:
+  default: Cell content.
+
+states: [enabled]
+
+tokens:
+  gap: space.4
+
+a11y:
+  role: none (layout only)
+  name: Not named; it adds no landmark and no semantics.
+  keyboard: []
+  notes:
+    - 'Pure layout: children keep their own roles and tab order.'
+    - 'Uses logical properties, so it mirrors in right-to-left.'
+    - A span wider than the column count of a fixed grid adds implicit columns; keep spans within columns.
+
+platforms:
+  web:
+    element: und-grid-item
+    cssClass: .und-grid-item
+    notes: 'Any element works as a grid child; this one adds span and row-span. The CSS twin is .und-grid__item with --span-N, --span-full and --row-span-N.'
+  flutter:
+    mapping: GridView with a SliverGridDelegate and StaggeredGrid tiles.
+  swiftui:
+    mapping: GridRow with gridCellColumns.
+  compose:
+    mapping: GridItemSpan in LazyVerticalGrid.
+  react-native:
+    mapping: A View with a flexBasis spanning columns.

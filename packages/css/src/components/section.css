@@ -1,0 +1,51 @@
+/*
+ * .und-section: the CSS-only twin of <und-section>.
+ *
+ *   <section class="und-section und-section--padding-6" aria-labelledby="news-title">
+ *     <h2 id="news-title">News</h2>
+ *     ...
+ *   </section>
+ *
+ * A <section> is a region landmark only with an accessible name: give it
+ * aria-labelledby (pointing at its heading) or aria-label, and leave both
+ * off when it is not worth a landmark.
+ */
+@layer und.components {
+  .und-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--und-section-gap, var(--und-gap-stack-md, 1rem));
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--und-section-padding, 0);
+  }
+
+  .und-section--subtle {
+    background-color: var(--und-bg-subtle, #f9f9fb);
+    color: var(--und-fg-default, #23252c);
+  }
+
+  .und-section--padding-0 {
+    padding: var(--und-section-padding, 0);
+  }
+
+  .und-section--padding-2 {
+    padding: var(--und-section-padding, var(--und-space-2, 0.5rem));
+  }
+
+  .und-section--padding-4 {
+    padding: var(--und-section-padding, var(--und-space-4, 1rem));
+  }
+
+  .und-section--padding-6 {
+    padding: var(--und-section-padding, var(--und-space-6, 1.5rem));
+  }
+
+  .und-section--padding-8 {
+    padding: var(--und-section-padding, var(--und-space-8, 2rem));
+  }
+
+  .und-section--padding-12 {
+    padding: var(--und-section-padding, var(--und-space-12, 3rem));
+  }
+}

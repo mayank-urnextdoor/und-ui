@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: aspect-ratio
+name: Aspect ratio
+tag: und-aspect-ratio
+specVersion: 0.1.0
+summary: A box with a fixed aspect ratio that fills slotted media.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [container]
+
+props:
+  ratio:
+    type: string
+    default: 1/1
+    attribute: ratio
+    description: 'Width over height: 16/9, 4:3 or a number such as 1.5. Presets (1/1, 4/3, 3/2, 16/9, 21/9, 9/16, 3/4, 2/3) work before the element upgrades.'
+  fit:
+    type: enum
+    values: [cover, contain, fill]
+    default: cover
+    attribute: fit
+    description: How an image or video fills the box.
+
+slots:
+  default: The media or content to fit.
+
+states: [enabled]
+
+tokens:
+  fit: none
+
+a11y:
+  role: none (layout only)
+  name: Not named; it adds no landmark and no semantics.
+  keyboard: []
+  notes:
+    - 'Pure layout: children keep their own roles and tab order.'
+    - 'Uses logical properties, so it mirrors in right-to-left.'
+    - Reserves space so a late-loading image does not shift the page (WCAG 2.2 stable layout).
+    - Images keep their own alt text; the box adds none.
+
+platforms:
+  web:
+    element: und-aspect-ratio
+    cssClass: .und-aspect-ratio
+    notes: aspect-ratio on the host with the slotted child filling it. The CSS twin is .und-aspect-ratio with --16x9 style presets or the --und-aspect-ratio property.
+  flutter:
+    mapping: AspectRatio.
+  swiftui:
+    mapping: 'aspectRatio(_:contentMode:).'
+  compose:
+    mapping: Modifier.aspectRatio.
+  react-native:
+    mapping: View with the aspectRatio style.
