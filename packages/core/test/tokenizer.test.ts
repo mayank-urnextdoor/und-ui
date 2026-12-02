@@ -7,7 +7,7 @@ import {
 } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { commands, server, userEvent } from 'vitest/browser';
 import '../src/tokenizer.js';
 import type { UndTokenizer } from '../src/tokenizer.js';
 import type { UndToken } from '../src/token.js';
@@ -111,17 +111,21 @@ describe('und-tokenizer', () => {
     await vi.waitFor(() => expect(live()).toBe('Maximum of 2 reached'));
   });
 
-  it('splits pasted text at separators and line breaks', async () => {
-    const { el } = await mount();
-    input(el).focus();
-    const data = new DataTransfer();
-    data.setData('text', 'alpha, beta\ngamma');
-    input(el).dispatchEvent(
-      new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }),
-    );
-    await el.updateComplete;
-    expect(el.value).toEqual(['alpha', 'beta', 'gamma']);
-  });
+  // Firefox ignores clipboardData passed to the ClipboardEvent constructor.
+  it.skipIf(server.browser === 'firefox')(
+    'splits pasted text at separators and line breaks',
+    async () => {
+      const { el } = await mount();
+      input(el).focus();
+      const data = new DataTransfer();
+      data.setData('text', 'alpha, beta\ngamma');
+      input(el).dispatchEvent(
+        new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }),
+      );
+      await el.updateComplete;
+      expect(el.value).toEqual(['alpha', 'beta', 'gamma']);
+    },
+  );
 
   it('leaves single-word paste to the input', async () => {
     const { el } = await mount();
