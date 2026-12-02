@@ -1,11 +1,14 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
 import '@und-ui/core/radio-group.js';
 import type { UndRadioGroup as UndRadioGroupElement } from '@und-ui/core';
 
-/** A labelled group of radio options with description and error. */
+/** A labelled group of radio options with description and error.
+ *
+ * Native events (`input`, `change`) are not outputs: bind them on the
+ * element as usual, for example `(input)="..."`. */
 @Component({
   selector: 'und-radio-group',
   template: '<ng-content></ng-content>',
@@ -93,20 +96,5 @@ export class UndRadioGroup {
   }
   get orientation(): UndRadioGroupElement['orientation'] {
     return this.#el.orientation;
-  }
-
-  /** Native `input` from the option that became checked. */
-  @Output() readonly input = new EventEmitter<InputEvent>();
-  /** Native `change` from the option that became checked (`event.target.value` is the new value). */
-  @Output() readonly change = new EventEmitter<Event>();
-
-  constructor() {
-    const zone = inject(NgZone);
-    this.#el.addEventListener('input', (event) =>
-      zone.run(() => this.input.emit(event as InputEvent)),
-    );
-    this.#el.addEventListener('change', (event) =>
-      zone.run(() => this.change.emit(event as Event)),
-    );
   }
 }

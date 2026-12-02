@@ -1,14 +1,26 @@
 {
   "name": "@und-ui/vue",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Generated Vue 3 components, plugin and GlobalComponents types for UND UI web components.",
   "license": "MIT",
+  "keywords": [
+    "vue",
+    "web-components",
+    "design-system",
+    "ui",
+    "und-ui"
+  ],
+  "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/vue#readme",
+  "bugs": {
+    "url": "https://github.com/mayank-urnextdoor/und-ui/issues"
+  },
   "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
     "directory": "packages/vue"
   },
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -17,12 +29,17 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "scripts": {
     "build": "node ../../tools/codegen/wrappers.mjs --target vue && tsc -p tsconfig.build.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit && vue-tsc -p test/strict/tsconfig.json",
+    "test": "vitest run",
+    "test:chromium": "vitest run"
   },
   "dependencies": {
     "@und-ui/core": "workspace:*"
@@ -31,6 +48,15 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "vue": "^3.5.46"
+    "@und-ui/test-utils": "workspace:*",
+    "@vitest/browser-playwright": "^4.1.12",
+    "playwright": "^1.65.1",
+    "vitest": "^4.1.12",
+    "vue": "^3.5.46",
+    "vue-tsc": "^3.3.14"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

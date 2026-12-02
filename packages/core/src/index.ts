@@ -22,7 +22,7 @@ export {
   getFieldStrings,
   setFieldStrings,
   type FieldStrings,
-} from './components/form-field/field-base.js';
+} from './components/form-field/field-helpers.js';
 export * from './components/text-field/text-field.js';
 export * from './components/textarea/textarea.js';
 export * from './components/checkbox/checkbox.js';

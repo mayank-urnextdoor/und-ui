@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/divider.js';
 import type { UndDivider as UndDividerElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Separates content, optionally with a label. */
 export const UndDivider = defineComponent({
   name: 'UndDivider',
   props: {
+    ...nativeListenerProps,
     /** Direction of the line. */
     orientation: { type: String as PropType<UndDividerElement['orientation']>, default: undefined },
     /** Purely visual: hides the divider from assistive technology. */

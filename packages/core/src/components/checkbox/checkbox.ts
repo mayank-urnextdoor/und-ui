@@ -1,4 +1,5 @@
 import type { PropertyValues } from 'lit';
+import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { UndCheckableElement } from './checkable.js';
 import { checkboxStyles } from './checkbox.styles.js';
@@ -27,7 +28,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
  */
 export class UndCheckbox extends UndCheckableElement {
   static override tagName = 'und-checkbox';
-  static override lightStyles = [fieldStyles, checkboxStyles];
+  static override lightStyles = [fieldStyles, errorSummaryStyles, checkboxStyles];
 
   static override properties = {
     indeterminate: { type: Boolean, reflect: true },

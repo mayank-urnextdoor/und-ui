@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/table.js';
 import type { UndTable as UndTableElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A styled native table with responsive overflow and sortable headers. */
 export const UndTable = defineComponent({
   name: 'UndTable',
   props: {
+    ...nativeListenerProps,
     /** Accessible name of the scroll region. Defaults to the caption text. */
     label: { type: String as PropType<UndTableElement['label']>, default: undefined },
     /** Cell spacing. */

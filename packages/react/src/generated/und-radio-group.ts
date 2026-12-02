@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/radio-group.js';
 import type { UndRadioGroup as UndRadioGroupElement } from '@und-ui/core';
+import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndRadioGroupProps
   extends Omit<HTMLAttributes<UndRadioGroupElement>, 'label' | 'description' | 'error' | 'value' | 'defaultValue' | 'name' | 'required' | 'disabled' | 'orientation' | 'onInput' | 'onChange'> {
@@ -27,18 +28,24 @@ export interface UndRadioGroupProps
   /** Layout of the options. Arrow keys work in both directions either way. */
   orientation?: UndRadioGroupElement['orientation'];
   /** Native `input` from the option that became checked. */
-  onInput?: (event: InputEvent) => void;
+  onInput?: (event: UndEvent<InputEvent, UndRadioGroupElement>) => void;
   /** Native `change` from the option that became checked (`event.target.value` is the new value). */
-  onChange?: (event: Event) => void;
+  onChange?: (event: UndEvent<Event, UndRadioGroupElement>) => void;
   ref?: Ref<UndRadioGroupElement>;
 }
 
 /** A labelled group of radio options with description and error. */
 export function UndRadioGroup(props: UndRadioGroupProps): ReactElement {
-  const { onInput, onChange, ...rest } = props;
+  const { onInput, onChange, ref, ...rest } = props;
+  // Controlled when `value` is set: a change the handler rejects is undone.
+  const controlled = useControlledProp<UndRadioGroupElement, 'value'>('value', props.value, ref);
   return createElement('und-radio-group', {
     ...rest,
-    'oninput': onInput,
+    ref: controlled.ref,
+    'oninput': (event: UndEvent<InputEvent, UndRadioGroupElement>) => {
+      onInput?.(event);
+      controlled.settle();
+    },
     'onchange': onChange,
   });
 }

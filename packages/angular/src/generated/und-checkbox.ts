@@ -1,11 +1,14 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
 import '@und-ui/core/checkbox.js';
 import type { UndCheckbox as UndCheckboxElement } from '@und-ui/core';
 
-/** A checkbox with label, description, error and an indeterminate state. */
+/** A checkbox with label, description, error and an indeterminate state.
+ *
+ * Native events (`input`, `change`) are not outputs: bind them on the
+ * element as usual, for example `(input)="..."`. */
 @Component({
   selector: 'und-checkbox',
   template: '<ng-content></ng-content>',
@@ -111,20 +114,5 @@ export class UndCheckbox {
   }
   get name(): UndCheckboxElement['name'] {
     return this.#el.name;
-  }
-
-  /** Native `input` from the inner checkbox. */
-  @Output() readonly input = new EventEmitter<InputEvent>();
-  /** Native `change` after the user toggles the checkbox. */
-  @Output() readonly change = new EventEmitter<Event>();
-
-  constructor() {
-    const zone = inject(NgZone);
-    this.#el.addEventListener('input', (event) =>
-      zone.run(() => this.input.emit(event as InputEvent)),
-    );
-    this.#el.addEventListener('change', (event) =>
-      zone.run(() => this.change.emit(event as Event)),
-    );
   }
 }

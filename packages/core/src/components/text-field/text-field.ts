@@ -1,11 +1,7 @@
 import type { PropertyValues } from 'lit';
-import {
-  createPart,
-  PART_ATTRIBUTE,
-  UndFieldElement,
-  type FieldParts,
-  type NativeControl,
-} from '../form-field/field-base.js';
+import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';
+import { createPart, PART_ATTRIBUTE } from '../form-field/field-helpers.js';
+import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { textFieldStyles } from './text-field.styles.js';
 
@@ -48,7 +44,7 @@ const PASS_THROUGH = [
  */
 export class UndTextField extends UndFieldElement {
   static override tagName = 'und-text-field';
-  static override lightStyles = [fieldStyles, textFieldStyles];
+  static override lightStyles = [fieldStyles, errorSummaryStyles, textFieldStyles];
 
   static override properties = {
     type: { reflect: true },

@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/drawer.js';
 import type { UndDrawer as UndDrawerElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
 
 export interface UndDrawerProps
   extends Omit<HTMLAttributes<UndDrawerElement>, 'placement' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'label' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
@@ -31,11 +32,11 @@ export interface UndDrawerProps
   /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
   returnValue?: UndDrawerElement['returnValue'];
   /** The user asked to open or close the drawer. Cancelable. */
-  onUndOpenChange?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+  onUndOpenChange?: (event: UndEvent<CustomEvent<{ open: boolean; reason: string }>, UndDrawerElement>) => void;
   /** The drawer opened and its entry animation finished. */
-  onUndAfterOpen?: (event: CustomEvent<undefined>) => void;
+  onUndAfterOpen?: (event: UndEvent<CustomEvent<undefined>, UndDrawerElement>) => void;
   /** The drawer closed and its exit animation finished. */
-  onUndAfterClose?: (event: CustomEvent<undefined>) => void;
+  onUndAfterClose?: (event: UndEvent<CustomEvent<undefined>, UndDrawerElement>) => void;
   ref?: Ref<UndDrawerElement>;
 }
 

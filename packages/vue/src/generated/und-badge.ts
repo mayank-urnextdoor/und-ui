@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/badge.js';
 import type { UndBadge as UndBadgeElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Static status, count or category label. */
 export const UndBadge = defineComponent({
   name: 'UndBadge',
   props: {
+    ...nativeListenerProps,
     /** Color intent. */
     tone: { type: String as PropType<UndBadgeElement['tone']>, default: undefined },
     /** Visual style. */

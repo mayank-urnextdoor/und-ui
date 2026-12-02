@@ -1,5 +1,6 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
+import { createId } from '../../controllers/id.js';
 import { DismissableLayerController } from '../../controllers/dismissable-layer.js';
 import { announce } from '../../controllers/live-announcer.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
@@ -15,6 +16,16 @@ import {
   valueMissingMessage,
   type ListboxOption,
 } from '../listbox/listbox.js';
+import { getFieldStrings } from '../form-field/field-helpers.js';
+import { fieldStyles } from '../form-field/form-field.styles.js';
+import { adoptLightStyles } from '../shared/light-styles.js';
+import {
+  createHostParts,
+  idrefTargets,
+  syncHostParts,
+  watchTargets,
+  type HostFieldParts,
+} from '../shared/field-parts.js';
 import { comboboxStyles } from './combobox.styles.js';
 
 export type { ListboxOption as ComboboxOption } from '../listbox/listbox.js';
@@ -50,6 +61,9 @@ export interface ComboboxOpenChangeDetail {
  * @tag und-combobox
  *
  * @slot - `<option>` and `<optgroup>` elements, or a `<datalist>` with them.
+ * @slot label - The visible label (created from the `label` property).
+ * @slot description - The description (created from the `description` property).
+ * @slot error - The error message (created from the `error` property).
  *
  * @csspart base - The field box around the input.
  * @csspart input - The text input (`role="combobox"`).
@@ -92,6 +106,8 @@ export class UndCombobox extends UndElement {
   static override properties = {
     value: {},
     label: {},
+    description: {},
+    error: {},
     placeholder: {},
     name: { reflect: true },
     size: { reflect: true },
@@ -116,10 +132,26 @@ export class UndCombobox extends UndElement {
   declare value: string;
 
   /**
-   * Accessible name when there is no `<label for>` pointing at the element.
+   * Visible label text, shown above the input as on `und-text-field`. It is
+   * also the accessible name; a `<label for>`, `aria-labelledby` or
+   * `aria-label` on the element works too.
    * @attr label
    */
   declare label: string | undefined;
+
+  /**
+   * Help text under the label, announced as the input's description.
+   * @attr description
+   */
+  declare description: string | undefined;
+
+  /**
+   * Error message. Marks the input invalid (`aria-invalid`, a custom
+   * validity error) and shows the message, prefixed with a visually hidden
+   * "Error:". A native "required" message also shows after a failed submit.
+   * @attr error
+   */
+  declare error: string | undefined;
 
   /**
    * Placeholder text of the input.
@@ -227,6 +259,10 @@ export class UndCombobox extends UndElement {
   #composing = false;
   #formDisabled = false;
   #labelText = '';
+  #describedText = '';
+  #nativeError = '';
+  #parts: HostFieldParts | undefined;
+  #refObserver: MutationObserver | undefined;
   #observer: MutationObserver | undefined;
   #searchTimer: ReturnType<typeof setTimeout> | undefined;
   #announceTimer: ReturnType<typeof setTimeout> | undefined;
@@ -285,9 +321,20 @@ export class UndCombobox extends UndElement {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ['value', 'label', 'disabled', 'aria-label'],
+      attributeFilter: [
+        'value',
+        'label',
+        'disabled',
+        'aria-label',
+        'aria-labelledby',
+        'aria-describedby',
+        'aria-invalid',
+      ],
       characterData: true,
     });
+    this.#refObserver ??= new MutationObserver(() => this.#readLight());
+    this.addEventListener('invalid', this.#onInvalid);
+    adoptLightStyles(this, fieldStyles);
     this.#readLight();
     queueMicrotask(() => this.#readLight());
   }
@@ -295,6 +342,8 @@ export class UndCombobox extends UndElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.#observer?.disconnect();
+    this.#refObserver?.disconnect();
+    this.removeEventListener('invalid', this.#onInvalid);
     clearTimeout(this.#searchTimer);
     clearTimeout(this.#announceTimer);
   }
@@ -337,11 +386,40 @@ export class UndCombobox extends UndElement {
         ':scope > option, :scope > optgroup > option, :scope > datalist > option, :scope > datalist > optgroup > option',
       ),
     );
+    const labelledBy = idrefTargets(this, this.getAttribute('aria-labelledby'));
+    const describedBy = idrefTargets(this, this.getAttribute('aria-describedby'));
     this.#labelText =
-      this.label || labelsText(hostLabels(this), this) || this.getAttribute('aria-label') || '';
+      labelsText(labelledBy, this) ||
+      this.label ||
+      labelsText(hostLabels(this), this) ||
+      this.getAttribute('aria-label') ||
+      '';
+    // The shadow input cannot reference light-DOM ids, so mirror their text.
+    this.#describedText = [labelsText(describedBy, this), this.description, this.#shownError]
+      .filter(Boolean)
+      .join(' ');
+    if (this.#refObserver) {
+      watchTargets(this.#refObserver, this, [...labelledBy, ...describedBy, ...hostLabels(this)]);
+    }
     if (this.#query === null) this.inputValue = this.#labelFor(this.value);
     this.requestUpdate();
   }
+
+  /** The error shown: the `error` property, or a native message after a failed submit. */
+  get #shownError(): string {
+    const error = this.error || (this.label || this.description ? this.#nativeError : '');
+    return error ? `${getFieldStrings().errorPrefix} ${error}` : '';
+  }
+
+  get #invalid(): boolean {
+    return Boolean(this.error || this.#nativeError || this.getAttribute('aria-invalid') === 'true');
+  }
+
+  #onInvalid = (): void => {
+    if (this.error) return;
+    this.#nativeError = this.internals.validationMessage;
+    this.#readLight();
+  };
 
   #labelFor(value: string): string {
     if (!value) return '';
@@ -363,6 +441,8 @@ export class UndCombobox extends UndElement {
 
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('label')) this.#labelText = this.label || this.#labelText;
+    if (this.#nativeError && this.value) this.#nativeError = '';
+    if (changed.has('description') || changed.has('error')) this.#readLight();
     if (changed.has('value') && this.#query === null) this.inputValue = this.#labelFor(this.value);
     if (changed.has('open')) {
       if (this.open && this.#isDisabled) this.open = false;
@@ -377,7 +457,9 @@ export class UndCombobox extends UndElement {
     this.setCustomState('open', this.open);
     if (!isServer) {
       this.internals.setFormValue(this.value);
-      if (this.required && !this.value) {
+      if (this.error) {
+        this.internals.setValidity({ customError: true }, this.error, this.#input() ?? undefined);
+      } else if (this.required && !this.value) {
         this.internals.setValidity(
           { valueMissing: true },
           valueMissingMessage('input'),
@@ -387,6 +469,7 @@ export class UndCombobox extends UndElement {
         this.internals.setValidity({});
       }
     }
+    this.#syncParts();
     if (changed.has('open')) {
       const popup = this.renderRoot.querySelector<HTMLElement>('#popup');
       const field = this.renderRoot.querySelector<HTMLElement>('.field');
@@ -409,6 +492,23 @@ export class UndCombobox extends UndElement {
         .querySelector(`#${optionId(this.active)}`)
         ?.scrollIntoView?.({ block: 'nearest' });
     }
+  }
+
+  /** Label, description and error as light-DOM parts, created on first use. */
+  #syncParts(): void {
+    if (!this.#parts && (this.label || this.description || this.error || this.#nativeError)) {
+      this.#parts = createHostParts(this);
+    }
+    if (!this.#parts) return;
+    this.id ||= createId('und-combobox');
+    const error = this.error || this.#nativeError;
+    syncHostParts(this.#parts, {
+      label: this.label,
+      description: this.description,
+      error: this.label || this.description || this.error ? error : '',
+      marker: this.required ? 'required' : undefined,
+      forId: this.id,
+    });
   }
 
   #setValue(value: string): void {
@@ -589,7 +689,8 @@ export class UndCombobox extends UndElement {
       : visible.length === 0
         ? this.noResultsText
         : '';
-    return html`<div part="base" class="field" ?data-disabled=${disabled}>
+    return html`<slot name="label"></slot><slot name="description"></slot>
+      <div part="base" class="field" ?data-disabled=${disabled}>
         <input
           id="input"
           part="input"
@@ -604,6 +705,8 @@ export class UndCombobox extends UndElement {
           aria-controls="listbox"
           aria-activedescendant=${this.open && this.active >= 0 ? optionId(this.active) : nothing}
           aria-label=${name}
+          aria-describedby=${this.#describedText ? 'description' : nothing}
+          aria-invalid=${this.#invalid ? 'true' : nothing}
           placeholder=${this.placeholder || nothing}
           ?disabled=${disabled}
           ?required=${this.required}
@@ -623,6 +726,7 @@ export class UndCombobox extends UndElement {
           @click=${this.#onToggleClick}
         ></span>
       </div>
+      <span id="description" hidden>${this.#describedText}</span>
       <div
         id="popup"
         part="popup"
@@ -646,7 +750,8 @@ export class UndCombobox extends UndElement {
           })}
         </div>
         ${message ? html`<div part="message" class="message">${message}</div>` : nothing}
-      </div>`;
+      </div>
+      <slot name="error"></slot>`;
   }
 }
 

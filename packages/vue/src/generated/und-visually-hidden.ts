@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/visually-hidden.js';
 import type { UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** Screen-reader-only content. */
 export const UndVisuallyHidden = defineComponent({
   name: 'UndVisuallyHidden',
   props: {
+    ...nativeListenerProps,
     /** Show the content while something inside it has focus (skip links). */
     focusable: { type: Boolean as PropType<UndVisuallyHiddenElement['focusable']>, default: undefined },
   },

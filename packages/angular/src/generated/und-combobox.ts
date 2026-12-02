@@ -5,7 +5,10 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Event
 import '@und-ui/core/combobox.js';
 import type { UndCombobox as UndComboboxElement } from '@und-ui/core';
 
-/** A text input with a filtered list of suggestions. */
+/** A text input with a filtered list of suggestions.
+ *
+ * Native events (`change`, `input`) are not outputs: bind them on the
+ * element as usual, for example `(change)="..."`. */
 @Component({
   selector: 'und-combobox',
   template: '<ng-content></ng-content>',
@@ -23,13 +26,31 @@ export class UndCombobox {
     return this.#el.value;
   }
 
-  /** Accessible name when there is no `<label for>` pointing at the element. */
+  /** Visible label text, shown above the input as on `und-text-field`. It is also the accessible name; a `<label for>`, `aria-labelledby` or `aria-label` on the element works too. */
   @Input()
   set label(value: UndComboboxElement['label']) {
     this.#el.label = value;
   }
   get label(): UndComboboxElement['label'] {
     return this.#el.label;
+  }
+
+  /** Help text under the label, announced as the input's description. */
+  @Input()
+  set description(value: UndComboboxElement['description']) {
+    this.#el.description = value;
+  }
+  get description(): UndComboboxElement['description'] {
+    return this.#el.description;
+  }
+
+  /** Error message. Marks the input invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+  @Input()
+  set error(value: UndComboboxElement['error']) {
+    this.#el.error = value;
+  }
+  get error(): UndComboboxElement['error'] {
+    return this.#el.error;
   }
 
   /** Placeholder text of the input. */
@@ -167,10 +188,6 @@ export class UndCombobox {
     return this.#el.resultsMessage;
   }
 
-  /** The value was committed (option picked, or text committed on Enter or blur). */
-  @Output() readonly change = new EventEmitter<Event>();
-  /** The text changed (native, from the input) or an option was picked. */
-  @Output() readonly input = new EventEmitter<Event>();
   /** The user typed; use it to load options asynchronously. */
   @Output() readonly undSearch = new EventEmitter<CustomEvent<unknown>>();
   /** The listbox opened or closed. */
@@ -178,12 +195,6 @@ export class UndCombobox {
 
   constructor() {
     const zone = inject(NgZone);
-    this.#el.addEventListener('change', (event) =>
-      zone.run(() => this.change.emit(event as Event)),
-    );
-    this.#el.addEventListener('input', (event) =>
-      zone.run(() => this.input.emit(event as Event)),
-    );
     this.#el.addEventListener('und-search', (event) =>
       zone.run(() => this.undSearch.emit(event as CustomEvent<unknown>)),
     );

@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/radio.js';
 import type { UndRadio as UndRadioElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** One option of a radio group. */
 export const UndRadio = defineComponent({
   name: 'UndRadio',
   props: {
+    ...nativeListenerProps,
     /** Value submitted, and the group's `value`, when this option is checked. */
     value: { type: String as PropType<UndRadioElement['value']>, default: undefined },
     /** Visible label text (or pass the label as children). */

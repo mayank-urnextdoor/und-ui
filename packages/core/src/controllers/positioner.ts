@@ -3,8 +3,8 @@
  *
  * - Native CSS anchor positioning when the browser supports it *and* both
  *   elements share a tree scope (anchor names do not cross shadow roots).
- * - Otherwise `@floating-ui/dom`, imported lazily so browsers with native
- *   support never download it.
+ * - Otherwise `@floating-ui/dom`, imported lazily (with the glue in
+ *   `positioner-floating.ts`) so browsers with native support never download it.
  */
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
 import { isServer, supportsCss } from '../utils/ssr-safe.js';
@@ -104,7 +104,7 @@ export class PositionerController implements ReactiveController {
     this.stop();
   }
 
-  #startCss(anchor: HTMLElement, floating: HTMLElement): void {
+  #startCss(anchor: HTMLElement, floating: HTMLElement, verify = true): void {
     const placement = this.#options.placement ?? 'bottom';
     const side = placement.split('-')[0] as Side;
     anchorCounter += 1;
@@ -117,7 +117,9 @@ export class PositionerController implements ReactiveController {
     floating.style.setProperty('position-try-fallbacks', 'flip-block, flip-inline');
     floating.style.setProperty(MARGIN_PROPERTY[side], `${this.#options.offset ?? 8}px`);
     this.#mode = 'css';
+    const stopVerify = verify ? this.#verifyCss(anchor, floating) : undefined;
     this.#cleanup = () => {
+      stopVerify?.();
       anchor.style.removeProperty('anchor-name');
       for (const property of [
         'position',
@@ -132,28 +134,43 @@ export class PositionerController implements ReactiveController {
     };
   }
 
+  /**
+   * When the box fits on neither side, CSS anchor positioning keeps an
+   * overflowing position. Detect that once laid out and hand over to Floating
+   * UI, which also shrinks the box into the free space (loaded only then).
+   */
+  #verifyCss(anchor: HTMLElement, floating: HTMLElement): () => void {
+    const generation = this.#generation;
+    // Observe instead of checking once: the box may only get a size after
+    // start() (the popover opens next), and WebKit lays anchored boxes out late.
+    let done = false;
+    const observer = new ResizeObserver(() => {
+      const { top, bottom, height } = floating.getBoundingClientRect();
+      if (done || generation !== this.#generation || !height) return;
+      if (top >= -1 && bottom <= document.documentElement.clientHeight + 1) return;
+      done = true;
+      this.stop();
+      this.#startJs(anchor, floating).catch(() => {
+        // Floating UI failed to load: keep CSS anchoring, as it was.
+        if (this.#mode === undefined) this.#startCss(anchor, floating, false);
+      });
+    });
+    observer.observe(floating);
+    return () => observer.disconnect();
+  }
+
   async #startJs(anchor: Element, floating: HTMLElement): Promise<void> {
     const generation = this.#generation;
-    const { autoUpdate, computePosition, flip, offset, shift } = await import('@floating-ui/dom');
+    // The Floating UI glue loads with Floating UI itself, outside the runtime.
+    const { startFloating } = await import('./positioner-floating.js');
     // stop() (or a newer start()) ran while the module loaded.
     if (generation !== this.#generation) return;
-    const placement = this.#options.placement ?? 'bottom';
-    floating.style.setProperty('position', 'fixed');
-    const update = (): void => {
-      void computePosition(anchor, floating, {
-        placement,
-        strategy: 'fixed',
-        middleware: [offset(this.#options.offset ?? 8), flip(), shift({ padding: 8 })],
-      }).then(({ x, y }) => {
-        floating.style.setProperty('left', `${x}px`);
-        floating.style.setProperty('top', `${y}px`);
-      });
-    };
-    const stopAutoUpdate = autoUpdate(anchor, floating, update);
+    this.#cleanup = startFloating(
+      anchor,
+      floating,
+      this.#options,
+      () => generation === this.#generation,
+    );
     this.#mode = 'js';
-    this.#cleanup = () => {
-      stopAutoUpdate();
-      for (const property of ['position', 'left', 'top']) floating.style.removeProperty(property);
-    };
   }
 }

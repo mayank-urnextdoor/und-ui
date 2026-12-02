@@ -29,17 +29,9 @@ function ensureRegion(politeness: Politeness): HTMLElement | undefined {
   region.setAttribute('aria-live', politeness);
   region.setAttribute('aria-atomic', 'true');
   region.setAttribute('role', politeness === 'assertive' ? 'alert' : 'status');
-  Object.assign(region.style, {
-    position: 'absolute',
-    width: '1px',
-    height: '1px',
-    margin: '-1px',
-    padding: '0',
-    border: '0',
-    overflow: 'hidden',
-    clipPath: 'inset(50%)',
-    whiteSpace: 'nowrap',
-  });
+  // Visually hidden. CSSOM writes are allowed under a strict CSP.
+  region.style.cssText =
+    'position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
   doc.body.append(region);
   regions.set(politeness, region);
   return region;

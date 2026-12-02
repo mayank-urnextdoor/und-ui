@@ -5,15 +5,20 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/select.js';
 import type { UndSelect as UndSelectElement } from '@und-ui/core';
+import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndSelectProps
-  extends Omit<HTMLAttributes<UndSelectElement>, 'mode' | 'size' | 'label' | 'placeholder' | 'name' | 'disabled' | 'required' | 'open' | 'value' | 'onInput' | 'onChange' | 'onUndOpenChange'> {
+  extends Omit<HTMLAttributes<UndSelectElement>, 'mode' | 'size' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'disabled' | 'required' | 'open' | 'value' | 'onInput' | 'onChange' | 'onUndOpenChange'> {
   /** `auto` chooses per browser; `native` always keeps the native select; `custom` always renders the ARIA listbox. */
   mode?: UndSelectElement['mode'];
   /** Size of the control. */
   size?: UndSelectElement['size'];
-  /** Accessible name when there is no `<label>` for the inner select. */
+  /** Visible label text, shown above the select as on `und-text-field`. It is also the accessible name; a `<label for>` on the inner select, `aria-labelledby` or `aria-label` works too. */
   label?: UndSelectElement['label'];
+  /** Help text under the label, announced as the select's description. */
+  description?: UndSelectElement['description'];
+  /** Error message. Marks the select invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+  error?: UndSelectElement['error'];
   /** Text shown in the custom trigger while the value is empty. */
   placeholder?: UndSelectElement['placeholder'];
   /** Form field name in custom mode. Defaults to the inner select's `name`. */
@@ -27,20 +32,26 @@ export interface UndSelectProps
   /** The current value: the `value` of the selected option. */
   value?: UndSelectElement['value'];
   /** The user picked a different option (custom mode). */
-  onInput?: (event: Event) => void;
+  onInput?: (event: UndEvent<Event, UndSelectElement>) => void;
   /** The user picked a different option (custom mode; in native mode the native `change` bubbles from the select). */
-  onChange?: (event: Event) => void;
+  onChange?: (event: UndEvent<Event, UndSelectElement>) => void;
   /** The custom listbox opened or closed. */
-  onUndOpenChange?: (event: CustomEvent<unknown>) => void;
+  onUndOpenChange?: (event: UndEvent<CustomEvent<unknown>, UndSelectElement>) => void;
   ref?: Ref<UndSelectElement>;
 }
 
 /** Chooses one option from a list. */
 export function UndSelect(props: UndSelectProps): ReactElement {
-  const { onInput, onChange, onUndOpenChange, ...rest } = props;
+  const { onInput, onChange, onUndOpenChange, ref, ...rest } = props;
+  // Controlled when `value` is set: a change the handler rejects is undone.
+  const controlled = useControlledProp<UndSelectElement, 'value'>('value', props.value, ref);
   return createElement('und-select', {
     ...rest,
-    'oninput': onInput,
+    ref: controlled.ref,
+    'oninput': (event: UndEvent<Event, UndSelectElement>) => {
+      onInput?.(event);
+      controlled.settle();
+    },
     'onchange': onChange,
     'onund-open-change': onUndOpenChange,
   });

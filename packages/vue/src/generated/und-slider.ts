@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/slider.js';
 import type { UndSlider as UndSliderElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A slider for a value or a range, with Intl-formatted value text. */
 export const UndSlider = defineComponent({
   name: 'UndSlider',
   props: {
+    ...nativeListenerProps,
     /** The value (single mode) or the start of the range (range mode). */
     value: { type: Number as PropType<UndSliderElement['value']>, default: undefined },
     /** The end of the range (range mode). Defaults to `max`. */

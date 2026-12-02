@@ -172,13 +172,15 @@ export function hostLabels(host: HTMLElement): HTMLLabelElement[] {
  * Text of `labels`, ignoring text inside `exclude` (a wrapping label also
  * contains the control and its options).
  */
-export function labelsText(labels: Iterable<HTMLLabelElement>, exclude: Node): string {
+export function labelsText(labels: Iterable<Element>, exclude: Node): string {
   const parts: string[] = [];
   for (const label of labels) {
     let text = '';
     const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      if (!exclude.contains(node)) text += node.textContent ?? '';
+      if (!exclude.contains(node) && !node.parentElement?.closest('[aria-hidden="true"]')) {
+        text += node.textContent ?? '';
+      }
     }
     text = text.replace(/\s+/g, ' ').trim();
     if (text && !parts.includes(text)) parts.push(text);

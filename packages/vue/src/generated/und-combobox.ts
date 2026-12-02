@@ -4,15 +4,21 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/combobox.js';
 import type { UndCombobox as UndComboboxElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A text input with a filtered list of suggestions. */
 export const UndCombobox = defineComponent({
   name: 'UndCombobox',
   props: {
+    ...nativeListenerProps,
     /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
     value: { type: String as PropType<UndComboboxElement['value']>, default: undefined },
-    /** Accessible name when there is no `<label for>` pointing at the element. */
+    /** Visible label text, shown above the input as on `und-text-field`. It is also the accessible name; a `<label for>`, `aria-labelledby` or `aria-label` on the element works too. */
     label: { type: String as PropType<UndComboboxElement['label']>, default: undefined },
+    /** Help text under the label, announced as the input's description. */
+    description: { type: String as PropType<UndComboboxElement['description']>, default: undefined },
+    /** Error message. Marks the input invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+    error: { type: String as PropType<UndComboboxElement['error']>, default: undefined },
     /** Placeholder text of the input. */
     placeholder: { type: String as PropType<UndComboboxElement['placeholder']>, default: undefined },
     /** Form field name. */

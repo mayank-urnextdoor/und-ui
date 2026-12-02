@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/table.js';
 import type { UndTable as UndTableElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
 
 export interface UndTableProps
   extends Omit<HTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'stickyHeader' | 'sortMessage' | 'ascendingLabel' | 'descendingLabel' | 'onUndSort'> {
@@ -23,7 +24,7 @@ export interface UndTableProps
   /** Word used for `{direction}` when sorting descending. */
   descendingLabel?: UndTableElement['descendingLabel'];
   /** A sortable header was activated. Cancel it to sort the data yourself; `aria-sort` and the announcement still update. */
-  onUndSort?: (event: CustomEvent<unknown>) => void;
+  onUndSort?: (event: UndEvent<CustomEvent<unknown>, UndTableElement>) => void;
   ref?: Ref<UndTableElement>;
 }
 

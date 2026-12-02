@@ -5,13 +5,18 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/combobox.js';
 import type { UndCombobox as UndComboboxElement } from '@und-ui/core';
+import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndComboboxProps
-  extends Omit<HTMLAttributes<UndComboboxElement>, 'value' | 'label' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'filter' | 'allowCustomValue' | 'loading' | 'debounce' | 'noResultsText' | 'loadingText' | 'options' | 'inputValue' | 'resultsMessage' | 'onChange' | 'onInput' | 'onUndSearch' | 'onUndOpenChange'> {
+  extends Omit<HTMLAttributes<UndComboboxElement>, 'value' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'filter' | 'allowCustomValue' | 'loading' | 'debounce' | 'noResultsText' | 'loadingText' | 'options' | 'inputValue' | 'resultsMessage' | 'onChange' | 'onInput' | 'onUndSearch' | 'onUndOpenChange'> {
   /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
   value?: UndComboboxElement['value'];
-  /** Accessible name when there is no `<label for>` pointing at the element. */
+  /** Visible label text, shown above the input as on `und-text-field`. It is also the accessible name; a `<label for>`, `aria-labelledby` or `aria-label` on the element works too. */
   label?: UndComboboxElement['label'];
+  /** Help text under the label, announced as the input's description. */
+  description?: UndComboboxElement['description'];
+  /** Error message. Marks the input invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+  error?: UndComboboxElement['error'];
   /** Placeholder text of the input. */
   placeholder?: UndComboboxElement['placeholder'];
   /** Form field name. */
@@ -43,23 +48,29 @@ export interface UndComboboxProps
   /** Builds the polite announcement for the number of visible options. Override it to localise. */
   resultsMessage?: UndComboboxElement['resultsMessage'];
   /** The value was committed (option picked, or text committed on Enter or blur). */
-  onChange?: (event: Event) => void;
+  onChange?: (event: UndEvent<Event, UndComboboxElement>) => void;
   /** The text changed (native, from the input) or an option was picked. */
-  onInput?: (event: Event) => void;
+  onInput?: (event: UndEvent<Event, UndComboboxElement>) => void;
   /** The user typed; use it to load options asynchronously. */
-  onUndSearch?: (event: CustomEvent<unknown>) => void;
+  onUndSearch?: (event: UndEvent<CustomEvent<unknown>, UndComboboxElement>) => void;
   /** The listbox opened or closed. */
-  onUndOpenChange?: (event: CustomEvent<unknown>) => void;
+  onUndOpenChange?: (event: UndEvent<CustomEvent<unknown>, UndComboboxElement>) => void;
   ref?: Ref<UndComboboxElement>;
 }
 
 /** A text input with a filtered list of suggestions. */
 export function UndCombobox(props: UndComboboxProps): ReactElement {
-  const { onChange, onInput, onUndSearch, onUndOpenChange, ...rest } = props;
+  const { onChange, onInput, onUndSearch, onUndOpenChange, ref, ...rest } = props;
+  // Controlled when `value` is set: a change the handler rejects is undone.
+  const controlled = useControlledProp<UndComboboxElement, 'value'>('value', props.value, ref);
   return createElement('und-combobox', {
     ...rest,
+    ref: controlled.ref,
     'onchange': onChange,
-    'oninput': onInput,
+    'oninput': (event: UndEvent<Event, UndComboboxElement>) => {
+      onInput?.(event);
+      controlled.settle();
+    },
     'onund-search': onUndSearch,
     'onund-open-change': onUndOpenChange,
   });

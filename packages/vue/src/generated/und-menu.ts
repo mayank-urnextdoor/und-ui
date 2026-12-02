@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/menu.js';
 import type { UndMenu as UndMenuElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A button that opens a menu of actions. */
 export const UndMenu = defineComponent({
   name: 'UndMenu',
   props: {
+    ...nativeListenerProps,
     /** Whether the menu is open. */
     open: { type: Boolean as PropType<UndMenuElement['open']>, default: undefined },
     /** Preferred position relative to the trigger; flips when there is no room. Submenus always open beside their item. */

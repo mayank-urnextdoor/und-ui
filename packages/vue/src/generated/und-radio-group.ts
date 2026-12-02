@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/radio-group.js';
 import type { UndRadioGroup as UndRadioGroupElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A labelled group of radio options with description and error. */
 export const UndRadioGroup = defineComponent({
   name: 'UndRadioGroup',
   props: {
+    ...nativeListenerProps,
     /** Visible group label (referenced by `aria-labelledby`). */
     label: { type: String as PropType<UndRadioGroupElement['label']>, default: undefined },
     /** Help text for the group, referenced by `aria-describedby`. */

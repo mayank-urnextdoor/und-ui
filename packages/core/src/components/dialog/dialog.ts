@@ -312,6 +312,28 @@ export class UndDialog extends UndElement {
     if (this.open) this.returnValue = previous;
   };
 
+  /**
+   * Wraps Tab and Shift+Tab explicitly at the first and last tabbable. Native
+   * modal focus handling is not reliable: Firefox skips the shadow close
+   * button going forwards and leaves to the browser UI, and WebKit stops on
+   * the `<dialog>` itself.
+   */
+  #onKeydown = (event: KeyboardEvent): void => {
+    if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey || !this.modal)
+      return;
+    const dialog = this.dialog;
+    if (!dialog) return;
+    const tabbables = getTabbables(dialog);
+    const first = tabbables[0];
+    const last = tabbables.at(-1);
+    const current = deepActiveElement();
+    if (!first || !last) return;
+    if (event.shiftKey ? current === first || current === dialog : current === last) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  };
+
   #onCancel = (event: Event): void => {
     // Escape is handled by the dismissable layer (which also suppresses this
     // event). Other close requests, such as the Android back gesture, land here.
@@ -390,6 +412,7 @@ export class UndDialog extends UndElement {
       role=${this.variant === 'alert' ? 'alertdialog' : nothing}
       aria-labelledby="title"
       aria-describedby=${this.#hasDescription ? 'description' : nothing}
+      @keydown=${this.#onKeydown}
       @cancel=${this.#onCancel}
       @close=${this.#onClose}
       @pointerdown=${this.#onPointerDown}

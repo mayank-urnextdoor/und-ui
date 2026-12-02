@@ -49,9 +49,9 @@ Tests emulate `prefers-reduced-motion: reduce` and check that transitions and an
 These are not done yet. Please do not assume they work until this list says so.
 
 - **No manual screen reader pass.** Nobody has yet tested the components with NVDA, JAWS, VoiceOver or TalkBack. The accessibility tree checks above are automated and do not replace this.
-- **No independent accessibility review.** One is planned before v0.1.0.
+- **No independent accessibility audit.** An internal review for v0.1.0 (keyboard, accessibility tree, forced colours, reduced motion, RTL, 320 px reflow, Hindi text) found 23 issues; 21 are fixed. An external audit is still to come.
 - **No visual regression tests**, so a change that hides a focus ring visually could pass if the computed styles still look right.
-- **Framework wrappers:** the React wrappers have runtime tests. The Vue, Angular, Svelte and Solid packages have type checks only, with no runtime tests in those frameworks.
+- **Framework wrappers:** the React, Vue and Angular wrappers have runtime tests. The Svelte and Solid packages have type checks only, with no runtime tests in those frameworks.
 - **Built-in strings** such as the dialog's close label and the toaster's region label are English by default. You can set them per component through attributes, but there is no bundled translation set yet.
 - **Native packages** are previews. They follow the same specs, but they have far fewer components and less test coverage than the web packages.
 

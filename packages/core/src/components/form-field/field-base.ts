@@ -22,130 +22,10 @@ import {
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
+import { createPart, idList, renderError, renderLabel } from './field-helpers.js';
+import { errorSummaryStyles } from './error-summary.styles.js';
 import { fieldStyles } from './form-field.styles.js';
-import { adoptLightStyles } from './light-styles.js';
-
-/** Built-in strings used by every field. Override with `setFieldStrings()`. */
-export interface FieldStrings {
-  /** Visually hidden prefix read before every error message. */
-  errorPrefix: string;
-  /** Visible marker after the label of a required field (hidden from AT, which announces `required` natively). */
-  required: string;
-  /** Visible marker after the label of an optional field. */
-  optional: string;
-}
-
-const strings: FieldStrings = {
-  errorPrefix: 'Error:',
-  required: '(required)',
-  optional: '(optional)',
-};
-
-const FIELD_STRING_KEYS = Object.keys(strings) as (keyof FieldStrings)[];
-
-/**
- * Replaces built-in field strings (for example with a Hindi bundle). Only the
- * known keys (`errorPrefix`, `required`, `optional`) with string values are
- * read, from the object's own properties; anything else is ignored.
- */
-export function setFieldStrings(next: Partial<FieldStrings>): void {
-  for (const key of FIELD_STRING_KEYS) {
-    if (!Object.hasOwn(next, key)) continue;
-    const value: unknown = next[key];
-    if (typeof value === 'string') strings[key] = value;
-  }
-}
-
-/** The current built-in field strings. */
-export function getFieldStrings(): Readonly<FieldStrings> {
-  return strings;
-}
-
-/** A light-DOM node created by a field. Consumer nodes never carry this. */
-export const PART_ATTRIBUTE = 'data-und-part';
-
-export function createPart<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className: string,
-  part: string,
-): HTMLElementTagNameMap[K] {
-  const element = document.createElement(tag);
-  element.className = className;
-  element.setAttribute(PART_ATTRIBUTE, part);
-  return element;
-}
-
-/**
- * Writes label text (unless `text` is `null`, for labels built from consumer
- * children) plus the required/optional marker.
- */
-export function renderLabel(
-  label: HTMLElement,
-  text: string | null,
-  marker: 'required' | 'optional' | undefined,
-): void {
-  if (text !== null) {
-    let textNode = label.firstChild;
-    if (!(textNode instanceof Text)) {
-      textNode = document.createTextNode('');
-      label.prepend(textNode);
-    }
-    if ((textNode as Text).data !== text) (textNode as Text).data = text;
-  }
-  let indicator = label.querySelector<HTMLElement>(':scope > .und-field__indicator');
-  if (!marker) {
-    indicator?.remove();
-    return;
-  }
-  if (!indicator) {
-    indicator = createPart('span', 'und-field__indicator', 'indicator');
-    indicator.setAttribute('aria-hidden', 'true');
-    label.append(indicator);
-  }
-  indicator.textContent = strings[marker];
-}
-
-/** Writes an error message with its visually hidden prefix; hides it when empty. */
-export function renderError(error: HTMLElement, message: string): void {
-  error.hidden = !message;
-  let prefix = error.querySelector<HTMLElement>(':scope > .und-field__error-prefix');
-  if (!prefix) {
-    prefix = createPart('span', 'und-field__error-prefix', 'error-prefix');
-    error.prepend(prefix);
-  }
-  prefix.textContent = `${strings.errorPrefix} `;
-  let text = prefix.nextSibling;
-  if (!(text instanceof Text)) {
-    text = document.createTextNode('');
-    prefix.after(text);
-  }
-  if ((text as Text).data !== message) (text as Text).data = message;
-}
-
-/** Joins id lists, dropping blanks and duplicates. */
-export function idList(...ids: (string | null | undefined)[]): string {
-  return [...new Set(ids.flatMap((value) => (value ?? '').split(/\s+/)).filter(Boolean))].join(' ');
-}
-
-/**
- * Moves the consumer's light-DOM children (label text, links) into `target`
- * once, on first connection. Created parts and `slot`-ed adornments stay.
- * Frameworks keep their references to the moved nodes, so text updates keep
- * working; prefer the `label` property when the label changes often.
- */
-export function adoptChildren(host: HTMLElement, target: HTMLElement): boolean {
-  const nodes = [...host.childNodes].filter(
-    (node) =>
-      !(
-        node instanceof Element &&
-        (node.hasAttribute(PART_ATTRIBUTE) || node.hasAttribute('slot'))
-      ) &&
-      !(node instanceof Text && !node.data.trim()) &&
-      !(node instanceof Comment),
-  );
-  target.append(...nodes);
-  return nodes.length > 0;
-}
+import { adoptLightStyles } from '../shared/light-styles.js';
 
 export type NativeControl = HTMLInputElement | HTMLTextAreaElement;
 
@@ -175,7 +55,7 @@ export abstract class UndFieldElement extends UndElement {
   `;
 
   /** Light-DOM sheets adopted into the root node; subclasses add their own. */
-  static lightStyles: readonly CSSResult[] = [fieldStyles];
+  static lightStyles: readonly CSSResult[] = [fieldStyles, errorSummaryStyles];
 
   static override properties: PropertyDeclarations = {
     label: {},

@@ -17,6 +17,8 @@
  * validation, which fires `invalid` on every invalid control, and UND UI
  * fields show the message next to the control.
  */
+import { adoptLightStyles } from '../shared/light-styles.js';
+import { errorSummaryStyles } from './error-summary.styles.js';
 
 /** One problem found in a form. */
 export interface FormError {
@@ -71,6 +73,9 @@ export function showErrorSummary(
   errors: readonly FormError[],
   options: ErrorSummaryOptions = {},
 ): void {
+  // The fields adopt these styles too; this covers a form with only und-select
+  // or und-combobox, which adopt the field parts only.
+  adoptLightStyles(summary, errorSummaryStyles);
   summary.classList.add('und-error-summary');
   summary.replaceChildren();
   summary.hidden = errors.length === 0;

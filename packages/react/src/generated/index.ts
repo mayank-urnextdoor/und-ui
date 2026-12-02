@@ -42,3 +42,5 @@ export * from './und-toast.js';
 export * from './und-toaster.js';
 export * from './und-tooltip.js';
 export * from './und-visually-hidden.js';
+export type { UndEvent } from './shared.js';
+export type { UndIntrinsicElements } from './jsx.js';

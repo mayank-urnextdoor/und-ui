@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/menu-item.js';
 import type { UndMenuItem as UndMenuItemElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** An item in a menu. */
 export const UndMenuItem = defineComponent({
   name: 'UndMenuItem',
   props: {
+    ...nativeListenerProps,
     /** `normal` runs a command; `checkbox` toggles; `radio` picks one of the items that share a `name` (or an `und-menu-group`). */
     type: { type: String as PropType<UndMenuItemElement['type']>, default: undefined },
     /** Value reported by `und-select`. Defaults to the label text. */

@@ -1,0 +1,48 @@
+# @und-ui/css
+
+The JavaScript-free layer of **UND UI**: `.und-*` classes in `@layer und.*` cascade layers for
+server-rendered HTML (PHP, Django, Rails, Laravel, static sites), plus the `:not(:defined)` styles
+that keep the [`@und-ui/core`](https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/core) web components readable before JavaScript upgrades them.
+Both read the same `--und-*` custom properties, so they look the same.
+
+**Status: pre-alpha.** Class names will change.
+
+## Install
+
+```sh
+npm install @und-ui/css
+```
+
+Or without a package manager, from the CDN or a GitHub release: see
+[docs/install.md](https://github.com/mayank-urnextdoor/und-ui/blob/main/docs/install.md).
+
+## Use
+
+```js
+import '@und-ui/css'; // the bundled stylesheet, all layers
+```
+
+```css
+@import '@und-ui/css/und.css';
+```
+
+```html
+<button class="und-button">Save</button>
+<a class="und-button und-button--outline und-button--neutral" href="/start">Get started</a>
+```
+
+## Files
+
+| Import                                 | What it is                                         |
+| -------------------------------------- | -------------------------------------------------- |
+| `@und-ui/css` or `@und-ui/css/und.css` | Everything in one file                             |
+| `@und-ui/css/base.css`                 | Base layer                                         |
+| `@und-ui/css/undefined.css`            | `:not(:defined)` styles for the web components     |
+| `@und-ui/css/components/<name>.css`    | One component, for example `components/button.css` |
+
+Every rule sits in a cascade layer (`und.tokens`, `und.base`, `und.components`, `und.utilities`), so
+your own unlayered CSS wins without `!important`.
+
+## License
+
+[MIT](LICENSE)

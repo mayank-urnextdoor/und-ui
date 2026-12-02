@@ -3,9 +3,10 @@ import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
 import { isServer } from '../../utils/ssr-safe.js';
-import { createPart, idList, renderError, renderLabel } from '../form-field/field-base.js';
+import { createPart, idList, renderError, renderLabel } from '../form-field/field-helpers.js';
+import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
-import { adoptLightStyles } from '../form-field/light-styles.js';
+import { adoptLightStyles } from '../shared/light-styles.js';
 import { radioStyles } from './radio.styles.js';
 import type { UndRadio } from './radio.js';
 
@@ -180,7 +181,7 @@ export class UndRadioGroup extends UndElement {
   override connectedCallback(): void {
     super.connectedCallback();
     if (isServer) return;
-    adoptLightStyles(this, [fieldStyles, radioStyles]);
+    adoptLightStyles(this, [fieldStyles, errorSummaryStyles, radioStyles]);
     if (!this.hasAttribute('role')) this.setAttribute('role', 'radiogroup');
     if (this.#label) return;
     this.#label = createPart('div', 'und-field__label', 'label');

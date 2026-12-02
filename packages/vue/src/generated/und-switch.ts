@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/switch.js';
 import type { UndSwitch as UndSwitchElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** An on/off switch with label, description and error. */
 export const UndSwitch = defineComponent({
   name: 'UndSwitch',
   props: {
+    ...nativeListenerProps,
     /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
     checked: { type: Boolean as PropType<UndSwitchElement['checked']>, default: undefined },
     /** Checked state restored on form reset (defaults to the initial `checked`). */

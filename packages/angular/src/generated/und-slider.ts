@@ -1,11 +1,14 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
 import '@und-ui/core/slider.js';
 import type { UndSlider as UndSliderElement } from '@und-ui/core';
 
-/** A slider for a value or a range, with Intl-formatted value text. */
+/** A slider for a value or a range, with Intl-formatted value text.
+ *
+ * Native events (`input`, `change`) are not outputs: bind them on the
+ * element as usual, for example `(input)="..."`. */
 @Component({
   selector: 'und-slider',
   template: '<ng-content></ng-content>',
@@ -174,20 +177,5 @@ export class UndSlider {
   }
   get name(): UndSliderElement['name'] {
     return this.#el.name;
-  }
-
-  /** Native `input` from the moving thumb, continuously while it moves. */
-  @Output() readonly input = new EventEmitter<InputEvent>();
-  /** Native `change` when the user commits a value. */
-  @Output() readonly change = new EventEmitter<Event>();
-
-  constructor() {
-    const zone = inject(NgZone);
-    this.#el.addEventListener('input', (event) =>
-      zone.run(() => this.input.emit(event as InputEvent)),
-    );
-    this.#el.addEventListener('change', (event) =>
-      zone.run(() => this.change.emit(event as Event)),
-    );
   }
 }

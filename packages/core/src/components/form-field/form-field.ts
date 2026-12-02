@@ -2,9 +2,10 @@ import { css, html, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
-import { createPart, idList, PART_ATTRIBUTE, renderError, renderLabel } from './field-base.js';
+import { createPart, idList, PART_ATTRIBUTE, renderError, renderLabel } from './field-helpers.js';
+import { errorSummaryStyles } from './error-summary.styles.js';
 import { fieldStyles } from './form-field.styles.js';
-import { adoptLightStyles } from './light-styles.js';
+import { adoptLightStyles } from '../shared/light-styles.js';
 
 type Validatable = HTMLElement & {
   validity?: ValidityState;
@@ -13,7 +14,7 @@ type Validatable = HTMLElement & {
   setCustomValidity?: (message: string) => void;
 };
 
-const CONTROL_SELECTOR = `:is(input:not([type="hidden"]), select, textarea, [data-und-control]):not([${PART_ATTRIBUTE}])`;
+const CONTROL_SELECTOR = `:is(input:not([type="hidden"]), select, textarea, und-combobox, [data-und-control]):not([${PART_ATTRIBUTE}])`;
 const LABELABLE = new Set(['input', 'select', 'textarea', 'meter', 'output', 'progress']);
 
 /**
@@ -110,7 +111,7 @@ export class UndFormField extends UndElement {
   override connectedCallback(): void {
     super.connectedCallback();
     if (isServer) return;
-    adoptLightStyles(this, [fieldStyles]);
+    adoptLightStyles(this, [fieldStyles, errorSummaryStyles]);
     if (this.#description) return;
     this.#description = createPart('p', 'und-field__description', 'description');
     this.#description.id = `${this.#id}-description`;

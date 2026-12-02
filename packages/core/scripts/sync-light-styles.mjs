@@ -18,9 +18,26 @@ import prettier from 'prettier';
 const core = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cssSrc = resolve(core, '../css/src/components');
 
-/** CSS file in @und-ui/css → [module in core, exported name]. */
+/** @typedef {{ marker: string; modulePath: string; exportName: string }} Split */
+
+/**
+ * CSS file in @und-ui/css → [module in core, exported name, split?]. With a
+ * split, the text from the `marker` comment on goes to a second module, so a
+ * component can bundle only the part it renders (und-select and
+ * und-combobox need the field parts but not the error summary; a `css`
+ * template is never dropped from a module that is imported).
+ * @type {Record<string, [string, string, Split?]>}
+ */
 export const LIGHT_STYLES = {
-  'form-field.css': ['src/components/form-field/form-field.styles.ts', 'fieldStyles'],
+  'form-field.css': [
+    'src/components/form-field/form-field.styles.ts',
+    'fieldStyles',
+    {
+      marker: '/* Error summary (GOV.UK pattern)',
+      modulePath: 'src/components/form-field/error-summary.styles.ts',
+      exportName: 'errorSummaryStyles',
+    },
+  ],
   'text-field.css': ['src/components/text-field/text-field.styles.ts', 'textFieldStyles'],
   'textarea.css': ['src/components/textarea/textarea.styles.ts', 'textareaStyles'],
   'checkbox.css': ['src/components/checkbox/checkbox.styles.ts', 'checkboxStyles'],
@@ -32,40 +49,60 @@ export const LIGHT_STYLES = {
 /**
  * @param {string} cssFile
  * @param {string} exportName
+ * @param {string} body
+ * @param {string} what
  */
-function render(cssFile, exportName) {
-  const text = readFileSync(join(cssSrc, cssFile), 'utf8').replace(/\r\n/g, '\n');
-  // Drop the leading doc comment: the CSS file documents the markup.
-  const body = text.replace(/^\/\*[\s\S]*?\*\/\n/, '').trim();
-  if (/[`\\]|\$\{/.test(body)) {
-    throw new Error(`${cssFile}: backticks, backslashes and \${ are not allowed in light styles`);
-  }
+function render(cssFile, exportName, body, what) {
   return `// GENERATED FILE. DO NOT EDIT.
 // Source: packages/css/src/components/${cssFile}, via scripts/sync-light-styles.mjs.
 import { css } from 'lit';
 
-/** Light-DOM styles, identical to \`@und-ui/css\` (${cssFile}). */
+/** Light-DOM styles, identical to ${what}\`@und-ui/css\` (${cssFile}). */
 export const ${exportName} = css\`
 ${body}
 \`;
 `;
 }
 
+/**
+ * The generated modules for one CSS file: `[module path, source]` pairs.
+ * @param {string} cssFile
+ * @param {[string, string, Split?]} entry
+ * @returns {[string, string][]}
+ */
+function modulesFor(cssFile, [modulePath, exportName, split]) {
+  const text = readFileSync(join(cssSrc, cssFile), 'utf8').replace(/\r\n/g, '\n');
+  // Drop the leading doc comment: the CSS file documents the markup.
+  const body = text.replace(/^\/\*[\s\S]*?\*\/\n/, '').trim();
+  if (/[`\\]|\$\{/.test(body)) {
+    throw new Error(`${cssFile}: backticks, backslashes and \${ are not allowed in light styles`);
+  }
+  if (!split) return [[modulePath, render(cssFile, exportName, body, '')]];
+  const at = body.indexOf(split.marker);
+  if (at === -1) throw new Error(`${cssFile}: split marker not found`);
+  return [
+    [modulePath, render(cssFile, exportName, body.slice(0, at).trim(), 'the first part of ')],
+    [split.modulePath, render(cssFile, split.exportName, body.slice(at).trim(), 'the rest of ')],
+  ];
+}
+
 const check = process.argv.includes('--check');
 const stale = [];
-for (const [cssFile, [modulePath, exportName]] of Object.entries(LIGHT_STYLES)) {
-  const target = join(core, modulePath);
-  const options = (await prettier.resolveConfig(target)) ?? {};
-  const next = await prettier.format(render(cssFile, exportName), { ...options, filepath: target });
-  let current = '';
-  try {
-    current = readFileSync(target, 'utf8');
-  } catch {
-    // New module.
+for (const [cssFile, entry] of Object.entries(LIGHT_STYLES)) {
+  for (const [modulePath, source] of modulesFor(cssFile, entry)) {
+    const target = join(core, modulePath);
+    const options = (await prettier.resolveConfig(target)) ?? {};
+    const next = await prettier.format(source, { ...options, filepath: target });
+    let current = '';
+    try {
+      current = readFileSync(target, 'utf8');
+    } catch {
+      // New module.
+    }
+    if (current === next) continue;
+    stale.push(modulePath);
+    if (!check) writeFileSync(target, next);
   }
-  if (current === next) continue;
-  stale.push(modulePath);
-  if (!check) writeFileSync(target, next);
 }
 if (check && stale.length > 0) {
   console.error(

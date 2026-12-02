@@ -2009,7 +2009,7 @@
               "name": "media"
             },
             {
-              "description": "Heading text.",
+              "description": "Heading text. Use a `span`: a slotted `h1` to `h6` is used as the heading as it is (its own level), and the card adds no heading role then.",
               "name": "heading"
             },
             {
@@ -2089,6 +2089,26 @@
               },
               "default": "'media heading body footer'",
               "description": "Slots with content; all are assumed filled until the client checks."
+            },
+            {
+              "kind": "field",
+              "name": "#nativeHeading",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "True when a heading element (h1 to h6) is slotted: it supplies the role itself."
+            },
+            {
+              "kind": "method",
+              "name": "#checkNativeHeading",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             },
             {
               "kind": "field",
@@ -2393,7 +2413,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles]",
+              "default": "[fieldStyles, errorSummaryStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -2999,7 +3019,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles, checkboxStyles]",
+              "default": "[fieldStyles, errorSummaryStyles, checkboxStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -3937,6 +3957,18 @@
             {
               "description": "`<option>` and `<optgroup>` elements, or a `<datalist>` with them.",
               "name": ""
+            },
+            {
+              "description": "The visible label (created from the `label` property).",
+              "name": "label"
+            },
+            {
+              "description": "The description (created from the `description` property).",
+              "name": "description"
+            },
+            {
+              "description": "The error message (created from the `error` property).",
+              "name": "error"
             }
           ],
           "members": [
@@ -3994,8 +4026,28 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name when there is no `<label for>` pointing at the element.",
+              "description": "Visible label text, shown above the input as on `und-text-field`. It is\nalso the accessible name; a `<label for>`, `aria-labelledby` or\n`aria-label` on the element works too.",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the input's description.",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the input invalid (`aria-invalid`, a custom\nvalidity error) and shows the message, prefixed with a visually hidden\n\"Error:\". A native \"required\" message also shows after a failed submit.",
+              "attribute": "error"
             },
             {
               "kind": "field",
@@ -4228,6 +4280,40 @@
             },
             {
               "kind": "field",
+              "name": "#describedText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#nativeError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#parts",
+              "privacy": "private",
+              "type": {
+                "text": "HostFieldParts | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#refObserver",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#observer",
               "privacy": "private",
               "type": {
@@ -4339,6 +4425,30 @@
               }
             },
             {
+              "kind": "field",
+              "name": "#shownError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "description": "The error shown: the `error` property, or a native message after a failed submit.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#invalid",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "#labelFor",
               "privacy": "private",
@@ -4366,6 +4476,17 @@
                 }
               },
               "description": "Options visible for the current query."
+            },
+            {
+              "kind": "method",
+              "name": "#syncParts",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Label, description and error as light-DOM parts, created on first use."
             },
             {
               "kind": "method",
@@ -4566,9 +4687,27 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name when there is no `<label for>` pointing at the element.",
+              "description": "Visible label text, shown above the input as on `und-text-field`. It is\nalso the accessible name; a `<label for>`, `aria-labelledby` or\n`aria-label` on the element works too.",
               "fieldName": "label",
               "attribute": "label"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the input's description.",
+              "fieldName": "description",
+              "attribute": "description"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the input invalid (`aria-invalid`, a custom\nvalidity error) and shows the message, prefixed with a visually hidden\n\"Error:\". A native \"required\" message also shows after a failed submit.",
+              "fieldName": "error",
+              "attribute": "error"
             },
             {
               "name": "placeholder",
@@ -5117,6 +5256,12 @@
               "name": "#onSubmit",
               "privacy": "private",
               "description": "`<form method=\"dialog\">` only reaches a light-DOM `<dialog>` ancestor; emulate it."
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "description": "Wraps Tab and Shift+Tab explicitly at the first and last tabbable. Native\nmodal focus handling is not reliable: Firefox skips the shadow close\nbutton going forwards and leaves to the browser UI, and WebKit stops on\nthe `<dialog>` itself."
             },
             {
               "kind": "field",
@@ -6025,6 +6170,16 @@
             },
             {
               "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "description": "Wraps Tab and Shift+Tab explicitly at the first and last tabbable. Native\nmodal focus handling is not reliable: Firefox skips the shadow close\nbutton going forwards and leaves to the browser UI, and WebKit stops on\nthe `<dialog>` itself.",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#onCancel",
               "privacy": "private",
               "inheritedFrom": {
@@ -6423,168 +6578,6 @@
       "path": "src/components/form-field/field-base.ts",
       "declarations": [
         {
-          "kind": "function",
-          "name": "setFieldStrings",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "next",
-              "type": {
-                "text": "Partial<FieldStrings>"
-              }
-            }
-          ],
-          "description": "Replaces built-in field strings (for example with a Hindi bundle). Only the\nknown keys (`errorPrefix`, `required`, `optional`) with string values are\nread, from the object's own properties; anything else is ignored."
-        },
-        {
-          "kind": "function",
-          "name": "getFieldStrings",
-          "return": {
-            "type": {
-              "text": "Readonly<FieldStrings>"
-            }
-          },
-          "description": "The current built-in field strings."
-        },
-        {
-          "kind": "variable",
-          "name": "PART_ATTRIBUTE",
-          "type": {
-            "text": "string"
-          },
-          "default": "'data-und-part'",
-          "description": "A light-DOM node created by a field. Consumer nodes never carry this."
-        },
-        {
-          "kind": "function",
-          "name": "createPart",
-          "return": {
-            "type": {
-              "text": "HTMLElementTagNameMap[K]"
-            }
-          },
-          "parameters": [
-            {
-              "name": "tag",
-              "type": {
-                "text": "K"
-              }
-            },
-            {
-              "name": "className",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "part",
-              "type": {
-                "text": "string"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "renderLabel",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "label",
-              "type": {
-                "text": "HTMLElement"
-              }
-            },
-            {
-              "name": "text",
-              "type": {
-                "text": "string | null"
-              }
-            },
-            {
-              "name": "marker",
-              "type": {
-                "text": "'required' | 'optional' | undefined"
-              }
-            }
-          ],
-          "description": "Writes label text (unless `text` is `null`, for labels built from consumer\nchildren) plus the required/optional marker."
-        },
-        {
-          "kind": "function",
-          "name": "renderError",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "error",
-              "type": {
-                "text": "HTMLElement"
-              }
-            },
-            {
-              "name": "message",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Writes an error message with its visually hidden prefix; hides it when empty."
-        },
-        {
-          "kind": "function",
-          "name": "idList",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "ids",
-              "type": {
-                "text": "(string | null | undefined)[]"
-              }
-            }
-          ],
-          "description": "Joins id lists, dropping blanks and duplicates."
-        },
-        {
-          "kind": "function",
-          "name": "adoptChildren",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          },
-          "parameters": [
-            {
-              "name": "host",
-              "type": {
-                "text": "HTMLElement"
-              }
-            },
-            {
-              "name": "target",
-              "type": {
-                "text": "HTMLElement"
-              }
-            }
-          ],
-          "description": "Moves the consumer's light-DOM children (label text, links) into `target`\nonce, on first connection. Created parts and `slot`-ed adornments stay.\nFrameworks keep their references to the moved nodes, so text updates keep\nworking; prefer the `label` property when the label changes often."
-        },
-        {
           "kind": "class",
           "description": "Base class for single-control fields (text field, textarea, checkbox,\nswitch, slider). Subclasses create the control and arrange the parts.",
           "name": "UndFieldElement",
@@ -6605,7 +6598,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles]",
+              "default": "[fieldStyles, errorSummaryStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own."
             },
             {
@@ -7048,10 +7041,188 @@
       "exports": [
         {
           "kind": "js",
+          "name": "UndFieldElement",
+          "declaration": {
+            "name": "UndFieldElement",
+            "module": "src/components/form-field/field-base.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/form-field/field-helpers.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "setFieldStrings",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "next",
+              "type": {
+                "text": "Partial<FieldStrings>"
+              }
+            }
+          ],
+          "description": "Replaces built-in field strings (for example with a Hindi bundle). Only the\nknown keys (`errorPrefix`, `required`, `optional`) with string values are\nread, from the object's own properties; anything else is ignored."
+        },
+        {
+          "kind": "function",
+          "name": "getFieldStrings",
+          "return": {
+            "type": {
+              "text": "Readonly<FieldStrings>"
+            }
+          },
+          "description": "The current built-in field strings."
+        },
+        {
+          "kind": "variable",
+          "name": "PART_ATTRIBUTE",
+          "type": {
+            "text": "string"
+          },
+          "default": "'data-und-part'",
+          "description": "A light-DOM node created by a field. Consumer nodes never carry this."
+        },
+        {
+          "kind": "function",
+          "name": "createPart",
+          "return": {
+            "type": {
+              "text": "HTMLElementTagNameMap[K]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "tag",
+              "type": {
+                "text": "K"
+              }
+            },
+            {
+              "name": "className",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "part",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "renderLabel",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "label",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "name": "marker",
+              "type": {
+                "text": "'required' | 'optional' | undefined"
+              }
+            }
+          ],
+          "description": "Writes label text (unless `text` is `null`, for labels built from consumer\nchildren) plus the required/optional marker."
+        },
+        {
+          "kind": "function",
+          "name": "renderError",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "error",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "message",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Writes an error message with its visually hidden prefix; hides it when empty."
+        },
+        {
+          "kind": "function",
+          "name": "idList",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "ids",
+              "type": {
+                "text": "(string | null | undefined)[]"
+              }
+            }
+          ],
+          "description": "Joins id lists, dropping blanks and duplicates."
+        },
+        {
+          "kind": "function",
+          "name": "adoptChildren",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "host",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "HTMLElement"
+              }
+            }
+          ],
+          "description": "Moves the consumer's light-DOM children (label text, links) into `target`\nonce, on first connection. Created parts and `slot`-ed adornments stay.\nFrameworks keep their references to the moved nodes, so text updates keep\nworking; prefer the `label` property when the label changes often."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
           "name": "setFieldStrings",
           "declaration": {
             "name": "setFieldStrings",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7059,7 +7230,7 @@
           "name": "getFieldStrings",
           "declaration": {
             "name": "getFieldStrings",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7067,7 +7238,7 @@
           "name": "PART_ATTRIBUTE",
           "declaration": {
             "name": "PART_ATTRIBUTE",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7075,7 +7246,7 @@
           "name": "createPart",
           "declaration": {
             "name": "createPart",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7083,7 +7254,7 @@
           "name": "renderLabel",
           "declaration": {
             "name": "renderLabel",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7091,7 +7262,7 @@
           "name": "renderError",
           "declaration": {
             "name": "renderError",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7099,7 +7270,7 @@
           "name": "idList",
           "declaration": {
             "name": "idList",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         },
         {
@@ -7107,15 +7278,7 @@
           "name": "adoptChildren",
           "declaration": {
             "name": "adoptChildren",
-            "module": "src/components/form-field/field-base.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "UndFieldElement",
-          "declaration": {
-            "name": "UndFieldElement",
-            "module": "src/components/form-field/field-base.ts"
+            "module": "src/components/form-field/field-helpers.ts"
           }
         }
       ]
@@ -7375,46 +7538,6 @@
           "declaration": {
             "name": "UndFormField",
             "module": "src/components/form-field/form-field.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/form-field/light-styles.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "adoptLightStyles",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "host",
-              "type": {
-                "text": "Element"
-              }
-            },
-            {
-              "name": "styles",
-              "type": {
-                "text": "readonly CSSResult[]"
-              }
-            }
-          ],
-          "description": "Adopts `styles` into the root node of `host` once per root."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "adoptLightStyles",
-          "declaration": {
-            "name": "adoptLightStyles",
-            "module": "src/components/form-field/light-styles.ts"
           }
         }
       ]
@@ -8459,6 +8582,10 @@
           "name": "UndLink",
           "cssProperties": [
             {
+              "description": "Underline offset for Indic scripts (hi, mr, bn, ta and others).",
+              "name": "--und-link-underline-offset-indic"
+            },
+            {
               "description": "Text color.",
               "name": "--und-link-color"
             },
@@ -8887,7 +9014,7 @@
             {
               "name": "labels",
               "type": {
-                "text": "Iterable<HTMLLabelElement>"
+                "text": "Iterable<Element>"
               }
             },
             {
@@ -11611,6 +11738,18 @@
             {
               "description": "A native `<select>` with `<option>` and `<optgroup>` children.",
               "name": ""
+            },
+            {
+              "description": "The visible label (created from the `label` property).",
+              "name": "label"
+            },
+            {
+              "description": "The description (created from the `description` property).",
+              "name": "description"
+            },
+            {
+              "description": "The error message (created from the `error` property).",
+              "name": "error"
             }
           ],
           "members": [
@@ -11672,8 +11811,28 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name when there is no `<label>` for the inner select.",
+              "description": "Visible label text, shown above the select as on `und-text-field`. It is\nalso the accessible name; a `<label for>` on the inner select,\n`aria-labelledby` or `aria-label` works too.",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the select's description.",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the select invalid (`aria-invalid`, a custom\nvalidity error) and shows the message, prefixed with a visually hidden\n\"Error:\". A native \"required\" message also shows after a failed submit.",
+              "attribute": "error"
             },
             {
               "kind": "field",
@@ -11806,6 +11965,67 @@
             },
             {
               "kind": "field",
+              "name": "#describedText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#nativeError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#pendingValue",
+              "privacy": "private",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#parts",
+              "privacy": "private",
+              "type": {
+                "text": "HostFieldParts | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#ownDescribedBy",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#ownInvalid",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#refObserver",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#formDisabled",
               "privacy": "private",
               "type": {
@@ -11865,6 +12085,17 @@
                 "text": "string"
               },
               "description": "The current value: the `value` of the selected option."
+            },
+            {
+              "kind": "method",
+              "name": "#applyPending",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Applies a value set before its option existed; `true` when applied."
             },
             {
               "kind": "field",
@@ -11962,6 +12193,49 @@
                 }
               },
               "description": "Re-reads the inner select and applies the mode to it."
+            },
+            {
+              "kind": "field",
+              "name": "#shownError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "description": "The error shown: the `error` property, or a native message after a failed submit.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncParts",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "select",
+                  "type": {
+                    "text": "HTMLSelectElement"
+                  }
+                }
+              ],
+              "description": "Label, description and error as light-DOM parts (created on first use)\nwired to the inner select, plus the text mirrored onto the custom trigger,\nwhich cannot reference light-DOM ids from its shadow root."
+            },
+            {
+              "kind": "field",
+              "name": "#invalid",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
             },
             {
               "kind": "method",
@@ -12108,9 +12382,27 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name when there is no `<label>` for the inner select.",
+              "description": "Visible label text, shown above the select as on `und-text-field`. It is\nalso the accessible name; a `<label for>` on the inner select,\n`aria-labelledby` or `aria-label` works too.",
               "fieldName": "label",
               "attribute": "label"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the select's description.",
+              "fieldName": "description",
+              "attribute": "description"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the select invalid (`aria-invalid`, a custom\nvalidity error) and shows the message, prefixed with a visually hidden\n\"Error:\". A native \"required\" message also shows after a failed submit.",
+              "fieldName": "error",
+              "attribute": "error"
             },
             {
               "name": "placeholder",
@@ -12193,6 +12485,142 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/shared/field-parts.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createHostParts",
+          "return": {
+            "type": {
+              "text": "HostFieldParts"
+            }
+          },
+          "parameters": [
+            {
+              "name": "host",
+              "type": {
+                "text": "HTMLElement"
+              }
+            }
+          ],
+          "description": "Creates the three parts in `host` (label and description first, error last)."
+        },
+        {
+          "kind": "function",
+          "name": "syncHostParts",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "parts",
+              "type": {
+                "text": "HostFieldParts"
+              }
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "HostFieldState"
+              }
+            }
+          ],
+          "description": "Writes the state into the parts. Every write is skipped when unchanged."
+        },
+        {
+          "kind": "function",
+          "name": "idrefTargets",
+          "return": {
+            "type": {
+              "text": "HTMLElement[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "host",
+              "type": {
+                "text": "Element"
+              }
+            },
+            {
+              "name": "ids",
+              "type": {
+                "text": "string | null | undefined"
+              }
+            }
+          ],
+          "description": "Elements that the space-separated `ids` name, resolved in the root of `host`."
+        },
+        {
+          "kind": "function",
+          "name": "watchTargets",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "observer",
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "name": "host",
+              "type": {
+                "text": "Element"
+              }
+            },
+            {
+              "name": "targets",
+              "type": {
+                "text": "readonly Element[]"
+              }
+            }
+          ],
+          "description": "Watches `targets` that live outside `host` (the host's own observer already\ncovers its subtree), so mirrored text follows edits to a label or hint."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "createHostParts",
+          "declaration": {
+            "name": "createHostParts",
+            "module": "src/components/shared/field-parts.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "syncHostParts",
+          "declaration": {
+            "name": "syncHostParts",
+            "module": "src/components/shared/field-parts.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "idrefTargets",
+          "declaration": {
+            "name": "idrefTargets",
+            "module": "src/components/shared/field-parts.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "watchTargets",
+          "declaration": {
+            "name": "watchTargets",
+            "module": "src/components/shared/field-parts.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/shared/light-styles.ts",
       "declarations": [
         {
@@ -12213,7 +12641,7 @@
             {
               "name": "styles",
               "type": {
-                "text": "CSSResult"
+                "text": "CSSResult | readonly CSSResult[]"
               }
             }
           ],
@@ -12387,7 +12815,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles, sliderStyles]",
+              "default": "[fieldStyles, errorSummaryStyles, sliderStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -13441,7 +13869,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "An indeterminate loading indicator. It is a polite status (`role=\"status\"`)\nnamed by `label` (\"Loading\" by default; localize it). Inside something that\nalready announces its busy state, such as a loading button, set\n`decorative`. Under reduced motion it keeps turning, at half speed, because\nit carries state.",
+          "description": "An indeterminate loading indicator. It is a polite status (`role=\"status\"`)\nnamed by `label` (\"Loading\" by default; localize it). Inside something that\nalready announces its busy state, such as a loading button, set\n`decorative`. Under reduced motion it stops turning and pulses\nits opacity instead.",
           "name": "UndSpinner",
           "cssProperties": [
             {
@@ -13602,7 +14030,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles, switchStyles]",
+              "default": "[fieldStyles, errorSummaryStyles, switchStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -15313,7 +15741,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles, textFieldStyles]",
+              "default": "[fieldStyles, errorSummaryStyles, textFieldStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -16326,7 +16754,7 @@
                 "text": "readonly CSSResult[]"
               },
               "static": true,
-              "default": "[fieldStyles, textareaStyles]",
+              "default": "[fieldStyles, errorSummaryStyles, textareaStyles]",
               "description": "Light-DOM sheets adopted into the root node; subclasses add their own.",
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -17731,6 +18159,56 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "#reserveScrollSpace",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "show",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "WCAG 2.4.11: browsers scroll a focused element to the viewport edge, where\nthe toasts sit. While they show, reserve their block size on the root as\nscroll padding (so focus scrolls clear of them) and as padding (so the\nlast elements of the page can scroll clear too), then restore both."
+            },
+            {
+              "kind": "field",
+              "name": "#onPageFocusIn",
+              "privacy": "private",
+              "description": "Some engines do not scroll a focused element that is already inside the\nviewport, even when a toast covers it: scroll it clear (this honours the\nscroll padding set above)."
+            },
+            {
+              "kind": "field",
+              "name": "#spaceObserver",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#spaceEdge",
+              "privacy": "private",
+              "type": {
+                "text": "'start' | 'end' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#spaceBefore",
+              "privacy": "private",
+              "type": {
+                "text": "[string, string][]"
+              },
+              "default": "[]"
             },
             {
               "kind": "field",

@@ -5,7 +5,10 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Event
 import '@und-ui/core/select.js';
 import type { UndSelect as UndSelectElement } from '@und-ui/core';
 
-/** Chooses one option from a list. */
+/** Chooses one option from a list.
+ *
+ * Native events (`input`, `change`) are not outputs: bind them on the
+ * element as usual, for example `(input)="..."`. */
 @Component({
   selector: 'und-select',
   template: '<ng-content></ng-content>',
@@ -32,13 +35,31 @@ export class UndSelect {
     return this.#el.size;
   }
 
-  /** Accessible name when there is no `<label>` for the inner select. */
+  /** Visible label text, shown above the select as on `und-text-field`. It is also the accessible name; a `<label for>` on the inner select, `aria-labelledby` or `aria-label` works too. */
   @Input()
   set label(value: UndSelectElement['label']) {
     this.#el.label = value;
   }
   get label(): UndSelectElement['label'] {
     return this.#el.label;
+  }
+
+  /** Help text under the label, announced as the select's description. */
+  @Input()
+  set description(value: UndSelectElement['description']) {
+    this.#el.description = value;
+  }
+  get description(): UndSelectElement['description'] {
+    return this.#el.description;
+  }
+
+  /** Error message. Marks the select invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+  @Input()
+  set error(value: UndSelectElement['error']) {
+    this.#el.error = value;
+  }
+  get error(): UndSelectElement['error'] {
+    return this.#el.error;
   }
 
   /** Text shown in the custom trigger while the value is empty. */
@@ -95,21 +116,11 @@ export class UndSelect {
     return this.#el.value;
   }
 
-  /** The user picked a different option (custom mode). */
-  @Output() readonly input = new EventEmitter<Event>();
-  /** The user picked a different option (custom mode; in native mode the native `change` bubbles from the select). */
-  @Output() readonly change = new EventEmitter<Event>();
   /** The custom listbox opened or closed. */
   @Output() readonly undOpenChange = new EventEmitter<CustomEvent<unknown>>();
 
   constructor() {
     const zone = inject(NgZone);
-    this.#el.addEventListener('input', (event) =>
-      zone.run(() => this.input.emit(event as Event)),
-    );
-    this.#el.addEventListener('change', (event) =>
-      zone.run(() => this.change.emit(event as Event)),
-    );
     this.#el.addEventListener('und-open-change', (event) =>
       zone.run(() => this.undOpenChange.emit(event as CustomEvent<unknown>)),
     );

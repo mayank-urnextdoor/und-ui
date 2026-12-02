@@ -5,6 +5,7 @@
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '@und-ui/core/pagination.js';
 import type { UndPagination as UndPaginationElement } from '@und-ui/core';
+import { type UndEvent } from './shared.js';
 
 export interface UndPaginationProps
   extends Omit<HTMLAttributes<UndPaginationElement>, 'page' | 'total' | 'siblings' | 'boundaries' | 'hrefTemplate' | 'label' | 'previousLabel' | 'nextLabel' | 'pageLabel' | 'onUndPageChange'> {
@@ -27,7 +28,7 @@ export interface UndPaginationProps
   /** Accessible name of each page; `{page}` is replaced by the formatted number. */
   pageLabel?: UndPaginationElement['pageLabel'];
   /** Before the page changes. Cancelable: call `preventDefault()` to handle navigation yourself. */
-  onUndPageChange?: (event: CustomEvent<unknown>) => void;
+  onUndPageChange?: (event: UndEvent<CustomEvent<unknown>, UndPaginationElement>) => void;
   ref?: Ref<UndPaginationElement>;
 }
 

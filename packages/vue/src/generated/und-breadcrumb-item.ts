@@ -4,11 +4,13 @@
 import { defineComponent, h, type PropType } from 'vue';
 import '@und-ui/core/breadcrumb-item.js';
 import type { UndBreadcrumbItem as UndBreadcrumbItemElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
 
 /** A breadcrumb step. */
 export const UndBreadcrumbItem = defineComponent({
   name: 'UndBreadcrumbItem',
   props: {
+    ...nativeListenerProps,
     /** Link target. Without it the item renders as plain text. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`). */
     href: { type: String as PropType<UndBreadcrumbItemElement['href']>, default: undefined },
     /** Marks this item as the current page. By default the last item is current. */
