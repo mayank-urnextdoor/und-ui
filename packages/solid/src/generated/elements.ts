@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased JSX resolves to
 // the augmenting namespace, so tsc drops the import from the emitted .d.ts.
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndChatComposer as UndChatComposerElement, UndChatLayout as UndChatLayoutElement, UndChatMessage as UndChatMessageElement, UndCheckbox as UndCheckboxElement, UndCitation as UndCitationElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndTimer as UndTimerElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module '@solidjs/web/jsx-runtime' {
   namespace JSX {
@@ -181,6 +181,129 @@ declare module '@solidjs/web/jsx-runtime' {
         rel?: UndCardElement['rel'];
         'prop:rel'?: UndCardElement['rel'];
       };
+      'und-carousel': SolidJSX.HTMLAttributes<UndCarouselElement> & {
+        /** Zero-based index of the current slide. */
+        index?: UndCarouselElement['index'];
+        'prop:index'?: UndCarouselElement['index'];
+        /** Accessible name of the carousel. */
+        label?: UndCarouselElement['label'];
+        'prop:label'?: UndCarouselElement['label'];
+        /** How the reader picks a slide: `tabs` (tab list), `buttons` or `none`. */
+        picker?: UndCarouselElement['picker'];
+        'prop:picker'?: UndCarouselElement['picker'];
+        /** Wrap from the last slide to the first and back. */
+        loop?: boolean;
+        'prop:loop'?: UndCarouselElement['loop'];
+        /** Rotate automatically. Off by default; see the class description. */
+        autoplay?: boolean;
+        'prop:autoplay'?: UndCarouselElement['autoplay'];
+        /** Milliseconds each slide shows while rotating. */
+        interval?: UndCarouselElement['interval'];
+        'prop:interval'?: UndCarouselElement['interval'];
+        'previous-label'?: UndCarouselElement['previousLabel'];
+        'prop:previousLabel'?: UndCarouselElement['previousLabel'];
+        'next-label'?: UndCarouselElement['nextLabel'];
+        'prop:nextLabel'?: UndCarouselElement['nextLabel'];
+        'picker-label'?: UndCarouselElement['pickerLabel'];
+        'prop:pickerLabel'?: UndCarouselElement['pickerLabel'];
+        /** Name of a picker button; `{n}` is the slide number. */
+        'pick-label'?: UndCarouselElement['pickLabel'];
+        'prop:pickLabel'?: UndCarouselElement['pickLabel'];
+        /** Label of each slide; `{n}` is the number and `{total}` the count. */
+        'slide-label'?: UndCarouselElement['slideLabel'];
+        'prop:slideLabel'?: UndCarouselElement['slideLabel'];
+        'play-label'?: UndCarouselElement['playLabel'];
+        'prop:playLabel'?: UndCarouselElement['playLabel'];
+        'pause-label'?: UndCarouselElement['pauseLabel'];
+        'prop:pauseLabel'?: UndCarouselElement['pauseLabel'];
+        'onUnd-slide-change'?: (event: CustomEvent<{ index: number, count: number }>) => void;
+      };
+      'und-chat-composer': SolidJSX.HTMLAttributes<UndChatComposerElement> & {
+        /** Accessible name of the textarea (it has no visible label). */
+        label?: UndChatComposerElement['label'];
+        'prop:label'?: UndChatComposerElement['label'];
+        /** Placeholder hint. */
+        placeholder?: UndChatComposerElement['placeholder'];
+        'prop:placeholder'?: UndChatComposerElement['placeholder'];
+        /** Field name for form submission. */
+        name?: UndChatComposerElement['name'];
+        'prop:name'?: UndChatComposerElement['name'];
+        /** Disables the textarea and both buttons. */
+        disabled?: boolean;
+        'prop:disabled'?: UndChatComposerElement['disabled'];
+        /** A send is in flight: the send button shows a spinner, reports `aria-busy` and ignores activation (it stays focusable). */
+        loading?: boolean;
+        'prop:loading'?: UndChatComposerElement['loading'];
+        /** A reply is being generated: the stop button replaces the send button and sending is blocked. */
+        generating?: boolean;
+        'prop:generating'?: UndChatComposerElement['generating'];
+        /** Which key sends the message. */
+        'send-key'?: UndChatComposerElement['sendKey'];
+        'prop:sendKey'?: UndChatComposerElement['sendKey'];
+        /** Accessible name of the send button. */
+        'send-label'?: UndChatComposerElement['sendLabel'];
+        'prop:sendLabel'?: UndChatComposerElement['sendLabel'];
+        /** Accessible name of the stop button. */
+        'stop-label'?: UndChatComposerElement['stopLabel'];
+        'prop:stopLabel'?: UndChatComposerElement['stopLabel'];
+        /** Maximum length of the message (UTF-16 code units, native). */
+        maxlength?: UndChatComposerElement['maxLength'];
+        'prop:maxLength'?: UndChatComposerElement['maxLength'];
+        /** The current text. */
+        value?: UndChatComposerElement['value'];
+        'prop:value'?: UndChatComposerElement['value'];
+        'onUnd-send'?: (event: CustomEvent<{ value: string }>) => void;
+        'onUnd-stop'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-chat-layout': SolidJSX.HTMLAttributes<UndChatLayoutElement> & {
+        /** Accessible name of the message log. */
+        label?: UndChatLayoutElement['label'];
+        'prop:label'?: UndChatLayoutElement['label'];
+        /** Text of the jump button. */
+        'jump-label'?: UndChatLayoutElement['jumpLabel'];
+        'prop:jumpLabel'?: UndChatLayoutElement['jumpLabel'];
+        /** Longest text announced when a streamed message completes (characters). */
+        'announce-max-length'?: UndChatLayoutElement['announceMaxLength'];
+        'prop:announceMaxLength'?: UndChatLayoutElement['announceMaxLength'];
+        /** Turns off the completion announcement (for apps that announce themselves). */
+        'no-announce'?: boolean;
+        'prop:noAnnounce'?: UndChatLayoutElement['noAnnounce'];
+        'onUnd-scroll-state'?: (event: CustomEvent<{ pinned: boolean }>) => void;
+      };
+      'und-chat-message': SolidJSX.HTMLAttributes<UndChatMessageElement> & {
+        /** Who the message is from. System messages are centred and muted. */
+        variant?: UndChatMessageElement['variant'];
+        'prop:variant'?: UndChatMessageElement['variant'];
+        /** Display name of the author. */
+        author?: UndChatMessageElement['author'];
+        'prop:author'?: UndChatMessageElement['author'];
+        /** When the message was sent: an ISO 8601 string or epoch milliseconds. Formatted with `Intl.DateTimeFormat` in the page language. */
+        time?: UndChatMessageElement['time'];
+        'prop:time'?: UndChatMessageElement['time'];
+        /** Delivery state, shown next to the time. */
+        status?: UndChatMessageElement['status'];
+        'prop:status'?: UndChatMessageElement['status'];
+        /** Message text. Use `appendText()` to add streamed chunks. */
+        text?: UndChatMessageElement['text'];
+        'prop:text'?: UndChatMessageElement['text'];
+        /** `markdown` renders safe Markdown, `plain` keeps the text as typed; `auto` (default) is `plain` for user messages and `markdown` for the rest. */
+        format?: UndChatMessageElement['format'];
+        'prop:format'?: UndChatMessageElement['format'];
+        /** The message is still arriving: shows a typing cursor. */
+        streaming?: boolean;
+        'prop:streaming'?: UndChatMessageElement['streaming'];
+        /** Sources listed under the message (links go through the URL allowlist). */
+        citations?: UndChatMessageElement['citations'];
+        'prop:citations'?: UndChatMessageElement['citations'];
+        /** Tool calls shown as disclosures under the message. */
+        toolCalls?: UndChatMessageElement['toolCalls'];
+        'prop:toolCalls'?: UndChatMessageElement['toolCalls'];
+        /** Overrides for the built-in English strings. */
+        strings?: UndChatMessageElement['strings'];
+        'prop:strings'?: UndChatMessageElement['strings'];
+        'onUnd-message-streaming'?: (event: CustomEvent<{ streaming: boolean }>) => void;
+        'onUnd-message-complete'?: (event: CustomEvent<{ author: string, text: string }>) => void;
+      };
       'und-checkbox': SolidJSX.HTMLAttributes<UndCheckboxElement> & {
         /** Mixed state (`aria-checked="mixed"`), for a parent of partly checked children. Cleared when the user toggles the checkbox. */
         indeterminate?: boolean;
@@ -217,6 +340,29 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:name'?: UndCheckboxElement['name'];
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
+      };
+      'und-citation': SolidJSX.HTMLAttributes<UndCitationElement> & {
+        /** The citation number (1-based). */
+        index?: UndCitationElement['index'];
+        'prop:index'?: UndCitationElement['index'];
+        /** Link to the source. Only http, https, mailto, tel and relative URLs render as a link. */
+        href?: UndCitationElement['href'];
+        'prop:href'?: UndCitationElement['href'];
+        /** Link target (default `_blank`). */
+        target?: UndCitationElement['target'];
+        'prop:target'?: UndCitationElement['target'];
+        /** Accessible name of the link, with `{n}` for the number (default `Source {n}`). The source title is appended when set. */
+        label?: UndCitationElement['label'];
+        'prop:label'?: UndCitationElement['label'];
+        /** Title of the source, used in the accessible name. */
+        'source-title'?: UndCitationElement['sourceTitle'];
+        'prop:sourceTitle'?: UndCitationElement['sourceTitle'];
+      };
+      'und-collapsible': SolidJSX.HTMLAttributes<UndCollapsibleElement> & {
+        /** Whether the content is shown. */
+        open?: boolean;
+        'prop:open'?: UndCollapsibleElement['open'];
+        'onUnd-toggle'?: (event: CustomEvent<{ open: boolean }>) => void;
       };
       'und-combobox': SolidJSX.HTMLAttributes<UndComboboxElement> & {
         /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
@@ -464,6 +610,29 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Text appended for assistive technology when `target="_blank"`. Localize it. */
         'new-tab-label'?: UndLinkElement['newTabLabel'];
         'prop:newTabLabel'?: UndLinkElement['newTabLabel'];
+      };
+      'und-markdown': SolidJSX.HTMLAttributes<UndMarkdownElement> & {
+        /** The Markdown source. */
+        value?: UndMarkdownElement['value'];
+        'prop:value'?: UndMarkdownElement['value'];
+        /** `target` for links. `_blank` (default) also adds `noopener noreferrer`. */
+        'link-target'?: UndMarkdownElement['linkTarget'];
+        'prop:linkTarget'?: UndMarkdownElement['linkTarget'];
+        /** Added to heading levels so a `#` does not compete with the page's own `h1` (default 2: `#` renders as `h3`; the result is capped at `h6`). */
+        'heading-offset'?: UndMarkdownElement['headingOffset'];
+        'prop:headingOffset'?: UndMarkdownElement['headingOffset'];
+        /** Longest input rendered, in UTF-16 code units. The rest is dropped. */
+        'max-length'?: UndMarkdownElement['maxLength'];
+        'prop:maxLength'?: UndMarkdownElement['maxLength'];
+        /** Shows a typing cursor and batches re-renders to one per frame. */
+        streaming?: boolean;
+        'prop:streaming'?: UndMarkdownElement['streaming'];
+        /** Accessible name of scrollable code blocks. */
+        'code-label'?: UndMarkdownElement['codeLabel'];
+        'prop:codeLabel'?: UndMarkdownElement['codeLabel'];
+        /** Accessible name of scrollable tables. */
+        'table-label'?: UndMarkdownElement['tableLabel'];
+        'prop:tableLabel'?: UndMarkdownElement['tableLabel'];
       };
       'und-menu': SolidJSX.HTMLAttributes<UndMenuElement> & {
         /** Whether the menu is open. */
@@ -958,6 +1127,28 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
+      'und-timer': SolidJSX.HTMLAttributes<UndTimerElement> & {
+        /** `elapsed` counts up from zero; `countdown` counts down from `duration`. */
+        mode?: UndTimerElement['mode'];
+        'prop:mode'?: UndTimerElement['mode'];
+        /** Countdown length in seconds. */
+        duration?: UndTimerElement['duration'];
+        'prop:duration'?: UndTimerElement['duration'];
+        /** Starts when connected. */
+        autostart?: boolean;
+        'prop:autostart'?: UndTimerElement['autostart'];
+        /** Accessible name. */
+        label?: UndTimerElement['label'];
+        'prop:label'?: UndTimerElement['label'];
+        /** Announced when a countdown reaches zero. */
+        'complete-label'?: UndTimerElement['completeLabel'];
+        'prop:completeLabel'?: UndTimerElement['completeLabel'];
+        /** Speak the time every this many seconds while running (0 never). */
+        'announce-every'?: UndTimerElement['announceEvery'];
+        'prop:announceEvery'?: UndTimerElement['announceEvery'];
+        'onUnd-tick'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-complete'?: (event: CustomEvent<unknown>) => void;
+      };
       'und-toast': SolidJSX.HTMLAttributes<UndToastElement> & {
         /** The title. */
         label?: UndToastElement['label'];
@@ -1024,4 +1215,4 @@ declare module '@solidjs/web/jsx-runtime' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-carousel', 'und-chat-composer', 'und-chat-layout', 'und-chat-message', 'und-checkbox', 'und-citation', 'und-collapsible', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-timer', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;

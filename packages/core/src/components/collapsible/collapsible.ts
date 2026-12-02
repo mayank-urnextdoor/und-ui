@@ -1,5 +1,6 @@
 import { html, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
+import { isServer } from '../../utils/ssr-safe.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
 import { collapsibleLightStyles, collapsibleStyles } from './collapsible.styles.js';
 
@@ -52,6 +53,7 @@ export class UndCollapsible extends UndElement {
 
   /** The `<details>` child. */
   get details(): HTMLDetailsElement | null {
+    if (isServer) return null;
     return this.querySelector<HTMLDetailsElement>(':scope > details');
   }
 

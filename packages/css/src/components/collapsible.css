@@ -1,0 +1,111 @@
+/*
+ * .und-collapsible: the CSS-only twin of <und-collapsible>, one native
+ * <details>/<summary> disclosure. It shares its declarations (and the
+ * accordion custom properties) with .und-accordion.
+ *
+ *   <div class="und-collapsible">
+ *     <details><summary>Delivery details</summary><p>…</p></details>
+ *   </div>
+ *
+ * <und-collapsible> adopts the same declarations for its light-DOM child;
+ * a test keeps the custom property lists identical and compares styles.
+ */
+@layer und.components {
+  .und-collapsible > details {
+    border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
+    color: var(--und-fg-default, #1b1d22);
+  }
+
+  .und-collapsible > details[open] {
+    padding-block-end: var(--und-accordion-panel-padding, 1rem);
+  }
+
+  .und-collapsible > details > summary {
+    box-sizing: border-box;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--und-accordion-trigger-height, 3rem);
+    padding-block: 0.5rem;
+    padding-inline: 0;
+    font-weight: var(--und-accordion-font-weight, 600);
+    line-height: 1.5;
+    list-style: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .und-collapsible > details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .und-collapsible > details > summary::after {
+    flex: none;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    margin-inline-end: 0.25em;
+    border-block-end: 2px solid currentcolor;
+    border-inline-end: 2px solid currentcolor;
+    content: '';
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--und-duration-fast, 120ms) ease;
+  }
+
+  .und-collapsible > details > summary:dir(rtl)::after {
+    transform: translateY(-25%) rotate(-45deg);
+  }
+
+  .und-collapsible > details[open] > summary::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+
+  .und-collapsible > details[open] > summary:dir(rtl)::after {
+    transform: translateY(25%) rotate(-225deg);
+  }
+
+  .und-collapsible > details > summary:hover {
+    color: var(--und-accent-fg, #3f3ac0);
+  }
+
+  .und-collapsible > details > summary:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: var(--und-focus-ring-offset, 2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .und-collapsible > details > summary::after {
+      transition: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .und-collapsible > details > summary {
+      min-block-size: max(
+        var(--und-accordion-trigger-height, 3rem),
+        var(--und-target-min-coarse, 44px)
+      );
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-collapsible > details {
+      border-color: CanvasText;
+    }
+
+    .und-collapsible > details > summary {
+      color: ButtonText;
+    }
+
+    .und-collapsible > details > summary:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
+
+/* Before upgrade the native <details> children already work; reserve the block. */
+@layer und.base {
+  und-collapsible:not(:defined) {
+    display: block;
+  }
+}

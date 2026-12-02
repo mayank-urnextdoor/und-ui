@@ -158,6 +158,7 @@ export class UndCarousel extends UndElement {
 
   /** The slides: direct element children. */
   get slides(): HTMLElement[] {
+    if (isServer) return [];
     return [...this.children].filter(
       (child): child is HTMLElement => child instanceof HTMLElement && !child.slot,
     );
@@ -234,7 +235,7 @@ export class UndCarousel extends UndElement {
     }, Math.max(1000, this.interval));
   }
 
-  #syncSlides(): void {
+  #syncSlides(updateCount = false): void {
     const slides = this.slides;
     const total = slides.length;
     const tabs = this.picker === 'tabs';
@@ -250,20 +251,21 @@ export class UndCarousel extends UndElement {
         this.slideLabel.replaceAll('{n}', String(i + 1)).replaceAll('{total}', String(total)),
       );
     });
-    if (this.count !== total) this.count = total;
+    if (updateCount && this.count !== total) this.count = total;
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('autoplay')) {
       this.playing = this.autoplay && !this.#reducedMotion();
     }
+    const total = this.slides.length;
+    if (total > 0 && (this.index < 0 || this.index >= total || !Number.isFinite(this.index))) {
+      this.index = Number.isFinite(this.index) ? Math.min(Math.max(this.index, 0), total - 1) : 0;
+    }
   }
 
   protected override updated(changed: PropertyValues<this>): void {
     const total = this.slides.length;
-    if (total > 0 && (this.index < 0 || this.index >= total)) {
-      this.index = Math.min(Math.max(this.index, 0), total - 1);
-    }
     this.#syncSlides();
     this.setAttribute('aria-label', this.label);
     if (changed.has('index') && changed.get('index') !== undefined) {
@@ -411,7 +413,7 @@ export class UndCarousel extends UndElement {
         @pointerup=${this.#onPointerUp}
         @pointercancel=${this.#onPointerCancel}
       >
-        <slot @slotchange=${() => this.#syncSlides()}></slot>
+        <slot @slotchange=${() => this.#syncSlides(true)}></slot>
       </div>
       <div class="controls" part="controls">
         ${total > 1 ? arrow(-1, this.previousLabel) : nothing} ${this.#renderPicker(total)}

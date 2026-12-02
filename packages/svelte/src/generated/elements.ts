@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased name resolves to
 // the augmented module, so tsc drops the import from the emitted .d.ts.
 import type { HTMLAttributes as SvelteHTMLAttributes } from 'svelte/elements';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndChatComposer as UndChatComposerElement, UndChatLayout as UndChatLayoutElement, UndChatMessage as UndChatMessageElement, UndCheckbox as UndCheckboxElement, UndCitation as UndCitationElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndTimer as UndTimerElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module 'svelte/elements' {
   export interface SvelteHTMLElements {
@@ -139,6 +139,105 @@ declare module 'svelte/elements' {
       rel?: UndCardElement['rel'];
       'heading-level'?: UndCardElement['headingLevel'];
     };
+    'und-carousel': Omit<SvelteHTMLAttributes<UndCarouselElement>, 'index' | 'label' | 'picker' | 'loop' | 'autoplay' | 'interval' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'pickerLabel' | 'picker-label' | 'pickLabel' | 'pick-label' | 'slideLabel' | 'slide-label' | 'playLabel' | 'play-label' | 'pauseLabel' | 'pause-label'> & {
+      /** Zero-based index of the current slide. */
+      index?: UndCarouselElement['index'];
+      /** Accessible name of the carousel. */
+      label?: UndCarouselElement['label'];
+      /** How the reader picks a slide: `tabs` (tab list), `buttons` or `none`. */
+      picker?: UndCarouselElement['picker'];
+      /** Wrap from the last slide to the first and back. */
+      loop?: UndCarouselElement['loop'];
+      /** Rotate automatically. Off by default; see the class description. */
+      autoplay?: UndCarouselElement['autoplay'];
+      /** Milliseconds each slide shows while rotating. */
+      interval?: UndCarouselElement['interval'];
+      previousLabel?: UndCarouselElement['previousLabel'];
+      nextLabel?: UndCarouselElement['nextLabel'];
+      pickerLabel?: UndCarouselElement['pickerLabel'];
+      /** Name of a picker button; `{n}` is the slide number. */
+      pickLabel?: UndCarouselElement['pickLabel'];
+      /** Label of each slide; `{n}` is the number and `{total}` the count. */
+      slideLabel?: UndCarouselElement['slideLabel'];
+      playLabel?: UndCarouselElement['playLabel'];
+      pauseLabel?: UndCarouselElement['pauseLabel'];
+      'previous-label'?: UndCarouselElement['previousLabel'];
+      'next-label'?: UndCarouselElement['nextLabel'];
+      'picker-label'?: UndCarouselElement['pickerLabel'];
+      'pick-label'?: UndCarouselElement['pickLabel'];
+      'slide-label'?: UndCarouselElement['slideLabel'];
+      'play-label'?: UndCarouselElement['playLabel'];
+      'pause-label'?: UndCarouselElement['pauseLabel'];
+      'onund-slide-change'?: (event: CustomEvent<{ index: number, count: number }>) => void;
+    };
+    'und-chat-composer': Omit<SvelteHTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'send-key' | 'sendLabel' | 'send-label' | 'stopLabel' | 'stop-label' | 'maxLength' | 'maxlength' | 'value'> & {
+      /** Accessible name of the textarea (it has no visible label). */
+      label?: UndChatComposerElement['label'];
+      /** Placeholder hint. */
+      placeholder?: UndChatComposerElement['placeholder'];
+      /** Field name for form submission. */
+      name?: UndChatComposerElement['name'];
+      /** Disables the textarea and both buttons. */
+      disabled?: UndChatComposerElement['disabled'];
+      /** A send is in flight: the send button shows a spinner, reports `aria-busy` and ignores activation (it stays focusable). */
+      loading?: UndChatComposerElement['loading'];
+      /** A reply is being generated: the stop button replaces the send button and sending is blocked. */
+      generating?: UndChatComposerElement['generating'];
+      /** Which key sends the message. */
+      sendKey?: UndChatComposerElement['sendKey'];
+      /** Accessible name of the send button. */
+      sendLabel?: UndChatComposerElement['sendLabel'];
+      /** Accessible name of the stop button. */
+      stopLabel?: UndChatComposerElement['stopLabel'];
+      /** Maximum length of the message (UTF-16 code units, native). */
+      maxLength?: UndChatComposerElement['maxLength'];
+      /** The current text. */
+      value?: UndChatComposerElement['value'];
+      'send-key'?: UndChatComposerElement['sendKey'];
+      'send-label'?: UndChatComposerElement['sendLabel'];
+      'stop-label'?: UndChatComposerElement['stopLabel'];
+      maxlength?: UndChatComposerElement['maxLength'];
+      'onund-send'?: (event: CustomEvent<{ value: string }>) => void;
+      'onund-stop'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-chat-layout': Omit<SvelteHTMLAttributes<UndChatLayoutElement>, 'label' | 'jumpLabel' | 'jump-label' | 'announceMaxLength' | 'announce-max-length' | 'noAnnounce' | 'no-announce'> & {
+      /** Accessible name of the message log. */
+      label?: UndChatLayoutElement['label'];
+      /** Text of the jump button. */
+      jumpLabel?: UndChatLayoutElement['jumpLabel'];
+      /** Longest text announced when a streamed message completes (characters). */
+      announceMaxLength?: UndChatLayoutElement['announceMaxLength'];
+      /** Turns off the completion announcement (for apps that announce themselves). */
+      noAnnounce?: UndChatLayoutElement['noAnnounce'];
+      'jump-label'?: UndChatLayoutElement['jumpLabel'];
+      'announce-max-length'?: UndChatLayoutElement['announceMaxLength'];
+      'no-announce'?: boolean;
+      'onund-scroll-state'?: (event: CustomEvent<{ pinned: boolean }>) => void;
+    };
+    'und-chat-message': Omit<SvelteHTMLAttributes<UndChatMessageElement>, 'variant' | 'author' | 'time' | 'status' | 'text' | 'format' | 'streaming' | 'citations' | 'toolCalls' | 'strings'> & {
+      /** Who the message is from. System messages are centred and muted. */
+      variant?: UndChatMessageElement['variant'];
+      /** Display name of the author. */
+      author?: UndChatMessageElement['author'];
+      /** When the message was sent: an ISO 8601 string or epoch milliseconds. Formatted with `Intl.DateTimeFormat` in the page language. */
+      time?: UndChatMessageElement['time'];
+      /** Delivery state, shown next to the time. */
+      status?: UndChatMessageElement['status'];
+      /** Message text. Use `appendText()` to add streamed chunks. */
+      text?: UndChatMessageElement['text'];
+      /** `markdown` renders safe Markdown, `plain` keeps the text as typed; `auto` (default) is `plain` for user messages and `markdown` for the rest. */
+      format?: UndChatMessageElement['format'];
+      /** The message is still arriving: shows a typing cursor. */
+      streaming?: UndChatMessageElement['streaming'];
+      /** Sources listed under the message (links go through the URL allowlist). */
+      citations?: UndChatMessageElement['citations'];
+      /** Tool calls shown as disclosures under the message. */
+      toolCalls?: UndChatMessageElement['toolCalls'];
+      /** Overrides for the built-in English strings. */
+      strings?: UndChatMessageElement['strings'];
+      'onund-message-streaming'?: (event: CustomEvent<{ streaming: boolean }>) => void;
+      'onund-message-complete'?: (event: CustomEvent<{ author: string, text: string }>) => void;
+    };
     'und-checkbox': Omit<SvelteHTMLAttributes<UndCheckboxElement>, 'indeterminate' | 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
       /** Mixed state (`aria-checked="mixed"`), for a parent of partly checked children. Cleared when the user toggles the checkbox. */
       indeterminate?: UndCheckboxElement['indeterminate'];
@@ -165,6 +264,24 @@ declare module 'svelte/elements' {
       'default-checked'?: UndCheckboxElement['defaultChecked'];
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
+    };
+    'und-citation': Omit<SvelteHTMLAttributes<UndCitationElement>, 'index' | 'href' | 'target' | 'label' | 'sourceTitle' | 'source-title'> & {
+      /** The citation number (1-based). */
+      index?: UndCitationElement['index'];
+      /** Link to the source. Only http, https, mailto, tel and relative URLs render as a link. */
+      href?: UndCitationElement['href'];
+      /** Link target (default `_blank`). */
+      target?: UndCitationElement['target'];
+      /** Accessible name of the link, with `{n}` for the number (default `Source {n}`). The source title is appended when set. */
+      label?: UndCitationElement['label'];
+      /** Title of the source, used in the accessible name. */
+      sourceTitle?: UndCitationElement['sourceTitle'];
+      'source-title'?: UndCitationElement['sourceTitle'];
+    };
+    'und-collapsible': Omit<SvelteHTMLAttributes<UndCollapsibleElement>, 'open'> & {
+      /** Whether the content is shown. */
+      open?: UndCollapsibleElement['open'];
+      'onund-toggle'?: (event: CustomEvent<{ open: boolean }>) => void;
     };
     'und-combobox': Omit<SvelteHTMLAttributes<UndComboboxElement>, 'value' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'filter' | 'allowCustomValue' | 'allow-custom-value' | 'loading' | 'debounce' | 'noResultsText' | 'no-results-text' | 'loadingText' | 'loading-text' | 'options' | 'inputValue' | 'resultsMessage'> & {
       /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
@@ -354,6 +471,27 @@ declare module 'svelte/elements' {
       /** Text appended for assistive technology when `target="_blank"`. Localize it. */
       newTabLabel?: UndLinkElement['newTabLabel'];
       'new-tab-label'?: UndLinkElement['newTabLabel'];
+    };
+    'und-markdown': Omit<SvelteHTMLAttributes<UndMarkdownElement>, 'value' | 'linkTarget' | 'link-target' | 'headingOffset' | 'heading-offset' | 'maxLength' | 'max-length' | 'streaming' | 'codeLabel' | 'code-label' | 'tableLabel' | 'table-label'> & {
+      /** The Markdown source. */
+      value?: UndMarkdownElement['value'];
+      /** `target` for links. `_blank` (default) also adds `noopener noreferrer`. */
+      linkTarget?: UndMarkdownElement['linkTarget'];
+      /** Added to heading levels so a `#` does not compete with the page's own `h1` (default 2: `#` renders as `h3`; the result is capped at `h6`). */
+      headingOffset?: UndMarkdownElement['headingOffset'];
+      /** Longest input rendered, in UTF-16 code units. The rest is dropped. */
+      maxLength?: UndMarkdownElement['maxLength'];
+      /** Shows a typing cursor and batches re-renders to one per frame. */
+      streaming?: UndMarkdownElement['streaming'];
+      /** Accessible name of scrollable code blocks. */
+      codeLabel?: UndMarkdownElement['codeLabel'];
+      /** Accessible name of scrollable tables. */
+      tableLabel?: UndMarkdownElement['tableLabel'];
+      'link-target'?: UndMarkdownElement['linkTarget'];
+      'heading-offset'?: UndMarkdownElement['headingOffset'];
+      'max-length'?: UndMarkdownElement['maxLength'];
+      'code-label'?: UndMarkdownElement['codeLabel'];
+      'table-label'?: UndMarkdownElement['tableLabel'];
     };
     'und-menu': Omit<SvelteHTMLAttributes<UndMenuElement>, 'open' | 'placement' | 'label'> & {
       /** Whether the menu is open. */
@@ -732,6 +870,24 @@ declare module 'svelte/elements' {
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
+    'und-timer': Omit<SvelteHTMLAttributes<UndTimerElement>, 'mode' | 'duration' | 'autostart' | 'label' | 'completeLabel' | 'complete-label' | 'announceEvery' | 'announce-every'> & {
+      /** `elapsed` counts up from zero; `countdown` counts down from `duration`. */
+      mode?: UndTimerElement['mode'];
+      /** Countdown length in seconds. */
+      duration?: UndTimerElement['duration'];
+      /** Starts when connected. */
+      autostart?: UndTimerElement['autostart'];
+      /** Accessible name. */
+      label?: UndTimerElement['label'];
+      /** Announced when a countdown reaches zero. */
+      completeLabel?: UndTimerElement['completeLabel'];
+      /** Speak the time every this many seconds while running (0 never). */
+      announceEvery?: UndTimerElement['announceEvery'];
+      'complete-label'?: UndTimerElement['completeLabel'];
+      'announce-every'?: UndTimerElement['announceEvery'];
+      'onund-tick'?: (event: CustomEvent<unknown>) => void;
+      'onund-complete'?: (event: CustomEvent<unknown>) => void;
+    };
     'und-toast': Omit<SvelteHTMLAttributes<UndToastElement>, 'label' | 'tone' | 'duration' | 'priority' | 'dismissible' | 'closeLabel' | 'close-label'> & {
       /** The title. */
       label?: UndToastElement['label'];
@@ -784,4 +940,4 @@ declare module 'svelte/elements' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-carousel', 'und-chat-composer', 'und-chat-layout', 'und-chat-message', 'und-checkbox', 'und-citation', 'und-collapsible', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-timer', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;

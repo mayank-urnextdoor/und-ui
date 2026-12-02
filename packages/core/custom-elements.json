@@ -2577,7 +2577,13 @@
                 "type": {
                   "text": "void"
                 }
-              }
+              },
+              "parameters": [
+                {
+                  "name": "updateCount",
+                  "default": "false"
+                }
+              ]
             },
             {
               "kind": "field",
@@ -2850,7 +2856,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The message box of a conversation: a textarea that grows with its text, a\nsend button and, while a reply is being generated, a stop button. The\n`<textarea>` is a real light-DOM element (native spellcheck, autofill,\npassword managers and form participation through `name`).\n\nEnter sends and Shift+Enter inserts a newline (`send-key=\"mod-enter\"`\nflips that, `none` leaves sending to the button). Input method editors\nare respected: a key pressed while composing (`isComposing`, keyCode 229,\nor between `compositionstart` and `compositionend`) never sends.\n\n`und-send` is cancelable: the composer clears itself after it unless the\nhandler calls `preventDefault()`.",
+          "description": "The message box of a conversation: a textarea that grows with its text, a\r\nsend button and, while a reply is being generated, a stop button. The\r\n`<textarea>` is a real light-DOM element (native spellcheck, autofill,\r\npassword managers and form participation through `name`).\r\n\r\nEnter sends and Shift+Enter inserts a newline (`send-key=\"mod-enter\"`\r\nflips that, `none` leaves sending to the button). Input method editors\r\nare respected: a key pressed while composing (`isComposing`, keyCode 229,\r\nor between `compositionstart` and `compositionend`) never sends.\r\n\r\n`und-send` is cancelable: the composer clears itself after it unless the\r\nhandler calls `preventDefault()`.",
           "name": "UndChatComposer",
           "cssProperties": [
             {
@@ -2962,7 +2968,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "A send is in flight: the send button shows a spinner, reports `aria-busy`\nand ignores activation (it stays focusable).",
+              "description": "A send is in flight: the send button shows a spinner, reports `aria-busy`\r\nand ignores activation (it stays focusable).",
               "attribute": "loading",
               "default": "false",
               "reflects": true
@@ -2974,7 +2980,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "A reply is being generated: the stop button replaces the send button and\nsending is blocked.",
+              "description": "A reply is being generated: the stop button replaces the send button and\r\nsending is blocked.",
               "attribute": "generating",
               "default": "false",
               "reflects": true
@@ -3123,7 +3129,7 @@
                   "text": "boolean"
                 }
               },
-              "description": "Sends the current text as if the user pressed the send key. Returns\n`false` when nothing was sent (empty, disabled, busy, generating, or a\nlistener cancelled `und-send`, in which case the text is kept)."
+              "description": "Sends the current text as if the user pressed the send key. Returns\r\n`false` when nothing was sent (empty, disabled, busy, generating, or a\r\nlistener cancelled `und-send`, in which case the text is kept)."
             },
             {
               "kind": "method",
@@ -3250,7 +3256,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "A send is in flight: the send button shows a spinner, reports `aria-busy`\nand ignores activation (it stays focusable).",
+              "description": "A send is in flight: the send button shows a spinner, reports `aria-busy`\r\nand ignores activation (it stays focusable).",
               "fieldName": "loading",
               "attribute": "loading",
               "default": "false"
@@ -3260,7 +3266,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "A reply is being generated: the stop button replaces the send button and\nsending is blocked.",
+              "description": "A reply is being generated: the stop button replaces the send button and\r\nsending is blocked.",
               "fieldName": "generating",
               "attribute": "generating",
               "default": "false"
@@ -6223,6 +6229,12 @@
               "kind": "field",
               "name": "#onToggle",
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#adopt",
+              "privacy": "private",
+              "description": "The first details found: an initial `open` on it wins when the host has none."
             },
             {
               "kind": "field",
