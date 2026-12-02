@@ -52,6 +52,8 @@ describe('und-carousel', () => {
     expect(first!.getAttribute('aria-label')).toBe('1 of 3');
     expect(second!.getAttribute('aria-label')).toBe('2 of 3');
     expect(visible(el)).toEqual(['Mango lassi']);
+    // No fade on the first render.
+    expect(first!.hasAttribute('data-und-fade')).toBe(false);
     expect(second!.hasAttribute('inert')).toBe(true);
     // The viewport is polite while nothing rotates.
     expect(el.shadowRoot!.querySelector('.viewport')!.getAttribute('aria-live')).toBe('polite');

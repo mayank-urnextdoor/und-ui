@@ -23,7 +23,7 @@ export const carouselStyles = css`
       display: none !important;
     }
 
-    ::slotted([data-und-active]) {
+    ::slotted([data-und-fade]) {
       animation: und-carousel-in var(--und-duration-fast, 200ms) ease-out;
     }
 
@@ -138,7 +138,7 @@ export const carouselStyles = css`
     }
 
     @media (prefers-reduced-motion: reduce) {
-      ::slotted([data-und-active]) {
+      ::slotted([data-und-fade]) {
         animation: none;
       }
     }

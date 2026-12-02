@@ -238,7 +238,7 @@ export class UndCarousel extends UndElement {
     );
   }
 
-  #syncSlides(updateCount = false): void {
+  #syncSlides(updateCount = false, fade = false): void {
     const slides = this.slides;
     const total = slides.length;
     const tabs = this.picker === 'tabs';
@@ -246,6 +246,8 @@ export class UndCarousel extends UndElement {
       const active = i === this.index;
       slide.hidden = !active;
       slide.toggleAttribute('data-und-active', active);
+      // Fade only when the slide changes, never on first render (contrast checks, no flash).
+      slide.toggleAttribute('data-und-fade', active && fade);
       slide.toggleAttribute('inert', !active);
       slide.setAttribute('role', tabs ? 'tabpanel' : 'group');
       slide.setAttribute('aria-roledescription', 'slide');
@@ -269,7 +271,7 @@ export class UndCarousel extends UndElement {
 
   protected override updated(changed: PropertyValues<this>): void {
     const total = this.slides.length;
-    this.#syncSlides();
+    this.#syncSlides(false, changed.has('index') && changed.get('index') !== undefined);
     this.setAttribute('aria-label', this.label);
     if (changed.has('index') && changed.get('index') !== undefined) {
       this.emit<CarouselChangeDetail>('und-slide-change', { index: this.index, count: total });
