@@ -1,0 +1,217 @@
+import {
+  ariaSnapshot,
+  cleanupFixtures,
+  expectNoAxeViolations,
+  fixture,
+} from '@und-ui/test-utils';
+import { html } from 'lit';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../src/chat-composer.js';
+import '../src/chat-layout.js';
+import '../src/chat-message.js';
+import { destroyLiveRegions } from '../src/controllers/live-announcer.js';
+import type { UndChatLayout } from '../src/chat-layout.js';
+import type { UndChatMessage } from '../src/chat-message.js';
+
+afterEach(async () => {
+  cleanupFixtures();
+  destroyLiveRegions();
+  await commands.undEmulateMedia({ reducedMotion: null, forcedColors: null });
+});
+
+async function mount(messages = 0, width = '480px', dir = 'ltr'): Promise<UndChatLayout> {
+  const wrapper = await fixture<HTMLDivElement>(
+    html`<div dir=${dir} style="inline-size:${width};block-size:320px;background:#fff;color:#111">
+      <und-chat-layout>
+        <und-chat-composer slot="composer"></und-chat-composer>
+      </und-chat-layout>
+    </div>`,
+  );
+  const layout = wrapper.querySelector<UndChatLayout>('und-chat-layout')!;
+  for (let i = 0; i < messages; i += 1) add(layout, `Message ${i + 1}\n\nsecond paragraph`);
+  await layout.updateComplete;
+  return layout;
+}
+
+function add(layout: UndChatLayout, text: string, variant = 'assistant'): UndChatMessage {
+  const message = document.createElement('und-chat-message');
+  message.variant = variant as UndChatMessage['variant'];
+  message.text = text;
+  layout.append(message);
+  return message;
+}
+
+const scroller = (layout: UndChatLayout): HTMLElement =>
+  layout.shadowRoot!.querySelector<HTMLElement>('.scroller')!;
+const jump = (layout: UndChatLayout): HTMLButtonElement =>
+  layout.shadowRoot!.querySelector<HTMLButtonElement>('.jump')!;
+const atBottom = (layout: UndChatLayout): boolean => {
+  const s = scroller(layout);
+  return s.scrollHeight - s.scrollTop - s.clientHeight <= 24;
+};
+const liveText = (): string =>
+  [...document.querySelectorAll('[data-und-live-region]')].map((n) => n.textContent).join('');
+
+describe('und-chat-layout', () => {
+  it('is a named, focusable, polite log and has no axe violations', async () => {
+    const layout = await mount(3);
+    const log = scroller(layout);
+    expect(log.getAttribute('role')).toBe('log');
+    expect(log.getAttribute('aria-label')).toBe('Conversation');
+    expect(log.getAttribute('aria-live')).toBe('polite');
+    expect(log.getAttribute('aria-busy')).toBe('false');
+    expect(log.tabIndex).toBe(0);
+    expect(await ariaSnapshot(layout)).toContain('log "Conversation"');
+    await expectNoAxeViolations(layout);
+  });
+
+  it('starts at the bottom and follows new messages while pinned', async () => {
+    const layout = await mount(12);
+    await vi.waitFor(() => expect(atBottom(layout)).toBe(true));
+    expect(scroller(layout).scrollTop).toBeGreaterThan(0);
+    expect(jump(layout).hidden).toBe(true);
+    add(layout, 'A new reply\n\nwith more lines\n\nand more');
+    await vi.waitFor(() => expect(atBottom(layout)).toBe(true));
+    expect(layout.isPinned).toBe(true);
+  });
+
+  it('stops following when the reader scrolls up and offers a jump button', async () => {
+    const layout = await mount(12);
+    await vi.waitFor(() => expect(atBottom(layout)).toBe(true));
+    const states: boolean[] = [];
+    layout.addEventListener('und-scroll-state', (event) =>
+      states.push((event as CustomEvent<{ pinned: boolean }>).detail.pinned),
+    );
+    scroller(layout).scrollTop = 0;
+    await vi.waitFor(() => expect(layout.isPinned).toBe(false));
+    await layout.updateComplete;
+    expect(jump(layout).hidden).toBe(false);
+    expect(jump(layout).textContent!.trim()).toBe('Jump to latest');
+    add(layout, 'Arrives while reading\n\nmore\n\nmore\n\nmore');
+    await layout.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    expect(scroller(layout).scrollTop).toBe(0);
+    expect(states).toEqual([false]);
+  });
+
+  it('jump to latest scrolls down, hides itself and keeps focus in the log', async () => {
+    await commands.undEmulateMedia({ reducedMotion: 'reduce' });
+    const layout = await mount(12);
+    await vi.waitFor(() => expect(atBottom(layout)).toBe(true));
+    scroller(layout).scrollTop = 0;
+    await vi.waitFor(() => expect(layout.isPinned).toBe(false));
+    await layout.updateComplete;
+    jump(layout).focus();
+    jump(layout).click();
+    await vi.waitFor(() => expect(atBottom(layout)).toBe(true));
+    expect(layout.isPinned).toBe(true);
+    await layout.updateComplete;
+    expect(jump(layout).hidden).toBe(true);
+    expect(layout.shadowRoot!.activeElement).toBe(scroller(layout));
+  });
+
+  it('keeps the live region quiet while a message streams, then announces once', async () => {
+    const layout = await mount(1);
+    const message = add(layout, '', 'assistant');
+    message.author = 'Assistant';
+    message.streaming = true;
+    await message.updateComplete;
+    await layout.updateComplete;
+    expect(scroller(layout).getAttribute('aria-live')).toBe('off');
+    expect(scroller(layout).getAttribute('aria-busy')).toBe('true');
+    for (const chunk of ['Here ', 'is ', 'the ', 'answer']) {
+      message.appendText(chunk);
+      await message.updateComplete;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(liveText()).toBe('');
+    message.finish();
+    await message.updateComplete;
+    await layout.updateComplete;
+    expect(scroller(layout).getAttribute('aria-live')).toBe('polite');
+    expect(scroller(layout).getAttribute('aria-busy')).toBe('false');
+    await vi.waitFor(() => expect(liveText()).toBe('Assistant: Here is the answer'));
+  });
+
+  it('truncates long announcements and can be silenced', async () => {
+    const layout = await mount(0);
+    layout.announceMaxLength = 10;
+    const message = add(layout, '', 'assistant');
+    message.streaming = true;
+    message.text = 'abcdefghijklmnopqrstuvwxyz';
+    await message.updateComplete;
+    message.finish();
+    await vi.waitFor(() => expect(liveText()).toBe('abcdefghij…'));
+
+    destroyLiveRegions();
+    layout.noAnnounce = true;
+    const quiet = add(layout, 'secret', 'assistant');
+    quiet.streaming = true;
+    await quiet.updateComplete;
+    quiet.finish();
+    await quiet.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(liveText()).toBe('');
+  });
+
+  it('forgets a streaming message that is removed', async () => {
+    const layout = await mount(0);
+    const message = add(layout, 'x', 'assistant');
+    message.streaming = true;
+    await message.updateComplete;
+    await layout.updateComplete;
+    expect(scroller(layout).getAttribute('aria-live')).toBe('off');
+    message.remove();
+    const other = add(layout, 'y', 'assistant');
+    other.streaming = true;
+    await other.updateComplete;
+    other.finish();
+    await other.updateComplete;
+    await layout.updateComplete;
+    expect(scroller(layout).getAttribute('aria-live')).toBe('polite');
+  });
+
+  it('renders the composer region only when something is slotted', async () => {
+    const layout = await mount(0);
+    await vi.waitFor(() =>
+      expect(layout.shadowRoot!.querySelector('.composer')!.classList.contains('has-content')).toBe(
+        true,
+      ),
+    );
+    layout.querySelector('und-chat-composer')!.remove();
+    await vi.waitFor(() =>
+      expect(layout.shadowRoot!.querySelector('.composer')!.classList.contains('has-content')).toBe(
+        false,
+      ),
+    );
+  });
+
+  it('centres the jump button in RTL and reflows at 320px', async () => {
+    const layout = await mount(12, '320px', 'rtl');
+    await vi.waitFor(() => expect(atBottom(layout)).toBe(true));
+    scroller(layout).scrollTop = 0;
+    await vi.waitFor(() => expect(layout.isPinned).toBe(false));
+    await layout.updateComplete;
+    const box = layout.getBoundingClientRect();
+    const button = jump(layout).getBoundingClientRect();
+    expect(Math.abs(button.left + button.width / 2 - (box.left + box.width / 2))).toBeLessThan(40);
+    expect(scroller(layout).scrollWidth).toBeLessThanOrEqual(scroller(layout).clientWidth);
+    await expectNoAxeViolations(layout);
+  });
+
+  it('uses system colours in forced-colors mode', async () => {
+    await commands.undEmulateMedia({ forcedColors: 'active' });
+    const layout = await mount(12);
+    await vi.waitFor(() => expect(atBottom(layout)).toBe(true));
+    scroller(layout).scrollTop = 0;
+    await vi.waitFor(() => expect(layout.isPinned).toBe(false));
+    await layout.updateComplete;
+    const probe = document.createElement('span');
+    probe.style.color = 'ButtonText';
+    document.body.append(probe);
+    const expected = getComputedStyle(probe).color;
+    probe.remove();
+    expect(getComputedStyle(jump(layout)).color).toBe(expected);
+  });
+});

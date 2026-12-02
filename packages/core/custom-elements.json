@@ -2206,6 +2206,2024 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/carousel/carousel.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A carousel after the WAI-ARIA Authoring Practices pattern. Each direct child\r\nis one slide; only the current slide is visible. The host is a `region` with\r\n`aria-roledescription=\"carousel\"`, every slide is a `group` (or `tabpanel`\r\nwith the tab picker) with `aria-roledescription=\"slide\"` and a label such as\r\n\"2 of 5\". Previous and next buttons and a slide picker (tabs by default)\r\nmove between slides; touch users can swipe.\r\n\r\nAutomatic rotation is OFF by default. With `autoplay` it shows a\r\nstart/stop button, stops when the pointer is over the carousel, stops for\r\ngood when keyboard focus enters it (until the reader presses start), does\r\nnot start under `prefers-reduced-motion`, and makes the slide area\r\n`aria-live=\"off\"` while rotating (`polite` otherwise).",
+          "name": "UndCarousel",
+          "cssProperties": [
+            {
+              "description": "Corner radius of the slide area.",
+              "name": "--und-carousel-radius"
+            },
+            {
+              "description": "Size of the round buttons.",
+              "name": "--und-carousel-button-size"
+            },
+            {
+              "description": "Size of the picker dots.",
+              "name": "--und-carousel-dot-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The slide area.",
+              "name": "viewport"
+            },
+            {
+              "description": "The row with previous, picker and next.",
+              "name": "controls"
+            },
+            {
+              "description": "The row with the start/stop rotation button.",
+              "name": "rotation"
+            },
+            {
+              "description": "The previous button.",
+              "name": "previous"
+            },
+            {
+              "description": "The next button.",
+              "name": "next"
+            },
+            {
+              "description": "The slide picker.",
+              "name": "picker"
+            },
+            {
+              "description": "One picker button.",
+              "name": "dot"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The slides.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-carousel'"
+            },
+            {
+              "kind": "field",
+              "name": "index",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Zero-based index of the current slide.",
+              "attribute": "index",
+              "default": "0",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the carousel.",
+              "attribute": "label",
+              "default": "'Carousel'"
+            },
+            {
+              "kind": "field",
+              "name": "picker",
+              "privacy": "public",
+              "type": {
+                "text": "'tabs' | 'buttons' | 'none'"
+              },
+              "description": "How the reader picks a slide: `tabs` (tab list), `buttons` or `none`.",
+              "attribute": "picker",
+              "default": "'tabs'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Wrap from the last slide to the first and back.",
+              "attribute": "loop",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "autoplay",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Rotate automatically. Off by default; see the class description.",
+              "attribute": "autoplay",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "interval",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds each slide shows while rotating.",
+              "attribute": "interval",
+              "default": "5000"
+            },
+            {
+              "kind": "field",
+              "name": "previousLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "previous-label",
+              "default": "'Previous slide'"
+            },
+            {
+              "kind": "field",
+              "name": "nextLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "next-label",
+              "default": "'Next slide'"
+            },
+            {
+              "kind": "field",
+              "name": "pickerLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "picker-label",
+              "default": "'Choose a slide'"
+            },
+            {
+              "kind": "field",
+              "name": "pickLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of a picker button; `{n}` is the slide number.",
+              "attribute": "pick-label",
+              "default": "'Go to slide {n}'"
+            },
+            {
+              "kind": "field",
+              "name": "slideLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Label of each slide; `{n}` is the number and `{total}` the count.",
+              "attribute": "slide-label",
+              "default": "'{n} of {total}'"
+            },
+            {
+              "kind": "field",
+              "name": "playLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "play-label",
+              "default": "'Start automatic slide show'"
+            },
+            {
+              "kind": "field",
+              "name": "pauseLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "pause-label",
+              "default": "'Stop automatic slide show'"
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "count"
+            },
+            {
+              "kind": "field",
+              "name": "playing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "playing"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hovering",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#swipeStart",
+              "privacy": "private",
+              "type": {
+                "text": "{ x: number; y: number; id: number } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slides",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "description": "The slides: direct element children.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "next",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Shows the next slide (wraps only with `loop`)."
+            },
+            {
+              "kind": "method",
+              "name": "previous",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Shows the previous slide (wraps only with `loop`)."
+            },
+            {
+              "kind": "method",
+              "name": "goTo",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Shows slide `index` (zero-based). Wraps when `loop` is set."
+            },
+            {
+              "kind": "method",
+              "name": "play",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Starts automatic rotation (needs `autoplay`, ignores reduced motion when called)."
+            },
+            {
+              "kind": "method",
+              "name": "pause",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Stops automatic rotation."
+            },
+            {
+              "kind": "method",
+              "name": "#reducedMotion",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onEnter",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onLeave",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusIn",
+              "privacy": "private",
+              "description": "Keyboard focus stops rotation until the reader asks for it again."
+            },
+            {
+              "kind": "method",
+              "name": "#schedule",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncSlides",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerUp",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerCancel",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onTabKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#step",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "-1 | 1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#canStep",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "-1 | 1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#number",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "n",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderPicker",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "total",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ index: number, count: number }>"
+              },
+              "description": "The current slide changed.",
+              "name": "und-slide-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "Zero-based index of the current slide.",
+              "fieldName": "index",
+              "attribute": "index",
+              "default": "0"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the carousel.",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Carousel'"
+            },
+            {
+              "name": "picker",
+              "type": {
+                "text": "'tabs' | 'buttons' | 'none'"
+              },
+              "description": "How the reader picks a slide: `tabs` (tab list), `buttons` or `none`.",
+              "fieldName": "picker",
+              "attribute": "picker",
+              "default": "'tabs'"
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Wrap from the last slide to the first and back.",
+              "fieldName": "loop",
+              "attribute": "loop",
+              "default": "false"
+            },
+            {
+              "name": "autoplay",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Rotate automatically. Off by default; see the class description.",
+              "fieldName": "autoplay",
+              "attribute": "autoplay",
+              "default": "false"
+            },
+            {
+              "name": "interval",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds each slide shows while rotating.",
+              "fieldName": "interval",
+              "attribute": "interval",
+              "default": "5000"
+            },
+            {
+              "name": "previous-label",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "previousLabel",
+              "attribute": "previous-label",
+              "default": "'Previous slide'"
+            },
+            {
+              "name": "next-label",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "nextLabel",
+              "attribute": "next-label",
+              "default": "'Next slide'"
+            },
+            {
+              "name": "picker-label",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "pickerLabel",
+              "attribute": "picker-label",
+              "default": "'Choose a slide'"
+            },
+            {
+              "name": "pick-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of a picker button; `{n}` is the slide number.",
+              "fieldName": "pickLabel",
+              "attribute": "pick-label",
+              "default": "'Go to slide {n}'"
+            },
+            {
+              "name": "slide-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Label of each slide; `{n}` is the number and `{total}` the count.",
+              "fieldName": "slideLabel",
+              "attribute": "slide-label",
+              "default": "'{n} of {total}'"
+            },
+            {
+              "name": "play-label",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "playLabel",
+              "attribute": "play-label",
+              "default": "'Start automatic slide show'"
+            },
+            {
+              "name": "pause-label",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "pauseLabel",
+              "attribute": "pause-label",
+              "default": "'Stop automatic slide show'"
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "count"
+            },
+            {
+              "name": "playing",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "playing"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-carousel",
+          "customElement": true,
+          "summary": "Slides with previous/next, a slide picker, swipe and optional, pausable rotation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndCarousel",
+          "declaration": {
+            "name": "UndCarousel",
+            "module": "src/components/carousel/carousel.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/chat/chat-composer.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The message box of a conversation: a textarea that grows with its text, a\nsend button and, while a reply is being generated, a stop button. The\n`<textarea>` is a real light-DOM element (native spellcheck, autofill,\npassword managers and form participation through `name`).\n\nEnter sends and Shift+Enter inserts a newline (`send-key=\"mod-enter\"`\nflips that, `none` leaves sending to the button). Input method editors\nare respected: a key pressed while composing (`isComposing`, keyCode 229,\nor between `compositionstart` and `compositionend`) never sends.\n\n`und-send` is cancelable: the composer clears itself after it unless the\nhandler calls `preventDefault()`.",
+          "name": "UndChatComposer",
+          "cssProperties": [
+            {
+              "description": "Minimum block size of the textarea.",
+              "name": "--und-chat-composer-min-height"
+            },
+            {
+              "description": "Block size at which the textarea scrolls.",
+              "name": "--und-chat-composer-max-height"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-chat-composer-radius"
+            },
+            {
+              "description": "Size of the send and stop buttons.",
+              "name": "--und-chat-composer-button-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The bordered box.",
+              "name": "base"
+            },
+            {
+              "description": "The send button.",
+              "name": "send"
+            },
+            {
+              "description": "The stop button.",
+              "name": "stop"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `<textarea>`. Created for you; provide your own `<textarea slot=\"input\">` to take control.",
+              "name": "input"
+            },
+            {
+              "description": "Attachment chips shown above the input.",
+              "name": "attachments"
+            },
+            {
+              "description": "Controls before the input (an attach button).",
+              "name": "leading"
+            },
+            {
+              "description": "Helper text below the input.",
+              "name": "hint"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-chat-composer'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the textarea (it has no visible label).",
+              "attribute": "label",
+              "default": "'Message'"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder hint.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Field name for form submission.",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the textarea and both buttons.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A send is in flight: the send button shows a spinner, reports `aria-busy`\nand ignores activation (it stays focusable).",
+              "attribute": "loading",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "generating",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A reply is being generated: the stop button replaces the send button and\nsending is blocked.",
+              "attribute": "generating",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sendKey",
+              "privacy": "public",
+              "type": {
+                "text": "'enter' | 'mod-enter' | 'none'"
+              },
+              "description": "Which key sends the message.",
+              "attribute": "send-key",
+              "default": "'enter'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sendLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the send button.",
+              "attribute": "send-label",
+              "default": "'Send'"
+            },
+            {
+              "kind": "field",
+              "name": "stopLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the stop button.",
+              "attribute": "stop-label",
+              "default": "'Stop generating'"
+            },
+            {
+              "kind": "field",
+              "name": "maxLength",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Maximum length of the message (UTF-16 code units, native).",
+              "attribute": "maxlength"
+            },
+            {
+              "kind": "field",
+              "name": "hasText",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasText"
+            },
+            {
+              "kind": "field",
+              "name": "hasAttachments",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasAttachments"
+            },
+            {
+              "kind": "field",
+              "name": "hasLeading",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasLeading"
+            },
+            {
+              "kind": "field",
+              "name": "hasHint",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasHint"
+            },
+            {
+              "kind": "field",
+              "name": "#textarea",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLTextAreaElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#composing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "textarea",
+              "type": {
+                "text": "HTMLTextAreaElement | undefined"
+              },
+              "description": "The native `<textarea>`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The current text."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "submit",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Sends the current text as if the user pressed the send key. Returns\n`false` when nothing was sent (empty, disabled, busy, generating, or a\nlistener cancelled `und-send`, in which case the text is kept)."
+            },
+            {
+              "kind": "method",
+              "name": "#ensureTextarea",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLTextAreaElement | undefined"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#afterChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#grow",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "textarea",
+                  "type": {
+                    "text": "HTMLTextAreaElement"
+                  }
+                }
+              ],
+              "description": "Fallback auto-grow for engines without `field-sizing` (CSSOM, CSP-safe)."
+            },
+            {
+              "kind": "field",
+              "name": "#onSend",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onStop",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#slotFlag",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The user sent a message (cancelable).",
+              "name": "und-send"
+            },
+            {
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "The user pressed the stop-generation button.",
+              "name": "und-stop"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the textarea (it has no visible label).",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Message'"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder hint.",
+              "fieldName": "placeholder",
+              "attribute": "placeholder"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Field name for form submission.",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the textarea and both buttons.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A send is in flight: the send button shows a spinner, reports `aria-busy`\nand ignores activation (it stays focusable).",
+              "fieldName": "loading",
+              "attribute": "loading",
+              "default": "false"
+            },
+            {
+              "name": "generating",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "A reply is being generated: the stop button replaces the send button and\nsending is blocked.",
+              "fieldName": "generating",
+              "attribute": "generating",
+              "default": "false"
+            },
+            {
+              "name": "send-key",
+              "type": {
+                "text": "'enter' | 'mod-enter' | 'none'"
+              },
+              "description": "Which key sends the message.",
+              "fieldName": "sendKey",
+              "attribute": "send-key",
+              "default": "'enter'"
+            },
+            {
+              "name": "send-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the send button.",
+              "fieldName": "sendLabel",
+              "attribute": "send-label",
+              "default": "'Send'"
+            },
+            {
+              "name": "stop-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the stop button.",
+              "fieldName": "stopLabel",
+              "attribute": "stop-label",
+              "default": "'Stop generating'"
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Maximum length of the message (UTF-16 code units, native).",
+              "fieldName": "maxLength",
+              "attribute": "maxlength"
+            },
+            {
+              "name": "hasText",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasText"
+            },
+            {
+              "name": "hasAttachments",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasAttachments"
+            },
+            {
+              "name": "hasLeading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasLeading"
+            },
+            {
+              "name": "hasHint",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasHint"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-chat-composer",
+          "customElement": true,
+          "summary": "Auto-growing message input with send and stop-generation buttons."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndChatComposer",
+          "declaration": {
+            "name": "UndChatComposer",
+            "module": "src/components/chat/chat-composer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/chat/chat-layout.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The frame of a conversation: a scrolling message list and a composer\r\nregion. The list is a `role=\"log\"` region. It follows new content while the\r\nreader is at the bottom, stops following as soon as they scroll up, and then\r\nshows a \"Jump to latest\" button.\r\n\r\nStreaming does not spam screen readers: while any `und-chat-message` inside\r\nis `streaming`, the log is `aria-live=\"off\"` and `aria-busy`. When the\r\nmessage completes, the log announces it once (author and the start of the\r\ntext, through the shared live announcer). Messages that are not streamed\r\nare announced by the log itself (`polite`).\r\n\r\nGive the element a height (`--und-chat-layout-height`, or a sized parent):\r\nthe list scrolls inside it and the composer stays at the bottom.",
+          "name": "UndChatLayout",
+          "cssProperties": [
+            {
+              "description": "Block size (default 100%).",
+              "name": "--und-chat-layout-height"
+            },
+            {
+              "description": "Widest the message column grows.",
+              "name": "--und-chat-layout-max-width"
+            },
+            {
+              "description": "Space between messages.",
+              "name": "--und-chat-layout-gap"
+            },
+            {
+              "description": "Background.",
+              "name": "--und-chat-layout-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The scrolling `role=\"log\"` region.",
+              "name": "scroller"
+            },
+            {
+              "description": "The column of messages.",
+              "name": "content"
+            },
+            {
+              "description": "The \"Jump to latest\" button.",
+              "name": "jump"
+            },
+            {
+              "description": "The composer region.",
+              "name": "composer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`und-chat-message` elements, oldest first.",
+              "name": ""
+            },
+            {
+              "description": "Optional header above the list.",
+              "name": "header"
+            },
+            {
+              "description": "The composer (`und-chat-composer`) below the list.",
+              "name": "composer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-chat-layout'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the message log.",
+              "attribute": "label",
+              "default": "'Conversation'"
+            },
+            {
+              "kind": "field",
+              "name": "jumpLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the jump button.",
+              "attribute": "jump-label",
+              "default": "'Jump to latest'"
+            },
+            {
+              "kind": "field",
+              "name": "announceMaxLength",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Longest text announced when a streamed message completes (characters).",
+              "attribute": "announce-max-length",
+              "default": "400"
+            },
+            {
+              "kind": "field",
+              "name": "noAnnounce",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns off the completion announcement (for apps that announce themselves).",
+              "attribute": "no-announce",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "pinned",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "pinned"
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "busy"
+            },
+            {
+              "kind": "field",
+              "name": "hasHeader",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasHeader"
+            },
+            {
+              "kind": "field",
+              "name": "hasComposer",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasComposer"
+            },
+            {
+              "kind": "field",
+              "name": "#streaming",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Set<Element>()"
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#lastTop",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "isPinned",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the list follows new content (the reader is at the bottom).",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#scroller",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "scrollToBottom",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "default": "{}",
+                  "type": {
+                    "text": "{ smooth?: boolean }"
+                  }
+                }
+              ],
+              "description": "Scrolls to the newest message and resumes following."
+            },
+            {
+              "kind": "method",
+              "name": "#prefersReducedMotion",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#setPinned",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onScroll",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onJump",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onStreaming",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onComplete",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#prune",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ pinned: boolean }>"
+              },
+              "description": "The reader scrolled away from or back to the bottom.",
+              "name": "und-scroll-state"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the message log.",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Conversation'"
+            },
+            {
+              "name": "jump-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the jump button.",
+              "fieldName": "jumpLabel",
+              "attribute": "jump-label",
+              "default": "'Jump to latest'"
+            },
+            {
+              "name": "announce-max-length",
+              "type": {
+                "text": "number"
+              },
+              "description": "Longest text announced when a streamed message completes (characters).",
+              "fieldName": "announceMaxLength",
+              "attribute": "announce-max-length",
+              "default": "400"
+            },
+            {
+              "name": "no-announce",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns off the completion announcement (for apps that announce themselves).",
+              "fieldName": "noAnnounce",
+              "attribute": "no-announce",
+              "default": "false"
+            },
+            {
+              "name": "pinned",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "pinned"
+            },
+            {
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "busy"
+            },
+            {
+              "name": "hasHeader",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasHeader"
+            },
+            {
+              "name": "hasComposer",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasComposer"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-chat-layout",
+          "customElement": true,
+          "summary": "Scrolling conversation frame with stick-to-bottom, a jump button and a composer region."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndChatLayout",
+          "declaration": {
+            "name": "UndChatLayout",
+            "module": "src/components/chat/chat-layout.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/chat/chat-message.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One message in a conversation: avatar, author, time, status, a bubble, an\r\noptional list of tool calls and a list of sources. Content is the `text`\r\nproperty (plain or safe Markdown) and/or the default slot.\r\n\r\nFor streaming, set `streaming`, call `appendText(chunk)` for every chunk and\r\n`finish()` (or clear `streaming`) at the end. A typing cursor shows while\r\nstreaming (still under reduced motion). On completion the element fires\r\n`und-message-complete`, which `und-chat-layout` turns into one screen reader\r\nannouncement instead of a stream of partial updates.",
+          "name": "UndChatMessage",
+          "cssProperties": [
+            {
+              "description": "Bubble background.",
+              "name": "--und-chat-bubble-bg"
+            },
+            {
+              "description": "Bubble text color.",
+              "name": "--und-chat-bubble-fg"
+            },
+            {
+              "description": "Bubble background of user messages.",
+              "name": "--und-chat-user-bubble-bg"
+            },
+            {
+              "description": "Bubble text color of user messages.",
+              "name": "--und-chat-user-bubble-fg"
+            },
+            {
+              "description": "Widest the bubble grows.",
+              "name": "--und-chat-bubble-max-width"
+            },
+            {
+              "description": "Bubble padding.",
+              "name": "--und-chat-bubble-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The message layout.",
+              "name": "base"
+            },
+            {
+              "description": "The bubble.",
+              "name": "bubble"
+            },
+            {
+              "description": "Author, time and status.",
+              "name": "header"
+            },
+            {
+              "description": "The author name.",
+              "name": "author"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Extra message content, after `text`.",
+              "name": ""
+            },
+            {
+              "description": "The author's avatar (for example `und-avatar`).",
+              "name": "avatar"
+            },
+            {
+              "description": "Buttons below the message (copy, regenerate).",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-chat-message'"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'user' | 'assistant' | 'system'"
+              },
+              "description": "Who the message is from. System messages are centred and muted.",
+              "attribute": "variant",
+              "default": "'assistant'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "author",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Display name of the author.",
+              "attribute": "author",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "time",
+              "privacy": "public",
+              "type": {
+                "text": "string | number | Date | undefined"
+              },
+              "description": "When the message was sent: an ISO 8601 string or epoch milliseconds.\r\nFormatted with `Intl.DateTimeFormat` in the page language.",
+              "attribute": "time"
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'sending' | 'sent' | 'error' | undefined"
+              },
+              "description": "Delivery state, shown next to the time.",
+              "attribute": "status",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Message text. Use `appendText()` to add streamed chunks.",
+              "attribute": "text",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "'auto' | 'markdown' | 'plain'"
+              },
+              "description": "`markdown` renders safe Markdown, `plain` keeps the text as typed; `auto`\r\n(default) is `plain` for user messages and `markdown` for the rest.",
+              "attribute": "format",
+              "default": "'auto'"
+            },
+            {
+              "kind": "field",
+              "name": "streaming",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The message is still arriving: shows a typing cursor.",
+              "attribute": "streaming",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "citations",
+              "privacy": "public",
+              "type": {
+                "text": "ChatCitation[]"
+              },
+              "description": "Sources listed under the message (links go through the URL allowlist).",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "toolCalls",
+              "privacy": "public",
+              "type": {
+                "text": "ChatToolCall[]"
+              },
+              "description": "Tool calls shown as disclosures under the message.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "strings",
+              "privacy": "public",
+              "type": {
+                "text": "Partial<ChatMessageStrings>"
+              },
+              "description": "Overrides for the built-in English strings.",
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "hasAvatar",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasAvatar"
+            },
+            {
+              "kind": "field",
+              "name": "hasSlotted",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasSlotted"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "method",
+              "name": "appendText",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "chunk",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Appends a streamed chunk to `text`."
+            },
+            {
+              "kind": "method",
+              "name": "finish",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Ends streaming. Same as `streaming = false`."
+            },
+            {
+              "kind": "method",
+              "name": "#t",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ChatMessageStrings"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#isMarkdown",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#date",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Date | undefined"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#formatTime",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "date",
+                  "type": {
+                    "text": "Date"
+                  }
+                },
+                {
+                  "name": "full",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onAvatarSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onDefaultSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderStatus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "strings",
+                  "type": {
+                    "text": "ChatMessageStrings"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#renderTools",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "strings",
+                  "type": {
+                    "text": "ChatMessageStrings"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderSources",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "strings",
+                  "type": {
+                    "text": "ChatMessageStrings"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ streaming: boolean }>"
+              },
+              "description": "`streaming` changed.",
+              "name": "und-message-streaming"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ author: string, text: string }>"
+              },
+              "description": "Streaming finished.",
+              "name": "und-message-complete"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'user' | 'assistant' | 'system'"
+              },
+              "description": "Who the message is from. System messages are centred and muted.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'assistant'"
+            },
+            {
+              "name": "author",
+              "type": {
+                "text": "string"
+              },
+              "description": "Display name of the author.",
+              "fieldName": "author",
+              "attribute": "author",
+              "default": "''"
+            },
+            {
+              "name": "time",
+              "type": {
+                "text": "string | number | Date | undefined"
+              },
+              "description": "When the message was sent: an ISO 8601 string or epoch milliseconds.\r\nFormatted with `Intl.DateTimeFormat` in the page language.",
+              "fieldName": "time",
+              "attribute": "time"
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'sending' | 'sent' | 'error' | undefined"
+              },
+              "description": "Delivery state, shown next to the time.",
+              "fieldName": "status",
+              "attribute": "status"
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Message text. Use `appendText()` to add streamed chunks.",
+              "fieldName": "text",
+              "attribute": "text",
+              "default": "''"
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "'auto' | 'markdown' | 'plain'"
+              },
+              "description": "`markdown` renders safe Markdown, `plain` keeps the text as typed; `auto`\r\n(default) is `plain` for user messages and `markdown` for the rest.",
+              "fieldName": "format",
+              "attribute": "format",
+              "default": "'auto'"
+            },
+            {
+              "name": "streaming",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The message is still arriving: shows a typing cursor.",
+              "fieldName": "streaming",
+              "attribute": "streaming",
+              "default": "false"
+            },
+            {
+              "name": "hasAvatar",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasAvatar"
+            },
+            {
+              "name": "hasSlotted",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasSlotted"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-chat-message",
+          "customElement": true,
+          "summary": "A chat message bubble with author, time, status, tool calls and sources."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndChatMessage",
+          "declaration": {
+            "name": "UndChatMessage",
+            "module": "src/components/chat/chat-message.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/checkbox/checkable.ts",
       "declarations": [
         {
@@ -3861,6 +5879,394 @@
           "declaration": {
             "name": "UndCheckbox",
             "module": "src/components/checkbox/checkbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/citation/citation.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A numbered inline reference that links to a source, as in `...a claim [1]`.\nThe link goes through the URL allowlist (an unsafe or missing `href` renders\nthe number as plain text) and gets `rel=\"noopener noreferrer\"` when it opens\na new tab. Content in the `preview` slot appears on hover or keyboard focus\nas a description of the link (Escape hides it).",
+          "name": "UndCitation",
+          "cssProperties": [
+            {
+              "description": "Minimum target size of the number.",
+              "name": "--und-citation-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The link (or the number when there is no safe link).",
+              "name": "link"
+            },
+            {
+              "description": "The preview bubble.",
+              "name": "preview"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Optional preview text shown on hover or focus (title, snippet).",
+              "name": "preview"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-citation'"
+            },
+            {
+              "kind": "field",
+              "name": "index",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The citation number (1-based).",
+              "attribute": "index",
+              "default": "1",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link to the source. Only http, https, mailto, tel and relative URLs\nrender as a link.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link target (default `_blank`).",
+              "attribute": "target",
+              "default": "'_blank'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the link, with `{n}` for the number (default\n`Source {n}`). The source title is appended when set.",
+              "attribute": "label",
+              "default": "'Source {n}'"
+            },
+            {
+              "kind": "field",
+              "name": "sourceTitle",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Title of the source, used in the accessible name.",
+              "attribute": "source-title"
+            },
+            {
+              "kind": "field",
+              "name": "hasPreview",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "hasPreview"
+            },
+            {
+              "kind": "field",
+              "name": "dismissed",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "dismissed"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#previewId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#number",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSlot",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "The citation number (1-based).",
+              "fieldName": "index",
+              "attribute": "index",
+              "default": "1"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link to the source. Only http, https, mailto, tel and relative URLs\nrender as a link.",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link target (default `_blank`).",
+              "fieldName": "target",
+              "attribute": "target",
+              "default": "'_blank'"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the link, with `{n}` for the number (default\n`Source {n}`). The source title is appended when set.",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Source {n}'"
+            },
+            {
+              "name": "source-title",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Title of the source, used in the accessible name.",
+              "fieldName": "sourceTitle",
+              "attribute": "source-title"
+            },
+            {
+              "name": "hasPreview",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "hasPreview"
+            },
+            {
+              "name": "dismissed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "dismissed"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-citation",
+          "customElement": true,
+          "summary": "Numbered source reference that links out, with an optional preview."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndCitation",
+          "declaration": {
+            "name": "UndCitation",
+            "module": "src/components/citation/citation.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/collapsible/collapsible.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A single disclosure on a native `<details>` and `<summary>`, so it works\r\nbefore JavaScript loads and is found by find-in-page. It is the one-item\r\nsibling of `und-accordion` and shares its styles and custom properties.\r\n`open` stays in sync with the `details` in both directions.",
+          "name": "UndCollapsible",
+          "cssProperties": [
+            {
+              "description": "Minimum block size of the header.",
+              "name": "--und-accordion-trigger-height"
+            },
+            {
+              "description": "Font weight of the header.",
+              "name": "--und-accordion-font-weight"
+            },
+            {
+              "description": "Space below open content.",
+              "name": "--und-accordion-panel-padding"
+            }
+          ],
+          "slots": [
+            {
+              "description": "One `<details>` element that starts with a `<summary>`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-collapsible'"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the content is shown.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "details",
+              "type": {
+                "text": "HTMLDetailsElement | null"
+              },
+              "description": "The `<details>` child.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the section."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the section."
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Toggles the section."
+            },
+            {
+              "kind": "field",
+              "name": "#synced",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#announced",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#onToggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#sync",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              },
+              "description": "The section opened or closed.",
+              "name": "und-toggle"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the content is shown.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-collapsible",
+          "customElement": true,
+          "summary": "One show/hide section built on details and summary."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndCollapsible",
+          "declaration": {
+            "name": "UndCollapsible",
+            "module": "src/components/collapsible/collapsible.ts"
           }
         }
       ]
@@ -9106,6 +11512,381 @@
           "declaration": {
             "name": "labelsText",
             "module": "src/components/listbox/listbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/markdown/markdown.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Renders a safe subset of Markdown (headings, paragraphs, emphasis, links,\r\nlists, inline code, code blocks, block quotes, tables) to DOM nodes inside\r\nits shadow root. The element never uses HTML strings: raw HTML in the\r\nMarkdown is shown as text, links go through the URL allowlist (so\r\n`javascript:` links lose their link) and get `rel=\"nofollow ugc\"` plus\r\n`noopener noreferrer` when they open a new tab. Images are shown as links,\r\nnever loaded.\r\n\r\nSet `streaming` while text arrives with `appendText()`: the element\r\nre-renders at most once per animation frame and shows a typing cursor\r\n(still, under reduced motion). Code blocks render as plain `pre` and `code`\r\n(planned: reuse `und-code-block` with syntax highlighting and a copy\r\nbutton once it ships).",
+          "name": "UndMarkdown",
+          "cssProperties": [
+            {
+              "description": "Space between blocks.",
+              "name": "--und-markdown-block-gap"
+            },
+            {
+              "description": "Space above headings.",
+              "name": "--und-markdown-heading-gap"
+            },
+            {
+              "description": "Padding of code blocks.",
+              "name": "--und-markdown-code-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The wrapper around the rendered nodes.",
+              "name": "content"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-markdown'"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The Markdown source.",
+              "attribute": "value",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "linkTarget",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "`target` for links. `_blank` (default) also adds `noopener noreferrer`.",
+              "attribute": "link-target",
+              "default": "'_blank'"
+            },
+            {
+              "kind": "field",
+              "name": "headingOffset",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Added to heading levels so a `#` does not compete with the page's own\r\n`h1` (default 2: `#` renders as `h3`; the result is capped at `h6`).",
+              "attribute": "heading-offset",
+              "default": "2"
+            },
+            {
+              "kind": "field",
+              "name": "maxLength",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Longest input rendered, in UTF-16 code units. The rest is dropped.",
+              "attribute": "max-length",
+              "default": "100_000"
+            },
+            {
+              "kind": "field",
+              "name": "streaming",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a typing cursor and batches re-renders to one per frame.",
+              "attribute": "streaming",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "codeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of scrollable code blocks.",
+              "attribute": "code-label",
+              "default": "'Code'"
+            },
+            {
+              "kind": "field",
+              "name": "tableLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of scrollable tables.",
+              "attribute": "table-label",
+              "default": "'Table'"
+            },
+            {
+              "kind": "field",
+              "name": "#frame",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#renderedKey",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "method",
+              "name": "appendText",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "chunk",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Appends a chunk to `value` (streaming)."
+            },
+            {
+              "kind": "method",
+              "name": "#paint",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The Markdown source.",
+              "fieldName": "value",
+              "attribute": "value",
+              "default": "''"
+            },
+            {
+              "name": "link-target",
+              "type": {
+                "text": "string"
+              },
+              "description": "`target` for links. `_blank` (default) also adds `noopener noreferrer`.",
+              "fieldName": "linkTarget",
+              "attribute": "link-target",
+              "default": "'_blank'"
+            },
+            {
+              "name": "heading-offset",
+              "type": {
+                "text": "number"
+              },
+              "description": "Added to heading levels so a `#` does not compete with the page's own\r\n`h1` (default 2: `#` renders as `h3`; the result is capped at `h6`).",
+              "fieldName": "headingOffset",
+              "attribute": "heading-offset",
+              "default": "2"
+            },
+            {
+              "name": "max-length",
+              "type": {
+                "text": "number"
+              },
+              "description": "Longest input rendered, in UTF-16 code units. The rest is dropped.",
+              "fieldName": "maxLength",
+              "attribute": "max-length",
+              "default": "DEFAULT_MAX_LENGTH"
+            },
+            {
+              "name": "streaming",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a typing cursor and batches re-renders to one per frame.",
+              "fieldName": "streaming",
+              "attribute": "streaming",
+              "default": "false"
+            },
+            {
+              "name": "code-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of scrollable code blocks.",
+              "fieldName": "codeLabel",
+              "attribute": "code-label",
+              "default": "'Code'"
+            },
+            {
+              "name": "table-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of scrollable tables.",
+              "fieldName": "tableLabel",
+              "attribute": "table-label",
+              "default": "'Table'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-markdown",
+          "customElement": true,
+          "summary": "Safe Markdown to DOM, built for streaming chat output."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndMarkdown",
+          "declaration": {
+            "name": "UndMarkdown",
+            "module": "src/components/markdown/markdown.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/markdown/parser.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "parseMarkdown",
+          "return": {
+            "type": {
+              "text": "BlockNode[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "source",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "depth",
+              "default": "0"
+            }
+          ],
+          "description": "Parses `source` into blocks."
+        },
+        {
+          "kind": "function",
+          "name": "parseInline",
+          "return": {
+            "type": {
+              "text": "InlineNode[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "depth",
+              "default": "0"
+            },
+            {
+              "name": "allowLinks",
+              "default": "true"
+            }
+          ],
+          "description": "Parses inline Markdown. Exported for tests and for single-line uses."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "parseMarkdown",
+          "declaration": {
+            "name": "parseMarkdown",
+            "module": "src/components/markdown/parser.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parseInline",
+          "declaration": {
+            "name": "parseInline",
+            "module": "src/components/markdown/parser.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/markdown/render.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "renderMarkdownBlocks",
+          "return": {
+            "type": {
+              "text": "DocumentFragment"
+            }
+          },
+          "parameters": [
+            {
+              "name": "blocks",
+              "type": {
+                "text": "readonly BlockNode[]"
+              }
+            },
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "RenderOptions"
+              }
+            },
+            {
+              "name": "doc",
+              "default": "document",
+              "type": {
+                "text": "Document"
+              }
+            }
+          ],
+          "description": "Builds a fragment for `blocks`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "renderMarkdownBlocks",
+          "declaration": {
+            "name": "renderMarkdownBlocks",
+            "module": "src/components/markdown/render.ts"
           }
         }
       ]
@@ -17634,6 +20415,413 @@
           "declaration": {
             "name": "UndTextarea",
             "module": "src/components/textarea/textarea.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/timer/timer.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Counts up (`elapsed`) or down (`countdown`). The host has `role=\"timer\"`,\r\nwhich is not a live region, so assistive technology does not read every\r\nsecond. Opt in to spoken updates with `announce-every` (seconds); a\r\ncountdown always announces once when it reaches zero. Time is measured with\r\n`performance.now()`, so background throttling does not drift it.",
+          "name": "UndTimer",
+          "cssProperties": [
+            {
+              "description": "Font size.",
+              "name": "--und-timer-font-size"
+            },
+            {
+              "description": "Font weight.",
+              "name": "--und-timer-font-weight"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<time>` element.",
+              "name": "time"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-timer'"
+            },
+            {
+              "kind": "field",
+              "name": "mode",
+              "privacy": "public",
+              "type": {
+                "text": "'elapsed' | 'countdown'"
+              },
+              "description": "`elapsed` counts up from zero; `countdown` counts down from `duration`.",
+              "attribute": "mode",
+              "default": "'elapsed'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Countdown length in seconds.",
+              "attribute": "duration",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "autostart",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Starts when connected.",
+              "attribute": "autostart",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "attribute": "label",
+              "default": "'Timer'"
+            },
+            {
+              "kind": "field",
+              "name": "completeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Announced when a countdown reaches zero.",
+              "attribute": "complete-label",
+              "default": "'Time is up'"
+            },
+            {
+              "kind": "field",
+              "name": "announceEvery",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Speak the time every this many seconds while running (0 never).",
+              "attribute": "announce-every",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "running",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "running"
+            },
+            {
+              "kind": "field",
+              "name": "shown",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "shown"
+            },
+            {
+              "kind": "field",
+              "name": "#accumulated",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#startedAt",
+              "privacy": "private",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#interval",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setInterval> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#lastAnnounced",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "isRunning",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the timer is running.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "elapsedMs",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds elapsed so far.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "start",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Starts or resumes. A finished countdown must be reset first."
+            },
+            {
+              "kind": "method",
+              "name": "pause",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Pauses, keeping the time."
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Stops and returns to the start (zero, or the full countdown)."
+            },
+            {
+              "kind": "method",
+              "name": "#finished",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#stopInterval",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#seconds",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#refresh",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#tick",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#format",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "totalSeconds",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#iso",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "totalSeconds",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<TimerTickDetail>"
+              },
+              "description": "The displayed second changed.",
+              "name": "und-tick"
+            },
+            {
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "A countdown reached zero.",
+              "name": "und-complete"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "mode",
+              "type": {
+                "text": "'elapsed' | 'countdown'"
+              },
+              "description": "`elapsed` counts up from zero; `countdown` counts down from `duration`.",
+              "fieldName": "mode",
+              "attribute": "mode",
+              "default": "'elapsed'"
+            },
+            {
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "description": "Countdown length in seconds.",
+              "fieldName": "duration",
+              "attribute": "duration",
+              "default": "0"
+            },
+            {
+              "name": "autostart",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Starts when connected.",
+              "fieldName": "autostart",
+              "attribute": "autostart",
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name.",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Timer'"
+            },
+            {
+              "name": "complete-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Announced when a countdown reaches zero.",
+              "fieldName": "completeLabel",
+              "attribute": "complete-label",
+              "default": "'Time is up'"
+            },
+            {
+              "name": "announce-every",
+              "type": {
+                "text": "number"
+              },
+              "description": "Speak the time every this many seconds while running (0 never).",
+              "fieldName": "announceEvery",
+              "attribute": "announce-every",
+              "default": "0"
+            },
+            {
+              "name": "running",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "running"
+            },
+            {
+              "name": "shown",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "shown"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-timer",
+          "customElement": true,
+          "summary": "An elapsed-time or countdown timer with start, pause and reset."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndTimer",
+          "declaration": {
+            "name": "UndTimer",
+            "module": "src/components/timer/timer.ts"
           }
         }
       ]

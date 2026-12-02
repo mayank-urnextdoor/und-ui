@@ -200,6 +200,38 @@
       "types": "./dist/table.d.ts",
       "default": "./dist/table.js"
     },
+    "./carousel.js": {
+      "types": "./dist/carousel.d.ts",
+      "default": "./dist/carousel.js"
+    },
+    "./chat-composer.js": {
+      "types": "./dist/chat-composer.d.ts",
+      "default": "./dist/chat-composer.js"
+    },
+    "./chat-layout.js": {
+      "types": "./dist/chat-layout.d.ts",
+      "default": "./dist/chat-layout.js"
+    },
+    "./chat-message.js": {
+      "types": "./dist/chat-message.d.ts",
+      "default": "./dist/chat-message.js"
+    },
+    "./citation.js": {
+      "types": "./dist/citation.d.ts",
+      "default": "./dist/citation.js"
+    },
+    "./collapsible.js": {
+      "types": "./dist/collapsible.d.ts",
+      "default": "./dist/collapsible.js"
+    },
+    "./markdown.js": {
+      "types": "./dist/markdown.d.ts",
+      "default": "./dist/markdown.js"
+    },
+    "./timer.js": {
+      "types": "./dist/timer.d.ts",
+      "default": "./dist/timer.js"
+    },
     "./base/*": {
       "types": "./dist/base/*.d.ts",
       "default": "./dist/base/*.js"
@@ -258,7 +290,15 @@
     "./dist/breadcrumb.js",
     "./dist/breadcrumb-item.js",
     "./dist/pagination.js",
-    "./dist/table.js"
+    "./dist/table.js",
+    "./dist/carousel.js",
+    "./dist/chat-composer.js",
+    "./dist/chat-layout.js",
+    "./dist/chat-message.js",
+    "./dist/citation.js",
+    "./dist/collapsible.js",
+    "./dist/markdown.js",
+    "./dist/timer.js"
   ],
   "files": [
     "dist",
