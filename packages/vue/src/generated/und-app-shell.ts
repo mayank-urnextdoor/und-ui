@@ -1,0 +1,44 @@
+// GENERATED FILE. DO NOT EDIT.
+// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+// Run `pnpm codegen` (or `pnpm build`) after changing a component.
+import { defineComponent, h, type PropType } from 'vue';
+import '@und-ui/core/app-shell.js';
+import type { UndAppShell as UndAppShellElement } from '@und-ui/core';
+import { nativeListenerProps } from './native-listeners.js';
+
+/** An app frame with header, side panel, main and footer landmarks. */
+export const UndAppShell = defineComponent({
+  name: 'UndAppShell',
+  props: {
+    ...nativeListenerProps,
+    /** Whether the side panel is open on a narrow layout. Wide layouts always show it. */
+    open: { type: Boolean as PropType<UndAppShellElement['open']>, default: undefined },
+    /** Role of the side panel: `navigation` (default) or `complementary`. */
+    panelRole: { type: String as PropType<UndAppShellElement['panelRole']>, default: undefined },
+    /** Accessible name of the side panel landmark. */
+    panelLabel: { type: String as PropType<UndAppShellElement['panelLabel']>, default: undefined },
+    /** Text of the skip link. */
+    skipLabel: { type: String as PropType<UndAppShellElement['skipLabel']>, default: undefined },
+    /** Text of the button that opens the panel on narrow layouts. */
+    toggleLabel: { type: String as PropType<UndAppShellElement['toggleLabel']>, default: undefined },
+  },
+  emits: {
+    'und-panel-toggle': (_event: CustomEvent<{open: boolean}>) => true,
+  },
+  setup(props, { slots, emit }) {
+    return () => {
+      // Only defined props are forwarded, so element defaults still apply.
+      const defined = Object.fromEntries(
+        Object.entries(props).filter(([, value]) => value !== undefined),
+      );
+      return h(
+        'und-app-shell',
+        {
+          ...defined,
+        onUndPanelToggle: (event: CustomEvent<{open: boolean}>) => emit('und-panel-toggle', event),
+        },
+        slots.default?.(),
+      );
+    };
+  },
+});

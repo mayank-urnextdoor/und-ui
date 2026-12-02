@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: center
+name: Center
+tag: und-center
+specVersion: 0.1.0
+summary: Centers content with a maximum width and gutters.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [container]
+
+props:
+  max:
+    type: enum
+    values: [content, prose, wide, none]
+    default: content
+    attribute: max
+    description: 'Maximum width: the content, prose or wide container token, or none. --und-center-max sets any width.'
+  intrinsic:
+    type: boolean
+    default: false
+    attribute: intrinsic
+    description: Centers each child by its own width instead of stretching it.
+  text:
+    type: boolean
+    default: false
+    attribute: text
+    description: Centers the text too.
+
+slots:
+  default: The content to center.
+
+states: [enabled]
+
+tokens:
+  max.content: container.content
+  max.prose: container.prose
+  gutter: space.4
+
+a11y:
+  role: none (layout only)
+  name: Not named; it adds no landmark and no semantics.
+  keyboard: []
+  notes:
+    - 'Pure layout: children keep their own roles and tab order.'
+    - 'Uses logical properties, so it mirrors in right-to-left.'
+    - Gutters keep text off the viewport edge at 320 px.
+
+platforms:
+  web:
+    element: und-center
+    cssClass: .und-center
+    notes: 'Block with max-inline-size, margin-inline auto and inline padding. The CSS twin is .und-center with --prose, --wide, --none, --intrinsic and --text.'
+  flutter:
+    mapping: Center with a ConstrainedBox and Padding.
+  swiftui:
+    mapping: 'frame(maxWidth:) centered in the parent.'
+  compose:
+    mapping: Box with widthIn(max) and contentAlignment.
+  react-native:
+    mapping: 'View with maxWidth, alignSelf center and horizontal padding.'

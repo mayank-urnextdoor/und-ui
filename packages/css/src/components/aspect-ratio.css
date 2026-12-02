@@ -1,0 +1,86 @@
+/*
+ * .und-aspect-ratio: the CSS-only twin of <und-aspect-ratio>. Media and
+ * other children fill the box.
+ *
+ *   <div class="und-aspect-ratio und-aspect-ratio--16x9"><img src="..." alt="..." /></div>
+ *
+ * Presets: --1x1, --4x3, --3x2, --16x9, --21x9, --9x16, --3x4, --2x3. Any
+ * other ratio: set the --und-aspect-ratio custom property (for example 5 / 2).
+ * --contain and --fill change how media fits.
+ */
+@layer und.components {
+  .und-aspect-ratio {
+    aspect-ratio: var(--und-aspect-ratio, var(--_ratio, 1 / 1));
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+
+  .und-aspect-ratio--1x1 {
+    --_ratio: 1 / 1;
+  }
+
+  .und-aspect-ratio--4x3 {
+    --_ratio: 4 / 3;
+  }
+
+  .und-aspect-ratio--3x2 {
+    --_ratio: 3 / 2;
+  }
+
+  .und-aspect-ratio--16x9 {
+    --_ratio: 16 / 9;
+  }
+
+  .und-aspect-ratio--21x9 {
+    --_ratio: 21 / 9;
+  }
+
+  .und-aspect-ratio--9x16 {
+    --_ratio: 9 / 16;
+  }
+
+  .und-aspect-ratio--3x4 {
+    --_ratio: 3 / 4;
+  }
+
+  .und-aspect-ratio--2x3 {
+    --_ratio: 2 / 3;
+  }
+
+  .und-aspect-ratio--contain {
+    --und-aspect-ratio-fit: contain;
+  }
+
+  .und-aspect-ratio--fill {
+    --und-aspect-ratio-fit: fill;
+  }
+
+  .und-aspect-ratio > * {
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: var(--und-aspect-ratio-fit, cover);
+  }
+}
+
+/* Before upgrade: reserve the box for the common presets, so nothing shifts. */
+@layer und.base {
+  und-aspect-ratio:not(:defined) {
+    display: block;
+    aspect-ratio: var(--und-aspect-ratio, 1 / 1);
+    overflow: hidden;
+  }
+
+  und-aspect-ratio:not(:defined)[ratio='16/9'] {
+    aspect-ratio: var(--und-aspect-ratio, 16 / 9);
+  }
+
+  und-aspect-ratio:not(:defined)[ratio='4/3'] {
+    aspect-ratio: var(--und-aspect-ratio, 4 / 3);
+  }
+
+  und-aspect-ratio:not(:defined)[ratio='3/2'] {
+    aspect-ratio: var(--und-aspect-ratio, 3 / 2);
+  }
+}

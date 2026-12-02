@@ -1,0 +1,50 @@
+/*
+ * .und-center: the CSS-only twin of <und-center>.
+ *
+ *   <div class="und-center und-center--prose">...</div>
+ *
+ * Modifiers: --prose, --wide, --none (no maximum), --intrinsic, --text.
+ */
+@layer und.components {
+  .und-center {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--und-center-max, var(--und-container-content, 75rem));
+    margin-inline: auto;
+    padding-inline: var(--und-center-gutter, var(--und-space-4, 1rem));
+  }
+
+  .und-center--prose {
+    max-inline-size: var(--und-center-max, var(--und-container-prose, 68ch));
+  }
+
+  .und-center--wide {
+    max-inline-size: var(--und-center-max, var(--und-container-wide, 90rem));
+  }
+
+  .und-center--none {
+    max-inline-size: var(--und-center-max, none);
+  }
+
+  .und-center--intrinsic {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .und-center--text {
+    text-align: center;
+  }
+}
+
+/* Before upgrade: same box as the upgraded element, so nothing shifts. */
+@layer und.base {
+  und-center:not(:defined) {
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--und-center-max, var(--und-container-content, 75rem));
+    margin-inline: auto;
+    padding-inline: var(--und-center-gutter, var(--und-space-4, 1rem));
+  }
+}

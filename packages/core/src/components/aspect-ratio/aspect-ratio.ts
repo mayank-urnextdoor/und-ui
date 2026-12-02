@@ -1,0 +1,121 @@
+import { css, html, type PropertyValues, type TemplateResult } from 'lit';
+import { UndElement } from '../../base/UndElement.js';
+
+export type AspectFit = 'cover' | 'contain' | 'fill';
+
+/** `16/9`, `16:9` or a single number such as `1.5`: nothing else reaches the CSSOM. */
+const RATIO = /^(\d+(?:\.\d+)?)\s*(?:[/:]\s*(\d+(?:\.\d+)?))?$/;
+
+/**
+ * Keeps its box at a fixed width-to-height ratio and makes slotted media
+ * (image, video, iframe, canvas or any element) fill it. Use it to reserve
+ * space so a late-loading image does not shift the page.
+ *
+ * Presets (`1/1`, `4/3`, `3/2`, `16/9`, `21/9`, `9/16`, `3/4`, `2/3`) are
+ * plain CSS and work before the element upgrades; any other ratio is
+ * applied by script.
+ *
+ * @summary A box with a fixed aspect ratio that fills slotted media.
+ * @tag und-aspect-ratio
+ *
+ * @slot - The media or content to fit.
+ *
+ * @cssprop [--und-aspect-ratio] - The ratio as a CSS value, e.g. `16 / 9` (overrides `ratio`).
+ * @cssprop [--und-aspect-ratio-fit] - How media fills the box (`cover` by default).
+ */
+export class UndAspectRatio extends UndElement {
+  static override tagName = 'und-aspect-ratio';
+
+  static override properties = {
+    ratio: { reflect: true },
+    fit: { reflect: true },
+  };
+
+  static override styles = css`
+    @layer und.components {
+      :host {
+        display: block;
+        aspect-ratio: var(--und-aspect-ratio, var(--_ratio, 1 / 1));
+        overflow: hidden;
+        min-inline-size: 0;
+      }
+
+      :host([hidden]) {
+        display: none;
+      }
+
+      :host([ratio='1/1']) {
+        --_ratio: 1 / 1;
+      }
+
+      :host([ratio='4/3']) {
+        --_ratio: 4 / 3;
+      }
+
+      :host([ratio='3/2']) {
+        --_ratio: 3 / 2;
+      }
+
+      :host([ratio='16/9']) {
+        --_ratio: 16 / 9;
+      }
+
+      :host([ratio='21/9']) {
+        --_ratio: 21 / 9;
+      }
+
+      :host([ratio='9/16']) {
+        --_ratio: 9 / 16;
+      }
+
+      :host([ratio='3/4']) {
+        --_ratio: 3 / 4;
+      }
+
+      :host([ratio='2/3']) {
+        --_ratio: 2 / 3;
+      }
+
+      ::slotted(*) {
+        display: block;
+        box-sizing: border-box;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: var(--und-aspect-ratio-fit, cover);
+      }
+
+      :host([fit='contain']) {
+        --und-aspect-ratio-fit: contain;
+      }
+
+      :host([fit='fill']) {
+        --und-aspect-ratio-fit: fill;
+      }
+    }
+  `;
+
+  /**
+   * Width over height: `16/9`, `4:3` or a number such as `1.5`.
+   * @attr ratio
+   */
+  declare ratio: string | undefined;
+
+  /**
+   * How an image or video fills the box: `cover` (default), `contain`, `fill`.
+   * @attr fit
+   */
+  declare fit: AspectFit | undefined;
+
+  protected override updated(changed: PropertyValues<this>): void {
+    if (!changed.has('ratio')) return;
+    const match = RATIO.exec((this.ratio ?? '').trim());
+    const width = match ? Number(match[1]) : 0;
+    const height = match ? Number(match[2] ?? 1) : 0;
+    if (width > 0 && height > 0) this.style.setProperty('--_ratio', `${width} / ${height}`);
+    else this.style.removeProperty('--_ratio');
+  }
+
+  protected override render(): TemplateResult {
+    return html`<slot></slot>`;
+  }
+}

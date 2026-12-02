@@ -1,0 +1,136 @@
+/*
+ * .und-app-shell: the CSS-only twin of <und-app-shell>. Native landmarks
+ * give the roles: <header> is the banner, <nav> or <aside> the side panel,
+ * <main> the main landmark and <footer> the contentinfo. Use each one once.
+ *
+ *   <div class="und-app-shell-host">
+ *     <div class="und-app-shell und-app-shell--panel">
+ *       <a class="und-app-shell__skip" href="#main">Skip to main content</a>
+ *       <header class="und-app-shell__header">
+ *         <button class="und-app-shell__toggle" type="button" aria-expanded="false"
+ *                 aria-controls="panel">Menu</button>
+ *         ...
+ *       </header>
+ *       <nav class="und-app-shell__panel" id="panel" aria-label="Site">...</nav>
+ *       <main class="und-app-shell__main" id="main" tabindex="-1">...</main>
+ *       <footer class="und-app-shell__footer">...</footer>
+ *     </div>
+ *   </div>
+ *
+ * Narrow containers show one column and hide the panel until
+ * .und-app-shell--open is set (your toggle button flips it together with
+ * aria-expanded: a few lines of script). Wide containers (48em and up, the
+ * md breakpoint) show the panel as a column; add .und-app-shell--panel when
+ * there is one. The .und-app-shell-host wrapper is the size container.
+ */
+@layer und.components {
+  .und-app-shell-host {
+    container-type: inline-size;
+  }
+
+  .und-app-shell {
+    display: grid;
+    grid-template:
+      'header' auto
+      'panel' auto
+      'main' minmax(0, 1fr)
+      'footer' auto / minmax(0, 1fr);
+    min-block-size: var(--und-app-shell-min-size, 100dvh);
+    background-color: var(--und-bg-canvas, #fff);
+    color: var(--und-fg-default, #23252c);
+  }
+
+  .und-app-shell__skip {
+    position: absolute;
+    z-index: var(--und-z-banner, 1200);
+    inset-block-start: var(--und-space-2, 0.5rem);
+    inset-inline-start: var(--und-space-2, 0.5rem);
+    padding: var(--und-space-2, 0.5rem) var(--und-space-4, 1rem);
+    border-radius: var(--und-shape-control, 0.5rem);
+    background-color: var(--und-bg-surface, #fff);
+    color: var(--und-fg-default, #23252c);
+    font-size: var(--und-text-label-md-size, 0.875rem);
+    transform: translateY(-200%);
+  }
+
+  .und-app-shell__skip:focus {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: var(--und-focus-ring-offset, 2px);
+    transform: none;
+  }
+
+  .und-app-shell__header {
+    display: flex;
+    grid-area: header;
+    gap: var(--und-gap-inline-md, 0.75rem);
+    align-items: center;
+    padding: var(--und-space-2, 0.5rem) var(--und-space-4, 1rem);
+    border-block-end: var(--und-border-width-thin, 1px) solid var(--und-border-subtle, #d6d8dd);
+  }
+
+  .und-app-shell__toggle {
+    flex: none;
+    min-block-size: var(--und-space-10, 2.5rem);
+    padding-inline: var(--und-space-3, 0.75rem);
+    border: var(--und-border-width-thin, 1px) solid var(--und-border-control, #757780);
+    border-radius: var(--und-shape-control, 0.5rem);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .und-app-shell__toggle:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: var(--und-focus-ring-offset, 2px);
+  }
+
+  .und-app-shell__panel {
+    display: none;
+    grid-area: panel;
+    padding: var(--und-space-4, 1rem);
+    overflow: auto;
+    border-block-end: var(--und-border-width-thin, 1px) solid var(--und-border-subtle, #d6d8dd);
+    background-color: var(--und-bg-subtle, #f9f9fb);
+  }
+
+  .und-app-shell--open .und-app-shell__panel {
+    display: block;
+  }
+
+  .und-app-shell__main {
+    grid-area: main;
+    min-inline-size: 0;
+    padding: var(--und-space-4, 1rem);
+  }
+
+  .und-app-shell__footer {
+    grid-area: footer;
+    padding: var(--und-space-4, 1rem);
+    border-block-start: var(--und-border-width-thin, 1px) solid var(--und-border-subtle, #d6d8dd);
+  }
+
+  @container (min-inline-size: 48em) {
+    .und-app-shell--panel {
+      grid-template-columns: var(--und-app-shell-panel-size, 16rem) minmax(0, 1fr);
+      grid-template-areas: 'header header' 'panel main' 'footer footer';
+    }
+
+    .und-app-shell--panel .und-app-shell__toggle {
+      display: none;
+    }
+
+    .und-app-shell--panel .und-app-shell__panel {
+      display: block;
+      border-block-end: 0;
+      border-inline-end: var(--und-border-width-thin, 1px) solid var(--und-border-subtle, #d6d8dd);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-app-shell__toggle:focus-visible,
+    .und-app-shell__skip:focus {
+      outline-color: Highlight;
+    }
+  }
+}

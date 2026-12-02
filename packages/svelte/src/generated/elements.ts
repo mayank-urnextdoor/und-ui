@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased name resolves to
 // the augmented module, so tsc drops the import from the emitted .d.ts.
 import type { HTMLAttributes as SvelteHTMLAttributes } from 'svelte/elements';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMultiSelect as UndMultiSelectElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndTooltip as UndTooltipElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCenter as UndCenterElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMultiSelect as UndMultiSelectElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndTooltip as UndTooltipElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module 'svelte/elements' {
   export interface SvelteHTMLElements {
@@ -25,6 +25,29 @@ declare module 'svelte/elements' {
       dismissLabel?: UndAlertElement['dismissLabel'];
       'dismiss-label'?: UndAlertElement['dismissLabel'];
       'onund-dismiss'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-app-shell': Omit<SvelteHTMLAttributes<UndAppShellElement>, 'open' | 'panelRole' | 'panel-role' | 'panelLabel' | 'panel-label' | 'skipLabel' | 'skip-label' | 'toggleLabel' | 'toggle-label'> & {
+      /** Whether the side panel is open on a narrow layout. Wide layouts always show it. */
+      open?: UndAppShellElement['open'];
+      /** Role of the side panel: `navigation` (default) or `complementary`. */
+      panelRole?: UndAppShellElement['panelRole'];
+      /** Accessible name of the side panel landmark. */
+      panelLabel?: UndAppShellElement['panelLabel'];
+      /** Text of the skip link. */
+      skipLabel?: UndAppShellElement['skipLabel'];
+      /** Text of the button that opens the panel on narrow layouts. */
+      toggleLabel?: UndAppShellElement['toggleLabel'];
+      'panel-role'?: UndAppShellElement['panelRole'];
+      'panel-label'?: UndAppShellElement['panelLabel'];
+      'skip-label'?: UndAppShellElement['skipLabel'];
+      'toggle-label'?: UndAppShellElement['toggleLabel'];
+      'onund-panel-toggle'?: (event: CustomEvent<{open: boolean}>) => void;
+    };
+    'und-aspect-ratio': Omit<SvelteHTMLAttributes<UndAspectRatioElement>, 'ratio' | 'fit'> & {
+      /** Width over height: `16/9`, `4:3` or a number such as `1.5`. */
+      ratio?: UndAspectRatioElement['ratio'];
+      /** How an image or video fills the box: `cover` (default), `contain`, `fill`. */
+      fit?: UndAspectRatioElement['fit'];
     };
     'und-avatar': Omit<SvelteHTMLAttributes<UndAvatarElement>, 'src' | 'name' | 'size' | 'shape' | 'status' | 'statusLabel' | 'status-label' | 'decorative' | 'loading' | 'referrerPolicy' | 'referrerpolicy'> & {
       /** Image URL. Loaded lazily; on error the initials are shown. Only http(s), blob, `data:image/...` and relative URLs are loaded (see `setAllowedUrlSchemes()`). */
@@ -138,6 +161,14 @@ declare module 'svelte/elements' {
       /** Link relationship (with `href`). */
       rel?: UndCardElement['rel'];
       'heading-level'?: UndCardElement['headingLevel'];
+    };
+    'und-center': Omit<SvelteHTMLAttributes<UndCenterElement>, 'max' | 'intrinsic' | 'text'> & {
+      /** Maximum width: `content` (default), `prose`, `wide`, or `none`. */
+      max?: UndCenterElement['max'];
+      /** Centers each child by its own width instead of stretching it. */
+      intrinsic?: UndCenterElement['intrinsic'];
+      /** Centers the text too. */
+      text?: UndCenterElement['text'];
     };
     'und-checkbox': Omit<SvelteHTMLAttributes<UndCheckboxElement>, 'indeterminate' | 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
       /** Mixed state (`aria-checked="mixed"`), for a parent of partly checked children. Cleared when the user toggles the checkbox. */
@@ -290,6 +321,30 @@ declare module 'svelte/elements' {
       required?: UndFormFieldElement['required'];
       /** Shows an "(optional)" marker after the label. */
       optional?: UndFormFieldElement['optional'];
+    };
+    'und-form-layout': Omit<SvelteHTMLAttributes<UndFormLayoutElement>, 'labels'> & {
+      /** Label position: `side` (default, a label column) or `top` (always stacked). */
+      labels?: UndFormLayoutElement['labels'];
+    };
+    'und-grid': Omit<SvelteHTMLAttributes<UndGridElement>, 'columns' | 'min' | 'gap' | 'alignItems' | 'align-items' | 'dense'> & {
+      /** A fixed number of equal columns (1 to 12). Unset: columns adapt to `min`. */
+      columns?: UndGridElement['columns'];
+      /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`. */
+      min?: UndGridElement['min'];
+      /** Gap between cells, a space token step (`0` to `32`). */
+      gap?: UndGridElement['gap'];
+      /** Cross-axis alignment of the items. */
+      alignItems?: UndGridElement['alignItems'];
+      /** Back-fills holes left by wide items (visual order may differ from DOM order). */
+      dense?: UndGridElement['dense'];
+      'align-items'?: UndGridElement['alignItems'];
+    };
+    'und-grid-item': Omit<SvelteHTMLAttributes<UndGridItemElement>, 'span' | 'rowSpan' | 'row-span'> & {
+      /** Columns to span (1 to 12), or `full` for the whole row. */
+      span?: UndGridItemElement['span'];
+      /** Rows to span (1 to 6). */
+      rowSpan?: UndGridItemElement['rowSpan'];
+      'row-span'?: UndGridItemElement['rowSpan'];
     };
     'und-icon-button': Omit<SvelteHTMLAttributes<UndIconButtonElement>, 'variant' | 'tone' | 'size' | 'type' | 'disabled' | 'disabledFocusable' | 'disabled-focusable' | 'loading' | 'loadingLabel' | 'loading-label' | 'label' | 'name' | 'value' | 'fullWidth' | 'full-width' | 'toggle' | 'pressed' | 'href' | 'target' | 'rel' | 'download' | 'command' | 'commandFor' | 'commandfor'> & {
       /** Visual style. */
@@ -519,6 +574,41 @@ declare module 'svelte/elements' {
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
+    'und-resize-handle': Omit<SvelteHTMLAttributes<UndResizeHandleElement>, 'orientation' | 'value' | 'min' | 'max' | 'step' | 'collapsible' | 'collapsed' | 'for' | 'label'> & {
+      /** `vertical` (default): a vertical bar that resizes width. `horizontal`: a horizontal bar that resizes height. */
+      orientation?: UndResizeHandleElement['orientation'];
+      /** Size of the resized element as a percentage of its container. Unset: measured from the layout. */
+      value?: UndResizeHandleElement['value'];
+      /** Smallest size, in percent. */
+      min?: UndResizeHandleElement['min'];
+      /** Largest size, in percent. */
+      max?: UndResizeHandleElement['max'];
+      /** Percent moved by one arrow key press. */
+      step?: UndResizeHandleElement['step'];
+      /** Lets Enter collapse the element to nothing and restore it. */
+      collapsible?: UndResizeHandleElement['collapsible'];
+      /** The element is collapsed (size zero). */
+      collapsed?: UndResizeHandleElement['collapsed'];
+      /** Id of the element to resize. Default: the previous sibling. */
+      for?: UndResizeHandleElement['for'];
+      /** Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins. */
+      label?: UndResizeHandleElement['label'];
+      'onund-resize'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-scroll-area': Omit<SvelteHTMLAttributes<UndScrollAreaElement>, 'orientation' | 'label'> & {
+      /** Scroll direction: `vertical` (default), `horizontal`, or `both`. Edge fades follow the main axis (the block axis for `both`). */
+      orientation?: UndScrollAreaElement['orientation'];
+      /** Accessible name. With it, an overflowing area is exposed as a region landmark. */
+      label?: UndScrollAreaElement['label'];
+    };
+    'und-section': Omit<SvelteHTMLAttributes<UndSectionElement>, 'label' | 'padding' | 'tone'> & {
+      /** Accessible name of the region. Takes precedence over the heading text. */
+      label?: UndSectionElement['label'];
+      /** Inner padding, a space token step (`0` to `32`). */
+      padding?: UndSectionElement['padding'];
+      /** Background: `default` (none) or `subtle`. */
+      tone?: UndSectionElement['tone'];
+    };
     'und-select': Omit<SvelteHTMLAttributes<UndSelectElement>, 'mode' | 'size' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'disabled' | 'required' | 'open' | 'value'> & {
       /** `auto` chooses per browser; `native` always keeps the native select; `custom` always renders the ARIA listbox. */
       mode?: UndSelectElement['mode'];
@@ -603,6 +693,22 @@ declare module 'svelte/elements' {
       label?: UndSpinnerElement['label'];
       /** Hides the spinner from assistive technology, for places that already expose the busy state (a loading button, an `aria-busy` region). */
       decorative?: UndSpinnerElement['decorative'];
+    };
+    'und-stack': Omit<SvelteHTMLAttributes<UndStackElement>, 'direction' | 'gap' | 'alignItems' | 'align-items' | 'justifyContent' | 'justify-content' | 'wrap' | 'inline'> & {
+      /** Main axis: `column` (vertical) or `row` (horizontal). */
+      direction?: UndStackElement['direction'];
+      /** Gap between items, a space token step (`0` to `32`, for example `4`). */
+      gap?: UndStackElement['gap'];
+      /** Cross-axis alignment. */
+      alignItems?: UndStackElement['alignItems'];
+      /** Main-axis distribution. */
+      justifyContent?: UndStackElement['justifyContent'];
+      /** Lets items wrap onto further lines. */
+      wrap?: UndStackElement['wrap'];
+      /** Shrinks to its content instead of filling the line. */
+      inline?: UndStackElement['inline'];
+      'align-items'?: UndStackElement['alignItems'];
+      'justify-content'?: UndStackElement['justifyContent'];
     };
     'und-switch': Omit<SvelteHTMLAttributes<UndSwitchElement>, 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
       /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
@@ -953,4 +1059,4 @@ declare module 'svelte/elements' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-multi-select', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-token', 'und-tokenizer', 'und-tooltip', 'und-typeahead', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-center', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-multi-select', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-stack', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-token', 'und-tokenizer', 'und-tooltip', 'und-typeahead', 'und-visually-hidden'] as const;
