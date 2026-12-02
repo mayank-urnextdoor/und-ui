@@ -155,7 +155,7 @@ cd example && flutter test && flutter run -d windows   # or chrome, linux, macos
 Format with `dart format lib test example/lib example/test`. Do not format the vendored
 `*.g.dart` file.
 
-## Not in v0.1
+## Not built yet
 
 - **Golden tests.** Flutter's text rasterisation differs between the Windows dev machine and Linux
   CI, so goldens recorded on Windows would fail in CI. They are planned with alchemist "CI mode"

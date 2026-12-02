@@ -1,6 +1,6 @@
 # @und-ui/react-native
 
-**Status: 0.1.0 preview.** Not published to npm. Install it from a release tarball (see below).
+**Status: 0.1.1 preview, on [npm](https://www.npmjs.com/package/@und-ui/react-native).** 0.1.1 only moves it to `@und-ui/tokens` 0.2.0; the components are the same as in 0.1.0.
 
 UND UI for React Native. It is pure TypeScript on React Native primitives (`View`, `Text`,
 `Pressable`), `StyleSheet` and Reanimated 4, with no native code of its own. It works in Expo Go,
@@ -84,7 +84,7 @@ The OS settings it follows:
 (everything else: `spacing`, `radius`, `typography`, `control`, `shadows`, `motion`,
 `minTarget`). Without a provider it returns Ujala light, so components still render.
 
-## Components (v0.1)
+## Components
 
 | Component   | What it is                                                                                                                                                            | Accessibility                                                                                                                           |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -132,17 +132,17 @@ them. The first run transforms React Native and takes a few minutes. Later runs 
 cache.
 
 `example/` is a minimal Expo app (SDK 58) that shows every component and the theme controls. It
-is not part of the pnpm workspace. Its `package.json` installs the two tarballs from the Install
-section; run `npm install` and `npx expo start` there.
+is not part of the pnpm workspace. Its `package.json` points at locally packed 0.1.0 tarballs of
+this package and `@und-ui/tokens`; to run it against npm instead, change those two entries to
+`^0.1.1` and `^0.2.0`. Then run `npm install` and `npx expo start` there.
 
-## Not in v0.1
+## Not built yet
 
 - Native screenshot tests (the plan is an RN-web + Playwright proxy, then Maestro on emulators).
-- TextField, Checkbox, Avatar, IconButton, Divider and Progress (planned for v0.2).
+- TextField, Checkbox, Avatar, IconButton, Divider and Progress (planned).
 - Bundled brand fonts. Text uses the system font; `tokens.fontFamily` lists the UND stacks if you
   load Inter, Geist or Noto yourself.
-- npm publishing and the `rn-v*` release job.
 
 ## License
 
-MIT
+[MIT](https://github.com/mayank-urnextdoor/und-ui/blob/main/LICENSE)

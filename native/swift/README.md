@@ -1,6 +1,6 @@
 # UndUI (SwiftUI)
 
-**Status: 0.1.0 preview.** Built and tested only in CI (macOS runners). Not tagged yet.
+**Status: 0.1.0 preview, tagged `0.1.0` (Swift Package Manager).** Built and tested only in CI (macOS runners).
 Install: see [`docs/install-native.md`](../../docs/install-native.md).
 
 UND UI for SwiftUI on iOS, iPadOS, macOS and visionOS. It styles the system controls (`Button`
@@ -141,7 +141,7 @@ build only these targets.
 There is no CocoaPods podspec: CocoaPods trunk stops accepting new pods and versions on
 2 December 2026 (it becomes read-only), so a new pod could never be published or updated there.
 
-## Not in v0.1
+## Not built yet
 
 Snapshot tests (they must be recorded on a pinned CI simulator), bundled brand fonts (the system
 font is the default; the brand stack is in `UndTheme.typeface`), a DocC catalog, Liquid Glass

@@ -3,17 +3,20 @@
 Angular standalone components for **UND UI**, generated from the `@und-ui/core` Custom Elements
 Manifest, plus `ControlValueAccessor` directives for `ngModel` and reactive forms.
 
-**Status: pre-alpha.** APIs will change.
+**Status: experimental (0.x).** APIs may change between minor versions.
 
 ## Install
 
 ```sh
-npm install @und-ui/angular @und-ui/css
+npm install @und-ui/angular @und-ui/css @und-ui/tokens
 ```
 
 Peer dependencies: `@angular/core` 21 or later, and `@angular/forms` if you use
 `@und-ui/angular/forms`. Other package managers and tarball installs:
 [docs/install.md](https://github.com/mayank-urnextdoor/und-ui/blob/main/docs/install.md).
+
+Load the theme once in your CSS: `@import '@und-ui/tokens/css';` (the `--und-*` custom properties;
+without it the components fall back to the default light theme).
 
 ## Use
 

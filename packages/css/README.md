@@ -5,13 +5,16 @@ server-rendered HTML (PHP, Django, Rails, Laravel, static sites), plus the `:not
 that keep the [`@und-ui/core`](https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/core) web components readable before JavaScript upgrades them.
 Both read the same `--und-*` custom properties, so they look the same.
 
-**Status: pre-alpha.** Class names will change.
+**Status: experimental (0.x).** Class names may change between minor versions.
 
 ## Install
 
 ```sh
-npm install @und-ui/css
+npm install @und-ui/css @und-ui/tokens
 ```
+
+Load `@import '@und-ui/tokens/css';` before it for the theme values (`--und-*`); without it the
+classes fall back to the default light theme.
 
 Or without a package manager, from the CDN or a GitHub release: see
 [docs/install.md](https://github.com/mayank-urnextdoor/und-ui/blob/main/docs/install.md).

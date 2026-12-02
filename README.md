@@ -8,7 +8,10 @@
 
 UND UI is for teams that ship one product on several stacks: a React or Vue app, a PHP, Django or Rails site, an email, and a mobile app, all of which should look and behave alike. It is also built for Indian languages. Devanagari and the other Indic scripts get their own fonts and line heights.
 
-> **Status: v0.2.0** ([release notes](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0)). It adds 77 elements to the 41 of v0.1.0 and a way to load only the components a page uses. It is still an early 0.x release. APIs, class names and token names may still change between minor versions. Test it before you rely on it in production.
+> [!NOTE]
+> **Status: v0.2.0, experimental** ([release notes](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0)). It adds 77 elements to the 41 of v0.1.0 and a way to load only the components a page uses. It is still an early 0.x release. APIs, class names and token names may still change between minor versions. Test it before you rely on it in production.
+
+**Contents:** [Install](#install-in-30-seconds) · [Why UND UI](#why-und-ui) · [How it compares](#how-it-compares) · [What you get](#what-you-get-today) · [Platform support](#platform-support) · [Quick start](#quick-start-web) · [Components](#components) · [Theming](#theming) · [Accessibility](#accessibility) · [Browser support](#browser-support) · [Project status](#project-status) · [Development](#development) · [Contributing](#contributing)
 
 ## By the numbers
 
@@ -73,7 +76,7 @@ Everything in one file instead: `dist/cdn/all.js` (core), `dist/und.css` (CSS) a
 .product(name: "UndUI", package: "und-ui")
 ```
 
-**Jetpack Compose** (minSdk 24) from JitPack:
+**Jetpack Compose** (minSdk 24, compileSdk 37.1, Kotlin 2.3+, Compose BOM 2026.11.01 or later) from JitPack:
 
 ```kotlin
 // settings.gradle.kts, in dependencyResolutionManagement { repositories { ... } }
@@ -83,7 +86,7 @@ exclusiveContent {
 }
 
 // app/build.gradle.kts
-implementation("com.github.mayank-urnextdoor.und-ui:und-ui-compose:android-v0.1.0")
+implementation("com.github.mayank-urnextdoor.und-ui:und-ui-compose:android-v0.2.0")
 ```
 
 **Flutter** (Flutter 3.47+, Dart 3.9+), from [pub.dev](https://pub.dev/packages/und_ui):
@@ -299,7 +302,7 @@ There has been no manual screen reader pass and no independent review yet. [docs
 - 77 new elements, from 41 to 118: layout, content, form inputs, overlays and menus, date and time, navigation, data entry and table features, and an AI chat kit. See [Components](#components).
 - Load only what you use: a CDN autoloader, per-component wrapper subpaths, one CSS file per component, one tokens file per theme, and CI checks that keep a one-component import to one component ([docs/performance.md](docs/performance.md)).
 - The same test bar as v0.1.0 for the new elements: axe and keyboard tests in Chromium, Firefox and WebKit, server rendering, and the strict CSP and Trusted Types suite.
-- The web packages are on npm and jsDelivr, with tarballs and a `SHA256SUMS` file on the [GitHub Release](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0). The native packages are unchanged and stay at 0.1.0 (Swift Package Manager tag `0.1.0`, JitPack tag `android-v0.1.0`, Flutter git tag `flutter-v0.1.0`).
+- The web packages are on npm and jsDelivr, with tarballs and a `SHA256SUMS` file on the [GitHub Release](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0). Native packages: Jetpack Compose 0.2.0 on JitPack (tag `android-v0.2.0`; it now needs compileSdk 37.1, Compose 1.13 and Kotlin 2.3, see the [changelog](native/compose/CHANGELOG.md)), React Native 0.1.1 on npm (built on tokens 0.2.0), and Flutter 0.1.0 on pub.dev and SwiftUI 0.1.0 (Swift Package Manager tag `0.1.0`) unchanged. The native components themselves are the same as in v0.1.0.
 
 v0.1.0, the first public release, shipped earlier the same day with 41 elements ([release notes](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.1.0)).
 

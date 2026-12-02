@@ -21,9 +21,9 @@ Compose) are covered in `docs/install-native.md`.
 Every package is ESM-only and needs Node 22.12 or later for tooling. The wrappers depend on
 `@und-ui/core`, so you only need to add the wrapper for your framework.
 
-> **Status: v0.1.0 is on npm** under the [`@und-ui`](https://www.npmjs.com/org/und-ui) scope. The same
-> tarballs are attached to the [GitHub Release](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.1.0)
-> with a `SHA256SUMS` file.
+> **Status: v0.2.0 is on npm** under the [`@und-ui`](https://www.npmjs.com/org/und-ui) scope. The same
+> tarballs are attached to the [GitHub Release](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0)
+> with a `SHA256SUMS` file. `@und-ui/email` and `@und-ui/fonts` stay at 0.1.0 and `@und-ui/react-native` is 0.1.1.
 
 ## From npm
 
@@ -38,7 +38,7 @@ deno add npm:@und-ui/core npm:@und-ui/css npm:@und-ui/tokens
 In Deno you can also import without adding the package first:
 
 ```ts
-import { tokens } from 'npm:@und-ui/tokens@0.1.0';
+import { tokens } from 'npm:@und-ui/tokens@0.2.0';
 ```
 
 Framework wrappers (each one brings `@und-ui/core` with it):
@@ -62,30 +62,30 @@ With Tailwind CSS v4: `@import '@und-ui/tailwind';` in your CSS.
 
 ## From a GitHub Release
 
-Each JS release is a GitHub Release on a tag `npm-vX.Y.Z` (for example `npm-v0.1.0`). It has one
+Each JS release is a GitHub Release on a tag `npm-vX.Y.Z` (for example `npm-v0.2.0`). It has one
 tarball per package and a `SHA256SUMS` file. The tarballs are the exact files published to npm.
 
 ```
-https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.1.0/und-ui-core-0.1.0.tgz
-https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.1.0/und-ui-tokens-0.1.0.tgz
-https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.1.0/und-ui-react-0.1.0.tgz
+https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.2.0/und-ui-core-0.2.0.tgz
+https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.2.0/und-ui-tokens-0.2.0.tgz
+https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.2.0/und-ui-react-0.2.0.tgz
 ...
 ```
 
 The file name is the package name without the `@`, with `/` replaced by `-`, plus the version.
 Check the downloads against `SHA256SUMS` (`sha256sum --check --ignore-missing SHA256SUMS`).
 
-Packages depend on each other by version (`@und-ui/react` needs `@und-ui/core@0.1.0`). Until
-those versions are on npm, your package manager can't find them in the registry, so point every
+Packages depend on each other by version (`@und-ui/react` 0.2.0 needs `@und-ui/core@0.2.0`). To install
+from tarballs only (for example, without access to the npm registry), point every
 UND UI package you use, directly or through another UND UI package, at its tarball **and**
 override it. With npm:
 
 ```json
 {
   "dependencies": {
-    "@und-ui/core": "https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.1.0/und-ui-core-0.1.0.tgz",
-    "@und-ui/tokens": "https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.1.0/und-ui-tokens-0.1.0.tgz",
-    "@und-ui/react": "https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.1.0/und-ui-react-0.1.0.tgz"
+    "@und-ui/core": "https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.2.0/und-ui-core-0.2.0.tgz",
+    "@und-ui/tokens": "https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.2.0/und-ui-tokens-0.2.0.tgz",
+    "@und-ui/react": "https://github.com/mayank-urnextdoor/und-ui/releases/download/npm-v0.2.0/und-ui-react-0.2.0.tgz"
   },
   "overrides": {
     "@und-ui/core": "$@und-ui/core",
@@ -198,7 +198,7 @@ ever stored as a secret.
    - Download the tarballs and `SHA256SUMS` from the GitHub Release for the first `npm-v*` tag
      and check them: `sha256sum --check SHA256SUMS`.
    - `npm login` (with 2FA), then for each tarball, in dependency order (tokens, core, then the
-     rest): `npm publish ./und-ui-tokens-0.1.0.tgz --access public`.
+     rest): `npm publish ./und-ui-tokens-0.2.0.tgz --access public`.
      The tarballs contain `publishConfig.provenance: true`, which only works in CI, so add
      `--provenance=false` for this manual publish. That first version has no provenance; every
      later one does.

@@ -5,7 +5,7 @@ The web components of **UND UI**, the MIT-licensed, all-platform UI library: Lit
 [Custom Elements Manifest](https://custom-elements-manifest.open-wc.org/) (`custom-elements.json`).
 They work in any framework, or with none.
 
-**Status: pre-alpha.** APIs will change.
+**Status: experimental (0.x).** APIs may change between minor versions.
 
 ## Install
 

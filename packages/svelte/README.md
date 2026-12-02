@@ -4,16 +4,19 @@ Svelte 5 element typings for **UND UI**, generated from the `@und-ui/core` Custo
 Svelte renders custom elements natively, so this package only adds types: the props, attributes and
 `onund-*` events of every `und-*` element are checked in `.svelte` files.
 
-**Status: pre-alpha.** APIs will change.
+**Status: experimental (0.x).** APIs may change between minor versions.
 
 ## Install
 
 ```sh
-npm install @und-ui/svelte @und-ui/core @und-ui/css
+npm install @und-ui/svelte @und-ui/core @und-ui/css @und-ui/tokens
 ```
 
 Peer dependency: `svelte@^5`. Other package managers and tarball installs:
 [docs/install.md](https://github.com/mayank-urnextdoor/und-ui/blob/main/docs/install.md).
+
+Load the theme once in your CSS: `@import '@und-ui/tokens/css';` (the `--und-*` custom properties;
+without it the components fall back to the default light theme).
 
 ## Use
 

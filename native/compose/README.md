@@ -1,6 +1,6 @@
 # und-ui-compose (Jetpack Compose)
 
-**Status: 0.1.0 preview.** Built and tested only in CI (no local JDK). Not tagged yet. Install: see [`docs/install-native.md`](../../docs/install-native.md).
+**Status: 0.2.0 preview, on JitPack (tag `android-v0.2.0`).** Built and tested in CI. Install: see [`docs/install-native.md`](../../docs/install-native.md). What changed: [CHANGELOG.md](CHANGELOG.md).
 
 UND UI for Jetpack Compose on Android. It is a design system on `compose.foundation` and
 `compose.ui` with a `CompositionLocal` theme generated from `@und-ui/tokens`. There is **no
@@ -44,7 +44,7 @@ fun Screen() {
   Use `UndMotionPolicy.springSpec(UndSpringPreset.Snappy, motion, reduced)` for your own
   animations so they follow the same reduced-motion rules.
 
-## Components (v0.1)
+## Components
 
 - **`UndText`**: the type ramp (display, heading, body, label, caption, code) with tone colours.
   Sizes are in sp, so it follows the font scale (Android 14 non-linear scaling up to 200%) with
@@ -138,7 +138,7 @@ dependencyResolutionManagement {
 
 // build.gradle.kts
 dependencies {
-    implementation("com.github.mayank-urnextdoor.und-ui:und-ui-compose:android-v0.1.0")
+    implementation("com.github.mayank-urnextdoor.und-ui:und-ui-compose:android-v0.2.0")
 }
 ```
 
@@ -159,13 +159,13 @@ For a composite build from a monorepo clone:
 // settings.gradle.kts of your app
 includeBuild("path/to/und-ui/native/compose")
 // build.gradle.kts
-dependencies { implementation("io.github.mayank-urnextdoor:und-ui-compose:0.1.0") }
+dependencies { implementation("io.github.mayank-urnextdoor:und-ui-compose:0.2.0") }
 ```
 
-Not verified yet: whether JitPack's Android image builds with compileSdk 37.1. Check the first
-JitPack build log at `https://jitpack.io/com/github/mayank-urnextdoor/und-ui/<tag>/build.log`.
+JitPack builds `android-v0.1.0` and `android-v0.2.0` successfully. Each build log is at
+`https://jitpack.io/com/github/mayank-urnextdoor/und-ui/<tag>/build.log`.
 
-## Not in v0.1
+## Not built yet
 
 Roborazzi screenshot tests, an instrumented (emulator) suite with Accessibility Test Framework
 checks, a catalog app, bundled brand fonts (system fonts are the default; the brand stack is in
