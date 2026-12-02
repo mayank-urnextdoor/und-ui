@@ -192,6 +192,58 @@
       "types": "./dist/breadcrumb-item.d.ts",
       "default": "./dist/breadcrumb-item.js"
     },
+    "./mobile-nav.js": {
+      "types": "./dist/mobile-nav.d.ts",
+      "default": "./dist/mobile-nav.js"
+    },
+    "./outline.js": {
+      "types": "./dist/outline.d.ts",
+      "default": "./dist/outline.js"
+    },
+    "./overflow-list.js": {
+      "types": "./dist/overflow-list.d.ts",
+      "default": "./dist/overflow-list.js"
+    },
+    "./side-nav.js": {
+      "types": "./dist/side-nav.d.ts",
+      "default": "./dist/side-nav.js"
+    },
+    "./side-nav-section.js": {
+      "types": "./dist/side-nav-section.d.ts",
+      "default": "./dist/side-nav-section.js"
+    },
+    "./side-nav-heading.js": {
+      "types": "./dist/side-nav-heading.d.ts",
+      "default": "./dist/side-nav-heading.js"
+    },
+    "./side-nav-item.js": {
+      "types": "./dist/side-nav-item.d.ts",
+      "default": "./dist/side-nav-item.js"
+    },
+    "./tab-menu.js": {
+      "types": "./dist/tab-menu.d.ts",
+      "default": "./dist/tab-menu.js"
+    },
+    "./top-nav.js": {
+      "types": "./dist/top-nav.d.ts",
+      "default": "./dist/top-nav.js"
+    },
+    "./top-nav-item.js": {
+      "types": "./dist/top-nav-item.d.ts",
+      "default": "./dist/top-nav-item.js"
+    },
+    "./top-nav-menu.js": {
+      "types": "./dist/top-nav-menu.d.ts",
+      "default": "./dist/top-nav-menu.js"
+    },
+    "./tree-list.js": {
+      "types": "./dist/tree-list.d.ts",
+      "default": "./dist/tree-list.js"
+    },
+    "./tree-item.js": {
+      "types": "./dist/tree-item.d.ts",
+      "default": "./dist/tree-item.js"
+    },
     "./pagination.js": {
       "types": "./dist/pagination.d.ts",
       "default": "./dist/pagination.js"
@@ -257,6 +309,19 @@
     "./dist/tab-panel.js",
     "./dist/breadcrumb.js",
     "./dist/breadcrumb-item.js",
+    "./dist/mobile-nav.js",
+    "./dist/outline.js",
+    "./dist/overflow-list.js",
+    "./dist/side-nav.js",
+    "./dist/side-nav-section.js",
+    "./dist/side-nav-heading.js",
+    "./dist/side-nav-item.js",
+    "./dist/tab-menu.js",
+    "./dist/top-nav.js",
+    "./dist/top-nav-item.js",
+    "./dist/top-nav-menu.js",
+    "./dist/tree-list.js",
+    "./dist/tree-item.js",
     "./dist/pagination.js",
     "./dist/table.js"
   ],

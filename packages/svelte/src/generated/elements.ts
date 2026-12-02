@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased name resolves to
 // the augmented module, so tsc drops the import from the emitted .d.ts.
 import type { HTMLAttributes as SvelteHTMLAttributes } from 'svelte/elements';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMobileNav as UndMobileNavElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module 'svelte/elements' {
   export interface SvelteHTMLElements {
@@ -386,6 +386,52 @@ declare module 'svelte/elements' {
     };
     'und-menu-separator': Omit<SvelteHTMLAttributes<UndMenuSeparatorElement>, never> & {
     };
+    'und-mobile-nav': Omit<SvelteHTMLAttributes<UndMobileNavElement>, 'open' | 'label' | 'toggleLabel' | 'toggle-label' | 'closeLabel' | 'close-label' | 'placement'> & {
+      /** Whether the panel is open. */
+      open?: UndMobileNavElement['open'];
+      /** The panel title. */
+      label?: UndMobileNavElement['label'];
+      /** Accessible name of the toggle button (localise it). */
+      toggleLabel?: UndMobileNavElement['toggleLabel'];
+      /** Accessible name of the panel's close button. */
+      closeLabel?: UndMobileNavElement['closeLabel'];
+      /** The edge the panel slides from; follows the text direction. */
+      placement?: UndMobileNavElement['placement'];
+      'toggle-label'?: UndMobileNavElement['toggleLabel'];
+      'close-label'?: UndMobileNavElement['closeLabel'];
+      'onund-open-change'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-outline': Omit<SvelteHTMLAttributes<UndOutlineElement>, 'label' | 'heading' | 'target' | 'minLevel' | 'min-level' | 'maxLevel' | 'max-level' | 'current' | 'items' | 'targetElement'> & {
+      /** Accessible name of the navigation landmark (localise it). */
+      label?: UndOutlineElement['label'];
+      /** Visible title above the list. Empty hides it (the landmark keeps `label`). */
+      heading?: UndOutlineElement['heading'];
+      /** CSS selector of the container whose headings are listed, resolved in the tree that holds this element. Ignored when `items` or `targetElement` is set. */
+      target?: UndOutlineElement['target'];
+      /** Shallowest heading level to list (default 2, so `h1` page titles are skipped). */
+      minLevel?: UndOutlineElement['minLevel'];
+      /** Deepest heading level to list. */
+      maxLevel?: UndOutlineElement['maxLevel'];
+      /** `id` of the current section. Updated while reading; set it to override. */
+      current?: UndOutlineElement['current'];
+      /** Entries to show instead of scanning headings. Property only. */
+      items?: UndOutlineElement['items'];
+      /** The container to scan, as an element. Property only; wins over `target`. */
+      targetElement?: UndOutlineElement['targetElement'];
+      'min-level'?: UndOutlineElement['minLevel'];
+      'max-level'?: UndOutlineElement['maxLevel'];
+      'onund-current-change'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-overflow-list': Omit<SvelteHTMLAttributes<UndOverflowListElement>, 'moreLabel' | 'more-label' | 'open' | 'count'> & {
+      /** The word after the count on the button ("+3 more"). Localise it; the number is formatted for the page language. */
+      moreLabel?: UndOverflowListElement['moreLabel'];
+      /** Whether the panel of collapsed items is open. */
+      open?: UndOverflowListElement['open'];
+      /** Number of collapsed items. */
+      count?: UndOverflowListElement['count'];
+      'more-label'?: UndOverflowListElement['moreLabel'];
+      'onund-overflow-change'?: (event: CustomEvent<unknown>) => void;
+    };
     'und-pagination': Omit<SvelteHTMLAttributes<UndPaginationElement>, 'page' | 'total' | 'siblings' | 'boundaries' | 'hrefTemplate' | 'href-template' | 'label' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'pageLabel' | 'page-label'> & {
       /** The current page (1-based). */
       page?: UndPaginationElement['page'];
@@ -508,6 +554,48 @@ declare module 'svelte/elements' {
       'onchange'?: (event: Event) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
+    'und-side-nav': Omit<SvelteHTMLAttributes<UndSideNavElement>, 'label' | 'collapsed' | 'collapsible' | 'collapseLabel' | 'collapse-label' | 'expandLabel' | 'expand-label'> & {
+      /** Accessible name of the navigation landmark (localise it). */
+      label?: UndSideNavElement['label'];
+      /** Collapsed to an icon rail. */
+      collapsed?: UndSideNavElement['collapsed'];
+      /** Shows the button that collapses and expands the nav. */
+      collapsible?: UndSideNavElement['collapsible'];
+      /** Name of the collapse button while the nav is expanded. */
+      collapseLabel?: UndSideNavElement['collapseLabel'];
+      /** Name of the collapse button while the nav is collapsed. */
+      expandLabel?: UndSideNavElement['expandLabel'];
+      'collapse-label'?: UndSideNavElement['collapseLabel'];
+      'expand-label'?: UndSideNavElement['expandLabel'];
+      'onund-collapse-change'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-side-nav-heading': Omit<SvelteHTMLAttributes<UndSideNavHeadingElement>, 'rail'> & {
+      /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
+      rail?: UndSideNavHeadingElement['rail'];
+    };
+    'und-side-nav-item': Omit<SvelteHTMLAttributes<UndSideNavItemElement>, 'href' | 'current' | 'disabled' | 'label' | 'target' | 'rail'> & {
+      /** Link target. Without it the item renders as a button. */
+      href?: UndSideNavItemElement['href'];
+      /** Marks the item as the current page (`aria-current="page"`). */
+      current?: UndSideNavItemElement['current'];
+      /** Disables the item. */
+      disabled?: UndSideNavItemElement['disabled'];
+      /** Accessible name when it differs from the text content (icon-only items). */
+      label?: UndSideNavItemElement['label'];
+      /** Where to open the link (`_blank` adds `rel="noopener noreferrer"`). */
+      target?: UndSideNavItemElement['target'];
+      /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
+      rail?: UndSideNavItemElement['rail'];
+    };
+    'und-side-nav-section': Omit<SvelteHTMLAttributes<UndSideNavSectionElement>, 'label' | 'expanded' | 'rail'> & {
+      /** The text of the section button. */
+      label?: UndSideNavSectionElement['label'];
+      /** Whether the nested items are shown. */
+      expanded?: UndSideNavSectionElement['expanded'];
+      /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
+      rail?: UndSideNavSectionElement['rail'];
+      'onund-toggle'?: (event: CustomEvent<unknown>) => void;
+    };
     'und-skeleton': Omit<SvelteHTMLAttributes<UndSkeletonElement>, 'shape' | 'lines'> & {
       /** Placeholder shape. */
       shape?: UndSkeletonElement['shape'];
@@ -598,6 +686,12 @@ declare module 'svelte/elements' {
       disabled?: UndTabElement['disabled'];
       /** Whether the tab is selected. Managed by `und-tabs`; set `value` on the parent instead. */
       selected?: UndTabElement['selected'];
+    };
+    'und-tab-menu': Omit<SvelteHTMLAttributes<UndTabMenuElement>, 'label' | 'orientation'> & {
+      /** Accessible name of the navigation landmark (localise it). */
+      label?: UndTabMenuElement['label'];
+      /** Layout of the links. */
+      orientation?: UndTabMenuElement['orientation'];
     };
     'und-tab-panel': Omit<SvelteHTMLAttributes<UndTabPanelElement>, 'value'> & {
       /** Matches the `value` of the tab that controls this panel. Defaults to the panel's position. */
@@ -776,6 +870,51 @@ declare module 'svelte/elements' {
       'close-delay'?: UndTooltipElement['closeDelay'];
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
     };
+    'und-top-nav': Omit<SvelteHTMLAttributes<UndTopNavElement>, 'label'> & {
+      /** Accessible name of the navigation landmark (localise it). */
+      label?: UndTopNavElement['label'];
+    };
+    'und-top-nav-item': Omit<SvelteHTMLAttributes<UndTopNavItemElement>, 'href' | 'current'> & {
+      /** Link target. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`); anything else renders without `href`. */
+      href?: UndTopNavItemElement['href'];
+      /** Marks this item as the current page. */
+      current?: UndTopNavItemElement['current'];
+    };
+    'und-top-nav-menu': Omit<SvelteHTMLAttributes<UndTopNavMenuElement>, 'open' | 'label' | 'variant'> & {
+      /** Whether the panel is open. */
+      open?: UndTopNavMenuElement['open'];
+      /** The button label. Use the `label` slot for rich content. */
+      label?: UndTopNavMenuElement['label'];
+      /** `dropdown` is a small panel under the button; `mega` spans the bar with columns and an optional featured card. */
+      variant?: UndTopNavMenuElement['variant'];
+      'onund-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
+    };
+    'und-tree-item': Omit<SvelteHTMLAttributes<UndTreeItemElement>, 'value' | 'expanded' | 'selected' | 'disabled' | 'lazy' | 'loading'> & {
+      /** Identifies the item in `und-select` events. Defaults to its label text. */
+      value?: UndTreeItemElement['value'];
+      /** Whether the branch is open. */
+      expanded?: UndTreeItemElement['expanded'];
+      /** Whether the item is selected (see `selection` on the tree). */
+      selected?: UndTreeItemElement['selected'];
+      /** Disables the item: it is skipped by the arrow keys and cannot be selected. */
+      disabled?: UndTreeItemElement['disabled'];
+      /** The item has children that are not in the DOM yet. Opening it fires `und-load-children`. */
+      lazy?: UndTreeItemElement['lazy'];
+      /** Children are loading: shows a spinner and sets `aria-busy`. Set by the element when it asks for children; clear it when they arrive or fail. */
+      loading?: UndTreeItemElement['loading'];
+      'onund-expand-change'?: (event: CustomEvent<unknown>) => void;
+      'onund-load-children'?: (event: CustomEvent<{ value: string }>) => void;
+      'onund-activate'?: (event: CustomEvent<{ value: string }>) => void;
+    };
+    'und-tree-list': Omit<SvelteHTMLAttributes<UndTreeListElement>, 'label' | 'selection' | 'value'> & {
+      /** Accessible name of the tree (localise it). */
+      label?: UndTreeListElement['label'];
+      /** `single` keeps one selected item, `multiple` allows many, `none` turns selection off (items are only expanded and activated). */
+      selection?: UndTreeListElement['selection'];
+      /** The values of the selected items. Setting it selects the items with those values. */
+      value?: UndTreeListElement['value'];
+      'onund-select'?: (event: CustomEvent<unknown>) => void;
+    };
     'und-visually-hidden': Omit<SvelteHTMLAttributes<UndVisuallyHiddenElement>, 'focusable'> & {
       /** Show the content while something inside it has focus (skip links). */
       focusable?: UndVisuallyHiddenElement['focusable'];
@@ -784,4 +923,4 @@ declare module 'svelte/elements' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-mobile-nav', 'und-outline', 'und-overflow-list', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-tree-item', 'und-tree-list', 'und-visually-hidden'] as const;

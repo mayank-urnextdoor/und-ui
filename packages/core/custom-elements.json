@@ -9948,6 +9948,999 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/mobile-nav/mobile-nav.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A hamburger button that opens the site navigation in an off-canvas panel.\nThe panel is an `und-drawer` (a modal `<dialog>`), so focus moves into it,\nTab stays inside, Escape or the close button closes it and focus returns to\nthe toggle. Choosing a link inside the panel (or the URL changing) closes\nit. Put a `<nav aria-label>` (or `und-side-nav`) in the default slot.\n\nShow the toggle only on narrow screens by hiding the element above your\nbreakpoint in your own CSS.",
+          "name": "UndMobileNav",
+          "cssProperties": [
+            {
+              "description": "Padding of the toggle button.",
+              "name": "--und-mobile-nav-toggle-padding"
+            },
+            {
+              "description": "Corner radius of the toggle button.",
+              "name": "--und-mobile-nav-toggle-radius"
+            },
+            {
+              "description": "Inline size of the panel.",
+              "name": "--und-drawer-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The toggle button.",
+              "name": "toggle"
+            },
+            {
+              "description": "The `und-drawer` panel.",
+              "name": "drawer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The navigation shown in the panel.",
+              "name": ""
+            },
+            {
+              "description": "Replaces the hamburger icon inside the toggle button.",
+              "name": "toggle"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-mobile-nav'"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is open.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The panel title.",
+              "attribute": "label",
+              "default": "'Menu'"
+            },
+            {
+              "kind": "field",
+              "name": "toggleLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the toggle button (localise it).",
+              "attribute": "toggle-label",
+              "default": "'Open menu'"
+            },
+            {
+              "kind": "field",
+              "name": "closeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the panel's close button.",
+              "attribute": "close-label",
+              "default": "'Close menu'"
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "The edge the panel slides from; follows the text direction.",
+              "attribute": "placement",
+              "default": "'start'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#ids",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new IdController(this, 'und-mobile-nav')"
+            },
+            {
+              "kind": "method",
+              "name": "#request",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "open",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "reason",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onLocation",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "description": "A link chosen inside the panel navigates, so the panel closes."
+            },
+            {
+              "kind": "field",
+              "name": "#onDrawerChange",
+              "privacy": "private",
+              "description": "The inner drawer closed by itself (Escape, close button, backdrop): mirror its state."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<MobileNavOpenChangeDetail>"
+              },
+              "description": "The panel opened or closed. The toggle and navigation fire it from this element (cancelable); Escape and the close button fire it from the inner drawer.",
+              "name": "und-open-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is open.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The panel title.",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Menu'"
+            },
+            {
+              "name": "toggle-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the toggle button (localise it).",
+              "fieldName": "toggleLabel",
+              "attribute": "toggle-label",
+              "default": "'Open menu'"
+            },
+            {
+              "name": "close-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the panel's close button.",
+              "fieldName": "closeLabel",
+              "attribute": "close-label",
+              "default": "'Close menu'"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "The edge the panel slides from; follows the text direction.",
+              "fieldName": "placement",
+              "attribute": "placement",
+              "default": "'start'"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The panel is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-mobile-nav",
+          "customElement": true,
+          "summary": "A menu button with an off-canvas navigation panel."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndMobileNav",
+          "declaration": {
+            "name": "UndMobileNav",
+            "module": "src/components/mobile-nav/mobile-nav.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/outline/outline.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A table of contents (\"on this page\"). It lists the headings of a target\ncontainer (or the `items` you give it), nests them by heading level and\nmarks the section being read with `aria-current=\"location\"`, using an\n`IntersectionObserver`. Choosing an entry scrolls to the heading (instantly\nwhen the user prefers reduced motion) and moves focus to it.\n\nHeadings without an `id` get one (a slug of their text), because the links\nneed a target.",
+          "name": "UndOutline",
+          "cssProperties": [
+            {
+              "description": "Font size.",
+              "name": "--und-outline-font-size"
+            },
+            {
+              "description": "Indent of each nested level.",
+              "name": "--und-outline-indent"
+            },
+            {
+              "description": "Width of the marker beside an entry.",
+              "name": "--und-outline-indicator-width"
+            },
+            {
+              "description": "Color of the marker beside the current entry.",
+              "name": "--und-outline-indicator-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<nav>` landmark.",
+              "name": "nav"
+            },
+            {
+              "description": "The visible title.",
+              "name": "title"
+            },
+            {
+              "description": "A nested `<ol>`.",
+              "name": "list"
+            },
+            {
+              "description": "An entry link.",
+              "name": "link"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-outline'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark (localise it).",
+              "attribute": "label",
+              "default": "'On this page'"
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible title above the list. Empty hides it (the landmark keeps `label`).",
+              "attribute": "heading",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "CSS selector of the container whose headings are listed, resolved in the\ntree that holds this element. Ignored when `items` or `targetElement` is set.",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "minLevel",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shallowest heading level to list (default 2, so `h1` page titles are skipped).",
+              "attribute": "min-level",
+              "default": "2"
+            },
+            {
+              "kind": "field",
+              "name": "maxLevel",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Deepest heading level to list.",
+              "attribute": "max-level",
+              "default": "3"
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "`id` of the current section. Updated while reading; set it to override.",
+              "attribute": "current",
+              "default": "''",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "privacy": "public",
+              "type": {
+                "text": "OutlineItem[] | undefined"
+              },
+              "description": "Entries to show instead of scanning headings. Property only."
+            },
+            {
+              "kind": "field",
+              "name": "targetElement",
+              "privacy": "public",
+              "type": {
+                "text": "HTMLElement | null | undefined"
+              },
+              "description": "The container to scan, as an element. Property only; wins over `target`."
+            },
+            {
+              "kind": "field",
+              "name": "_scanned",
+              "privacy": "public",
+              "type": {
+                "text": "OutlineItem[]"
+              },
+              "default": "[]",
+              "attribute": "_scanned"
+            },
+            {
+              "kind": "field",
+              "name": "#io",
+              "privacy": "private",
+              "type": {
+                "text": "IntersectionObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#mo",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#visible",
+              "privacy": "private",
+              "default": "new Set<string>()"
+            },
+            {
+              "kind": "field",
+              "name": "#observed",
+              "privacy": "private",
+              "type": {
+                "text": "Element[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#scanQueued",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "entries",
+              "type": {
+                "text": "readonly OutlineItem[]"
+              },
+              "description": "The entries currently shown (given or scanned).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#container",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#rescan",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#watch",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "container",
+                  "type": {
+                    "text": "Element | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#teardown",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#heading",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#observeHeadings",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onIntersect",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#setCurrent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onClick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                },
+                {
+                  "name": "entry",
+                  "type": {
+                    "text": "OutlineItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderList",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "nodes",
+                  "type": {
+                    "text": "OutlineNode[]"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<OutlineChangeDetail>"
+              },
+              "description": "The current section changed while reading or after choosing an entry.",
+              "name": "und-current-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark (localise it).",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'On this page'"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible title above the list. Empty hides it (the landmark keeps `label`).",
+              "fieldName": "heading",
+              "attribute": "heading",
+              "default": "''"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "CSS selector of the container whose headings are listed, resolved in the\ntree that holds this element. Ignored when `items` or `targetElement` is set.",
+              "fieldName": "target",
+              "attribute": "target"
+            },
+            {
+              "name": "min-level",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shallowest heading level to list (default 2, so `h1` page titles are skipped).",
+              "fieldName": "minLevel",
+              "attribute": "min-level",
+              "default": "2"
+            },
+            {
+              "name": "max-level",
+              "type": {
+                "text": "number"
+              },
+              "description": "Deepest heading level to list.",
+              "fieldName": "maxLevel",
+              "attribute": "max-level",
+              "default": "3"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "string"
+              },
+              "description": "`id` of the current section. Updated while reading; set it to override.",
+              "fieldName": "current",
+              "attribute": "current",
+              "default": "''"
+            },
+            {
+              "name": "_scanned",
+              "type": {
+                "text": "OutlineItem[]"
+              },
+              "default": "[]",
+              "fieldName": "_scanned"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-outline",
+          "customElement": true,
+          "summary": "A table of contents that tracks the section being read."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndOutline",
+          "declaration": {
+            "name": "UndOutline",
+            "module": "src/components/outline/outline.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/overflow-list/overflow-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows as many of its children as fit on one line and collapses the rest\ninto a \"+N more\" disclosure. Collapsed children are the same elements\n(moved to the panel's slot), so their listeners and state survive. Resizing\nthe container, adding or removing items recomputes the split. Without\nscript, or before upgrade, every item is shown.\n\nThe button is a disclosure (`aria-expanded`), not a menu: the panel holds\nwhatever the items are (links, buttons, tags) and Tab moves through them.",
+          "name": "UndOverflowList",
+          "cssProperties": [
+            {
+              "description": "Gap between items.",
+              "name": "--und-overflow-list-gap"
+            },
+            {
+              "description": "Inline padding of the button.",
+              "name": "--und-overflow-list-trigger-padding-inline"
+            },
+            {
+              "description": "Corner radius of the button.",
+              "name": "--und-overflow-list-trigger-radius"
+            },
+            {
+              "description": "Minimum inline size of the panel.",
+              "name": "--und-overflow-list-panel-min-width"
+            },
+            {
+              "description": "Padding of the panel.",
+              "name": "--und-overflow-list-panel-padding"
+            },
+            {
+              "description": "Corner radius of the panel.",
+              "name": "--und-overflow-list-panel-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The row of visible items.",
+              "name": "list"
+            },
+            {
+              "description": "The \"+N more\" button.",
+              "name": "trigger"
+            },
+            {
+              "description": "The panel of collapsed items.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The items.",
+              "name": ""
+            },
+            {
+              "description": "Assigned automatically to items that do not fit.",
+              "name": "overflow"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-overflow-list'"
+            },
+            {
+              "kind": "field",
+              "name": "moreLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The word after the count on the button (\"+3 more\"). Localise it; the\nnumber is formatted for the page language.",
+              "attribute": "more-label",
+              "default": "'more'"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel of collapsed items is open.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of collapsed items.",
+              "default": "0",
+              "attribute": "count"
+            },
+            {
+              "kind": "field",
+              "name": "#ids",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new IdController(this, 'und-overflow-list')"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#known",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "default": "[]",
+              "description": "The items at the last measurement; slot changes that leave them alone are ignored."
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#measuring",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#frame",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DismissableLayerController(this, { onDismiss: (reason) => this.#close(reason === 'escape'), })"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "description": "The items (children not placed in another named slot by the author).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#schedule",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "recompute",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Re-measures and re-splits the items. Called automatically on resize and slot changes."
+            },
+            {
+              "kind": "method",
+              "name": "#place",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "collapsed",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#close",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "returnFocus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#formatCount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<OverflowChangeDetail>"
+              },
+              "description": "The number of collapsed items changed.",
+              "name": "und-overflow-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "more-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The word after the count on the button (\"+3 more\"). Localise it; the\nnumber is formatted for the page language.",
+              "fieldName": "moreLabel",
+              "attribute": "more-label",
+              "default": "'more'"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel of collapsed items is open.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "description": "Number of collapsed items.",
+              "default": "0",
+              "fieldName": "count"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-overflow-list",
+          "customElement": true,
+          "summary": "A row of items with a \"+N more\" panel for what does not fit."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndOverflowList",
+          "declaration": {
+            "name": "UndOverflowList",
+            "module": "src/components/overflow-list/overflow-list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/pagination/pagination.ts",
       "declarations": [
         {
@@ -12661,6 +13654,664 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/side-nav/side-nav.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A vertical site navigation: a `<nav>` landmark named by `label` around\nitems, headings and collapsible sections. It follows the APG disclosure\nnavigation pattern, not a tree: every link and section button is in the\nnormal tab order. Sections open and close with a button\n(`aria-expanded`), and the active page is exposed with\n`aria-current=\"page\"`.\n\nWith `collapsible`, a button collapses the nav to an icon rail. In the rail\nlabels are hidden visually but stay in the accessibility tree, and a hint\nappears on hover and keyboard focus (dismiss it with Escape).",
+          "name": "UndSideNav",
+          "cssProperties": [
+            {
+              "description": "Inline size when expanded.",
+              "name": "--und-side-nav-width"
+            },
+            {
+              "description": "Inline size when collapsed to the rail.",
+              "name": "--und-side-nav-rail-width"
+            },
+            {
+              "description": "Gap between items.",
+              "name": "--und-side-nav-gap"
+            },
+            {
+              "description": "Padding around the list.",
+              "name": "--und-side-nav-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<nav>` landmark.",
+              "name": "nav"
+            },
+            {
+              "description": "The list wrapping the children.",
+              "name": "list"
+            },
+            {
+              "description": "The collapse button.",
+              "name": "toggle"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`und-side-nav-item`, `und-side-nav-section` and `und-side-nav-heading` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-side-nav'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark (localise it).",
+              "attribute": "label",
+              "default": "'Main'"
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Collapsed to an icon rail.",
+              "attribute": "collapsed",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the button that collapses and expands the nav.",
+              "attribute": "collapsible",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapseLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the collapse button while the nav is expanded.",
+              "attribute": "collapse-label",
+              "default": "'Collapse sidebar'"
+            },
+            {
+              "kind": "field",
+              "name": "expandLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the collapse button while the nav is collapsed.",
+              "attribute": "expand-label",
+              "default": "'Expand sidebar'"
+            },
+            {
+              "kind": "method",
+              "name": "toggleCollapsed",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Collapses or expands the nav from the user interface (emits the event)."
+            },
+            {
+              "kind": "field",
+              "name": "#syncRail",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<SideNavCollapseDetail>"
+              },
+              "description": "The user collapsed or expanded the nav.",
+              "name": "und-collapse-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark (localise it).",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Main'"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Collapsed to an icon rail.",
+              "fieldName": "collapsed",
+              "attribute": "collapsed",
+              "default": "false"
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the button that collapses and expands the nav.",
+              "fieldName": "collapsible",
+              "attribute": "collapsible",
+              "default": "false"
+            },
+            {
+              "name": "collapse-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the collapse button while the nav is expanded.",
+              "fieldName": "collapseLabel",
+              "attribute": "collapse-label",
+              "default": "'Collapse sidebar'"
+            },
+            {
+              "name": "expand-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the collapse button while the nav is collapsed.",
+              "fieldName": "expandLabel",
+              "attribute": "expand-label",
+              "default": "'Expand sidebar'"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The nav is collapsed to the rail.",
+              "name": "collapsed"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-side-nav",
+          "customElement": true,
+          "summary": "Vertical navigation with sections and a collapsible rail."
+        },
+        {
+          "kind": "class",
+          "description": "A link in an `und-side-nav`. With `href` it renders an `<a>` (only http(s),\nmailto, tel and relative URLs are linked); without one it renders a\n`<button>`. `current` marks the active page with `aria-current=\"page\"`.",
+          "name": "UndSideNavItem",
+          "cssProperties": [
+            {
+              "description": "Minimum block size of an item.",
+              "name": "--und-side-nav-item-height"
+            },
+            {
+              "description": "Inline padding of an item.",
+              "name": "--und-side-nav-item-padding-inline"
+            },
+            {
+              "description": "Font weight of labels.",
+              "name": "--und-side-nav-font-weight"
+            },
+            {
+              "description": "Thickness of the current-page indicator.",
+              "name": "--und-side-nav-indicator-width"
+            },
+            {
+              "description": "Color of the current-page indicator.",
+              "name": "--und-side-nav-indicator-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<a>` or `<button>`.",
+              "name": "link"
+            },
+            {
+              "description": "The hint shown in the collapsed rail.",
+              "name": "tip"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The item label. It stays the accessible name in the collapsed rail.",
+              "name": ""
+            },
+            {
+              "description": "An icon before the label (shown alone in the rail).",
+              "name": "icon"
+            },
+            {
+              "description": "A badge or counter after the label.",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-side-nav-item'"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target. Without it the item renders as a button.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the item as the current page (`aria-current=\"page\"`).",
+              "attribute": "current",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the item.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name when it differs from the text content (icon-only items).",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Where to open the link (`_blank` adds `rel=\"noopener noreferrer\"`).",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rail",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Set by the parent `und-side-nav` while it is collapsed to the rail.",
+              "attribute": "rail",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#showTip",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#relProps",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ rel: string | undefined }"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target. Without it the item renders as a button.",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the item as the current page (`aria-current=\"page\"`).",
+              "fieldName": "current",
+              "attribute": "current",
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the item.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name when it differs from the text content (icon-only items).",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Where to open the link (`_blank` adds `rel=\"noopener noreferrer\"`).",
+              "fieldName": "target",
+              "attribute": "target"
+            },
+            {
+              "name": "rail",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Set by the parent `und-side-nav` while it is collapsed to the rail.",
+              "fieldName": "rail",
+              "attribute": "rail",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-side-nav-item",
+          "customElement": true,
+          "summary": "A navigation link."
+        },
+        {
+          "kind": "class",
+          "description": "A disclosure section: a button that shows or hides a group of nested items\n(`aria-expanded`, `aria-controls`). It opens by itself when a nested item is\nthe current page.",
+          "name": "UndSideNavSection",
+          "cssProperties": [
+            {
+              "description": "Inline indent of nested items.",
+              "name": "--und-side-nav-nested-indent"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The disclosure button.",
+              "name": "toggle"
+            },
+            {
+              "description": "The group of nested items.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Nested `und-side-nav-item` elements.",
+              "name": ""
+            },
+            {
+              "description": "An icon before the label.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-side-nav-section'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text of the section button.",
+              "attribute": "label",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the nested items are shown.",
+              "attribute": "expanded",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rail",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Set by the parent `und-side-nav` while it is collapsed to the rail.",
+              "attribute": "rail",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#panelId",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#userToggled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#toggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<SideNavToggleDetail>"
+              },
+              "description": "The user opened or closed the section.",
+              "name": "und-toggle"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text of the section button.",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "''"
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the nested items are shown.",
+              "fieldName": "expanded",
+              "attribute": "expanded",
+              "default": "false"
+            },
+            {
+              "name": "rail",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Set by the parent `und-side-nav` while it is collapsed to the rail.",
+              "fieldName": "rail",
+              "attribute": "rail",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-side-nav-section",
+          "customElement": true,
+          "summary": "A collapsible group of nav items."
+        },
+        {
+          "kind": "class",
+          "description": "A text heading that groups items in an `und-side-nav`. It is hidden in the\ncollapsed rail.",
+          "name": "UndSideNavHeading",
+          "slots": [
+            {
+              "description": "The heading text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-side-nav-heading'"
+            },
+            {
+              "kind": "field",
+              "name": "rail",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Set by the parent `und-side-nav` while it is collapsed to the rail.",
+              "attribute": "rail",
+              "default": "false",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "rail",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Set by the parent `und-side-nav` while it is collapsed to the rail.",
+              "fieldName": "rail",
+              "attribute": "rail",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-side-nav-heading",
+          "customElement": true,
+          "summary": "A group heading."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndSideNav",
+          "declaration": {
+            "name": "UndSideNav",
+            "module": "src/components/side-nav/side-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndSideNavItem",
+          "declaration": {
+            "name": "UndSideNavItem",
+            "module": "src/components/side-nav/side-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndSideNavSection",
+          "declaration": {
+            "name": "UndSideNavSection",
+            "module": "src/components/side-nav/side-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndSideNavHeading",
+          "declaration": {
+            "name": "UndSideNavHeading",
+            "module": "src/components/side-nav/side-nav.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/skeleton/skeleton.ts",
       "declarations": [
         {
@@ -14848,6 +16499,132 @@
           "declaration": {
             "name": "UndSwitch",
             "module": "src/components/switch/switch.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tab-menu/tab-menu.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Tab-styled navigation between pages: a `<nav>` landmark named by `label`\naround plain links. The link for the page being shown carries\n`aria-current=\"page\"`. It is deliberately not ARIA tabs: every link is in\nthe tab order, Enter follows it and the browser loads a new page (or the\nrouter swaps the view).\n\nUse `und-tab-menu` when each entry is its own URL (account Profile,\nBilling, Team pages). Use `und-tabs` when the entries switch panels on the\nsame page without navigating.\n\nSlot plain `<a href>` elements. Set `aria-current=\"page\"` on the active one\n(a router usually does this). Because the links are yours, validate their\nURLs as you would for any link.",
+          "name": "UndTabMenu",
+          "cssProperties": [
+            {
+              "description": "Gap between links.",
+              "name": "--und-tab-menu-gap"
+            },
+            {
+              "description": "Minimum block size of a link.",
+              "name": "--und-tab-menu-height"
+            },
+            {
+              "description": "Inline padding of a link.",
+              "name": "--und-tab-menu-padding-inline"
+            },
+            {
+              "description": "Font weight of links.",
+              "name": "--und-tab-menu-font-weight"
+            },
+            {
+              "description": "Thickness of the current-page indicator.",
+              "name": "--und-tab-menu-indicator-width"
+            },
+            {
+              "description": "Color of the current-page indicator.",
+              "name": "--und-tab-menu-indicator-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<nav>` landmark.",
+              "name": "nav"
+            },
+            {
+              "description": "The wrapper around the links (scrolls on narrow screens).",
+              "name": "list"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`<a>` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-tab-menu'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark (localise it).",
+              "attribute": "label",
+              "default": "'Page sections'"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Layout of the links.",
+              "attribute": "orientation",
+              "default": "'horizontal'",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark (localise it).",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Page sections'"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Layout of the links.",
+              "fieldName": "orientation",
+              "attribute": "orientation",
+              "default": "'horizontal'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-tab-menu",
+          "customElement": true,
+          "summary": "Tab-styled links between pages."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndTabMenu",
+          "declaration": {
+            "name": "UndTabMenu",
+            "module": "src/components/tab-menu/tab-menu.ts"
           }
         }
       ]
@@ -18738,6 +20515,1098 @@
           "declaration": {
             "name": "UndTooltip",
             "module": "src/components/tooltip/tooltip.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/top-nav/top-nav.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A site header navigation bar: a navigation landmark named by `label`\naround a list of `und-top-nav-item` links and `und-top-nav-menu`\ndisclosures. Menus follow the WAI-ARIA APG disclosure navigation pattern\n(a button with `aria-expanded` that shows a panel of links), not the menu\npattern: Tab moves through the links and no arrow-key handling is needed.\nOnly one menu is open at a time.",
+          "name": "UndTopNav",
+          "cssProperties": [
+            {
+              "description": "Gap between items.",
+              "name": "--und-top-nav-gap"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<nav>` landmark.",
+              "name": "nav"
+            },
+            {
+              "description": "The `<ul>` list.",
+              "name": "list"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`und-top-nav-item` and `und-top-nav-menu` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-top-nav'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark (localise it).",
+              "attribute": "label",
+              "default": "'Main'"
+            },
+            {
+              "kind": "field",
+              "name": "#onOpenChange",
+              "privacy": "private",
+              "description": "Closes every other menu when one opens."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the navigation landmark (localise it).",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "'Main'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-top-nav",
+          "customElement": true,
+          "summary": "A horizontal site navigation bar with dropdown and mega menus."
+        },
+        {
+          "kind": "class",
+          "description": "A plain link in an `und-top-nav`. The current page is exposed with\n`aria-current=\"page\"`.",
+          "name": "UndTopNavItem",
+          "cssProperties": [
+            {
+              "description": "Minimum block size.",
+              "name": "--und-top-nav-item-height"
+            },
+            {
+              "description": "Inline padding.",
+              "name": "--und-top-nav-item-padding-inline"
+            },
+            {
+              "description": "Font weight.",
+              "name": "--und-top-nav-font-weight"
+            },
+            {
+              "description": "Thickness of the current-page indicator.",
+              "name": "--und-top-nav-indicator-width"
+            },
+            {
+              "description": "Color of the current-page indicator.",
+              "name": "--und-top-nav-indicator-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<a>` element.",
+              "name": "link"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The link label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-top-nav-item'"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target. Only http(s), mailto, tel and relative URLs are linked (see\n`setAllowedUrlSchemes()`); anything else renders without `href`.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks this item as the current page.",
+              "attribute": "current",
+              "default": "false",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target. Only http(s), mailto, tel and relative URLs are linked (see\n`setAllowedUrlSchemes()`); anything else renders without `href`.",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks this item as the current page.",
+              "fieldName": "current",
+              "attribute": "current",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-top-nav-item",
+          "customElement": true,
+          "summary": "A top-level navigation link."
+        },
+        {
+          "kind": "class",
+          "description": "A disclosure in an `und-top-nav`: a button that shows or hides a panel of\nlinks (APG disclosure navigation). The panel is not a `role=\"menu\"`: put\nplain `<a>` elements in the default slot. With `variant=\"mega\"` the panel\nspans the navigation bar; group links in `<div>` or `<section>` columns and\nput a promotional card in the `featured` slot. Escape closes the panel and\nreturns focus to the button; moving focus or clicking outside closes it.",
+          "name": "UndTopNavMenu",
+          "cssProperties": [
+            {
+              "description": "Minimum inline size of a dropdown panel.",
+              "name": "--und-top-nav-panel-min-width"
+            },
+            {
+              "description": "Padding of a dropdown panel.",
+              "name": "--und-top-nav-panel-padding"
+            },
+            {
+              "description": "Corner radius of the panel.",
+              "name": "--und-top-nav-panel-radius"
+            },
+            {
+              "description": "Padding of a mega panel.",
+              "name": "--und-top-nav-mega-padding"
+            },
+            {
+              "description": "Gap between mega columns.",
+              "name": "--und-top-nav-mega-gap"
+            },
+            {
+              "description": "Minimum inline size of a mega column.",
+              "name": "--und-top-nav-mega-column-min"
+            },
+            {
+              "description": "Inline size of the featured column.",
+              "name": "--und-top-nav-featured-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The disclosure button.",
+              "name": "button"
+            },
+            {
+              "description": "The panel.",
+              "name": "panel"
+            },
+            {
+              "description": "The wrapper around the featured slot.",
+              "name": "featured"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Links (dropdown) or columns of links (mega).",
+              "name": ""
+            },
+            {
+              "description": "The button label (overrides the `label` attribute).",
+              "name": "label"
+            },
+            {
+              "description": "An optional featured card, shown beside the columns in a mega panel.",
+              "name": "featured"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-top-nav-menu'"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is open.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The button label. Use the `label` slot for rich content.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'dropdown' | 'mega'"
+              },
+              "description": "`dropdown` is a small panel under the button; `mega` spans the bar with\ncolumns and an optional featured card.",
+              "attribute": "variant",
+              "default": "'dropdown'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#ids",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new IdController(this, 'und-top-nav-menu')"
+            },
+            {
+              "kind": "field",
+              "name": "#hasFeatured",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DismissableLayerController(this, { onDismiss: (reason) => this.#close(reason === 'escape'), })"
+            },
+            {
+              "kind": "method",
+              "name": "#request",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "open",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#close",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "returnFocus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFeaturedChange",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              },
+              "description": "The panel opened or closed (user action).",
+              "name": "und-open-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is open.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The button label. Use the `label` slot for rich content.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'dropdown' | 'mega'"
+              },
+              "description": "`dropdown` is a small panel under the button; `mega` spans the bar with\ncolumns and an optional featured card.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'dropdown'"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The panel is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-top-nav-menu",
+          "customElement": true,
+          "summary": "A navigation item that reveals a panel of links."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndTopNav",
+          "declaration": {
+            "name": "UndTopNav",
+            "module": "src/components/top-nav/top-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndTopNavItem",
+          "declaration": {
+            "name": "UndTopNavItem",
+            "module": "src/components/top-nav/top-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndTopNavMenu",
+          "declaration": {
+            "name": "UndTopNavMenu",
+            "module": "src/components/top-nav/top-nav.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tree-list/tree-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One node of an `und-tree-list`. Nest further `und-tree-item` elements\ndirectly inside it to make a branch; they move themselves into the\n`children` slot. The element is the `treeitem`: `aria-level`,\n`aria-setsize`, `aria-posinset`, `aria-expanded` and `aria-selected` are\nkept in sync for you.",
+          "name": "UndTreeItem",
+          "cssProperties": [
+            {
+              "description": "Minimum block size of a row.",
+              "name": "--und-tree-list-row-height"
+            },
+            {
+              "description": "Indent added per level.",
+              "name": "--und-tree-list-indent"
+            },
+            {
+              "description": "Corner radius of a row.",
+              "name": "--und-tree-list-radius"
+            },
+            {
+              "description": "Row background on hover.",
+              "name": "--und-tree-list-hover-bg"
+            },
+            {
+              "description": "Background of a selected row.",
+              "name": "--und-tree-list-selected-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The row (indent, background, focus ring).",
+              "name": "row"
+            },
+            {
+              "description": "The expand and collapse chevron.",
+              "name": "toggle"
+            },
+            {
+              "description": "Wraps the label.",
+              "name": "label"
+            },
+            {
+              "description": "Wraps the child items.",
+              "name": "group"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label.",
+              "name": ""
+            },
+            {
+              "description": "An icon before the label.",
+              "name": "icon"
+            },
+            {
+              "description": "Nested `und-tree-item` elements (assigned automatically).",
+              "name": "children"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-tree-item'"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifies the item in `und-select` events. Defaults to its label text.",
+              "attribute": "value",
+              "default": "''",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the branch is open.",
+              "attribute": "expanded",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item is selected (see `selection` on the tree).",
+              "attribute": "selected",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the item: it is skipped by the arrow keys and cannot be selected.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lazy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The item has children that are not in the DOM yet. Opening it fires\n`und-load-children`.",
+              "attribute": "lazy",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Children are loading: shows a spinner and sets `aria-busy`. Set by the\nelement when it asks for children; clear it when they arrive or fail.",
+              "attribute": "loading",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#loadRequested",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#announceLoad",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#tree",
+              "privacy": "private",
+              "type": {
+                "text": "UndTreeList | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "tree",
+              "type": {
+                "text": "UndTreeList | null"
+              },
+              "description": "The tree this item belongs to.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "childItems",
+              "type": {
+                "text": "UndTreeItem[]"
+              },
+              "description": "Direct child items.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "expandable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True when the item can be opened: it has child items or loads them lazily.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "labelText",
+              "type": {
+                "text": "string"
+              },
+              "description": "The label text (the default slot, without nested items).",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "itemValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "The value reported in events: `value`, or the label text.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setExpanded",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "expanded",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Opens or closes the branch as the user's action (fires events)."
+            },
+            {
+              "kind": "method",
+              "name": "announceActivate",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Fires `und-activate` (Enter pressed). Called by the tree."
+            },
+            {
+              "kind": "field",
+              "name": "#onRowClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onToggleClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onChildrenChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onLabelChange",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<TreeExpandDetail>"
+              },
+              "description": "The user opened or closed the branch.",
+              "name": "und-expand-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "A lazy branch was opened and needs its children. Add the child items, or set `loading` to `false` (and `lazy` to `false` when there are none).",
+              "name": "und-load-children"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              },
+              "description": "The user pressed Enter on the item.",
+              "name": "und-activate"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifies the item in `und-select` events. Defaults to its label text.",
+              "fieldName": "value",
+              "attribute": "value",
+              "default": "''"
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the branch is open.",
+              "fieldName": "expanded",
+              "attribute": "expanded",
+              "default": "false"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item is selected (see `selection` on the tree).",
+              "fieldName": "selected",
+              "attribute": "selected",
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the item: it is skipped by the arrow keys and cannot be selected.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "lazy",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The item has children that are not in the DOM yet. Opening it fires\n`und-load-children`.",
+              "fieldName": "lazy",
+              "attribute": "lazy",
+              "default": "false"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Children are loading: shows a spinner and sets `aria-busy`. Set by the\nelement when it asks for children; clear it when they arrive or fail.",
+              "fieldName": "loading",
+              "attribute": "loading",
+              "default": "false"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The branch is open.",
+              "name": "expanded"
+            },
+            {
+              "description": "The item is selected.",
+              "name": "selected"
+            },
+            {
+              "description": "Children are being loaded.",
+              "name": "loading"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-tree-item",
+          "customElement": true,
+          "summary": "A node in a tree list."
+        },
+        {
+          "kind": "class",
+          "description": "A tree view following the WAI-ARIA APG tree pattern, for hierarchies such\nas file browsers, settings groups and category pickers. Up and Down Arrow\nmove between visible items, Right Arrow opens a branch or moves to its first\nchild, Left Arrow closes it or moves to its parent (both mirrored in\nright-to-left text), Home and End jump to the ends, `*` opens every branch\nat the current level, and typing jumps to an item by label. One item is in\nthe tab order.\n\nWith `selection=\"single\"` (default) Enter, Space or a click selects an item;\nwith `multiple`, Space or a click toggles it and Enter fires `und-activate`.\nBranches can be lazy: opening one fires `und-load-children`.\n\nUse `und-tree-list` for hierarchical data with selection. For a site's\nnavigation use `und-side-nav`, which is a list of links, not a tree widget.",
+          "name": "UndTreeList",
+          "slots": [
+            {
+              "description": "`und-tree-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-tree-list'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the tree (localise it).",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "selection",
+              "privacy": "public",
+              "type": {
+                "text": "'none' | 'single' | 'multiple'"
+              },
+              "description": "`single` keeps one selected item, `multiple` allows many, `none` turns\nselection off (items are only expanded and activated).",
+              "attribute": "selection",
+              "default": "'single'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#dir",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "type": {
+                "text": "UndTreeItem | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#syncQueued",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#typeahead",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new TypeaheadController(this, { listen: false, getItems: () => this.#navigable(), getActiveIndex: () => this.#navigable().findIndex((item) => item === this.#active), onMatch: (_index, item) => this.focusItem(item as UndTreeItem), getLabel: (item) => (item as UndTreeItem).labelText, getLocale: () => this.#dir.lang || undefined, })"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "The values of the selected items. Setting it selects the items with those values."
+            },
+            {
+              "kind": "method",
+              "name": "requestSync",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Re-applies levels, sizes, selection state and the tab stop after the next update."
+            },
+            {
+              "kind": "method",
+              "name": "#items",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UndTreeItem[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#isVisible",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UndTreeItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#navigable",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UndTreeItem[]"
+                }
+              },
+              "description": "Items the arrow keys can reach: visible and enabled, in order."
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#applyTabStop",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "items",
+                  "default": "this.#items()",
+                  "type": {
+                    "text": "UndTreeItem[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "focusItem",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UndTreeItem"
+                  }
+                }
+              ],
+              "description": "Moves focus (and the tab stop) to `item`."
+            },
+            {
+              "kind": "method",
+              "name": "pointerActivate",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UndTreeItem"
+                  }
+                }
+              ],
+              "description": "Pointer selection of a row (called by the item)."
+            },
+            {
+              "kind": "method",
+              "name": "#choose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UndTreeItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusIn",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<TreeSelectDetail>"
+              },
+              "description": "The user selected or deselected an item.",
+              "name": "und-select"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the tree (localise it).",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "selection",
+              "type": {
+                "text": "'none' | 'single' | 'multiple'"
+              },
+              "description": "`single` keeps one selected item, `multiple` allows many, `none` turns\nselection off (items are only expanded and activated).",
+              "fieldName": "selection",
+              "attribute": "selection",
+              "default": "'single'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-tree-list",
+          "customElement": true,
+          "summary": "A hierarchical list with expandable branches and selection."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndTreeItem",
+          "declaration": {
+            "name": "UndTreeItem",
+            "module": "src/components/tree-list/tree-list.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndTreeList",
+          "declaration": {
+            "name": "UndTreeList",
+            "module": "src/components/tree-list/tree-list.ts"
           }
         }
       ]

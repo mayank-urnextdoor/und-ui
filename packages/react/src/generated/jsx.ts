@@ -4,7 +4,7 @@
 // Types for the raw `<und-*>` tags in TSX. The wrappers are still preferred:
 // they map `onUndOpenChange` to `und-open-change` and support controlled props.
 import type { HTMLAttributes } from 'react';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMobileNav as UndMobileNavElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 import type { UndEvent } from './shared.js';
 import type { UndAccordionProps } from './und-accordion.js';
 import type { UndAlertProps } from './und-alert.js';
@@ -27,17 +27,25 @@ import type { UndMenuProps } from './und-menu.js';
 import type { UndMenuGroupProps } from './und-menu-group.js';
 import type { UndMenuItemProps } from './und-menu-item.js';
 import type { UndMenuSeparatorProps } from './und-menu-separator.js';
+import type { UndMobileNavProps } from './und-mobile-nav.js';
+import type { UndOutlineProps } from './und-outline.js';
+import type { UndOverflowListProps } from './und-overflow-list.js';
 import type { UndPaginationProps } from './und-pagination.js';
 import type { UndPopoverProps } from './und-popover.js';
 import type { UndProgressProps } from './und-progress.js';
 import type { UndRadioProps } from './und-radio.js';
 import type { UndRadioGroupProps } from './und-radio-group.js';
 import type { UndSelectProps } from './und-select.js';
+import type { UndSideNavProps } from './und-side-nav.js';
+import type { UndSideNavHeadingProps } from './und-side-nav-heading.js';
+import type { UndSideNavItemProps } from './und-side-nav-item.js';
+import type { UndSideNavSectionProps } from './und-side-nav-section.js';
 import type { UndSkeletonProps } from './und-skeleton.js';
 import type { UndSliderProps } from './und-slider.js';
 import type { UndSpinnerProps } from './und-spinner.js';
 import type { UndSwitchProps } from './und-switch.js';
 import type { UndTabProps } from './und-tab.js';
+import type { UndTabMenuProps } from './und-tab-menu.js';
 import type { UndTabPanelProps } from './und-tab-panel.js';
 import type { UndTableProps } from './und-table.js';
 import type { UndTabsProps } from './und-tabs.js';
@@ -46,6 +54,11 @@ import type { UndTextareaProps } from './und-textarea.js';
 import type { UndToastProps } from './und-toast.js';
 import type { UndToasterProps } from './und-toaster.js';
 import type { UndTooltipProps } from './und-tooltip.js';
+import type { UndTopNavProps } from './und-top-nav.js';
+import type { UndTopNavItemProps } from './und-top-nav-item.js';
+import type { UndTopNavMenuProps } from './und-top-nav-menu.js';
+import type { UndTreeItemProps } from './und-tree-item.js';
+import type { UndTreeListProps } from './und-tree-list.js';
 import type { UndVisuallyHiddenProps } from './und-visually-hidden.js';
 
 /** Props of every raw `<und-*>` tag, merged into `React.JSX.IntrinsicElements`. */
@@ -106,6 +119,18 @@ export interface UndIntrinsicElements {
   'und-menu-group': UndMenuGroupProps;
   'und-menu-item': UndMenuItemProps;
   'und-menu-separator': UndMenuSeparatorProps;
+  'und-mobile-nav': Omit<UndMobileNavProps, 'onUndOpenChange'> & {
+    /** The panel opened or closed. The toggle and navigation fire it from this element (cancelable); Escape and the close button fire it from the inner drawer. */
+    'onund-open-change'?: (event: UndEvent<CustomEvent<unknown>, UndMobileNavElement>) => void;
+  };
+  'und-outline': Omit<UndOutlineProps, 'onUndCurrentChange'> & {
+    /** The current section changed while reading or after choosing an entry. */
+    'onund-current-change'?: (event: UndEvent<CustomEvent<unknown>, UndOutlineElement>) => void;
+  };
+  'und-overflow-list': Omit<UndOverflowListProps, 'onUndOverflowChange'> & {
+    /** The number of collapsed items changed. */
+    'onund-overflow-change'?: (event: UndEvent<CustomEvent<unknown>, UndOverflowListElement>) => void;
+  };
   'und-pagination': Omit<UndPaginationProps, 'onUndPageChange'> & {
     /** Before the page changes. Cancelable: call `preventDefault()` to handle navigation yourself. */
     'onund-page-change'?: (event: UndEvent<CustomEvent<unknown>, UndPaginationElement>) => void;
@@ -127,6 +152,16 @@ export interface UndIntrinsicElements {
     /** The custom listbox opened or closed. */
     'onund-open-change'?: (event: UndEvent<CustomEvent<unknown>, UndSelectElement>) => void;
   };
+  'und-side-nav': Omit<UndSideNavProps, 'onUndCollapseChange'> & {
+    /** The user collapsed or expanded the nav. */
+    'onund-collapse-change'?: (event: UndEvent<CustomEvent<unknown>, UndSideNavElement>) => void;
+  };
+  'und-side-nav-heading': UndSideNavHeadingProps;
+  'und-side-nav-item': UndSideNavItemProps;
+  'und-side-nav-section': Omit<UndSideNavSectionProps, 'onUndToggle'> & {
+    /** The user opened or closed the section. */
+    'onund-toggle'?: (event: UndEvent<CustomEvent<unknown>, UndSideNavSectionElement>) => void;
+  };
   'und-skeleton': UndSkeletonProps;
   'und-slider': Omit<UndSliderProps, 'onInput' | 'onChange'> &
     Pick<HTMLAttributes<UndSliderElement>, 'onInput' | 'onChange'>;
@@ -134,6 +169,7 @@ export interface UndIntrinsicElements {
   'und-switch': Omit<UndSwitchProps, 'onInput' | 'onChange'> &
     Pick<HTMLAttributes<UndSwitchElement>, 'onInput' | 'onChange'>;
   'und-tab': UndTabProps;
+  'und-tab-menu': UndTabMenuProps;
   'und-tab-panel': UndTabPanelProps;
   'und-table': Omit<UndTableProps, 'onUndSort'> & {
     /** A sortable header was activated. Cancel it to sort the data yourself; `aria-sort` and the announcement still update. */
@@ -155,6 +191,24 @@ export interface UndIntrinsicElements {
   'und-tooltip': Omit<UndTooltipProps, 'onUndOpenChange'> & {
     /** The tooltip was shown or hidden. */
     'onund-open-change'?: (event: UndEvent<CustomEvent<{ open: boolean; reason: string }>, UndTooltipElement>) => void;
+  };
+  'und-top-nav': UndTopNavProps;
+  'und-top-nav-item': UndTopNavItemProps;
+  'und-top-nav-menu': Omit<UndTopNavMenuProps, 'onUndOpenChange'> & {
+    /** The panel opened or closed (user action). */
+    'onund-open-change'?: (event: UndEvent<CustomEvent<{ open: boolean }>, UndTopNavMenuElement>) => void;
+  };
+  'und-tree-item': Omit<UndTreeItemProps, 'onUndExpandChange' | 'onUndLoadChildren' | 'onUndActivate'> & {
+    /** The user opened or closed the branch. */
+    'onund-expand-change'?: (event: UndEvent<CustomEvent<unknown>, UndTreeItemElement>) => void;
+    /** A lazy branch was opened and needs its children. Add the child items, or set `loading` to `false` (and `lazy` to `false` when there are none). */
+    'onund-load-children'?: (event: UndEvent<CustomEvent<{ value: string }>, UndTreeItemElement>) => void;
+    /** The user pressed Enter on the item. */
+    'onund-activate'?: (event: UndEvent<CustomEvent<{ value: string }>, UndTreeItemElement>) => void;
+  };
+  'und-tree-list': Omit<UndTreeListProps, 'onUndSelect'> & {
+    /** The user selected or deselected an item. */
+    'onund-select'?: (event: UndEvent<CustomEvent<unknown>, UndTreeListElement>) => void;
   };
   'und-visually-hidden': UndVisuallyHiddenProps;
 }

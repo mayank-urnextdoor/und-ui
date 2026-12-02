@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased JSX resolves to
 // the augmenting namespace, so tsc drops the import from the emitted .d.ts.
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMobileNav as UndMobileNavElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module '@solidjs/web/jsx-runtime' {
   namespace JSX {
@@ -505,6 +505,63 @@ declare module '@solidjs/web/jsx-runtime' {
       };
       'und-menu-separator': SolidJSX.HTMLAttributes<UndMenuSeparatorElement> & {
       };
+      'und-mobile-nav': SolidJSX.HTMLAttributes<UndMobileNavElement> & {
+        /** Whether the panel is open. */
+        open?: boolean;
+        'prop:open'?: UndMobileNavElement['open'];
+        /** The panel title. */
+        label?: UndMobileNavElement['label'];
+        'prop:label'?: UndMobileNavElement['label'];
+        /** Accessible name of the toggle button (localise it). */
+        'toggle-label'?: UndMobileNavElement['toggleLabel'];
+        'prop:toggleLabel'?: UndMobileNavElement['toggleLabel'];
+        /** Accessible name of the panel's close button. */
+        'close-label'?: UndMobileNavElement['closeLabel'];
+        'prop:closeLabel'?: UndMobileNavElement['closeLabel'];
+        /** The edge the panel slides from; follows the text direction. */
+        placement?: UndMobileNavElement['placement'];
+        'prop:placement'?: UndMobileNavElement['placement'];
+        'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-outline': SolidJSX.HTMLAttributes<UndOutlineElement> & {
+        /** Accessible name of the navigation landmark (localise it). */
+        label?: UndOutlineElement['label'];
+        'prop:label'?: UndOutlineElement['label'];
+        /** Visible title above the list. Empty hides it (the landmark keeps `label`). */
+        heading?: UndOutlineElement['heading'];
+        'prop:heading'?: UndOutlineElement['heading'];
+        /** CSS selector of the container whose headings are listed, resolved in the tree that holds this element. Ignored when `items` or `targetElement` is set. */
+        target?: UndOutlineElement['target'];
+        'prop:target'?: UndOutlineElement['target'];
+        /** Shallowest heading level to list (default 2, so `h1` page titles are skipped). */
+        'min-level'?: UndOutlineElement['minLevel'];
+        'prop:minLevel'?: UndOutlineElement['minLevel'];
+        /** Deepest heading level to list. */
+        'max-level'?: UndOutlineElement['maxLevel'];
+        'prop:maxLevel'?: UndOutlineElement['maxLevel'];
+        /** `id` of the current section. Updated while reading; set it to override. */
+        current?: UndOutlineElement['current'];
+        'prop:current'?: UndOutlineElement['current'];
+        /** Entries to show instead of scanning headings. Property only. */
+        items?: UndOutlineElement['items'];
+        'prop:items'?: UndOutlineElement['items'];
+        /** The container to scan, as an element. Property only; wins over `target`. */
+        targetElement?: UndOutlineElement['targetElement'];
+        'prop:targetElement'?: UndOutlineElement['targetElement'];
+        'onUnd-current-change'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-overflow-list': SolidJSX.HTMLAttributes<UndOverflowListElement> & {
+        /** The word after the count on the button ("+3 more"). Localise it; the number is formatted for the page language. */
+        'more-label'?: UndOverflowListElement['moreLabel'];
+        'prop:moreLabel'?: UndOverflowListElement['moreLabel'];
+        /** Whether the panel of collapsed items is open. */
+        open?: boolean;
+        'prop:open'?: UndOverflowListElement['open'];
+        /** Number of collapsed items. */
+        count?: UndOverflowListElement['count'];
+        'prop:count'?: UndOverflowListElement['count'];
+        'onUnd-overflow-change'?: (event: CustomEvent<unknown>) => void;
+      };
       'und-pagination': SolidJSX.HTMLAttributes<UndPaginationElement> & {
         /** The current page (1-based). */
         page?: UndPaginationElement['page'];
@@ -667,6 +724,61 @@ declare module '@solidjs/web/jsx-runtime' {
         'onChange'?: (event: Event) => void;
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
       };
+      'und-side-nav': SolidJSX.HTMLAttributes<UndSideNavElement> & {
+        /** Accessible name of the navigation landmark (localise it). */
+        label?: UndSideNavElement['label'];
+        'prop:label'?: UndSideNavElement['label'];
+        /** Collapsed to an icon rail. */
+        collapsed?: boolean;
+        'prop:collapsed'?: UndSideNavElement['collapsed'];
+        /** Shows the button that collapses and expands the nav. */
+        collapsible?: boolean;
+        'prop:collapsible'?: UndSideNavElement['collapsible'];
+        /** Name of the collapse button while the nav is expanded. */
+        'collapse-label'?: UndSideNavElement['collapseLabel'];
+        'prop:collapseLabel'?: UndSideNavElement['collapseLabel'];
+        /** Name of the collapse button while the nav is collapsed. */
+        'expand-label'?: UndSideNavElement['expandLabel'];
+        'prop:expandLabel'?: UndSideNavElement['expandLabel'];
+        'onUnd-collapse-change'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-side-nav-heading': SolidJSX.HTMLAttributes<UndSideNavHeadingElement> & {
+        /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
+        rail?: boolean;
+        'prop:rail'?: UndSideNavHeadingElement['rail'];
+      };
+      'und-side-nav-item': SolidJSX.HTMLAttributes<UndSideNavItemElement> & {
+        /** Link target. Without it the item renders as a button. */
+        href?: UndSideNavItemElement['href'];
+        'prop:href'?: UndSideNavItemElement['href'];
+        /** Marks the item as the current page (`aria-current="page"`). */
+        current?: boolean;
+        'prop:current'?: UndSideNavItemElement['current'];
+        /** Disables the item. */
+        disabled?: boolean;
+        'prop:disabled'?: UndSideNavItemElement['disabled'];
+        /** Accessible name when it differs from the text content (icon-only items). */
+        label?: UndSideNavItemElement['label'];
+        'prop:label'?: UndSideNavItemElement['label'];
+        /** Where to open the link (`_blank` adds `rel="noopener noreferrer"`). */
+        target?: UndSideNavItemElement['target'];
+        'prop:target'?: UndSideNavItemElement['target'];
+        /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
+        rail?: boolean;
+        'prop:rail'?: UndSideNavItemElement['rail'];
+      };
+      'und-side-nav-section': SolidJSX.HTMLAttributes<UndSideNavSectionElement> & {
+        /** The text of the section button. */
+        label?: UndSideNavSectionElement['label'];
+        'prop:label'?: UndSideNavSectionElement['label'];
+        /** Whether the nested items are shown. */
+        expanded?: boolean;
+        'prop:expanded'?: UndSideNavSectionElement['expanded'];
+        /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
+        rail?: boolean;
+        'prop:rail'?: UndSideNavSectionElement['rail'];
+        'onUnd-toggle'?: (event: CustomEvent<unknown>) => void;
+      };
       'und-skeleton': SolidJSX.HTMLAttributes<UndSkeletonElement> & {
         /** Placeholder shape. */
         shape?: UndSkeletonElement['shape'];
@@ -788,6 +900,14 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Whether the tab is selected. Managed by `und-tabs`; set `value` on the parent instead. */
         selected?: boolean;
         'prop:selected'?: UndTabElement['selected'];
+      };
+      'und-tab-menu': SolidJSX.HTMLAttributes<UndTabMenuElement> & {
+        /** Accessible name of the navigation landmark (localise it). */
+        label?: UndTabMenuElement['label'];
+        'prop:label'?: UndTabMenuElement['label'];
+        /** Layout of the links. */
+        orientation?: UndTabMenuElement['orientation'];
+        'prop:orientation'?: UndTabMenuElement['orientation'];
       };
       'und-tab-panel': SolidJSX.HTMLAttributes<UndTabPanelElement> & {
         /** Matches the `value` of the tab that controls this panel. Defaults to the panel's position. */
@@ -1014,6 +1134,66 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:disabled'?: UndTooltipElement['disabled'];
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       };
+      'und-top-nav': SolidJSX.HTMLAttributes<UndTopNavElement> & {
+        /** Accessible name of the navigation landmark (localise it). */
+        label?: UndTopNavElement['label'];
+        'prop:label'?: UndTopNavElement['label'];
+      };
+      'und-top-nav-item': SolidJSX.HTMLAttributes<UndTopNavItemElement> & {
+        /** Link target. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`); anything else renders without `href`. */
+        href?: UndTopNavItemElement['href'];
+        'prop:href'?: UndTopNavItemElement['href'];
+        /** Marks this item as the current page. */
+        current?: boolean;
+        'prop:current'?: UndTopNavItemElement['current'];
+      };
+      'und-top-nav-menu': SolidJSX.HTMLAttributes<UndTopNavMenuElement> & {
+        /** Whether the panel is open. */
+        open?: boolean;
+        'prop:open'?: UndTopNavMenuElement['open'];
+        /** The button label. Use the `label` slot for rich content. */
+        label?: UndTopNavMenuElement['label'];
+        'prop:label'?: UndTopNavMenuElement['label'];
+        /** `dropdown` is a small panel under the button; `mega` spans the bar with columns and an optional featured card. */
+        variant?: UndTopNavMenuElement['variant'];
+        'prop:variant'?: UndTopNavMenuElement['variant'];
+        'onUnd-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
+      };
+      'und-tree-item': SolidJSX.HTMLAttributes<UndTreeItemElement> & {
+        /** Identifies the item in `und-select` events. Defaults to its label text. */
+        value?: UndTreeItemElement['value'];
+        'prop:value'?: UndTreeItemElement['value'];
+        /** Whether the branch is open. */
+        expanded?: boolean;
+        'prop:expanded'?: UndTreeItemElement['expanded'];
+        /** Whether the item is selected (see `selection` on the tree). */
+        selected?: boolean;
+        'prop:selected'?: UndTreeItemElement['selected'];
+        /** Disables the item: it is skipped by the arrow keys and cannot be selected. */
+        disabled?: boolean;
+        'prop:disabled'?: UndTreeItemElement['disabled'];
+        /** The item has children that are not in the DOM yet. Opening it fires `und-load-children`. */
+        lazy?: boolean;
+        'prop:lazy'?: UndTreeItemElement['lazy'];
+        /** Children are loading: shows a spinner and sets `aria-busy`. Set by the element when it asks for children; clear it when they arrive or fail. */
+        loading?: boolean;
+        'prop:loading'?: UndTreeItemElement['loading'];
+        'onUnd-expand-change'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-load-children'?: (event: CustomEvent<{ value: string }>) => void;
+        'onUnd-activate'?: (event: CustomEvent<{ value: string }>) => void;
+      };
+      'und-tree-list': SolidJSX.HTMLAttributes<UndTreeListElement> & {
+        /** Accessible name of the tree (localise it). */
+        label?: UndTreeListElement['label'];
+        'prop:label'?: UndTreeListElement['label'];
+        /** `single` keeps one selected item, `multiple` allows many, `none` turns selection off (items are only expanded and activated). */
+        selection?: UndTreeListElement['selection'];
+        'prop:selection'?: UndTreeListElement['selection'];
+        /** The values of the selected items. Setting it selects the items with those values. */
+        value?: UndTreeListElement['value'];
+        'prop:value'?: UndTreeListElement['value'];
+        'onUnd-select'?: (event: CustomEvent<unknown>) => void;
+      };
       'und-visually-hidden': SolidJSX.HTMLAttributes<UndVisuallyHiddenElement> & {
         /** Show the content while something inside it has focus (skip links). */
         focusable?: boolean;
@@ -1024,4 +1204,4 @@ declare module '@solidjs/web/jsx-runtime' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-mobile-nav', 'und-outline', 'und-overflow-list', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-tree-item', 'und-tree-list', 'und-visually-hidden'] as const;
