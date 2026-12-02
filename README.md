@@ -1,28 +1,30 @@
 # UND UI
 
-**One design system for every stack.** 41 accessible web components, a CSS-only layer for plain HTML, wrappers for five frameworks, and native packages for Flutter, SwiftUI, Jetpack Compose and React Native. All of it is built from one set of design tokens and component specs. Open source, MIT.
+**One design system for every stack.** 118 accessible web components, a CSS-only layer for plain HTML, wrappers for five frameworks, and native packages for Flutter, SwiftUI, Jetpack Compose and React Native. All of it is built from one set of design tokens and component specs. Open source, MIT.
 
-[![CI](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@und-ui/core?label=%40und-ui%2Fcore)](https://www.npmjs.com/package/@und-ui/core) [![Release](https://img.shields.io/github/v/release/mayank-urnextdoor/und-ui?filter=npm-v*&label=release)](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.1.0) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![CI](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@und-ui/core?label=%40und-ui%2Fcore)](https://www.npmjs.com/package/@und-ui/core) [![Release](https://img.shields.io/github/v/release/mayank-urnextdoor/und-ui?filter=npm-v*&label=release)](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 ![Six UND UI theme cards (Ujala, Kesar, Neem, Mitti, Raat, Sutra) above a panel of components: text field, switch, checkbox, slider, tabs, badges, progress bar and buttons.](docs/assets/hero.svg)
 
 UND UI is for teams that ship one product on several stacks: a React or Vue app, a PHP, Django or Rails site, an email, and a mobile app, all of which should look and behave alike. It is also built for Indian languages. Devanagari and the other Indic scripts get their own fonts and line heights.
 
-> **Status: v0.1.0, the first public release** ([release notes](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.1.0)). It is an early 0.x release. APIs, class names and token names may still change between minor versions. Test it before you rely on it in production.
+> **Status: v0.2.0** ([release notes](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0)). It adds 77 elements to the 41 of v0.1.0 and a way to load only the components a page uses. It is still an early 0.x release. APIs, class names and token names may still change between minor versions. Test it before you rely on it in production.
 
 ## By the numbers
 
-| What                   | Count                                                                                                    |
-| ---------------------- | -------------------------------------------------------------------------------------------------------- |
-| Web components         | 41 `und-*` custom elements (the public API is `packages/core/custom-elements.json`)                      |
-| npm packages           | 12, under [`@und-ui`](https://www.npmjs.com/org/und-ui)                                                  |
-| Native platforms       | 4: Flutter, SwiftUI, Jetpack Compose and React Native (previews)                                         |
-| Themes                 | 6, with light and dark modes (Raat is dark only) and a "more contrast" variant                           |
-| Colour contexts tested | 22 theme, mode and contrast combinations; every documented colour pair is checked against WCAG 2.2 AA    |
-| Tokens per context     | 754 resolved tokens, validated in all 352 resolver contexts                                              |
-| Token output formats   | 10: CSS, SCSS, JS/TS, JSON, Tailwind v4, Swift, Kotlin, Dart, React Native and Android XML               |
-| Browser engines tested | 3: Chromium, Firefox and WebKit, plus server rendering                                                   |
-| Size (min + gzip)      | 10.44 kB shared runtime (budget 10.65 kB); 54.98 kB for every element at once (`all.js`, the CDN bundle) |
+| What                        | Count                                                                                                 |
+| --------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Web components              | 118 `und-*` custom elements (the public API is `packages/core/custom-elements.json`)                  |
+| npm packages                | 12, under [`@und-ui`](https://www.npmjs.com/org/und-ui)                                               |
+| Native platforms            | 4: Flutter, SwiftUI, Jetpack Compose and React Native (previews)                                      |
+| Themes                      | 6, with light and dark modes (Raat is dark only) and a "more contrast" variant                        |
+| Colour contexts tested      | 22 theme, mode and contrast combinations; every documented colour pair is checked against WCAG 2.2 AA |
+| Tokens per context          | 754 resolved tokens, validated in all 352 resolver contexts                                           |
+| Token output formats        | 10: CSS, SCSS, JS/TS, JSON, Tailwind v4, Swift, Kotlin, Dart, React Native and Android XML            |
+| Browser engines tested      | 3: Chromium, Firefox and WebKit, plus server rendering                                                |
+| Shared runtime (min + gzip) | 10.45 kB (budget 10.65 kB), loaded once however many elements a page uses                             |
+| CDN autoloader (min + gzip) | Under 2 kB (CI budget 1.85 kB); it then loads only the elements on the page                           |
+| Every element at once       | Within a 138 kB CI budget for `all.js`, the CDN bundle with all 118 elements                          |
 
 ## Install in 30 seconds
 
@@ -35,7 +37,7 @@ yarn add @und-ui/core @und-ui/css @und-ui/tokens
 bun add @und-ui/core @und-ui/css @und-ui/tokens
 ```
 
-**CDN, no build step** (one HTML file). The autoloader loads only the elements on the page:
+**CDN, no build step** (one HTML file). The autoloader (under 2 kB) finds the `<und-*>` tags on the page, including ones added later, and loads only those elements:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/tokens@0.2.0/dist/css/base.css" />
@@ -96,9 +98,10 @@ dependencies:
 ```
 
 **Load only what you use.** Every stack can load just the components a page uses: element
-entries and per-component wrapper imports for bundlers, the autoloader for CDN and server-rendered
-pages, one CSS file per component and one tokens file per theme. CI fails if one component starts
-pulling in the others. See [docs/performance.md](docs/performance.md).
+entries (`@und-ui/core/button.js`) and per-component wrapper subpaths (`@und-ui/react/button`)
+for bundlers, the autoloader for CDN and server-rendered pages, one CSS file per component
+(`@und-ui/css/button.css`) and one tokens file per theme. CI fails if importing one component
+starts to pull in others. See [docs/performance.md](docs/performance.md).
 
 More options (release tarballs with `SHA256SUMS`, version catalogs, `tag_pattern` for Flutter): [docs/install.md](docs/install.md) for JavaScript and [docs/install-native.md](docs/install-native.md) for native.
 
@@ -117,7 +120,7 @@ Most UI libraries pick one platform and one framework. UND UI starts from a shar
 
 ## How it compares
 
-UND UI is new (v0.1.0). The libraries below are mature and widely used, so read this table as "what UND UI is designed to do differently", not "which one is better today". Y = yes, P = partial, N = no. UND UI cells describe the repository today.
+UND UI is new (v0.2.0). The libraries below are mature and widely used, so read this table as "what UND UI is designed to do differently", not "which one is better today". Y = yes, P = partial, N = no. UND UI cells describe the repository today.
 
 | Capability                                                            | UND UI           | shadcn/ui | Radix / Base UI | React Aria | MUI       | Web Awesome | Ionic     | Fluent UI WC | Spectrum WC | Flutter   | Tamagui     |
 | --------------------------------------------------------------------- | ---------------- | --------- | --------------- | ---------- | --------- | ----------- | --------- | ------------ | ----------- | --------- | ----------- |
@@ -134,20 +137,21 @@ UND UI is new (v0.1.0). The libraries below are mature and widely used, so read 
 | Bundled translations for built-in strings                             | N                | N         | N               | Y          | Y         | Y           | P         | P            | P           | Y         | N           |
 | Server rendering tested                                               | Y                | Y         | Y               | Y          | Y         | P           | P         | P            | P           | n/a       | Y           |
 | Docs site with live examples                                          | **N**            | Y         | Y               | Y          | Y         | Y           | Y         | Y            | Y           | Y         | Y           |
-| Production maturity                                                   | **New (v0.1.0)** | High      | High            | High       | Very high | High        | Very high | High         | High        | Very high | Medium-high |
+| Production maturity                                                   | **New (v0.2.0)** | High      | High            | High       | Very high | High        | Very high | High         | High        | Very high | Medium-high |
 
 1. All five are generated from one manifest. React, Vue and Angular have runtime tests; Svelte and Solid are type-checked.
-2. Covers most components. Menu, drawer and toast need JavaScript.
+2. Covers most components. Overlays and menus, the chat kit, the tokenizer and the typeahead need JavaScript.
 3. Previews: 8 Flutter widgets and 5 components each for SwiftUI, Jetpack Compose and React Native. SwiftUI and Compose are built and tested in CI only.
 4. Automated checks only (axe, keyboard, accessibility tree, contrast). No manual screen reader pass or independent audit yet.
 
-**Where others are ahead today:** maturity and adoption, component breadth (date pickers, data grids, trees and virtualised lists, which UND UI does not have), screen reader testing (React Aria leads here), translated strings and locale formatting, depth on native platforms (Flutter's own widgets, Tamagui on React Native), and docs sites. Chakra UI, Mantine, Ant Design and Headless UI were also reviewed. They are React-first (Headless UI also supports Vue) and have no native packages or CSS-only layer.
+**Where others are ahead today:** maturity and adoption, depth in complex components (UND UI now has a calendar, date and time inputs, a tree list and table selection, sorting and tree rows, but no virtualised table or list, no charts and no rich text editor, and MUI X and Ant Design go much further with data grids and pickers), screen reader testing (React Aria leads here), translated strings and locale formatting, depth on native platforms (Flutter's own widgets, Tamagui on React Native), and docs sites. Chakra UI, Mantine, Ant Design and Headless UI were also reviewed. They are React-first (Headless UI also supports Vue) and have no native packages or CSS-only layer.
 
 Competitor cells are our reading of each project's documentation in December 2026, not a benchmark. If a cell is wrong, please open an issue.
 
 ## What you get today
 
-- **41 web components** (`und-*` custom elements) built with Lit 3. They work in any framework or with none, and render on the server through Lit SSR.
+- **118 web components** (`und-*` custom elements) built with Lit 3. They work in any framework or with none, and render on the server through Lit SSR. They cover layout, content, form inputs, overlays and menus, date and time, navigation, data tables and an AI chat kit ([list](#components)).
+- **Loading only what a page uses.** One import per element, per-component wrapper subpaths, a CDN autoloader under 2 kB, one CSS file per component and one tokens file per theme. CI checks that importing one component does not pull in the others ([docs/performance.md](docs/performance.md)).
 - **Form controls that behave like native ones.** The real `<input>`, `<label>`, hint and error live in the light DOM, so autofill, password managers, form reset, constraint validation and IME input work as usual ([ADR 0002](docs/adr/0002-light-dom-first-forms.md)).
 - **A CSS-only layer** (`@und-ui/css`) with `.und-*` classes for pages without JavaScript, plus styles that keep the layout and text of the web components readable before they load. Fields with a nested native `<input>` stay usable; most other elements are text only until they upgrade ([per-component table](docs/no-js.md)).
 - **Generated framework wrappers** for React 19, Vue 3, Angular 21+, Svelte 5 and Solid 2, built from the Custom Elements Manifest. Nobody edits them by hand. The React, Vue and Angular wrappers are runtime-tested; Svelte and Solid are type-checked.
@@ -158,23 +162,23 @@ Competitor cells are our reading of each project's documentation in December 202
 
 ## Platform support
 
-| Stack                           | Package                             | Status                                                                                                 |
-| ------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Web components (any framework)  | `@und-ui/core`                      | Experimental. 41 elements, tested in Chromium, Firefox and WebKit, plus SSR                            |
-| React 19                        | `@und-ui/react`                     | Experimental. Generated components, with runtime and type tests                                        |
-| Vue 3                           | `@und-ui/vue`                       | Experimental. Generated, with `v-model`. Runtime and strict template type tests                        |
-| Angular 21+                     | `@und-ui/angular`                   | Experimental. Standalone directives, `ControlValueAccessor` forms and `undControlError`. Runtime tests |
-| Svelte 5                        | `@und-ui/svelte`                    | Experimental. Element type declarations only (use the elements directly)                               |
-| Solid 2                         | `@und-ui/solid`                     | Experimental. JSX type declarations only (use the elements directly)                                   |
-| Plain HTML, PHP, Django, Rails  | `@und-ui/css`                       | Experimental. CSS twins for most components; menu, drawer and toast need JavaScript                    |
-| Tailwind CSS v4                 | `@und-ui/tailwind`                  | Experimental. CSS-first preset: token `@theme`, variants and `und-*` utilities                         |
-| Email                           | `@und-ui/email`                     | Experimental. Button and card only                                                                     |
-| Design tokens (every platform)  | `@und-ui/tokens`                    | Experimental. Six themes and all the outputs listed above                                              |
-| Fonts                           | `@und-ui/fonts`                     | Experimental. 24 WOFF2 files, one subset per script                                                    |
-| Flutter                         | `und_ui` (`native/flutter`)         | Preview. 8 widgets: Text, Button, IconButton, Badge, Card, Switch, Checkbox, TextField                 |
-| SwiftUI (iOS, macOS, visionOS)  | `UndUI` (`native/swift`)            | Preview. 5 components: Text, Button, Badge, Card, Switch. Built and tested in CI only                  |
-| Jetpack Compose (Android)       | `und-ui-compose` (`native/compose`) | Preview. 5 components: Text, Button, Badge, Card, Switch. Built and tested in CI only                  |
-| React Native (New Architecture) | `@und-ui/react-native`              | Preview. 5 components: Text, Button, Badge, Card, Switch                                               |
+| Stack                           | Package                             | Status                                                                                                       |
+| ------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Web components (any framework)  | `@und-ui/core`                      | Experimental. 118 elements, tested in Chromium, Firefox and WebKit, plus SSR. CDN autoloader                 |
+| React 19                        | `@und-ui/react`                     | Experimental. Generated components and per-component subpaths, with runtime and type tests                   |
+| Vue 3                           | `@und-ui/vue`                       | Experimental. Generated, with `v-model`. Runtime and strict template type tests                              |
+| Angular 21+                     | `@und-ui/angular`                   | Experimental. Standalone directives, `ControlValueAccessor` forms and `undControlError`. Runtime tests       |
+| Svelte 5                        | `@und-ui/svelte`                    | Experimental. Element type declarations only (use the elements directly)                                     |
+| Solid 2                         | `@und-ui/solid`                     | Experimental. JSX type declarations only (use the elements directly)                                         |
+| Plain HTML, PHP, Django, Rails  | `@und-ui/css`                       | Experimental. CSS twins for most components, one file each; overlays, menus and the chat kit need JavaScript |
+| Tailwind CSS v4                 | `@und-ui/tailwind`                  | Experimental. CSS-first preset: token `@theme`, variants and `und-*` utilities                               |
+| Email                           | `@und-ui/email`                     | Experimental. Button and card only                                                                           |
+| Design tokens (every platform)  | `@und-ui/tokens`                    | Experimental. Six themes and all the outputs listed above                                                    |
+| Fonts                           | `@und-ui/fonts`                     | Experimental. 24 WOFF2 files, one subset per script                                                          |
+| Flutter                         | `und_ui` (`native/flutter`)         | Preview. 8 widgets: Text, Button, IconButton, Badge, Card, Switch, Checkbox, TextField                       |
+| SwiftUI (iOS, macOS, visionOS)  | `UndUI` (`native/swift`)            | Preview. 5 components: Text, Button, Badge, Card, Switch. Built and tested in CI only                        |
+| Jetpack Compose (Android)       | `und-ui-compose` (`native/compose`) | Preview. 5 components: Text, Button, Badge, Card, Switch. Built and tested in CI only                        |
+| React Native (New Architecture) | `@und-ui/react-native`              | Preview. 5 components: Text, Button, Badge, Card, Switch                                                     |
 
 "Experimental" means the code is tested but the API may still change. "Preview" means a small first set of components.
 
@@ -239,31 +243,29 @@ export function Save() {
 
 ## Components
 
-Each component has a YAML spec in [`specs/components`](specs/components) that defines its props, keyboard behaviour, ARIA contract and the mapping to every platform. The links below go to those specs.
+Each component has a YAML spec in [`specs/components`](specs/components) that defines its props, keyboard behaviour, ARIA contract and the mapping to every platform. The links below go to those specs. Child elements, such as `und-tab` inside `und-tabs`, are listed with their parent.
 
-**Basics**: [button](specs/components/button.yaml), [icon button](specs/components/icon-button.yaml), [link](specs/components/link.yaml), [divider](specs/components/divider.yaml), [badge](specs/components/badge.yaml), [spinner](specs/components/spinner.yaml), [progress](specs/components/progress.yaml), [skeleton](specs/components/skeleton.yaml), [avatar](specs/components/avatar.yaml), [avatar group](specs/components/avatar-group.yaml), [card](specs/components/card.yaml), [visually hidden](specs/components/visually-hidden.yaml)
+**Layout**: [stack](specs/components/stack.yaml), [grid](specs/components/grid.yaml) (with [grid item](specs/components/grid-item.yaml)), [center](specs/components/center.yaml), [aspect ratio](specs/components/aspect-ratio.yaml), [section](specs/components/section.yaml), [scroll area](specs/components/scroll-area.yaml), [app shell](specs/components/app-shell.yaml), [form layout](specs/components/form-layout.yaml), [resize handle](specs/components/resize-handle.yaml).
 
-**Forms**: [form field](specs/components/form-field.yaml) (with error summary helpers; see [form validation](docs/patterns/form-validation.md)), [text field](specs/components/text-field.yaml), [textarea](specs/components/textarea.yaml), [checkbox](specs/components/checkbox.yaml), [radio group](specs/components/radio-group.yaml), [radio](specs/components/radio.yaml), [switch](specs/components/switch.yaml), [slider](specs/components/slider.yaml), [select](specs/components/select.yaml), [combobox](specs/components/combobox.yaml), [multi-select](specs/components/multi-select.yaml), [tokenizer](specs/components/tokenizer.yaml) (with `und-token`, see [token](specs/components/token.yaml)), [typeahead](specs/components/typeahead.yaml)
+**Basics**: [button](specs/components/button.yaml), [icon button](specs/components/icon-button.yaml), [link](specs/components/link.yaml), [divider](specs/components/divider.yaml), [badge](specs/components/badge.yaml), [spinner](specs/components/spinner.yaml), [progress](specs/components/progress.yaml), [skeleton](specs/components/skeleton.yaml), [avatar](specs/components/avatar.yaml), [avatar group](specs/components/avatar-group.yaml), [card](specs/components/card.yaml), [visually hidden](specs/components/visually-hidden.yaml).
 
-**Overlays**: [dialog](specs/components/dialog.yaml), [drawer](specs/components/drawer.yaml), [popover](specs/components/popover.yaml), [tooltip](specs/components/tooltip.yaml), [menu](specs/components/menu.yaml) (with `und-menu-group` and `und-menu-separator`), [menu item](specs/components/menu-item.yaml), [toast](specs/components/toast.yaml), [toaster](specs/components/toaster.yaml)
+**Content and feedback**: [heading](specs/components/heading.yaml), [text](specs/components/text.yaml), [kbd](specs/components/kbd.yaml), [code](specs/components/code.yaml), [code block](specs/components/code-block.yaml), [blockquote](specs/components/blockquote.yaml), [list](specs/components/list.yaml) (with [list item](specs/components/list-item.yaml)), [metadata list](specs/components/metadata-list.yaml) (with [metadata item](specs/components/metadata-item.yaml)), [empty state](specs/components/empty-state.yaml), [status dot](specs/components/status-dot.yaml), [timestamp](specs/components/timestamp.yaml), [thumbnail](specs/components/thumbnail.yaml), [icon](specs/components/icon.yaml), [alert](specs/components/alert.yaml), [banner](specs/components/banner.yaml), [info tip](specs/components/info-tip.yaml).
 
-**Navigation and data**: [alert](specs/components/alert.yaml), [accordion](specs/components/accordion.yaml), [tabs](specs/components/tabs.yaml) (with `und-tab` and `und-tab-panel`), [breadcrumb](specs/components/breadcrumb.yaml) (with `und-breadcrumb-item`), [pagination](specs/components/pagination.yaml), [table](specs/components/table.yaml) (selection, sorting, column resize, sticky header and first column, expandable and tree rows)
+**Forms**: [form field](specs/components/form-field.yaml) (with error summary helpers; see [form validation](docs/patterns/form-validation.md)), [text field](specs/components/text-field.yaml), [textarea](specs/components/textarea.yaml), [checkbox](specs/components/checkbox.yaml), [checkbox list](specs/components/checkbox-list.yaml), [radio group](specs/components/radio-group.yaml) (with [radio](specs/components/radio.yaml)), [radio list](specs/components/radio-list.yaml), [switch](specs/components/switch.yaml), [slider](specs/components/slider.yaml), [select](specs/components/select.yaml), [combobox](specs/components/combobox.yaml), [number input](specs/components/number-input.yaml), [file input](specs/components/file-input.yaml), [input group](specs/components/input-group.yaml).
 
-**Buttons, toolbars and steps**: [button group](specs/components/button-group.yaml), [toggle button group](specs/components/toggle-button-group.yaml), [toolbar](specs/components/toolbar.yaml), [stepper](specs/components/stepper.yaml) (with `und-step`)
+**Buttons, choices and steps**: [button group](specs/components/button-group.yaml), [toggle button group](specs/components/toggle-button-group.yaml), [segmented control](specs/components/segmented-control.yaml) (with `und-segmented-control-item`), [toolbar](specs/components/toolbar.yaml), [clickable card](specs/components/clickable-card.yaml), [selectable card](specs/components/selectable-card.yaml), [stepper](specs/components/stepper.yaml) (with `und-step`).
 
-**Inputs and choice lists**: [number input](specs/components/number-input.yaml), [file input](specs/components/file-input.yaml), [input group](specs/components/input-group.yaml), [segmented control](specs/components/segmented-control.yaml) (with `und-segmented-control-item`), [checkbox list](specs/components/checkbox-list.yaml), [radio list](specs/components/radio-list.yaml)
+**Overlays and menus**: [dialog](specs/components/dialog.yaml), [drawer](specs/components/drawer.yaml), [popover](specs/components/popover.yaml), [tooltip](specs/components/tooltip.yaml), [menu](specs/components/menu.yaml) (with [menu item](specs/components/menu-item.yaml), `und-menu-group`, `und-menu-separator` and submenus), [context menu](specs/components/context-menu.yaml), [more menu](specs/components/more-menu.yaml), [hover card](specs/components/hover-card.yaml), [command palette](specs/components/command-palette.yaml), [bottom sheet](specs/components/bottom-sheet.yaml), [lightbox](specs/components/lightbox.yaml), [toast](specs/components/toast.yaml), [toaster](specs/components/toaster.yaml), plus the `undConfirm()` and `undAlert()` helpers (`@und-ui/core/alert-dialog.js`), which wrap an alert dialog in a promise.
 
-**Interactive cards**: [clickable card](specs/components/clickable-card.yaml), [selectable card](specs/components/selectable-card.yaml)
-**Layout**: [stack](specs/components/stack.yaml), [grid](specs/components/grid.yaml) (with [grid item](specs/components/grid-item.yaml)), [center](specs/components/center.yaml), [aspect ratio](specs/components/aspect-ratio.yaml), [section](specs/components/section.yaml), [scroll area](specs/components/scroll-area.yaml), [app shell](specs/components/app-shell.yaml), [form layout](specs/components/form-layout.yaml), [resize handle](specs/components/resize-handle.yaml)
+**Date and time**: [calendar](specs/components/calendar.yaml), [date input](specs/components/date-input.yaml), [date range input](specs/components/date-range-input.yaml), [time input](specs/components/time-input.yaml), [date-time input](specs/components/date-time-input.yaml).
 
-**Content and typography**: [heading](specs/components/heading.yaml), [text](specs/components/text.yaml), [kbd](specs/components/kbd.yaml), [code](specs/components/code.yaml), [blockquote](specs/components/blockquote.yaml), [code block](specs/components/code-block.yaml), [list](specs/components/list.yaml) (with [list item](specs/components/list-item.yaml)), [metadata list](specs/components/metadata-list.yaml) (with [metadata item](specs/components/metadata-item.yaml)), [empty state](specs/components/empty-state.yaml), [status dot](specs/components/status-dot.yaml), [timestamp](specs/components/timestamp.yaml), [thumbnail](specs/components/thumbnail.yaml), [icon](specs/components/icon.yaml), [banner](specs/components/banner.yaml), [info tip](specs/components/info-tip.yaml)
-**Menus and overlays (wave 2)**: [more menu](specs/components/more-menu.yaml), [context menu](specs/components/context-menu.yaml), [hover card](specs/components/hover-card.yaml), [command palette](specs/components/command-palette.yaml), [bottom sheet](specs/components/bottom-sheet.yaml), [lightbox](specs/components/lightbox.yaml), plus the `undConfirm()` and `undAlert()` helpers (`@und-ui/core/alert-dialog.js`, an alert-variant `und-dialog` behind a promise)
+**Navigation**: [side nav](specs/components/side-nav.yaml) (with section, heading and item), [top nav](specs/components/top-nav.yaml) (with item and menu, including a mega menu), [mobile nav](specs/components/mobile-nav.yaml), [tabs](specs/components/tabs.yaml) (with `und-tab` and `und-tab-panel`), [tab menu](specs/components/tab-menu.yaml), [breadcrumb](specs/components/breadcrumb.yaml) (with `und-breadcrumb-item`), [pagination](specs/components/pagination.yaml), [outline](specs/components/outline.yaml), [overflow list](specs/components/overflow-list.yaml), [tree list](specs/components/tree-list.yaml) (with `und-tree-item`), [accordion](specs/components/accordion.yaml), [collapsible](specs/components/collapsible.yaml).
 
-**Navigation and data**: [alert](specs/components/alert.yaml), [accordion](specs/components/accordion.yaml), [tabs](specs/components/tabs.yaml) (with `und-tab` and `und-tab-panel`), [breadcrumb](specs/components/breadcrumb.yaml) (with `und-breadcrumb-item`), [pagination](specs/components/pagination.yaml), [table](specs/components/table.yaml)
+**Data**: [table](specs/components/table.yaml) (row selection, sorting, column resize, sticky header and first column, expandable and tree rows), [tokenizer](specs/components/tokenizer.yaml) (with [token](specs/components/token.yaml)), [multi-select](specs/components/multi-select.yaml), [typeahead](specs/components/typeahead.yaml).
 
-**Chat and content**: [chat layout](specs/components/chat-layout.yaml), [chat message](specs/components/chat-message.yaml), [chat composer](specs/components/chat-composer.yaml), [citation](specs/components/citation.yaml), [markdown](specs/components/markdown.yaml) (safe subset, no HTML sinks), [collapsible](specs/components/collapsible.yaml), [carousel](specs/components/carousel.yaml), [timer](specs/components/timer.yaml). A rich text editor and voice dictation are planned.
-**Navigation (wave 2)**: [side-nav](specs/components/side-nav.yaml) (with section, heading and item), [top-nav](specs/components/top-nav.yaml) (with item and menu), [mobile-nav](specs/components/mobile-nav.yaml), [outline](specs/components/outline.yaml), [overflow-list](specs/components/overflow-list.yaml), [tree-list](specs/components/tree-list.yaml) (with `und-tree-item`), [tab-menu](specs/components/tab-menu.yaml)
-**Date and time**: [calendar](specs/components/calendar.yaml), [date input](specs/components/date-input.yaml), [date range input](specs/components/date-range-input.yaml), [time input](specs/components/time-input.yaml), [date-time input](specs/components/date-time-input.yaml)
+**AI chat**: [chat layout](specs/components/chat-layout.yaml), [chat message](specs/components/chat-message.yaml), [chat composer](specs/components/chat-composer.yaml), [markdown](specs/components/markdown.yaml) (a safe subset, built with DOM APIs, never HTML strings), [citation](specs/components/citation.yaml), [carousel](specs/components/carousel.yaml), [timer](specs/components/timer.yaml).
+
+Not built yet: a rich text editor, voice dictation, charts and table virtualization.
 
 ## Theming
 
@@ -297,12 +299,14 @@ There has been no manual screen reader pass and no independent review yet. [docs
 
 ## Project status
 
-**v0.1.0** shipped on 2 December 2026:
+**v0.2.0** shipped on 2 December 2026:
 
-- All 12 `@und-ui/*` packages are on npm. The same tarballs, with a `SHA256SUMS` file, are on the [GitHub Release](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.1.0).
-- jsDelivr serves them, so the CDN snippet above works with no build step.
-- SwiftUI installs with Swift Package Manager (tag `0.1.0`), Android from JitPack (tag `android-v0.1.0`), and Flutter as a git dependency (tag `flutter-v0.1.0`).
-- Before the release, an accessibility and developer-experience review was done and its findings fixed, security was hardened (strict CSP and Trusted Types suite, URL scheme allowlist), and a size pass lowered the runtime and CDN bundle budgets.
+- 77 new elements, from 41 to 118: layout, content, form inputs, overlays and menus, date and time, navigation, data entry and table features, and an AI chat kit. See [Components](#components).
+- Load only what you use: a CDN autoloader, per-component wrapper subpaths, one CSS file per component, one tokens file per theme, and CI checks that keep a one-component import to one component ([docs/performance.md](docs/performance.md)).
+- The same test bar as v0.1.0 for the new elements: axe and keyboard tests in Chromium, Firefox and WebKit, server rendering, and the strict CSP and Trusted Types suite.
+- The web packages are on npm and jsDelivr, with tarballs and a `SHA256SUMS` file on the [GitHub Release](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0). The native packages are unchanged and stay at 0.1.0 (Swift Package Manager tag `0.1.0`, JitPack tag `android-v0.1.0`, Flutter git tag `flutter-v0.1.0`).
+
+v0.1.0, the first public release, shipped earlier the same day with 41 elements ([release notes](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.1.0)).
 
 Next:
 
@@ -310,6 +314,8 @@ Next:
 - Flutter on pub.dev
 - Visual regression tests
 - A manual screen reader pass (NVDA, JAWS, VoiceOver, TalkBack)
+- A rich text editor
+- Virtualization for large tables
 - More native components
 
 Changes are tracked with [Changesets](.changeset/README.md). The web packages (tokens, core, css, tailwind and the five wrappers) share one version number.
