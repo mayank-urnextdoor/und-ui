@@ -36,3 +36,7 @@ export * from './tabs.js';
 export * from './breadcrumb.js';
 export * from './pagination.js';
 export * from './table.js';
+export * from './token.js';
+export * from './tokenizer.js';
+export * from './multi-select.js';
+export * from './typeahead.js';

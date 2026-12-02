@@ -9948,6 +9948,846 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/multi-select/multi-select.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A multiple-choice select: an ARIA 1.2 select-only combobox whose popup is a\nlistbox with `aria-multiselectable`. Picking an option toggles it and keeps\nthe list open. The trigger shows the chosen labels, or \"N selected\" when\nmore than `summary-max` are chosen; with `tokens` the choices also show as\nremovable tokens below the trigger. The form receives one entry per chosen\nvalue under `name`.\n\nIt is a separate element from `und-select` (which stays a single-choice\nenhancement of a native `<select>`) and shares its listbox internals,\ntrigger styles and typeahead. Options come from `<option>` / `<optgroup>`\nchildren (an option with `selected` starts chosen) or the `options`\nproperty.",
+          "name": "UndMultiSelect",
+          "cssProperties": [
+            {
+              "description": "Minimum block size (md).",
+              "name": "--und-input-height"
+            },
+            {
+              "description": "Inline padding (md).",
+              "name": "--und-input-padding-inline"
+            },
+            {
+              "description": "Font size (md).",
+              "name": "--und-input-font-size"
+            },
+            {
+              "description": "Minimum inline size.",
+              "name": "--und-input-min-inline-size"
+            },
+            {
+              "description": "Border color.",
+              "name": "--und-input-border-color"
+            },
+            {
+              "description": "Background color.",
+              "name": "--und-input-bg"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-input-radius"
+            },
+            {
+              "description": "Maximum block size of the popup.",
+              "name": "--und-listbox-max-height"
+            },
+            {
+              "description": "Corner radius of the popup.",
+              "name": "--und-listbox-radius"
+            },
+            {
+              "description": "Focus ring color.",
+              "name": "--und-focus-ring-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The combobox trigger.",
+              "name": "trigger"
+            },
+            {
+              "description": "The summary text in the trigger.",
+              "name": "value"
+            },
+            {
+              "description": "The list of tokens (with `tokens`).",
+              "name": "tokens"
+            },
+            {
+              "description": "Each `und-token`.",
+              "name": "token"
+            },
+            {
+              "description": "The listbox popup.",
+              "name": "listbox"
+            },
+            {
+              "description": "Each option.",
+              "name": "option"
+            },
+            {
+              "description": "An option group.",
+              "name": "group"
+            },
+            {
+              "description": "The label of an option group.",
+              "name": "group-label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`<option>` and `<optgroup>` elements.",
+              "name": ""
+            },
+            {
+              "description": "The visible label (created from the `label` property).",
+              "name": "label"
+            },
+            {
+              "description": "The description (created from the `description` property).",
+              "name": "description"
+            },
+            {
+              "description": "The error message (created from the `error` property).",
+              "name": "error"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-multi-select'"
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "referenceTarget",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'trigger'"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "The chosen values. Until it is set, options marked `selected` are the\nchosen ones."
+            },
+            {
+              "kind": "field",
+              "name": "#value",
+              "privacy": "private",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "method",
+              "name": "#setValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "privacy": "public",
+              "type": {
+                "text": "ListboxOption[] | undefined"
+              },
+              "description": "Options as data. When set, light-DOM options are ignored."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label text, shown above the trigger and used as its accessible name.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the trigger's description.",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the control invalid and shows the message with a\nvisually hidden \"Error:\" prefix.",
+              "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown in the trigger while nothing is chosen.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name; each chosen value is submitted as its own entry.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the control.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires at least one choice.",
+              "attribute": "required",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the listbox is open.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tokens",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the choices as removable tokens below the trigger; the trigger then\nonly shows the count.",
+              "attribute": "tokens",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "summaryMax",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Most labels listed in the trigger before it switches to \"N selected\".",
+              "attribute": "summary-max",
+              "default": "2"
+            },
+            {
+              "kind": "field",
+              "name": "selectedMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Trigger text for a count; `{count}` is replaced.",
+              "attribute": "selected-message",
+              "default": "'{count} selected'"
+            },
+            {
+              "kind": "field",
+              "name": "removeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of each token's remove button; `{label}` is replaced.",
+              "attribute": "remove-label",
+              "default": "'Remove {label}'"
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "#lightOptions",
+              "privacy": "private",
+              "type": {
+                "text": "ListboxOption[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#lightSelected",
+              "privacy": "private",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#valueSet",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#labelText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#describedText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#nativeError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#parts",
+              "privacy": "private",
+              "type": {
+                "text": "HostFieldParts | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#refObserver",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DismissableLayerController(this, { onDismiss: () => { this.open = false; }, })"
+            },
+            {
+              "kind": "field",
+              "name": "#positioner",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new PositionerController(this, { getAnchor: () => this.renderRoot.querySelector<HTMLElement>('#trigger'), getFloating: () => this.renderRoot.querySelector<HTMLElement>('#listbox'), placement: 'bottom-start', offset: 4, getDirection: () => this.#locale.dir, })"
+            },
+            {
+              "kind": "field",
+              "name": "#typeahead",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new TypeaheadController(this, { listen: false, getItems: () => [...this.renderRoot.querySelectorAll<HTMLElement>('[role=\"option\"]')], getActiveIndex: () => this.active, getLabel: (item) => { const option = this.#all[Number(item.dataset['index'])]; return option && !option.disabled ? option.label : ''; }, getLocale: () => this.#locale.lang || undefined, onMatch: (index) => { if (!this.open) this.open = true; this.active = index; }, })"
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "protected",
+              "description": "Index of the highlighted option while open, or -1."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The owning form, if any.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Checks validity without reporting it."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Checks validity and shows the browser's message when invalid."
+            },
+            {
+              "kind": "field",
+              "name": "#isDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#all",
+              "privacy": "private",
+              "type": {
+                "text": "ListboxOption[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#trigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#readLight",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#shownError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#invalid",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#chosen",
+              "privacy": "private",
+              "type": {
+                "text": "ListboxOption[]"
+              },
+              "description": "Chosen values that still exist among the options, in option order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#syncParts",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Toggles the option at `index` as the user, firing `input` and `change`."
+            },
+            {
+              "kind": "method",
+              "name": "#toggleAll",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Chooses every enabled option, or clears them when all are already chosen."
+            },
+            {
+              "kind": "method",
+              "name": "#changed",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onTriggerClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onListboxMouseDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onListboxPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onListboxClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onTokenRemove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#summary",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The user changed the selection."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The user changed the selection."
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MultiSelectOpenChangeDetail>"
+              },
+              "description": "The listbox opened or closed.",
+              "name": "und-open-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label text, shown above the trigger and used as its accessible name.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the trigger's description.",
+              "fieldName": "description",
+              "attribute": "description"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the control invalid and shows the message with a\nvisually hidden \"Error:\" prefix.",
+              "fieldName": "error",
+              "attribute": "error"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown in the trigger while nothing is chosen.",
+              "fieldName": "placeholder",
+              "attribute": "placeholder"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name; each chosen value is submitted as its own entry.",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the control.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires at least one choice.",
+              "fieldName": "required",
+              "attribute": "required",
+              "default": "false"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the listbox is open.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            },
+            {
+              "name": "tokens",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the choices as removable tokens below the trigger; the trigger then\nonly shows the count.",
+              "fieldName": "tokens",
+              "attribute": "tokens",
+              "default": "false"
+            },
+            {
+              "name": "summary-max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Most labels listed in the trigger before it switches to \"N selected\".",
+              "fieldName": "summaryMax",
+              "attribute": "summary-max",
+              "default": "2"
+            },
+            {
+              "name": "selected-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Trigger text for a count; `{count}` is replaced.",
+              "fieldName": "selectedMessage",
+              "attribute": "selected-message",
+              "default": "'{count} selected'"
+            },
+            {
+              "name": "remove-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of each token's remove button; `{label}` is replaced.",
+              "fieldName": "removeLabel",
+              "attribute": "remove-label",
+              "default": "'Remove {label}'"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The listbox is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-multi-select",
+          "customElement": true,
+          "summary": "Chooses several options from a list."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MultiSelectOption",
+          "declaration": {
+            "name": "ListboxOption",
+            "module": "../listbox/listbox.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndMultiSelect",
+          "declaration": {
+            "name": "UndMultiSelect",
+            "module": "src/components/multi-select/multi-select.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/pagination/pagination.ts",
       "declarations": [
         {
@@ -14854,6 +15694,97 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/table/sort.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "compareValues",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "text": "unknown"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "text": "unknown"
+              }
+            },
+            {
+              "name": "collator",
+              "type": {
+                "text": "Intl.Collator"
+              }
+            }
+          ],
+          "description": "Compares two values: numbers numerically (numeric strings too), everything\nelse as text with `collator`. Empty values sort before others when\nascending."
+        },
+        {
+          "kind": "function",
+          "name": "sortData",
+          "return": {
+            "type": {
+              "text": "T[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "rows",
+              "type": {
+                "text": "readonly T[]"
+              }
+            },
+            {
+              "name": "key",
+              "type": {
+                "text": "keyof T | ((row: T) => unknown)"
+              }
+            },
+            {
+              "name": "direction",
+              "type": {
+                "text": "TableSortDirection"
+              }
+            },
+            {
+              "name": "locale",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns a sorted copy of `rows`. `key` is a property name or a function\nthat reads the sort value of a row. The sort is stable and text uses\n`Intl.Collator` for `locale` (the runtime default when omitted)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "compareValues",
+          "declaration": {
+            "name": "compareValues",
+            "module": "src/components/table/sort.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "sortData",
+          "declaration": {
+            "name": "sortData",
+            "module": "src/components/table/sort.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/table/table.ts",
       "declarations": [
         {
@@ -14866,7 +15797,7 @@
         },
         {
           "kind": "class",
-          "description": "A styled, semantic data table. The native `<table>` stays in the light DOM\n(so its semantics, `scope`, `headers` and caption work as written); the\nelement adds styles, a horizontally scrollable region that becomes\nkeyboard-focusable when the table overflows, an optional sticky header and\nsortable column headers. It is not a data grid: there is no arrow-key cell\nnavigation.\n\nSortable headers: put a `<button type=\"button\">` inside a\n`<th aria-sort=\"none\">`. Activating it sets `aria-sort` (ascending, then\ndescending), fires `und-sort` and, unless the event is cancelled, reorders\nthe body rows by each cell's `data-sort-value` or text (numbers numerically,\ntext with `Intl.Collator`). The change is announced in a polite live region.",
+          "description": "A styled, semantic data table. The native `<table>` stays in the light DOM\n(so its semantics, `scope`, `headers` and caption work as written); the\nelement adds styles, a horizontally scrollable region that becomes\nkeyboard-focusable when the table overflows, an optional sticky header and\nsortable column headers. It is not a data grid: there is no arrow-key cell\nnavigation.\n\nSortable headers: put a `<button type=\"button\">` inside a\n`<th aria-sort=\"none\">`. Activating it sets `aria-sort` (ascending, then\ndescending), fires `und-sort` and, unless the event is cancelled, reorders\nthe body rows by each cell's `data-sort-value` or text (numbers numerically,\ntext with `Intl.Collator`). The change is announced in a polite live region.\n\nRow selection: put `<input type=\"checkbox\" data-select-row value=\"id\">` in\neach row and `<input type=\"checkbox\" data-select-all>` in the header. The\nelement keeps the header checkbox checked or indeterminate, marks selected\nrows with `data-selected`, shows the `selection` slot (bulk actions) while\nrows are selected and announces \"N selected\" in a live region.\n\nExpandable and tree rows: a `<button data-expand aria-expanded=\"false\">` in\na row toggles the rows whose `data-parent` is that row's `id` (detail rows\nand child rows, to any depth). Child rows carry `data-level` (2, 3, ...);\nmark the cell to indent with `data-tree-cell`. This stays a plain table,\nnot a treegrid: `aria-level` is not allowed on rows of a table, so the level\nis conveyed by indentation and by each button's `aria-expanded` state.\n\nColumn resize (`resizable`): each header cell gets a focusable handle with\n`role=\"separator\"`; arrow keys, Home and End resize it, and so does\ndragging.",
           "name": "UndTable",
           "cssProperties": [
             {
@@ -14900,18 +15831,42 @@
             {
               "description": "Background of even body rows (striped).",
               "name": "--und-table-stripe-bg"
+            },
+            {
+              "description": "Background of selected rows.",
+              "name": "--und-table-selected-bg"
+            },
+            {
+              "description": "Background of the selection bar.",
+              "name": "--und-table-toolbar-bg"
+            },
+            {
+              "description": "Indent per tree level.",
+              "name": "--und-table-indent"
+            },
+            {
+              "description": "Color of the column resize handle.",
+              "name": "--und-table-resizer-color"
             }
           ],
           "cssParts": [
             {
               "description": "The scroll container (`role=\"region\"` when named).",
               "name": "scroll"
+            },
+            {
+              "description": "The bar that holds the selected count and the `selection` slot.",
+              "name": "selection"
             }
           ],
           "slots": [
             {
               "description": "A native `<table>` (with a `<caption>` or the `label` attribute).",
               "name": ""
+            },
+            {
+              "description": "Bulk actions, shown above the table while rows are selected.",
+              "name": "selection"
             }
           ],
           "members": [
@@ -14972,6 +15927,52 @@
             },
             {
               "kind": "field",
+              "name": "stickyFirstColumn",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the first column visible while the region scrolls horizontally.",
+              "attribute": "sticky-first-column",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "resizable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds a keyboard- and pointer-operable resize handle to each header cell\n(cells with `data-resize=\"false\"` or a column span are skipped).",
+              "attribute": "resizable",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selectionMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the selected-count status; `{count}` is replaced.",
+              "attribute": "selection-message",
+              "default": "'{count} selected'"
+            },
+            {
+              "kind": "field",
+              "name": "resizeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of a resize handle; `{column}` is replaced by the header text.",
+              "attribute": "resize-label",
+              "default": "'Resize {column} column'"
+            },
+            {
+              "kind": "field",
               "name": "sortMessage",
               "privacy": "public",
               "type": {
@@ -15021,6 +16022,48 @@
             },
             {
               "kind": "field",
+              "name": "#selected",
+              "privacy": "private",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#count",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#fixed",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#widths",
+              "privacy": "private",
+              "default": "new Map<HTMLTableCellElement, number>()",
+              "description": "Widths set by resizing, in CSS pixels."
+            },
+            {
+              "kind": "field",
+              "name": "#drag",
+              "privacy": "private",
+              "type": {
+                "text": "{ th: HTMLTableCellElement; start: number; width: number } | undefined"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#mutations",
               "privacy": "private",
               "type": {
@@ -15043,6 +16086,255 @@
               },
               "description": "The slotted native table.",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#syncFeatures",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Re-applies selection, expanded rows and resize handles to the table."
+            },
+            {
+              "kind": "field",
+              "name": "selectedValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "The selected row values, in document order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "clearSelection",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Unchecks every row and the select-all checkbox."
+            },
+            {
+              "kind": "method",
+              "name": "#syncSelection",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncRows",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Shows a row only while every ancestor row (by `data-parent`) is expanded."
+            },
+            {
+              "kind": "method",
+              "name": "#toggleRow",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "button",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#resizableCells",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLTableCellElement[]"
+                }
+              },
+              "description": "Header cells that can be resized: one-column cells of the last header row."
+            },
+            {
+              "kind": "method",
+              "name": "#syncHandles",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#headerText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "th",
+                  "type": {
+                    "text": "HTMLTableCellElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#limits",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "[number, number]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "th",
+                  "type": {
+                    "text": "HTMLTableCellElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#syncHandleValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "th",
+                  "type": {
+                    "text": "HTMLTableCellElement"
+                  }
+                },
+                {
+                  "name": "handle",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "width",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#fixLayout",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Freezes every column at its current width so one column can change alone."
+            },
+            {
+              "kind": "method",
+              "name": "#fitTable",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "The table is exactly as wide as its columns, so no column gets the slack."
+            },
+            {
+              "kind": "method",
+              "name": "resizeColumn",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "width",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "notify",
+                  "default": "false"
+                }
+              ],
+              "description": "Sets the width of a column (zero-based index among the resizable header\ncells), clamped to its `data-min-width` / `data-max-width`. Use it to\noffer a resize control that does not need dragging."
+            },
+            {
+              "kind": "method",
+              "name": "#resizerOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ th: HTMLTableCellElement; handle: HTMLElement } | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerEnd",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -15128,6 +16420,27 @@
               },
               "description": "A sortable header was activated. Cancel it to sort the data yourself; `aria-sort` and the announcement still update.",
               "name": "und-sort"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<TableSelectionDetail>"
+              },
+              "description": "The user changed the row selection.",
+              "name": "und-selection-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<TableColumnResizeDetail>"
+              },
+              "description": "The user resized a column.",
+              "name": "und-column-resize"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<TableExpandDetail>"
+              },
+              "description": "The user expanded or collapsed a row.",
+              "name": "und-expand-change"
             }
           ],
           "attributes": [
@@ -15171,6 +16484,46 @@
               "default": "false"
             },
             {
+              "name": "sticky-first-column",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keeps the first column visible while the region scrolls horizontally.",
+              "fieldName": "stickyFirstColumn",
+              "attribute": "sticky-first-column",
+              "default": "false"
+            },
+            {
+              "name": "resizable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds a keyboard- and pointer-operable resize handle to each header cell\n(cells with `data-resize=\"false\"` or a column span are skipped).",
+              "fieldName": "resizable",
+              "attribute": "resizable",
+              "default": "false"
+            },
+            {
+              "name": "selection-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the selected-count status; `{count}` is replaced.",
+              "fieldName": "selectionMessage",
+              "attribute": "selection-message",
+              "default": "'{count} selected'"
+            },
+            {
+              "name": "resize-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of a resize handle; `{column}` is replaced by the header text.",
+              "fieldName": "resizeLabel",
+              "attribute": "resize-label",
+              "default": "'Resize {column} column'"
+            },
+            {
               "name": "sort-message",
               "type": {
                 "text": "string"
@@ -15207,7 +16560,7 @@
           },
           "tagName": "und-table",
           "customElement": true,
-          "summary": "A styled native table with responsive overflow and sortable headers."
+          "summary": "A styled native table with responsive overflow, sorting, selection, resizing and expandable rows."
         },
         {
           "kind": "variable",
@@ -15218,6 +16571,22 @@
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "compareValues",
+          "declaration": {
+            "name": "compareValues",
+            "module": "./sort.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "sortData",
+          "declaration": {
+            "name": "sortData",
+            "module": "./sort.js"
+          }
+        },
         {
           "kind": "js",
           "name": "UndTable",
@@ -18357,6 +19726,1302 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/token/token.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A compact item, such as a tag or a chip: a label with an optional remove\nbutton. The remove button is a real button named \"Remove {label}\", so the\ntoken works with keyboard, pointer and assistive technology. Removal is up\nto the owner: the token fires `und-remove` and stays in the DOM unless the\nlistener (or `und-tokenizer`) removes it.",
+          "name": "UndToken",
+          "cssProperties": [
+            {
+              "description": "Background color.",
+              "name": "--und-token-bg"
+            },
+            {
+              "description": "Text color.",
+              "name": "--und-token-fg"
+            },
+            {
+              "description": "Border color.",
+              "name": "--und-token-border"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-token-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The token box.",
+              "name": "base"
+            },
+            {
+              "description": "The text.",
+              "name": "label"
+            },
+            {
+              "description": "The remove button.",
+              "name": "remove"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The token text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-token'"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Identifies the token in `und-remove`; defaults to its text.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "removable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the remove button.",
+              "attribute": "removable",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the remove button.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "removeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the remove button; `{label}` is replaced by the token text.",
+              "attribute": "remove-label",
+              "default": "'Remove {label}'"
+            },
+            {
+              "kind": "field",
+              "name": "#text",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The token text.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onRemove",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<TokenRemoveDetail>"
+              },
+              "description": "The remove button was activated.",
+              "name": "und-remove"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Identifies the token in `und-remove`; defaults to its text.",
+              "fieldName": "value",
+              "attribute": "value"
+            },
+            {
+              "name": "removable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the remove button.",
+              "fieldName": "removable",
+              "attribute": "removable",
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the remove button.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "remove-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the remove button; `{label}` is replaced by the token text.",
+              "fieldName": "removeLabel",
+              "attribute": "remove-label",
+              "default": "'Remove {label}'"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-token",
+          "customElement": true,
+          "summary": "A tag or chip with an optional remove button."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndToken",
+          "declaration": {
+            "name": "UndToken",
+            "module": "src/components/token/token.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tokenizer/tokenizer.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A tag input: type text and press Enter or a separator (comma by default)\nto turn it into a token; Backspace in the empty input removes the last\ntoken; each token has a \"Remove {label}\" button. Suggestions come from\n`<option>` children or the `options` property and show in the same ARIA\n1.2 listbox as `und-combobox`. The value is a list: the form receives one\nentry per token under `name`.\n\nAdditions and removals are announced in a polite live region. IME\ncomposition never adds tokens mid-composition; pasted text is split at the\nseparators and at line breaks.",
+          "name": "UndTokenizer",
+          "cssProperties": [
+            {
+              "description": "Minimum block size (md).",
+              "name": "--und-input-height"
+            },
+            {
+              "description": "Inline padding (md).",
+              "name": "--und-input-padding-inline"
+            },
+            {
+              "description": "Font size (md).",
+              "name": "--und-input-font-size"
+            },
+            {
+              "description": "Minimum inline size.",
+              "name": "--und-input-min-inline-size"
+            },
+            {
+              "description": "Border color.",
+              "name": "--und-input-border-color"
+            },
+            {
+              "description": "Background color.",
+              "name": "--und-input-bg"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-input-radius"
+            },
+            {
+              "description": "Maximum block size of the popup.",
+              "name": "--und-listbox-max-height"
+            },
+            {
+              "description": "Focus ring color.",
+              "name": "--und-focus-ring-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The field box around tokens and input.",
+              "name": "base"
+            },
+            {
+              "description": "The list of tokens.",
+              "name": "tokens"
+            },
+            {
+              "description": "Each `und-token`.",
+              "name": "token"
+            },
+            {
+              "description": "The text input.",
+              "name": "input"
+            },
+            {
+              "description": "The suggestions popup.",
+              "name": "popup"
+            },
+            {
+              "description": "The suggestions listbox.",
+              "name": "listbox"
+            },
+            {
+              "description": "Each suggestion.",
+              "name": "option"
+            },
+            {
+              "description": "A suggestion group.",
+              "name": "group"
+            },
+            {
+              "description": "The label of a suggestion group.",
+              "name": "group-label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`<option>` and `<optgroup>` suggestions, or a `<datalist>` with them.",
+              "name": ""
+            },
+            {
+              "description": "The visible label (created from the `label` property).",
+              "name": "label"
+            },
+            {
+              "description": "The description (created from the `description` property).",
+              "name": "description"
+            },
+            {
+              "description": "The error message (created from the `error` property).",
+              "name": "error"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-tokenizer'"
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "referenceTarget",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'input'"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "The token values. Set it to replace the tokens; the form gets one entry per value.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "privacy": "public",
+              "type": {
+                "text": "ListboxOption[] | undefined"
+              },
+              "description": "Suggestions as data. When set, light-DOM options are ignored."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label text, shown above the field and used as its accessible name.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the input's description.",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the input invalid and shows the message with a\nvisually hidden \"Error:\" prefix.",
+              "attribute": "error"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder text of the input (hidden once there are tokens).",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name; each token is submitted as its own entry.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the control.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires at least one token.",
+              "attribute": "required",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the suggestions are open.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum number of tokens (0 means no limit).",
+              "attribute": "max",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "allowCustom",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Accept free text as a token. When off, only listed options can be added.",
+              "attribute": "allow-custom",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "allowDuplicates",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allow the same value twice.",
+              "attribute": "allow-duplicates",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "addOnBlur",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turn pending text into a token when focus leaves the control.",
+              "attribute": "add-on-blur",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "separators",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Characters that end a token while typing or pasting (Enter always does).",
+              "attribute": "separators",
+              "default": "','"
+            },
+            {
+              "kind": "field",
+              "name": "removeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of each remove button; `{label}` is replaced by the token text.",
+              "attribute": "remove-label",
+              "default": "'Remove {label}'"
+            },
+            {
+              "kind": "field",
+              "name": "addedMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Announcement after adding; `{label}` is replaced.",
+              "attribute": "added-message",
+              "default": "'Added {label}'"
+            },
+            {
+              "kind": "field",
+              "name": "removedMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Announcement after removing; `{label}` is replaced.",
+              "attribute": "removed-message",
+              "default": "'Removed {label}'"
+            },
+            {
+              "kind": "field",
+              "name": "maxMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Announcement when the limit is reached; `{max}` is replaced.",
+              "attribute": "max-message",
+              "default": "'Maximum of {max} reached'"
+            },
+            {
+              "kind": "field",
+              "name": "inputValue",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text currently in the input.",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "#lightOptions",
+              "privacy": "private",
+              "type": {
+                "text": "ListboxOption[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#composing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#labelText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#describedText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#nativeError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#initial",
+              "privacy": "private",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#parts",
+              "privacy": "private",
+              "type": {
+                "text": "HostFieldParts | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#refObserver",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DismissableLayerController(this, { onDismiss: () => { this.open = false; }, })"
+            },
+            {
+              "kind": "field",
+              "name": "#positioner",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new PositionerController(this, { getAnchor: () => this.renderRoot.querySelector('.field'), getFloating: () => this.renderRoot.querySelector<HTMLElement>('#popup'), placement: 'bottom-start', offset: 4, getDirection: () => this.#locale.dir, })"
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "protected",
+              "description": "Position of the highlighted suggestion, or -1."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The owning form, if any.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Checks validity without reporting it."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Checks validity and shows the browser's message when invalid."
+            },
+            {
+              "kind": "field",
+              "name": "#isDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#all",
+              "privacy": "private",
+              "type": {
+                "text": "ListboxOption[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#input",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLInputElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#readLight",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#shownError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#invalid",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#labelFor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#visible",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ListboxOption[]"
+                }
+              },
+              "description": "Suggestions: options not yet used, filtered by the typed text."
+            },
+            {
+              "kind": "method",
+              "name": "#syncParts",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#split",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Splits `text` at the separators and line breaks, dropping empty parts."
+            },
+            {
+              "kind": "method",
+              "name": "#resolve",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Resolves typed text to an option value, or the text itself when custom values are allowed."
+            },
+            {
+              "kind": "method",
+              "name": "#add",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "values",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ],
+              "description": "Adds tokens as the user, firing `input` and `change`."
+            },
+            {
+              "kind": "method",
+              "name": "#removeAt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#changed",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "action",
+                  "type": {
+                    "text": "'add' | 'remove'"
+                  }
+                },
+                {
+                  "name": "values",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#commitText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Turns the pending text into tokens. Returns whether anything was added."
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#afterInput",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Handles separators typed without a keydown (on-screen keyboards) and opens the list."
+            },
+            {
+              "kind": "field",
+              "name": "#onCompositionStart",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onCompositionEnd",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPaste",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#step",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "visible",
+                  "type": {
+                    "text": "ListboxOption[]"
+                  }
+                },
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#pick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "option",
+                  "type": {
+                    "text": "ListboxOption | undefined"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFieldClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onTokenRemove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPopupMouseDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPopupPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPopupClick",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Tokens were added or removed by the user."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Tokens were added or removed by the user."
+            },
+            {
+              "type": {
+                "text": "CustomEvent<TokenizerChangeDetail>"
+              },
+              "description": "Tokens were added or removed; the detail says which. (`change` fires as well.)",
+              "name": "und-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              },
+              "description": "The suggestions opened or closed.",
+              "name": "und-open-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label text, shown above the field and used as its accessible name.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the input's description.",
+              "fieldName": "description",
+              "attribute": "description"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the input invalid and shows the message with a\nvisually hidden \"Error:\" prefix.",
+              "fieldName": "error",
+              "attribute": "error"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder text of the input (hidden once there are tokens).",
+              "fieldName": "placeholder",
+              "attribute": "placeholder"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name; each token is submitted as its own entry.",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the control.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires at least one token.",
+              "fieldName": "required",
+              "attribute": "required",
+              "default": "false"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the suggestions are open.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum number of tokens (0 means no limit).",
+              "fieldName": "max",
+              "attribute": "max",
+              "default": "0"
+            },
+            {
+              "name": "allow-custom",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Accept free text as a token. When off, only listed options can be added.",
+              "fieldName": "allowCustom",
+              "attribute": "allow-custom",
+              "default": "true"
+            },
+            {
+              "name": "allow-duplicates",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Allow the same value twice.",
+              "fieldName": "allowDuplicates",
+              "attribute": "allow-duplicates",
+              "default": "false"
+            },
+            {
+              "name": "add-on-blur",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turn pending text into a token when focus leaves the control.",
+              "fieldName": "addOnBlur",
+              "attribute": "add-on-blur",
+              "default": "true"
+            },
+            {
+              "name": "separators",
+              "type": {
+                "text": "string"
+              },
+              "description": "Characters that end a token while typing or pasting (Enter always does).",
+              "fieldName": "separators",
+              "attribute": "separators",
+              "default": "','"
+            },
+            {
+              "name": "remove-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of each remove button; `{label}` is replaced by the token text.",
+              "fieldName": "removeLabel",
+              "attribute": "remove-label",
+              "default": "'Remove {label}'"
+            },
+            {
+              "name": "added-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Announcement after adding; `{label}` is replaced.",
+              "fieldName": "addedMessage",
+              "attribute": "added-message",
+              "default": "'Added {label}'"
+            },
+            {
+              "name": "removed-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Announcement after removing; `{label}` is replaced.",
+              "fieldName": "removedMessage",
+              "attribute": "removed-message",
+              "default": "'Removed {label}'"
+            },
+            {
+              "name": "max-message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Announcement when the limit is reached; `{max}` is replaced.",
+              "fieldName": "maxMessage",
+              "attribute": "max-message",
+              "default": "'Maximum of {max} reached'"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The suggestions are open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-tokenizer",
+          "customElement": true,
+          "summary": "A tag input with removable tokens and optional suggestions."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "TokenizerOption",
+          "declaration": {
+            "name": "ListboxOption",
+            "module": "../listbox/listbox.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndTokenizer",
+          "declaration": {
+            "name": "UndTokenizer",
+            "module": "src/components/tokenizer/tokenizer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/tooltip/tooltip.ts",
       "declarations": [
         {
@@ -18738,6 +21403,1477 @@
           "declaration": {
             "name": "UndTooltip",
             "module": "src/components/tooltip/tooltip.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/typeahead/typeahead.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Search-as-you-type suggestions loaded from a server: a thin layer over\n`und-combobox` with its listbox, keyboard model and form behaviour, tuned\nfor asynchronous results.\n\nTyping fires a debounced `und-search` event (default 250 ms, only once the\ntext has `min-length` characters). The listener fetches results, sets\n`loading` while it waits and then assigns `options`. While `loading` the\nlistbox carries `aria-busy` and the popup shows the loading text (also\nannounced); when results arrive their count is announced, and \"No results\"\nshows when the list is empty. The options are never filtered on the client\n(`filter=\"none\"`).",
+          "name": "UndTypeahead",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-typeahead'",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "minLength",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Fewest characters that start a search and open the popup.",
+              "attribute": "min-length",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "#controller",
+              "privacy": "private",
+              "type": {
+                "text": "AbortController | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSearch",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "filter",
+              "privacy": "public",
+              "type": {
+                "text": "'contains' | 'starts-with' | 'none'"
+              },
+              "description": "How typed text filters the options. `none` shows every option, for\nfiltering on the server through `und-search`.",
+              "attribute": "filter",
+              "default": "'none'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "debounce",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay in ms before `und-search` fires after typing (0 fires at once).",
+              "attribute": "debounce",
+              "default": "250",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "referenceTarget",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'input'",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The committed value: the selected option's `value`, or the typed text\nwith `allow-custom-value`. The attribute sets the initial (and reset) value.",
+              "attribute": "value",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label text, shown above the input as on `und-text-field`. It is\nalso the accessible name; a `<label for>`, `aria-labelledby` or\n`aria-label` on the element works too.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the input's description.",
+              "attribute": "description",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the input invalid (`aria-invalid`, a custom\nvalidity error) and shows the message, prefixed with a visually hidden\n\"Error:\". A native \"required\" message also shows after a failed submit.",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder text of the input.",
+              "attribute": "placeholder",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the control.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a non-empty value.",
+              "attribute": "required",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the listbox is open.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "allowCustomValue",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Accept free text as the value instead of only listed options.",
+              "attribute": "allow-custom-value",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a loading state in the popup (sets `aria-busy` on the listbox).",
+              "attribute": "loading",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "noResultsText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown (and announced) when no option matches.",
+              "attribute": "no-results-text",
+              "default": "'No results'",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loadingText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown while `loading`.",
+              "attribute": "loading-text",
+              "default": "'Loading…'",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "privacy": "public",
+              "type": {
+                "text": "ListboxOption[] | undefined"
+              },
+              "description": "Options as data. When set, light-DOM options are ignored.",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inputValue",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text currently in the input.",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "protected",
+              "description": "Position of the highlighted option in the visible list, or -1.",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resultsMessage",
+              "type": {
+                "text": "(count: number) => string"
+              },
+              "description": "Builds the polite announcement for the number of visible options.\nOverride it to localise.",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#lightOptions",
+              "privacy": "private",
+              "type": {
+                "text": "ListboxOption[]"
+              },
+              "default": "[]",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#query",
+              "privacy": "private",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "description": "Text typed since the list was last reset; `null` shows every option.",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#composing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#labelText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#describedText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#nativeError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#parts",
+              "privacy": "private",
+              "type": {
+                "text": "HostFieldParts | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#refObserver",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#searchTimer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#announceTimer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DismissableLayerController(this, { onDismiss: () => { this.open = false; }, })",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#positioner",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new PositionerController(this, { getAnchor: () => this.renderRoot.querySelector('.field'), getFloating: () => this.renderRoot.querySelector<HTMLElement>('#popup'), placement: 'bottom-start', offset: 4, getDirection: () => this.#locale.dir, })",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The owning form, if any.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Checks validity without reporting it.",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Checks validity and shows the browser's message when invalid.",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#isDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#all",
+              "privacy": "private",
+              "type": {
+                "text": "ListboxOption[]"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#input",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLInputElement | null"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#readLight",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#shownError",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "description": "The error shown: the `error` property, or a native message after a failed submit.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#invalid",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#labelFor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#visible",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ListboxOption[]"
+                }
+              },
+              "description": "Options visible for the current query.",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncParts",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Label, description and error as light-DOM parts, created on first use.",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#setValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#pick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "option",
+                  "type": {
+                    "text": "ListboxOption | undefined"
+                  }
+                }
+              ],
+              "description": "Picks an option as the user.",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#commitText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Commits the typed text (Enter without a highlighted option, blur).",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#onQuery",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onCompositionStart",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onCompositionEnd",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#openAt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "edge",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#step",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "visible",
+                  "type": {
+                    "text": "ListboxOption[]"
+                  }
+                },
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ],
+              "description": "Next enabled position from `from`, wrapping around.",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onToggleClick",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPopupMouseDown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPopupPointerMove",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPopupClick",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<ComboboxSearchDetail>"
+              },
+              "description": "The user typed; load options for `detail.query`. `detail.signal` aborts when the search is superseded.",
+              "name": "und-search",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The value was committed (option picked, or text committed on Enter or blur).",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The text changed (native, from the input) or an option was picked.",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent<ComboboxOpenChangeDetail>"
+              },
+              "description": "The listbox opened or closed.",
+              "name": "und-open-change",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "min-length",
+              "type": {
+                "text": "number"
+              },
+              "description": "Fewest characters that start a search and open the popup.",
+              "fieldName": "minLength",
+              "attribute": "min-length",
+              "default": "1"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The committed value: the selected option's `value`, or the typed text\nwith `allow-custom-value`. The attribute sets the initial (and reset) value.",
+              "fieldName": "value",
+              "attribute": "value",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Visible label text, shown above the input as on `und-text-field`. It is\nalso the accessible name; a `<label for>`, `aria-labelledby` or\n`aria-label` on the element works too.",
+              "fieldName": "label",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label, announced as the input's description.",
+              "fieldName": "description",
+              "attribute": "description",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Error message. Marks the input invalid (`aria-invalid`, a custom\nvalidity error) and shows the message, prefixed with a visually hidden\n\"Error:\". A native \"required\" message also shows after a failed submit.",
+              "fieldName": "error",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder text of the input.",
+              "fieldName": "placeholder",
+              "attribute": "placeholder",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name.",
+              "fieldName": "name",
+              "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the control.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires a non-empty value.",
+              "fieldName": "required",
+              "attribute": "required",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the listbox is open.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "filter",
+              "type": {
+                "text": "'contains' | 'starts-with' | 'none'"
+              },
+              "description": "How typed text filters the options. `none` shows every option, for\nfiltering on the server through `und-search`.",
+              "fieldName": "filter",
+              "attribute": "filter",
+              "default": "'contains'",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "allow-custom-value",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Accept free text as the value instead of only listed options.",
+              "fieldName": "allowCustomValue",
+              "attribute": "allow-custom-value",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a loading state in the popup (sets `aria-busy` on the listbox).",
+              "fieldName": "loading",
+              "attribute": "loading",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "debounce",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay in ms before `und-search` fires after typing (0 fires at once).",
+              "fieldName": "debounce",
+              "attribute": "debounce",
+              "default": "0",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "no-results-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown (and announced) when no option matches.",
+              "fieldName": "noResultsText",
+              "attribute": "no-results-text",
+              "default": "'No results'",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "name": "loading-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown while `loading`.",
+              "fieldName": "loadingText",
+              "attribute": "loading-text",
+              "default": "'Loading…'",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UndCombobox",
+            "module": "/src/components/combobox/combobox.js"
+          },
+          "tagName": "und-typeahead",
+          "customElement": true,
+          "summary": "A search input with asynchronously loaded suggestions.",
+          "slots": [
+            {
+              "description": "`<option>` and `<optgroup>` elements, or a `<datalist>` with them.",
+              "name": "",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "The visible label (created from the `label` property).",
+              "name": "label",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "The description (created from the `description` property).",
+              "name": "description",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "The error message (created from the `error` property).",
+              "name": "error",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The field box around the input.",
+              "name": "base",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "The text input (`role=\"combobox\"`).",
+              "name": "input",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "The decorative chevron that opens the list on click.",
+              "name": "toggle",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "The popup that holds the listbox and the status message.",
+              "name": "popup",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "The listbox.",
+              "name": "listbox",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "Each option.",
+              "name": "option",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "An option group.",
+              "name": "group",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "The label of an option group.",
+              "name": "group-label",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "The \"No results\" / \"Loading\" message.",
+              "name": "message",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "description": "Minimum block size (md).",
+              "name": "--und-input-height",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "Inline padding (md).",
+              "name": "--und-input-padding-inline",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "Font size (md).",
+              "name": "--und-input-font-size",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "Minimum inline size.",
+              "name": "--und-input-min-inline-size",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "Border color.",
+              "name": "--und-input-border-color",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "Background color.",
+              "name": "--und-input-bg",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-input-radius",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "Maximum block size of the popup.",
+              "name": "--und-listbox-max-height",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "Corner radius of the popup.",
+              "name": "--und-listbox-radius",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            },
+            {
+              "description": "Focus ring color.",
+              "name": "--und-focus-ring-color",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The listbox is open.",
+              "name": "open",
+              "inheritedFrom": {
+                "name": "UndCombobox",
+                "module": "src/components/combobox/combobox.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndTypeahead",
+          "declaration": {
+            "name": "UndTypeahead",
+            "module": "src/components/typeahead/typeahead.ts"
           }
         }
       ]

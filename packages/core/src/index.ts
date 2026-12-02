@@ -48,3 +48,7 @@ export * from './components/tabs/tabs.js';
 export * from './components/breadcrumb/breadcrumb.js';
 export * from './components/pagination/pagination.js';
 export * from './components/table/table.js';
+export * from './components/token/token.js';
+export * from './components/tokenizer/tokenizer.js';
+export * from './components/multi-select/multi-select.js';
+export * from './components/typeahead/typeahead.js';

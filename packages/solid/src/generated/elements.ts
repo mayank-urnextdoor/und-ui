@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased JSX resolves to
 // the augmenting namespace, so tsc drops the import from the emitted .d.ts.
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndTooltip as UndTooltipElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndCard as UndCardElement, UndCheckbox as UndCheckboxElement, UndCombobox as UndComboboxElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndFormField as UndFormFieldElement, UndIconButton as UndIconButtonElement, UndLink as UndLinkElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMultiSelect as UndMultiSelectElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndSelect as UndSelectElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndTooltip as UndTooltipElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module '@solidjs/web/jsx-runtime' {
   namespace JSX {
@@ -505,6 +505,56 @@ declare module '@solidjs/web/jsx-runtime' {
       };
       'und-menu-separator': SolidJSX.HTMLAttributes<UndMenuSeparatorElement> & {
       };
+      'und-multi-select': SolidJSX.HTMLAttributes<UndMultiSelectElement> & {
+        /** The chosen values. Until it is set, options marked `selected` are the chosen ones. */
+        value?: UndMultiSelectElement['value'];
+        'prop:value'?: UndMultiSelectElement['value'];
+        /** Options as data. When set, light-DOM options are ignored. */
+        options?: UndMultiSelectElement['options'];
+        'prop:options'?: UndMultiSelectElement['options'];
+        /** Visible label text, shown above the trigger and used as its accessible name. */
+        label?: UndMultiSelectElement['label'];
+        'prop:label'?: UndMultiSelectElement['label'];
+        /** Help text under the label, announced as the trigger's description. */
+        description?: UndMultiSelectElement['description'];
+        'prop:description'?: UndMultiSelectElement['description'];
+        /** Error message. Marks the control invalid and shows the message with a visually hidden "Error:" prefix. */
+        error?: UndMultiSelectElement['error'];
+        'prop:error'?: UndMultiSelectElement['error'];
+        /** Text shown in the trigger while nothing is chosen. */
+        placeholder?: UndMultiSelectElement['placeholder'];
+        'prop:placeholder'?: UndMultiSelectElement['placeholder'];
+        /** Form field name; each chosen value is submitted as its own entry. */
+        name?: UndMultiSelectElement['name'];
+        'prop:name'?: UndMultiSelectElement['name'];
+        /** Size of the control. */
+        size?: UndMultiSelectElement['size'];
+        'prop:size'?: UndMultiSelectElement['size'];
+        /** Disables the control. */
+        disabled?: boolean;
+        'prop:disabled'?: UndMultiSelectElement['disabled'];
+        /** Requires at least one choice. */
+        required?: boolean;
+        'prop:required'?: UndMultiSelectElement['required'];
+        /** Whether the listbox is open. */
+        open?: boolean;
+        'prop:open'?: UndMultiSelectElement['open'];
+        /** Shows the choices as removable tokens below the trigger; the trigger then only shows the count. */
+        tokens?: boolean;
+        'prop:tokens'?: UndMultiSelectElement['tokens'];
+        /** Most labels listed in the trigger before it switches to "N selected". */
+        'summary-max'?: UndMultiSelectElement['summaryMax'];
+        'prop:summaryMax'?: UndMultiSelectElement['summaryMax'];
+        /** Trigger text for a count; `{count}` is replaced. */
+        'selected-message'?: UndMultiSelectElement['selectedMessage'];
+        'prop:selectedMessage'?: UndMultiSelectElement['selectedMessage'];
+        /** Accessible name of each token's remove button; `{label}` is replaced. */
+        'remove-label'?: UndMultiSelectElement['removeLabel'];
+        'prop:removeLabel'?: UndMultiSelectElement['removeLabel'];
+        'onInput'?: (event: Event) => void;
+        'onChange'?: (event: Event) => void;
+        'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
+      };
       'und-pagination': SolidJSX.HTMLAttributes<UndPaginationElement> & {
         /** The current page (1-based). */
         page?: UndPaginationElement['page'];
@@ -807,6 +857,18 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
         'sticky-header'?: boolean;
         'prop:stickyHeader'?: UndTableElement['stickyHeader'];
+        /** Keeps the first column visible while the region scrolls horizontally. */
+        'sticky-first-column'?: boolean;
+        'prop:stickyFirstColumn'?: UndTableElement['stickyFirstColumn'];
+        /** Adds a keyboard- and pointer-operable resize handle to each header cell (cells with `data-resize="false"` or a column span are skipped). */
+        resizable?: boolean;
+        'prop:resizable'?: UndTableElement['resizable'];
+        /** Text of the selected-count status; `{count}` is replaced. */
+        'selection-message'?: UndTableElement['selectionMessage'];
+        'prop:selectionMessage'?: UndTableElement['selectionMessage'];
+        /** Accessible name of a resize handle; `{column}` is replaced by the header text. */
+        'resize-label'?: UndTableElement['resizeLabel'];
+        'prop:resizeLabel'?: UndTableElement['resizeLabel'];
         /** Announcement after sorting; `{column}` and `{direction}` are replaced. */
         'sort-message'?: UndTableElement['sortMessage'];
         'prop:sortMessage'?: UndTableElement['sortMessage'];
@@ -817,6 +879,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'descending-label'?: UndTableElement['descendingLabel'];
         'prop:descendingLabel'?: UndTableElement['descendingLabel'];
         'onUnd-sort'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-selection-change'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-column-resize'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-expand-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-tabs': SolidJSX.HTMLAttributes<UndTabsElement> & {
         /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */
@@ -990,6 +1055,90 @@ declare module '@solidjs/web/jsx-runtime' {
         hotkey?: UndToasterElement['hotkey'];
         'prop:hotkey'?: UndToasterElement['hotkey'];
       };
+      'und-token': SolidJSX.HTMLAttributes<UndTokenElement> & {
+        /** Identifies the token in `und-remove`; defaults to its text. */
+        value?: UndTokenElement['value'];
+        'prop:value'?: UndTokenElement['value'];
+        /** Shows the remove button. */
+        removable?: boolean;
+        'prop:removable'?: UndTokenElement['removable'];
+        /** Disables the remove button. */
+        disabled?: boolean;
+        'prop:disabled'?: UndTokenElement['disabled'];
+        /** Accessible name of the remove button; `{label}` is replaced by the token text. */
+        'remove-label'?: UndTokenElement['removeLabel'];
+        'prop:removeLabel'?: UndTokenElement['removeLabel'];
+        'onUnd-remove'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-tokenizer': SolidJSX.HTMLAttributes<UndTokenizerElement> & {
+        /** The token values. Set it to replace the tokens; the form gets one entry per value. */
+        value?: UndTokenizerElement['value'];
+        'prop:value'?: UndTokenizerElement['value'];
+        /** Suggestions as data. When set, light-DOM options are ignored. */
+        options?: UndTokenizerElement['options'];
+        'prop:options'?: UndTokenizerElement['options'];
+        /** Visible label text, shown above the field and used as its accessible name. */
+        label?: UndTokenizerElement['label'];
+        'prop:label'?: UndTokenizerElement['label'];
+        /** Help text under the label, announced as the input's description. */
+        description?: UndTokenizerElement['description'];
+        'prop:description'?: UndTokenizerElement['description'];
+        /** Error message. Marks the input invalid and shows the message with a visually hidden "Error:" prefix. */
+        error?: UndTokenizerElement['error'];
+        'prop:error'?: UndTokenizerElement['error'];
+        /** Placeholder text of the input (hidden once there are tokens). */
+        placeholder?: UndTokenizerElement['placeholder'];
+        'prop:placeholder'?: UndTokenizerElement['placeholder'];
+        /** Form field name; each token is submitted as its own entry. */
+        name?: UndTokenizerElement['name'];
+        'prop:name'?: UndTokenizerElement['name'];
+        /** Size of the control. */
+        size?: UndTokenizerElement['size'];
+        'prop:size'?: UndTokenizerElement['size'];
+        /** Disables the control. */
+        disabled?: boolean;
+        'prop:disabled'?: UndTokenizerElement['disabled'];
+        /** Requires at least one token. */
+        required?: boolean;
+        'prop:required'?: UndTokenizerElement['required'];
+        /** Whether the suggestions are open. */
+        open?: boolean;
+        'prop:open'?: UndTokenizerElement['open'];
+        /** Maximum number of tokens (0 means no limit). */
+        max?: UndTokenizerElement['max'];
+        'prop:max'?: UndTokenizerElement['max'];
+        /** Accept free text as a token. When off, only listed options can be added. */
+        'allow-custom'?: boolean;
+        'prop:allowCustom'?: UndTokenizerElement['allowCustom'];
+        /** Allow the same value twice. */
+        'allow-duplicates'?: boolean;
+        'prop:allowDuplicates'?: UndTokenizerElement['allowDuplicates'];
+        /** Turn pending text into a token when focus leaves the control. */
+        'add-on-blur'?: boolean;
+        'prop:addOnBlur'?: UndTokenizerElement['addOnBlur'];
+        /** Characters that end a token while typing or pasting (Enter always does). */
+        separators?: UndTokenizerElement['separators'];
+        'prop:separators'?: UndTokenizerElement['separators'];
+        /** Accessible name of each remove button; `{label}` is replaced by the token text. */
+        'remove-label'?: UndTokenizerElement['removeLabel'];
+        'prop:removeLabel'?: UndTokenizerElement['removeLabel'];
+        /** Announcement after adding; `{label}` is replaced. */
+        'added-message'?: UndTokenizerElement['addedMessage'];
+        'prop:addedMessage'?: UndTokenizerElement['addedMessage'];
+        /** Announcement after removing; `{label}` is replaced. */
+        'removed-message'?: UndTokenizerElement['removedMessage'];
+        'prop:removedMessage'?: UndTokenizerElement['removedMessage'];
+        /** Announcement when the limit is reached; `{max}` is replaced. */
+        'max-message'?: UndTokenizerElement['maxMessage'];
+        'prop:maxMessage'?: UndTokenizerElement['maxMessage'];
+        /** The text currently in the input. */
+        inputValue?: UndTokenizerElement['inputValue'];
+        'prop:inputValue'?: UndTokenizerElement['inputValue'];
+        'onInput'?: (event: Event) => void;
+        'onChange'?: (event: Event) => void;
+        'onUnd-change'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
+      };
       'und-tooltip': SolidJSX.HTMLAttributes<UndTooltipElement> & {
         /** Whether the tooltip is visible. Set it to show or hide the tooltip from code. */
         open?: boolean;
@@ -1014,6 +1163,72 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:disabled'?: UndTooltipElement['disabled'];
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       };
+      'und-typeahead': SolidJSX.HTMLAttributes<UndTypeaheadElement> & {
+        /** Fewest characters that start a search and open the popup. */
+        'min-length'?: UndTypeaheadElement['minLength'];
+        'prop:minLength'?: UndTypeaheadElement['minLength'];
+        /** How typed text filters the options. `none` shows every option, for filtering on the server through `und-search`. */
+        filter?: UndTypeaheadElement['filter'];
+        'prop:filter'?: UndTypeaheadElement['filter'];
+        /** Delay in ms before `und-search` fires after typing (0 fires at once). */
+        debounce?: UndTypeaheadElement['debounce'];
+        'prop:debounce'?: UndTypeaheadElement['debounce'];
+        /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
+        value?: UndTypeaheadElement['value'];
+        'prop:value'?: UndTypeaheadElement['value'];
+        /** Visible label text, shown above the input as on `und-text-field`. It is also the accessible name; a `<label for>`, `aria-labelledby` or `aria-label` on the element works too. */
+        label?: UndTypeaheadElement['label'];
+        'prop:label'?: UndTypeaheadElement['label'];
+        /** Help text under the label, announced as the input's description. */
+        description?: UndTypeaheadElement['description'];
+        'prop:description'?: UndTypeaheadElement['description'];
+        /** Error message. Marks the input invalid (`aria-invalid`, a custom validity error) and shows the message, prefixed with a visually hidden "Error:". A native "required" message also shows after a failed submit. */
+        error?: UndTypeaheadElement['error'];
+        'prop:error'?: UndTypeaheadElement['error'];
+        /** Placeholder text of the input. */
+        placeholder?: UndTypeaheadElement['placeholder'];
+        'prop:placeholder'?: UndTypeaheadElement['placeholder'];
+        /** Form field name. */
+        name?: UndTypeaheadElement['name'];
+        'prop:name'?: UndTypeaheadElement['name'];
+        /** Size of the control. */
+        size?: UndTypeaheadElement['size'];
+        'prop:size'?: UndTypeaheadElement['size'];
+        /** Disables the control. */
+        disabled?: boolean;
+        'prop:disabled'?: UndTypeaheadElement['disabled'];
+        /** Requires a non-empty value. */
+        required?: boolean;
+        'prop:required'?: UndTypeaheadElement['required'];
+        /** Whether the listbox is open. */
+        open?: boolean;
+        'prop:open'?: UndTypeaheadElement['open'];
+        /** Accept free text as the value instead of only listed options. */
+        'allow-custom-value'?: boolean;
+        'prop:allowCustomValue'?: UndTypeaheadElement['allowCustomValue'];
+        /** Shows a loading state in the popup (sets `aria-busy` on the listbox). */
+        loading?: boolean;
+        'prop:loading'?: UndTypeaheadElement['loading'];
+        /** Text shown (and announced) when no option matches. */
+        'no-results-text'?: UndTypeaheadElement['noResultsText'];
+        'prop:noResultsText'?: UndTypeaheadElement['noResultsText'];
+        /** Text shown while `loading`. */
+        'loading-text'?: UndTypeaheadElement['loadingText'];
+        'prop:loadingText'?: UndTypeaheadElement['loadingText'];
+        /** Options as data. When set, light-DOM options are ignored. */
+        options?: UndTypeaheadElement['options'];
+        'prop:options'?: UndTypeaheadElement['options'];
+        /** The text currently in the input. */
+        inputValue?: UndTypeaheadElement['inputValue'];
+        'prop:inputValue'?: UndTypeaheadElement['inputValue'];
+        /** Builds the polite announcement for the number of visible options. Override it to localise. */
+        resultsMessage?: UndTypeaheadElement['resultsMessage'];
+        'prop:resultsMessage'?: UndTypeaheadElement['resultsMessage'];
+        'onUnd-search'?: (event: CustomEvent<unknown>) => void;
+        'onChange'?: (event: Event) => void;
+        'onInput'?: (event: Event) => void;
+        'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
+      };
       'und-visually-hidden': SolidJSX.HTMLAttributes<UndVisuallyHiddenElement> & {
         /** Show the content while something inside it has focus (skip links). */
         focusable?: boolean;
@@ -1024,4 +1239,4 @@ declare module '@solidjs/web/jsx-runtime' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-tooltip', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-card', 'und-checkbox', 'und-combobox', 'und-dialog', 'und-divider', 'und-drawer', 'und-form-field', 'und-icon-button', 'und-link', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-multi-select', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-select', 'und-skeleton', 'und-slider', 'und-spinner', 'und-switch', 'und-tab', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text-field', 'und-textarea', 'und-toast', 'und-toaster', 'und-token', 'und-tokenizer', 'und-tooltip', 'und-typeahead', 'und-visually-hidden'] as const;
