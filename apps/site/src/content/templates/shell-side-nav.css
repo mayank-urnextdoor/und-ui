@@ -1,0 +1,66 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-shell-side-nav {
+  --und-app-shell-panel-size: 18.75rem;
+  background: var(--und-bg-surface);
+}
+.tpl-shell-side-nav::part(panel) {
+  padding: var(--und-space-2);
+  background: var(--und-bg-subtle);
+}
+.tpl-shell-side-nav::part(main) { padding: 0; }
+.tpl-shell-side-nav__panel {
+  --und-side-nav-width: 100%;
+  --und-side-nav-padding: 0;
+  --und-side-nav-item-height: 2.125rem;
+  --und-side-nav-font-weight: var(--und-font-weight-regular);
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-2);
+  min-block-size: calc(100dvh - var(--und-space-4));
+}
+.tpl-shell-side-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--und-space-2);
+  padding: var(--und-space-1) 0;
+  color: var(--und-fg-default);
+  font: var(--und-text-heading-sm-font);
+  text-decoration: none;
+}
+.tpl-shell-side-nav__logo {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--und-size-control-sm);
+  block-size: var(--und-size-control-sm);
+  border-radius: var(--und-radius-full);
+  background: var(--und-bg-inverse);
+  color: var(--und-fg-inverse);
+}
+.tpl-shell-side-nav__nav { flex: 1; }
+.tpl-shell-side-nav__canvas {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--und-space-6);
+  box-sizing: border-box;
+  min-block-size: 100dvh;
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  padding: var(--und-space-6) var(--und-space-6) var(--und-space-4);
+}
+.tpl-shell-side-nav__thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-5);
+  padding-block-start: var(--und-space-12);
+}
+.tpl-shell-side-nav__ph {
+  display: block;
+  border-radius: var(--und-radius-xl);
+  background: var(--und-bg-muted);
+}
+.tpl-shell-side-nav__ph--a { inline-size: 78%; block-size: 6.5rem; }
+.tpl-shell-side-nav__ph--b { inline-size: 48%; block-size: 3rem; align-self: flex-end; }
+.tpl-shell-side-nav__ph--c { inline-size: 64%; block-size: 8.25rem; }
+.tpl-shell-side-nav__ph--d { inline-size: 38%; block-size: 2.5rem; align-self: flex-end; }
+.tpl-shell-side-nav__composer { block-size: 3.5rem; }

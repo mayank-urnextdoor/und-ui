@@ -1,0 +1,81 @@
+<!-- template: {"title":"Top nav shell","category":"Shells","description":"Storefront shell with a centred top nav, two mega menus with featured cards, search, sign-in and a checkout button."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<und-app-shell class="tpl-shell-top-nav">
+  <div slot="header" class="tpl-shell-top-nav__bar">
+    <a class="tpl-shell-top-nav__brand" href="#">
+      <span class="tpl-shell-top-nav__logo"><und-icon name="shopping-bag" size="sm"></und-icon></span>
+      Lumen
+    </a>
+    <und-top-nav class="tpl-shell-top-nav__nav" label="Lumen storefront navigation">
+      <und-top-nav-menu label="Shop" variant="mega">
+        <ul class="tpl-shell-top-nav__mega">
+          <li><a href="#"><und-icon name="sparkles"></und-icon><span><strong>New Arrivals</strong><small>The latest drops</small></span></a></li>
+          <li><a href="#"><und-icon name="swatch-book"></und-icon><span><strong>Womenswear</strong><small>Kurtas, sarees &amp; more</small></span></a></li>
+          <li><a href="#"><und-icon name="tag"></und-icon><span><strong>Menswear</strong><small>Shirts, tailoring &amp; more</small></span></a></li>
+          <li><a href="#"><und-icon name="house"></und-icon><span><strong>Home</strong><small>Bedding, lighting &amp; décor</small></span></a></li>
+          <li><a href="#"><und-icon name="flower-2"></und-icon><span><strong>Beauty</strong><small>Skincare, fragrance &amp; makeup</small></span></a></li>
+          <li><a href="#"><und-icon name="shopping-bag"></und-icon><span><strong>Accessories</strong><small>Bags, jootis &amp; sunglasses</small></span></a></li>
+          <li><a href="#"><und-icon name="percent"></und-icon><span><strong>Sale</strong><small>Up to 50% off</small></span></a></li>
+          <li><a href="#"><und-icon name="gift"></und-icon><span><strong>Gift Cards</strong><small>The perfect present</small></span></a></li>
+        </ul>
+        <a slot="featured" class="tpl-shell-top-nav__featured" href="#festive-edit">
+          <span class="tpl-shell-top-nav__swatch tpl-shell-top-nav__swatch--warm" aria-hidden="true"></span>
+          <strong>The Festive Edit</strong>
+          <small>Layering staples in warm, earthy tones.</small>
+          <span class="tpl-shell-top-nav__more">Shop the edit</span>
+        </a>
+      </und-top-nav-menu>
+      <und-top-nav-menu label="Brands" variant="mega">
+        <ul class="tpl-shell-top-nav__mega">
+          <li><a href="#"><und-icon name="sparkles"></und-icon><span><strong>Aakash</strong><small>Performance essentials</small></span></a></li>
+          <li><a href="#"><und-icon name="cloud"></und-icon><span><strong>Himgiri</strong><small>Outdoor &amp; technical</small></span></a></li>
+          <li><a href="#"><und-icon name="zap"></und-icon><span><strong>Bunkar</strong><small>Everyday handloom</small></span></a></li>
+          <li><a href="#"><und-icon name="sun"></und-icon><span><strong>Hara</strong><small>Sustainable basics</small></span></a></li>
+          <li><a href="#"><und-icon name="star"></und-icon><span><strong>Studio Meera</strong><small>Modern tailoring</small></span></a></li>
+          <li><a href="#"><und-icon name="flame"></und-icon><span><strong>Kosha Atelier</strong><small>Limited ateliers</small></span></a></li>
+          <li><a href="#"><und-icon name="globe"></und-icon><span><strong>Gali &amp; Co</strong><small>City streetwear</small></span></a></li>
+          <li><a href="#"><und-icon name="moon"></und-icon><span><strong>Shaant</strong><small>Minimal staples</small></span></a></li>
+        </ul>
+        <a slot="featured" class="tpl-shell-top-nav__featured" href="#studio-meera">
+          <span class="tpl-shell-top-nav__swatch tpl-shell-top-nav__swatch--cool" aria-hidden="true"></span>
+          <strong>Meet Studio Meera</strong>
+          <small>Modern tailoring, made to last.</small>
+          <span class="tpl-shell-top-nav__more">Discover the label</span>
+        </a>
+      </und-top-nav-menu>
+      <und-top-nav-item href="#">Sale</und-top-nav-item>
+      <und-top-nav-item href="#">Service</und-top-nav-item>
+    </und-top-nav>
+    <div class="tpl-shell-top-nav__end">
+      <und-icon-button variant="ghost" tone="neutral" label="Search products" data-toast="Demo: product search would open here"><und-icon name="search"></und-icon></und-icon-button>
+      <und-button variant="ghost" tone="neutral" data-toast="Demo: sign-in would open here">Sign in</und-button>
+      <und-button tone="primary" data-toast="Demo: checkout would open here"><und-icon slot="start" name="shopping-cart"></und-icon>Checkout<und-badge slot="end" size="sm" variant="soft">3</und-badge></und-button>
+    </div>
+  </div>
+
+  <div class="tpl-shell-top-nav__content" role="img" aria-label="Storefront placeholder">
+    <span class="tpl-shell-top-nav__ph tpl-shell-top-nav__hero"></span>
+    <div class="tpl-shell-top-nav__section">
+      <span class="tpl-shell-top-nav__ph tpl-shell-top-nav__title"></span>
+      <div class="tpl-shell-top-nav__tiles">
+        <span class="tpl-shell-top-nav__tile"></span><span class="tpl-shell-top-nav__tile"></span><span class="tpl-shell-top-nav__tile"></span>
+        <span class="tpl-shell-top-nav__tile"></span><span class="tpl-shell-top-nav__tile"></span><span class="tpl-shell-top-nav__tile"></span>
+      </div>
+    </div>
+    <div class="tpl-shell-top-nav__section">
+      <span class="tpl-shell-top-nav__ph tpl-shell-top-nav__title"></span>
+      <div class="tpl-shell-top-nav__tiles">
+        <span class="tpl-shell-top-nav__tile"></span><span class="tpl-shell-top-nav__tile"></span><span class="tpl-shell-top-nav__tile"></span>
+        <span class="tpl-shell-top-nav__tile"></span><span class="tpl-shell-top-nav__tile"></span><span class="tpl-shell-top-nav__tile"></span>
+      </div>
+    </div>
+    <div class="tpl-shell-top-nav__section">
+      <span class="tpl-shell-top-nav__ph tpl-shell-top-nav__title"></span>
+      <div class="tpl-shell-top-nav__tiles">
+        <span class="tpl-shell-top-nav__tile"></span><span class="tpl-shell-top-nav__tile"></span><span class="tpl-shell-top-nav__tile"></span>
+        <span class="tpl-shell-top-nav__tile"></span><span class="tpl-shell-top-nav__tile"></span><span class="tpl-shell-top-nav__tile"></span>
+      </div>
+    </div>
+  </div>
+  <und-toaster></und-toaster>
+</und-app-shell>
