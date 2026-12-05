@@ -6,7 +6,7 @@ import { codeBlock } from '../views/partials/code.mjs';
 import { icons } from '../views/partials/icons.mjs';
 
 const FAQ = [
-  { q: 'How do I switch themes in UND UI?', a: 'Set data-und-theme on the html element, for example data-und-theme="kesar". Load the theme file after base.css (tokens/css/themes/kesar.css). Ujala is built in and needs no extra file.' },
+  { q: 'How do I switch themes in UND UI?', a: 'Set data-und-theme on the html element, for example data-und-theme="kesar". Load the theme file after base.css (tokens/css/themes/kesar.css). Nabh, the default, is built into base.css and needs no extra file.' },
   { q: 'Can I use two themes on one page?', a: 'Yes. Any element with data-und-theme, data-und-mode or data-und-contrast starts its own scope, and attributes it does not set are inherited from the level above. The showcase on this page works that way.' },
   { q: 'Is there a dark theme?', a: 'Every theme has a dark mode chosen with data-und-mode, except dark-only themes such as Raat. Without the attribute the mode follows prefers-color-scheme.' },
   { q: 'How do I make my own theme?', a: 'Open the theme builder, pick a brand colour, neutral, corners and type, check the contrast report and download the CSS. Or write a data-und-theme selector by hand and override the semantic tokens you care about.' },
@@ -97,7 +97,7 @@ export async function pages(ctx) {
         <h1 id="themes-title">Themes</h1>
         <button type="button" class="icon-btn js-only" data-th-mode aria-pressed="false" aria-label="Dark showcase" title="Dark showcase">${icons.moon}</button>
       </div>
-      <p class="th-side__lead">UND UI ships ${n} themes. Ujala is built in; every other theme is one CSS file. A theme changes colour, corners, type, density and motion in one step, and every component follows. <a href="/docs/theming">How theming works</a></p>
+      <p class="th-side__lead">UND UI ships ${n} themes. Nabh, the default, is built in; every other theme is one CSS file. A theme changes colour, corners, type, density and motion in one step, and every component follows. <a href="/docs/theming">How theming works</a></p>
       <div class="th-side__actions">
         <button type="button" class="btn th-side__btn js-only" data-th-use>Use this theme</button>
         <a class="btn btn--quiet th-side__btn" data-th-try href="/playground?theme=${first.id}">Try in Playground</a>
@@ -135,7 +135,7 @@ export async function pages(ctx) {
 
   const md = `# Themes
 
-UND UI ships ${n} themes: ${themes.map((t) => t.name).join(', ')}. Pick one with \`data-und-theme\` on your \`html\` element and load its CSS file after base.css (Ujala is built in). A theme changes colour, corner radius, type, density and motion in one step.
+UND UI ships ${n} themes: ${themes.map((t) => t.name).join(', ')}. Pick one with \`data-und-theme\` on your \`html\` element and load its CSS file after base.css (Nabh, the default, is built in). A theme changes colour, corner radius, type, density and motion in one step.
 
 ## Every theme
 
@@ -157,7 +157,7 @@ ${FAQ.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
       path: '/themes',
       file: 'themes.html',
       title: 'Themes',
-      description: `${n} UND UI themes, from Ujala to ${themes[n - 1].name}. See each one restyle a live page, use it on this site, try it in the playground or build your own.`.slice(0, 155),
+      description: `${n} UND UI themes, from Nabh to ${themes[n - 1].name}. See each one restyle a live page, use it on this site, try it in the playground or build your own.`.slice(0, 155),
       section: 'themes',
       updated: ctx.und.syncedAt,
       breadcrumbs: [{ name: 'Themes', path: '/themes' }],

@@ -22,7 +22,7 @@ export function bundleOf(t, ctx) {
 function card(t) {
   return html`<li class="tpl-card" data-tpl-card data-cat="${t.category}" data-name="${(t.title + ' ' + t.category + ' ' + t.description).toLowerCase()}">
     <a class="tpl-card__link" href="${t.path}">
-      <span class="tpl-thumb" inert aria-hidden="true"><iframe class="tpl-thumb__frame" src="${t.framePath}?mode=light&amp;thumb=1" title="" tabindex="-1" loading="lazy"></iframe></span>
+      <span class="tpl-thumb" inert aria-hidden="true"><iframe class="tpl-thumb__frame" data-src="${t.framePath}?mode=light&amp;thumb=1" title="" tabindex="-1" loading="lazy"></iframe></span>
       <span class="tpl-card__body">
         <span class="tpl-card__title">${t.title}</span>
         <span class="tpl-card__cat">${t.category}</span>
@@ -32,7 +32,7 @@ function card(t) {
   </li>`;
 }
 
-function gallery(ctx, js) {
+function gallery(ctx, scripts) {
   const list = ctx.templates;
   const cats = ctx.templateCategories;
   const n = list.length;
@@ -74,14 +74,14 @@ function gallery(ctx, js) {
     sidebar: null,
     body,
     markdown: md,
-    scripts: [js],
+    scripts,
     und: { autoload: false },
     jsonld: n ? [{ '@type': 'ItemList', name: 'UND UI templates', numberOfItems: n, itemListElement: list.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: ctx.site.baseUrl + t.path, name: t.title })) }] : [],
   };
 }
 
 function viewer(t, ctx, js) {
-  const themes = ctx.themes || [{ id: 'ujala', name: 'Ujala' }];
+  const themes = ctx.themes || [{ id: 'nabh', name: 'Nabh' }];
   const bundle = bundleOf(t, ctx);
   const body = html`<article class="tpl-view" data-tpl-view>
   <header class="tpl-view__bar">
@@ -157,9 +157,10 @@ function frame(t, ctx, frameJs) {
 
 export async function pages(ctx) {
   const js = ctx.assets.js('templates.js');
+  const thumbs = ctx.assets.js('thumbs.js');
   const frameJs = ctx.assets.js('template-frame.js');
   return [
-    gallery(ctx, js),
+    gallery(ctx, [js, thumbs]),
     ...ctx.templates.flatMap((t) => [viewer(t, ctx, js), frame(t, ctx, frameJs)]),
   ];
 }

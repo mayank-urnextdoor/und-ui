@@ -15,7 +15,7 @@ import { searchDialog } from './partials/search.mjs';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const PREPAINT_JS = `(function(){try{var d=document.documentElement;d.classList.add('js');var s=localStorage,t=s.getItem('und-site-theme'),m=s.getItem('und-site-mode');if(m==='light'||m==='dark'||m==='system')d.setAttribute('data-und-mode',m);if(t&&t!=='ujala'&&/^[a-z0-9][a-z0-9-]{0,30}$/.test(t)){d.setAttribute('data-und-theme',t);var l=document.createElement('link');l.rel='stylesheet';l.href=d.getAttribute('data-und-base')+'/tokens/css/themes/'+t+'.css';document.head.appendChild(l)}}catch(e){}})();`;
+export const PREPAINT_JS = `(function(){try{var d=document.documentElement;d.classList.add('js');var s=localStorage,t=s.getItem('und-site-theme'),m=s.getItem('und-site-mode');if(m==='light'||m==='dark'||m==='system')d.setAttribute('data-und-mode',m);if(t&&t!=='nabh'&&/^[a-z0-9][a-z0-9-]{0,30}$/.test(t)){d.setAttribute('data-und-theme',t);var l=document.createElement('link');l.rel='stylesheet';l.href=d.getAttribute('data-und-base')+'/tokens/css/themes/'+t+'.css';document.head.appendChild(l)}}catch(e){}})();`;
 
 export const updatedLine = updated;
 
@@ -36,6 +36,16 @@ export async function renderPage(ctx, page) {
   const autoload = page.und?.autoload !== false;
   const graph = { '@context': 'https://schema.org', '@graph': pageJsonLd(ctx, page) };
   const base = `/und/${ctx.und.version}`;
+  // Elements from packages outside the core CDN build (the autoloader does not know them):
+  // load their bundle only on pages that use them.
+  const bodyText = String(page.body ?? '');
+  const extraScripts = [
+    ['<und-chart', ctx.und.files?.charts],
+    ['<und-rich-text-editor', ctx.und.files?.richtext],
+  ].filter(([tag, file]) => file && bodyText.includes(tag)).map(([, file]) => ctx.undUrl(file));
+  // Named icons in site examples get their drawings from the shared template icon table (Lucide).
+  const iconTable = (ctx.templateShared?.js || []).find((f) => /[\\/]_icons\.js$/.test(f));
+  if (!bare && iconTable && /<und-icon[^>]*\sname=/.test(bodyText)) extraScripts.push(ctx.assets.publish(iconTable, 'tpl'));
 
   const head = html`<head>
 <meta charset="utf-8">
@@ -49,7 +59,7 @@ ${headMeta(ctx, page)}${font ? html`<link rel="preload" href="${ctx.undUrl('font
 <script type="application/ld+json">${jsonScript(graph)}</script>
 ${autoload ? html`<script type="module" src="${ctx.undUrl('core/cdn/autoloader.js')}"></script>
 ` : ''}${bare ? '' : html`<script type="module" src="${ctx.assets.js('site.js')}"></script>
-`}${(page.scripts || []).map((s) => html`<script type="module" src="${s}"></script>
+`}${[...extraScripts, ...(page.scripts || [])].map((s) => html`<script type="module" src="${s}"></script>
 `)}</head>`;
 
   let inner;
@@ -71,7 +81,7 @@ ${searchDialog()}`;
   }
 
   return `<!doctype html>
-<html lang="en" data-und-theme="ujala" data-und-mode="system" data-und-base="${base}">
+<html lang="en" data-und-theme="nabh" data-und-mode="system" data-und-base="${base}">
 ${head}
 <body class="${bare ? 'is-bare' : 'is-site'} section-${page.section || 'page'}">
 ${inner}

@@ -1,0 +1,12 @@
+<!-- example: Swipe to reveal actions -->
+<und-stack gap="2">
+  <und-swipe>
+    <und-item>Order 1042 from Asha Rao<span slot="description">₹2,450, paid</span></und-item>
+    <und-swipe-action slot="leading" variant="success" label="Mark done">Done</und-swipe-action>
+    <und-swipe-action slot="trailing" variant="danger" label="Archive">Archive</und-swipe-action>
+  </und-swipe>
+  <und-swipe>
+    <und-item>Order 1043 from Ravi Menon<span slot="description">₹899, pending</span></und-item>
+    <und-swipe-action slot="trailing" variant="neutral" label="Snooze">Snooze</und-swipe-action>
+  </und-swipe>
+</und-stack>

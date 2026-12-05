@@ -18,7 +18,7 @@ Create `index.html` and open it in a browser. No build step, no install.
 
 ```html
 <!doctype html>
-<html lang="en" data-und-theme="ujala" data-und-mode="system">
+<html lang="en" data-und-theme="nabh" data-und-mode="system">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -66,7 +66,7 @@ import '@und-ui/core/dialog.js';
 Write HTML:
 
 ```html
-<html lang="en" data-und-theme="ujala" data-und-mode="system">
+<html lang="en" data-und-theme="nabh" data-und-mode="system">
   <body>
     <und-text-field label="Full name" name="name" required></und-text-field>
 
@@ -89,7 +89,7 @@ Change the attributes on `<html>`. Nothing needs a rebuild:
 <html data-und-theme="kesar" data-und-mode="dark" data-und-contrast="more"></html>
 ```
 
-The six themes are Ujala, Kesar, Neem, Mitti, Raat and Sutra. See [Theming](/docs/theming) or try them live on the [Themes](/themes) page.
+Nabh is the default theme and is built into base.css. The others (Ujala, Kesar, Neem, Mitti, Raat, Sutra, Neutral, Stone, Butter, Chocolate, Gothic, Matcha and Y2K) are one CSS file each. See [Theming](/docs/theming) or try them live on the [Themes](/themes) page.
 
 ## Next steps
 

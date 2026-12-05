@@ -142,7 +142,7 @@ export async function pages(ctx) {
       <select data-pg-example>${EXAMPLES.map((e) => html`<option value="${e.id}">${e.label}</option>`)}</select>
     </label>
     <label class="pg-field">Theme
-      <select data-pg-theme>${(ctx.themes || [{ id: 'ujala', name: 'Ujala' }]).map((t) => html`<option value="${t.id}">${t.name}</option>`)}</select>
+      <select data-pg-theme>${(ctx.themes || [{ id: 'nabh', name: 'Nabh' }]).map((t) => html`<option value="${t.id}">${t.name}</option>`)}</select>
     </label>
     <label class="pg-field">Mode
       <select data-pg-mode><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select>

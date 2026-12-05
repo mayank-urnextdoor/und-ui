@@ -9,7 +9,7 @@ if (stage && bar) {
     const k = e.target.dataset.sb;
     if (!ATTR[k]) return;
     const v = e.target.value;
-    if (k === 'theme' && ID.test(v) && v !== 'ujala' && !document.querySelector(`link[href$="/themes/${v}.css"]`)) {
+    if (k === 'theme' && ID.test(v) && v !== 'nabh' && !document.querySelector(`link[href$="/themes/${v}.css"]`)) {
       const l = document.createElement('link');
       l.rel = 'stylesheet';
       l.href = `${base}/tokens/css/themes/${v}.css`;

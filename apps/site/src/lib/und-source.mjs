@@ -9,6 +9,9 @@
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+
+const esbuild = createRequire(import.meta.url)('esbuild');
 
 export const UND_DIR = '.cache/und-ui';
 
@@ -36,10 +39,29 @@ export function stageUnd(siteRoot) {
   copy('specs/components', 'specs/components');
   copy('docs', 'docs', (src) => !/[\\/]adr(?:[\\/]|$)/.test(src));
   copy('packages/core/CHANGELOG.md', 'CHANGELOG.md');
-  // The theme generator (added by @und-ui/tokens/generate) is optional: the theme builder page
-  // uses it when it exists and falls back to its own small generator otherwise.
-  const gen = ['packages/tokens/dist/generate', 'packages/tokens/dist/lib/generate'].find((p) => existsSync(join(repo, p)));
-  if (gen) cpSync(join(repo, gen), join(out, 'tokens/generate'), { recursive: true, filter: noMaps });
+  // Browser bundles (esbuild, ESM, minified) of packages that are not in the core CDN build:
+  //   tokens/generate/index.js  @und-ui/tokens/generate (the theme builder page)
+  //   extras/charts.js          @und-ui/charts (und-chart)
+  //   extras/richtext.js        @und-ui/richtext (und-rich-text-editor)
+  // Their Custom Elements Manifests are merged into the published custom-elements.json.
+  const bundle = (entry, to) => {
+    esbuild.buildSync({ entryPoints: [need(entry)], outfile: join(out, to), bundle: true, format: 'esm', platform: 'browser', target: 'es2022', minify: true, legalComments: 'eof', logLevel: 'error' });
+    return to;
+  };
+  const extras = {
+    generator: bundle('packages/tokens/dist/lib/themes/generate.js', 'tokens/generate/index.js'),
+    charts: bundle('packages/charts/dist/chart.js', 'extras/charts.js'),
+    richtext: bundle('packages/richtext/dist/rich-text-editor.js', 'extras/richtext.js'),
+  };
+  {
+    const cemPath = join(out, 'custom-elements.json');
+    const merged = JSON.parse(readFileSync(cemPath, 'utf8'));
+    for (const pkg of ['charts', 'richtext']) {
+      const extra = JSON.parse(readFileSync(need(`packages/${pkg}/custom-elements.json`), 'utf8'));
+      for (const m of extra.modules ?? []) merged.modules.push({ ...m, path: `@und-ui/${pkg}/${m.path}` });
+    }
+    writeFileSync(cemPath, JSON.stringify(merged));
+  }
 
   const readJson = (rel) => JSON.parse(readFileSync(need(rel), 'utf8'));
   const packages = {};
@@ -80,8 +102,8 @@ export function stageUnd(siteRoot) {
       elements: tags.size,
       specs: readdirSync(join(out, 'specs/components')).filter((f) => f.endsWith('.yaml')).length,
       packages: Object.keys(packages).length,
-      // ujala is built into base.css; every other theme ships as tokens/css/themes/<id>.css.
-      themes: themeFiles.filter((f) => f !== 'ujala.css').length + 1,
+      // The default theme (Nabh) is built into base.css and also ships as a file, like every other theme.
+      themes: themeFiles.length,
       tokens: tokenCount,
     },
     packages,
@@ -93,8 +115,7 @@ export function stageUnd(siteRoot) {
       undCss: 'css/und.css',
       undefinedCss: 'css/undefined.css',
       fontsCss: 'fonts/css/inter.css',
-      // The official theme generator, when @und-ui/tokens ships one (browser ES module).
-      ...(gen && existsSync(join(out, 'tokens/generate/index.js')) ? { generator: 'tokens/generate/index.js' } : {}),
+      ...extras,
     },
   };
   for (const [k, rel] of Object.entries(manifest.files)) {

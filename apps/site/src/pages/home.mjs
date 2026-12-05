@@ -51,9 +51,10 @@ exist in custom-elements.json.`;
 
 export async function pages(ctx) {
   const v = ctx.und.version;
-  const n = ctx.und.counts;
+  // One source of truth for "components": the documented components (one page each, see ctx.components).
+  const nComp = ctx.components.length;
   const base = ctx.undUrl('tokens/css/themes/');
-  const description = `UND UI is an open-source design system: ${n.elements} web components, plus React, Vue and Angular wrappers, CSS-only HTML, and native Flutter and SwiftUI.`;
+  const description = `UND UI is an open-source design system: ${nComp} web components, plus React, Vue and Angular wrappers, CSS-only HTML, and native Flutter and SwiftUI.`;
 
   const sample = (name, body) => html`<div class="home-sample"><div class="home-sample__live">${body}</div><p class="home-sample__name">${name}</p></div>`;
 
@@ -96,14 +97,14 @@ export async function pages(ctx) {
       <a class="home-btn home-btn--solid" href="/docs/getting-started">Get started</a>
       <a class="home-btn home-btn--soft" href="/components">Browse components</a>
     </p>
-    <p class="home-status">v${v} · ${n.elements} web components · MIT</p>
+    <p class="home-status">v${v} · ${nComp} web components · MIT</p>
     <p class="home-dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span></p>
   </div>
 </section>`;
 
   const intro = html`
 <section class="home-sheet home-intro" aria-labelledby="home-intro-h">
-  <p class="home-answer">UND UI is an open-source design system with ${n.elements} accessible web components, a CSS-only layer, wrappers for React, Vue, Angular, Svelte and Solid, and native previews for Flutter, SwiftUI, Jetpack Compose and React Native, all built from one set of design tokens.</p>
+  <p class="home-answer">UND UI is an open-source design system with ${nComp} accessible web components, a CSS-only layer, wrappers for React, Vue, Angular, Svelte and Solid, and native previews for Flutter, SwiftUI, Jetpack Compose and React Native, all built from one set of design tokens.</p>
   <h2 id="home-intro-h" class="home-h2">Start anywhere. Change anything. Ship faster.</h2>
   <ul class="home-three">
     <li><h3>Start anywhere</h3><p>Paste three lines from a CDN into one HTML file, or install from npm, pub.dev, Swift Package Manager or JitPack.</p></li>
@@ -112,15 +113,15 @@ export async function pages(ctx) {
   </ul>
 </section>`;
 
-  const THEMES = (ctx.themes || [{ id: 'ujala', name: 'Ujala' }]).slice(0, 8).map((t) => [t.id, t.name]);
+  const THEMES = (ctx.themes || [{ id: 'nabh', name: 'Nabh' }]).slice(0, 8).map((t) => [t.id, t.name]);
   const chips = THEMES.map(([id, name], i) => html`<button type="button" class="home-chip" data-home-theme="${id}" aria-pressed="${i === 0 ? 'true' : 'false'}">${name}</button>`);
 
   const themes = html`
 <section class="home-sheet" id="themes" aria-labelledby="home-themes-h" data-home-themes data-themes-base="${base}">
   <h2 id="home-themes-h" class="home-h2">Themes that fit your brand</h2>
-  <p class="home-lead">Six themes with light and dark modes, all from one token source. Pick one and the app below re-themes live. Raat is dark only. <span class="home-muted" data-home-theme-label>Ujala theme</span></p>
+  <p class="home-lead">${ctx.themes.length} themes with light and dark modes, all from one token source. Pick one and the app below re-themes live. Raat is dark only. <span class="home-muted" data-home-theme-label>Ujala theme</span></p>
   <div class="home-chips" role="group" aria-label="Choose a theme">${chips}</div>
-  <div class="home-app" data-home-app data-und-theme="ujala" data-und-mode="light">
+  <div class="home-app" data-home-app data-und-theme="nabh" data-und-mode="light">
     <div class="home-app__bar">
       <strong class="home-app__logo">Bazaar</strong>
       <und-stack direction="row" gap="2" align-items="center">
@@ -167,7 +168,7 @@ export async function pages(ctx) {
 
   const comps = html`
 <section class="home-sheet" aria-labelledby="home-comp-h">
-  <h2 id="home-comp-h" class="home-h2">Over ${Math.floor(n.elements / 10) * 10} components</h2>
+  <h2 id="home-comp-h" class="home-h2">Over ${Math.floor(nComp / 10) * 10} components</h2>
   <p class="home-lead">Layout, forms, overlays, date and time, navigation, tables and an AI chat kit. Every one below is live.</p>
   <div class="home-samples">
     ${sample('Button', html`<und-stack direction="row" gap="2" wrap><und-button>Solid</und-button><und-button variant="outline">Outline</und-button></und-stack>`)}
@@ -183,7 +184,7 @@ export async function pages(ctx) {
     ${sample('Status dot', html`<und-stack gap="2"><und-status-dot tone="success">Online</und-status-dot><und-status-dot tone="warning">Away</und-status-dot></und-stack>`)}
     ${sample('Tabs', html`<und-tabs value="overview" label="Course details"><und-tab value="overview">Overview</und-tab><und-tab value="syllabus">Syllabus</und-tab><und-tab-panel value="overview"><p>A 12-week course in Pune.</p></und-tab-panel><und-tab-panel value="syllabus"><p>Algebra and statistics.</p></und-tab-panel></und-tabs>`)}
   </div>
-  <p class="home-more"><a href="/components">Explore all ${n.elements} components <span aria-hidden="true">→</span></a></p>
+  <p class="home-more"><a href="/components">Explore all ${nComp} components <span aria-hidden="true">→</span></a></p>
 </section>`;
 
   const agents = html`
@@ -250,7 +251,7 @@ export async function pages(ctx) {
 <section class="home-sheet" aria-labelledby="home-tpl-h">
   <h2 id="home-tpl-h" class="home-h2">${tpls.length} page templates</h2>
   <p class="home-lead">Dashboards, sign-in screens, settings, tables and marketing pages, built only from UND UI elements. Preview any of them in every theme, then copy the code.</p>
-  <ul class="tpl-grid home-tpls">${tplShow.map((t) => html`<li class="tpl-card"><a class="tpl-card__link" href="${t.path}"><span class="tpl-thumb" inert aria-hidden="true"><iframe class="tpl-thumb__frame" src="${t.framePath}?mode=light&amp;thumb=1" title="" tabindex="-1" loading="lazy"></iframe></span><span class="tpl-card__body"><span class="tpl-card__title">${t.title}</span><span class="tpl-card__cat">${t.category}</span></span></a></li>`)}</ul>
+  <ul class="tpl-grid home-tpls">${tplShow.map((t) => html`<li class="tpl-card"><a class="tpl-card__link" href="${t.path}"><span class="tpl-thumb" inert aria-hidden="true"><iframe class="tpl-thumb__frame" data-src="${t.framePath}?mode=light&amp;thumb=1" title="" tabindex="-1" loading="lazy"></iframe></span><span class="tpl-card__body"><span class="tpl-card__title">${t.title}</span><span class="tpl-card__cat">${t.category}</span></span></a></li>`)}</ul>
   <p class="home-more"><a href="/templates">Browse all templates <span aria-hidden="true">→</span></a></p>
 </section>` : '';
 
@@ -276,9 +277,9 @@ export async function pages(ctx) {
 
 An open-source design system for every stack, built for people and agents.
 
-UND UI is an open-source design system with ${n.elements} accessible web components, a CSS-only layer, wrappers for React, Vue, Angular, Svelte and Solid, and native previews for Flutter, SwiftUI, Jetpack Compose and React Native, all built from one set of design tokens.
+UND UI is an open-source design system with ${nComp} accessible web components, a CSS-only layer, wrappers for React, Vue, Angular, Svelte and Solid, and native previews for Flutter, SwiftUI, Jetpack Compose and React Native, all built from one set of design tokens.
 
-v${v} · ${n.elements} web components · MIT
+v${v} · ${nComp} web components · MIT
 
 - [Get started](/docs/getting-started)
 - [Browse components](/components)
@@ -289,7 +290,7 @@ v${v} · ${n.elements} web components · MIT
 ## Start anywhere. Change anything. Ship faster.
 
 - Start anywhere: paste three lines from a CDN into one HTML file, or install from npm, pub.dev, Swift Package Manager or JitPack.
-- Change anything: six themes (Ujala, Kesar, Neem, Mitti, Raat, Sutra) and light and dark modes come from tokens.
+- Change anything: ${ctx.themes.length} themes (${ctx.themes.map((t) => t.name).join(", ")}) and light and dark modes come from tokens.
 - Ship faster: real inputs, labels and errors stay in the light DOM, and you load only the elements a page uses.
 
 ## Works in every stack
@@ -347,6 +348,6 @@ ${FAQ.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
     body,
     markdown,
     faq: FAQ,
-    scripts: [ctx.assets.js('home.js')],
+    scripts: [ctx.assets.js('home.js'), ctx.assets.js('thumbs.js')],
   }];
 }

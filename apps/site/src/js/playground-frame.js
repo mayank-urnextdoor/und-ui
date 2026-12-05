@@ -9,7 +9,7 @@ const html = document.documentElement;
 const loaded = new Set();
 
 function loadTheme(name) {
-  if (name === 'ujala' || loaded.has(name)) return;
+  if (name === 'nabh' || loaded.has(name)) return;
   loaded.add(name);
   const link = document.createElement('link');
   link.rel = 'stylesheet';
@@ -18,7 +18,7 @@ function loadTheme(name) {
 }
 
 function render(data) {
-  const theme = THEME.test(String(data.theme)) ? String(data.theme) : 'ujala';
+  const theme = THEME.test(String(data.theme)) ? String(data.theme) : 'nabh';
   const mode = MODES.has(data.mode) ? data.mode : 'light';
   loadTheme(theme);
   html.setAttribute('data-und-theme', theme);

@@ -6,7 +6,7 @@ import { html, raw } from '../lib/html.mjs';
 export async function pages(ctx) {
   const js = ctx.assets.js('sandbox.js');
   const by = new Map(ctx.components.map((c) => [c.id, c]));
-  const themes = ctx.themes || [{ id: 'ujala', name: 'Ujala' }];
+  const themes = ctx.themes || [{ id: 'nabh', name: 'Nabh' }];
   const sel = (name, label, opts) => html`<label class="sb-field">${label}<select class="field-select" data-sb="${name}">${opts.map(([v, l]) => html`<option value="${v}">${l}</option>`)}</select></label>`;
   const n = ctx.components.filter((c) => c.demos.length).length;
   const body = html`<article class="sb">
@@ -22,7 +22,7 @@ export async function pages(ctx) {
     ${sel('dir', 'Direction', [['ltr', 'Left to right'], ['rtl', 'Right to left']])}
     <label class="sb-field">Find<input class="field-input" type="search" data-sb-q placeholder="Component name" autocomplete="off"></label>
   </div>
-  <div class="sb-stage" data-sb-stage data-und-theme="ujala" data-und-mode="light" dir="ltr">
+  <div class="sb-stage" data-sb-stage data-und-theme="nabh" data-und-mode="light" dir="ltr">
     ${ctx.categories.map((cat) => html`<section class="sb-cat" aria-labelledby="sb-${cat.slug}" data-sb-cat>
       <h2 id="sb-${cat.slug}">${cat.label}</h2>
       <div class="sb-grid">${cat.components.map((id) => by.get(id)).filter((c) => c && c.demos.length).map((c) => html`<section class="sb-item" data-sb-item data-name="${(c.name + ' ' + c.tag).toLowerCase()}" aria-label="${c.name}">

@@ -46,7 +46,7 @@ Yes. Set the `lang` attribute and UND UI uses taller line heights and zero lette
 
 ## How do I change the theme or turn on dark mode?
 
-Set attributes on `<html>` or any element: `data-und-theme` (Ujala, Kesar, Neem, Mitti, Raat or Sutra), `data-und-mode` (light, dark or system) and `data-und-contrast`. Nothing needs a rebuild. See [Theming](/docs/theming) or try the [Themes](/themes) page.
+Set attributes on `<html>` or any element: `data-und-theme` (Nabh, the default, or any other theme such as Ujala, Kesar or Stone), `data-und-mode` (light, dark or system) and `data-und-contrast`. Nothing needs a rebuild. See [Theming](/docs/theming) or try the [Themes](/themes) page.
 
 ## Does it work with a strict Content Security Policy?
 

@@ -15,13 +15,16 @@
     "serve": "node scripts/serve.mjs"
   },
   "dependencies": {
+    "@und-ui/charts": "workspace:*",
     "@und-ui/core": "workspace:*",
     "@und-ui/css": "workspace:*",
     "@und-ui/fonts": "workspace:*",
+    "@und-ui/richtext": "workspace:*",
     "@und-ui/tokens": "workspace:*"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
+    "esbuild": "0.28.2",
     "marked": "18.4.0",
     "yaml": "2.9.1"
   }

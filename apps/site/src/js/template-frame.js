@@ -5,9 +5,9 @@ const MODES = new Set(['light', 'dark']);
 const doc = document.documentElement;
 
 function apply(theme, mode) {
-  const t = THEME_ID.test(theme || '') ? theme : 'ujala';
+  const t = THEME_ID.test(theme || '') ? theme : 'nabh';
   const m = MODES.has(mode) ? mode : 'light';
-  if (t !== 'ujala' && !document.querySelector(`link[data-theme-file="${t}"]`)) {
+  if (t !== 'nabh' && !document.querySelector(`link[data-theme-file="${t}"]`)) {
     const l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = `${doc.getAttribute('data-und-base')}/tokens/css/themes/${t}.css`;

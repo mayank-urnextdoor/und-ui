@@ -42,7 +42,7 @@ if (view) {
   const themeSel = $('[data-tpl-theme]', view), modeBtn = $('[data-tpl-mode]', view), open = $('[data-tpl-open]', view);
   const base = frame.getAttribute('src');
   const params = new URLSearchParams(location.search);
-  const state = { theme: 'ujala', mode: 'light' };
+  const state = { theme: 'nabh', mode: 'light' };
   if (THEME_ID.test(params.get('theme') || '') && [...themeSel.options].some((o) => o.value === params.get('theme'))) state.theme = params.get('theme');
   if (params.get('mode') === 'dark') state.mode = 'dark';
   const url = () => `${base}?theme=${state.theme}&mode=${state.mode}`;
@@ -78,5 +78,5 @@ if (view) {
     status.textContent = ok ? 'Template code copied to the clipboard.' : 'Could not copy. Use the code blocks below.';
     setTimeout(() => { label.textContent = 'Copy code'; }, 1600);
   });
-  if (state.theme !== 'ujala' || state.mode !== 'light') sync(true); else open.href = url();
+  if (state.theme !== 'nabh' || state.mode !== 'light') sync(true); else open.href = url();
 }

@@ -3,7 +3,7 @@ const section = document.querySelector('[data-home-themes]');
 const app = section && section.querySelector('[data-home-app]');
 if (section && app) {
   const base = section.getAttribute('data-themes-base') || '';
-  const loaded = new Set(['ujala']);
+  const loaded = new Set(['nabh']);
   const chips = section.querySelectorAll('[data-home-theme]');
   const label = section.querySelector('[data-home-theme-label]');
   const load = (name) => {

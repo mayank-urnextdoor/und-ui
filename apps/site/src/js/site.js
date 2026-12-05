@@ -13,9 +13,9 @@ root.classList.add('js');
 
 // ---- theme + mode ----
 function applyTheme(t) {
-  if (!THEME_ID.test(t || '')) t = 'ujala';
+  if (!THEME_ID.test(t || '')) t = 'nabh';
   root.setAttribute('data-und-theme', t);
-  if (t !== 'ujala' && !$(`link[href$="/themes/${t}.css"]`)) {
+  if (t !== 'nabh' && !$(`link[href$="/themes/${t}.css"]`)) {
     const l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = `${root.dataset.undBase}/tokens/css/themes/${t}.css`;

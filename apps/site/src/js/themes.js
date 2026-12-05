@@ -9,7 +9,7 @@ if (ex) {
   const modeBtn = ex.querySelector('[data-th-mode]');
   const tryLink = ex.querySelector('[data-th-try]');
   const ID = /^[a-z0-9][a-z0-9-]{0,30}$/;
-  const loaded = new Set(['ujala']);
+  const loaded = new Set(['nabh']);
   let theme = stage.getAttribute('data-und-theme');
   let name = current.textContent;
 

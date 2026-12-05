@@ -10,7 +10,7 @@ const isActive = (page, item) => {
 };
 
 export function themePanel(ctx) {
-  const themes = ctx.themes || [{ id: 'ujala', name: 'Ujala' }];
+  const themes = ctx.themes || [{ id: 'nabh', name: 'Nabh' }];
   return html`<div class="theme-panel" id="theme-panel" role="group" aria-label="Appearance" hidden>
     <p class="theme-panel__h" id="tp-theme">Site theme</p>
     <div class="theme-panel__themes" role="group" aria-labelledby="tp-theme">${themes.map((t) => html`<button type="button" class="theme-opt" data-theme-set="${t.id}" aria-pressed="false"><span class="sw sw-${t.id}" aria-hidden="true"></span>${t.name}</button>`)}</div>

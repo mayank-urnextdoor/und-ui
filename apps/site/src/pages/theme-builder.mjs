@@ -1,14 +1,14 @@
-// /themes/builder: make a theme from one brand colour. The page JS (src/js/theme-builder.js) uses
-// the official generator from @und-ui/tokens when the build staged it (/und/<v>/tokens/generate/),
-// and its own small OKLCH generator otherwise. Preview, contrast report, copy and download.
+// /themes/builder: make a theme from one brand colour with the generator from @und-ui/tokens
+// (generateTheme, bundled by the build into /und/<v>/tokens/generate/index.js). It returns an
+// AA-checked stylesheet; the page previews it, lists any failures, and offers copy and download.
 import { html } from '../lib/html.mjs';
 import { codeBlock } from '../views/partials/code.mjs';
 
-const NEUTRALS = [
-  ['gray', 'Gray'], ['neutral', 'Neutral'], ['sage', 'Sage'], ['sand', 'Sand'], ['warm', 'Warm'], ['midnight', 'Midnight'],
-];
 const TYPEFACES = [
-  ['inter', 'Inter (default)'], ['anek', 'Anek Latin'], ['serif', 'Serif'], ['system', 'System UI'],
+  ['', 'System (default)'],
+  ['"Inter", "Inter Fallback", system-ui, sans-serif', 'Inter'],
+  ['"Anek Latin", "Inter", system-ui, sans-serif', 'Anek Latin'],
+  ['"Noto Serif", Georgia, serif', 'Serif'],
 ];
 const SAMPLE = `/* mybrand.css: load after base.css, then set <html data-und-theme="mybrand"> */
 :where([data-und-theme="mybrand"]) {
@@ -17,14 +17,14 @@ const SAMPLE = `/* mybrand.css: load after base.css, then set <html data-und-the
 }`;
 
 const FAQ = [
-  { q: 'What does the theme builder output?', a: 'One CSS file. It sets the accent scale (12 steps plus translucent steps, for light and dark), points the neutral scale at one of the built-in neutrals, and sets corner radius, typeface and density. Load it after base.css and set data-und-theme to your theme name.' },
-  { q: 'Does my brand colour pass contrast checks?', a: 'The builder checks text on the solid accent and accent text on the canvas against WCAG 2.2 AA (4.5:1) in light and dark, and nudges the solid step lighter or darker when it fails. The report on the page lists each pair.' },
+  { q: 'What does the theme builder output?', a: 'One CSS file with every colour role for light and dark (surfaces, text, borders, accent and status colours), corner radii and font stacks. Load it after base.css and set data-und-theme to your theme name.' },
+  { q: 'Does my brand colour pass contrast checks?', a: 'The generator checks every text and control pair against WCAG 2.2 AA in light and dark and repairs the ones that fail. Anything it cannot repair is listed on the page.' },
   { q: 'Is anything sent to a server?', a: 'No. The theme is generated in your browser and nothing is stored or uploaded.' },
 ];
 
 export async function pages(ctx) {
   const js = ctx.assets.js('theme-builder.js');
-  const gen = ctx.und.files?.generator || null;
+  const gen = ctx.und.files.generator;
   const showcase = html`<div class="tb-show">
     <und-stack gap="4">
       <und-stack direction="row" gap="3" wrap>
@@ -62,10 +62,10 @@ export async function pages(ctx) {
     </und-stack>
   </div>`;
 
-  const body = html`<article class="tb" data-tb data-und-base="${ctx.undUrl('')}"${gen ? html` data-generator="${ctx.undUrl(gen)}"` : ''}>
+  const body = html`<article class="tb" data-tb data-und-base="${ctx.undUrl('')}" data-generator="${ctx.undUrl(gen)}">
   <header class="page-hero">
     <h1>Theme builder</h1>
-    <p class="page-hero__lead">Make an UND UI theme from your brand colour. Pick a colour, a neutral, corners, type and density, check the contrast report, then copy or download the CSS. Everything runs in your browser.</p>
+    <p class="page-hero__lead">Make an UND UI theme from your brand colour. Pick a colour, a grey tint, corners and type, check the contrast report, then copy or download the CSS. Everything runs in your browser.</p>
   </header>
   <p class="tb-nojs" data-tb-nojs>The builder needs JavaScript. Without it, use the CLI: <code>npx @und-ui/cli theme create mybrand --accent "#0b7a75"</code>, or start from the sample below.</p>
   <div class="tb-grid" data-tb-ui hidden>
@@ -83,20 +83,19 @@ export async function pages(ctx) {
         </div>
         <div class="tb-presets" role="group" aria-label="Sample colours">${['#504fec', '#0b7a75', '#d9480f', '#c2255c', '#2b8a3e', '#1c7ed6', '#7048e8', '#212529'].map((c) => html`<button type="button" class="tb-preset" data-tb-preset="${c}" aria-label="Use ${c}" title="${c}"><span class="tb-preset__sw" data-sw="${c}"></span></button>`)}</div>
       </div>
-      <label class="tb-field">Neutral
-        <select class="field-select" name="neutral">${NEUTRALS.map(([v, l]) => html`<option value="${v}">${l}</option>`)}</select>
-      </label>
-      <label class="tb-field">Corners <output name="radiusOut" for="tb-radius">1</output>
-        <input type="range" id="tb-radius" name="radius" min="0" max="2" step="0.25" value="1">
+      <div class="tb-field">
+        <label for="tb-neutral">Grey tint <span class="tb-hint">(optional)</span></label>
+        <div class="tb-color">
+          <input type="color" id="tb-neutral-picker" value="#808080" aria-label="Pick the grey tint">
+          <input class="field-input" id="tb-neutral" name="neutral" value="" placeholder="Same as brand" maxlength="7" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+      <label class="tb-field">Corners <output name="radiusOut" for="tb-radius">10 px</output>
+        <input type="range" id="tb-radius" name="radius" min="0" max="24" step="1" value="10">
       </label>
       <label class="tb-field">Typeface
         <select class="field-select" name="typeface">${TYPEFACES.map(([v, l]) => html`<option value="${v}">${l}</option>`)}</select>
       </label>
-      <fieldset class="tb-field tb-fieldset">
-        <legend>Density</legend>
-        <label><input type="radio" name="density" value="default" checked> Default</label>
-        <label><input type="radio" name="density" value="compact"> Compact</label>
-      </fieldset>
       <p class="tb-hint" data-tb-engine></p>
     </form>
     <section class="tb-preview card-surface" aria-labelledby="tb-preview-h">
@@ -108,8 +107,8 @@ export async function pages(ctx) {
         </div>
       </div>
       <div class="tb-stage" data-tb-stage data-und-theme="mybrand" data-und-mode="light">${showcase}</div>
-      <h3 class="tb-h tb-h--sm">Accent scale</h3>
-      <ol class="tb-scale" data-tb-scale aria-label="Generated accent scale, steps 1 to 12"></ol>
+      <h3 class="tb-h tb-h--sm">Key colours</h3>
+      <ol class="tb-scale" data-tb-scale aria-label="Key colours of the generated theme"></ol>
       <h3 class="tb-h tb-h--sm">Contrast</h3>
       <ul class="tb-report" data-tb-report></ul>
     </section>
@@ -136,13 +135,13 @@ export async function pages(ctx) {
     path: '/themes/builder',
     file: 'themes/builder.html',
     title: 'Theme builder',
-    description: 'Build an UND UI theme from your brand colour: accent and neutral scales for light and dark, corners, type, density and a contrast report.',
+    description: 'Build an UND UI theme from your brand colour: every colour role for light and dark, corners and fonts, checked and repaired for WCAG AA contrast.',
     section: 'themes',
     updated: ctx.und.syncedAt,
     breadcrumbs: [{ name: 'Themes', path: '/themes' }, { name: 'Theme builder', path: '/themes/builder' }],
     sidebar: null,
     body,
-    markdown: `# Theme builder\n\nBuild an UND UI theme from your brand colour at ${ctx.site.baseUrl}/themes/builder. It generates the accent scale for light and dark, maps a neutral, sets corners, typeface and density, checks WCAG AA contrast and outputs one CSS file. From the terminal: \`npx @und-ui/cli theme create mybrand --accent "#0b7a75"\`.\n\n${FAQ.map((f) => `## ${f.q}\n\n${f.a}`).join('\n\n')}\n`,
+    markdown: `# Theme builder\n\nBuild an UND UI theme from your brand colour at ${ctx.site.baseUrl}/themes/builder. It generates every colour role for light and dark, sets corners and fonts, checks and repairs WCAG AA contrast and outputs one CSS file. From the terminal: \`npx @und-ui/cli theme create mybrand --accent "#0b7a75"\`.\n\n${FAQ.map((f) => `## ${f.q}\n\n${f.a}`).join('\n\n')}\n`,
     faq: FAQ,
     scripts: [js],
     und: { autoload: true },

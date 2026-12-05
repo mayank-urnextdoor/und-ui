@@ -20,7 +20,7 @@ function decls(css, name) {
 
 export function themeColors(undDir, id, { dark = false } = {}) {
   const base = read(join(undDir, 'tokens/css/base.css'));
-  const theme = id === 'ujala' ? '' : read(join(undDir, `tokens/css/themes/${id}.css`));
+  const theme = id === 'nabh' ? '' : read(join(undDir, `tokens/css/themes/${id}.css`));
   const pick = (list) => (list.length ? (dark ? list[Math.min(1, list.length - 1)] : list[0]) : null);
   const resolve = (name, depth = 0) => {
     if (depth > 8) return null;

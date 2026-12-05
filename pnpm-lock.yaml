@@ -227,6 +227,9 @@ importers:
 
   apps/site:
     dependencies:
+      '@und-ui/charts':
+        specifier: workspace:*
+        version: link:../../packages/charts
       '@und-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -236,6 +239,9 @@ importers:
       '@und-ui/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
+      '@und-ui/richtext':
+        specifier: workspace:*
+        version: link:../../packages/richtext
       '@und-ui/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -243,6 +249,9 @@ importers:
       '@resvg/resvg-js':
         specifier: 2.6.2
         version: 2.6.2
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
       marked:
         specifier: 18.4.0
         version: 18.4.0
