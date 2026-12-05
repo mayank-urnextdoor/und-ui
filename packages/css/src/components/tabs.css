@@ -66,7 +66,10 @@
     background-image: linear-gradient(var(--_indicator), var(--_indicator));
     background-repeat: no-repeat;
     background-position: center bottom;
-    background-size: calc(100% - 2 * var(--und-tabs-tab-padding-inline, var(--und-space-3, 0.75rem))) var(--und-tabs-indicator-width, 2px);
+    background-size: calc(
+        100% - 2 * var(--und-tabs-tab-padding-inline, var(--und-space-3, 0.75rem))
+      )
+      var(--und-tabs-indicator-width, 2px);
     color: var(--und-fg-muted, #5b616e);
     font: inherit;
     font-size: var(--und-text-body-sm-size, 0.875rem);
@@ -87,6 +90,10 @@
     margin-inline-end: calc(-1 * var(--und-border-width, 1px));
     background-position: right center;
     background-size: var(--und-tabs-indicator-width, 2px) calc(100% - 1rem);
+  }
+
+  :where(.und-tabs--vertical) .und-tabs__tab:dir(rtl) {
+    background-position: left center;
   }
 
   .und-tabs__tab:hover {

@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -29,10 +30,10 @@ export const commandPaletteStyles = css`
 
     .search {
       display: flex;
-      gap: var(--und-space-3, 0.75rem);
+      gap: var(--und-space-2, 0.5rem);
       align-items: center;
-      padding-block: var(--und-space-3, 0.75rem);
-      padding-inline: var(--und-space-4, 1rem);
+      padding-block: var(--und-command-palette-search-padding-block, var(--und-space-3, 0.75rem));
+      padding-inline: var(--und-command-palette-search-padding-inline, var(--und-space-4, 1rem));
       border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
       color: var(--und-fg-muted, #4b5060);
     }
@@ -46,12 +47,13 @@ export const commandPaletteStyles = css`
     .input {
       flex: 1 1 auto;
       min-inline-size: 0;
-      padding: var(--und-space-1, 0.25rem);
+      padding: 0;
       border: 0;
       background: transparent;
       color: var(--und-fg-default, #1b1d26);
       font: inherit;
-      font-size: 1rem;
+      font-size: var(--und-text-body-md-size, 1rem);
+      line-height: var(--und-text-body-md-lh, 1.5);
       outline: none;
     }
 
@@ -67,28 +69,32 @@ export const commandPaletteStyles = css`
     .list {
       flex: 1 1 auto;
       min-block-size: 0;
-      padding: var(--und-space-2, 0.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: var(--und-space-0-5, 0.125rem);
+      padding: var(--und-space-1, 0.25rem);
       overflow: auto;
       overscroll-behavior: contain;
     }
 
     .group-label {
-      padding-block: var(--und-space-2, 0.5rem) var(--und-space-1, 0.25rem);
-      padding-inline: var(--und-space-2, 0.5rem);
+      padding-block: var(--und-space-1, 0.25rem);
+      padding-inline: var(--und-space-3, 0.75rem);
       color: var(--und-fg-muted, #4b5060);
-      font-size: 0.75rem;
-      font-weight: var(--und-font-weight-semibold, 600);
+      font-size: var(--und-text-body-sm-size, 0.875rem);
+      line-height: var(--und-text-body-sm-lh, 1.25);
     }
 
     .option {
       box-sizing: border-box;
       display: flex;
-      gap: var(--und-space-3, 0.75rem);
+      gap: var(--und-space-2, 0.5rem);
       align-items: center;
-      min-block-size: max(2.5rem, var(--und-target-min, 24px));
-      padding-block: var(--und-space-1, 0.25rem);
+      min-block-size: max(2.25rem, var(--und-target-min, 24px));
+      padding-block: var(--und-space-2, 0.5rem);
       padding-inline: var(--und-space-3, 0.75rem);
-      border-radius: var(--und-radius-control, 0.375rem);
+      border-radius: var(--und-command-palette-item-radius, var(--und-radius-md, 0.5rem));
+      font-size: var(--und-text-label-md-size, 0.875rem);
       cursor: pointer;
       user-select: none;
     }
@@ -116,9 +122,10 @@ export const commandPaletteStyles = css`
     }
 
     .empty {
-      padding-block: var(--und-space-6, 1.5rem);
+      padding-block: var(--und-space-8, 2rem);
       padding-inline: var(--und-space-4, 1rem);
       color: var(--und-fg-muted, #4b5060);
+      font-size: var(--und-text-body-sm-size, 0.875rem);
       text-align: center;
     }
 
@@ -130,7 +137,7 @@ export const commandPaletteStyles = css`
       padding-inline: var(--und-space-4, 1rem);
       border-block-start: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
       color: var(--und-fg-muted, #4b5060);
-      font-size: 0.8125rem;
+      font-size: var(--und-text-body-sm-size, 0.875rem);
     }
 
     .hints kbd {

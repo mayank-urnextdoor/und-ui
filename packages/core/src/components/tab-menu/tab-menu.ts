@@ -33,6 +33,10 @@ export type TabMenuOrientation = 'horizontal' | 'vertical';
  * @cssprop [--und-tab-menu-font-weight] - Font weight of links.
  * @cssprop [--und-tab-menu-indicator-width] - Thickness of the current-page indicator.
  * @cssprop [--und-tab-menu-indicator-color] - Color of the current-page indicator.
+ * @cssprop [--und-tab-menu-radius] - Corner radius of a link.
+ * @cssprop [--und-tab-menu-hover-bg] - Link background on hover.
+ * @cssprop [--und-tab-menu-pressed-bg] - Link background while pressed.
+ * @cssprop [--und-tab-menu-selected-font-weight] - Font weight of the current link.
  */
 export class UndTabMenu extends UndElement {
   static override tagName = 'und-tab-menu';

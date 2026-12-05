@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /** Shadow styles for `und-mobile-nav` (the off-canvas panel is an `und-drawer`). */
@@ -18,9 +19,9 @@ export const mobileNavStyles = css`
       justify-content: center;
       min-block-size: var(--und-target-min, 24px);
       min-inline-size: var(--und-target-min, 24px);
-      padding: var(--und-mobile-nav-toggle-padding, 0.5rem);
+      padding: var(--und-mobile-nav-toggle-padding, var(--und-space-2, 0.5rem));
       border: 0;
-      border-radius: var(--und-mobile-nav-toggle-radius, 0.375rem);
+      border-radius: var(--und-mobile-nav-toggle-radius, var(--und-radius-md, 0.5rem));
       background: transparent;
       color: var(--und-fg-default, #1a1d21);
       cursor: pointer;
@@ -28,7 +29,14 @@ export const mobileNavStyles = css`
     }
 
     .toggle:hover {
-      background: var(--und-bg-subtle, #f3f4f7);
+      background: var(--und-mobile-nav-toggle-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
+    }
+
+    .toggle:active {
+      background: var(
+        --und-mobile-nav-toggle-pressed-bg,
+        var(--und-bg-muted-hover, rgb(0 0 0 / 10%))
+      );
     }
 
     .toggle:focus-visible {
@@ -37,8 +45,8 @@ export const mobileNavStyles = css`
     }
 
     .icon {
-      inline-size: 1.5rem;
-      block-size: 1.5rem;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
     }
 
     @media (pointer: coarse) {

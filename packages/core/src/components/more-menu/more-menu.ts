@@ -21,6 +21,9 @@ import { moreMenuStyles } from './more-menu.styles.js';
  *
  * @cssprop [--und-menu-min-width] - Minimum inline size of the menu.
  * @cssprop [--und-menu-radius] - Corner radius of the menu.
+ * @cssprop [--und-more-menu-size] - Size of the trigger button.
+ * @cssprop [--und-more-menu-radius] - Corner radius of the trigger button.
+ * @cssprop [--und-more-menu-pressed-bg] - Trigger background while pressed.
  *
  * @cssstate open - The menu is open.
  *

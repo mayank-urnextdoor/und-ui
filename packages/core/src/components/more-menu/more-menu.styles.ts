@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /** Shadow styles for the built-in trigger of `und-more-menu` (on top of the menu styles). */
@@ -7,11 +8,11 @@ export const moreMenuStyles = css`
       display: inline-grid;
       place-items: center;
       box-sizing: border-box;
-      inline-size: 2.25rem;
-      block-size: 2.25rem;
+      inline-size: var(--und-more-menu-size, 2rem);
+      block-size: var(--und-more-menu-size, 2rem);
       padding: 0;
       border: 0;
-      border-radius: var(--und-radius-control, 0.375rem);
+      border-radius: var(--und-more-menu-radius, var(--und-radius-md, 0.5rem));
       background: transparent;
       color: var(--und-fg-muted, #4b5060);
       font: inherit;
@@ -30,8 +31,12 @@ export const moreMenuStyles = css`
     }
 
     .trigger svg {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    .trigger:active {
+      background: var(--und-more-menu-pressed-bg, var(--und-bg-muted-hover, #e4e6ee));
     }
 
     @media (pointer: coarse) {

@@ -33,6 +33,8 @@ export interface MobileNavOpenChangeDetail {
  *
  * @cssprop [--und-mobile-nav-toggle-padding] - Padding of the toggle button.
  * @cssprop [--und-mobile-nav-toggle-radius] - Corner radius of the toggle button.
+ * @cssprop [--und-mobile-nav-toggle-hover-bg] - Toggle background on hover.
+ * @cssprop [--und-mobile-nav-toggle-pressed-bg] - Toggle background while pressed.
  * @cssprop [--und-drawer-size] - Inline size of the panel.
  *
  * @cssstate open - The panel is open.

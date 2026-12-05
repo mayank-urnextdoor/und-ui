@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -32,27 +33,32 @@ export const topNavStyles = css`
 const control = css`
   box-sizing: border-box;
   display: inline-flex;
-  gap: 0.4em;
+  gap: var(--und-space-2, 0.5rem);
   align-items: center;
-  min-block-size: var(--und-top-nav-item-height, 2.5rem);
+  min-block-size: var(--und-top-nav-item-height, 2rem);
   min-inline-size: var(--und-target-min, 24px);
   padding-block: 0;
-  padding-inline: var(--und-top-nav-item-padding-inline, 0.75rem);
+  padding-inline: var(--und-top-nav-item-padding-inline, var(--und-space-3, 0.75rem));
   border: 0;
-  border-block-end: var(--und-top-nav-indicator-width, 2px) solid var(--_indicator);
-  border-radius: 0;
+  border-block-end: 0;
+  border-radius: var(--und-top-nav-item-radius, var(--und-radius-md, 0.5rem));
   background: transparent;
   color: var(--und-fg-muted, #4a5059);
   font: inherit;
-  font-weight: var(--und-top-nav-font-weight, 600);
+  font-size: var(--und-text-label-md-size, 0.875rem);
+  font-weight: var(--und-top-nav-font-weight, 500);
   line-height: 1.5;
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--und-duration-fast, 120ms) ease,
+    color var(--und-duration-fast, 120ms) ease;
 `;
 
 const controlStates = css`
   .control:hover {
+    background: var(--und-top-nav-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
     color: var(--und-fg-default, #1a1d21);
   }
 
@@ -74,7 +80,8 @@ const controlStates = css`
     }
 
     .control[aria-current] {
-      border-block-end-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
     }
 
     .control:focus-visible {
@@ -86,8 +93,6 @@ const controlStates = css`
 export const topNavItemStyles = css`
   @layer und.components {
     :host {
-      --_indicator: transparent;
-
       display: inline-flex;
     }
 
@@ -95,16 +100,14 @@ export const topNavItemStyles = css`
       display: none;
     }
 
-    :host([current]) {
-      --_indicator: var(--und-top-nav-indicator-color, var(--und-accent-solid, #504bf2));
-    }
-
     .control {
       ${control}
     }
 
     .control[aria-current] {
+      background: var(--und-top-nav-selected-bg, var(--und-bg-muted, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1a1d21);
+      font-weight: var(--und-top-nav-selected-font-weight, 600);
     }
 
     ${controlStates}
@@ -114,8 +117,6 @@ export const topNavItemStyles = css`
 export const topNavMenuStyles = css`
   @layer und.components {
     :host {
-      --_indicator: transparent;
-
       position: relative;
       display: inline-flex;
     }
@@ -129,15 +130,12 @@ export const topNavMenuStyles = css`
       position: static;
     }
 
-    :host([open]) {
-      --_indicator: var(--und-top-nav-indicator-color, var(--und-accent-solid, #504bf2));
-    }
-
     .control {
       ${control}
     }
 
     :host([open]) .control {
+      background: var(--und-top-nav-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1a1d21);
     }
 
@@ -161,12 +159,15 @@ export const topNavMenuStyles = css`
       z-index: var(--und-z-dropdown, 10);
       min-inline-size: var(--und-top-nav-panel-min-width, 14rem);
       max-inline-size: 100vw;
-      padding: var(--und-top-nav-panel-padding, 0.75rem);
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
-      border-radius: var(--und-top-nav-panel-radius, var(--und-shape-popover, 0.5rem));
+      padding: var(--und-top-nav-panel-padding, var(--und-space-1, 0.25rem));
+      border: var(--und-top-nav-panel-border-width, 0) solid var(--und-border-subtle, #d9dbe3);
+      border-radius: var(--und-top-nav-panel-radius, var(--und-radius-xl, 0.75rem));
       background: var(--und-bg-raised, #fff);
       color: var(--und-fg-default, #1a1d21);
-      box-shadow: var(--und-shadow-2, 0 2px 4px #13151f0f, 0 4px 12px #13151f1a);
+      box-shadow: var(
+        --und-top-nav-panel-shadow,
+        var(--und-shadow-1, 0 1px 1px #0000001a, 0 2px 8px #0000001a)
+      );
     }
 
     .panel[hidden] {
@@ -207,7 +208,7 @@ export const topNavMenuStyles = css`
     :host([variant='mega']) .featured.has-content {
       display: block;
       padding: var(--und-top-nav-mega-padding, 1.5rem);
-      border-radius: var(--und-top-nav-panel-radius, var(--und-shape-popover, 0.5rem));
+      border-radius: var(--und-top-nav-panel-radius, var(--und-radius-xl, 0.75rem));
       background: var(--und-bg-subtle, #f3f4f7);
     }
 
@@ -221,15 +222,15 @@ export const topNavMenuStyles = css`
       display: flex;
       align-items: center;
       min-block-size: var(--und-target-min, 24px);
-      padding-block: 0.25rem;
-      padding-inline: 0.5rem;
-      border-radius: 0.25rem;
+      padding-block: var(--und-space-2, 0.5rem);
+      padding-inline: var(--und-space-3, 0.75rem);
+      border-radius: var(--und-top-nav-item-radius, var(--und-radius-md, 0.5rem));
       color: var(--und-fg-default, #1a1d21);
       text-decoration: none;
     }
 
     ::slotted(a:hover) {
-      background: var(--und-bg-subtle, #f3f4f7);
+      background: var(--und-top-nav-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
     }
 
     ::slotted(a:focus-visible) {
@@ -238,8 +239,8 @@ export const topNavMenuStyles = css`
     }
 
     ::slotted(a[aria-current]) {
-      font-weight: var(--und-top-nav-font-weight, 600);
-      text-decoration: underline;
+      background: var(--und-top-nav-selected-bg, var(--und-bg-muted, rgb(0 0 0 / 6%)));
+      font-weight: var(--und-top-nav-selected-font-weight, 600);
     }
 
     @media (pointer: coarse) {

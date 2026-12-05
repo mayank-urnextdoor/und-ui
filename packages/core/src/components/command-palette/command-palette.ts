@@ -129,6 +129,9 @@ export function matchesCombo(event: KeyboardEvent, combo: string): boolean {
  * @csspart hints - The default footer hints.
  *
  * @cssprop [--und-command-palette-width] - Preferred inline size.
+ * @cssprop [--und-command-palette-search-padding-block] - Block padding of the search row.
+ * @cssprop [--und-command-palette-search-padding-inline] - Inline padding of the search row.
+ * @cssprop [--und-command-palette-item-radius] - Corner radius of an option.
  *
  * @cssstate open - The palette is open.
  *

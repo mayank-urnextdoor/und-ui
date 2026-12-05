@@ -51,6 +51,10 @@ export const tabsStyles = css`
       background-size: var(--und-tabs-indicator-width, 2px) calc(100% - 1rem);
     }
 
+    :host([orientation='vertical']:dir(rtl)) ::slotted(und-tab[selected]) {
+      background-position: left center;
+    }
+
     @media (forced-colors: active) {
       :host([orientation='vertical']) ::slotted(und-tab[selected]) {
         border-inline-end: calc(var(--und-tabs-indicator-width, 2px) * 2) solid Highlight;
@@ -76,15 +80,18 @@ export const tabStyles = css`
       padding-block: 0;
       padding-inline: var(--und-tabs-tab-padding-inline, var(--und-space-3, 0.75rem));
       border-block-end: 0;
-    border-radius: var(--und-tabs-tab-radius, var(--und-radius-md, 0.5rem));
-    background-color: transparent;
-    background-image: linear-gradient(var(--_indicator), var(--_indicator));
-    background-repeat: no-repeat;
-    background-position: center bottom;
-    background-size: calc(100% - 2 * var(--und-tabs-tab-padding-inline, var(--und-space-3, 0.75rem))) var(--und-tabs-indicator-width, 2px);
+      border-radius: var(--und-tabs-tab-radius, var(--und-radius-md, 0.5rem));
+      background-color: transparent;
+      background-image: linear-gradient(var(--_indicator), var(--_indicator));
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-size: calc(
+          100% - 2 * var(--und-tabs-tab-padding-inline, var(--und-space-3, 0.75rem))
+        )
+        var(--und-tabs-indicator-width, 2px);
       color: var(--und-fg-muted, #5b616e);
       font-size: var(--und-text-body-sm-size, 0.875rem);
-    font-weight: var(--und-tabs-font-weight, 400);
+      font-weight: var(--und-tabs-font-weight, 400);
       line-height: 1.5;
       white-space: nowrap;
       cursor: pointer;
@@ -134,7 +141,10 @@ export const tabStyles = css`
 
     @media (pointer: coarse) {
       :host {
-        min-block-size: max(var(--und-tabs-tab-height, 2.25rem), var(--und-target-min-coarse, 44px));
+        min-block-size: max(
+          var(--und-tabs-tab-height, 2.25rem),
+          var(--und-target-min-coarse, 44px)
+        );
       }
     }
 
