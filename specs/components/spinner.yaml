@@ -31,6 +31,12 @@ props:
     default: false
     attribute: decorative
     description: Hides the spinner from assistive technology where the busy state is already exposed (a loading button, an aria-busy region).
+  shade:
+    type: enum
+    values: [default, subtle, on-media, inherit]
+    default: default
+    attribute: shade
+    description: 'Colour: `default` (accent), `subtle` (secondary text colour), `on-media` (white, for dark or photo backgrounds) or `inherit` (the current text colour, such as inside a button).'
 
 states: [loading]
 

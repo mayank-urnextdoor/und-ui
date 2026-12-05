@@ -39,6 +39,31 @@ props:
     default: 'lazy'
     attribute: loading
     description: 'Image loading strategy.'
+  busy:
+    type: boolean
+    default: false
+    attribute: busy
+    description: 'Shows that the image is uploading or loading: a spinner over the image, or a shimmer while there is no image. Sets `aria-busy` on the host.'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Dims the thumbnail and makes the remove button inert.'
+  removable:
+    type: boolean
+    default: false
+    attribute: removable
+    description: 'Adds an overlaid remove button that fires `und-remove`.'
+  showRemoveOn:
+    type: enum
+    values: [hover, always]
+    default: hover
+    attribute: show-remove-on
+    description: 'When the remove button shows: `hover` (on hover and keyboard focus, and always on touch screens) or `always`.'
+  removeLabel:
+    type: string
+    attribute: remove-label
+    description: 'Accessible name of the remove button (localise it, and name the file, for example "Remove beach.jpg").'
 
 events:
   - name: und-load

@@ -40,7 +40,7 @@
     --_fg: var(--_on);
     --_border: var(--_solid);
     --_border-hover: var(--_solid-hover);
-    --_height: var(--und-button-height, var(--und-size-element-md, 2rem));
+    --_height: var(--und-button-height, var(--und-button-element-md, 2rem));
 
     box-sizing: border-box;
     display: inline-flex;
@@ -53,7 +53,7 @@
     padding-block: 0;
     padding-inline: var(--und-button-padding-inline, 0.75rem);
     border: var(--und-border-width-thin, 1px) solid var(--_border);
-    border-radius: var(--und-button-radius, var(--und-radius-element, var(--und-shape-control, 0.5rem)));
+    border-radius: var(--und-button-radius, var(--und-button-element-radius, var(--und-shape-control, 0.5rem)));
     background-color: var(--_bg);
     color: var(--_fg);
     font: inherit;
@@ -219,14 +219,14 @@
 
   /* Sizes */
   .und-button--sm {
-    --_height: var(--und-button-height-sm, var(--und-size-element-sm, 1.75rem));
+    --_height: var(--und-button-height-sm, var(--und-button-element-sm, 1.75rem));
 
     padding-inline: var(--und-button-padding-inline-sm, 0.625rem);
     font-size: var(--und-button-font-size-sm, 0.8125rem);
   }
 
   .und-button--lg {
-    --_height: var(--und-button-height-lg, var(--und-size-element-lg, 2.25rem));
+    --_height: var(--und-button-height-lg, var(--und-button-element-lg, 2.25rem));
 
     padding-inline: var(--und-button-padding-inline-lg, 1rem);
     font-size: var(--und-button-font-size-lg, 0.9375rem);
@@ -322,7 +322,7 @@
 
   /* Icon-only: square, sized by the control height (twin of <und-icon-button>) */
   .und-button--icon {
-    --_height: var(--und-icon-button-size, var(--und-size-element-md, 2rem));
+    --_height: var(--und-icon-button-size, var(--und-button-element-md, 2rem));
 
     inline-size: var(--_height);
     padding-inline: 0;
@@ -331,14 +331,14 @@
   }
 
   .und-button--icon.und-button--sm {
-    --_height: var(--und-icon-button-size-sm, var(--und-size-element-sm, 1.75rem));
+    --_height: var(--und-icon-button-size-sm, var(--und-button-element-sm, 1.75rem));
 
     padding-inline: 0;
     font-size: var(--und-icon-button-icon-size-sm, var(--und-size-icon-sm, 1rem));
   }
 
   .und-button--icon.und-button--lg {
-    --_height: var(--und-icon-button-size-lg, var(--und-size-element-lg, 2.25rem));
+    --_height: var(--und-icon-button-size-lg, var(--und-button-element-lg, 2.25rem));
 
     padding-inline: 0;
     font-size: var(--und-icon-button-icon-size-lg, var(--und-size-icon-lg, 1.5rem));

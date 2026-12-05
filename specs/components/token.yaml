@@ -34,6 +34,18 @@ props:
     default: 'Remove {label}'
     attribute: remove-label
     description: Accessible name of the remove button; {label} is replaced by the token text.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: 'Height: `sm` 20px, `md` 24px, `lg` 28px.'
+  color:
+    type: enum
+    values: [default, blue, cyan, gray, green, orange, pink, purple, red, teal, yellow]
+    default: default
+    attribute: color
+    description: 'Colour: `default` (a neutral tint) or a categorical colour (a tinted fill with dark text).'
 
 events:
   - name: und-remove

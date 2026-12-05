@@ -40,6 +40,11 @@ props:
     attribute: rel
     description: Link relationship.
     platforms: [web, css]
+  elevation:
+    type: enum
+    values: [none, low, med, high]
+    attribute: elevation
+    description: 'Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`.'
 
 slots:
   default: Body content.

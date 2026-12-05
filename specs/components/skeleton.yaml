@@ -26,6 +26,22 @@ props:
     default: 1
     attribute: lines
     description: Number of text lines; the last of several is shorter.
+  radius:
+    type: enum
+    values: [none, '0', '1', '2', '3', '4', rounded]
+    attribute: radius
+    description: 'Corner radius: `none`/`0` square, `1` 4px, `2` 8px, `3`/`4` 12px (the default), `rounded` a pill. A circle stays round.'
+  effect:
+    type: enum
+    values: [pulse, shimmer, none]
+    default: pulse
+    attribute: effect
+    description: 'Animation: `pulse` (a stepped fade), `shimmer` (a moving highlight) or `none`.'
+  index:
+    type: number
+    default: 0
+    attribute: index
+    description: 'Position in a group of skeletons; each step delays the fade by 100ms so the group fades in a wave.'
 
 states: [loading]
 

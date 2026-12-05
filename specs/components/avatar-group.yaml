@@ -34,6 +34,12 @@ props:
     default: '{count} more'
     attribute: more-label
     description: Spoken text of the counter; {count} is replaced by the locale-formatted hidden count.
+  shape:
+    type: enum
+    values: [circle, rounded, square]
+    default: circle
+    attribute: shape
+    description: 'Corner style of the rings and the "+N" counter; match it to the avatars.'
 
 slots:
   default: und-avatar elements.

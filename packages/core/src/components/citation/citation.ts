@@ -281,11 +281,7 @@ export class UndCitation extends UndElement {
         src ? html`<span class="icon" aria-hidden="true"><img src=${src} alt="" /></span>` : nothing
       }<span class="title">${this.sourceTitle || number}</span>`;
     }
-    return html`<span class="bracket" aria-hidden="true">[</span>${number}<span
-        class="bracket"
-        aria-hidden="true"
-        >]</span
-      >`;
+    return html`${`[${number}]`}`;
   }
 
   protected override render(): TemplateResult {
