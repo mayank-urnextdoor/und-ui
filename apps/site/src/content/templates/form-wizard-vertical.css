@@ -1,0 +1,10 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-form-wizard-vertical { box-sizing: border-box; display: grid; grid-template-columns: 16rem minmax(0, 1fr) 16rem; gap: var(--und-space-8); min-block-size: 100dvh; padding: var(--und-space-8) var(--und-space-6); background: var(--und-bg-surface); }
+.tpl-form-wizard-vertical__rail { display: flex; flex-direction: column; gap: var(--und-space-6); align-self: start; position: sticky; inset-block-start: var(--und-space-8); }
+.tpl-form-wizard-vertical__main { display: flex; flex-direction: column; gap: var(--und-space-6); max-inline-size: 40rem; }
+.tpl-form-wizard-vertical__main [data-step] { display: flex; flex-direction: column; gap: var(--und-space-5); }
+.tpl-form-wizard-vertical__main [data-step][hidden] { display: none; }
+.tpl-form-wizard-vertical__foot { display: flex; justify-content: space-between; }
+.tpl-form-wizard-vertical__guide { display: flex; flex-direction: column; gap: var(--und-space-3); align-self: start; }
+@media (max-width: 64rem) { .tpl-form-wizard-vertical { grid-template-columns: 14rem minmax(0, 1fr); } .tpl-form-wizard-vertical__guide { display: none; } }
+@media (max-width: 40rem) { .tpl-form-wizard-vertical { grid-template-columns: minmax(0, 1fr); } .tpl-form-wizard-vertical__rail { position: static; } }

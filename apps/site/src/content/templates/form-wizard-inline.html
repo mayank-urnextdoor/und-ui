@@ -1,0 +1,39 @@
+<!-- template: {"title":"Inline Wizard","category":"Form","description":"An accordion wizard stacking every step in one column: the active step expands in place and finished steps collapse to one line with a way back in."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-form-wizard-inline">
+  <div class="tpl-form-wizard-inline__col">
+    <und-heading level="1" size="xl">Set up your store</und-heading>
+    <und-accordion type="single">
+      <details open><summary>1. Store details</summary>
+        <und-form-layout class="tpl-form-wizard-inline__body">
+          <und-text-field label="Store name" value="Menon Spices" required></und-text-field>
+          <und-text-field label="Support email" type="email" value="care@menonspices.example.in"></und-text-field>
+          <und-select label="Currency"><select><option>Indian rupee (INR)</option><option>US dollar (USD)</option></select></und-select>
+        </und-form-layout>
+      </details>
+      <details><summary>2. Shipping</summary>
+        <und-form-layout class="tpl-form-wizard-inline__body">
+          <und-text-field label="Dispatch city" value="Kochi"></und-text-field>
+          <und-number-input label="Free shipping above (INR)" value="999" min="0"></und-number-input>
+          <und-switch label="Offer cash on delivery" checked></und-switch>
+        </und-form-layout>
+      </details>
+      <details><summary>3. Payments</summary>
+        <und-radio-group label="Payment methods" value="upi" class="tpl-form-wizard-inline__body">
+          <und-radio value="upi" label="UPI and cards"></und-radio>
+          <und-radio value="cod" label="Cash on delivery only"></und-radio>
+        </und-radio-group>
+      </details>
+      <details><summary>4. Launch checks</summary>
+        <ul class="tpl-form-wizard-inline__checks tpl-form-wizard-inline__body">
+          <li><und-status-dot tone="success"></und-status-dot> Domain connected</li>
+          <li><und-status-dot tone="success"></und-status-dot> Tax details verified</li>
+          <li><und-status-dot tone="warning"></und-status-dot> Payment test pending</li>
+        </ul>
+      </details>
+    </und-accordion>
+    <div class="tpl-form-wizard-inline__foot">
+      <und-button variant="solid" tone="primary" data-next>Continue</und-button>
+    </div>
+  </div>
+</main>

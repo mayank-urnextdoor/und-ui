@@ -1,0 +1,8 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-form-wizard { box-sizing: border-box; display: flex; flex-direction: column; min-block-size: 100dvh; background: var(--und-bg-surface); }
+.tpl-form-wizard__head { display: flex; flex-direction: column; gap: var(--und-space-5); padding: var(--und-space-6); border-block-end: var(--und-border-width) solid var(--und-border-subtle); }
+.tpl-form-wizard__title-row { display: flex; align-items: center; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-form-wizard__content { flex: 1; inline-size: 100%; max-inline-size: 40rem; margin-inline: auto; padding: var(--und-space-8) var(--und-space-6); box-sizing: border-box; }
+.tpl-form-wizard__content [data-step] { display: flex; flex-direction: column; gap: var(--und-space-5); }
+.tpl-form-wizard__content [data-step][hidden] { display: none; }
+.tpl-form-wizard__foot { display: flex; justify-content: space-between; gap: var(--und-space-3); padding: var(--und-space-4) var(--und-space-6); border-block-start: var(--und-border-width) solid var(--und-border-subtle); }
