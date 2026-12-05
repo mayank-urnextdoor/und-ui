@@ -22,15 +22,24 @@ if (ex) {
     l.href = `${base}${id}.css`;
     document.head.append(l);
   };
+  const isFrame = stage.hasAttribute('data-th-frame');
+  const post = () => {
+    if (!isFrame) return;
+    const msg = { type: 'und-template', theme: stage.getAttribute('data-und-theme'), mode: stage.getAttribute('data-und-mode') };
+    try { stage.contentWindow.postMessage(msg, location.origin); } catch { /* frame not ready */ }
+  };
+  if (isFrame) stage.addEventListener('load', post);
   const setMode = (dark) => {
     stage.setAttribute('data-und-mode', dark ? 'dark' : 'light');
+    post();
     modeBtn?.setAttribute('aria-pressed', String(dark));
   };
   const pick = (b) => {
     theme = b.dataset.thPick;
     name = b.dataset.thName;
-    load(theme);
+    if (!isFrame) load(theme);
     stage.setAttribute('data-und-theme', theme);
+    post();
     if (b.dataset.thDark) setMode(true);
     current.textContent = name;
     tryLink.href = `/playground?theme=${theme}`;

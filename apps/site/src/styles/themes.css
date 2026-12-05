@@ -48,3 +48,4 @@
 .th-card__meta { font-size: 0.875rem; color: var(--und-fg-muted); }
 .th-swatches { height: 3rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--site-line); }
 .th-sw { display: flex; align-items: center; height: 100%; padding: 0 0.9rem; }
+.th-stage__frame { display: block; width: 100%; height: min(78vh, 900px); min-height: 560px; border: 1px solid var(--site-line); border-radius: 12px; background: #fff; }

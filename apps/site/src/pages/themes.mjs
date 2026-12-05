@@ -72,6 +72,8 @@ export async function pages(ctx) {
   const base = ctx.undUrl('tokens/css/themes/');
   const n = themes.length;
   const first = themes[0];
+  // The theme-showcase template (when present) is the live page, as on the Astryx docsite.
+  const showcaseTpl = (ctx.templates || []).find((t) => t.slug === 'theme-showcase');
 
   const tiles = themes.map((t, i) => html`<li><button type="button" class="th-tile th-tile--${t.id}" data-th-pick="${t.id}" data-th-name="${t.name}" data-th-dark="${t.darkOnly ? '1' : ''}" aria-pressed="${i === 0 ? 'true' : 'false'}">
       <span class="th-tile__dot" aria-hidden="true"></span><span class="th-tile__name">${t.name}</span>${t.darkOnly ? html`<span class="th-tile__tag">Dark</span>` : ''}
@@ -108,7 +110,9 @@ export async function pages(ctx) {
     <section class="th-stage card-surface" aria-labelledby="showcase-title">
       <h2 id="showcase-title" class="sr-only">Live showcase</h2>
       <p class="th-stage__label"><span data-th-current>${first.name}</span> theme, live. These are real UND UI elements.</p>
-      <div class="th-stage__canvas" data-th-stage data-und-theme="${first.id}" data-und-mode="light">${SHOWCASE}</div>
+      ${showcaseTpl
+        ? html`<iframe class="th-stage__frame" data-th-stage data-th-frame data-und-theme="${first.id}" data-und-mode="light" src="${showcaseTpl.framePath}?theme=${first.id}&amp;mode=light" title="Theme showcase: a sample shop page built from UND UI components"></iframe>`
+        : html`<div class="th-stage__canvas" data-th-stage data-und-theme="${first.id}" data-und-mode="light">${SHOWCASE}</div>`}
     </section>
   </div>
 

@@ -25,6 +25,7 @@ export const CSS_ORDER = [
   'theme-builder.css',
   'templates.css',
   'playground.css',
+  'sandbox.css',
   'blog.css',
   'community.css',
   'code.css',

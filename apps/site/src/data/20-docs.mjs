@@ -5,7 +5,7 @@
 // (front matter stripped) is kept as the page's Markdown twin. The FAQ doc also gets
 // `faq: [{ q, a }]` from its question headings and the first paragraph under each.
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { Lexer } from 'marked';
@@ -77,6 +77,26 @@ export default async function docsData(ctx) {
     };
     if (slug === 'faq') doc.faq = extractFaq(body);
     docs.push(doc);
+  }
+
+  // The CLI guide lives in the repo (docs/cli.md, staged by und-source) so it has one source of truth.
+  const cliMd = join(ctx.root, '.cache/und-ui/docs/cli.md');
+  if (!docs.some((d) => d.slug === 'cli') && existsSync(cliMd)) {
+    const body = readFileSync(cliMd, 'utf8').replace(/\r\n/g, '\n').replace(/^# .*\n+/, '');
+    const { html, toc } = renderMarkdown(body, { ctx });
+    docs.push({
+      slug: 'cli',
+      path: '/docs/cli',
+      title: 'CLI',
+      navTitle: 'CLI',
+      description: 'The und command line: set up a project, add components, read docs offline, copy templates, create themes and check an install.',
+      group: 'Get started',
+      order: 4.5,
+      updated: ctx.und.syncedAt,
+      html,
+      toc,
+      markdown: body.trim() + '\n',
+    });
   }
 
   const gi = (g) => GROUPS.indexOf(g);

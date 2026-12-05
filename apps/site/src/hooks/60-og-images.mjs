@@ -28,6 +28,10 @@ const SECTION_LABEL = {
   themes: 'Themes',
   playground: 'Playground',
   changelog: 'Changelog',
+  templates: 'Template',
+  blog: 'Blog',
+  community: 'Community',
+  sandbox: 'Sandbox',
 };
 
 const C = {

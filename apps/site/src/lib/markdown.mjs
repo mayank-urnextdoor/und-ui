@@ -38,6 +38,8 @@ export const DOC_LINKS = {
   'docs/patterns/icons.md': '/docs/icons',
   'patterns/icons.md': '/docs/icons',
   'CONTRIBUTING.md': '/docs/contributing',
+  'docs/cli.md': '/docs/cli',
+  'cli.md': '/docs/cli',
 };
 
 export function rewriteHref(href) {
@@ -51,7 +53,7 @@ export function rewriteHref(href) {
   const clean = pathPart.replace(/^(\.\.?\/)+/, '');
   const hash = frag ? `#${frag}` : '';
   if (DOC_LINKS[clean]) return DOC_LINKS[clean] + hash;
-  if (/^(docs|specs|packages|native|tools|tests|apps)\//.test(clean) || /^[A-Z][A-Z_]*\.md$/.test(clean) || clean === 'LICENSE') {
+  if (/^(docs|specs|packages|native|tools|tests|apps|plugins)\//.test(clean) || /^[A-Z][A-Z_]*\.md$/.test(clean) || clean === 'LICENSE') {
     return REPO_BLOB + clean + hash;
   }
   if (clean.startsWith('adr/')) return REPO_BLOB + 'docs/' + clean + hash;
