@@ -15,8 +15,10 @@ export const UndAvatarGroup = defineComponent({
     label: { type: String as PropType<UndAvatarGroupElement['label']>, default: undefined },
     /** Maximum number of avatars shown before the "+N" counter. */
     max: { type: Number as PropType<UndAvatarGroupElement['max']>, default: undefined },
-    /** Size of the "+N" counter; match it to the avatars. */
+    /** Size of the overlap and of the "+N" counter; match it to the avatars. */
     size: { type: String as PropType<UndAvatarGroupElement['size']>, default: undefined },
+    /** Corner style of the rings and the "+N" counter; match it to the avatars. */
+    shape: { type: String as PropType<UndAvatarGroupElement['shape']>, default: undefined },
     /** Spoken text of the counter; `{count}` is replaced by the hidden count. */
     moreLabel: { type: String as PropType<UndAvatarGroupElement['moreLabel']>, default: undefined },
   },

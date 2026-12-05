@@ -11,6 +11,10 @@ export const UndCode = defineComponent({
   name: 'UndCode',
   props: {
     ...nativeListenerProps,
+    /** Text color: `default`, `muted` or `inherit` (the surrounding color). */
+    tone: { type: String as PropType<UndCodeElement['tone']>, default: undefined },
+    /** `inherit` adopts the surrounding font size instead of the code size. */
+    size: { type: String as PropType<UndCodeElement['size']>, default: undefined },
   },
   emits: {
   },

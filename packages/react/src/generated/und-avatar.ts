@@ -12,11 +12,11 @@ export interface UndAvatarProps
   src?: UndAvatarElement['src'];
   /** Name of the person or entity: the accessible name and the source of the initials. */
   name?: UndAvatarElement['name'];
-  /** Size of the avatar. */
+  /** Size of the avatar: `xs` 20px, `sm` 24px, `md` 36px, `lg` 48px, `xl` 128px. */
   size?: UndAvatarElement['size'];
-  /** Corner style. */
+  /** Corner style: `circle`, `rounded` (8px corners) or `square`. */
   shape?: UndAvatarElement['shape'];
-  /** Presence indicator. It is part of the accessible name, not color only. */
+  /** Presence indicator. It is part of the accessible name, and each status has its own look besides colour (offline is a hollow ring, busy a minus bar). */
   status?: UndAvatarElement['status'];
   /** Spoken text for `status` (defaults to the status value). Localize it. */
   statusLabel?: UndAvatarElement['statusLabel'];

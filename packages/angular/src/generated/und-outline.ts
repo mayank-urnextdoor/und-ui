@@ -86,6 +86,15 @@ export class UndOutline {
     return this.#el.targetElement;
   }
 
+  /** Row spacing: `default` or `compact` (half the block padding), as in Astryx. */
+  @Input()
+  set density(value: UndOutlineElement['density']) {
+    this.#el.density = value;
+  }
+  get density(): UndOutlineElement['density'] {
+    return this.#el.density;
+  }
+
   /** The current section changed while reading or after choosing an entry. */
   @Output() readonly undCurrentChange = new EventEmitter<CustomEvent<unknown>>();
 

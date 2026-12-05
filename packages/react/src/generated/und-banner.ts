@@ -8,7 +8,7 @@ import type { UndBanner as UndBannerElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndBannerProps
-  extends Omit<HTMLAttributes<UndBannerElement>, 'tone' | 'live' | 'dismissible' | 'sticky' | 'label' | 'dismissLabel' | 'onUndDismiss'> {
+  extends Omit<HTMLAttributes<UndBannerElement>, 'tone' | 'live' | 'dismissible' | 'sticky' | 'label' | 'dismissLabel' | 'heading' | 'container' | 'elevation' | 'onUndDismiss'> {
   /** Color intent and default icon. */
   tone?: UndBannerElement['tone'];
   /** Live region behaviour. `off` for a banner that is there on load; `polite` (role `status`) or `assertive` (role `alert`) for one that appears or changes later. A live banner is not also a region. */
@@ -21,6 +21,12 @@ export interface UndBannerProps
   label?: UndBannerElement['label'];
   /** Accessible name of the dismiss button (localise it). */
   dismissLabel?: UndBannerElement['dismissLabel'];
+  /** A short heading above the message (use the `heading` slot for rich content). With a heading, the message is set smaller, as its description. */
+  heading?: UndBannerElement['heading'];
+  /** `section` (default): square, for the top of a page or section. `card`: rounded, for a banner inside the page flow. */
+  container?: UndBannerElement['container'];
+  /** Shadow depth (`none`, `low`, `med`, `high`), for a floating banner. */
+  elevation?: UndBannerElement['elevation'];
   /** Before the banner hides after the dismiss button is pressed. Cancelable: call `preventDefault()` to keep it visible. */
   onUndDismiss?: (event: UndEvent<CustomEvent<unknown>, UndBannerElement>) => void;
   ref?: Ref<UndBannerElement>;

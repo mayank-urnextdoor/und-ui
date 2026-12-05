@@ -17,8 +17,10 @@ export const UndIcon = defineComponent({
     definition: { type: null as unknown as PropType<UndIconElement['definition']>, default: undefined },
     /** Accessible name. Without it the icon is decorative and hidden from assistive technology. */
     label: { type: String as PropType<UndIconElement['label']>, default: undefined },
-    /** Fixed size; without it the icon is `1em` (or `--und-icon-size`). */
+    /** Fixed size: `xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32 px (`xsm` is an alias of `xs`). Without it the icon is `1em` (or `--und-icon-size`). */
     size: { type: String as PropType<UndIconElement['size']>, default: undefined },
+    /** Color from the theme: primary, secondary, tertiary, disabled, accent, info, success, warning, danger (or error), or a hue (blue, red, green, gray, cyan, teal, yellow, orange, pink, purple). Unset inherits the text color. */
+    tone: { type: String as PropType<UndIconElement['tone']>, default: undefined },
     /** Mirrors the icon in right-to-left text (arrows, chevrons, "back"). */
     flipRtl: { type: Boolean as PropType<UndIconElement['flipRtl']>, default: undefined },
   },

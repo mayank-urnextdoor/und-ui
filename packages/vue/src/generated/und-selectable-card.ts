@@ -13,6 +13,8 @@ export const UndSelectableCard = defineComponent({
     ...nativeListenerProps,
     /** `checkbox` toggles on its own; `radio` selects one card of those that share a `name`. */
     type: { type: String as PropType<UndSelectableCardElement['type']>, default: undefined },
+    /** Hides the check circle or box: the selected ring alone shows the state. The native input stays for keyboard, forms and assistive technology. */
+    hideIndicator: { type: Boolean as PropType<UndSelectableCardElement['hideIndicator']>, default: undefined },
     /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
     checked: { type: Boolean as PropType<UndSelectableCardElement['checked']>, default: undefined },
     /** Checked state restored on form reset (defaults to the initial `checked`). */

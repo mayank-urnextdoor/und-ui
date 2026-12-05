@@ -14,4 +14,12 @@ import type { UndKbd as UndKbdElement } from '@und-ui/core';
 export class UndKbd {
   readonly #el: UndKbdElement = inject<ElementRef<UndKbdElement>>(ElementRef).nativeElement;
 
+  /** A whole shortcut, keys joined by `+` (`mod+k`, `shift+plus`, `esc`). Special keys: mod (Command on Apple, Ctrl elsewhere), ctrl, alt, shift, meta, enter, backspace, escape, tab, up, down, left, right, plus. */
+  @Input()
+  set keys(value: UndKbdElement['keys']) {
+    this.#el.keys = value;
+  }
+  get keys(): UndKbdElement['keys'] {
+    return this.#el.keys;
+  }
 }

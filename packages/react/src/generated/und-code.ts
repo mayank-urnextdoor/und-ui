@@ -7,7 +7,11 @@ import '@und-ui/core/code.js';
 import type { UndCode as UndCodeElement } from '@und-ui/core';
 
 export interface UndCodeProps
-  extends Omit<HTMLAttributes<UndCodeElement>, never> {
+  extends Omit<HTMLAttributes<UndCodeElement>, 'tone' | 'size'> {
+  /** Text color: `default`, `muted` or `inherit` (the surrounding color). */
+  tone?: UndCodeElement['tone'];
+  /** `inherit` adopts the surrounding font size instead of the code size. */
+  size?: UndCodeElement['size'];
   ref?: Ref<UndCodeElement>;
 }
 

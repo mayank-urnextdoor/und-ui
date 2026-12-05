@@ -1,7 +1,7 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
 import '@und-ui/core/progress.js';
 import type { UndProgress as UndProgressElement } from '@und-ui/core';
 
@@ -41,7 +41,7 @@ export class UndProgress {
     return this.#el.variant;
   }
 
-  /** Color intent of the indicator. */
+  /** Color intent of the indicator (`neutral` is the secondary text colour). */
   @Input()
   set tone(value: UndProgressElement['tone']) {
     this.#el.tone = value;
@@ -75,5 +75,32 @@ export class UndProgress {
   }
   get valueText(): UndProgressElement['valueText'] {
     return this.#el.valueText;
+  }
+
+  /** Shows the label above the bar. */
+  @Input({ transform: booleanAttribute })
+  set showLabel(value: boolean) {
+    this.#el.showLabel = value;
+  }
+  get showLabel(): UndProgressElement['showLabel'] {
+    return this.#el.showLabel;
+  }
+
+  /** Shows the value text above the bar, at the inline end (not when indeterminate). */
+  @Input({ transform: booleanAttribute })
+  set showValue(value: boolean) {
+    this.#el.showValue = value;
+  }
+  get showValue(): UndProgressElement['showValue'] {
+    return this.#el.showValue;
+  }
+
+  /** Dims the bar and its text, for a cancelled or paused task. */
+  @Input({ transform: booleanAttribute })
+  set disabled(value: boolean) {
+    this.#el.disabled = value;
+  }
+  get disabled(): UndProgressElement['disabled'] {
+    return this.#el.disabled;
   }
 }

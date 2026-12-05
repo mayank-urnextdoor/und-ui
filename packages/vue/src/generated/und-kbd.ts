@@ -11,6 +11,8 @@ export const UndKbd = defineComponent({
   name: 'UndKbd',
   props: {
     ...nativeListenerProps,
+    /** A whole shortcut, keys joined by `+` (`mod+k`, `shift+plus`, `esc`). Special keys: mod (Command on Apple, Ctrl elsewhere), ctrl, alt, shift, meta, enter, backspace, escape, tab, up, down, left, right, plus. */
+    keys: { type: String as PropType<UndKbdElement['keys']>, default: undefined },
   },
   emits: {
   },

@@ -26,6 +26,15 @@ export class UndSelectableCard {
     return this.#el.type;
   }
 
+  /** Hides the check circle or box: the selected ring alone shows the state. The native input stays for keyboard, forms and assistive technology. */
+  @Input({ transform: booleanAttribute })
+  set hideIndicator(value: boolean) {
+    this.#el.hideIndicator = value;
+  }
+  get hideIndicator(): UndSelectableCardElement['hideIndicator'] {
+    return this.#el.hideIndicator;
+  }
+
   /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
   @Input({ transform: booleanAttribute })
   set checked(value: boolean) {

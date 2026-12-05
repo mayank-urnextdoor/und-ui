@@ -13,8 +13,10 @@ export const UndAspectRatio = defineComponent({
     ...nativeListenerProps,
     /** Width over height: `16/9`, `4:3` or a number such as `1.5`. */
     ratio: { type: String as PropType<UndAspectRatioElement['ratio']>, default: undefined },
-    /** How an image or video fills the box: `cover` (default), `contain`, `fill`. */
+    /** How the child fills the box: `cover` (default), `contain`, `fill`, or `center` (natural size, centered). */
     fit: { type: String as PropType<UndAspectRatioElement['fit']>, default: undefined },
+    /** Shape of the box: `rectangle` (default) or `ellipse` (a circle at `1/1`). */
+    shape: { type: String as PropType<UndAspectRatioElement['shape']>, default: undefined },
   },
   emits: {
   },

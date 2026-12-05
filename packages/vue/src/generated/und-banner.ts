@@ -23,6 +23,12 @@ export const UndBanner = defineComponent({
     label: { type: String as PropType<UndBannerElement['label']>, default: undefined },
     /** Accessible name of the dismiss button (localise it). */
     dismissLabel: { type: String as PropType<UndBannerElement['dismissLabel']>, default: undefined },
+    /** A short heading above the message (use the `heading` slot for rich content). With a heading, the message is set smaller, as its description. */
+    heading: { type: String as PropType<UndBannerElement['heading']>, default: undefined },
+    /** `section` (default): square, for the top of a page or section. `card`: rounded, for a banner inside the page flow. */
+    container: { type: String as PropType<UndBannerElement['container']>, default: undefined },
+    /** Shadow depth (`none`, `low`, `med`, `high`), for a floating banner. */
+    elevation: { type: String as PropType<UndBannerElement['elevation']>, default: undefined },
   },
   emits: {
     'und-dismiss': (_event: CustomEvent<unknown>) => true,

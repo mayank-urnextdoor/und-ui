@@ -14,13 +14,22 @@ import type { UndCard as UndCardElement } from '@und-ui/core';
 export class UndCard {
   readonly #el: UndCardElement = inject<ElementRef<UndCardElement>>(ElementRef).nativeElement;
 
-  /** Surface style. */
+  /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
   @Input()
   set variant(value: UndCardElement['variant']) {
     this.#el.variant = value;
   }
   get variant(): UndCardElement['variant'] {
     return this.#el.variant;
+  }
+
+  /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
+  @Input()
+  set elevation(value: UndCardElement['elevation']) {
+    this.#el.elevation = value;
+  }
+  get elevation(): UndCardElement['elevation'] {
+    return this.#el.elevation;
   }
 
   /** Level of the heading (1 to 6), so the card fits the page outline. */

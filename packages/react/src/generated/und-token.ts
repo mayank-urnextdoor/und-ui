@@ -8,7 +8,7 @@ import type { UndToken as UndTokenElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndTokenProps
-  extends Omit<HTMLAttributes<UndTokenElement>, 'value' | 'removable' | 'disabled' | 'removeLabel' | 'onUndRemove'> {
+  extends Omit<HTMLAttributes<UndTokenElement>, 'value' | 'removable' | 'disabled' | 'removeLabel' | 'size' | 'color' | 'onUndRemove'> {
   /** Identifies the token in `und-remove`; defaults to its text. */
   value?: UndTokenElement['value'];
   /** Shows the remove button. */
@@ -17,6 +17,10 @@ export interface UndTokenProps
   disabled?: UndTokenElement['disabled'];
   /** Accessible name of the remove button; `{label}` is replaced by the token text. */
   removeLabel?: UndTokenElement['removeLabel'];
+  /** Height: `sm` 20px, `md` 24px, `lg` 28px. */
+  size?: UndTokenElement['size'];
+  /** Colour: `default` (a neutral tint) or a categorical colour (a tinted fill with dark text). */
+  color?: UndTokenElement['color'];
   /** The remove button was activated. */
   onUndRemove?: (event: UndEvent<CustomEvent<unknown>, UndTokenElement>) => void;
   ref?: Ref<UndTokenElement>;

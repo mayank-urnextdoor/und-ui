@@ -7,11 +7,13 @@ import '@und-ui/core/clickable-card.js';
 import type { UndClickableCard as UndClickableCardElement } from '@und-ui/core';
 
 export interface UndClickableCardProps
-  extends Omit<HTMLAttributes<UndClickableCardElement>, 'disabled' | 'variant' | 'headingLevel' | 'href' | 'target' | 'rel'> {
+  extends Omit<HTMLAttributes<UndClickableCardElement>, 'disabled' | 'variant' | 'elevation' | 'headingLevel' | 'href' | 'target' | 'rel'> {
   /** Disables the card. A button is disabled natively; a link is not rendered. */
   disabled?: UndClickableCardElement['disabled'];
-  /** Surface style. */
+  /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
   variant?: UndClickableCardElement['variant'];
+  /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
+  elevation?: UndClickableCardElement['elevation'];
   /** Level of the heading (1 to 6), so the card fits the page outline. */
   headingLevel?: UndClickableCardElement['headingLevel'];
   /** Makes the card interactive: the heading becomes a link whose hit area covers the card. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */

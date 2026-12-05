@@ -68,6 +68,33 @@ export class UndBanner {
     return this.#el.dismissLabel;
   }
 
+  /** A short heading above the message (use the `heading` slot for rich content). With a heading, the message is set smaller, as its description. */
+  @Input()
+  set heading(value: UndBannerElement['heading']) {
+    this.#el.heading = value;
+  }
+  get heading(): UndBannerElement['heading'] {
+    return this.#el.heading;
+  }
+
+  /** `section` (default): square, for the top of a page or section. `card`: rounded, for a banner inside the page flow. */
+  @Input()
+  set container(value: UndBannerElement['container']) {
+    this.#el.container = value;
+  }
+  get container(): UndBannerElement['container'] {
+    return this.#el.container;
+  }
+
+  /** Shadow depth (`none`, `low`, `med`, `high`), for a floating banner. */
+  @Input()
+  set elevation(value: UndBannerElement['elevation']) {
+    this.#el.elevation = value;
+  }
+  get elevation(): UndBannerElement['elevation'] {
+    return this.#el.elevation;
+  }
+
   /** Before the banner hides after the dismiss button is pressed. Cancelable: call `preventDefault()` to keep it visible. */
   @Output() readonly undDismiss = new EventEmitter<CustomEvent<unknown>>();
 

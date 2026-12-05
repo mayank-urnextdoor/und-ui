@@ -8,11 +8,21 @@ import type { UndCodeBlock as UndCodeBlockElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndCodeBlockProps
-  extends Omit<HTMLAttributes<UndCodeBlockElement>, 'code' | 'language' | 'lineNumbers' | 'startLine' | 'wrap' | 'wrapToggle' | 'copyable' | 'label' | 'copyLabel' | 'copiedLabel' | 'copyFailedLabel' | 'wrapLabel' | 'onUndCopy' | 'onUndWrapChange'> {
+  extends Omit<HTMLAttributes<UndCodeBlockElement>, 'code' | 'language' | 'heading' | 'size' | 'container' | 'highlightLines' | 'diff' | 'lineNumbers' | 'startLine' | 'wrap' | 'wrapToggle' | 'copyable' | 'label' | 'copyLabel' | 'copiedLabel' | 'copyFailedLabel' | 'wrapLabel' | 'onUndCopy' | 'onUndWrapChange'> {
   /** The code as a string. Wins over the element's text. */
   code?: UndCodeBlockElement['code'];
   /** Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar, and exposed to styles and a future highlighter; it does not change how the code is rendered in v1. */
   language?: UndCodeBlockElement['language'];
+  /** Title shown in the header (a file name, "Example"), before the language. */
+  heading?: UndCodeBlockElement['heading'];
+  /** Code size: `md` (default, 14 px) or `sm` (12 px). */
+  size?: UndCodeBlockElement['size'];
+  /** `card` (default) draws a border and a muted background; `section` blends into the surface around it. */
+  container?: UndCodeBlockElement['container'];
+  /** Lines to highlight, by number as shown: "3", "2, 4-6". */
+  highlightLines?: UndCodeBlockElement['highlightLines'];
+  /** Treats the code as a unified diff: lines starting with `+` and `-` are tinted, hunk headers are muted. The text is unchanged. */
+  diff?: UndCodeBlockElement['diff'];
   /** Shows line numbers (not part of the copied text). */
   lineNumbers?: UndCodeBlockElement['lineNumbers'];
   /** Number of the first line with `line-numbers`. */

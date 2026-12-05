@@ -19,6 +19,8 @@ export const UndBadge = defineComponent({
     size: { type: String as PropType<UndBadgeElement['size']>, default: undefined },
     /** Shows a status dot before the text (decorative; the text carries the meaning). */
     dot: { type: Boolean as PropType<UndBadgeElement['dot']>, default: undefined },
+    /** Categorical colour (a tinted fill with dark text); overrides `tone`. */
+    color: { type: String as PropType<UndBadgeElement['color']>, default: undefined },
   },
   emits: {
   },

@@ -50,6 +50,24 @@ export class UndToken {
     return this.#el.removeLabel;
   }
 
+  /** Height: `sm` 20px, `md` 24px, `lg` 28px. */
+  @Input()
+  set size(value: UndTokenElement['size']) {
+    this.#el.size = value;
+  }
+  get size(): UndTokenElement['size'] {
+    return this.#el.size;
+  }
+
+  /** Colour: `default` (a neutral tint) or a categorical colour (a tinted fill with dark text). */
+  @Input()
+  set color(value: UndTokenElement['color']) {
+    this.#el.color = value;
+  }
+  get color(): UndTokenElement['color'] {
+    return this.#el.color;
+  }
+
   /** The remove button was activated. */
   @Output() readonly undRemove = new EventEmitter<CustomEvent<unknown>>();
 

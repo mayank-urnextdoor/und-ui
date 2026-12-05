@@ -1,7 +1,7 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
 import '@und-ui/core/thumbnail.js';
 import type { UndThumbnail as UndThumbnailElement } from '@und-ui/core';
 
@@ -59,10 +59,57 @@ export class UndThumbnail {
     return this.#el.loading;
   }
 
+  /** Shows that the image is uploading or loading: a spinner over the image, or a shimmer while there is no image. Sets `aria-busy` on the host. */
+  @Input({ transform: booleanAttribute })
+  set busy(value: boolean) {
+    this.#el.busy = value;
+  }
+  get busy(): UndThumbnailElement['busy'] {
+    return this.#el.busy;
+  }
+
+  /** Dims the thumbnail and makes the remove button inert. */
+  @Input({ transform: booleanAttribute })
+  set disabled(value: boolean) {
+    this.#el.disabled = value;
+  }
+  get disabled(): UndThumbnailElement['disabled'] {
+    return this.#el.disabled;
+  }
+
+  /** Adds an overlaid remove button that fires `und-remove`. */
+  @Input({ transform: booleanAttribute })
+  set removable(value: boolean) {
+    this.#el.removable = value;
+  }
+  get removable(): UndThumbnailElement['removable'] {
+    return this.#el.removable;
+  }
+
+  /** When the remove button shows: `hover` (on hover and keyboard focus, and always on touch screens) or `always`. */
+  @Input()
+  set showRemoveOn(value: UndThumbnailElement['showRemoveOn']) {
+    this.#el.showRemoveOn = value;
+  }
+  get showRemoveOn(): UndThumbnailElement['showRemoveOn'] {
+    return this.#el.showRemoveOn;
+  }
+
+  /** Accessible name of the remove button (localise it, and name the file, for example "Remove beach.jpg"). */
+  @Input()
+  set removeLabel(value: UndThumbnailElement['removeLabel']) {
+    this.#el.removeLabel = value;
+  }
+  get removeLabel(): UndThumbnailElement['removeLabel'] {
+    return this.#el.removeLabel;
+  }
+
   /** The image loaded. */
   @Output() readonly undLoad = new EventEmitter<CustomEvent<undefined>>();
   /** The image failed; the fallback is shown. */
   @Output() readonly undError = new EventEmitter<CustomEvent<undefined>>();
+  /** The remove button was pressed (remove the thumbnail yourself). */
+  @Output() readonly undRemove = new EventEmitter<CustomEvent<undefined>>();
 
   constructor() {
     const zone = inject(NgZone);
@@ -71,6 +118,9 @@ export class UndThumbnail {
     );
     this.#el.addEventListener('und-error', (event) =>
       zone.run(() => this.undError.emit(event as CustomEvent<undefined>)),
+    );
+    this.#el.addEventListener('und-remove', (event) =>
+      zone.run(() => this.undRemove.emit(event as CustomEvent<undefined>)),
     );
   }
 }

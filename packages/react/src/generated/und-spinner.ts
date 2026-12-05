@@ -7,9 +7,11 @@ import '@und-ui/core/spinner.js';
 import type { UndSpinner as UndSpinnerElement } from '@und-ui/core';
 
 export interface UndSpinnerProps
-  extends Omit<HTMLAttributes<UndSpinnerElement>, 'size' | 'label' | 'decorative'> {
+  extends Omit<HTMLAttributes<UndSpinnerElement>, 'size' | 'shade' | 'label' | 'decorative'> {
   /** Size of the spinner. */
   size?: UndSpinnerElement['size'];
+  /** Colour: `default` (accent), `subtle` (secondary text colour), `on-media` (white, for dark or photo backgrounds) or `inherit` (the current text colour, such as inside a button). */
+  shade?: UndSpinnerElement['shade'];
   /** Accessible name. Localize it. */
   label?: UndSpinnerElement['label'];
   /** Hides the spinner from assistive technology, for places that already expose the busy state (a loading button, an `aria-busy` region). */
