@@ -107,6 +107,35 @@ props:
     attribute: name
     description: Name submitted with the form data.
 
+  status:
+    type: enum
+    values: [error, warning, success]
+    attribute: status
+    description: 'Validation status without blocking submission: warning or success (or error, which marks the control invalid like error does, without a custom validity message).'
+    platforms: [web, css]
+  statusMessage:
+    type: string
+    attribute: status-message
+    description: "Message shown for status (announced with a hidden 'Warning:' or 'Success:' prefix)."
+    platforms: [web, css]
+  statusVariant:
+    type: enum
+    values: [attached, detached]
+    attribute: status-variant
+    description: 'Where the status message sits: attached (tucked under the bordered control) or detached (its own box with an icon).'
+    platforms: [web, css]
+  labelHidden:
+    type: boolean
+    default: false
+    attribute: label-hidden
+    description: 'Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough).'
+    platforms: [web, css]
+  labelTooltip:
+    type: string
+    attribute: label-tooltip
+    description: "Help text for an info button after the label (an und-info-tip named 'About {label}')."
+    platforms: [web, css]
+
 events:
   - name: und-change
     description: The date was committed (blur, Enter or a calendar choice).

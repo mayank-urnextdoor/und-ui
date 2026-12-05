@@ -38,6 +38,30 @@ props:
     attribute: optional
     description: Shows an "(optional)" marker after the label.
 
+  status:
+    type: enum
+    values: [error, warning, success]
+    attribute: status
+    description: 'Non-blocking status: warning or success (or error, which marks the control invalid without a custom validity message).'
+    platforms: [web, css]
+  statusMessage:
+    type: string
+    attribute: status-message
+    description: 'Message shown for status.'
+    platforms: [web, css]
+  statusVariant:
+    type: enum
+    values: [attached, detached]
+    attribute: status-variant
+    description: 'detached (default: its own box with an icon) or attached (tucked under a bordered control such as a native input styled as a text field).'
+    platforms: [web, css]
+  labelHidden:
+    type: boolean
+    default: false
+    attribute: label-hidden
+    description: 'Hides the label and description visually; they stay in the accessibility tree.'
+    platforms: [web, css]
+
 slots:
   default: The control (native input, select, textarea, or an element with data-und-control).
 
