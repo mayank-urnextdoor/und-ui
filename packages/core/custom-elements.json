@@ -44536,6 +44536,22 @@
               "name": "--und-table-cell-padding-inline"
             },
             {
+              "description": "Block padding of cells (spacious).",
+              "name": "--und-table-cell-padding-block-spacious"
+            },
+            {
+              "description": "Inline padding of cells (spacious).",
+              "name": "--und-table-cell-padding-inline-spacious"
+            },
+            {
+              "description": "Background of the row under the pointer (hoverable).",
+              "name": "--und-table-row-hover-bg"
+            },
+            {
+              "description": "Background of group header rows (`data-group`).",
+              "name": "--und-table-group-bg"
+            },
+            {
               "description": "Block padding of cells (compact).",
               "name": "--und-table-cell-padding-block-compact"
             },
@@ -44613,9 +44629,9 @@
               "name": "density",
               "privacy": "public",
               "type": {
-                "text": "'comfortable' | 'compact'"
+                "text": "'comfortable' | 'balanced' | 'spacious' | 'compact'"
               },
-              "description": "Cell spacing.",
+              "description": "Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the\ndefault) and `spacious` (12/16 px).",
               "attribute": "density",
               "default": "'comfortable'",
               "reflects": true
@@ -44629,6 +44645,30 @@
               },
               "description": "Shades every other body row.",
               "attribute": "striped",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hoverable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Tints the body row under the pointer.",
+              "attribute": "hoverable",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "columnDividers",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a divider between columns.",
+              "attribute": "column-dividers",
               "default": "false",
               "reflects": true
             },
@@ -45175,9 +45215,9 @@
             {
               "name": "density",
               "type": {
-                "text": "'comfortable' | 'compact'"
+                "text": "'comfortable' | 'balanced' | 'spacious' | 'compact'"
               },
-              "description": "Cell spacing.",
+              "description": "Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the\ndefault) and `spacious` (12/16 px).",
               "fieldName": "density",
               "attribute": "density",
               "default": "'comfortable'"
@@ -45190,6 +45230,26 @@
               "description": "Shades every other body row.",
               "fieldName": "striped",
               "attribute": "striped",
+              "default": "false"
+            },
+            {
+              "name": "hoverable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Tints the body row under the pointer.",
+              "fieldName": "hoverable",
+              "attribute": "hoverable",
+              "default": "false"
+            },
+            {
+              "name": "column-dividers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a divider between columns.",
+              "fieldName": "columnDividers",
+              "attribute": "column-dividers",
               "default": "false"
             },
             {

@@ -513,4 +513,28 @@ describe('und-table feature styles', () => {
     expect(el.getBoundingClientRect().width).toBeLessThanOrEqual(320);
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
   });
+  it('styles density, hover, column dividers and group rows like the reference design', async () => {
+    const el = await fixture<UndTable>(people());
+    const td = el.querySelector<HTMLElement>('tbody td:nth-child(2)')!;
+    const th = el.querySelector<HTMLElement>('thead th:nth-child(2)')!;
+    expect(getComputedStyle(td).paddingTop).toBe('8px');
+    expect(getComputedStyle(td).paddingLeft).toBe('12px');
+    expect(getComputedStyle(th).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    el.density = 'spacious';
+    await el.updateComplete;
+    expect(getComputedStyle(td).paddingTop).toBe('12px');
+    expect(getComputedStyle(td).paddingLeft).toBe('16px');
+    el.density = 'compact';
+    await el.updateComplete;
+    expect(getComputedStyle(td).paddingTop).toBe('4px');
+    el.columnDividers = true;
+    await el.updateComplete;
+    expect(getComputedStyle(td).borderRightWidth).toBe('1px');
+    const last = el.querySelector<HTMLElement>('tbody tr:last-child td')!;
+    expect(getComputedStyle(last).borderBottomWidth).toBe('0px');
+    const row = el.querySelector<HTMLElement>('tbody tr')!;
+    row.setAttribute('data-group', '');
+    expect(getComputedStyle(row.firstElementChild!).fontWeight).toBe('600');
+    expect(tableLightStyles.cssText).toContain('hoverable');
+  });
 });
