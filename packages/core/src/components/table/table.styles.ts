@@ -144,7 +144,11 @@ export const tableLightStyles = css`
       border-block-end-width: 0;
     }
 
-    :where(und-table[column-dividers]) > table > :is(thead, tbody, tfoot) > tr > :is(th, td):not(:last-child) {
+    :where(und-table[column-dividers])
+      > table
+      > :is(thead, tbody, tfoot)
+      > tr
+      > :is(th, td):not(:last-child) {
       border-inline-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dce1);
     }
 

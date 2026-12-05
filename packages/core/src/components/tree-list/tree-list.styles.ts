@@ -47,7 +47,10 @@ export const treeItemStyles = css`
       gap: var(--und-space-2, 0.5rem);
       align-items: center;
       min-block-size: var(--und-tree-list-row-height, var(--und-target-min, 24px));
-      padding-block: var(--und-tree-list-row-padding-block, var(--_row-pad, var(--und-space-2, 0.5rem)));
+      padding-block: var(
+        --und-tree-list-row-padding-block,
+        var(--_row-pad, var(--und-space-2, 0.5rem))
+      );
       padding-inline-end: var(--und-space-2, 0.5rem);
       padding-inline-start: calc(
         var(--und-space-2, 0.5rem) + (var(--_level, 1) - 1) * var(--und-tree-list-indent, 1rem)

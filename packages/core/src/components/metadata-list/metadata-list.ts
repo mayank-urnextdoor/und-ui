@@ -260,28 +260,30 @@ export class UndMetadataList extends UndElement {
     const limit = this.maxItems > 0 ? this.maxItems : this.#items.length;
     const overflow = this.#items.length > limit;
     return html`<dl part="list" class="list">
-      ${this.#items.map(
-        (item, index) =>
-          html`<div part="row" class="row" ?hidden=${overflow && !this.#more && index >= limit}>
-            <dt part="label" class="label">${item.label ?? item.getAttribute('label')}</dt>
-            <dd part="value" class="value"><slot name="${ROW_SLOT}${index}"></slot></dd>
-          </div>`,
-      )}
-    </dl>
-    ${overflow
-      ? html`<button
-          part="toggle"
-          class="toggle"
-          type="button"
-          aria-expanded=${this.#more ? 'true' : 'false'}
-          @click=${(): void => {
-            this.#more = !this.#more;
-            this.requestUpdate();
-          }}
-        >
-          ${this.#more ? this.showLessLabel : this.showMoreLabel}
-        </button>`
-      : nothing}`;
+        ${this.#items.map(
+          (item, index) =>
+            html`<div part="row" class="row" ?hidden=${overflow && !this.#more && index >= limit}>
+              <dt part="label" class="label">${item.label ?? item.getAttribute('label')}</dt>
+              <dd part="value" class="value"><slot name="${ROW_SLOT}${index}"></slot></dd>
+            </div>`,
+        )}
+      </dl>
+      ${
+        overflow
+          ? html`<button
+              part="toggle"
+              class="toggle"
+              type="button"
+              aria-expanded=${this.#more ? 'true' : 'false'}
+              @click=${(): void => {
+                this.#more = !this.#more;
+                this.requestUpdate();
+              }}
+            >
+              ${this.#more ? this.showLessLabel : this.showMoreLabel}
+            </button>`
+          : nothing
+      }`;
   }
 }
 
