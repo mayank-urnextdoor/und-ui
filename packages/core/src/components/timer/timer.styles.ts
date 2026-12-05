@@ -1,15 +1,17 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /** Shadow styles for `und-timer`. */
 export const timerStyles = css`
   @layer und.components {
     :host {
-      display: inline-block;
-      color: var(--und-fg-default, #1b1d22);
-      font-size: var(--und-timer-font-size, 1.5rem);
+      display: inline;
+      color: var(--und-timer-color, inherit);
+      font: inherit;
+      font-size: var(--und-timer-font-size, inherit);
       font-variant-numeric: tabular-nums;
-      font-weight: var(--und-timer-font-weight, 600);
-      line-height: 1.2;
+      font-weight: var(--und-timer-font-weight, inherit);
+      line-height: inherit;
     }
 
     :host([hidden]) {

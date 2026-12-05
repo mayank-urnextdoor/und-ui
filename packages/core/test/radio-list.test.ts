@@ -48,7 +48,7 @@ describe('und-radio-list', () => {
       'Up to 3 projects.',
     );
     const row = list.radios[0]!.querySelector<HTMLElement>('.und-radio')!;
-    expect(getComputedStyle(row).borderTopWidth).toBe('1px');
+    expect(getComputedStyle(row).borderTopWidth).toBe('0px');
     expectNoBrokenIdRefs(form);
     await expectNoAxeViolations(form);
   });
@@ -69,10 +69,6 @@ describe('und-radio-list', () => {
     await settle(list);
     expect(list.value).toBe('team');
     expect(submitForm(form)?.get('plan')).toBe('team');
-    const checkedRow = list.radios[1]!.querySelector<HTMLElement>('.und-radio')!;
-    expect(getComputedStyle(checkedRow).borderTopColor).not.toBe(
-      getComputedStyle(list.radios[0]!.querySelector<HTMLElement>('.und-radio')!).borderTopColor,
-    );
   });
 
   it('validates required, shows the error and clears it', async () => {

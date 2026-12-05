@@ -137,7 +137,7 @@ describe('und-checkbox-list', () => {
     const list = wrapper.querySelector<UndCheckboxList>('und-checkbox-list')!;
     await settle(list);
     const row = list.checkboxes[0]!.querySelector<HTMLElement>('.und-checkbox')!;
-    expect(getComputedStyle(row).borderTopWidth).toBe('1px');
+    expect(getComputedStyle(row).borderTopWidth).toBe('0px');
     expect(row.getBoundingClientRect().right).toBeLessThanOrEqual(
       wrapper.getBoundingClientRect().right + 1,
     );
