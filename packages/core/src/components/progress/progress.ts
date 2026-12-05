@@ -1,22 +1,29 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
 
 export type ProgressVariant = 'linear' | 'circular';
-export type ProgressTone = 'primary' | 'success' | 'warning' | 'danger';
+export type ProgressTone = 'primary' | 'success' | 'warning' | 'danger' | 'neutral';
 export type ProgressSize = 'sm' | 'md' | 'lg';
 
 /**
  * Shows how far a task has progressed (`role="progressbar"`). Without a
  * `value` it is indeterminate: `aria-valuenow` is omitted and the indicator
  * animates. The value text is a locale-formatted percentage
- * (`Intl.NumberFormat`), unless `value-text` overrides it.
+ * (`Intl.NumberFormat`), unless `value-text` overrides it. With `show-label`
+ * the label is also shown above the bar, and with `show-value` the value
+ * text next to it (both hidden from assistive technology, which already gets
+ * them from the progressbar). `disabled` dims a cancelled or paused bar.
  *
  * @summary Determinate or indeterminate progress, as a bar or a ring.
  * @tag und-progress
  *
  * @csspart base - The progressbar element (track).
  * @csspart indicator - The filled part.
+ * @csspart header - The row above the bar (with `show-label` or `show-value`).
+ * @csspart label - The visible label.
+ * @csspart value - The visible value text.
  *
  * @cssprop [--und-progress-color] - Indicator color.
  * @cssprop [--und-progress-track] - Track color.
@@ -34,21 +41,26 @@ export class UndProgress extends UndElement {
     size: { reflect: true },
     label: {},
     valueText: { attribute: 'value-text' },
+    showLabel: { type: Boolean, attribute: 'show-label', reflect: true },
+    showValue: { type: Boolean, attribute: 'show-value', reflect: true },
+    disabled: { type: Boolean, reflect: true },
   };
 
   static override styles = css`
     @layer und.components {
       :host {
-        --_color: var(--und-progress-color, var(--und-accent-solid, #504bf2));
-        --_track: var(--und-progress-track, var(--und-bg-muted, #f1f2f6));
+        --_color: var(--und-progress-color, var(--und-accent-solid, #0064e0));
+        --_track: var(--und-progress-track, var(--und-bg-muted, #0536590c));
         --_thickness: var(--und-progress-thickness, 0.5rem);
         --_size: var(--und-progress-size, 2.5rem);
 
         display: block;
+        min-inline-size: 48px;
       }
 
       :host([variant='circular']) {
         display: inline-block;
+        min-inline-size: 0;
         vertical-align: middle;
       }
 
@@ -57,15 +69,20 @@ export class UndProgress extends UndElement {
       }
 
       :host([tone='success']) {
-        --_color: var(--und-progress-color, var(--und-status-success-solid, #018241));
+        --_color: var(--und-progress-color, var(--und-status-success-fg, #09441f));
       }
 
       :host([tone='warning']) {
-        --_color: var(--und-progress-color, var(--und-status-warning-solid, #f9b306));
+        --_color: var(--und-progress-color, var(--und-status-warning-fg, #753f07));
       }
 
       :host([tone='danger']) {
-        --_color: var(--und-progress-color, var(--und-status-danger-solid, #dd1d2c));
+        --_color: var(--und-progress-color, var(--und-status-danger-fg, #7b0210));
+      }
+
+      :host([tone='neutral']),
+      :host([disabled]) {
+        --_color: var(--und-progress-color, var(--und-fg-muted, #445564));
       }
 
       :host([size='sm']) {
@@ -76,6 +93,37 @@ export class UndProgress extends UndElement {
       :host([size='lg']) {
         --_thickness: var(--und-progress-thickness-lg, 0.75rem);
         --_size: var(--und-progress-size-lg, 3.5rem);
+      }
+
+      .header {
+        display: flex;
+        gap: var(--und-space-2, 0.5rem);
+        align-items: baseline;
+        justify-content: space-between;
+        margin-block-end: var(--und-space-1, 0.25rem);
+        font-size: var(--und-text-body-sm-size, 0.875rem);
+        line-height: 1.4286;
+      }
+
+      .label {
+        color: var(--und-fg-default, #0a1317);
+        font-weight: var(--und-font-weight-medium, 500);
+      }
+
+      .value {
+        color: var(--und-fg-muted, #445564);
+        font-weight: var(--und-font-weight-regular, 400);
+        font-variant-numeric: tabular-nums;
+      }
+
+      :host([disabled]) .label,
+      :host([disabled]) .value {
+        color: var(--und-fg-disabled, #a4b0bc);
+      }
+
+      :host([disabled]) .track,
+      :host([disabled]) .ring {
+        opacity: var(--und-disabled-opacity, 0.5);
       }
 
       .track {
@@ -94,13 +142,13 @@ export class UndProgress extends UndElement {
         inline-size: var(--_value, 0%);
         border-radius: inherit;
         background-color: var(--_color);
-        transition: inline-size var(--und-motion-reveal, 250ms) var(--und-ease-linear, linear);
+        transition: inline-size var(--und-duration-medium, 410ms)
+          var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
       }
 
       .indeterminate .bar {
         inline-size: 40%;
-        animation: und-progress-slide calc(2.5 * var(--und-motion-spinner, 800ms)) ease-in-out
-          infinite;
+        animation: und-progress-slide 1.5s ease-in-out infinite;
       }
 
       @keyframes und-progress-slide {
@@ -133,7 +181,8 @@ export class UndProgress extends UndElement {
         stroke-linecap: round;
         transform: rotate(-90deg);
         transform-origin: center;
-        transition: stroke-dashoffset var(--und-motion-reveal, 250ms) var(--und-ease-linear, linear);
+        transition: stroke-dashoffset var(--und-duration-medium, 410ms)
+          var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
       }
 
       .rtl .ring {
@@ -141,7 +190,7 @@ export class UndProgress extends UndElement {
       }
 
       .indeterminate .ring {
-        animation: und-progress-spin var(--und-motion-spinner, 800ms) linear infinite;
+        animation: und-progress-spin var(--und-duration-slow-min, 730ms) linear infinite;
       }
 
       @keyframes und-progress-spin {
@@ -166,11 +215,11 @@ export class UndProgress extends UndElement {
         .indeterminate .bar {
           inset-inline-start: 0;
           inline-size: 100%;
-          animation: und-progress-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
+          animation: und-progress-pulse 1.6s ease-in-out infinite;
         }
 
         .indeterminate .ring {
-          animation: und-progress-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
+          animation: und-progress-pulse 1.6s ease-in-out infinite;
         }
       }
 
@@ -182,6 +231,10 @@ export class UndProgress extends UndElement {
 
         .bar {
           background-color: Highlight;
+        }
+
+        :host([disabled]) .bar {
+          background-color: GrayText;
         }
 
         .ring .ring-track {
@@ -215,7 +268,7 @@ export class UndProgress extends UndElement {
   declare variant: ProgressVariant;
 
   /**
-   * Color intent of the indicator.
+   * Color intent of the indicator (`neutral` is the secondary text colour).
    * @attr tone
    */
   declare tone: ProgressTone;
@@ -238,6 +291,25 @@ export class UndProgress extends UndElement {
    */
   declare valueText: string | undefined;
 
+  /**
+   * Shows the label above the bar.
+   * @attr show-label
+   */
+  declare showLabel: boolean;
+
+  /**
+   * Shows the value text above the bar, at the inline end (not when
+   * indeterminate).
+   * @attr show-value
+   */
+  declare showValue: boolean;
+
+  /**
+   * Dims the bar and its text, for a cancelled or paused task.
+   * @attr disabled
+   */
+  declare disabled: boolean;
+
   readonly #locale = new LocaleDirController(this);
 
   constructor() {
@@ -246,6 +318,9 @@ export class UndProgress extends UndElement {
     this.variant = 'linear';
     this.tone = 'primary';
     this.size = 'md';
+    this.showLabel = false;
+    this.showValue = false;
+    this.disabled = false;
   }
 
   protected override firstUpdated(changed: PropertyValues<this>): void {
@@ -314,18 +389,31 @@ export class UndProgress extends UndElement {
             ></circle>
           </svg>`
         : html`<span part="indicator" class="bar"></span>`;
-    return html`<div
-      part="base"
-      class="${this.variant === 'circular' ? 'circular' : 'track'} ${classes}"
-      role="progressbar"
-      aria-label=${this.label || nothing}
-      aria-valuemin="0"
-      aria-valuemax=${max}
-      aria-valuenow=${determinate ? current : nothing}
-      aria-valuetext=${determinate ? this.#valueText(current, max) : nothing}
-    >
-      ${indicator}
-    </div>`;
+    const valueShown = this.showValue && determinate;
+    const header =
+      this.showLabel || valueShown
+        ? html`<div part="header" class="header" aria-hidden="true">
+            <span part="label" class="label">${this.showLabel ? (this.label ?? '') : ''}</span>${
+              valueShown
+                ? html`<span part="value" class="value">${this.#valueText(current, max)}</span>`
+                : nothing
+            }
+          </div>`
+        : nothing;
+    return html`${header}
+      <div
+        part="base"
+        class="${this.variant === 'circular' ? 'circular' : 'track'} ${classes}"
+        role="progressbar"
+        aria-label=${this.label || nothing}
+        aria-valuemin="0"
+        aria-valuemax=${max}
+        aria-valuenow=${determinate ? current : nothing}
+        aria-valuetext=${determinate ? this.#valueText(current, max) : nothing}
+        aria-disabled=${this.disabled ? 'true' : nothing}
+      >
+        ${indicator}
+      </div>`;
   }
 }
 

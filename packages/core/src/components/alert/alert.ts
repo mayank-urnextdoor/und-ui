@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import {
   html,
   nothing,
@@ -50,7 +51,7 @@ const icon = (content: SVGTemplateResult): TemplateResult =>
  * @tag und-alert
  *
  * @slot - The message.
- * @slot title - A short heading for the message.
+ * @slot title - A short heading for the message (the message is then set smaller, as its description).
  * @slot icon - Replaces the default tone icon (decorative).
  * @slot actions - Buttons or links related to the message.
  *
@@ -62,10 +63,13 @@ const icon = (content: SVGTemplateResult): TemplateResult =>
  * @cssprop [--und-alert-gap] - Gap between icon, content and dismiss button.
  * @cssprop [--und-alert-padding-block] - Block padding.
  * @cssprop [--und-alert-padding-inline] - Inline padding.
- * @cssprop [--und-alert-accent-width] - Width of the inline-start tone border.
+ * @cssprop [--und-alert-accent-width] - Width of the inline-start tone border (none by default).
  * @cssprop [--und-alert-radius] - Corner radius.
  * @cssprop [--und-alert-font-size] - Font size.
  * @cssprop [--und-alert-title-font-weight] - Font weight of the title.
+ * @cssprop [--und-alert-control-size] - Size of the dismiss button.
+ * @cssprop [--und-alert-overlay-hover] - Dismiss button tint on hover.
+ * @cssprop [--und-alert-overlay-pressed] - Dismiss button tint while pressed.
  *
  * @fires {CustomEvent<AlertDismissDetail>} und-dismiss - Before the alert hides after the dismiss button is pressed. Cancelable: call `preventDefault()` to keep it visible.
  */
@@ -107,6 +111,7 @@ export class UndAlert extends UndElement {
   declare dismissLabel: string;
 
   #hasActions = false;
+  #hasTitle = false;
   #ownsRole = false;
 
   constructor() {
@@ -137,18 +142,29 @@ export class UndAlert extends UndElement {
     if (proceed) this.hidden = true;
   }
 
+  #onTitleChange = (event: Event): void => {
+    const filled = (event.target as HTMLSlotElement)
+      .assignedNodes()
+      .some((node) => node.nodeType === Node.ELEMENT_NODE || Boolean(node.textContent?.trim()));
+    if (filled === this.#hasTitle) return;
+    this.#hasTitle = filled;
+    this.requestUpdate();
+  };
+
   #onActionsChange = (event: Event): void => {
     this.#hasActions = (event.target as HTMLSlotElement).assignedNodes().length > 0;
     this.requestUpdate();
   };
 
   protected override render(): TemplateResult {
-    return html`<div part="base" class="alert">
+    return html`<div part="base" class="alert ${this.#hasTitle ? 'has-title' : ''}">
       <span part="icon" class="icon"
         ><slot name="icon">${icon(ICONS[this.tone] ?? ICONS.info)}</slot></span
       >
       <div class="content">
-        <span part="title" class="title"><slot name="title"></slot></span>
+        <span part="title" class="title"
+          ><slot name="title" @slotchange=${this.#onTitleChange}></slot
+        ></span>
         <slot></slot>
         <div class="actions ${this.#hasActions ? '' : 'empty'}">
           <slot name="actions" @slotchange=${this.#onActionsChange}></slot>

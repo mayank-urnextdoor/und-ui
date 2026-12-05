@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { headingTag, toHeadingLevel } from '../shared/heading-tag.js';
@@ -34,6 +35,7 @@ const hasContent = (slot: HTMLSlotElement): boolean =>
  * @cssprop [--und-empty-state-padding] - Padding around the content.
  * @cssprop [--und-empty-state-max-width] - Widest the text grows.
  * @cssprop [--und-empty-state-icon-color] - Color of the icon slot.
+ * @cssprop [--und-empty-state-heading-size] - Font size of the heading (17px by default; `compact` uses the label size).
  */
 export class UndEmptyState extends UndElement {
   static override tagName = 'und-empty-state';
@@ -41,6 +43,7 @@ export class UndEmptyState extends UndElement {
   static override properties = {
     heading: {},
     headingLevel: { type: Number, attribute: 'heading-level' },
+    compact: { type: Boolean, reflect: true },
   };
 
   static override styles = css`
@@ -55,35 +58,53 @@ export class UndEmptyState extends UndElement {
 
       .base {
         --_lh-indic: var(--und-text-body-md-lh-indic, 1.75);
+        --_gap: var(--und-space-4, 1rem);
 
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        gap: var(--und-space-3, 0.75rem);
+        gap: var(--_gap);
         align-items: center;
-        padding: var(--und-empty-state-padding, var(--und-space-8, 2rem));
-        color: var(--und-fg-muted, #62646e);
-        font-size: var(--und-text-body-md-size, 1rem);
-        line-height: var(--und-text-body-md-lh, 1.5);
+        justify-content: center;
+        padding: var(
+          --und-empty-state-padding,
+          var(--und-space-8, 2rem) var(--und-space-6, 1.5rem)
+        );
+        color: var(--und-fg-muted, #445564);
+        font-size: var(--und-text-body-sm-size, 0.875rem);
+        line-height: 1.4286;
         text-align: center;
+      }
+
+      :host([compact]) .base {
+        --_gap: var(--und-space-2, 0.5rem);
+
+        padding: var(--und-empty-state-padding, var(--und-space-4, 1rem));
       }
 
       ${indicLineHeight('.base')}
 
       .icon {
-        color: var(--und-empty-state-icon-color, var(--und-fg-subtle, #62646e));
-        font-size: 2.5rem;
+        display: flex;
+        color: var(--und-empty-state-icon-color, var(--und-fg-subtle, #4e606f));
+        font-size: 1.5rem;
       }
 
       .heading {
         --_lh-indic: var(--und-text-heading-md-lh-indic, 1.5);
 
+        max-inline-size: var(--und-empty-state-max-width, 360px);
         margin: 0;
-        color: var(--und-fg-default, #23252c);
-        font-size: var(--und-text-heading-md-size, 1.375rem);
+        color: var(--und-fg-default, #0a1317);
+        font-size: var(--und-empty-state-heading-size, 1.0625rem);
         font-weight: var(--und-font-weight-semibold, 600);
-        line-height: var(--und-text-heading-md-lh, 1.3);
+        line-height: 1.4118;
         text-wrap: balance;
+      }
+
+      :host([compact]) .heading {
+        font-size: var(--und-text-label-md-size, 0.875rem);
+        line-height: 1.4286;
       }
 
       :host(
@@ -109,15 +130,31 @@ export class UndEmptyState extends UndElement {
       }
 
       .description {
-        max-inline-size: var(--und-empty-state-max-width, 36ch);
+        max-inline-size: var(--und-empty-state-max-width, 360px);
         text-wrap: pretty;
+      }
+
+      /* The heading and the description read as one text group (no gap). */
+      .heading:not(.empty) + .description {
+        margin-block-start: calc(-1 * var(--_gap));
+      }
+
+      :host([compact]) .description {
+        font-size: var(--und-text-caption-size, 0.75rem);
+        line-height: 1.6667;
       }
 
       .actions {
         display: flex;
         flex-wrap: wrap;
         gap: var(--und-space-2, 0.5rem);
+        align-items: center;
         justify-content: center;
+        margin-block-start: var(--und-space-1, 0.25rem);
+      }
+
+      :host([compact]) .actions {
+        flex-direction: column;
       }
 
       .empty {
@@ -144,11 +181,19 @@ export class UndEmptyState extends UndElement {
    */
   declare headingLevel: number;
 
+  /**
+   * Tighter spacing and smaller text for a panel, a table cell or a popover;
+   * the actions stack.
+   * @attr compact
+   */
+  declare compact: boolean;
+
   #filled = Object.freeze({}) as Partial<Record<Region, boolean>>;
 
   constructor() {
     super();
     this.headingLevel = 2;
+    this.compact = false;
   }
 
   #onSlot(region: Region): (event: Event) => void {
