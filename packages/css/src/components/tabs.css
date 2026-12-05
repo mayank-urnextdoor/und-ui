@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-tabs: the CSS-only twin of <und-tabs>, for server-rendered tabs that
  * bring their own switching script (or none, with every panel but one
@@ -51,19 +53,24 @@
     gap: 0.5em;
     align-items: center;
     justify-content: center;
-    min-block-size: var(--und-tabs-tab-height, 2.5rem);
+    min-block-size: var(--und-tabs-tab-height, 2.25rem);
     min-inline-size: var(--und-target-min, 24px);
     margin: 0;
     margin-block-end: calc(-1 * var(--und-border-width, 1px));
     padding-block: 0;
-    padding-inline: var(--und-tabs-tab-padding-inline, 1rem);
+    padding-inline: var(--und-tabs-tab-padding-inline, var(--und-space-3, 0.75rem));
     border: 0;
-    border-block-end: var(--und-tabs-indicator-width, 2px) solid var(--_indicator);
-    border-radius: 0;
-    background: none;
+    border-block-end: 0;
+    border-radius: var(--und-tabs-tab-radius, var(--und-radius-md, 0.5rem));
+    background-color: transparent;
+    background-image: linear-gradient(var(--_indicator), var(--_indicator));
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: calc(100% - 2 * var(--und-tabs-tab-padding-inline, var(--und-space-3, 0.75rem))) var(--und-tabs-indicator-width, 2px);
     color: var(--und-fg-muted, #5b616e);
     font: inherit;
-    font-weight: var(--und-tabs-font-weight, 600);
+    font-size: var(--und-text-body-sm-size, 0.875rem);
+    font-weight: var(--und-tabs-font-weight, 400);
     line-height: 1.5;
     white-space: nowrap;
     cursor: pointer;
@@ -71,25 +78,31 @@
     -webkit-tap-highlight-color: transparent;
     transition:
       color var(--und-duration-fast, 120ms) ease,
-      border-color var(--und-duration-fast, 120ms) ease;
+      background-color var(--und-duration-fast, 120ms) ease;
   }
 
   .und-tabs--vertical .und-tabs__tab {
     justify-content: flex-start;
     margin-block-end: 0;
     margin-inline-end: calc(-1 * var(--und-border-width, 1px));
-    border-block-end-width: 0;
-    border-inline-end: var(--und-tabs-indicator-width, 2px) solid var(--_indicator);
+    background-position: right center;
+    background-size: var(--und-tabs-indicator-width, 2px) calc(100% - 1rem);
   }
 
   .und-tabs__tab:hover {
+    background-color: var(--und-tabs-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
     color: var(--und-fg-default, #1b1d22);
+  }
+
+  .und-tabs__tab:active {
+    background-color: var(--und-tabs-pressed-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 10%)));
   }
 
   .und-tabs__tab[aria-selected='true'] {
     --_indicator: var(--und-tabs-indicator-color, var(--und-accent-solid, #504bf2));
 
     color: var(--und-fg-default, #1b1d22);
+    font-weight: var(--und-tabs-selected-font-weight, 600);
   }
 
   .und-tabs__tab:focus-visible {
@@ -131,7 +144,7 @@
 
   @media (pointer: coarse) {
     .und-tabs__tab {
-      min-block-size: max(var(--und-tabs-tab-height, 2.5rem), var(--und-target-min-coarse, 44px));
+      min-block-size: max(var(--und-tabs-tab-height, 2.25rem), var(--und-target-min-coarse, 44px));
     }
   }
 
@@ -150,11 +163,11 @@
     }
 
     .und-tabs--vertical .und-tabs__tab[aria-selected='true'] {
-      border-inline-end-width: calc(var(--und-tabs-indicator-width, 2px) * 2);
+      border-inline-end: calc(var(--und-tabs-indicator-width, 2px) * 2) solid Highlight;
     }
 
     .und-tabs:not(.und-tabs--vertical) .und-tabs__tab[aria-selected='true'] {
-      border-block-end-width: calc(var(--und-tabs-indicator-width, 2px) * 2);
+      border-block-end: calc(var(--und-tabs-indicator-width, 2px) * 2) solid Highlight;
     }
 
     .und-tabs__tab:focus-visible,

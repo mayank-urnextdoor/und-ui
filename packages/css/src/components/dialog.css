@@ -1,4 +1,5 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-dialog: the CSS-only twin of <und-dialog>, for a light-DOM <dialog>.
  * No script is needed to open it: invoker commands are native (Baseline 2025).
@@ -214,7 +215,7 @@
     }
   }
 
-  @media (max-width: 40rem) {
+  @media (width <= 40rem) {
     .und-dialog--alert .und-dialog__footer {
       flex-direction: column;
       align-items: stretch;

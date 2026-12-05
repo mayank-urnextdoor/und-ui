@@ -29,10 +29,13 @@ const publicProperties = (css: string): string[] =>
 
 const TAB_PROPERTIES = [
   'color',
-  'border-bottom-color',
+  'background-color',
+  'background-image',
+  'background-size',
+  'background-position-x',
+  'background-position-y',
   'border-bottom-width',
-  'border-right-width',
-  'border-right-color',
+  'border-radius',
   'min-height',
   'padding-left',
   'padding-right',
