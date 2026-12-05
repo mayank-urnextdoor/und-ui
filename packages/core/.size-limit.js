@@ -980,6 +980,116 @@ const entries = [
     limit: '1.55 kB',
   },
   {
+    name: 'und-indicator (excl. runtime)',
+    path: 'dist/indicator.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.80 kB measured (wave 3), plus ~3%.
+    limit: '1.86 kB',
+  },
+  {
+    name: 'und-item (excl. runtime)',
+    path: 'dist/item.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 2.74 kB measured (wave 3), plus ~3%.
+    limit: '2.82 kB',
+  },
+  {
+    name: 'und-layout (excl. runtime)',
+    path: 'dist/layout.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.80 kB measured (wave 3), plus ~3%.
+    limit: '1.86 kB',
+  },
+  {
+    name: 'und-nav-icon (excl. runtime)',
+    path: 'dist/nav-icon.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 764 B measured (wave 3), plus ~3%.
+    limit: '790 B',
+  },
+  {
+    name: 'und-nav-item (excl. runtime)',
+    path: 'dist/nav-item.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.62 kB measured (wave 3), plus ~3%.
+    limit: '1.67 kB',
+  },
+  {
+    name: 'und-nav-menu (excl. runtime)',
+    path: 'dist/nav-menu.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 2.34 kB measured (wave 3), plus ~3%.
+    limit: '2.41 kB',
+  },
+  {
+    name: 'und-nav-menu-item (excl. runtime)',
+    path: 'dist/nav-menu-item.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.76 kB measured (wave 3), plus ~3%.
+    limit: '1.81 kB',
+  },
+  {
+    name: 'und-snap-paging (excl. runtime)',
+    path: 'dist/snap-paging.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.80 kB measured (wave 3), plus ~3%.
+    limit: '1.86 kB',
+  },
+  {
+    name: 'und-swipe (excl. runtime)',
+    path: 'dist/swipe.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 3.06 kB measured (wave 3), plus ~3%.
+    limit: '3.15 kB',
+  },
+  {
+    name: 'und-swipe-action (excl. runtime)',
+    path: 'dist/swipe-action.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.16 kB measured (wave 3), plus ~3%.
+    limit: '1.20 kB',
+  },
+  {
+    name: 'und-toggle-button (excl. runtime)',
+    path: 'dist/toggle-button.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 3.75 kB measured (wave 3), plus ~3%.
+    limit: '3.86 kB',
+  },
+  {
     name: 'autoloader (excl. the elements it loads)',
     path: 'dist/autoloader.js',
     import: '*',

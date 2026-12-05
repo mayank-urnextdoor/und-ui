@@ -1,0 +1,112 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
+/*
+ * .und-layout: the CSS-only twin of <und-layout>.
+ *
+ *   <div class="und-layout und-layout--dividers">
+ *     <div class="und-layout__header">...</div>
+ *     <div class="und-layout__middle">
+ *       <div class="und-layout__panel und-layout__start">...</div>
+ *       <div class="und-layout__content">...</div>
+ *       <div class="und-layout__panel und-layout__end">...</div>
+ *     </div>
+ *     <div class="und-layout__footer">...</div>
+ *   </div>
+ *
+ * Leave out the regions you do not need. Modifiers: --auto (grows with its
+ * content), --dividers. Set --und-layout-content-width on the layout to align
+ * the header, content and footer to a width.
+ */
+@layer und.components {
+  .und-layout {
+    --_pad: var(--und-layout-padding, var(--und-space-4, 1rem));
+    --_cw: var(--und-layout-content-width, 100%);
+    --_line: var(--und-layout-divider-color, var(--und-border-subtle, #d9d9e0));
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .und-layout--auto {
+    block-size: auto;
+    min-block-size: 100%;
+  }
+
+  .und-layout__header,
+  .und-layout__footer,
+  .und-layout__content {
+    box-sizing: border-box;
+    padding-block: var(--_pad);
+    padding-inline: max(var(--_pad), calc((100% - var(--_cw)) / 2));
+  }
+
+  .und-layout__header {
+    flex: none;
+    padding-block-end: 0;
+  }
+
+  .und-layout__footer {
+    flex: none;
+    padding-block-start: 0;
+  }
+
+  .und-layout--dividers .und-layout__header,
+  .und-layout--dividers .und-layout__footer {
+    padding-block: var(--_pad);
+  }
+
+  .und-layout--dividers .und-layout__header {
+    border-block-end: var(--und-border-width-thin, 1px) solid var(--_line);
+  }
+
+  .und-layout--dividers .und-layout__footer {
+    border-block-start: var(--und-border-width-thin, 1px) solid var(--_line);
+  }
+
+  .und-layout__middle {
+    display: flex;
+    flex: 1;
+    min-block-size: 0;
+  }
+
+  .und-layout__panel {
+    box-sizing: border-box;
+    flex: none;
+    overflow: auto;
+    padding: var(--_pad);
+  }
+
+  .und-layout__start {
+    inline-size: var(--und-layout-start-width, 16rem);
+    padding-inline-end: calc(var(--_pad) / 2);
+  }
+
+  .und-layout__end {
+    inline-size: var(--und-layout-end-width, 16rem);
+    padding-inline-start: calc(var(--_pad) / 2);
+  }
+
+  .und-layout--dividers .und-layout__start {
+    border-inline-end: var(--und-border-width-thin, 1px) solid var(--_line);
+  }
+
+  .und-layout--dividers .und-layout__end {
+    border-inline-start: var(--und-border-width-thin, 1px) solid var(--_line);
+  }
+
+  .und-layout__content {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: auto;
+  }
+
+  .und-layout--auto .und-layout__content,
+  .und-layout--auto .und-layout__panel {
+    overflow: visible;
+  }
+}

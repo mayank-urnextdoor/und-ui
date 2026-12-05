@@ -534,6 +534,50 @@
       "types": "./dist/date-time-input.d.ts",
       "default": "./dist/date-time-input.js"
     },
+    "./indicator.js": {
+      "types": "./dist/indicator.d.ts",
+      "default": "./dist/indicator.js"
+    },
+    "./item.js": {
+      "types": "./dist/item.d.ts",
+      "default": "./dist/item.js"
+    },
+    "./layout.js": {
+      "types": "./dist/layout.d.ts",
+      "default": "./dist/layout.js"
+    },
+    "./nav-icon.js": {
+      "types": "./dist/nav-icon.d.ts",
+      "default": "./dist/nav-icon.js"
+    },
+    "./nav-item.js": {
+      "types": "./dist/nav-item.d.ts",
+      "default": "./dist/nav-item.js"
+    },
+    "./nav-menu.js": {
+      "types": "./dist/nav-menu.d.ts",
+      "default": "./dist/nav-menu.js"
+    },
+    "./nav-menu-item.js": {
+      "types": "./dist/nav-menu-item.d.ts",
+      "default": "./dist/nav-menu-item.js"
+    },
+    "./snap-paging.js": {
+      "types": "./dist/snap-paging.d.ts",
+      "default": "./dist/snap-paging.js"
+    },
+    "./swipe.js": {
+      "types": "./dist/swipe.d.ts",
+      "default": "./dist/swipe.js"
+    },
+    "./swipe-action.js": {
+      "types": "./dist/swipe-action.d.ts",
+      "default": "./dist/swipe-action.js"
+    },
+    "./toggle-button.js": {
+      "types": "./dist/toggle-button.d.ts",
+      "default": "./dist/toggle-button.js"
+    },
     "./cdn/*": "./dist/cdn/*"
   },
   "customElements": "custom-elements.json",
@@ -660,7 +704,18 @@
     "./dist/date-input.js",
     "./dist/date-range-input.js",
     "./dist/time-input.js",
-    "./dist/date-time-input.js"
+    "./dist/date-time-input.js",
+    "./dist/indicator.js",
+    "./dist/item.js",
+    "./dist/layout.js",
+    "./dist/nav-icon.js",
+    "./dist/nav-item.js",
+    "./dist/nav-menu.js",
+    "./dist/nav-menu-item.js",
+    "./dist/snap-paging.js",
+    "./dist/swipe.js",
+    "./dist/swipe-action.js",
+    "./dist/toggle-button.js"
   ],
   "files": [
     "dist",

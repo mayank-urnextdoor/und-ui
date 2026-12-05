@@ -126,3 +126,15 @@ export {
   setDateStrings,
   type DateStrings,
 } from './components/shared/date-strings.js';
+// Wave 3: Astryx parity components.
+export * from './components/indicator/indicator.js';
+export * from './components/item/item.js';
+export * from './components/layout/layout.js';
+export * from './components/nav-icon/nav-icon.js';
+export * from './components/nav-item/nav-item.js';
+export * from './components/nav-menu/nav-menu.js';
+export * from './components/nav-menu/nav-menu-item.js';
+export * from './components/snap-paging/snap-paging.js';
+export * from './components/swipe/swipe.js';
+export * from './components/swipe/swipe-action.js';
+export * from './components/toggle-button/toggle-button.js';

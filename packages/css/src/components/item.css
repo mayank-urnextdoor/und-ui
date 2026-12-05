@@ -1,0 +1,221 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
+/*
+ * .und-item: the CSS-only twin of <und-item>, the row of marker, start
+ * content, label, description and end content.
+ *
+ *   <div class="und-item">
+ *     <span class="und-item__start">...</span>
+ *     <span class="und-item__content">
+ *       <span class="und-item__label">Asha Rao</span>
+ *       <span class="und-item__description">Designer</span>
+ *     </span>
+ *     <span class="und-item__end">...</span>
+ *   </div>
+ *
+ * An interactive row puts a <button class="und-item__action"> or
+ * <a class="und-item__action"> around .und-item__content (the action
+ * is display: contents; its content stretches over the row) and adds
+ * .und-item--interactive. Modifiers: --compact, --spacious, --align-start,
+ * --align-first-line, --inline (label and description on one line),
+ * --selected, --highlighted, --disabled. Truncation: .und-item__label--single
+ * or --multi with --und-item-label-lines on the row (and the same for the
+ * description with --und-item-description-lines).
+ */
+@layer und.components {
+  .und-item {
+    --_inset: var(--und-item-inset-inline, var(--und-space-2, 0.5rem));
+    --_gap: var(--und-item-gap, var(--und-space-2, 0.5rem));
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--_gap);
+    min-inline-size: 0;
+    padding-inline: var(--_inset);
+    padding-block: var(--und-space-2, 0.5rem);
+    border-radius: var(--und-item-radius, var(--und-radius-control, 6px));
+    text-align: start;
+    color: var(--und-fg-default, #1c2024);
+  }
+
+  .und-item--compact {
+    padding-block: var(--und-space-1, 0.25rem);
+  }
+
+  .und-item--spacious {
+    --_inset: var(--und-item-inset-inline, var(--und-space-3, 0.75rem));
+
+    padding-block: var(--und-space-3, 0.75rem);
+  }
+
+  .und-item--align-start {
+    align-items: flex-start;
+  }
+
+  .und-item--align-first-line {
+    align-items: baseline;
+  }
+
+  .und-item--interactive {
+    cursor: pointer;
+    transition: background-color var(--und-duration-fast, 175ms) var(--und-ease-move, ease);
+  }
+
+  .und-item--interactive:has(.und-item__action:focus-visible) {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+  }
+
+  @media (hover: hover) {
+    .und-item--interactive:hover:not(.und-item--disabled) {
+      background-color: var(--und-bg-subtle, #f1f2f5);
+    }
+  }
+
+  .und-item--highlighted {
+    background-color: var(--und-bg-subtle, #f1f2f5);
+  }
+
+  .und-item--selected,
+  .und-item--selected.und-item--interactive:hover:not(.und-item--disabled) {
+    background-color: var(--und-accent-bg, #ebebff);
+  }
+
+  .und-item--disabled {
+    cursor: default;
+  }
+
+  .und-item__marker,
+  .und-item__start,
+  .und-item__end {
+    display: flex;
+    flex: none;
+  }
+
+  .und-item__end {
+    margin-inline-start: auto;
+  }
+
+  .und-item--interactive .und-item__marker,
+  .und-item--interactive .und-item__start,
+  .und-item--interactive .und-item__end {
+    position: relative;
+    z-index: 1;
+  }
+
+  .und-item--align-first-line .und-item__start,
+  .und-item--align-first-line .und-item__end,
+  .und-item--align-first-line .und-item__marker {
+    align-items: center;
+  }
+
+  .und-item--align-first-line .und-item__start::before,
+  .und-item--align-first-line .und-item__end::before,
+  .und-item--align-first-line .und-item__marker::before {
+    content: '\200B';
+    inline-size: 0;
+    overflow: hidden;
+    font-size: var(--und-text-body-md-size, 1rem);
+    line-height: var(--und-text-body-md-lh, 1.5);
+  }
+
+  .und-item__action {
+    all: unset;
+    display: contents;
+  }
+
+  .und-item__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    text-align: start;
+    color: inherit;
+    text-decoration: none;
+    font: inherit;
+  }
+
+  .und-item--interactive .und-item__content::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .und-item--inline .und-item__content {
+    flex-direction: row;
+    align-items: center;
+    column-gap: var(--und-space-1, 0.25rem);
+  }
+
+  .und-item__label {
+    color: var(--und-item-label-color, var(--und-fg-default, #1c2024));
+    font-size: var(--und-text-body-md-size, 1rem);
+    line-height: var(--und-text-body-md-lh, 1.5);
+  }
+
+  .und-item--inline .und-item__label {
+    flex-shrink: 0;
+  }
+
+  .und-item__description {
+    color: var(--und-item-description-color, var(--und-fg-muted, #60646c));
+    font-size: var(--und-text-body-sm-size, 0.875rem);
+    line-height: var(--und-text-body-sm-lh, 1.45);
+  }
+
+  .und-item--inline .und-item__description {
+    flex-shrink: 1;
+    min-inline-size: 0;
+  }
+
+  .und-item__label--single,
+  .und-item__description--single {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .und-item__label--multi,
+  .und-item__description--multi {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+  }
+
+  .und-item__label--multi {
+    -webkit-line-clamp: var(--und-item-label-lines, 2);
+  }
+
+  .und-item__description--multi {
+    -webkit-line-clamp: var(--und-item-description-lines, 2);
+  }
+
+  .und-item--disabled .und-item__content,
+  .und-item--disabled .und-item__start,
+  .und-item--disabled .und-item__end,
+  .und-item--disabled .und-item__marker {
+    opacity: var(--und-disabled-opacity, 0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .und-item--interactive {
+      transition-duration: 0s;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-item--selected,
+    .und-item--selected.und-item--interactive:hover:not(.und-item--disabled) {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+
+    .und-item--interactive:has(.und-item__action:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+}

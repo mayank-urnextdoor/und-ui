@@ -1,0 +1,38 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
+/*
+ * .und-nav-icon: the CSS-only twin of <und-nav-icon>, a circular accent badge
+ * around a navigation logo icon. Decorative: add aria-hidden="true", or
+ * role="img" with aria-label when it must be named.
+ *
+ *   <span class="und-nav-icon" aria-hidden="true"><svg>...</svg></span>
+ */
+@layer und.components {
+  .und-nav-icon {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--und-nav-icon-size, var(--und-control-height-md, 2.5rem));
+    block-size: var(--und-nav-icon-size, var(--und-control-height-md, 2.5rem));
+    border-radius: 50%;
+    background-color: var(--und-nav-icon-background, var(--und-accent-solid, #504bf2));
+    color: var(--und-nav-icon-color, var(--und-fg-on-accent, #fff));
+    vertical-align: middle;
+  }
+
+  .und-nav-icon > * {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  @media (forced-colors: active) {
+    .und-nav-icon {
+      border: var(--und-border-width-thin, 1px) solid CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
+    }
+  }
+}
