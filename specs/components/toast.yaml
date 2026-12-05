@@ -15,6 +15,13 @@ status:
 anatomy: [icon, title, description, actions, closeButton]
 
 props:
+  variant:
+    type: enum
+    values: [inverted, surface]
+    default: inverted
+    attribute: variant
+    description: inverted is a dark card on a light page; surface is a raised card with a stripe in the tone color.
+    platforms: [web]
   label:
     type: string
     attribute: label

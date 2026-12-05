@@ -39,6 +39,9 @@ const OVERFLOW_SLOT = 'overflow';
  * @cssprop [--und-overflow-list-panel-min-width] - Minimum inline size of the panel.
  * @cssprop [--und-overflow-list-panel-padding] - Padding of the panel.
  * @cssprop [--und-overflow-list-panel-radius] - Corner radius of the panel.
+ * @cssprop [--und-overflow-list-hover-bg] - Button background on hover.
+ * @cssprop [--und-overflow-list-panel-border-width] - Panel border width (default `0`).
+ * @cssprop [--und-overflow-list-panel-shadow] - Panel shadow.
  *
  * @fires {CustomEvent<OverflowChangeDetail>} und-overflow-change - The number of collapsed items changed.
  */

@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /** Shadow styles for `und-overflow-list`. */
@@ -45,8 +46,8 @@ export const overflowListStyles = css`
       min-inline-size: var(--und-target-min, 24px);
       padding-block: 0;
       padding-inline: var(--und-overflow-list-trigger-padding-inline, 0.75rem);
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
-      border-radius: var(--und-overflow-list-trigger-radius, 0.375rem);
+      border: 0;
+      border-radius: var(--und-overflow-list-trigger-radius, var(--und-radius-md, 0.5rem));
       background: transparent;
       color: var(--und-fg-default, #1a1d21);
       font: inherit;
@@ -58,7 +59,7 @@ export const overflowListStyles = css`
 
     .trigger:hover,
     .trigger[aria-expanded='true'] {
-      background: var(--und-bg-subtle, #f3f4f7);
+      background: var(--und-overflow-list-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
     }
 
     .trigger:focus-visible {
@@ -74,17 +75,20 @@ export const overflowListStyles = css`
       z-index: var(--und-z-dropdown, 10);
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: var(--und-space-0-5, 0.125rem);
       align-items: stretch;
       min-inline-size: var(--und-overflow-list-panel-min-width, 10rem);
       max-inline-size: calc(100vw - 1rem);
       margin-block-start: 0.25rem;
-      padding: var(--und-overflow-list-panel-padding, 0.5rem);
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
-      border-radius: var(--und-overflow-list-panel-radius, var(--und-shape-popover, 0.5rem));
+      padding: var(--und-overflow-list-panel-padding, var(--und-space-1, 0.25rem));
+      border: var(--und-overflow-list-panel-border-width, 0) solid var(--und-border-subtle, #d9dbe3);
+      border-radius: var(--und-overflow-list-panel-radius, var(--und-radius-xl, 0.75rem));
       background: var(--und-bg-raised, #fff);
       color: var(--und-fg-default, #1a1d21);
-      box-shadow: var(--und-shadow-2, 0 2px 4px #13151f0f, 0 4px 12px #13151f1a);
+      box-shadow: var(
+        --und-overflow-list-panel-shadow,
+        var(--und-shadow-1, 0 1px 1px #0000001a, 0 2px 8px #0000001a)
+      );
     }
 
     .panel[hidden] {

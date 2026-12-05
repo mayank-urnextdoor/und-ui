@@ -19,12 +19,14 @@ export const UndDrawer = defineComponent({
     modal: { type: Boolean as PropType<UndDrawerElement['modal']>, default: undefined },
     /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
     variant: { type: String as PropType<UndDrawerElement['variant']>, default: undefined },
-    /** Preferred width. */
+    /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
     size: { type: String as PropType<UndDrawerElement['size']>, default: undefined },
     /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
     closedBy: { type: String as PropType<UndDrawerElement['closedBy']>, default: undefined },
     /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
     label: { type: String as PropType<UndDrawerElement['label']>, default: undefined },
+    /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+    description: { type: String as PropType<UndDrawerElement['description']>, default: undefined },
     /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
     initialFocus: { type: String as PropType<UndDrawerElement['initialFocus']>, default: undefined },
     /** Accessible name of the close button. */

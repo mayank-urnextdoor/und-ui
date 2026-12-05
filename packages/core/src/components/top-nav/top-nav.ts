@@ -93,8 +93,12 @@ export class UndTopNav extends UndElement {
  * @cssprop [--und-top-nav-item-height] - Minimum block size.
  * @cssprop [--und-top-nav-item-padding-inline] - Inline padding.
  * @cssprop [--und-top-nav-font-weight] - Font weight.
- * @cssprop [--und-top-nav-indicator-width] - Thickness of the current-page indicator.
- * @cssprop [--und-top-nav-indicator-color] - Color of the current-page indicator.
+ * @cssprop [--und-top-nav-item-radius] - Corner radius of an item.
+ * @cssprop [--und-top-nav-hover-bg] - Item background on hover.
+ * @cssprop [--und-top-nav-selected-bg] - Background of the current item.
+ * @cssprop [--und-top-nav-selected-font-weight] - Font weight of the current item.
+ * @cssprop [--und-top-nav-panel-border-width] - Panel border width (default `0`: the shadow is the edge).
+ * @cssprop [--und-top-nav-panel-shadow] - Panel shadow.
  */
 export class UndTopNavItem extends UndElement {
   static override tagName = 'und-top-nav-item';

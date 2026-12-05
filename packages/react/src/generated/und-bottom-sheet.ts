@@ -8,7 +8,7 @@ import type { UndBottomSheet as UndBottomSheetElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndBottomSheetProps
-  extends Omit<HTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap' | 'handleLabel' | 'placement' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'label' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndSnapChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap' | 'handleLabel' | 'placement' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndSnapChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** Heights the sheet snaps to, as fractions of the viewport height (`0.4,0.9`), lowest first. Without snap points the sheet has one height (`--und-drawer-size`) and can only be dismissed by swiping. */
   snapPoints?: UndBottomSheetElement['snapPoints'];
   /** Index into `snap-points` of the current height. */
@@ -23,12 +23,14 @@ export interface UndBottomSheetProps
   modal?: UndBottomSheetElement['modal'];
   /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
   variant?: UndBottomSheetElement['variant'];
-  /** Preferred width. */
+  /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
   size?: UndBottomSheetElement['size'];
   /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
   closedBy?: UndBottomSheetElement['closedBy'];
   /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
   label?: UndBottomSheetElement['label'];
+  /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+  description?: UndBottomSheetElement['description'];
   /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
   initialFocus?: UndBottomSheetElement['initialFocus'];
   /** Accessible name of the close button. */

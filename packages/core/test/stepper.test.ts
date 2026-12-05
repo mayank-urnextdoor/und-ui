@@ -182,7 +182,7 @@ describe('und-stepper', () => {
     await emulateMedia({ forcedColors: 'active' });
     if (matchMedia('(forced-colors: active)').matches) {
       const marker = steps(stepper)[0]!.shadowRoot!.querySelector('.marker')!;
-      expect(getComputedStyle(marker).borderTopColor).toBe(systemColor('Highlight'));
+      expect(getComputedStyle(marker).backgroundColor).toBe(systemColor('Highlight'));
     }
   });
 });

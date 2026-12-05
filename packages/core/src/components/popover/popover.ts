@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, type PropertyValues, type TemplateResult } from 'lit';
 import { installInvokerCommands } from '../../utils/invoker-commands.js';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
@@ -30,6 +31,15 @@ export type PopoverPlacement =
   | 'right-start'
   | 'right-end';
 export type PopoverMode = 'auto' | 'manual';
+/** Inner padding step of the spacing scale (`3` = 0.75rem, the default). */
+export type PopoverPadding = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '8';
+
+/** Writes a `width` attribute (a CSS length, or a number of pixels) to a custom property. */
+function syncWidth(host: HTMLElement, property: string, width: string | undefined): void {
+  const value = String(width ?? '').trim();
+  if (!value) host.style.removeProperty(property);
+  else host.style.setProperty(property, /^\d+(\.\d+)?$/.test(value) ? `${value}px` : value);
+}
 
 type ToggleEventLike = Event & { newState?: string; source?: Element | null };
 
@@ -51,8 +61,10 @@ type ToggleEventLike = Event & { newState?: string; source?: Element | null };
  *
  * @slot - The popover content.
  *
+ * @cssprop [--und-popover-width] - Inline size (default `max-content`; set by the `width` attribute).
  * @cssprop [--und-popover-max-width] - Maximum inline size.
  * @cssprop [--und-popover-radius] - Corner radius.
+ * @cssprop [--und-popover-border-width] - Border width (default `0`: the shadow is the edge).
  *
  * @cssstate open - The popover is open.
  *
@@ -77,6 +89,8 @@ export class UndPopover extends UndElement {
     htmlFor: { attribute: 'for' },
     mode: { reflect: true },
     label: {},
+    padding: { reflect: true },
+    width: {},
   };
 
   /**
@@ -119,6 +133,20 @@ export class UndPopover extends UndElement {
    */
   declare label: string | undefined;
 
+  /**
+   * Inner padding as a spacing-scale step: `0`, `1`, `2`, `3` (default,
+   * 0.75rem), `4`, `5`, `6` or `8`. Use `0` for edge-to-edge content.
+   * @attr padding
+   */
+  declare padding: PopoverPadding | undefined;
+
+  /**
+   * Fixed inline size: a CSS length (`18rem`) or a number of pixels. It is
+   * still capped to the viewport. Without it the popover fits its content.
+   * @attr width
+   */
+  declare width: string | undefined;
+
   #locale = new LocaleDirController(this);
   #trigger: Element | null = null;
   #invoker: Element | null = null;
@@ -149,7 +177,7 @@ export class UndPopover extends UndElement {
     super();
     this.open = false;
     this.placement = 'bottom';
-    this.offset = 8;
+    this.offset = 4;
     this.mode = 'auto';
   }
 
@@ -192,6 +220,7 @@ export class UndPopover extends UndElement {
   protected override updated(changed: PropertyValues<this>): void {
     if (changed.has('htmlFor')) this.#linkTrigger();
     if (changed.has('label')) syncLabel(this, this.label, changed.get('label'));
+    if (changed.has('width')) syncWidth(this, '--und-popover-width', this.width);
     if (changed.has('placement') && this.open) void this.#positioner.start();
     if (changed.has('open')) {
       const showing = this.matches(':popover-open');

@@ -180,7 +180,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
         variant?: UndBottomSheetElement['variant'];
         'prop:variant'?: UndBottomSheetElement['variant'];
-        /** Preferred width. */
+        /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
         size?: UndBottomSheetElement['size'];
         'prop:size'?: UndBottomSheetElement['size'];
         /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
@@ -189,6 +189,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
         label?: UndBottomSheetElement['label'];
         'prop:label'?: UndBottomSheetElement['label'];
+        /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+        description?: UndBottomSheetElement['description'];
+        'prop:description'?: UndBottomSheetElement['description'];
         /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
         'initial-focus'?: UndBottomSheetElement['initialFocus'];
         'prop:initialFocus'?: UndBottomSheetElement['initialFocus'];
@@ -830,12 +833,15 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
         variant?: UndCommandPaletteElement['variant'];
         'prop:variant'?: UndCommandPaletteElement['variant'];
-        /** Preferred width. */
+        /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
         size?: UndCommandPaletteElement['size'];
         'prop:size'?: UndCommandPaletteElement['size'];
         /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
         closedby?: UndCommandPaletteElement['closedBy'];
         'prop:closedBy'?: UndCommandPaletteElement['closedBy'];
+        /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+        description?: UndCommandPaletteElement['description'];
+        'prop:description'?: UndCommandPaletteElement['description'];
         /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
         'initial-focus'?: UndCommandPaletteElement['initialFocus'];
         'prop:initialFocus'?: UndCommandPaletteElement['initialFocus'];
@@ -1064,7 +1070,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
         variant?: UndDialogElement['variant'];
         'prop:variant'?: UndDialogElement['variant'];
-        /** Preferred width. */
+        /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
         size?: UndDialogElement['size'];
         'prop:size'?: UndDialogElement['size'];
         /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
@@ -1073,6 +1079,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
         label?: UndDialogElement['label'];
         'prop:label'?: UndDialogElement['label'];
+        /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+        description?: UndDialogElement['description'];
+        'prop:description'?: UndDialogElement['description'];
         /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
         'initial-focus'?: UndDialogElement['initialFocus'];
         'prop:initialFocus'?: UndDialogElement['initialFocus'];
@@ -1116,7 +1125,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
         variant?: UndDrawerElement['variant'];
         'prop:variant'?: UndDrawerElement['variant'];
-        /** Preferred width. */
+        /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
         size?: UndDrawerElement['size'];
         'prop:size'?: UndDrawerElement['size'];
         /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
@@ -1125,6 +1134,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
         label?: UndDrawerElement['label'];
         'prop:label'?: UndDrawerElement['label'];
+        /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+        description?: UndDrawerElement['description'];
+        'prop:description'?: UndDrawerElement['description'];
         /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
         'initial-focus'?: UndDrawerElement['initialFocus'];
         'prop:initialFocus'?: UndDrawerElement['initialFocus'];
@@ -1508,7 +1520,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Builds the position text ("2 of 5"), shown and announced on every change. */
         counterLabel?: UndLightboxElement['counterLabel'];
         'prop:counterLabel'?: UndLightboxElement['counterLabel'];
-        /** Preferred width. */
+        /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
         size?: UndLightboxElement['size'];
         'prop:size'?: UndLightboxElement['size'];
         /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
@@ -1529,6 +1541,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
         closedby?: UndLightboxElement['closedBy'];
         'prop:closedBy'?: UndLightboxElement['closedBy'];
+        /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+        description?: UndLightboxElement['description'];
+        'prop:description'?: UndLightboxElement['description'];
         /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
         'initial-focus'?: UndLightboxElement['initialFocus'];
         'prop:initialFocus'?: UndLightboxElement['initialFocus'];
@@ -1942,6 +1957,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the popover (it is exposed as a non-modal dialog). */
         label?: UndPopoverElement['label'];
         'prop:label'?: UndPopoverElement['label'];
+        /** Inner padding as a spacing-scale step: `0`, `1`, `2`, `3` (default, 0.75rem), `4`, `5`, `6` or `8`. Use `0` for edge-to-edge content. */
+        padding?: UndPopoverElement['padding'];
+        'prop:padding'?: UndPopoverElement['padding'];
+        /** Fixed inline size: a CSS length (`18rem`) or a number of pixels. It is still capped to the viewport. Without it the popover fits its content. */
+        width?: UndPopoverElement['width'];
+        'prop:width'?: UndPopoverElement['width'];
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
         'onUnd-after-open'?: (event: CustomEvent<undefined>) => void;
         'onUnd-after-close'?: (event: CustomEvent<undefined>) => void;
@@ -2989,6 +3010,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Color intent. */
         tone?: UndToastElement['tone'];
         'prop:tone'?: UndToastElement['tone'];
+        /** Look of the card: `inverted` (default, dark on a light page; `danger` paints it in the danger color) or `surface` (a raised card with a stripe in the tone color). */
+        variant?: UndToastElement['variant'];
+        'prop:variant'?: UndToastElement['variant'];
         /** Time in ms before the toast dismisses itself; `0` keeps it until closed. Defaults to 5000, or 0 when the toast has an action. */
         duration?: UndToastElement['duration'];
         'prop:duration'?: UndToastElement['duration'];

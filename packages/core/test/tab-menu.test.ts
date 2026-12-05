@@ -85,9 +85,9 @@ describe('und-tab-menu', () => {
     const [current, other] = links(el);
     const a = getComputedStyle(current!);
     const b = getComputedStyle(other!);
-    expect(a.borderBottomColor).not.toBe(b.borderBottomColor);
+    expect(a.backgroundImage).not.toBe(b.backgroundImage);
     expect(a.color).not.toBe(b.color);
-    expect(parseFloat(a.borderBottomWidth)).toBeGreaterThan(0);
+    expect(a.backgroundSize).toContain('2px');
   });
 
   it('meets the 24 px target size', async () => {
@@ -108,8 +108,8 @@ describe('und-tab-menu', () => {
     const el = wrapper.querySelector<UndTabMenu>('und-tab-menu')!;
     await el.updateComplete;
     const s = getComputedStyle(links(el)[0]!);
-    expect(parseFloat(s.borderLeftWidth)).toBeGreaterThan(0);
-    expect(parseFloat(s.borderRightWidth)).toBe(0);
+    expect(s.backgroundPositionX).toBe('0%');
+    expect(parseFloat(s.backgroundSize)).toBe(2);
   });
 
   it('scrolls instead of overflowing at 320 px', async () => {

@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -46,14 +47,15 @@ export const breadcrumbItemStyles = css`
       display: inline-flex;
       align-items: center;
       min-block-size: var(--und-target-min, 24px);
-      border-radius: 2px;
-      color: var(--und-accent-fg, #1f4fd1);
-      text-decoration: underline;
+      padding-block: var(--und-space-1, 0.25rem);
+      border-radius: var(--und-breadcrumb-link-radius, var(--und-radius-sm, 0.25rem));
+      color: var(--und-fg-muted, #4a5059);
+      text-decoration: none;
       text-underline-offset: 0.2em;
     }
 
     .link:hover {
-      text-decoration-thickness: 2px;
+      text-decoration: underline;
     }
 
     .link:focus-visible {
@@ -64,6 +66,7 @@ export const breadcrumbItemStyles = css`
     .current {
       color: var(--und-fg-default, #1a1d21);
       font-weight: var(--und-breadcrumb-current-font-weight, 600);
+      padding-block: var(--und-space-1, 0.25rem);
     }
 
     .separator {

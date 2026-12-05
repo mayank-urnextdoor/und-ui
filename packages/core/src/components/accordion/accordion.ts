@@ -23,6 +23,7 @@ const NAVIGATION_KEYS = new Set(['ArrowDown', 'ArrowUp', 'Home', 'End']);
  *
  * @cssprop [--und-accordion-trigger-height] - Minimum block size of a header.
  * @cssprop [--und-accordion-font-weight] - Font weight of headers.
+ * @cssprop [--und-accordion-font-size] - Font size of headers.
  * @cssprop [--und-accordion-panel-padding] - Space below open content.
  */
 export class UndAccordion extends UndElement {

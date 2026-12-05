@@ -8,11 +8,13 @@ import type { UndToast as UndToastElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndToastProps
-  extends Omit<HTMLAttributes<UndToastElement>, 'label' | 'tone' | 'duration' | 'priority' | 'dismissible' | 'closeLabel' | 'onUndDismiss'> {
+  extends Omit<HTMLAttributes<UndToastElement>, 'label' | 'tone' | 'variant' | 'duration' | 'priority' | 'dismissible' | 'closeLabel' | 'onUndDismiss'> {
   /** The title. */
   label?: UndToastElement['label'];
   /** Color intent. */
   tone?: UndToastElement['tone'];
+  /** Look of the card: `inverted` (default, dark on a light page; `danger` paints it in the danger color) or `surface` (a raised card with a stripe in the tone color). */
+  variant?: UndToastElement['variant'];
   /** Time in ms before the toast dismisses itself; `0` keeps it until closed. Defaults to 5000, or 0 when the toast has an action. */
   duration?: UndToastElement['duration'];
   /** `assertive` interrupts the screen reader; reserve it for errors. */

@@ -29,7 +29,7 @@ export const UndLightbox = defineComponent({
     errorLabel: { type: String as PropType<UndLightboxElement['errorLabel']>, default: undefined },
     /** Builds the position text ("2 of 5"), shown and announced on every change. */
     counterLabel: { type: null as unknown as PropType<UndLightboxElement['counterLabel']>, default: undefined },
-    /** Preferred width. */
+    /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
     size: { type: String as PropType<UndLightboxElement['size']>, default: undefined },
     /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
     label: { type: String as PropType<UndLightboxElement['label']>, default: undefined },
@@ -43,6 +43,8 @@ export const UndLightbox = defineComponent({
     variant: { type: String as PropType<UndLightboxElement['variant']>, default: undefined },
     /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
     closedBy: { type: String as PropType<UndLightboxElement['closedBy']>, default: undefined },
+    /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+    description: { type: String as PropType<UndLightboxElement['description']>, default: undefined },
     /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
     initialFocus: { type: String as PropType<UndLightboxElement['initialFocus']>, default: undefined },
     /** Accessible name of the close button. */

@@ -8,7 +8,7 @@ import type { UndPopover as UndPopoverElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndPopoverProps
-  extends Omit<HTMLAttributes<UndPopoverElement>, 'open' | 'placement' | 'offset' | 'htmlFor' | 'mode' | 'label' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndPopoverElement>, 'open' | 'placement' | 'offset' | 'htmlFor' | 'mode' | 'label' | 'padding' | 'width' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** Whether the popover is open. Mirrors the native popover state. */
   open?: UndPopoverElement['open'];
   /** Preferred side and alignment relative to the trigger. It flips when there is not enough room. `-start`/`-end` follow the text direction. */
@@ -21,6 +21,10 @@ export interface UndPopoverProps
   mode?: UndPopoverElement['mode'];
   /** Accessible name of the popover (it is exposed as a non-modal dialog). */
   label?: UndPopoverElement['label'];
+  /** Inner padding as a spacing-scale step: `0`, `1`, `2`, `3` (default, 0.75rem), `4`, `5`, `6` or `8`. Use `0` for edge-to-edge content. */
+  padding?: UndPopoverElement['padding'];
+  /** Fixed inline size: a CSS length (`18rem`) or a number of pixels. It is still capped to the viewport. Without it the popover fits its content. */
+  width?: UndPopoverElement['width'];
   /** The popover is about to open or close. Cancelable only when opening. */
   onUndOpenChange?: (event: UndEvent<CustomEvent<{ open: boolean; reason: string }>, UndPopoverElement>) => void;
   /** The popover opened and its entry animation finished. */

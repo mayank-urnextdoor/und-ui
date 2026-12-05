@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { isServer } from '../../utils/ssr-safe.js';
 import type { UndButton, ButtonTone } from '../button/button.js';
 import type { UndDialog } from '../dialog/dialog.js';
@@ -33,7 +34,6 @@ function ask(options: AlertDialogOptions, withCancel: boolean): Promise<boolean>
   return new Promise<boolean>((resolve) => {
     const dialog = document.createElement('und-dialog') as UndDialog;
     dialog.variant = 'alert';
-    dialog.size = 'sm';
     dialog.label = options.title;
     if (options.message) {
       const message = document.createElement('p');
@@ -44,7 +44,7 @@ function ask(options: AlertDialogOptions, withCancel: boolean): Promise<boolean>
     const danger = options.tone === 'danger';
     const confirm = button(
       options.confirmLabel ?? (withCancel ? 'Confirm' : 'OK'),
-      'solid',
+      danger ? 'soft' : 'solid',
       danger ? 'danger' : 'primary',
       'confirm',
     );
@@ -52,7 +52,7 @@ function ask(options: AlertDialogOptions, withCancel: boolean): Promise<boolean>
     const footer: UndButton[] = [confirm];
     // The safe choice takes focus first: Cancel for a question, OK for a notice.
     if (withCancel) {
-      const cancel = button(options.cancelLabel ?? 'Cancel', 'outline', 'neutral', 'cancel');
+      const cancel = button(options.cancelLabel ?? 'Cancel', 'ghost', 'neutral', 'cancel');
       cancel.slot = 'footer';
       cancel.setAttribute('autofocus', '');
       footer.unshift(cancel);

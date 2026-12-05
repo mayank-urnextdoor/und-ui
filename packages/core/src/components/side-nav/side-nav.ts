@@ -200,8 +200,10 @@ export class UndSideNav extends UndElement {
  * @cssprop [--und-side-nav-item-height] - Minimum block size of an item.
  * @cssprop [--und-side-nav-item-padding-inline] - Inline padding of an item.
  * @cssprop [--und-side-nav-font-weight] - Font weight of labels.
- * @cssprop [--und-side-nav-indicator-width] - Thickness of the current-page indicator.
- * @cssprop [--und-side-nav-indicator-color] - Color of the current-page indicator.
+ * @cssprop [--und-side-nav-item-radius] - Corner radius of an item.
+ * @cssprop [--und-side-nav-hover-bg] - Item background on hover.
+ * @cssprop [--und-side-nav-selected-bg] - Background of the current item.
+ * @cssprop [--und-side-nav-selected-font-weight] - Font weight of the current item.
  */
 export class UndSideNavItem extends UndElement {
   static override tagName = 'und-side-nav-item';

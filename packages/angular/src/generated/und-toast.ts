@@ -32,6 +32,15 @@ export class UndToast {
     return this.#el.tone;
   }
 
+  /** Look of the card: `inverted` (default, dark on a light page; `danger` paints it in the danger color) or `surface` (a raised card with a stripe in the tone color). */
+  @Input()
+  set variant(value: UndToastElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndToastElement['variant'] {
+    return this.#el.variant;
+  }
+
   /** Time in ms before the toast dismisses itself; `0` keeps it until closed. Defaults to 5000, or 0 when the toast has an action. */
   @Input()
   set duration(value: UndToastElement['duration']) {

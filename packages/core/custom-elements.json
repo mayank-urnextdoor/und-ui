@@ -20,6 +20,10 @@
               "name": "--und-accordion-font-weight"
             },
             {
+              "description": "Font size of headers.",
+              "name": "--und-accordion-font-size"
+            },
+            {
               "description": "Space below open content.",
               "name": "--und-accordion-panel-padding"
             }
@@ -454,6 +458,10 @@
             {
               "description": "Minimum block size of the shell.",
               "name": "--und-app-shell-min-size"
+            },
+            {
+              "description": "Corner radius of the navigation toggle.",
+              "name": "--und-app-shell-toggle-radius"
             }
           ],
           "cssParts": [
@@ -2129,8 +2137,24 @@
               "name": "--und-bottom-sheet-radius"
             },
             {
+              "description": "Strip of the page a start/end drawer leaves visible on narrow screens (default 56px).",
+              "name": "--und-drawer-reveal",
+              "inheritedFrom": {
+                "name": "UndDrawer",
+                "module": "src/components/drawer/drawer.ts"
+              }
+            },
+            {
               "description": "Preferred inline size (overrides `size`).",
               "name": "--und-dialog-width",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "Maximum block size (default 75dvh, never taller than the viewport less 2rem).",
+              "name": "--und-dialog-max-height",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -2229,7 +2253,7 @@
               }
             },
             {
-              "description": "A short description, announced with the title.",
+              "description": "A short description under the title, announced with it (overrides the `description` attribute).",
               "name": "description",
               "inheritedFrom": {
                 "name": "UndDialog",
@@ -2592,7 +2616,7 @@
               "type": {
                 "text": "'sm' | 'md' | 'lg' | 'full'"
               },
-              "description": "Preferred width.",
+              "description": "Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full`\nfor a full-screen dialog that fades in without moving.",
               "attribute": "size",
               "default": "'md'",
               "reflects": true,
@@ -2624,6 +2648,20 @@
               },
               "description": "The title, rendered as the heading that names the dialog. Use the `label`\nslot for rich content.",
               "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short plain-text description shown under the title and announced with\nit. Use the `description` slot for rich content.",
+              "attribute": "description",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -2772,6 +2810,20 @@
                 "text": "boolean"
               },
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#describes",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the description slot or attribute has content.",
+              "readonly": true,
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -3128,7 +3180,7 @@
               "type": {
                 "text": "'sm' | 'md' | 'lg' | 'full'"
               },
-              "description": "Preferred width.",
+              "description": "Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full`\nfor a full-screen dialog that fades in without moving.",
               "fieldName": "size",
               "attribute": "size",
               "default": "'md'",
@@ -3158,6 +3210,19 @@
               "description": "The title, rendered as the heading that names the dialog. Use the `label`\nslot for rich content.",
               "fieldName": "label",
               "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short plain-text description shown under the title and announced with\nit. Use the `description` slot for rich content.",
+              "fieldName": "description",
+              "attribute": "description",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -3328,6 +3393,10 @@
             {
               "description": "Font weight of the current page.",
               "name": "--und-breadcrumb-current-font-weight"
+            },
+            {
+              "description": "Corner radius of a link (focus ring shape).",
+              "name": "--und-breadcrumb-link-radius"
             }
           ],
           "cssParts": [
@@ -13106,8 +13175,28 @@
               "name": "--und-command-palette-width"
             },
             {
+              "description": "Block padding of the search row.",
+              "name": "--und-command-palette-search-padding-block"
+            },
+            {
+              "description": "Inline padding of the search row.",
+              "name": "--und-command-palette-search-padding-inline"
+            },
+            {
+              "description": "Corner radius of an option.",
+              "name": "--und-command-palette-item-radius"
+            },
+            {
               "description": "Preferred inline size (overrides `size`).",
               "name": "--und-dialog-width",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "Maximum block size (default 75dvh, never taller than the viewport less 2rem).",
+              "name": "--und-dialog-max-height",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -13238,7 +13327,7 @@
               }
             },
             {
-              "description": "A short description, announced with the title.",
+              "description": "A short description under the title, announced with it (overrides the `description` attribute).",
               "name": "description",
               "inheritedFrom": {
                 "name": "UndDialog",
@@ -13648,7 +13737,7 @@
               "type": {
                 "text": "'sm' | 'md' | 'lg' | 'full'"
               },
-              "description": "Preferred width.",
+              "description": "Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full`\nfor a full-screen dialog that fades in without moving.",
               "attribute": "size",
               "default": "'md'",
               "reflects": true,
@@ -13666,6 +13755,20 @@
               },
               "description": "Which user actions close the dialog, as on the native attribute: `any`\n(Escape, backdrop click or outside click), `closerequest` (Escape only) or\n`none`. Defaults to `any`, or `closerequest` for `variant=\"alert\"`.",
               "attribute": "closedby",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short plain-text description shown under the title and announced with\nit. Use the `description` slot for rich content.",
+              "attribute": "description",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -13814,6 +13917,20 @@
                 "text": "boolean"
               },
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#describes",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the description slot or attribute has content.",
+              "readonly": true,
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -14182,7 +14299,7 @@
               "type": {
                 "text": "'sm' | 'md' | 'lg' | 'full'"
               },
-              "description": "Preferred width.",
+              "description": "Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full`\nfor a full-screen dialog that fades in without moving.",
               "fieldName": "size",
               "attribute": "size",
               "default": "'md'",
@@ -14212,6 +14329,19 @@
               "description": "The title, rendered as the heading that names the dialog. Use the `label`\nslot for rich content.",
               "fieldName": "label",
               "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short plain-text description shown under the title and announced with\nit. Use the `description` slot for rich content.",
+              "fieldName": "description",
+              "attribute": "description",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -18209,6 +18339,10 @@
               "name": "--und-dialog-width"
             },
             {
+              "description": "Maximum block size (default 75dvh, never taller than the viewport less 2rem).",
+              "name": "--und-dialog-max-height"
+            },
+            {
               "description": "Corner radius.",
               "name": "--und-dialog-radius"
             }
@@ -18253,7 +18387,7 @@
               "name": "label"
             },
             {
-              "description": "A short description, announced with the title.",
+              "description": "A short description under the title, announced with it (overrides the `description` attribute).",
               "name": "description"
             },
             {
@@ -18339,7 +18473,7 @@
               "type": {
                 "text": "'sm' | 'md' | 'lg' | 'full'"
               },
-              "description": "Preferred width.",
+              "description": "Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full`\nfor a full-screen dialog that fades in without moving.",
               "attribute": "size",
               "default": "'md'",
               "reflects": true
@@ -18363,6 +18497,16 @@
               },
               "description": "The title, rendered as the heading that names the dialog. Use the `label`\nslot for rich content.",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short plain-text description shown under the title and announced with\nit. Use the `description` slot for rich content.",
+              "attribute": "description"
             },
             {
               "kind": "field",
@@ -18467,6 +18611,16 @@
                 "text": "boolean"
               },
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#describes",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the description slot or attribute has content.",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -18685,7 +18839,7 @@
               "type": {
                 "text": "'sm' | 'md' | 'lg' | 'full'"
               },
-              "description": "Preferred width.",
+              "description": "Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full`\nfor a full-screen dialog that fades in without moving.",
               "fieldName": "size",
               "attribute": "size",
               "default": "'md'"
@@ -18707,6 +18861,15 @@
               "description": "The title, rendered as the heading that names the dialog. Use the `label`\nslot for rich content.",
               "fieldName": "label",
               "attribute": "label"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short plain-text description shown under the title and announced with\nit. Use the `description` slot for rich content.",
+              "fieldName": "description",
+              "attribute": "description"
             },
             {
               "name": "initial-focus",
@@ -18955,12 +19118,24 @@
           "name": "UndDrawer",
           "cssProperties": [
             {
-              "description": "Inline size (start/end) or block size (top/bottom).",
+              "description": "Inline size (start/end, default 400px; `size` sm 320px, lg 640px) or block size (top/bottom).",
               "name": "--und-drawer-size"
+            },
+            {
+              "description": "Strip of the page a start/end drawer leaves visible on narrow screens (default 56px).",
+              "name": "--und-drawer-reveal"
             },
             {
               "description": "Preferred inline size (overrides `size`).",
               "name": "--und-dialog-width",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "Maximum block size (default 75dvh, never taller than the viewport less 2rem).",
+              "name": "--und-dialog-max-height",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -19051,7 +19226,7 @@
               }
             },
             {
-              "description": "A short description, announced with the title.",
+              "description": "A short description under the title, announced with it (overrides the `description` attribute).",
               "name": "description",
               "inheritedFrom": {
                 "name": "UndDialog",
@@ -19177,7 +19352,7 @@
               "type": {
                 "text": "'sm' | 'md' | 'lg' | 'full'"
               },
-              "description": "Preferred width.",
+              "description": "Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full`\nfor a full-screen dialog that fades in without moving.",
               "attribute": "size",
               "default": "'md'",
               "reflects": true,
@@ -19209,6 +19384,20 @@
               },
               "description": "The title, rendered as the heading that names the dialog. Use the `label`\nslot for rich content.",
               "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short plain-text description shown under the title and announced with\nit. Use the `description` slot for rich content.",
+              "attribute": "description",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -19357,6 +19546,20 @@
                 "text": "boolean"
               },
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#describes",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the description slot or attribute has content.",
+              "readonly": true,
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -19681,7 +19884,7 @@
               "type": {
                 "text": "'sm' | 'md' | 'lg' | 'full'"
               },
-              "description": "Preferred width.",
+              "description": "Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full`\nfor a full-screen dialog that fades in without moving.",
               "fieldName": "size",
               "attribute": "size",
               "default": "'md'",
@@ -19711,6 +19914,19 @@
               "description": "The title, rendered as the heading that names the dialog. Use the `label`\nslot for rich content.",
               "fieldName": "label",
               "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short plain-text description shown under the title and announced with\nit. Use the `description` slot for rich content.",
+              "fieldName": "description",
+              "attribute": "description",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -22933,6 +23149,10 @@
             {
               "description": "Corner radius.",
               "name": "--und-popover-radius"
+            },
+            {
+              "description": "Border width (default `0`: the shadow is the edge).",
+              "name": "--und-popover-border-width"
             }
           ],
           "slots": [
@@ -22994,7 +23214,7 @@
               },
               "description": "Gap between the trigger and the card, in pixels.",
               "attribute": "offset",
-              "default": "8"
+              "default": "4"
             },
             {
               "kind": "field",
@@ -23005,7 +23225,7 @@
               },
               "description": "Hover delay before showing, in ms. Keyboard focus shows it after the same delay.",
               "attribute": "open-delay",
-              "default": "700"
+              "default": "300"
             },
             {
               "kind": "field",
@@ -23016,7 +23236,7 @@
               },
               "description": "Delay before hiding after the pointer or focus leaves, in ms.",
               "attribute": "close-delay",
-              "default": "300"
+              "default": "200"
             },
             {
               "kind": "field",
@@ -23277,7 +23497,7 @@
               "description": "Gap between the trigger and the card, in pixels.",
               "fieldName": "offset",
               "attribute": "offset",
-              "default": "8"
+              "default": "4"
             },
             {
               "name": "open-delay",
@@ -23287,7 +23507,7 @@
               "description": "Hover delay before showing, in ms. Keyboard focus shows it after the same delay.",
               "fieldName": "openDelay",
               "attribute": "open-delay",
-              "default": "700"
+              "default": "300"
             },
             {
               "name": "close-delay",
@@ -23297,7 +23517,7 @@
               "description": "Delay before hiding after the pointer or focus leaves, in ms.",
               "fieldName": "closeDelay",
               "attribute": "close-delay",
-              "default": "300"
+              "default": "200"
             },
             {
               "name": "disabled",
@@ -26370,16 +26590,36 @@
           "name": "UndLightbox",
           "cssProperties": [
             {
-              "description": "Stage background.",
+              "description": "Stage background (default transparent: the image floats over the dimmed page).",
               "name": "--und-lightbox-bg"
             },
             {
-              "description": "Stage text and icon colour.",
+              "description": "Text and icon colour of the controls and caption.",
               "name": "--und-lightbox-fg"
+            },
+            {
+              "description": "Backing of the counter and the round buttons.",
+              "name": "--und-lightbox-control-bg"
+            },
+            {
+              "description": "Backing of the caption band.",
+              "name": "--und-lightbox-caption-bg"
+            },
+            {
+              "description": "Filter on the page behind (default `blur(2px)`).",
+              "name": "--und-lightbox-backdrop-filter"
             },
             {
               "description": "Preferred inline size (overrides `size`).",
               "name": "--und-dialog-width",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "Maximum block size (default 75dvh, never taller than the viewport less 2rem).",
+              "name": "--und-dialog-max-height",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -26502,7 +26742,7 @@
               }
             },
             {
-              "description": "A short description, announced with the title.",
+              "description": "A short description under the title, announced with it (overrides the `description` attribute).",
               "name": "description",
               "inheritedFrom": {
                 "name": "UndDialog",
@@ -26745,7 +26985,7 @@
               "type": {
                 "text": "'sm' | 'md' | 'lg' | 'full'"
               },
-              "description": "Preferred width.",
+              "description": "Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full`\nfor a full-screen dialog that fades in without moving.",
               "attribute": "size",
               "default": "'full'",
               "reflects": true,
@@ -26870,6 +27110,20 @@
               },
               "description": "Which user actions close the dialog, as on the native attribute: `any`\n(Escape, backdrop click or outside click), `closerequest` (Escape only) or\n`none`. Defaults to `any`, or `closerequest` for `variant=\"alert\"`.",
               "attribute": "closedby",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short plain-text description shown under the title and announced with\nit. Use the `description` slot for rich content.",
+              "attribute": "description",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -27003,6 +27257,20 @@
                 "text": "boolean"
               },
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#describes",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the description slot or attribute has content.",
+              "readonly": true,
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -27394,7 +27662,7 @@
               "type": {
                 "text": "'sm' | 'md' | 'lg' | 'full'"
               },
-              "description": "Preferred width.",
+              "description": "Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full`\nfor a full-screen dialog that fades in without moving.",
               "fieldName": "size",
               "attribute": "size",
               "default": "'md'",
@@ -27424,6 +27692,19 @@
               "description": "The title, rendered as the heading that names the dialog. Use the `label`\nslot for rich content.",
               "fieldName": "label",
               "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short plain-text description shown under the title and announced with\nit. Use the `description` slot for rich content.",
+              "fieldName": "description",
+              "attribute": "description",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -30258,6 +30539,14 @@
               "name": "--und-mobile-nav-toggle-radius"
             },
             {
+              "description": "Toggle background on hover.",
+              "name": "--und-mobile-nav-toggle-hover-bg"
+            },
+            {
+              "description": "Toggle background while pressed.",
+              "name": "--und-mobile-nav-toggle-pressed-bg"
+            },
+            {
               "description": "Inline size of the panel.",
               "name": "--und-drawer-size"
             }
@@ -30509,6 +30798,18 @@
                 "name": "UndMenu",
                 "module": "src/components/menu/menu.ts"
               }
+            },
+            {
+              "description": "Size of the trigger button.",
+              "name": "--und-more-menu-size"
+            },
+            {
+              "description": "Corner radius of the trigger button.",
+              "name": "--und-more-menu-radius"
+            },
+            {
+              "description": "Trigger background while pressed.",
+              "name": "--und-more-menu-pressed-bg"
             }
           ],
           "cssParts": [
@@ -34076,6 +34377,18 @@
             {
               "description": "Corner radius of the panel.",
               "name": "--und-overflow-list-panel-radius"
+            },
+            {
+              "description": "Button background on hover.",
+              "name": "--und-overflow-list-hover-bg"
+            },
+            {
+              "description": "Panel border width (default `0`).",
+              "name": "--und-overflow-list-panel-border-width"
+            },
+            {
+              "description": "Panel shadow.",
+              "name": "--und-overflow-list-panel-shadow"
             }
           ],
           "cssParts": [
@@ -34409,6 +34722,18 @@
             {
               "description": "Font size.",
               "name": "--und-pagination-font-size"
+            },
+            {
+              "description": "Item background on hover.",
+              "name": "--und-pagination-hover-bg"
+            },
+            {
+              "description": "Background of the current page.",
+              "name": "--und-pagination-selected-bg"
+            },
+            {
+              "description": "Font weight of the current page.",
+              "name": "--und-pagination-selected-font-weight"
             }
           ],
           "cssParts": [
@@ -34769,12 +35094,20 @@
           "name": "UndPopover",
           "cssProperties": [
             {
+              "description": "Inline size (default `max-content`; set by the `width` attribute).",
+              "name": "--und-popover-width"
+            },
+            {
               "description": "Maximum inline size.",
               "name": "--und-popover-max-width"
             },
             {
               "description": "Corner radius.",
               "name": "--und-popover-radius"
+            },
+            {
+              "description": "Border width (default `0`: the shadow is the edge).",
+              "name": "--und-popover-border-width"
             }
           ],
           "slots": [
@@ -34852,7 +35185,7 @@
               },
               "description": "Gap between the trigger and the popover, in pixels.",
               "attribute": "offset",
-              "default": "8"
+              "default": "4"
             },
             {
               "kind": "field",
@@ -34885,6 +35218,27 @@
               },
               "description": "Accessible name of the popover (it is exposed as a non-modal dialog).",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "padding",
+              "privacy": "public",
+              "type": {
+                "text": "'0' | '1' | '2' | '3' | '4' | '5' | '6' | '8' | undefined"
+              },
+              "description": "Inner padding as a spacing-scale step: `0`, `1`, `2`, `3` (default,\n0.75rem), `4`, `5`, `6` or `8`. Use `0` for edge-to-edge content.",
+              "attribute": "padding",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "width",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Fixed inline size: a CSS length (`18rem`) or a number of pixels. It is\nstill capped to the viewport. Without it the popover fits its content.",
+              "attribute": "width"
             },
             {
               "kind": "field",
@@ -35069,7 +35423,7 @@
               "description": "Gap between the trigger and the popover, in pixels.",
               "fieldName": "offset",
               "attribute": "offset",
-              "default": "8"
+              "default": "4"
             },
             {
               "name": "for",
@@ -35098,6 +35452,24 @@
               "description": "Accessible name of the popover (it is exposed as a non-modal dialog).",
               "fieldName": "label",
               "attribute": "label"
+            },
+            {
+              "name": "padding",
+              "type": {
+                "text": "'0' | '1' | '2' | '3' | '4' | '5' | '6' | '8' | undefined"
+              },
+              "description": "Inner padding as a spacing-scale step: `0`, `1`, `2`, `3` (default,\n0.75rem), `4`, `5`, `6` or `8`. Use `0` for edge-to-edge content.",
+              "fieldName": "padding",
+              "attribute": "padding"
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Fixed inline size: a CSS length (`18rem`) or a number of pixels. It is\nstill capped to the viewport. Without it the popover fits its content.",
+              "fieldName": "width",
+              "attribute": "width"
             }
           ],
           "cssStates": [
@@ -38611,6 +38983,10 @@
             {
               "description": "Size of the edge fades (`0` turns them off).",
               "name": "--und-scroll-area-fade"
+            },
+            {
+              "description": "Scrollbar thumb color.",
+              "name": "--und-scroll-area-thumb"
             }
           ],
           "cssParts": [
@@ -43948,12 +44324,20 @@
               "name": "--und-side-nav-font-weight"
             },
             {
-              "description": "Thickness of the current-page indicator.",
-              "name": "--und-side-nav-indicator-width"
+              "description": "Corner radius of an item.",
+              "name": "--und-side-nav-item-radius"
             },
             {
-              "description": "Color of the current-page indicator.",
-              "name": "--und-side-nav-indicator-color"
+              "description": "Item background on hover.",
+              "name": "--und-side-nav-hover-bg"
+            },
+            {
+              "description": "Background of the current item.",
+              "name": "--und-side-nav-selected-bg"
+            },
+            {
+              "description": "Font weight of the current item.",
+              "name": "--und-side-nav-selected-font-weight"
             }
           ],
           "cssParts": [
@@ -47716,6 +48100,22 @@
             {
               "description": "Color of the current-page indicator.",
               "name": "--und-tab-menu-indicator-color"
+            },
+            {
+              "description": "Corner radius of a link.",
+              "name": "--und-tab-menu-radius"
+            },
+            {
+              "description": "Link background on hover.",
+              "name": "--und-tab-menu-hover-bg"
+            },
+            {
+              "description": "Link background while pressed.",
+              "name": "--und-tab-menu-pressed-bg"
+            },
+            {
+              "description": "Font weight of the current link.",
+              "name": "--und-tab-menu-selected-font-weight"
             }
           ],
           "cssParts": [
@@ -53728,6 +54128,14 @@
             {
               "description": "Corner radius.",
               "name": "--und-toast-radius"
+            },
+            {
+              "description": "Size of the close button and height of action buttons.",
+              "name": "--und-toast-control-size"
+            },
+            {
+              "description": "How far the toast slides in from the toaster's edge (set by the toaster).",
+              "name": "--und-toast-drift"
             }
           ],
           "cssParts": [
@@ -53800,6 +54208,18 @@
               "description": "Color intent.",
               "attribute": "tone",
               "default": "'neutral'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'inverted' | 'surface'"
+              },
+              "description": "Look of the card: `inverted` (default, dark on a light page; `danger`\npaints it in the danger color) or `surface` (a raised card with a stripe\nin the tone color).",
+              "attribute": "variant",
+              "default": "'inverted'",
               "reflects": true
             },
             {
@@ -54038,6 +54458,16 @@
               "fieldName": "tone",
               "attribute": "tone",
               "default": "'neutral'"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'inverted' | 'surface'"
+              },
+              "description": "Look of the card: `inverted` (default, dark on a light page; `danger`\npaints it in the danger color) or `surface` (a raised card with a stripe\nin the tone color).",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'inverted'"
             },
             {
               "name": "duration",
@@ -56270,7 +56700,7 @@
         {
           "kind": "variable",
           "name": "toolbarStyles",
-          "default": "css` @layer und.components { :host { box-sizing: border-box; display: flex; flex-flow: row wrap; gap: var(--und-toolbar-gap, var(--und-space-2, 0.5rem)); align-items: center; padding: var(--und-toolbar-padding, var(--und-space-2, 0.5rem)); border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d6d8dd); border-radius: var(--und-toolbar-radius, var(--und-shape-control, 0.375rem)); background: var(--und-bg-surface, #fff); color: var(--und-fg-default, #23252c); } :host([orientation='vertical']) { flex-direction: column; align-items: stretch; inline-size: max-content; } :host([hidden]) { display: none; } ::slotted(und-divider) { align-self: stretch; margin: 0; } @media (forced-colors: active) { :host { border-color: CanvasText; } } } `"
+          "default": "css` @layer und.components { :host { box-sizing: border-box; display: flex; flex-flow: row wrap; gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem)); align-items: center; padding: var(--und-toolbar-padding, 0); border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd); border-radius: var(--und-toolbar-radius, var(--und-radius-md, 0.5rem)); background: var(--und-toolbar-bg, transparent); color: var(--und-fg-default, #23252c); } :host([orientation='vertical']) { flex-direction: column; align-items: stretch; inline-size: max-content; } :host([hidden]) { display: none; } ::slotted(und-divider) { align-self: stretch; margin: 0; } @media (forced-colors: active) { :host { border-color: CanvasText; } } } `"
         },
         {
           "kind": "class",
@@ -56288,6 +56718,14 @@
             {
               "description": "Corner radius.",
               "name": "--und-toolbar-radius"
+            },
+            {
+              "description": "Border width (default `0`).",
+              "name": "--und-toolbar-border-width"
+            },
+            {
+              "description": "Background (default transparent).",
+              "name": "--und-toolbar-bg"
             }
           ],
           "slots": [
@@ -56503,7 +56941,7 @@
               },
               "description": "Gap between the trigger and the tooltip, in pixels.",
               "attribute": "offset",
-              "default": "6"
+              "default": "4"
             },
             {
               "kind": "field",
@@ -56514,7 +56952,7 @@
               },
               "description": "Hover delay before showing, in ms. Keyboard focus shows it immediately.",
               "attribute": "open-delay",
-              "default": "500"
+              "default": "200"
             },
             {
               "kind": "field",
@@ -56525,7 +56963,7 @@
               },
               "description": "Delay before hiding after the pointer leaves, in ms, so the pointer can\nreach the tooltip.",
               "attribute": "close-delay",
-              "default": "150"
+              "default": "100"
             },
             {
               "kind": "field",
@@ -56754,7 +57192,7 @@
               "description": "Gap between the trigger and the tooltip, in pixels.",
               "fieldName": "offset",
               "attribute": "offset",
-              "default": "6"
+              "default": "4"
             },
             {
               "name": "open-delay",
@@ -56764,7 +57202,7 @@
               "description": "Hover delay before showing, in ms. Keyboard focus shows it immediately.",
               "fieldName": "openDelay",
               "attribute": "open-delay",
-              "default": "500"
+              "default": "200"
             },
             {
               "name": "close-delay",
@@ -56774,7 +57212,7 @@
               "description": "Delay before hiding after the pointer leaves, in ms, so the pointer can\nreach the tooltip.",
               "fieldName": "closeDelay",
               "attribute": "close-delay",
-              "default": "150"
+              "default": "100"
             },
             {
               "name": "disabled",
@@ -56909,12 +57347,28 @@
               "name": "--und-top-nav-font-weight"
             },
             {
-              "description": "Thickness of the current-page indicator.",
-              "name": "--und-top-nav-indicator-width"
+              "description": "Corner radius of an item.",
+              "name": "--und-top-nav-item-radius"
             },
             {
-              "description": "Color of the current-page indicator.",
-              "name": "--und-top-nav-indicator-color"
+              "description": "Item background on hover.",
+              "name": "--und-top-nav-hover-bg"
+            },
+            {
+              "description": "Background of the current item.",
+              "name": "--und-top-nav-selected-bg"
+            },
+            {
+              "description": "Font weight of the current item.",
+              "name": "--und-top-nav-selected-font-weight"
+            },
+            {
+              "description": "Panel border width (default `0`: the shadow is the edge).",
+              "name": "--und-top-nav-panel-border-width"
+            },
+            {
+              "description": "Panel shadow.",
+              "name": "--und-top-nav-panel-shadow"
             }
           ],
           "cssParts": [

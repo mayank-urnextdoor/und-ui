@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
@@ -9,7 +10,7 @@ import {
   setAria,
   syncLabel,
 } from '../../internal/overlay.js';
-import { UndToast, type ToastPriority, type ToastTone } from './toast.js';
+import { UndToast, type ToastPriority, type ToastTone, type ToastVariant } from './toast.js';
 import { toasterStyles } from './toast.styles.js';
 
 export type ToasterPlacement =
@@ -317,6 +318,8 @@ export interface ToastOptions {
   label?: string;
   description?: string;
   tone?: ToastTone;
+  /** Look of the card: `inverted` (default) or `surface`. */
+  variant?: ToastVariant;
   /** Auto-dismiss time in ms; `0` keeps the toast until closed. */
   duration?: number;
   priority?: ToastPriority;
@@ -339,6 +342,7 @@ export function toast(input: string | ToastOptions, toaster?: UndToaster): UndTo
   const element = document.createElement('und-toast');
   if (options.label) element.label = options.label;
   if (options.tone) element.tone = options.tone;
+  if (options.variant) element.variant = options.variant;
   if (options.priority) element.priority = options.priority;
   if (options.duration !== undefined) element.duration = options.duration;
   if (options.dismissible === false) element.dismissible = false;
