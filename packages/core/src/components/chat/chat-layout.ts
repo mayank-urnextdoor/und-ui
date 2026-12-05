@@ -261,7 +261,7 @@ export class UndChatLayout extends UndElement {
           </div>
         </div>
         <button
-          class="jump ${this.unseen ? 'expanded' : ''}"
+          class=${this.unseen ? 'jump expanded' : 'jump'}
           part="jump"
           type="button"
           ?hidden=${this.pinned}

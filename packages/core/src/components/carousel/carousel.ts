@@ -623,9 +623,7 @@ export class UndCarousel extends UndElement {
       </div>
       <div class="stage">
         <div
-          class="viewport ${scrolling && this.slidesPerView >= 1 ? 'per-view' : ''} ${
-            scrolling && !this.atStart ? 'fade-start' : ''
-          } ${scrolling && !this.atEnd ? 'fade-end' : ''}"
+          class=${['viewport', scrolling && this.slidesPerView >= 1 && 'per-view', scrolling && !this.atStart && 'fade-start', scrolling && !this.atEnd && 'fade-end'].filter(Boolean).join(' ')}
           part="viewport"
           role=${scrolling && this.overflowing ? 'group' : nothing}
           aria-label=${scrolling && this.overflowing ? this.label : nothing}
