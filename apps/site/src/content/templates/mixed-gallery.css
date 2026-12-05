@@ -1,0 +1,20 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-mixed-gallery { min-block-size: 100dvh; padding: var(--und-space-6); box-sizing: border-box; background: var(--und-bg-surface); color: var(--und-fg-default); }
+.tpl-mixed-gallery > * { max-inline-size: 70rem; margin-inline: auto; }
+.tpl-mixed-gallery__head { display: grid; gap: var(--und-space-1); margin-block-end: var(--und-space-5); }
+.tpl-mixed-gallery__grid { list-style: none; margin: 0 auto; padding: 0; columns: 16rem; column-gap: var(--und-space-4); }
+.tpl-mixed-gallery__tile { break-inside: avoid; margin-block-end: var(--und-space-4); }
+.tpl-mixed-gallery__tile figure { margin: 0; display: grid; gap: var(--und-space-2); }
+.tpl-mixed-gallery__tile figcaption { font-size: var(--und-text-sm); color: var(--und-fg-muted); }
+.tpl-mixed-gallery__art { display: block; border-radius: var(--und-radius-lg); }
+.tpl-mixed-gallery__h1 { block-size: 14rem; }
+.tpl-mixed-gallery__h2 { block-size: 10rem; }
+.tpl-mixed-gallery__h3 { block-size: 12rem; }
+.tpl-mixed-gallery__h4 { block-size: 16rem; }
+.tpl-mixed-gallery__h5 { block-size: 9rem; }
+..tpl-mixed-gallery__art--1 { background: linear-gradient(135deg, color-mix(in oklab, var(--und-status-info-solid) 45%, var(--und-bg-surface)), var(--und-bg-muted)); }
+.tpl-mixed-gallery__art--2 { background: linear-gradient(160deg, color-mix(in oklab, var(--und-status-warning-solid) 45%, var(--und-bg-surface)), var(--und-bg-muted)); }
+.tpl-mixed-gallery__art--3 { background: linear-gradient(120deg, color-mix(in oklab, var(--und-status-success-solid) 40%, var(--und-bg-surface)), var(--und-bg-muted)); }
+.tpl-mixed-gallery__art--4 { background: linear-gradient(200deg, color-mix(in oklab, var(--und-status-danger-solid) 32%, var(--und-bg-surface)), var(--und-bg-muted)); }
+.tpl-mixed-gallery__art--5 { background: radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--und-status-info-solid) 35%, var(--und-bg-surface)), var(--und-bg-subtle) 70%); }
+.tpl-mixed-gallery__art--6 { background: radial-gradient(circle at 70% 40%, color-mix(in oklab, var(--und-status-warning-solid) 35%, var(--und-bg-surface)), var(--und-bg-subtle) 70%); }
