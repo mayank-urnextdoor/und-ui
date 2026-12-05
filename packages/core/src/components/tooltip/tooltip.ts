@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { DismissableLayerController } from '../../controllers/dismissable-layer.js';
@@ -139,9 +140,9 @@ export class UndTooltip extends UndElement {
     super();
     this.open = false;
     this.placement = 'top';
-    this.offset = 6;
-    this.openDelay = 500;
-    this.closeDelay = 150;
+    this.offset = 4;
+    this.openDelay = 200;
+    this.closeDelay = 100;
     this.disabled = false;
   }
 

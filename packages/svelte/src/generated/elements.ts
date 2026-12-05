@@ -112,7 +112,7 @@ declare module 'svelte/elements' {
       /** URL of the source, set on the `blockquote`. Only http(s), mailto, tel and relative URLs are used; anything else is dropped. */
       cite?: UndBlockquoteElement['cite'];
     };
-    'und-bottom-sheet': Omit<SvelteHTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap-points' | 'snap' | 'handleLabel' | 'handle-label' | 'placement' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+    'und-bottom-sheet': Omit<SvelteHTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap-points' | 'snap' | 'handleLabel' | 'handle-label' | 'placement' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
       /** Heights the sheet snaps to, as fractions of the viewport height (`0.4,0.9`), lowest first. Without snap points the sheet has one height (`--und-drawer-size`) and can only be dismissed by swiping. */
       snapPoints?: UndBottomSheetElement['snapPoints'];
       /** Index into `snap-points` of the current height. */
@@ -127,12 +127,14 @@ declare module 'svelte/elements' {
       modal?: UndBottomSheetElement['modal'];
       /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
       variant?: UndBottomSheetElement['variant'];
-      /** Preferred width. */
+      /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
       size?: UndBottomSheetElement['size'];
       /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
       closedBy?: UndBottomSheetElement['closedBy'];
       /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
       label?: UndBottomSheetElement['label'];
+      /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+      description?: UndBottomSheetElement['description'];
       /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
       initialFocus?: UndBottomSheetElement['initialFocus'];
       /** Accessible name of the close button. */
@@ -528,7 +530,7 @@ declare module 'svelte/elements' {
       'onund-search'?: (event: CustomEvent<unknown>) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-command-palette': Omit<SvelteHTMLAttributes<UndCommandPaletteElement>, 'commands' | 'filter' | 'hints' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'search-label' | 'emptyLabel' | 'empty-label' | 'hotkey' | 'hotkeyCombo' | 'hotkey-combo' | 'label' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+    'und-command-palette': Omit<SvelteHTMLAttributes<UndCommandPaletteElement>, 'commands' | 'filter' | 'hints' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'search-label' | 'emptyLabel' | 'empty-label' | 'hotkey' | 'hotkeyCombo' | 'hotkey-combo' | 'label' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
       /** The commands, instead of `<option>` children. */
       commands?: UndCommandPaletteElement['commands'];
       /** Decides which commands match the typed text. Defaults to defaultPaletteFilter. */
@@ -555,10 +557,12 @@ declare module 'svelte/elements' {
       modal?: UndCommandPaletteElement['modal'];
       /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
       variant?: UndCommandPaletteElement['variant'];
-      /** Preferred width. */
+      /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
       size?: UndCommandPaletteElement['size'];
       /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
       closedBy?: UndCommandPaletteElement['closedBy'];
+      /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+      description?: UndCommandPaletteElement['description'];
       /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
       initialFocus?: UndCommandPaletteElement['initialFocus'];
       /** Accessible name of the close button. */
@@ -731,19 +735,21 @@ declare module 'svelte/elements' {
       'week-start'?: UndDateTimeInputElement['weekStart'];
       'onund-change'?: (event: CustomEvent<{ value: string }>) => void;
     };
-    'und-dialog': Omit<SvelteHTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+    'und-dialog': Omit<SvelteHTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
       /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
       open?: UndDialogElement['open'];
       /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
       modal?: UndDialogElement['modal'];
       /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
       variant?: UndDialogElement['variant'];
-      /** Preferred width. */
+      /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
       size?: UndDialogElement['size'];
       /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
       closedBy?: UndDialogElement['closedBy'];
       /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
       label?: UndDialogElement['label'];
+      /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+      description?: UndDialogElement['description'];
       /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
       initialFocus?: UndDialogElement['initialFocus'];
       /** Accessible name of the close button. */
@@ -766,7 +772,7 @@ declare module 'svelte/elements' {
       /** Purely visual: hides the divider from assistive technology. */
       decorative?: UndDividerElement['decorative'];
     };
-    'und-drawer': Omit<SvelteHTMLAttributes<UndDrawerElement>, 'placement' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+    'und-drawer': Omit<SvelteHTMLAttributes<UndDrawerElement>, 'placement' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
       /** The edge the drawer is attached to. `start` and `end` follow the text direction. */
       placement?: UndDrawerElement['placement'];
       /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
@@ -775,12 +781,14 @@ declare module 'svelte/elements' {
       modal?: UndDrawerElement['modal'];
       /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
       variant?: UndDrawerElement['variant'];
-      /** Preferred width. */
+      /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
       size?: UndDrawerElement['size'];
       /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
       closedBy?: UndDrawerElement['closedBy'];
       /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
       label?: UndDrawerElement['label'];
+      /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+      description?: UndDrawerElement['description'];
       /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
       initialFocus?: UndDrawerElement['initialFocus'];
       /** Accessible name of the close button. */
@@ -1023,7 +1031,7 @@ declare module 'svelte/elements' {
     };
     'und-kbd': Omit<SvelteHTMLAttributes<UndKbdElement>, never> & {
     };
-    'und-lightbox': Omit<SvelteHTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'zoomLabel' | 'zoom-label' | 'errorLabel' | 'error-label' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'no-close-button' | 'open' | 'modal' | 'variant' | 'closedBy' | 'closedby' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'returnValue'> & {
+    'und-lightbox': Omit<SvelteHTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'zoomLabel' | 'zoom-label' | 'errorLabel' | 'error-label' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'no-close-button' | 'open' | 'modal' | 'variant' | 'closedBy' | 'closedby' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'returnValue'> & {
       /** The images, instead of `<img>` children. */
       images?: UndLightboxElement['images'];
       /** Index of the shown image. */
@@ -1042,7 +1050,7 @@ declare module 'svelte/elements' {
       errorLabel?: UndLightboxElement['errorLabel'];
       /** Builds the position text ("2 of 5"), shown and announced on every change. */
       counterLabel?: UndLightboxElement['counterLabel'];
-      /** Preferred width. */
+      /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
       size?: UndLightboxElement['size'];
       /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
       label?: UndLightboxElement['label'];
@@ -1056,6 +1064,8 @@ declare module 'svelte/elements' {
       variant?: UndLightboxElement['variant'];
       /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
       closedBy?: UndLightboxElement['closedBy'];
+      /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+      description?: UndLightboxElement['description'];
       /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
       initialFocus?: UndLightboxElement['initialFocus'];
       /** Accessible name of the close button. */
@@ -1339,7 +1349,7 @@ declare module 'svelte/elements' {
       'page-label'?: UndPaginationElement['pageLabel'];
       'onund-page-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-popover': Omit<SvelteHTMLAttributes<UndPopoverElement>, 'open' | 'placement' | 'offset' | 'htmlFor' | 'for' | 'mode' | 'label'> & {
+    'und-popover': Omit<SvelteHTMLAttributes<UndPopoverElement>, 'open' | 'placement' | 'offset' | 'htmlFor' | 'for' | 'mode' | 'label' | 'padding' | 'width'> & {
       /** Whether the popover is open. Mirrors the native popover state. */
       open?: UndPopoverElement['open'];
       /** Preferred side and alignment relative to the trigger. It flips when there is not enough room. `-start`/`-end` follow the text direction. */
@@ -1352,6 +1362,10 @@ declare module 'svelte/elements' {
       mode?: UndPopoverElement['mode'];
       /** Accessible name of the popover (it is exposed as a non-modal dialog). */
       label?: UndPopoverElement['label'];
+      /** Inner padding as a spacing-scale step: `0`, `1`, `2`, `3` (default, 0.75rem), `4`, `5`, `6` or `8`. Use `0` for edge-to-edge content. */
+      padding?: UndPopoverElement['padding'];
+      /** Fixed inline size: a CSS length (`18rem`) or a number of pixels. It is still capped to the viewport. Without it the popover fits its content. */
+      width?: UndPopoverElement['width'];
       for?: UndPopoverElement['htmlFor'];
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       'onund-after-open'?: (event: CustomEvent<undefined>) => void;
@@ -2005,11 +2019,13 @@ declare module 'svelte/elements' {
       'relative-style'?: UndTimestampElement['relativeStyle'];
       'time-zone'?: UndTimestampElement['timeZone'];
     };
-    'und-toast': Omit<SvelteHTMLAttributes<UndToastElement>, 'label' | 'tone' | 'duration' | 'priority' | 'dismissible' | 'closeLabel' | 'close-label'> & {
+    'und-toast': Omit<SvelteHTMLAttributes<UndToastElement>, 'label' | 'tone' | 'variant' | 'duration' | 'priority' | 'dismissible' | 'closeLabel' | 'close-label'> & {
       /** The title. */
       label?: UndToastElement['label'];
       /** Color intent. */
       tone?: UndToastElement['tone'];
+      /** Look of the card: `inverted` (default, dark on a light page; `danger` paints it in the danger color) or `surface` (a raised card with a stripe in the tone color). */
+      variant?: UndToastElement['variant'];
       /** Time in ms before the toast dismisses itself; `0` keeps it until closed. Defaults to 5000, or 0 when the toast has an action. */
       duration?: UndToastElement['duration'];
       /** `assertive` interrupts the screen reader; reserve it for errors. */

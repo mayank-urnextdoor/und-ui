@@ -23,6 +23,10 @@ export const UndPopover = defineComponent({
     mode: { type: String as PropType<UndPopoverElement['mode']>, default: undefined },
     /** Accessible name of the popover (it is exposed as a non-modal dialog). */
     label: { type: String as PropType<UndPopoverElement['label']>, default: undefined },
+    /** Inner padding as a spacing-scale step: `0`, `1`, `2`, `3` (default, 0.75rem), `4`, `5`, `6` or `8`. Use `0` for edge-to-edge content. */
+    padding: { type: String as PropType<UndPopoverElement['padding']>, default: undefined },
+    /** Fixed inline size: a CSS length (`18rem`) or a number of pixels. It is still capped to the viewport. Without it the popover fits its content. */
+    width: { type: String as PropType<UndPopoverElement['width']>, default: undefined },
   },
   emits: {
     'und-open-change': (_event: CustomEvent<{ open: boolean; reason: string }>) => true,

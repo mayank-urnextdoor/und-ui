@@ -8,19 +8,21 @@ import type { UndDialog as UndDialogElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndDialogProps
-  extends Omit<HTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'label' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
   open?: UndDialogElement['open'];
   /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
   modal?: UndDialogElement['modal'];
   /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
   variant?: UndDialogElement['variant'];
-  /** Preferred width. */
+  /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
   size?: UndDialogElement['size'];
   /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
   closedBy?: UndDialogElement['closedBy'];
   /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
   label?: UndDialogElement['label'];
+  /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+  description?: UndDialogElement['description'];
   /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
   initialFocus?: UndDialogElement['initialFocus'];
   /** Accessible name of the close button. */

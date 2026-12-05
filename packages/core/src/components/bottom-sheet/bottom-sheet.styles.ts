@@ -1,9 +1,11 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
- * Bottom sheet layer on top of the dialog and drawer styles: rounded top
- * corners, a drag handle zone, and the settle transition after a drag. Reduced
- * motion removes the settle animation (the sheet jumps to its snap point).
+ * Bottom sheet layer on top of the dialog and drawer styles: container-radius
+ * top corners, hairlines on the top and side edges, the high shadow, a 24px
+ * drag zone with a 36x4px pill handle, and the settle transition after a
+ * drag. Reduced motion removes the settle animation (the sheet jumps to its snap point).
  */
 export const bottomSheetStyles = css`
   @layer und.components {
@@ -14,14 +16,14 @@ export const bottomSheetStyles = css`
     :host([placement='bottom']) .dialog {
       max-inline-size: min(100%, var(--und-bottom-sheet-max-width, 40rem));
       margin-inline: auto;
-      border-start-start-radius: var(--und-bottom-sheet-radius, var(--und-shape-dialog, 1rem));
-      border-start-end-radius: var(--und-bottom-sheet-radius, var(--und-shape-dialog, 1rem));
+      border-inline: var(--_edge);
+      border-start-start-radius: var(--und-bottom-sheet-radius, var(--und-radius-xl, 12px));
+      border-start-end-radius: var(--und-bottom-sheet-radius, var(--und-radius-xl, 12px));
     }
 
     .dialog.settling {
       transition:
-        opacity var(--_enter) linear,
-        transform var(--_enter) var(--und-spring-gentle, cubic-bezier(0.22, 1, 0.36, 1)),
+        transform var(--_enter) var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1)),
         block-size var(--_settle) var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
     }
 
@@ -34,7 +36,7 @@ export const bottomSheetStyles = css`
       display: grid;
       flex: none;
       place-items: center;
-      min-block-size: 1.5rem;
+      min-block-size: var(--und-space-6, 1.5rem);
       touch-action: none;
       cursor: grab;
     }
@@ -44,13 +46,14 @@ export const bottomSheetStyles = css`
     }
 
     .header {
+      padding-block-start: var(--und-space-4, 1rem);
       touch-action: none;
     }
 
     .handle {
-      inline-size: 2.5rem;
-      block-size: 0.25rem;
-      border-radius: 0.125rem;
+      inline-size: 2.25rem;
+      block-size: var(--und-space-1, 0.25rem);
+      border-radius: var(--und-radius-full, 9999px);
       background: var(--und-border-strong, #8b90a0);
     }
 

@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { dialogStyles } from '../dialog/dialog.styles.js';
 import { UndDialog } from '../dialog/dialog.js';
 import { drawerStyles } from './drawer.styles.js';
@@ -15,7 +16,7 @@ export type DrawerPlacement = 'start' | 'end' | 'top' | 'bottom';
  *
  * @slot - The drawer body.
  * @slot label - The title (overrides the `label` attribute).
- * @slot description - A short description, announced with the title.
+ * @slot description - A short description under the title, announced with it (overrides the `description` attribute).
  * @slot footer - Actions.
  *
  * @csspart dialog - The native `<dialog>` element (the panel).
@@ -26,7 +27,8 @@ export type DrawerPlacement = 'start' | 'end' | 'top' | 'bottom';
  * @csspart footer - Wraps the footer slot.
  * @csspart close-button - The close button.
  *
- * @cssprop [--und-drawer-size] - Inline size (start/end) or block size (top/bottom).
+ * @cssprop [--und-drawer-size] - Inline size (start/end, default 400px; `size` sm 320px, lg 640px) or block size (top/bottom).
+ * @cssprop [--und-drawer-reveal] - Strip of the page a start/end drawer leaves visible on narrow screens (default 56px).
  *
  * @cssstate open - The drawer is open.
  *

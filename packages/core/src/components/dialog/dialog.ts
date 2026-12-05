@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, nothing, type CSSResultGroup, type PropertyValues, type TemplateResult } from 'lit';
 import { installInvokerCommands } from '../../utils/invoker-commands.js';
 import { UndElement } from '../../base/UndElement.js';
@@ -41,7 +42,7 @@ const CLOSE_COMMANDS = new Set(['--und-close', 'close', 'request-close']);
  *
  * @slot - The dialog body.
  * @slot label - The title (overrides the `label` attribute).
- * @slot description - A short description, announced with the title.
+ * @slot description - A short description under the title, announced with it (overrides the `description` attribute).
  * @slot footer - Actions, aligned to the inline end.
  *
  * @csspart dialog - The native `<dialog>` element (the panel).
@@ -53,6 +54,7 @@ const CLOSE_COMMANDS = new Set(['--und-close', 'close', 'request-close']);
  * @csspart close-button - The close button.
  *
  * @cssprop [--und-dialog-width] - Preferred inline size (overrides `size`).
+ * @cssprop [--und-dialog-max-height] - Maximum block size (default 75dvh, never taller than the viewport less 2rem).
  * @cssprop [--und-dialog-radius] - Corner radius.
  *
  * @cssstate open - The dialog is open.
@@ -78,6 +80,7 @@ export class UndDialog extends UndElement {
     size: { reflect: true },
     closedBy: { attribute: 'closedby' },
     label: {},
+    description: {},
     initialFocus: { attribute: 'initial-focus' },
     closeLabel: { attribute: 'close-label' },
     noCloseButton: { type: Boolean, attribute: 'no-close-button' },
@@ -105,7 +108,8 @@ export class UndDialog extends UndElement {
   declare variant: DialogVariant;
 
   /**
-   * Preferred width.
+   * Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full`
+   * for a full-screen dialog that fades in without moving.
    * @attr size
    */
   declare size: DialogSize;
@@ -124,6 +128,13 @@ export class UndDialog extends UndElement {
    * @attr label
    */
   declare label: string | undefined;
+
+  /**
+   * A short plain-text description shown under the title and announced with
+   * it. Use the `description` slot for rich content.
+   * @attr description
+   */
+  declare description: string | undefined;
 
   /**
    * CSS selector (inside the dialog content) of the element to focus on open.
@@ -180,6 +191,11 @@ export class UndDialog extends UndElement {
     this.size = 'md';
     this.closeLabel = 'Close';
     this.noCloseButton = false;
+  }
+
+  /** Whether the description slot or attribute has content. */
+  get #describes(): boolean {
+    return this.#hasDescription || Boolean(this.description);
   }
 
   get #closedBy(): DialogClosedBy {
@@ -421,8 +437,8 @@ export class UndDialog extends UndElement {
         </h2>
         ${this.renderCloseButton()}
       </div>
-      <div id="description" part="description" class="description" ?hidden=${!this.#hasDescription}>
-        <slot name="description" @slotchange=${this.#onSlotChange}></slot>
+      <div id="description" part="description" class="description" ?hidden=${!this.#describes}>
+        <slot name="description" @slotchange=${this.#onSlotChange}>${this.description}</slot>
       </div>
       <div part="body" class="body"><slot></slot></div>
       <div part="footer" class="footer" ?hidden=${!this.#hasFooter}>
@@ -436,7 +452,7 @@ export class UndDialog extends UndElement {
       class="dialog"
       role=${this.variant === 'alert' ? 'alertdialog' : nothing}
       aria-labelledby="title"
-      aria-describedby=${this.#hasDescription ? 'description' : nothing}
+      aria-describedby=${this.#describes ? 'description' : nothing}
       @keydown=${this.#onKeydown}
       @cancel=${this.#onCancel}
       @close=${this.#onClose}

@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { isServer } from '../../utils/ssr-safe.js';
@@ -6,6 +7,8 @@ import { toastStyles } from './toast.styles.js';
 
 export type ToastTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 export type ToastPriority = 'polite' | 'assertive';
+/** `inverted`: the high-contrast inverted card (default). `surface`: a raised card with a tone stripe. */
+export type ToastVariant = 'inverted' | 'surface';
 
 /** Default auto-dismiss time for toasts without an action (research 02: at least 5 s). */
 const DEFAULT_DURATION = 5000;
@@ -38,6 +41,8 @@ const SWIPE_THRESHOLD = 0.4;
  *
  * @cssprop [--und-toast-width] - Preferred inline size.
  * @cssprop [--und-toast-radius] - Corner radius.
+ * @cssprop [--und-toast-control-size] - Size of the close button and height of action buttons.
+ * @cssprop [--und-toast-drift] - How far the toast slides in from the toaster's edge (set by the toaster).
  *
  * @fires {CustomEvent<{ reason: string }>} und-dismiss - The toast is closing (`timeout`, `close-button`, `escape`, `swipe` or `programmatic`). It is removed after its exit animation.
  */
@@ -48,6 +53,7 @@ export class UndToast extends UndElement {
   static override properties = {
     label: {},
     tone: { reflect: true },
+    variant: { reflect: true },
     duration: { type: Number },
     priority: {},
     dismissible: { converter: defaultTrue },
@@ -65,6 +71,14 @@ export class UndToast extends UndElement {
    * @attr tone
    */
   declare tone: ToastTone;
+
+  /**
+   * Look of the card: `inverted` (default, dark on a light page; `danger`
+   * paints it in the danger color) or `surface` (a raised card with a stripe
+   * in the tone color).
+   * @attr variant
+   */
+  declare variant: ToastVariant;
 
   /**
    * Time in ms before the toast dismisses itself; `0` keeps it until closed.
@@ -104,6 +118,7 @@ export class UndToast extends UndElement {
   constructor() {
     super();
     this.tone = 'neutral';
+    this.variant = 'inverted';
     this.priority = 'polite';
     this.dismissible = true;
     this.closeLabel = 'Close';
@@ -267,11 +282,12 @@ export class UndToast extends UndElement {
       <div class="content">
         <div part="title" class="title"><slot name="label">${this.label}</slot></div>
         <div part="description" class="description"><slot></slot></div>
+      </div>
+      <div class="end">
         <div part="actions" class="actions" ?hidden=${!this.#hasAction}>
           <slot name="action" @slotchange=${this.#onActionSlotChange}></slot>
         </div>
-      </div>
-      ${
+        ${
         this.dismissible
           ? html`<button
               type="button"
@@ -289,8 +305,9 @@ export class UndToast extends UndElement {
                 />
               </svg>
             </button>`
-          : nothing
-      }
+            : nothing
+        }
+      </div>
     </div>`;
   }
 }

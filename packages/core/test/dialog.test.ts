@@ -318,7 +318,7 @@ describe('und-dialog', () => {
     await openDialog(el);
     const style = getComputedStyle(native(el));
     // WebKit re-evaluates media queries in adopted sheets lazily: poll.
-    await vi.waitFor(() => expect(style.transitionDuration.split(',')[0]?.trim()).toBe('0.31s'));
+    await vi.waitFor(() => expect(style.transitionDuration.split(',')[0]?.trim()).toBe('0.55s'));
 
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
     const reduced = getComputedStyle(native(el));

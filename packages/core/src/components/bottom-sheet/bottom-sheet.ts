@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, type PropertyValues, type TemplateResult } from 'lit';
 import { dialogStyles } from '../dialog/dialog.styles.js';
 import { UndDrawer } from '../drawer/drawer.js';
@@ -50,7 +51,7 @@ function toSnapPoints(value: unknown): number[] {
  *
  * @slot - The sheet body.
  * @slot label - The title (overrides the `label` attribute).
- * @slot description - A short description, announced with the title.
+ * @slot description - A short description under the title, announced with it (overrides the `description` attribute).
  * @slot footer - Actions.
  *
  * @csspart dialog - The native `<dialog>` element (the panel).

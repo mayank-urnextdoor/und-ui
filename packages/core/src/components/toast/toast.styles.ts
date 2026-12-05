@@ -1,27 +1,32 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
- * Shadow styles for `und-toast`. Motion (research 02): enter at
- * `motion.toast-enter` from the block-end edge, exit at `motion.toast-exit`.
- * Reduced motion removes the movement.
+ * Shadow styles for `und-toast`. Surface: by default the inverted surface the
+ * tooltip also paints (`variant="surface"` is a raised card with a tone
+ * stripe), container radius, medium elevation, body text. Motion: enter at
+ * `motion.toast-enter`, a short slide in from the toaster's edge (the toaster
+ * sets `--und-toast-drift`), exit at `motion.toast-exit`. Reduced motion
+ * removes the movement.
  */
 export const toastStyles = css`
   @layer und.components {
     :host {
       --_spatial: var(--und-motion-spatial, 1);
-      --_tone: var(--und-fg-muted, #4b5060);
+      --_tone: currentcolor;
+      --_hover: color-mix(in srgb, currentcolor 12%, transparent);
 
       box-sizing: border-box;
       display: block;
-      inline-size: min(var(--und-toast-width, 22rem), calc(100vw - 2rem));
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
-      border-inline-start: 4px solid var(--_tone);
-      border-radius: var(--und-toast-radius, var(--und-radius-lg, 0.5rem));
-      background: var(--und-bg-raised, #fff);
-      color: var(--und-fg-default, #1b1d26);
-      box-shadow: var(--und-shadow-4, 0 8px 16px #13151f14, 0 24px 48px #13151f29);
+      inline-size: min(var(--und-toast-width, 25rem), calc(100vw - 2rem));
+      border: 0;
+      border-radius: var(--und-toast-radius, var(--und-radius-xl, 0.75rem));
+      background: var(--und-bg-inverse, #0a1317);
+      color: var(--und-fg-inverse, #fff);
+      box-shadow: var(--und-shadow-2, 0 1px 2px #0000001a, 0 2px 12px #0000001a);
       font: inherit;
-      line-height: var(--und-line-height-body, 1.5);
+      font-size: var(--und-text-body-sm-size, 0.875rem);
+      line-height: 1.4286;
       unicode-bidi: plaintext;
       touch-action: pan-y;
       opacity: 1;
@@ -36,7 +41,7 @@ export const toastStyles = css`
     @starting-style {
       :host {
         opacity: 0;
-        translate: 0 calc(100% * var(--_spatial));
+        translate: 0 calc(var(--und-toast-drift, var(--und-space-2, 0.5rem)) * var(--_spatial));
       }
     }
 
@@ -63,19 +68,34 @@ export const toastStyles = css`
           var(--und-motion-ease-exit, cubic-bezier(0.3, 0, 0.6, 0.6));
     }
 
-    :host([tone='info']) {
+    :host([tone='danger']:not([variant='surface'])) {
+      background: var(--und-status-danger-solid, #b3261e);
+      color: var(--und-status-danger-on-solid, #fff);
+    }
+
+    :host([variant='surface']) {
+      --_tone: var(--und-fg-muted, #4b5060);
+      --_hover: var(--und-bg-muted-hover, #e4e6ee);
+
+      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
+      border-inline-start: 4px solid var(--_tone);
+      background: var(--und-bg-raised, #fff);
+      color: var(--und-fg-default, #1b1d26);
+    }
+
+    :host([variant='surface'][tone='info']) {
       --_tone: var(--und-status-info-solid, #1f4fd1);
     }
 
-    :host([tone='success']) {
+    :host([variant='surface'][tone='success']) {
       --_tone: var(--und-status-success-solid, #1b6e35);
     }
 
-    :host([tone='warning']) {
+    :host([variant='surface'][tone='warning']) {
       --_tone: var(--und-status-warning-solid, #7a4f00);
     }
 
-    :host([tone='danger']) {
+    :host([variant='surface'][tone='danger']) {
       --_tone: var(--und-status-danger-solid, #b3261e);
     }
 
@@ -83,12 +103,18 @@ export const toastStyles = css`
       display: flex;
       gap: var(--und-space-3, 0.75rem);
       align-items: start;
-      padding: var(--und-space-3, 0.75rem) var(--und-space-4, 1rem);
+      padding: var(--und-space-4, 1rem);
+    }
+
+    ::slotted([slot='icon']) {
+      flex: none;
+      color: var(--_tone);
     }
 
     .content {
       flex: 1 1 auto;
       min-inline-size: 0;
+      overflow-wrap: anywhere;
     }
 
     .title {
@@ -96,15 +122,26 @@ export const toastStyles = css`
     }
 
     .description {
+      color: inherit;
+    }
+
+    :host([variant='surface']) .description {
       color: var(--und-fg-muted, #4b5060);
-      font-size: 0.875rem;
+    }
+
+    .end {
+      display: flex;
+      flex: none;
+      gap: var(--und-space-2, 0.5rem);
+      align-items: center;
+      block-size: 1.25rem;
+      margin-inline-end: calc(-1 * var(--und-space-1, 0.25rem));
     }
 
     .actions {
       display: flex;
-      flex-wrap: wrap;
       gap: var(--und-space-2, 0.5rem);
-      margin-block-start: var(--und-space-2, 0.5rem);
+      align-items: center;
     }
 
     .actions[hidden] {
@@ -112,21 +149,21 @@ export const toastStyles = css`
     }
 
     ::slotted(button) {
-      min-block-size: 2rem;
+      min-block-size: var(--und-toast-control-size, 1.75rem);
       padding-block: 0;
-      padding-inline: var(--und-space-3, 0.75rem);
-      border: var(--und-border-width, 1px) solid var(--und-border-control, #8b90a0);
-      border-radius: var(--und-radius-control, 0.375rem);
+      padding-inline: var(--und-space-2, 0.5rem);
+      border: 0;
+      border-radius: var(--und-radius-lg, 0.5rem);
       background: transparent;
-      color: var(--und-fg-default, #1b1d26);
+      color: inherit;
       font: inherit;
-      font-size: 0.875rem;
       font-weight: var(--und-font-weight-semibold, 600);
+      white-space: nowrap;
       cursor: pointer;
     }
 
     ::slotted(button:hover) {
-      background: var(--und-bg-muted-hover, #e4e6ee);
+      background: var(--_hover);
     }
 
     ::slotted(button:focus-visible) {
@@ -138,20 +175,18 @@ export const toastStyles = css`
       display: inline-grid;
       flex: none;
       place-items: center;
-      inline-size: 2rem;
-      block-size: 2rem;
-      margin-block-start: -0.25rem;
-      margin-inline-end: -0.5rem;
+      inline-size: var(--und-toast-control-size, 1.75rem);
+      block-size: var(--und-toast-control-size, 1.75rem);
       padding: 0;
       border: 0;
-      border-radius: var(--und-radius-control, 0.375rem);
+      border-radius: var(--und-radius-lg, 0.5rem);
       background: transparent;
-      color: var(--und-fg-muted, #4b5060);
+      color: inherit;
       cursor: pointer;
     }
 
     .close:hover {
-      background: var(--und-bg-muted-hover, #e4e6ee);
+      background: var(--_hover);
     }
 
     .close:focus-visible {
@@ -160,8 +195,8 @@ export const toastStyles = css`
     }
 
     .close svg {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
+      inline-size: 1rem;
+      block-size: 1rem;
     }
 
     @media (pointer: coarse) {
@@ -182,7 +217,12 @@ export const toastStyles = css`
 
     @media (forced-colors: active) {
       :host {
-        border-color: CanvasText;
+        border: 1px solid CanvasText;
+      }
+
+      ::slotted(button),
+      .close {
+        border: 1px solid ButtonText;
       }
     }
   }
@@ -192,6 +232,8 @@ export const toastStyles = css`
 export const toasterStyles = css`
   @layer und.components {
     :host {
+      --und-toast-drift: var(--und-space-2, 0.5rem);
+
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
@@ -222,6 +264,8 @@ export const toasterStyles = css`
     }
 
     :host([placement^='top']) {
+      --und-toast-drift: calc(-1 * var(--und-space-2, 0.5rem));
+
       inset-block: 0 auto;
     }
 

@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, nothing, svg, type PropertyValues, type TemplateResult } from 'lit';
 import { warnOnce } from '../../base/UndElement.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
@@ -46,8 +47,11 @@ export interface LightboxImage {
  * @csspart caption - The caption.
  * @csspart close-button - The close button.
  *
- * @cssprop [--und-lightbox-bg] - Stage background.
- * @cssprop [--und-lightbox-fg] - Stage text and icon colour.
+ * @cssprop [--und-lightbox-bg] - Stage background (default transparent: the image floats over the dimmed page).
+ * @cssprop [--und-lightbox-fg] - Text and icon colour of the controls and caption.
+ * @cssprop [--und-lightbox-control-bg] - Backing of the counter and the round buttons.
+ * @cssprop [--und-lightbox-caption-bg] - Backing of the caption band.
+ * @cssprop [--und-lightbox-backdrop-filter] - Filter on the page behind (default `blur(2px)`).
  *
  * @cssstate open - The lightbox is open.
  *
