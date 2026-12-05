@@ -15,19 +15,32 @@ export interface FieldStrings {
   required: string;
   /** Visible marker after the label of an optional field. */
   optional: string;
+  /** Visually hidden prefix read before a warning status message. */
+  warningPrefix: string;
+  /** Visually hidden prefix read before a success status message. */
+  successPrefix: string;
+  /** Accessible name of the clear button in clearable inputs. */
+  clear: string;
+  /** Name of a field's info button, before the label text ("About Email"). */
+  about: string;
 }
 
 const strings: FieldStrings = {
   errorPrefix: 'Error:',
   required: '(required)',
   optional: '(optional)',
+  warningPrefix: 'Warning:',
+  successPrefix: 'Success:',
+  clear: 'Clear',
+  about: 'About',
 };
 
 const FIELD_STRING_KEYS = Object.keys(strings) as (keyof FieldStrings)[];
 
 /**
  * Replaces built-in field strings (for example with a Hindi bundle). Only the
- * known keys (`errorPrefix`, `required`, `optional`) with string values are
+ * known keys (`errorPrefix`, `required`, `optional`, `warningPrefix`,
+ * `successPrefix`, `clear`, `about`) with string values are
  * read, from the object's own properties; anything else is ignored.
  */
 export function setFieldStrings(next: Partial<FieldStrings>): void {
@@ -87,15 +100,91 @@ export function renderLabel(
   if (indicator.textContent !== strings[marker]) indicator.textContent = strings[marker];
 }
 
-/** Writes an error message with its visually hidden prefix; hides it when empty. */
-export function renderError(error: HTMLElement, message: string): void {
+/** A field status: drives the border colour, the status icon and the message box. */
+export type FieldStatusType = 'error' | 'warning' | 'success';
+
+/** Where the status message sits: under the bordered control, or apart from it. */
+export type FieldStatusVariant = 'attached' | 'detached';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/** Stroke paths of the status glyphs on a 24 grid (Lucide-style, ISC). */
+const STATUS_PATHS: Record<FieldStatusType, string[]> = {
+  error: ['M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z', 'm15 9-6 6', 'm9 9 6 6'],
+  warning: [
+    'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3',
+    'M12 9v4',
+    'M12 17h.01',
+  ],
+  success: ['M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z', 'm8.5 12 2.5 2.5 4.5-5'],
+};
+
+/** Builds a decorative status glyph (DOM APIs only, no HTML parsing). */
+export function createStatusGlyph(type: FieldStatusType): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  svg.dataset['glyph'] = type;
+  for (const d of STATUS_PATHS[type]) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
+  return svg;
+}
+
+/** Puts the glyph for `type` into `holder` (empties it for no status). */
+export function syncStatusGlyph(holder: HTMLElement, type: FieldStatusType | undefined): void {
+  if (holder.hidden !== !type) holder.hidden = !type;
+  const current = holder.firstElementChild as SVGSVGElement | null;
+  if (!type) {
+    current?.remove();
+    return;
+  }
+  if (current?.dataset['glyph'] === type) return;
+  current?.remove();
+  holder.append(createStatusGlyph(type));
+}
+
+/**
+ * Writes a status message with its visually hidden prefix ("Error:",
+ * "Warning:", "Success:") and a decorative status icon; hides it when empty.
+ * `variant` sets the `--attached` modifier (box tucked under the control).
+ */
+export function renderError(
+  error: HTMLElement,
+  message: string,
+  type: FieldStatusType = 'error',
+  variant?: FieldStatusVariant,
+): void {
   if (error.hidden !== !message) error.hidden = !message;
+  if (error.dataset['status'] !== type) error.dataset['status'] = type;
+  if (variant) error.classList.toggle('und-field__error--attached', variant === 'attached');
+  let icon = error.querySelector<HTMLElement>(':scope > .und-field__status-icon');
+  if (!icon) {
+    icon = createPart('span', 'und-field__status-icon', 'status-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    error.prepend(icon);
+  }
+  syncStatusGlyph(icon, message ? type : undefined);
   let prefix = error.querySelector<HTMLElement>(':scope > .und-field__error-prefix');
   if (!prefix) {
     prefix = createPart('span', 'und-field__error-prefix', 'error-prefix');
-    error.prepend(prefix);
+    icon.after(prefix);
   }
-  const prefixText = `${strings.errorPrefix} `;
+  const label =
+    type === 'warning'
+      ? strings.warningPrefix
+      : type === 'success'
+        ? strings.successPrefix
+        : strings.errorPrefix;
+  const prefixText = `${label} `;
   if (prefix.textContent !== prefixText) prefix.textContent = prefixText;
   let text = prefix.nextSibling;
   if (!(text instanceof Text)) {

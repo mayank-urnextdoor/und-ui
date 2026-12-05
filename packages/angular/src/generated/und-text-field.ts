@@ -1,7 +1,7 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
 import '@und-ui/core/text-field.js';
 import type { UndTextField as UndTextFieldElement } from '@und-ui/core';
 
@@ -16,6 +16,24 @@ import type { UndTextField as UndTextFieldElement } from '@und-ui/core';
 })
 export class UndTextField {
   readonly #el: UndTextFieldElement = inject<ElementRef<UndTextFieldElement>>(ElementRef).nativeElement;
+
+  /** Shows a clear button while the input has a value. */
+  @Input({ transform: booleanAttribute })
+  set clearable(value: boolean) {
+    this.#el.clearable = value;
+  }
+  get clearable(): UndTextFieldElement['clearable'] {
+    return this.#el.clearable;
+  }
+
+  /** Shows a spinner at the end of the input (async validation, search). */
+  @Input({ transform: booleanAttribute })
+  set loading(value: boolean) {
+    this.#el.loading = value;
+  }
+  get loading(): UndTextFieldElement['loading'] {
+    return this.#el.loading;
+  }
 
   /** Input type. */
   @Input()
@@ -213,5 +231,60 @@ export class UndTextField {
   }
   get name(): UndTextFieldElement['name'] {
     return this.#el.name;
+  }
+
+  /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+  @Input()
+  set status(value: UndTextFieldElement['status']) {
+    this.#el.status = value;
+  }
+  get status(): UndTextFieldElement['status'] {
+    return this.#el.status;
+  }
+
+  /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+  @Input()
+  set statusMessage(value: UndTextFieldElement['statusMessage']) {
+    this.#el.statusMessage = value;
+  }
+  get statusMessage(): UndTextFieldElement['statusMessage'] {
+    return this.#el.statusMessage;
+  }
+
+  /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+  @Input()
+  set statusVariant(value: UndTextFieldElement['statusVariant']) {
+    this.#el.statusVariant = value;
+  }
+  get statusVariant(): UndTextFieldElement['statusVariant'] {
+    return this.#el.statusVariant;
+  }
+
+  /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+  @Input({ transform: booleanAttribute })
+  set labelHidden(value: boolean) {
+    this.#el.labelHidden = value;
+  }
+  get labelHidden(): UndTextFieldElement['labelHidden'] {
+    return this.#el.labelHidden;
+  }
+
+  /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+  @Input()
+  set labelTooltip(value: UndTextFieldElement['labelTooltip']) {
+    this.#el.labelTooltip = value;
+  }
+  get labelTooltip(): UndTextFieldElement['labelTooltip'] {
+    return this.#el.labelTooltip;
+  }
+
+  /** The clear button emptied the input (an `input` event fires too). */
+  @Output() readonly undClear = new EventEmitter<CustomEvent<unknown>>();
+
+  constructor() {
+    const zone = inject(NgZone);
+    this.#el.addEventListener('und-clear', (event) =>
+      zone.run(() => this.undClear.emit(event as CustomEvent<unknown>)),
+    );
   }
 }

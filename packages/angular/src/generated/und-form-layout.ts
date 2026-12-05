@@ -14,6 +14,15 @@ import type { UndFormLayout as UndFormLayoutElement } from '@und-ui/core';
 export class UndFormLayout {
   readonly #el: UndFormLayoutElement = inject<ElementRef<UndFormLayoutElement>>(ElementRef).nativeElement;
 
+  /** Field arrangement: `vertical` (stacked, labels on top), `horizontal` (one equal column per field) or `horizontal-labels` (a label column, stacking when narrow; same as the default). Overrides `labels`. */
+  @Input()
+  set direction(value: UndFormLayoutElement['direction']) {
+    this.#el.direction = value;
+  }
+  get direction(): UndFormLayoutElement['direction'] {
+    return this.#el.direction;
+  }
+
   /** Label position: `side` (default, a label column) or `top` (always stacked). */
   @Input()
   set labels(value: UndFormLayoutElement['labels']) {

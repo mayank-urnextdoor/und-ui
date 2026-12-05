@@ -197,6 +197,51 @@ export class UndDateInput {
     return this.#el.name;
   }
 
+  /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+  @Input()
+  set status(value: UndDateInputElement['status']) {
+    this.#el.status = value;
+  }
+  get status(): UndDateInputElement['status'] {
+    return this.#el.status;
+  }
+
+  /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+  @Input()
+  set statusMessage(value: UndDateInputElement['statusMessage']) {
+    this.#el.statusMessage = value;
+  }
+  get statusMessage(): UndDateInputElement['statusMessage'] {
+    return this.#el.statusMessage;
+  }
+
+  /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+  @Input()
+  set statusVariant(value: UndDateInputElement['statusVariant']) {
+    this.#el.statusVariant = value;
+  }
+  get statusVariant(): UndDateInputElement['statusVariant'] {
+    return this.#el.statusVariant;
+  }
+
+  /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+  @Input({ transform: booleanAttribute })
+  set labelHidden(value: boolean) {
+    this.#el.labelHidden = value;
+  }
+  get labelHidden(): UndDateInputElement['labelHidden'] {
+    return this.#el.labelHidden;
+  }
+
+  /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+  @Input()
+  set labelTooltip(value: UndDateInputElement['labelTooltip']) {
+    this.#el.labelTooltip = value;
+  }
+  get labelTooltip(): UndDateInputElement['labelTooltip'] {
+    return this.#el.labelTooltip;
+  }
+
   /** The date was committed (blur, Enter, or a calendar choice). `value` is `YYYY-MM-DD`, or empty. */
   @Output() readonly undChange = new EventEmitter<CustomEvent<{ value: string }>>();
 

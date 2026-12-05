@@ -235,7 +235,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.5 kB',
+    limit: '4.72 kB',
   },
   {
     name: 'und-text-field (excl. runtime)',
@@ -244,7 +244,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.75 kB',
+    limit: '6.93 kB',
   },
   {
     name: 'und-textarea (excl. runtime)',
@@ -253,7 +253,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.5 kB',
+    limit: '6.39 kB',
   },
   {
     name: 'und-checkbox (excl. runtime)',
@@ -262,7 +262,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.75 kB',
+    limit: '6.16 kB',
   },
   {
     name: 'und-radio-group + und-radio (excl. runtime)',
@@ -271,7 +271,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.5 kB',
+    limit: '5.98 kB',
   },
   {
     name: 'und-switch (excl. runtime)',
@@ -280,7 +280,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.75 kB',
+    limit: '6.22 kB',
   },
   {
     name: 'und-slider (excl. runtime)',
@@ -289,7 +289,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.75 kB',
+    limit: '7.15 kB',
   },
   {
     name: 'und-select (excl. runtime)',
@@ -298,7 +298,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '7.65 kB',
+    limit: '8.98 kB',
   },
   {
     name: 'und-combobox (excl. runtime)',
@@ -307,7 +307,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '7.15 kB',
+    limit: '8.49 kB',
   },
   {
     name: 'und-alert (excl. runtime)',
@@ -383,7 +383,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '8.91 kB',
+    limit: '9.59 kB',
   },
   {
     name: 'und-token (excl. runtime)',
@@ -401,7 +401,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '8.83 kB',
+    limit: '9.5 kB',
   },
   {
     name: 'und-typeahead (excl. runtime; includes und-combobox)',
@@ -410,7 +410,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '7.5 kB',
+    limit: '8.73 kB',
   },
   {
     name: 'und-stack (excl. runtime)',
@@ -482,7 +482,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '1 kB',
+    limit: '1.11 kB',
   },
   {
     name: 'und-resize-handle (excl. runtime)',
@@ -842,7 +842,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '11.5 kB',
+    limit: '13.64 kB',
   },
   {
     name: 'und-date-range-input (excl. runtime; includes und-calendar)',
@@ -851,7 +851,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '11.8 kB',
+    limit: '13.99 kB',
   },
   {
     name: 'und-time-input (excl. runtime)',
@@ -860,7 +860,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '7 kB',
+    limit: '9.14 kB',
   },
   {
     name: 'und-date-time-input (excl. runtime; includes date input, time input and calendar)',
@@ -869,7 +869,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '13.6 kB',
+    limit: '15.74 kB',
   },
   {
     name: 'und-button-group (excl. runtime)',
@@ -887,7 +887,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.7 kB',
+    limit: '7.4 kB',
   },
   {
     name: 'und-clickable-card + und-card (excl. runtime)',
@@ -905,7 +905,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '6 kB',
+    limit: '7.66 kB',
   },
   {
     name: 'und-input-group + und-text-field (excl. runtime)',
@@ -914,7 +914,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.9 kB',
+    limit: '7.39 kB',
   },
   {
     name: 'und-number-input (excl. runtime)',
@@ -923,7 +923,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '7.1 kB',
+    limit: '9.56 kB',
   },
   {
     name: 'und-radio-list + und-radio-group + und-radio (excl. runtime)',
@@ -932,7 +932,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.9 kB',
+    limit: '6.27 kB',
   },
   {
     name: 'und-segmented-control + item + und-radio-group (excl. runtime)',
@@ -941,7 +941,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.8 kB',
+    limit: '7.14 kB',
   },
   {
     name: 'und-selectable-card (excl. runtime)',
@@ -950,7 +950,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.06 kB',
+    limit: '6.39 kB',
   },
   {
     name: 'und-stepper + und-step (excl. runtime)',

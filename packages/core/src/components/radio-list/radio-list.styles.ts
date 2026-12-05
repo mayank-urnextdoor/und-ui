@@ -4,34 +4,40 @@ import { css } from 'lit';
 
 /** Light-DOM styles, identical to `@und-ui/css` (radio-list.css). */
 export const radioListStyles = css`
+  /*
+ * .und-radio-list: the CSS-only twin of <und-radio-list>. It is a radio group
+ * whose options are plain rows: the radio, the label and a description, and
+ * the whole row is the click target. Add the modifier
+ * to the group; the markup is the same as .und-radio-group (radio.css).
+ *
+ *   <fieldset class="und-radio-group und-radio-list">
+ *     <legend class="und-field__label">Plan</legend>
+ *     <div class="und-radio-group__items">
+ *       <div class="und-radio">
+ *         <span class="und-radio__control">
+ *           <input class="und-radio__input" type="radio" id="p1" name="plan" value="free" />
+ *         </span>
+ *         <label class="und-radio__label" for="p1">Free</label>
+ *         <p class="und-field__description">Up to 3 projects.</p>
+ *       </div>
+ *     </div>
+ *   </fieldset>
+ */
   @layer und.components {
     :is(.und-radio-list, und-radio-list) .und-radio {
       position: relative;
-      padding: var(--und-radio-list-padding, var(--und-space-3, 0.75rem) var(--und-space-4, 1rem));
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d6d8dd);
+      padding: var(--und-radio-list-padding, 0);
+      border: 0;
       border-radius: var(--und-shape-control, 0.375rem);
-      background: var(--und-bg-surface, #fff);
-      transition:
-        border-color var(--und-motion-hover, 130ms) ease,
-        background-color var(--und-motion-hover, 130ms) ease;
-    }
-
-    :is(.und-radio-list, und-radio-list) .und-radio:hover {
-      border-color: var(--und-border-control-hover, #7d808a);
-    }
-
-    :is(.und-radio-list, und-radio-list) .und-radio:has(.und-radio__input:checked) {
-      border-color: var(--und-accent-solid, #504bf2);
-      background: var(--und-accent-bg, #eff2fe);
-      box-shadow: inset 0 0 0 var(--und-border-width, 1px) var(--und-accent-solid, #504bf2);
+      background: transparent;
     }
 
     :is(.und-radio-list, und-radio-list) .und-radio:has(.und-radio__input[aria-invalid='true']) {
-      border-color: var(--und-status-danger-fg, #b81e27);
+      box-shadow: inset 0 0 0 var(--und-border-width, 1px) var(--und-status-danger-fg, #b81e27);
     }
 
     :is(.und-radio-list, und-radio-list) .und-radio__label {
-      font-weight: var(--und-font-weight-medium, 500);
+      font-weight: var(--und-font-weight-normal, 400);
     }
 
     /* The label's box stretches over the row, so a click anywhere selects it. */
@@ -49,7 +55,7 @@ export const radioListStyles = css`
 
     /* A disabled row dims its control and label, not its description (which stays readable). */
     :is(.und-radio-list, und-radio-list) .und-radio:has(.und-radio__input:disabled) {
-      background: var(--und-bg-muted, #f1f2f6);
+      background: transparent;
       opacity: 1;
     }
 
@@ -59,23 +65,8 @@ export const radioListStyles = css`
       opacity: var(--und-disabled-opacity, 0.55);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      :is(.und-radio-list, und-radio-list) .und-radio {
-        transition: none;
-      }
-    }
-
-    @media (forced-colors: active) {
-      :is(.und-radio-list, und-radio-list) .und-radio,
-      :is(.und-radio-list, und-radio-list) .und-radio:hover {
-        border-color: CanvasText;
-      }
-
-      :is(.und-radio-list, und-radio-list) .und-radio:has(.und-radio__input:checked) {
-        outline: var(--und-border-width-thick, 2px) solid Highlight;
-        border-color: Highlight;
-        box-shadow: none;
-      }
+    :is(.und-radio-list, und-radio-list).und-radio-group--horizontal .und-radio-group__items {
+      column-gap: var(--und-radio-group-gap-inline, 1.25rem);
     }
   }
 `;

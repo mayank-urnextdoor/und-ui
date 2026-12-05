@@ -58,4 +58,40 @@ export class UndFormField {
   get optional(): UndFormFieldElement['optional'] {
     return this.#el.optional;
   }
+
+  /** Non-blocking status: `warning` or `success` (or `error`, which marks the control invalid without a custom validity message). A non-empty `error` always wins. */
+  @Input()
+  set status(value: UndFormFieldElement['status']) {
+    this.#el.status = value;
+  }
+  get status(): UndFormFieldElement['status'] {
+    return this.#el.status;
+  }
+
+  /** Message shown for `status`. */
+  @Input()
+  set statusMessage(value: UndFormFieldElement['statusMessage']) {
+    this.#el.statusMessage = value;
+  }
+  get statusMessage(): UndFormFieldElement['statusMessage'] {
+    return this.#el.statusMessage;
+  }
+
+  /** `detached` (default: its own box with an icon) or `attached` (tucked under a bordered control such as a native input styled as a text field). */
+  @Input()
+  set statusVariant(value: UndFormFieldElement['statusVariant']) {
+    this.#el.statusVariant = value;
+  }
+  get statusVariant(): UndFormFieldElement['statusVariant'] {
+    return this.#el.statusVariant;
+  }
+
+  /** Hides the label and description visually; they stay in the accessibility tree. */
+  @Input({ transform: booleanAttribute })
+  set labelHidden(value: boolean) {
+    this.#el.labelHidden = value;
+  }
+  get labelHidden(): UndFormFieldElement['labelHidden'] {
+    return this.#el.labelHidden;
+  }
 }

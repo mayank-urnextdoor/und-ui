@@ -4,6 +4,30 @@ import { css } from 'lit';
 
 /** Light-DOM styles, identical to `@und-ui/css` (file-input.css). */
 export const fileInputStyles = css`
+  /*
+ * .und-file-input: the CSS-only twin of <und-file-input>. A native
+ * <input type="file"> sits in a drop zone; its own "Choose files" button
+ * stays the keyboard and screen reader control. Dropping needs the component
+ * (or a few lines of script); without JS the zone is simply a styled input.
+ *
+ *   <div class="und-field">
+ *     <label class="und-field__label" for="cv">CV</label>
+ *     <p class="und-field__description" id="cv-hint">PDF, up to 2 MB.</p>
+ *     <div class="und-file-input">
+ *       <input class="und-file-input__input" type="file" id="cv" name="cv" accept=".pdf" aria-describedby="cv-hint" />
+ *       <p class="und-file-input__prompt">or drop a file here</p>
+ *     </div>
+ *     <ul class="und-file-input__list">
+ *       <li class="und-file-input__item">
+ *         <span class="und-file-input__name">cv.pdf</span>
+ *         <span class="und-file-input__size">120 KB</span>
+ *         <button class="und-file-input__remove" type="button" aria-label="Remove cv.pdf">Remove</button>
+ *       </li>
+ *     </ul>
+ *   </div>
+ *
+ * Modifier: .und-file-input--dragging (a file is over the zone).
+ */
   @layer und.components {
     .und-file-input {
       box-sizing: border-box;
@@ -11,7 +35,8 @@ export const fileInputStyles = css`
       flex-direction: column;
       gap: var(--und-space-2, 0.5rem);
       align-items: center;
-      padding: var(--und-file-input-padding, var(--und-space-5, 1.25rem));
+      padding: var(--und-file-input-padding-block, var(--und-space-6, 1.5rem))
+        var(--und-file-input-padding-inline, var(--und-space-4, 1rem));
       border: var(--und-border-width, 1px) dashed var(--und-border-control, #898c96);
       border-radius: var(--und-shape-control, 0.375rem);
       background: var(--und-bg-surface, #fff);
@@ -22,12 +47,18 @@ export const fileInputStyles = css`
         background-color var(--und-motion-hover, 130ms) ease;
     }
 
-    .und-file-input:hover {
-      border-color: var(--und-border-control-hover, #7d808a);
+    @media (hover: hover) and (forced-colors: none) {
+      .und-file-input:hover:not(:has(.und-file-input__input:disabled)) {
+        box-shadow: inset 0 0 0 2px
+          color-mix(in srgb, var(--und-accent-solid, #504bf2) 20%, transparent);
+      }
+    }
+
+    .und-file-input:focus-within {
+      border-color: var(--und-accent-solid, #504bf2);
     }
 
     .und-file-input--dragging {
-      border-style: solid;
       border-color: var(--und-accent-solid, #504bf2);
       background: var(--und-accent-bg, #eff2fe);
     }

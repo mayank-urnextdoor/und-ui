@@ -11,6 +11,8 @@ export const UndFormLayout = defineComponent({
   name: 'UndFormLayout',
   props: {
     ...nativeListenerProps,
+    /** Field arrangement: `vertical` (stacked, labels on top), `horizontal` (one equal column per field) or `horizontal-labels` (a label column, stacking when narrow; same as the default). Overrides `labels`. */
+    direction: { type: String as PropType<UndFormLayoutElement['direction']>, default: undefined },
     /** Label position: `side` (default, a label column) or `top` (always stacked). */
     labels: { type: String as PropType<UndFormLayoutElement['labels']>, default: undefined },
   },

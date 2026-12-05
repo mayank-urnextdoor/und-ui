@@ -8961,6 +8961,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'detached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -9059,6 +9073,80 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -9297,6 +9385,34 @@
               }
             },
             {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
               "kind": "method",
               "name": "syncParts",
               "privacy": "protected",
@@ -9494,6 +9610,72 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -9807,6 +9989,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'detached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -9905,6 +10101,80 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -10136,6 +10406,34 @@
               },
               "privacy": "protected",
               "description": "The error currently shown: the `error` property, or a native message.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -10378,6 +10676,72 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -15807,6 +16171,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'detached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -15905,6 +16283,80 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -16151,6 +16603,34 @@
               },
               "privacy": "protected",
               "description": "The error currently shown: the `error` property, or a native message.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -16461,6 +16941,72 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -17077,6 +17623,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'detached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -17175,6 +17735,80 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -17408,6 +18042,34 @@
                 }
               },
               "description": "A consumer-supplied native control child (progressive enhancement).",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
+              "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -17718,6 +18380,72 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -20704,6 +21432,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'detached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -20802,6 +21544,80 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -21041,6 +21857,34 @@
               }
             },
             {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
               "kind": "method",
               "name": "syncParts",
               "privacy": "protected",
@@ -21266,6 +22110,72 @@
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
               }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
             }
           ],
           "superclass": {
@@ -21454,6 +22364,16 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'detached'",
+              "description": "Status placement when `status-variant` is not set."
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -21528,6 +22448,60 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message"
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip"
             },
             {
               "kind": "field",
@@ -21746,6 +22720,26 @@
               "readonly": true
             },
             {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
+              "readonly": true
+            },
+            {
               "kind": "method",
               "name": "syncParts",
               "privacy": "protected",
@@ -21881,12 +22875,88 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name"
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status"
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message"
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant"
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false"
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip"
             }
           ],
           "superclass": {
             "name": "UndElement",
             "module": "/src/base/UndElement.js"
           }
+        },
+        {
+          "kind": "function",
+          "name": "syncLabelTooltip",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "label",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "name": "labelText",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Puts an info button after the label: label and button share a row\n(`.und-field__label-row`), because a button inside a `<label>` would join\nthe control's accessible name and activate it."
         }
       ],
       "exports": [
@@ -21895,6 +22965,14 @@
           "name": "UndFieldElement",
           "declaration": {
             "name": "UndFieldElement",
+            "module": "src/components/form-field/field-base.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "syncLabelTooltip",
+          "declaration": {
+            "name": "syncLabelTooltip",
             "module": "src/components/form-field/field-base.ts"
           }
         }
@@ -21920,7 +22998,7 @@
               }
             }
           ],
-          "description": "Replaces built-in field strings (for example with a Hindi bundle). Only the\nknown keys (`errorPrefix`, `required`, `optional`) with string values are\nread, from the object's own properties; anything else is ignored."
+          "description": "Replaces built-in field strings (for example with a Hindi bundle). Only the\nknown keys (`errorPrefix`, `required`, `optional`, `warningPrefix`,\n`successPrefix`, `clear`, `about`) with string values are\nread, from the object's own properties; anything else is ignored."
         },
         {
           "kind": "function",
@@ -22002,6 +23080,48 @@
         },
         {
           "kind": "function",
+          "name": "createStatusGlyph",
+          "return": {
+            "type": {
+              "text": "SVGSVGElement"
+            }
+          },
+          "parameters": [
+            {
+              "name": "type",
+              "type": {
+                "text": "FieldStatusType"
+              }
+            }
+          ],
+          "description": "Builds a decorative status glyph (DOM APIs only, no HTML parsing)."
+        },
+        {
+          "kind": "function",
+          "name": "syncStatusGlyph",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "holder",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "FieldStatusType | undefined"
+              }
+            }
+          ],
+          "description": "Puts the glyph for `type` into `holder` (empties it for no status)."
+        },
+        {
+          "kind": "function",
           "name": "renderError",
           "return": {
             "type": {
@@ -22020,9 +23140,23 @@
               "type": {
                 "text": "string"
               }
+            },
+            {
+              "name": "type",
+              "default": "'error'",
+              "type": {
+                "text": "FieldStatusType"
+              }
+            },
+            {
+              "name": "variant",
+              "optional": true,
+              "type": {
+                "text": "FieldStatusVariant"
+              }
             }
           ],
-          "description": "Writes an error message with its visually hidden prefix; hides it when empty."
+          "description": "Writes a status message with its visually hidden prefix (\"Error:\",\n\"Warning:\", \"Success:\") and a decorative status icon; hides it when empty.\n`variant` sets the `--attached` modifier (box tucked under the control)."
         },
         {
           "kind": "function",
@@ -22105,6 +23239,22 @@
           "name": "renderLabel",
           "declaration": {
             "name": "renderLabel",
+            "module": "src/components/form-field/field-helpers.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createStatusGlyph",
+          "declaration": {
+            "name": "createStatusGlyph",
+            "module": "src/components/form-field/field-helpers.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "syncStatusGlyph",
+          "declaration": {
+            "name": "syncStatusGlyph",
             "module": "src/components/form-field/field-helpers.ts"
           }
         },
@@ -22224,6 +23374,50 @@
               },
               "description": "Shows an \"(optional)\" marker after the label.",
               "attribute": "optional",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Non-blocking status: `warning` or `success` (or `error`, which marks the\ncontrol invalid without a custom validity message). A non-empty `error`\nalways wins.",
+              "attribute": "status",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status`.",
+              "attribute": "status-message"
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "`detached` (default: its own box with an icon) or `attached` (tucked\nunder a bordered control such as a native input styled as a text field).",
+              "attribute": "status-variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility tree.",
+              "attribute": "label-hidden",
               "default": "false",
               "reflects": true
             },
@@ -22371,6 +23565,43 @@
               "fieldName": "optional",
               "attribute": "optional",
               "default": "false"
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Non-blocking status: `warning` or `success` (or `error`, which marks the\ncontrol invalid without a custom validity message). A non-empty `error`\nalways wins.",
+              "fieldName": "status",
+              "attribute": "status"
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status`.",
+              "fieldName": "statusMessage",
+              "attribute": "status-message"
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "`detached` (default: its own box with an icon) or `attached` (tucked\nunder a bordered control such as a native input styled as a text field).",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant"
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility tree.",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false"
             }
           ],
           "superclass": {
@@ -22433,6 +23664,17 @@
             },
             {
               "kind": "field",
+              "name": "direction",
+              "privacy": "public",
+              "type": {
+                "text": "'vertical' | 'horizontal' | 'horizontal-labels' | undefined"
+              },
+              "description": "Field arrangement: `vertical` (stacked, labels on top), `horizontal`\n(one equal column per field) or `horizontal-labels` (a label column,\nstacking when narrow; same as the default). Overrides `labels`.",
+              "attribute": "direction",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "labels",
               "privacy": "public",
               "type": {
@@ -22444,6 +23686,15 @@
             }
           ],
           "attributes": [
+            {
+              "name": "direction",
+              "type": {
+                "text": "'vertical' | 'horizontal' | 'horizontal-labels' | undefined"
+              },
+              "description": "Field arrangement: `vertical` (stacked, labels on top), `horizontal`\n(one equal column per field) or `horizontal-labels` (a label column,\nstacking when narrow; same as the default). Overrides `labels`.",
+              "fieldName": "direction",
+              "attribute": "direction"
+            },
             {
               "name": "labels",
               "type": {
@@ -25269,6 +26520,17 @@
             },
             {
               "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'xsm' | 'sm' | 'md' | 'lg' | undefined"
+              },
+              "description": "Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px).\nThe hit area stays at least 24px.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "open",
               "privacy": "public",
               "type": {
@@ -25354,6 +26616,15 @@
               "fieldName": "placement",
               "attribute": "placement",
               "default": "'bottom'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'xsm' | 'sm' | 'md' | 'lg' | undefined"
+              },
+              "description": "Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px).\nThe hit area stays at least 24px.",
+              "fieldName": "size",
+              "attribute": "size"
             },
             {
               "name": "open",
@@ -25520,6 +26791,52 @@
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'attached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "clearable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a clear button while the input has a value.",
+              "attribute": "clearable",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndTextField",
+                "module": "src/components/text-field/text-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner at the end of the input (async validation, search).",
+              "attribute": "loading",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndTextField",
+                "module": "src/components/text-field/text-field.ts"
               }
             },
             {
@@ -25753,6 +27070,42 @@
             },
             {
               "kind": "field",
+              "name": "#clear",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLButtonElement | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndTextField",
+                "module": "src/components/text-field/text-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#spinner",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndTextField",
+                "module": "src/components/text-field/text-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#status",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndTextField",
+                "module": "src/components/text-field/text-field.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "input",
               "type": {
                 "text": "HTMLInputElement | undefined"
@@ -25936,6 +27289,80 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -26190,6 +27617,34 @@
             },
             {
               "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#onInvalid",
               "privacy": "private",
               "inheritedFrom": {
@@ -26274,6 +27729,17 @@
                 "name": "UndTextField",
                 "module": "src/components/text-field/text-field.ts"
               }
+            },
+            {
+              "name": "und-clear",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "The clear button emptied the input (an `input` event fires too).",
+              "inheritedFrom": {
+                "name": "UndTextField",
+                "module": "src/components/text-field/text-field.ts"
+              }
             }
           ],
           "superclass": {
@@ -26284,6 +27750,34 @@
           "customElement": true,
           "summary": "A text field with prefix and suffix text or buttons.",
           "attributes": [
+            {
+              "name": "clearable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a clear button while the input has a value.",
+              "fieldName": "clearable",
+              "attribute": "clearable",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndTextField",
+                "module": "src/components/text-field/text-field.ts"
+              }
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner at the end of the input (async validation, search).",
+              "fieldName": "loading",
+              "attribute": "loading",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndTextField",
+                "module": "src/components/text-field/text-field.ts"
+              }
+            },
             {
               "name": "type",
               "type": {
@@ -26572,6 +28066,72 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -34085,6 +35645,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'attached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "lightStyles",
               "type": {
                 "text": "readonly CSSResult[]"
@@ -34274,10 +35848,36 @@
             },
             {
               "kind": "field",
+              "name": "units",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Unit text shown after the number (\"kg\", \"%\"), outside the value.",
+              "attribute": "units"
+            },
+            {
+              "kind": "field",
               "name": "#hidden",
               "privacy": "private",
               "type": {
                 "text": "HTMLInputElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#units",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#status",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
               }
             },
             {
@@ -34783,6 +36383,80 @@
             },
             {
               "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "control",
               "type": {
                 "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
@@ -35022,6 +36696,34 @@
               },
               "privacy": "protected",
               "description": "The error currently shown: the `error` property, or a native message.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -35273,6 +36975,15 @@
               "attribute": "placeholder"
             },
             {
+              "name": "units",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Unit text shown after the number (\"kg\", \"%\"), outside the value.",
+              "fieldName": "units",
+              "attribute": "units"
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string | undefined"
@@ -35361,6 +37072,72 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -43181,6 +44958,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'detached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -43279,6 +45070,80 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -43510,6 +45375,34 @@
               },
               "privacy": "protected",
               "description": "The error currently shown: the `error` property, or a native message.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -43762,6 +45655,72 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -46994,6 +48953,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'detached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -47092,6 +49065,80 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -47353,6 +49400,34 @@
               },
               "privacy": "protected",
               "description": "The error currently shown: the `error` property, or a native message.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -47632,6 +49707,72 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -49981,6 +52122,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'detached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -50079,6 +52234,80 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -50310,6 +52539,34 @@
               },
               "privacy": "protected",
               "description": "The error currently shown: the `error` property, or a native message.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -50549,6 +52806,72 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -52183,6 +54506,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'attached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "lightStyles",
               "type": {
                 "text": "readonly CSSResult[]"
@@ -52194,6 +54531,30 @@
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
               }
+            },
+            {
+              "kind": "field",
+              "name": "clearable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a clear button while the input has a value.",
+              "attribute": "clearable",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner at the end of the input (async validation, search).",
+              "attribute": "loading",
+              "default": "false",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -52355,6 +54716,30 @@
             {
               "kind": "field",
               "name": "#box",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#clear",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLButtonElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#spinner",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#status",
               "privacy": "private",
               "type": {
                 "text": "HTMLElement | undefined"
@@ -52560,6 +54945,80 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -52813,6 +55272,34 @@
               }
             },
             {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
               "kind": "method",
               "name": "syncParts",
               "privacy": "protected",
@@ -52893,6 +55380,13 @@
           ],
           "events": [
             {
+              "name": "und-clear",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "The clear button emptied the input (an `input` event fires too)."
+            },
+            {
               "type": {
                 "text": "InputEvent"
               },
@@ -52908,6 +55402,26 @@
             }
           ],
           "attributes": [
+            {
+              "name": "clearable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a clear button while the input has a value.",
+              "fieldName": "clearable",
+              "attribute": "clearable",
+              "default": "false"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner at the end of the input (async validation, search).",
+              "fieldName": "loading",
+              "attribute": "loading",
+              "default": "false"
+            },
             {
               "name": "type",
               "type": {
@@ -53136,6 +55650,72 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -53470,6 +56050,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'attached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "lightStyles",
               "type": {
                 "text": "readonly CSSResult[]"
@@ -53480,6 +56074,38 @@
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike).",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showCount",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a character counter in the bottom corner. With `maxlength` it reads\n\"12/200\" and turns red at the limit.",
+              "attribute": "show-count",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#counter",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
               }
             },
             {
@@ -53679,6 +56305,24 @@
             },
             {
               "kind": "method",
+              "name": "#syncCounter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "textarea",
+                  "type": {
+                    "text": "HTMLTextAreaElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "#fitContent",
               "privacy": "private",
               "return": {
@@ -53801,6 +56445,80 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -54054,6 +56772,34 @@
               }
             },
             {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
               "kind": "method",
               "name": "syncParts",
               "privacy": "protected",
@@ -54149,6 +56895,26 @@
             }
           ],
           "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike).",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "show-count",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a character counter in the bottom corner. With `maxlength` it reads\n\"12/200\" and turns red at the limit.",
+              "fieldName": "showCount",
+              "attribute": "show-count",
+              "default": "false"
+            },
             {
               "name": "value",
               "type": {
@@ -54333,6 +57099,72 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -55138,6 +57970,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'detached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -55236,6 +58082,80 @@
               "description": "Name submitted with the form data.",
               "attribute": "name",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "attribute": "status",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "attribute": "status-variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -55482,6 +58402,34 @@
               },
               "privacy": "protected",
               "description": "The error currently shown: the `error` property, or a native message.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shownStatus",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "privacy": "protected",
+              "description": "The status currently shown: `error` (property or native), else `status`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resolvedStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "privacy": "protected",
+              "description": "The resolved status placement.",
               "readonly": true,
               "inheritedFrom": {
                 "name": "UndFieldElement",
@@ -55784,6 +58732,72 @@
               "description": "Name submitted with the form data.",
               "fieldName": "name",
               "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Validation status without blocking submission: `warning` or `success`\n(or `error`, which marks the control invalid like `error` does, without\na custom validity message). Colours the border, shows a status icon and\nthe `status-message`. A non-empty `error` always wins.",
+              "fieldName": "status",
+              "attribute": "status",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status` (announced with a hidden \"Warning:\" or\n\"Success:\" prefix).",
+              "fieldName": "statusMessage",
+              "attribute": "status-message",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "Where the status message sits: `attached` (tucked under the bordered\ncontrol) or `detached` (its own box with an icon). Defaults per control.",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility\ntree (use for search boxes whose icon says enough).",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"

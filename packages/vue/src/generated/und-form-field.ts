@@ -21,6 +21,14 @@ export const UndFormField = defineComponent({
     required: { type: Boolean as PropType<UndFormFieldElement['required']>, default: undefined },
     /** Shows an "(optional)" marker after the label. */
     optional: { type: Boolean as PropType<UndFormFieldElement['optional']>, default: undefined },
+    /** Non-blocking status: `warning` or `success` (or `error`, which marks the control invalid without a custom validity message). A non-empty `error` always wins. */
+    status: { type: String as PropType<UndFormFieldElement['status']>, default: undefined },
+    /** Message shown for `status`. */
+    statusMessage: { type: String as PropType<UndFormFieldElement['statusMessage']>, default: undefined },
+    /** `detached` (default: its own box with an icon) or `attached` (tucked under a bordered control such as a native input styled as a text field). */
+    statusVariant: { type: String as PropType<UndFormFieldElement['statusVariant']>, default: undefined },
+    /** Hides the label and description visually; they stay in the accessibility tree. */
+    labelHidden: { type: Boolean as PropType<UndFormFieldElement['labelHidden']>, default: undefined },
   },
   emits: {
   },

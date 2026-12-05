@@ -4,6 +4,8 @@ import { UndPopover, type PopoverPlacement } from '../popover/popover.js';
 
 const INFO_GLYPH = svg`<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>`;
 
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /**
  * A small "i" button that opens a non-modal popover with help text. Unlike a
  * tooltip it works with a keyboard (Enter or Space on the button, Escape to
@@ -41,6 +43,7 @@ export class UndInfoTip extends UndElement {
     label: {},
     placement: { reflect: true },
     open: { type: Boolean, reflect: true },
+    size: { reflect: true },
   };
 
   static override styles = css`
@@ -64,16 +67,18 @@ export class UndInfoTip extends UndElement {
         margin: 0;
         padding: 0;
         border: 0;
-        border-radius: 50%;
+        border-radius: var(--und-radius-full, 9999px);
         background: transparent;
         color: var(--und-info-tip-color, var(--und-fg-muted, #62646e));
         font: inherit;
         cursor: pointer;
+        transition: color var(--und-duration-fast, 175ms) var(--und-ease-enter, ease);
       }
 
-      .trigger:hover {
-        background-color: var(--und-bg-muted-hover, #e9eaef);
-        color: var(--und-fg-default, #23252c);
+      @media (hover: hover) {
+        .trigger:hover {
+          color: var(--und-fg-default, #23252c);
+        }
       }
 
       .trigger:focus-visible {
@@ -82,8 +87,29 @@ export class UndInfoTip extends UndElement {
       }
 
       .trigger svg {
-        inline-size: var(--und-info-tip-size, 1.125em);
-        block-size: var(--und-info-tip-size, 1.125em);
+        inline-size: var(--und-info-tip-size, 1rem);
+        block-size: var(--und-info-tip-size, 1rem);
+      }
+
+      :host([size='xsm']) .trigger svg {
+        inline-size: 0.75rem;
+        block-size: 0.75rem;
+      }
+
+      :host([size='md']) .trigger svg {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+      }
+
+      :host([size='lg']) .trigger svg {
+        inline-size: 1.5rem;
+        block-size: 1.5rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .trigger {
+          transition: none;
+        }
       }
 
       .content {
@@ -121,6 +147,13 @@ export class UndInfoTip extends UndElement {
    * @attr placement
    */
   declare placement: PopoverPlacement;
+
+  /**
+   * Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px).
+   * The hit area stays at least 24px.
+   * @attr size
+   */
+  declare size: 'xsm' | 'sm' | 'md' | 'lg' | undefined;
 
   /**
    * Whether the popover is open.

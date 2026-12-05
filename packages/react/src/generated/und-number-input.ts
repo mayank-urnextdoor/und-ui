@@ -8,7 +8,7 @@ import type { UndNumberInput as UndNumberInputElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndNumberInputProps
-  extends Omit<HTMLAttributes<UndNumberInputElement>, 'value' | 'defaultValue' | 'min' | 'max' | 'step' | 'largeStep' | 'locale' | 'currency' | 'minimumFractionDigits' | 'maximumFractionDigits' | 'noGrouping' | 'noSteppers' | 'size' | 'readOnly' | 'placeholder' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'onInput' | 'onChange' | 'onUndValueChange'> {
+  extends Omit<HTMLAttributes<UndNumberInputElement>, 'value' | 'defaultValue' | 'min' | 'max' | 'step' | 'largeStep' | 'locale' | 'currency' | 'minimumFractionDigits' | 'maximumFractionDigits' | 'noGrouping' | 'noSteppers' | 'size' | 'readOnly' | 'placeholder' | 'units' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange' | 'onUndValueChange'> {
   /** The numeric value, or `null` when empty. The `value` attribute also sets the default that a form reset restores. */
   value?: UndNumberInputElement['value'];
   /** Value restored on form reset (defaults to the initial `value`). */
@@ -39,6 +39,8 @@ export interface UndNumberInputProps
   readOnly?: UndNumberInputElement['readOnly'];
   /** Placeholder hint. Never a substitute for a label. */
   placeholder?: UndNumberInputElement['placeholder'];
+  /** Unit text shown after the number ("kg", "%"), outside the value. */
+  units?: UndNumberInputElement['units'];
   /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
   label?: UndNumberInputElement['label'];
   /** Help text under the label, referenced by `aria-describedby`. */
@@ -53,6 +55,16 @@ export interface UndNumberInputProps
   disabled?: UndNumberInputElement['disabled'];
   /** Name submitted with the form data. */
   name?: UndNumberInputElement['name'];
+  /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+  status?: UndNumberInputElement['status'];
+  /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+  statusMessage?: UndNumberInputElement['statusMessage'];
+  /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+  statusVariant?: UndNumberInputElement['statusVariant'];
+  /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+  labelHidden?: UndNumberInputElement['labelHidden'];
+  /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+  labelTooltip?: UndNumberInputElement['labelTooltip'];
   /** Native `input` from the inner `<input>` (typing, and each step). */
   onInput?: (event: UndEvent<InputEvent, UndNumberInputElement>) => void;
   /** Native `change` when a value is committed (typed text, or a step). */

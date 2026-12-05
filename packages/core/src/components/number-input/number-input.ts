@@ -1,7 +1,9 @@
 import type { PropertyValues } from 'lit';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
 import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';
-import { createPart, PART_ATTRIBUTE } from '../form-field/field-helpers.js';
+import { createPart, PART_ATTRIBUTE, syncStatusGlyph } from '../form-field/field-helpers.js';
+
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { createStrings, formatString } from '../shared/strings.js';
@@ -77,6 +79,7 @@ const HOLD_INTERVAL = 60;
  */
 export class UndNumberInput extends UndFieldElement {
   static override tagName = 'und-number-input';
+  static override defaultStatusVariant = 'attached' as const;
   static override lightStyles = [
     fieldStyles,
     errorSummaryStyles,
@@ -85,6 +88,7 @@ export class UndNumberInput extends UndFieldElement {
   ];
 
   static override properties = {
+    units: {},
     value: { converter: { fromAttribute: toNumber } },
     defaultValue: { type: Number, attribute: 'default-value' },
     min: { type: Number },
@@ -196,7 +200,15 @@ export class UndNumberInput extends UndFieldElement {
 
   readonly #locale = new LocaleDirController(this);
   #box: HTMLElement | undefined;
+  /**
+   * Unit text shown after the number ("kg", "%"), outside the value.
+   * @attr units
+   */
+  declare units: string | undefined;
+
   #hidden: HTMLInputElement | undefined;
+  #units: HTMLElement | undefined;
+  #status: HTMLElement | undefined;
   #decrease: HTMLButtonElement | undefined;
   #increase: HTMLButtonElement | undefined;
   #badInput = false;
@@ -281,11 +293,18 @@ export class UndNumberInput extends UndFieldElement {
     this.#box = box;
     this.#decrease = this.#createButton('−', -1);
     this.#increase = this.#createButton('+', 1);
-    const start = createPart('span', 'und-text-field__adornment', 'start');
-    start.append(this.#decrease);
-    const end = createPart('span', 'und-text-field__adornment', 'end');
-    end.append(this.#increase);
-    box.append(start, input, end);
+    // Astryx layout: one stepper column at the end, increase on top (CSS
+    // reverses the order; DOM order stays decrease, increase).
+    const units = createPart('span', 'und-number-input__units', 'units');
+    units.hidden = true;
+    const steppers = createPart('span', 'und-number-input__steppers', 'end');
+    steppers.append(this.#decrease, this.#increase);
+    const status = createPart('span', 'und-text-field__status-icon', 'status-icon');
+    status.hidden = true;
+    status.setAttribute('aria-hidden', 'true');
+    this.#units = units;
+    this.#status = status;
+    box.append(input, units, status, steppers);
     this.#hidden = createPart('input', 'und-number-input__value', 'value');
     this.#hidden.type = 'hidden';
     field.append(parts.label, parts.description, box, parts.error);
@@ -310,7 +329,8 @@ export class UndNumberInput extends UndFieldElement {
     );
     button.type = 'button';
     button.tabIndex = -1;
-    button.textContent = glyph;
+    button.dataset['glyph'] = glyph;
+    button.append(chevron(direction));
     // Keep focus (and a mobile keyboard) where it is while stepping with the pointer.
     button.addEventListener('mousedown', (event) => event.preventDefault());
     button.addEventListener('pointerdown', (event) => {
@@ -514,6 +534,19 @@ export class UndNumberInput extends UndFieldElement {
     this.#syncSteppers();
     this.#box?.classList.toggle('und-text-field--sm', this.size === 'sm');
     this.#box?.classList.toggle('und-text-field--lg', this.size === 'lg');
+    this.#box?.classList.toggle('und-number-input--sm', this.size === 'sm');
+    this.#box?.classList.toggle('und-number-input--lg', this.size === 'lg');
+    const status = this.shownStatus;
+    for (const type of ['error', 'warning', 'success'] as const) {
+      this.#box?.classList.toggle(`und-text-field--${type}`, status === type);
+    }
+    if (this.#status) syncStatusGlyph(this.#status, status);
+    const units = this.#units;
+    if (units) {
+      const text = this.units ?? '';
+      if (units.textContent !== text) units.textContent = text;
+      units.hidden = !text;
+    }
   }
 
   #syncSpinbutton(input: HTMLInputElement): void {
@@ -561,8 +594,8 @@ export class UndNumberInput extends UndFieldElement {
     if (!decrease || !increase || !this.input) return;
     const hide = this.noSteppers;
     for (const button of [decrease, increase]) {
-      const adornment = button.parentElement;
-      if (adornment) adornment.hidden = hide;
+      const column = button.parentElement;
+      if (column) column.hidden = hide;
       button.setAttribute('aria-controls', this.input.id);
     }
     const label = this.label ?? '';
@@ -574,6 +607,25 @@ export class UndNumberInput extends UndFieldElement {
     decrease.disabled = locked || (value !== null && this.min !== undefined && value <= this.min);
     increase.disabled = locked || (value !== null && this.max !== undefined && value >= this.max);
   }
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/** A decorative 12px chevron (up for increase, down for decrease). */
+function chevron(direction: 1 | -1): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2.5');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.setAttribute('d', direction > 0 ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6');
+  svg.append(path);
+  return svg;
 }
 
 declare global {

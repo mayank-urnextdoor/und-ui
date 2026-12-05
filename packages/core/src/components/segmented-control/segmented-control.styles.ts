@@ -4,17 +4,35 @@ import { css } from 'lit';
 
 /** Light-DOM styles, identical to `@und-ui/css` (segmented-control.css). */
 export const segmentedControlStyles = css`
+  /*
+ * .und-segmented-control: the CSS-only twin of <und-segmented-control> and
+ * <und-segmented-control-item>. Native radios (one tab stop, arrow keys
+ * natively) inside a radiogroup. The selected segment gets a raised surface.
+ *
+ *   <div class="und-segmented-control" role="radiogroup" aria-label="View">
+ *     <div class="und-segmented-item">
+ *       <span class="und-segmented-item__control">
+ *         <input class="und-segmented-item__input" type="radio" id="v1" name="view" value="list" checked />
+ *       </span>
+ *       <label class="und-segmented-item__label" for="v1">List</label>
+ *     </div>
+ *   </div>
+ *
+ * The component adds a sliding indicator behind the segments and sets
+ * data-und-indicator on the group, which then paints the selected surface itself.
+ */
   @layer und.components {
     .und-segmented-control {
       --_radius: var(--und-segmented-control-radius, var(--und-shape-control, 0.375rem));
-      --_inset: var(--und-segmented-control-inset, 0.1875rem);
+      --_inset: var(--und-segmented-control-inset, 0.125rem);
 
       position: relative;
       box-sizing: border-box;
       display: inline-flex;
       max-inline-size: 100%;
+      gap: var(--_inset);
       padding: var(--_inset);
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d6d8dd);
+      border: 0;
       border-radius: var(--_radius);
       background: var(--und-bg-muted, #f1f2f6);
       color: var(--und-fg-default, #23252c);
@@ -51,16 +69,14 @@ export const segmentedControlStyles = css`
       flex: 1 1 auto;
       align-items: center;
       justify-content: center;
-      min-block-size: calc(
-        var(--und-segmented-control-height, var(--und-control-height-md, 2.5rem)) - 2 *
-          var(--_inset)
-      );
-      padding-inline: var(--und-segmented-control-padding-inline, 0.875rem);
-      border-radius: calc(var(--_radius) - var(--_inset) / 2);
+      min-block-size: calc(var(--und-segmented-control-height, 2rem) - 2 * var(--_inset));
+      padding-inline: var(--und-segmented-control-padding-inline, var(--und-space-3, 0.75rem));
+      border-radius: max(0px, calc(var(--_radius) - var(--_inset)));
       color: var(--und-fg-muted, #62646e);
-      font-size: var(--und-text-body-md-size, 1rem);
+      font-size: var(--und-text-label-size, 0.875rem);
       font-weight: var(--und-font-weight-medium, 500);
-      line-height: var(--und-text-body-md-lh, 1.5);
+      line-height: var(--und-text-label-leading, 1.25rem);
+      white-space: nowrap;
       text-align: center;
       pointer-events: none;
       transition:
@@ -68,14 +84,18 @@ export const segmentedControlStyles = css`
         background-color var(--und-motion-hover, 130ms) ease;
     }
 
-    .und-segmented-item:hover .und-segmented-item__label {
-      color: var(--und-fg-default, #23252c);
+    @media (hover: hover) and (forced-colors: none) {
+      .und-segmented-item:hover:not(:has(.und-segmented-item__input:disabled))
+        .und-segmented-item__label {
+        color: var(--und-fg-default, #23252c);
+      }
     }
 
     .und-segmented-item:has(.und-segmented-item__input:checked) .und-segmented-item__label {
       background: var(--und-bg-surface, #fff);
       box-shadow: var(--und-shadow-1, 0 1px 2px rgb(19 21 31 / 12%));
       color: var(--und-fg-default, #23252c);
+      font-weight: var(--und-font-weight-semibold, 600);
     }
 
     .und-segmented-item:has(.und-segmented-item__input:focus-visible) .und-segmented-item__label {
@@ -91,7 +111,7 @@ export const segmentedControlStyles = css`
     }
 
     .und-segmented-item:has(.und-segmented-item__input:disabled) {
-      opacity: var(--und-disabled-opacity, 0.55);
+      opacity: 0.5;
     }
 
     .und-segmented-item:has(.und-segmented-item__input:disabled) .und-segmented-item__input {
@@ -143,7 +163,7 @@ export const segmentedControlStyles = css`
   @layer und.base {
     und-segmented-control:not(:defined) {
       display: block;
-      min-block-size: var(--und-control-height-md, 2.5rem);
+      min-block-size: 2rem;
     }
   }
 `;

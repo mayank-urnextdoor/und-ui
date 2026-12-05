@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-checkbox: the CSS-only twin of <und-checkbox>. The native checkbox is
  * the visible box (appearance: none), so it keeps native semantics, the
@@ -41,15 +43,15 @@
   .und-checkbox__icon {
     grid-area: 1 / 1;
     box-sizing: border-box;
-    inline-size: var(--und-checkbox-size, 1.125rem);
-    block-size: var(--und-checkbox-size, 1.125rem);
+    inline-size: var(--und-checkbox-size, 1.5rem);
+    block-size: var(--und-checkbox-size, 1.5rem);
   }
 
   .und-checkbox__input {
     appearance: none;
     margin: 0;
-    border: var(--und-border-width-thick, 2px) solid var(--und-border-control, #898c96);
-    border-radius: var(--und-checkbox-radius, 0.25rem);
+    border: var(--und-border-width, 1px) solid var(--und-border-control, #898c96);
+    border-radius: var(--und-checkbox-radius, var(--und-shape-control, 0.375rem));
     background: var(--und-bg-surface, #fff);
     cursor: pointer;
     transition:
@@ -57,8 +59,16 @@
       border-color var(--und-motion-hover, 130ms) ease;
   }
 
-  .und-checkbox__input:hover {
-    border-color: var(--und-border-control-hover, #7d808a);
+  @media (hover: hover) and (forced-colors: none) {
+    .und-checkbox__input:hover:not(:checked, :indeterminate, :disabled) {
+      border-color: color-mix(in srgb, var(--und-border-control, #898c96), currentcolor 20%);
+      background: color-mix(in srgb, var(--und-bg-surface, #fff), currentcolor 5%);
+    }
+
+    .und-checkbox__input:hover:is(:checked, :indeterminate):not(:disabled) {
+      border-color: color-mix(in srgb, var(--und-accent-solid, #504bf2), currentcolor 15%);
+      background: color-mix(in srgb, var(--und-accent-solid, #504bf2), currentcolor 15%);
+    }
   }
 
   .und-checkbox__input:checked,
@@ -70,6 +80,14 @@
   .und-checkbox__input:focus-visible {
     outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
     outline-offset: var(--und-focus-offset, 2px);
+  }
+
+  .und-checkbox__input:disabled {
+    border-color: var(--und-border-subtle, #d2d4dc);
+  }
+
+  .und-checkbox__input:disabled:not(:checked, :indeterminate) {
+    background: var(--und-bg-muted, #f1f2f6);
   }
 
   .und-checkbox__input[aria-invalid='true'] {
@@ -102,7 +120,7 @@
   }
 
   .und-checkbox:has(.und-checkbox__input:disabled) {
-    opacity: var(--und-disabled-opacity, 0.55);
+    opacity: var(--und-disabled-opacity, 0.5);
   }
 
   .und-checkbox:has(.und-checkbox__input:disabled) .und-checkbox__input,

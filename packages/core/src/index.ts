@@ -21,6 +21,8 @@ export * from './components/form-field/error-summary.js';
 export {
   getFieldStrings,
   setFieldStrings,
+  type FieldStatusType,
+  type FieldStatusVariant,
   type FieldStrings,
 } from './components/form-field/field-helpers.js';
 export * from './components/text-field/text-field.js';
