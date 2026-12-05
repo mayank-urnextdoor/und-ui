@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased name resolves to
 // the augmented module, so tsc drops the import from the emitted .d.ts.
 import type { HTMLAttributes as SvelteHTMLAttributes } from 'svelte/elements';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndCenter as UndCenterElement, UndChatComposer as UndChatComposerElement, UndChatLayout as UndChatLayoutElement, UndChatMessage as UndChatMessageElement, UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCitation as UndCitationElement, UndClickableCard as UndClickableCardElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndContextMenu as UndContextMenuElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFileInput as UndFileInputElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndHoverCard as UndHoverCardElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndInfoTip as UndInfoTipElement, UndInputGroup as UndInputGroupElement, UndKbd as UndKbdElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndList as UndListElement, UndListItem as UndListItemElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMobileNav as UndMobileNavElement, UndMoreMenu as UndMoreMenuElement, UndMultiSelect as UndMultiSelectElement, UndNumberInput as UndNumberInputElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSegmentedControl as UndSegmentedControlElement, UndSegmentedControlItem as UndSegmentedControlItemElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndStep as UndStepElement, UndStepper as UndStepperElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimeInput as UndTimeInputElement, UndTimer as UndTimerElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndCenter as UndCenterElement, UndChatComposer as UndChatComposerElement, UndChatLayout as UndChatLayoutElement, UndChatMessage as UndChatMessageElement, UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCitation as UndCitationElement, UndClickableCard as UndClickableCardElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndContextMenu as UndContextMenuElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFileInput as UndFileInputElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndHoverCard as UndHoverCardElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndIndicator as UndIndicatorElement, UndInfoTip as UndInfoTipElement, UndInputGroup as UndInputGroupElement, UndItem as UndItemElement, UndKbd as UndKbdElement, UndLayout as UndLayoutElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndList as UndListElement, UndListItem as UndListItemElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMobileNav as UndMobileNavElement, UndMoreMenu as UndMoreMenuElement, UndMultiSelect as UndMultiSelectElement, UndNavIcon as UndNavIconElement, UndNavItem as UndNavItemElement, UndNavMenu as UndNavMenuElement, UndNavMenuItem as UndNavMenuItemElement, UndNumberInput as UndNumberInputElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndPowerSearch as UndPowerSearchElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSegmentedControl as UndSegmentedControlElement, UndSegmentedControlItem as UndSegmentedControlItemElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSnapPaging as UndSnapPagingElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndStep as UndStepElement, UndStepper as UndStepperElement, UndSwipe as UndSwipeElement, UndSwipeAction as UndSwipeActionElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimeInput as UndTimeInputElement, UndTimer as UndTimerElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButton as UndToggleButtonElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module 'svelte/elements' {
   export interface SvelteHTMLElements {
@@ -43,22 +43,24 @@ declare module 'svelte/elements' {
       'toggle-label'?: UndAppShellElement['toggleLabel'];
       'onund-panel-toggle'?: (event: CustomEvent<{open: boolean}>) => void;
     };
-    'und-aspect-ratio': Omit<SvelteHTMLAttributes<UndAspectRatioElement>, 'ratio' | 'fit'> & {
+    'und-aspect-ratio': Omit<SvelteHTMLAttributes<UndAspectRatioElement>, 'ratio' | 'fit' | 'shape'> & {
       /** Width over height: `16/9`, `4:3` or a number such as `1.5`. */
       ratio?: UndAspectRatioElement['ratio'];
-      /** How an image or video fills the box: `cover` (default), `contain`, `fill`. */
+      /** How the child fills the box: `cover` (default), `contain`, `fill`, or `center` (natural size, centered). */
       fit?: UndAspectRatioElement['fit'];
+      /** Shape of the box: `rectangle` (default) or `ellipse` (a circle at `1/1`). */
+      shape?: UndAspectRatioElement['shape'];
     };
     'und-avatar': Omit<SvelteHTMLAttributes<UndAvatarElement>, 'src' | 'name' | 'size' | 'shape' | 'status' | 'statusLabel' | 'status-label' | 'decorative' | 'loading' | 'referrerPolicy' | 'referrerpolicy'> & {
       /** Image URL. Loaded lazily; on error the initials are shown. Only http(s), blob, `data:image/...` and relative URLs are loaded (see `setAllowedUrlSchemes()`). */
       src?: UndAvatarElement['src'];
       /** Name of the person or entity: the accessible name and the source of the initials. */
       name?: UndAvatarElement['name'];
-      /** Size of the avatar. */
+      /** Size of the avatar: `xs` 20px, `sm` 24px, `md` 36px, `lg` 48px, `xl` 128px. */
       size?: UndAvatarElement['size'];
-      /** Corner style. */
+      /** Corner style: `circle`, `rounded` (8px corners) or `square`. */
       shape?: UndAvatarElement['shape'];
-      /** Presence indicator. It is part of the accessible name, not color only. */
+      /** Presence indicator. It is part of the accessible name, and each status has its own look besides colour (offline is a hollow ring, busy a minus bar). */
       status?: UndAvatarElement['status'];
       /** Spoken text for `status` (defaults to the status value). Localize it. */
       statusLabel?: UndAvatarElement['statusLabel'];
@@ -71,18 +73,20 @@ declare module 'svelte/elements' {
       'status-label'?: UndAvatarElement['statusLabel'];
       referrerpolicy?: UndAvatarElement['referrerPolicy'];
     };
-    'und-avatar-group': Omit<SvelteHTMLAttributes<UndAvatarGroupElement>, 'label' | 'max' | 'size' | 'moreLabel' | 'more-label'> & {
+    'und-avatar-group': Omit<SvelteHTMLAttributes<UndAvatarGroupElement>, 'label' | 'max' | 'size' | 'shape' | 'moreLabel' | 'more-label'> & {
       /** Accessible name of the group, such as "Project members". */
       label?: UndAvatarGroupElement['label'];
       /** Maximum number of avatars shown before the "+N" counter. */
       max?: UndAvatarGroupElement['max'];
-      /** Size of the "+N" counter; match it to the avatars. */
+      /** Size of the overlap and of the "+N" counter; match it to the avatars. */
       size?: UndAvatarGroupElement['size'];
+      /** Corner style of the rings and the "+N" counter; match it to the avatars. */
+      shape?: UndAvatarGroupElement['shape'];
       /** Spoken text of the counter; `{count}` is replaced by the hidden count. */
       moreLabel?: UndAvatarGroupElement['moreLabel'];
       'more-label'?: UndAvatarGroupElement['moreLabel'];
     };
-    'und-badge': Omit<SvelteHTMLAttributes<UndBadgeElement>, 'tone' | 'variant' | 'size' | 'dot'> & {
+    'und-badge': Omit<SvelteHTMLAttributes<UndBadgeElement>, 'tone' | 'variant' | 'size' | 'dot' | 'color'> & {
       /** Color intent. */
       tone?: UndBadgeElement['tone'];
       /** Visual style. */
@@ -91,8 +95,10 @@ declare module 'svelte/elements' {
       size?: UndBadgeElement['size'];
       /** Shows a status dot before the text (decorative; the text carries the meaning). */
       dot?: UndBadgeElement['dot'];
+      /** Categorical colour (a tinted fill with dark text); overrides `tone`. */
+      color?: UndBadgeElement['color'];
     };
-    'und-banner': Omit<SvelteHTMLAttributes<UndBannerElement>, 'tone' | 'live' | 'dismissible' | 'sticky' | 'label' | 'dismissLabel' | 'dismiss-label'> & {
+    'und-banner': Omit<SvelteHTMLAttributes<UndBannerElement>, 'tone' | 'live' | 'dismissible' | 'sticky' | 'label' | 'dismissLabel' | 'dismiss-label' | 'heading' | 'container' | 'elevation'> & {
       /** Color intent and default icon. */
       tone?: UndBannerElement['tone'];
       /** Live region behaviour. `off` for a banner that is there on load; `polite` (role `status`) or `assertive` (role `alert`) for one that appears or changes later. A live banner is not also a region. */
@@ -105,6 +111,12 @@ declare module 'svelte/elements' {
       label?: UndBannerElement['label'];
       /** Accessible name of the dismiss button (localise it). */
       dismissLabel?: UndBannerElement['dismissLabel'];
+      /** A short heading above the message (use the `heading` slot for rich content). With a heading, the message is set smaller, as its description. */
+      heading?: UndBannerElement['heading'];
+      /** `section` (default): square, for the top of a page or section. `card`: rounded, for a banner inside the page flow. */
+      container?: UndBannerElement['container'];
+      /** Shadow depth (`none`, `low`, `med`, `high`), for a floating banner. */
+      elevation?: UndBannerElement['elevation'];
       'dismiss-label'?: UndBannerElement['dismissLabel'];
       'onund-dismiss'?: (event: CustomEvent<unknown>) => void;
     };
@@ -112,7 +124,7 @@ declare module 'svelte/elements' {
       /** URL of the source, set on the `blockquote`. Only http(s), mailto, tel and relative URLs are used; anything else is dropped. */
       cite?: UndBlockquoteElement['cite'];
     };
-    'und-bottom-sheet': Omit<SvelteHTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap-points' | 'snap' | 'handleLabel' | 'handle-label' | 'placement' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+    'und-bottom-sheet': Omit<SvelteHTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap-points' | 'snap' | 'handleLabel' | 'handle-label' | 'placement' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
       /** Heights the sheet snaps to, as fractions of the viewport height (`0.4,0.9`), lowest first. Without snap points the sheet has one height (`--und-drawer-size`) and can only be dismissed by swiping. */
       snapPoints?: UndBottomSheetElement['snapPoints'];
       /** Index into `snap-points` of the current height. */
@@ -127,12 +139,14 @@ declare module 'svelte/elements' {
       modal?: UndBottomSheetElement['modal'];
       /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
       variant?: UndBottomSheetElement['variant'];
-      /** Preferred width. */
+      /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
       size?: UndBottomSheetElement['size'];
       /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
       closedBy?: UndBottomSheetElement['closedBy'];
       /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
       label?: UndBottomSheetElement['label'];
+      /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+      description?: UndBottomSheetElement['description'];
       /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
       initialFocus?: UndBottomSheetElement['initialFocus'];
       /** Accessible name of the close button. */
@@ -247,9 +261,11 @@ declare module 'svelte/elements' {
       'onund-change'?: (event: CustomEvent<unknown>) => void;
       'onund-view-change'?: (event: CustomEvent<{ year: number; month: number }>) => void;
     };
-    'und-card': Omit<SvelteHTMLAttributes<UndCardElement>, 'variant' | 'headingLevel' | 'heading-level' | 'href' | 'target' | 'rel'> & {
-      /** Surface style. */
+    'und-card': Omit<SvelteHTMLAttributes<UndCardElement>, 'variant' | 'elevation' | 'headingLevel' | 'heading-level' | 'href' | 'target' | 'rel'> & {
+      /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
       variant?: UndCardElement['variant'];
+      /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
+      elevation?: UndCardElement['elevation'];
       /** Level of the heading (1 to 6), so the card fits the page outline. */
       headingLevel?: UndCardElement['headingLevel'];
       /** Makes the card interactive: the heading becomes a link whose hit area covers the card. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
@@ -260,7 +276,7 @@ declare module 'svelte/elements' {
       rel?: UndCardElement['rel'];
       'heading-level'?: UndCardElement['headingLevel'];
     };
-    'und-carousel': Omit<SvelteHTMLAttributes<UndCarouselElement>, 'index' | 'label' | 'picker' | 'loop' | 'autoplay' | 'interval' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'pickerLabel' | 'picker-label' | 'pickLabel' | 'pick-label' | 'slideLabel' | 'slide-label' | 'playLabel' | 'play-label' | 'pauseLabel' | 'pause-label'> & {
+    'und-carousel': Omit<SvelteHTMLAttributes<UndCarouselElement>, 'index' | 'label' | 'picker' | 'loop' | 'layout' | 'slidesPerView' | 'slides-per-view' | 'peek' | 'snap' | 'autoplay' | 'interval' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'pickerLabel' | 'picker-label' | 'pickLabel' | 'pick-label' | 'slideLabel' | 'slide-label' | 'playLabel' | 'play-label' | 'pauseLabel' | 'pause-label'> & {
       /** Zero-based index of the current slide. */
       index?: UndCarouselElement['index'];
       /** Accessible name of the carousel. */
@@ -269,6 +285,14 @@ declare module 'svelte/elements' {
       picker?: UndCarouselElement['picker'];
       /** Wrap from the last slide to the first and back. */
       loop?: UndCarouselElement['loop'];
+      /** `slide` (default) shows one slide at a time; `scroll` shows a horizontal scroll strip of slides. */
+      layout?: UndCarouselElement['layout'];
+      /** With `layout="scroll"`: how many slides fill one view. Unset (0) keeps each slide at its own width. */
+      slidesPerView?: UndCarouselElement['slidesPerView'];
+      /** With `layout="scroll"` and `slides-per-view`: leave room so part of the next slide shows. */
+      peek?: UndCarouselElement['peek'];
+      /** With `layout="scroll"`: snap slides to the start edge. */
+      snap?: UndCarouselElement['snap'];
       /** Rotate automatically. Off by default; see the class description. */
       autoplay?: UndCarouselElement['autoplay'];
       /** Milliseconds each slide shows while rotating. */
@@ -282,6 +306,7 @@ declare module 'svelte/elements' {
       slideLabel?: UndCarouselElement['slideLabel'];
       playLabel?: UndCarouselElement['playLabel'];
       pauseLabel?: UndCarouselElement['pauseLabel'];
+      'slides-per-view'?: UndCarouselElement['slidesPerView'];
       'previous-label'?: UndCarouselElement['previousLabel'];
       'next-label'?: UndCarouselElement['nextLabel'];
       'picker-label'?: UndCarouselElement['pickerLabel'];
@@ -291,15 +316,39 @@ declare module 'svelte/elements' {
       'pause-label'?: UndCarouselElement['pauseLabel'];
       'onund-slide-change'?: (event: CustomEvent<{ index: number, count: number }>) => void;
     };
-    'und-center': Omit<SvelteHTMLAttributes<UndCenterElement>, 'max' | 'intrinsic' | 'text'> & {
+    'und-center': Omit<SvelteHTMLAttributes<UndCenterElement>, 'max' | 'intrinsic' | 'text' | 'axis' | 'inline' | 'padding' | 'paddingInline' | 'padding-inline' | 'paddingBlock' | 'padding-block' | 'paddingInlineStart' | 'padding-inline-start' | 'paddingInlineEnd' | 'padding-inline-end' | 'paddingBlockStart' | 'padding-block-start' | 'paddingBlockEnd' | 'padding-block-end'> & {
       /** Maximum width: `content` (default), `prose`, `wide`, or `none`. */
       max?: UndCenterElement['max'];
       /** Centers each child by its own width instead of stretching it. */
       intrinsic?: UndCenterElement['intrinsic'];
       /** Centers the text too. */
       text?: UndCenterElement['text'];
+      /** Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
+      axis?: UndCenterElement['axis'];
+      /** An inline flex box that centers its content (both axes unless `axis` says otherwise). */
+      inline?: UndCenterElement['inline'];
+      /** Padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Replaces the gutter. */
+      padding?: UndCenterElement['padding'];
+      /** Inline (start and end) padding, a space step. Wins over `padding`. */
+      paddingInline?: UndCenterElement['paddingInline'];
+      /** Block (top and bottom) padding, a space step. Wins over `padding`. */
+      paddingBlock?: UndCenterElement['paddingBlock'];
+      /** Inline-start padding, a space step. Wins over `padding-inline`. */
+      paddingInlineStart?: UndCenterElement['paddingInlineStart'];
+      /** Inline-end padding, a space step. Wins over `padding-inline`. */
+      paddingInlineEnd?: UndCenterElement['paddingInlineEnd'];
+      /** Block-start padding, a space step. Wins over `padding-block`. */
+      paddingBlockStart?: UndCenterElement['paddingBlockStart'];
+      /** Block-end padding, a space step. Wins over `padding-block`. */
+      paddingBlockEnd?: UndCenterElement['paddingBlockEnd'];
+      'padding-inline'?: UndCenterElement['paddingInline'];
+      'padding-block'?: UndCenterElement['paddingBlock'];
+      'padding-inline-start'?: UndCenterElement['paddingInlineStart'];
+      'padding-inline-end'?: UndCenterElement['paddingInlineEnd'];
+      'padding-block-start'?: UndCenterElement['paddingBlockStart'];
+      'padding-block-end'?: UndCenterElement['paddingBlockEnd'];
     };
-    'und-chat-composer': Omit<SvelteHTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'send-key' | 'sendLabel' | 'send-label' | 'stopLabel' | 'stop-label' | 'maxLength' | 'maxlength' | 'value'> & {
+    'und-chat-composer': Omit<SvelteHTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'send-key' | 'sendLabel' | 'send-label' | 'stopLabel' | 'stop-label' | 'maxLength' | 'maxlength' | 'elevation' | 'dictation' | 'listening' | 'dictationLabel' | 'dictation-label' | 'value'> & {
       /** Accessible name of the textarea (it has no visible label). */
       label?: UndChatComposerElement['label'];
       /** Placeholder hint. */
@@ -320,47 +369,66 @@ declare module 'svelte/elements' {
       stopLabel?: UndChatComposerElement['stopLabel'];
       /** Maximum length of the message (UTF-16 code units, native). */
       maxLength?: UndChatComposerElement['maxLength'];
+      /** `low` (default) floats the composer on a soft shadow; `none` flattens it and draws a text-field border. */
+      elevation?: UndChatComposerElement['elevation'];
+      /** Shows a microphone button that toggles dictation (`und-dictation`). */
+      dictation?: UndChatComposerElement['dictation'];
+      /** Dictation is on: the microphone button is pressed and pulses. */
+      listening?: UndChatComposerElement['listening'];
+      /** Accessible name of the dictation button. */
+      dictationLabel?: UndChatComposerElement['dictationLabel'];
       /** The current text. */
       value?: UndChatComposerElement['value'];
       'send-key'?: UndChatComposerElement['sendKey'];
       'send-label'?: UndChatComposerElement['sendLabel'];
       'stop-label'?: UndChatComposerElement['stopLabel'];
       maxlength?: UndChatComposerElement['maxLength'];
+      'dictation-label'?: UndChatComposerElement['dictationLabel'];
       'onund-send'?: (event: CustomEvent<{ value: string }>) => void;
       'onund-stop'?: (event: CustomEvent<unknown>) => void;
+      'onund-dictation'?: (event: CustomEvent<{ listening: boolean }>) => void;
     };
-    'und-chat-layout': Omit<SvelteHTMLAttributes<UndChatLayoutElement>, 'label' | 'jumpLabel' | 'jump-label' | 'announceMaxLength' | 'announce-max-length' | 'noAnnounce' | 'no-announce'> & {
+    'und-chat-layout': Omit<SvelteHTMLAttributes<UndChatLayoutElement>, 'label' | 'jumpLabel' | 'jump-label' | 'newLabel' | 'new-label' | 'announceMaxLength' | 'announce-max-length' | 'noAnnounce' | 'no-announce'> & {
       /** Accessible name of the message log. */
       label?: UndChatLayoutElement['label'];
       /** Text of the jump button. */
       jumpLabel?: UndChatLayoutElement['jumpLabel'];
+      /** Text the jump button widens to when new content arrives below the fold. */
+      newLabel?: UndChatLayoutElement['newLabel'];
       /** Longest text announced when a streamed message completes (characters). */
       announceMaxLength?: UndChatLayoutElement['announceMaxLength'];
       /** Turns off the completion announcement (for apps that announce themselves). */
       noAnnounce?: UndChatLayoutElement['noAnnounce'];
       'jump-label'?: UndChatLayoutElement['jumpLabel'];
+      'new-label'?: UndChatLayoutElement['newLabel'];
       'announce-max-length'?: UndChatLayoutElement['announceMaxLength'];
       'no-announce'?: boolean;
       'onund-scroll-state'?: (event: CustomEvent<{ pinned: boolean }>) => void;
     };
-    'und-chat-message': Omit<SvelteHTMLAttributes<UndChatMessageElement>, 'variant' | 'author' | 'time' | 'status' | 'text' | 'format' | 'streaming' | 'citations' | 'toolCalls' | 'strings'> & {
+    'und-chat-message': Omit<SvelteHTMLAttributes<UndChatMessageElement>, 'variant' | 'author' | 'time' | 'status' | 'text' | 'format' | 'bubble' | 'group' | 'divider' | 'streaming' | 'citations' | 'toolCalls' | 'strings'> & {
       /** Who the message is from. System messages are centred and muted. */
       variant?: UndChatMessageElement['variant'];
-      /** Display name of the author. */
+      /** Display name of the author, shown above the bubble. */
       author?: UndChatMessageElement['author'];
       /** When the message was sent: an ISO 8601 string or epoch milliseconds. Formatted with `Intl.DateTimeFormat` in the page language. */
       time?: UndChatMessageElement['time'];
-      /** Delivery state, shown next to the time. */
+      /** Delivery state, shown with an icon next to the time. */
       status?: UndChatMessageElement['status'];
       /** Message text. Use `appendText()` to add streamed chunks. */
       text?: UndChatMessageElement['text'];
       /** `markdown` renders safe Markdown, `plain` keeps the text as typed; `auto` (default) is `plain` for user messages and `markdown` for the rest. */
       format?: UndChatMessageElement['format'];
-      /** The message is still arriving: shows a typing cursor. */
+      /** `filled` (default) draws the bubble; `ghost` keeps the padding without a background, for long answers that read better as page text. */
+      bubble?: UndChatMessageElement['bubble'];
+      /** Position in a run of consecutive messages from the same sender: tightens the sender-side corners so the bubbles read as one group. */
+      group?: UndChatMessageElement['group'];
+      /** System messages only: draws a rule on both sides (a date separator). */
+      divider?: UndChatMessageElement['divider'];
+      /** The message is still arriving: shows a typing indicator, then a cursor. */
       streaming?: UndChatMessageElement['streaming'];
       /** Sources listed under the message (links go through the URL allowlist). */
       citations?: UndChatMessageElement['citations'];
-      /** Tool calls shown as disclosures under the message. */
+      /** Tool calls listed under the message; calls with input or output expand. */
       toolCalls?: UndChatMessageElement['toolCalls'];
       /** Overrides for the built-in English strings. */
       strings?: UndChatMessageElement['strings'];
@@ -425,7 +493,7 @@ declare module 'svelte/elements' {
       value?: UndCheckboxListElement['value'];
       'onchange'?: (event: Event) => void;
     };
-    'und-citation': Omit<SvelteHTMLAttributes<UndCitationElement>, 'index' | 'href' | 'target' | 'label' | 'sourceTitle' | 'source-title'> & {
+    'und-citation': Omit<SvelteHTMLAttributes<UndCitationElement>, 'index' | 'href' | 'target' | 'label' | 'sourceTitle' | 'source-title' | 'variant' | 'src'> & {
       /** The citation number (1-based). */
       index?: UndCitationElement['index'];
       /** Link to the source. Only http, https, mailto, tel and relative URLs render as a link. */
@@ -436,13 +504,19 @@ declare module 'svelte/elements' {
       label?: UndCitationElement['label'];
       /** Title of the source, used in the accessible name. */
       sourceTitle?: UndCitationElement['sourceTitle'];
+      /** `number` (default) shows a small numbered badge; `label` shows a pill with the source title (or the number) and an optional `src` icon. */
+      variant?: UndCitationElement['variant'];
+      /** Image URL of a favicon or logo for the `label` variant. Only safe image URLs are used. */
+      src?: UndCitationElement['src'];
       'source-title'?: UndCitationElement['sourceTitle'];
     };
-    'und-clickable-card': Omit<SvelteHTMLAttributes<UndClickableCardElement>, 'disabled' | 'variant' | 'headingLevel' | 'heading-level' | 'href' | 'target' | 'rel'> & {
+    'und-clickable-card': Omit<SvelteHTMLAttributes<UndClickableCardElement>, 'disabled' | 'variant' | 'elevation' | 'headingLevel' | 'heading-level' | 'href' | 'target' | 'rel'> & {
       /** Disables the card. A button is disabled natively; a link is not rendered. */
       disabled?: UndClickableCardElement['disabled'];
-      /** Surface style. */
+      /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
       variant?: UndClickableCardElement['variant'];
+      /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
+      elevation?: UndClickableCardElement['elevation'];
       /** Level of the heading (1 to 6), so the card fits the page outline. */
       headingLevel?: UndClickableCardElement['headingLevel'];
       /** Makes the card interactive: the heading becomes a link whose hit area covers the card. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
@@ -453,13 +527,27 @@ declare module 'svelte/elements' {
       rel?: UndClickableCardElement['rel'];
       'heading-level'?: UndClickableCardElement['headingLevel'];
     };
-    'und-code': Omit<SvelteHTMLAttributes<UndCodeElement>, never> & {
+    'und-code': Omit<SvelteHTMLAttributes<UndCodeElement>, 'tone' | 'size'> & {
+      /** Text color: `default`, `muted` or `inherit` (the surrounding color). */
+      tone?: UndCodeElement['tone'];
+      /** `inherit` adopts the surrounding font size instead of the code size. */
+      size?: UndCodeElement['size'];
     };
-    'und-code-block': Omit<SvelteHTMLAttributes<UndCodeBlockElement>, 'code' | 'language' | 'lineNumbers' | 'line-numbers' | 'startLine' | 'start-line' | 'wrap' | 'wrapToggle' | 'wrap-toggle' | 'copyable' | 'label' | 'copyLabel' | 'copy-label' | 'copiedLabel' | 'copied-label' | 'copyFailedLabel' | 'copy-failed-label' | 'wrapLabel' | 'wrap-label'> & {
+    'und-code-block': Omit<SvelteHTMLAttributes<UndCodeBlockElement>, 'code' | 'language' | 'heading' | 'size' | 'container' | 'highlightLines' | 'highlight-lines' | 'diff' | 'lineNumbers' | 'line-numbers' | 'startLine' | 'start-line' | 'wrap' | 'wrapToggle' | 'wrap-toggle' | 'copyable' | 'label' | 'copyLabel' | 'copy-label' | 'copiedLabel' | 'copied-label' | 'copyFailedLabel' | 'copy-failed-label' | 'wrapLabel' | 'wrap-label'> & {
       /** The code as a string. Wins over the element's text. */
       code?: UndCodeBlockElement['code'];
       /** Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar, and exposed to styles and a future highlighter; it does not change how the code is rendered in v1. */
       language?: UndCodeBlockElement['language'];
+      /** Title shown in the header (a file name, "Example"), before the language. */
+      heading?: UndCodeBlockElement['heading'];
+      /** Code size: `md` (default, 14 px) or `sm` (12 px). */
+      size?: UndCodeBlockElement['size'];
+      /** `card` (default) draws a border and a muted background; `section` blends into the surface around it. */
+      container?: UndCodeBlockElement['container'];
+      /** Lines to highlight, by number as shown: "3", "2, 4-6". */
+      highlightLines?: UndCodeBlockElement['highlightLines'];
+      /** Treats the code as a unified diff: lines starting with `+` and `-` are tinted, hunk headers are muted. The text is unchanged. */
+      diff?: UndCodeBlockElement['diff'];
       /** Shows line numbers (not part of the copied text). */
       lineNumbers?: UndCodeBlockElement['lineNumbers'];
       /** Number of the first line with `line-numbers`. */
@@ -480,6 +568,7 @@ declare module 'svelte/elements' {
       copyFailedLabel?: UndCodeBlockElement['copyFailedLabel'];
       /** Text of the wrap toggle (localise it). */
       wrapLabel?: UndCodeBlockElement['wrapLabel'];
+      'highlight-lines'?: UndCodeBlockElement['highlightLines'];
       'line-numbers'?: boolean;
       'start-line'?: UndCodeBlockElement['startLine'];
       'wrap-toggle'?: boolean;
@@ -542,7 +631,7 @@ declare module 'svelte/elements' {
       'onund-search'?: (event: CustomEvent<unknown>) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-command-palette': Omit<SvelteHTMLAttributes<UndCommandPaletteElement>, 'commands' | 'filter' | 'hints' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'search-label' | 'emptyLabel' | 'empty-label' | 'hotkey' | 'hotkeyCombo' | 'hotkey-combo' | 'label' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+    'und-command-palette': Omit<SvelteHTMLAttributes<UndCommandPaletteElement>, 'commands' | 'filter' | 'hints' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'search-label' | 'emptyLabel' | 'empty-label' | 'hotkey' | 'hotkeyCombo' | 'hotkey-combo' | 'label' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
       /** The commands, instead of `<option>` children. */
       commands?: UndCommandPaletteElement['commands'];
       /** Decides which commands match the typed text. Defaults to defaultPaletteFilter. */
@@ -569,10 +658,12 @@ declare module 'svelte/elements' {
       modal?: UndCommandPaletteElement['modal'];
       /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
       variant?: UndCommandPaletteElement['variant'];
-      /** Preferred width. */
+      /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
       size?: UndCommandPaletteElement['size'];
       /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
       closedBy?: UndCommandPaletteElement['closedBy'];
+      /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+      description?: UndCommandPaletteElement['description'];
       /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
       initialFocus?: UndCommandPaletteElement['initialFocus'];
       /** Accessible name of the close button. */
@@ -773,19 +864,21 @@ declare module 'svelte/elements' {
       'week-start'?: UndDateTimeInputElement['weekStart'];
       'onund-change'?: (event: CustomEvent<{ value: string }>) => void;
     };
-    'und-dialog': Omit<SvelteHTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+    'und-dialog': Omit<SvelteHTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
       /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
       open?: UndDialogElement['open'];
       /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
       modal?: UndDialogElement['modal'];
       /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
       variant?: UndDialogElement['variant'];
-      /** Preferred width. */
+      /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
       size?: UndDialogElement['size'];
       /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
       closedBy?: UndDialogElement['closedBy'];
       /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
       label?: UndDialogElement['label'];
+      /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+      description?: UndDialogElement['description'];
       /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
       initialFocus?: UndDialogElement['initialFocus'];
       /** Accessible name of the close button. */
@@ -802,13 +895,18 @@ declare module 'svelte/elements' {
       'onund-after-open'?: (event: CustomEvent<undefined>) => void;
       'onund-after-close'?: (event: CustomEvent<undefined>) => void;
     };
-    'und-divider': Omit<SvelteHTMLAttributes<UndDividerElement>, 'orientation' | 'decorative'> & {
+    'und-divider': Omit<SvelteHTMLAttributes<UndDividerElement>, 'orientation' | 'variant' | 'fullBleed' | 'full-bleed' | 'decorative'> & {
       /** Direction of the line. */
       orientation?: UndDividerElement['orientation'];
+      /** Weight of the line: `subtle` (default) or `strong`. */
+      variant?: UndDividerElement['variant'];
+      /** Reaches past the container padding to its edges (`--und-divider-bleed`). */
+      fullBleed?: UndDividerElement['fullBleed'];
       /** Purely visual: hides the divider from assistive technology. */
       decorative?: UndDividerElement['decorative'];
+      'full-bleed'?: boolean;
     };
-    'und-drawer': Omit<SvelteHTMLAttributes<UndDrawerElement>, 'placement' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
+    'und-drawer': Omit<SvelteHTMLAttributes<UndDrawerElement>, 'placement' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'closedby' | 'label' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'noCloseButton' | 'no-close-button' | 'returnValue'> & {
       /** The edge the drawer is attached to. `start` and `end` follow the text direction. */
       placement?: UndDrawerElement['placement'];
       /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
@@ -817,12 +915,14 @@ declare module 'svelte/elements' {
       modal?: UndDrawerElement['modal'];
       /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
       variant?: UndDrawerElement['variant'];
-      /** Preferred width. */
+      /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
       size?: UndDrawerElement['size'];
       /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
       closedBy?: UndDrawerElement['closedBy'];
       /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
       label?: UndDrawerElement['label'];
+      /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+      description?: UndDrawerElement['description'];
       /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
       initialFocus?: UndDrawerElement['initialFocus'];
       /** Accessible name of the close button. */
@@ -839,11 +939,13 @@ declare module 'svelte/elements' {
       'onund-after-open'?: (event: CustomEvent<undefined>) => void;
       'onund-after-close'?: (event: CustomEvent<undefined>) => void;
     };
-    'und-empty-state': Omit<SvelteHTMLAttributes<UndEmptyStateElement>, 'heading' | 'headingLevel' | 'heading-level'> & {
+    'und-empty-state': Omit<SvelteHTMLAttributes<UndEmptyStateElement>, 'heading' | 'headingLevel' | 'heading-level' | 'compact'> & {
       /** Heading text (use the `heading` slot for rich content). */
       heading?: UndEmptyStateElement['heading'];
       /** Outline level of the heading, 1 to 6. */
       headingLevel?: UndEmptyStateElement['headingLevel'];
+      /** Tighter spacing and smaller text for a panel, a table cell or a popover; the actions stack. */
+      compact?: UndEmptyStateElement['compact'];
       'heading-level'?: UndEmptyStateElement['headingLevel'];
     };
     'und-file-input': Omit<SvelteHTMLAttributes<UndFileInputElement>, 'accept' | 'multiple' | 'maxSize' | 'max-size' | 'maxFiles' | 'max-files' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
@@ -917,18 +1019,35 @@ declare module 'svelte/elements' {
       /** Label position: `side` (default, a label column) or `top` (always stacked). */
       labels?: UndFormLayoutElement['labels'];
     };
-    'und-grid': Omit<SvelteHTMLAttributes<UndGridElement>, 'columns' | 'min' | 'gap' | 'alignItems' | 'align-items' | 'dense'> & {
+    'und-grid': Omit<SvelteHTMLAttributes<UndGridElement>, 'columns' | 'min' | 'gap' | 'rowGap' | 'row-gap' | 'columnGap' | 'column-gap' | 'alignItems' | 'align-items' | 'justifyItems' | 'justify-items' | 'dense' | 'maxColumns' | 'max-columns' | 'repeat' | 'rowHeight' | 'row-height'> & {
       /** A fixed number of equal columns (1 to 12). Unset: columns adapt to `min`. */
       columns?: UndGridElement['columns'];
-      /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`. */
+      /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`, or a number of pixels such as `240` (the Astryx `minWidth`). */
       min?: UndGridElement['min'];
-      /** Gap between cells, a space token step (`0` to `32`). */
+      /** Gap between cells, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4`. */
       gap?: UndGridElement['gap'];
+      /** Gap between rows, a space step. Wins over `gap` for rows. */
+      rowGap?: UndGridElement['rowGap'];
+      /** Gap between columns, a space step. Wins over `gap` for columns. */
+      columnGap?: UndGridElement['columnGap'];
       /** Cross-axis alignment of the items. */
       alignItems?: UndGridElement['alignItems'];
+      /** Inline-axis alignment of the items in their cells (the Astryx `justify`). */
+      justifyItems?: UndGridElement['justifyItems'];
       /** Back-fills holes left by wide items (visual order may differ from DOM order). */
       dense?: UndGridElement['dense'];
+      /** Caps the number of responsive columns (1 to 12). The columns that are present still fill the row, so a single column on a phone is full width. Ignored when `columns` is set. */
+      maxColumns?: UndGridElement['maxColumns'];
+      /** Responsive tracks: `fit` (default) stretches the items to fill the row, `fill` keeps empty tracks so every column has the same width. */
+      repeat?: UndGridElement['repeat'];
+      /** Height of every implicit row in pixels (`grid-auto-rows`), for masonry-like layouts with `und-grid-item row-span`. */
+      rowHeight?: UndGridElement['rowHeight'];
+      'row-gap'?: UndGridElement['rowGap'];
+      'column-gap'?: UndGridElement['columnGap'];
       'align-items'?: UndGridElement['alignItems'];
+      'justify-items'?: UndGridElement['justifyItems'];
+      'max-columns'?: UndGridElement['maxColumns'];
+      'row-height'?: UndGridElement['rowHeight'];
     };
     'und-grid-item': Omit<SvelteHTMLAttributes<UndGridItemElement>, 'span' | 'rowSpan' | 'row-span'> & {
       /** Columns to span (1 to 12), or `full` for the whole row. */
@@ -937,13 +1056,26 @@ declare module 'svelte/elements' {
       rowSpan?: UndGridItemElement['rowSpan'];
       'row-span'?: UndGridItemElement['rowSpan'];
     };
-    'und-heading': Omit<SvelteHTMLAttributes<UndHeadingElement>, 'level' | 'size' | 'tone'> & {
+    'und-heading': Omit<SvelteHTMLAttributes<UndHeadingElement>, 'level' | 'size' | 'type' | 'tone' | 'weight' | 'align' | 'textWrap' | 'text-wrap' | 'lines' | 'strikethrough'> & {
       /** Outline level, 1 to 6. It becomes the element (`h1` to `h6`); anything else falls back to 2. */
       level?: UndHeadingElement['level'];
-      /** Visual size. Defaults by level (1 `xl`, 2 `lg`, 3 `md`, 4 to 6 `sm`). */
+      /** Visual size. Defaults by level (1 `xl`, 2 `lg`, 3 `md`, 4 `sm`, 5 `xs`, 6 `2xs`). */
       size?: UndHeadingElement['size'];
+      /** Display type (`display-1` largest to `display-3`); wins over `size`. */
+      type?: UndHeadingElement['type'];
       /** Color intent. */
       tone?: UndHeadingElement['tone'];
+      /** Font weight. Unset keeps the weight of the size (semibold, or regular for display types). */
+      weight?: UndHeadingElement['weight'];
+      /** Text alignment (logical: `start`, `center`, `end`). */
+      align?: UndHeadingElement['align'];
+      /** Line wrapping (default `balance`). */
+      textWrap?: UndHeadingElement['textWrap'];
+      /** Clamps the heading to this many lines with an ellipsis (visual only). */
+      lines?: UndHeadingElement['lines'];
+      /** Draws a line through the text. */
+      strikethrough?: UndHeadingElement['strikethrough'];
+      'text-wrap'?: UndHeadingElement['textWrap'];
     };
     'und-hover-card': Omit<SvelteHTMLAttributes<UndHoverCardElement>, 'open' | 'htmlFor' | 'for' | 'placement' | 'offset' | 'openDelay' | 'open-delay' | 'closeDelay' | 'close-delay' | 'disabled' | 'label'> & {
       /** Whether the card is visible. Set it to show or hide the card from code. */
@@ -967,15 +1099,17 @@ declare module 'svelte/elements' {
       'close-delay'?: UndHoverCardElement['closeDelay'];
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
     };
-    'und-icon': Omit<SvelteHTMLAttributes<UndIconElement>, 'name' | 'definition' | 'label' | 'size' | 'flipRtl' | 'flip-rtl'> & {
+    'und-icon': Omit<SvelteHTMLAttributes<UndIconElement>, 'name' | 'definition' | 'label' | 'size' | 'tone' | 'flipRtl' | 'flip-rtl'> & {
       /** Name of a registered icon. */
       name?: UndIconElement['name'];
       /** An icon given directly (property only): path data, an array of `[tag, attributes]` nodes or `{ viewBox, nodes }`. Wins over `name`. */
       definition?: UndIconElement['definition'];
       /** Accessible name. Without it the icon is decorative and hidden from assistive technology. */
       label?: UndIconElement['label'];
-      /** Fixed size; without it the icon is `1em` (or `--und-icon-size`). */
+      /** Fixed size: `xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32 px (`xsm` is an alias of `xs`). Without it the icon is `1em` (or `--und-icon-size`). */
       size?: UndIconElement['size'];
+      /** Color from the theme: primary, secondary, tertiary, disabled, accent, info, success, warning, danger (or error), or a hue (blue, red, green, gray, cyan, teal, yellow, orange, pink, purple). Unset inherits the text color. */
+      tone?: UndIconElement['tone'];
       /** Mirrors the icon in right-to-left text (arrows, chevrons, "back"). */
       flipRtl?: UndIconElement['flipRtl'];
       'flip-rtl'?: boolean;
@@ -1026,6 +1160,16 @@ declare module 'svelte/elements' {
       'full-width'?: boolean;
       commandfor?: UndIconButtonElement['commandFor'];
       'onund-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
+    };
+    'und-indicator': Omit<SvelteHTMLAttributes<UndIndicatorElement>, 'type' | 'state' | 'size' | 'disabled'> & {
+      /** The picture: `checkbox` (a box with a check or a bar), `radio` (a circle with a dot) or `check` (a bare check mark, drawn only when checked). */
+      type?: UndIndicatorElement['type'];
+      /** The state to draw. `indeterminate` is a checkbox-only state; the other types treat it as checked. */
+      state?: UndIndicatorElement['state'];
+      /** Size: `sm` (20px) or `md` (24px). */
+      size?: UndIndicatorElement['size'];
+      /** Draws the disabled look. Purely visual: the owning control keeps the real disabled semantics. */
+      disabled?: UndIndicatorElement['disabled'];
     };
     'und-info-tip': Omit<SvelteHTMLAttributes<UndInfoTipElement>, 'label' | 'placement' | 'size' | 'open'> & {
       /** Accessible name of the button and the popover (localise it). */
@@ -1111,9 +1255,56 @@ declare module 'svelte/elements' {
       'onchange'?: (event: Event) => void;
       'onund-clear'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-kbd': Omit<SvelteHTMLAttributes<UndKbdElement>, never> & {
+    'und-item': Omit<SvelteHTMLAttributes<UndItemElement>, 'align' | 'density' | 'layout' | 'labelLines' | 'label-lines' | 'descriptionLines' | 'description-lines' | 'interactive' | 'href' | 'target' | 'rel' | 'highlighted' | 'selected' | 'disabled'> & {
+      /** Vertical alignment of the start and end slots: `center` on the whole text block, `start` on its top, `first-line` on the label's first line. */
+      align?: UndItemElement['align'];
+      /** Block padding: `compact` (4px), `balanced` (8px) or `spacious` (12px, and 12px inline). */
+      density?: UndItemElement['density'];
+      /** `stacked` puts the description under the label; `inline` keeps both on one line, with the description ellipsizing first. */
+      layout?: UndItemElement['layout'];
+      /** Lines before the label truncates with an ellipsis. */
+      labelLines?: UndItemElement['labelLines'];
+      /** Lines before the description truncates with an ellipsis. */
+      descriptionLines?: UndItemElement['descriptionLines'];
+      /** Makes the whole row one button. Listen for `click` on the element. Ignored with `href`. */
+      interactive?: UndItemElement['interactive'];
+      /** Makes the whole row one link. Only http(s), mailto, tel and relative URLs are linked. */
+      href?: UndItemElement['href'];
+      /** Link target. Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
+      target?: UndItemElement['target'];
+      /** Link relationship. */
+      rel?: UndItemElement['rel'];
+      /** Draws the hover or keyboard-focus look (for a parent that drives highlight, such as a listbox). */
+      highlighted?: UndItemElement['highlighted'];
+      /** Draws the selected look and exposes the state to assistive technology. */
+      selected?: UndItemElement['selected'];
+      /** Disabled. An interactive row stays focusable but cannot activate. */
+      disabled?: UndItemElement['disabled'];
+      'label-lines'?: UndItemElement['labelLines'];
+      'description-lines'?: UndItemElement['descriptionLines'];
     };
-    'und-lightbox': Omit<SvelteHTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'zoomLabel' | 'zoom-label' | 'errorLabel' | 'error-label' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'no-close-button' | 'open' | 'modal' | 'variant' | 'closedBy' | 'closedby' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'returnValue'> & {
+    'und-kbd': Omit<SvelteHTMLAttributes<UndKbdElement>, 'keys'> & {
+      /** A whole shortcut, keys joined by `+` (`mod+k`, `shift+plus`, `esc`). Special keys: mod (Command on Apple, Ctrl elsewhere), ctrl, alt, shift, meta, enter, backspace, escape, tab, up, down, left, right, plus. */
+      keys?: UndKbdElement['keys'];
+    };
+    'und-layout': Omit<SvelteHTMLAttributes<UndLayoutElement>, 'height' | 'contentWidth' | 'content-width' | 'padding' | 'dividers' | 'startLabel' | 'start-label' | 'endLabel' | 'end-label'> & {
+      /** `fill` fits the container and scrolls the content inside; `auto` grows with the content and lets the page scroll. */
+      height?: UndLayoutElement['height'];
+      /** Maximum width the header, content and footer children align to, as any CSS length (`60ch`, `960px`). */
+      contentWidth?: UndLayoutElement['contentWidth'];
+      /** Inset of the regions, a space token step (`0` is full bleed). */
+      padding?: UndLayoutElement['padding'];
+      /** Draws a divider between the header, the footer and the panels and the rest. */
+      dividers?: UndLayoutElement['dividers'];
+      /** Names the start panel and exposes it as a region. */
+      startLabel?: UndLayoutElement['startLabel'];
+      /** Names the end panel and exposes it as a region. */
+      endLabel?: UndLayoutElement['endLabel'];
+      'content-width'?: UndLayoutElement['contentWidth'];
+      'start-label'?: UndLayoutElement['startLabel'];
+      'end-label'?: UndLayoutElement['endLabel'];
+    };
+    'und-lightbox': Omit<SvelteHTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'zoomLabel' | 'zoom-label' | 'errorLabel' | 'error-label' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'no-close-button' | 'open' | 'modal' | 'variant' | 'closedBy' | 'closedby' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'returnValue'> & {
       /** The images, instead of `<img>` children. */
       images?: UndLightboxElement['images'];
       /** Index of the shown image. */
@@ -1132,7 +1323,7 @@ declare module 'svelte/elements' {
       errorLabel?: UndLightboxElement['errorLabel'];
       /** Builds the position text ("2 of 5"), shown and announced on every change. */
       counterLabel?: UndLightboxElement['counterLabel'];
-      /** Preferred width. */
+      /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
       size?: UndLightboxElement['size'];
       /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
       label?: UndLightboxElement['label'];
@@ -1146,6 +1337,8 @@ declare module 'svelte/elements' {
       variant?: UndLightboxElement['variant'];
       /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
       closedBy?: UndLightboxElement['closedBy'];
+      /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+      description?: UndLightboxElement['description'];
       /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
       initialFocus?: UndLightboxElement['initialFocus'];
       /** Accessible name of the close button. */
@@ -1182,16 +1375,36 @@ declare module 'svelte/elements' {
       newTabLabel?: UndLinkElement['newTabLabel'];
       'new-tab-label'?: UndLinkElement['newTabLabel'];
     };
-    'und-list': Omit<SvelteHTMLAttributes<UndListElement>, 'type' | 'start'> & {
+    'und-list': Omit<SvelteHTMLAttributes<UndListElement>, 'type' | 'start' | 'marker' | 'density' | 'edge' | 'dividers'> & {
       /** Marker kind: bullets, numbers or none. */
       type?: UndListElement['type'];
       /** Number of the first item when `type` is `ordered`. */
       start?: UndListElement['start'];
+      /** Marker shape: `disc`, `circle` or `square` bullets for an unordered list; `decimal`, `lower-alpha` or `lower-roman` counters for an ordered one. Unset: `disc` and `decimal`. */
+      marker?: UndListElement['marker'];
+      /** Row height: `compact`, `balanced` (default) or `spacious`. */
+      density?: UndListElement['density'];
+      /** Where the row text sits: `padded` (default) inside the row padding, `flush` on the list's edge, `outset` on the edge with row fills reaching past it. */
+      edge?: UndListElement['edge'];
+      /** Draws a rule between rows. */
+      dividers?: UndListElement['dividers'];
     };
-    'und-list-item': Omit<SvelteHTMLAttributes<UndListItemElement>, 'context'> & {
+    'und-list-item': Omit<SvelteHTMLAttributes<UndListItemElement>, 'href' | 'target' | 'rel' | 'interactive' | 'selected' | 'disabled' | 'context'> & {
+      /** Makes the row a link to this URL (checked against the safe URL schemes). */
+      href?: UndListItemElement['href'];
+      /** Where to open the link (`_blank` adds `rel="noopener noreferrer"`). */
+      target?: UndListItemElement['target'];
+      /** Link relationship. */
+      rel?: UndListItemElement['rel'];
+      /** Makes the row a button (when it has no `href`); listen for `click`. */
+      interactive?: UndListItemElement['interactive'];
+      /** Highlights the row as the current or chosen one. */
+      selected?: UndListItemElement['selected'];
+      /** Dims the row and turns its link or button off. */
+      disabled?: UndListItemElement['disabled'];
       context?: UndListItemElement['context'];
     };
-    'und-markdown': Omit<SvelteHTMLAttributes<UndMarkdownElement>, 'value' | 'linkTarget' | 'link-target' | 'headingOffset' | 'heading-offset' | 'maxLength' | 'max-length' | 'streaming' | 'codeLabel' | 'code-label' | 'tableLabel' | 'table-label'> & {
+    'und-markdown': Omit<SvelteHTMLAttributes<UndMarkdownElement>, 'value' | 'linkTarget' | 'link-target' | 'headingOffset' | 'heading-offset' | 'maxLength' | 'max-length' | 'streaming' | 'density' | 'codeLabel' | 'code-label' | 'tableLabel' | 'table-label'> & {
       /** The Markdown source. */
       value?: UndMarkdownElement['value'];
       /** `target` for links. `_blank` (default) also adds `noopener noreferrer`. */
@@ -1202,6 +1415,8 @@ declare module 'svelte/elements' {
       maxLength?: UndMarkdownElement['maxLength'];
       /** Shows a typing cursor and batches re-renders to one per frame. */
       streaming?: UndMarkdownElement['streaming'];
+      /** Space between blocks: `default`, or `compact` for chat bubbles and other tight places. */
+      density?: UndMarkdownElement['density'];
       /** Accessible name of scrollable code blocks. */
       codeLabel?: UndMarkdownElement['codeLabel'];
       /** Accessible name of scrollable tables. */
@@ -1247,11 +1462,22 @@ declare module 'svelte/elements' {
       /** The term (plain text). */
       label?: UndMetadataItemElement['label'];
     };
-    'und-metadata-list': Omit<SvelteHTMLAttributes<UndMetadataListElement>, 'layout' | 'divided'> & {
-      /** Label column placement: `stacked` puts the label above the value, `inline` puts it beside the value. */
+    'und-metadata-list': Omit<SvelteHTMLAttributes<UndMetadataListElement>, 'layout' | 'divided' | 'columns' | 'maxItems' | 'max-items' | 'showMoreLabel' | 'show-more-label' | 'showLessLabel' | 'show-less-label'> & {
+      /** Label placement: `stacked` puts the label above the value, `inline` puts it beside the value and `horizontal` flows stacked pairs in a wrapping row. */
       layout?: UndMetadataListElement['layout'];
       /** Draws a rule between rows. */
       divided?: UndMetadataListElement['divided'];
+      /** `multi` fills the width with columns at least `--und-metadata-list-column-min` wide. */
+      columns?: UndMetadataListElement['columns'];
+      /** Shows only this many rows, plus a button to reveal the rest. 0 shows all. */
+      maxItems?: UndMetadataListElement['maxItems'];
+      /** Text of the button that reveals the hidden rows (localise it). */
+      showMoreLabel?: UndMetadataListElement['showMoreLabel'];
+      /** Text of the button that hides the extra rows again (localise it). */
+      showLessLabel?: UndMetadataListElement['showLessLabel'];
+      'max-items'?: UndMetadataListElement['maxItems'];
+      'show-more-label'?: UndMetadataListElement['showMoreLabel'];
+      'show-less-label'?: UndMetadataListElement['showLessLabel'];
     };
     'und-mobile-nav': Omit<SvelteHTMLAttributes<UndMobileNavElement>, 'open' | 'label' | 'toggleLabel' | 'toggle-label' | 'closeLabel' | 'close-label' | 'placement'> & {
       /** Whether the panel is open. */
@@ -1318,6 +1544,43 @@ declare module 'svelte/elements' {
       'oninput'?: (event: Event) => void;
       'onchange'?: (event: Event) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-nav-icon': Omit<SvelteHTMLAttributes<UndNavIconElement>, 'label'> & {
+      /** Accessible name. Without it the icon is decorative and hidden from assistive technology. */
+      label?: UndNavIconElement['label'];
+    };
+    'und-nav-item': Omit<SvelteHTMLAttributes<UndNavItemElement>, 'size' | 'current' | 'disabled' | 'href' | 'target' | 'rel' | 'label'> & {
+      /** Size: `sm`, `md` or `lg` (minimum height 32, 40 or 48px). */
+      size?: UndNavItemElement['size'];
+      /** Marks the current page (`aria-current="page"`). */
+      current?: UndNavItemElement['current'];
+      /** Disables the item. A disabled link has no destination. */
+      disabled?: UndNavItemElement['disabled'];
+      /** Renders a native link. Only http(s), mailto, tel and relative URLs are linked. */
+      href?: UndNavItemElement['href'];
+      /** Link target. Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
+      target?: UndNavItemElement['target'];
+      /** Link relationship. */
+      rel?: UndNavItemElement['rel'];
+      /** Accessible name for an icon-only item. */
+      label?: UndNavItemElement['label'];
+    };
+    'und-nav-menu': Omit<SvelteHTMLAttributes<UndNavMenuElement>, 'size' | 'label'> & {
+      /** Size: `sm` (160px), `md` (200px) or `lg` (240px) minimum width. The items take their padding from it. */
+      size?: UndNavMenuElement['size'];
+      /** Accessible name of the menu, when its heading does not name it through `aria-labelledby`. */
+      label?: UndNavMenuElement['label'];
+      'onund-close'?: (event: CustomEvent<{ reason: 'select' | 'escape' }>) => void;
+    };
+    'und-nav-menu-item': Omit<SvelteHTMLAttributes<UndNavMenuItemElement>, 'href' | 'target' | 'rel' | 'disabled'> & {
+      /** Follows this address when chosen. Only http(s), mailto, tel and relative URLs are followed. */
+      href?: UndNavMenuItemElement['href'];
+      /** Link target. Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
+      target?: UndNavMenuItemElement['target'];
+      /** Link relationship. */
+      rel?: UndNavMenuItemElement['rel'];
+      /** Disables the item. It takes focus but cannot be chosen. */
+      disabled?: UndNavMenuItemElement['disabled'];
     };
     'und-number-input': Omit<SvelteHTMLAttributes<UndNumberInputElement>, 'value' | 'defaultValue' | 'default-value' | 'min' | 'max' | 'step' | 'largeStep' | 'large-step' | 'locale' | 'currency' | 'minimumFractionDigits' | 'minimum-fraction-digits' | 'maximumFractionDigits' | 'maximum-fraction-digits' | 'noGrouping' | 'no-grouping' | 'noSteppers' | 'no-steppers' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'units' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** The numeric value, or `null` when empty. The `value` attribute also sets the default that a form reset restores. */
@@ -1391,7 +1654,7 @@ declare module 'svelte/elements' {
       'onchange'?: (event: Event) => void;
       'onund-value-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-outline': Omit<SvelteHTMLAttributes<UndOutlineElement>, 'label' | 'heading' | 'target' | 'minLevel' | 'min-level' | 'maxLevel' | 'max-level' | 'current' | 'items' | 'targetElement'> & {
+    'und-outline': Omit<SvelteHTMLAttributes<UndOutlineElement>, 'label' | 'heading' | 'target' | 'minLevel' | 'min-level' | 'maxLevel' | 'max-level' | 'current' | 'items' | 'targetElement' | 'density'> & {
       /** Accessible name of the navigation landmark (localise it). */
       label?: UndOutlineElement['label'];
       /** Visible title above the list. Empty hides it (the landmark keeps `label`). */
@@ -1408,6 +1671,8 @@ declare module 'svelte/elements' {
       items?: UndOutlineElement['items'];
       /** The container to scan, as an element. Property only; wins over `target`. */
       targetElement?: UndOutlineElement['targetElement'];
+      /** Row spacing: `default` or `compact` (half the block padding), as in Astryx. */
+      density?: UndOutlineElement['density'];
       'min-level'?: UndOutlineElement['minLevel'];
       'max-level'?: UndOutlineElement['maxLevel'];
       'onund-current-change'?: (event: CustomEvent<unknown>) => void;
@@ -1445,7 +1710,7 @@ declare module 'svelte/elements' {
       'page-label'?: UndPaginationElement['pageLabel'];
       'onund-page-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-popover': Omit<SvelteHTMLAttributes<UndPopoverElement>, 'open' | 'placement' | 'offset' | 'htmlFor' | 'for' | 'mode' | 'label'> & {
+    'und-popover': Omit<SvelteHTMLAttributes<UndPopoverElement>, 'open' | 'placement' | 'offset' | 'htmlFor' | 'for' | 'mode' | 'label' | 'padding' | 'width'> & {
       /** Whether the popover is open. Mirrors the native popover state. */
       open?: UndPopoverElement['open'];
       /** Preferred side and alignment relative to the trigger. It flips when there is not enough room. `-start`/`-end` follow the text direction. */
@@ -1458,19 +1723,63 @@ declare module 'svelte/elements' {
       mode?: UndPopoverElement['mode'];
       /** Accessible name of the popover (it is exposed as a non-modal dialog). */
       label?: UndPopoverElement['label'];
+      /** Inner padding as a spacing-scale step: `0`, `1`, `2`, `3` (default, 0.75rem), `4`, `5`, `6` or `8`. Use `0` for edge-to-edge content. */
+      padding?: UndPopoverElement['padding'];
+      /** Fixed inline size: a CSS length (`18rem`) or a number of pixels. It is still capped to the viewport. Without it the popover fits its content. */
+      width?: UndPopoverElement['width'];
       for?: UndPopoverElement['htmlFor'];
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       'onund-after-open'?: (event: CustomEvent<undefined>) => void;
       'onund-after-close'?: (event: CustomEvent<undefined>) => void;
     };
-    'und-progress': Omit<SvelteHTMLAttributes<UndProgressElement>, 'value' | 'max' | 'variant' | 'tone' | 'size' | 'label' | 'valueText' | 'value-text'> & {
+    'und-power-search': Omit<SvelteHTMLAttributes<UndPowerSearchElement>, 'fields' | 'filters' | 'label' | 'placeholder' | 'name' | 'size' | 'disabled' | 'readOnly' | 'readonly' | 'strict' | 'noClear' | 'no-clear' | 'contentField' | 'content-field' | 'maxResults' | 'max-results' | 'open' | 'inputValue' | 'value'> & {
+      /** The fields the user can filter by. */
+      fields?: UndPowerSearchElement['fields'];
+      /** The applied filters. Set it to replace them. */
+      filters?: UndPowerSearchElement['filters'];
+      /** Accessible name of the search input. Default "Search". */
+      label?: UndPowerSearchElement['label'];
+      /** Placeholder shown while there are no filters. */
+      placeholder?: UndPowerSearchElement['placeholder'];
+      /** Form field name; the form receives the query text. */
+      name?: UndPowerSearchElement['name'];
+      /** Size of the control. */
+      size?: UndPowerSearchElement['size'];
+      /** Disables the control. */
+      disabled?: UndPowerSearchElement['disabled'];
+      /** Shows the filters without letting the user change them. */
+      readOnly?: UndPowerSearchElement['readOnly'];
+      /** Only structured filters: free text is not accepted. */
+      strict?: UndPowerSearchElement['strict'];
+      /** Hides the clear-all button. */
+      noClear?: UndPowerSearchElement['noClear'];
+      /** Field key that free text is stored under (default `''`, a plain text search). */
+      contentField?: UndPowerSearchElement['contentField'];
+      /** Maximum suggestions for typed text (the empty input lists every field). */
+      maxResults?: UndPowerSearchElement['maxResults'];
+      /** Whether the suggestions are open. */
+      open?: UndPowerSearchElement['open'];
+      /** The text currently in the input. */
+      inputValue?: UndPowerSearchElement['inputValue'];
+      /** The filters as query text (for example `status:open "road repair"`). Setting it parses the text with the current `fields`; invalid terms are dropped. */
+      value?: UndPowerSearchElement['value'];
+      readonly?: boolean;
+      'no-clear'?: boolean;
+      'content-field'?: UndPowerSearchElement['contentField'];
+      'max-results'?: UndPowerSearchElement['maxResults'];
+      'oninput'?: (event: Event) => void;
+      'onchange'?: (event: Event) => void;
+      'onund-change'?: (event: CustomEvent<unknown>) => void;
+      'onund-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
+    };
+    'und-progress': Omit<SvelteHTMLAttributes<UndProgressElement>, 'value' | 'max' | 'variant' | 'tone' | 'size' | 'label' | 'valueText' | 'value-text' | 'showLabel' | 'show-label' | 'showValue' | 'show-value' | 'disabled'> & {
       /** Current value, from 0 to `max`. Leave it unset for an indeterminate indicator. */
       value?: UndProgressElement['value'];
       /** Value at completion. */
       max?: UndProgressElement['max'];
       /** A horizontal bar or a ring. */
       variant?: UndProgressElement['variant'];
-      /** Color intent of the indicator. */
+      /** Color intent of the indicator (`neutral` is the secondary text colour). */
       tone?: UndProgressElement['tone'];
       /** Thickness (linear) or diameter (circular). */
       size?: UndProgressElement['size'];
@@ -1478,7 +1787,15 @@ declare module 'svelte/elements' {
       label?: UndProgressElement['label'];
       /** Overrides the spoken value, such as "3 of 10 files". */
       valueText?: UndProgressElement['valueText'];
+      /** Shows the label above the bar. */
+      showLabel?: UndProgressElement['showLabel'];
+      /** Shows the value text above the bar, at the inline end (not when indeterminate). */
+      showValue?: UndProgressElement['showValue'];
+      /** Dims the bar and its text, for a cancelled or paused task. */
+      disabled?: UndProgressElement['disabled'];
       'value-text'?: UndProgressElement['valueText'];
+      'show-label'?: boolean;
+      'show-value'?: boolean;
     };
     'und-radio': Omit<SvelteHTMLAttributes<UndRadioElement>, 'value' | 'label' | 'description' | 'checked' | 'disabled'> & {
       /** Value submitted, and the group's `value`, when this option is checked. */
@@ -1565,13 +1882,35 @@ declare module 'svelte/elements' {
       /** Accessible name. With it, an overflowing area is exposed as a region landmark. */
       label?: UndScrollAreaElement['label'];
     };
-    'und-section': Omit<SvelteHTMLAttributes<UndSectionElement>, 'label' | 'padding' | 'tone'> & {
+    'und-section': Omit<SvelteHTMLAttributes<UndSectionElement>, 'label' | 'padding' | 'paddingInline' | 'padding-inline' | 'paddingBlock' | 'padding-block' | 'paddingInlineStart' | 'padding-inline-start' | 'paddingInlineEnd' | 'padding-inline-end' | 'paddingBlockStart' | 'padding-block-start' | 'paddingBlockEnd' | 'padding-block-end' | 'variant' | 'tone' | 'dividers'> & {
       /** Accessible name of the region. Takes precedence over the heading text. */
       label?: UndSectionElement['label'];
-      /** Inner padding, a space token step (`0` to `32`). */
+      /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px). */
       padding?: UndSectionElement['padding'];
-      /** Background: `default` (none) or `subtle`. */
+      /** Inline (start and end) padding, a space step. Wins over `padding`. */
+      paddingInline?: UndSectionElement['paddingInline'];
+      /** Block (top and bottom) padding, a space step. Wins over `padding`. */
+      paddingBlock?: UndSectionElement['paddingBlock'];
+      /** Inline-start padding, a space step. Wins over `padding-inline`. */
+      paddingInlineStart?: UndSectionElement['paddingInlineStart'];
+      /** Inline-end padding, a space step. Wins over `padding-inline`. */
+      paddingInlineEnd?: UndSectionElement['paddingInlineEnd'];
+      /** Block-start padding, a space step. Wins over `padding-block`. */
+      paddingBlockStart?: UndSectionElement['paddingBlockStart'];
+      /** Block-end padding, a space step. Wins over `padding-block`. */
+      paddingBlockEnd?: UndSectionElement['paddingBlockEnd'];
+      /** Background: `section` (default, the surface colour), `transparent` or `muted`. */
+      variant?: UndSectionElement['variant'];
+      /** Legacy background, wins over `variant`: `default` (none) or `subtle`. */
       tone?: UndSectionElement['tone'];
+      /** Sides with a divider border, space separated: `top`, `bottom`, `start`, `end`. */
+      dividers?: UndSectionElement['dividers'];
+      'padding-inline'?: UndSectionElement['paddingInline'];
+      'padding-block'?: UndSectionElement['paddingBlock'];
+      'padding-inline-start'?: UndSectionElement['paddingInlineStart'];
+      'padding-inline-end'?: UndSectionElement['paddingInlineEnd'];
+      'padding-block-start'?: UndSectionElement['paddingBlockStart'];
+      'padding-block-end'?: UndSectionElement['paddingBlockEnd'];
     };
     'und-segmented-control': Omit<SvelteHTMLAttributes<UndSegmentedControlElement>, 'orientation' | 'label' | 'description' | 'error' | 'value' | 'defaultValue' | 'default-value' | 'name' | 'required' | 'disabled'> & {
       /** Layout of the segments. Unlike a plain radio group, a segmented control is horizontal by default. The arrow keys work in both directions either way. */
@@ -1635,9 +1974,11 @@ declare module 'svelte/elements' {
       'onchange'?: (event: Event) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-selectable-card': Omit<SvelteHTMLAttributes<UndSelectableCardElement>, 'type' | 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
+    'und-selectable-card': Omit<SvelteHTMLAttributes<UndSelectableCardElement>, 'type' | 'hideIndicator' | 'hide-indicator' | 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** `checkbox` toggles on its own; `radio` selects one card of those that share a `name`. */
       type?: UndSelectableCardElement['type'];
+      /** Hides the check circle or box: the selected ring alone shows the state. The native input stays for keyboard, forms and assistive technology. */
+      hideIndicator?: UndSelectableCardElement['hideIndicator'];
       /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
       checked?: UndSelectableCardElement['checked'];
       /** Checked state restored on form reset (defaults to the initial `checked`). */
@@ -1668,6 +2009,7 @@ declare module 'svelte/elements' {
       labelHidden?: UndSelectableCardElement['labelHidden'];
       /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
       labelTooltip?: UndSelectableCardElement['labelTooltip'];
+      'hide-indicator'?: boolean;
       'default-checked'?: UndSelectableCardElement['defaultChecked'];
       'status-message'?: UndSelectableCardElement['statusMessage'];
       'status-variant'?: UndSelectableCardElement['statusVariant'];
@@ -1718,11 +2060,17 @@ declare module 'svelte/elements' {
       rail?: UndSideNavSectionElement['rail'];
       'onund-toggle'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-skeleton': Omit<SvelteHTMLAttributes<UndSkeletonElement>, 'shape' | 'lines'> & {
+    'und-skeleton': Omit<SvelteHTMLAttributes<UndSkeletonElement>, 'shape' | 'lines' | 'radius' | 'effect' | 'index'> & {
       /** Placeholder shape. */
       shape?: UndSkeletonElement['shape'];
       /** Number of text lines (`text` shape). The last of several lines is shorter. */
       lines?: UndSkeletonElement['lines'];
+      /** Corner radius: `none`/`0` square, `1` 4px, `2` 8px, `3`/`4` 12px (the default), `rounded` a pill. A circle stays round. */
+      radius?: UndSkeletonElement['radius'];
+      /** Animation: `pulse` (a stepped fade), `shimmer` (a moving highlight) or `none`. */
+      effect?: UndSkeletonElement['effect'];
+      /** Position in a group of skeletons; each step delays the fade by 100ms so the group fades in a wave. */
+      index?: UndSkeletonElement['index'];
     };
     'und-slider': Omit<SvelteHTMLAttributes<UndSliderElement>, 'value' | 'valueEnd' | 'value-end' | 'min' | 'max' | 'step' | 'largeStep' | 'large-step' | 'range' | 'startLabel' | 'start-label' | 'endLabel' | 'end-label' | 'formatOptions' | 'valueText' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** The value (single mode) or the start of the range (range mode). */
@@ -1782,35 +2130,76 @@ declare module 'svelte/elements' {
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
-    'und-spinner': Omit<SvelteHTMLAttributes<UndSpinnerElement>, 'size' | 'label' | 'decorative'> & {
+    'und-snap-paging': Omit<SvelteHTMLAttributes<UndSnapPagingElement>, 'pages' | 'label'> & {
+      /** What one flick moves: `view` lands on the item start nearest one viewport on; `item` moves one item. */
+      pages?: UndSnapPagingElement['pages'];
+      /** Accessible name of the scrolling row. */
+      label?: UndSnapPagingElement['label'];
+      'onund-page-change'?: (event: CustomEvent<{ page: number; pages: number }>) => void;
+    };
+    'und-spinner': Omit<SvelteHTMLAttributes<UndSpinnerElement>, 'size' | 'shade' | 'label' | 'decorative'> & {
       /** Size of the spinner. */
       size?: UndSpinnerElement['size'];
+      /** Colour: `default` (accent), `subtle` (secondary text colour), `on-media` (white, for dark or photo backgrounds) or `inherit` (the current text colour, such as inside a button). */
+      shade?: UndSpinnerElement['shade'];
       /** Accessible name. Localize it. */
       label?: UndSpinnerElement['label'];
       /** Hides the spinner from assistive technology, for places that already expose the busy state (a loading button, an `aria-busy` region). */
       decorative?: UndSpinnerElement['decorative'];
     };
-    'und-stack': Omit<SvelteHTMLAttributes<UndStackElement>, 'direction' | 'gap' | 'alignItems' | 'align-items' | 'justifyContent' | 'justify-content' | 'wrap' | 'inline'> & {
-      /** Main axis: `column` (vertical) or `row` (horizontal). */
+    'und-stack': Omit<SvelteHTMLAttributes<UndStackElement>, 'direction' | 'gap' | 'alignItems' | 'align-items' | 'justifyContent' | 'justify-content' | 'hAlign' | 'h-align' | 'vAlign' | 'v-align' | 'wrap' | 'inline' | 'scrollable' | 'padding' | 'paddingInline' | 'padding-inline' | 'paddingBlock' | 'padding-block' | 'paddingInlineStart' | 'padding-inline-start' | 'paddingInlineEnd' | 'padding-inline-end' | 'paddingBlockStart' | 'padding-block-start' | 'paddingBlockEnd' | 'padding-block-end'> & {
+      /** Main axis: `column` (default) or `vertical`, `row` or `horizontal`. */
       direction?: UndStackElement['direction'];
-      /** Gap between items, a space token step (`0` to `32`, for example `4`). */
+      /** Gap between items, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4`. */
       gap?: UndStackElement['gap'];
       /** Cross-axis alignment. */
       alignItems?: UndStackElement['alignItems'];
       /** Main-axis distribution. */
       justifyContent?: UndStackElement['justifyContent'];
-      /** Lets items wrap onto further lines. */
+      /** Horizontal alignment whatever the direction: the main axis of a row (`start`, `center`, `end`, `between`, `around`, `evenly`), the cross axis of a column (`start`, `center`, `end`, `stretch`). Wins over `align-items` and `justify-content`. */
+      hAlign?: UndStackElement['hAlign'];
+      /** Vertical alignment whatever the direction: the cross axis of a row (`start`, `center`, `end`, `stretch`), the main axis of a column (`start`, `center`, `end`, `between`, `around`, `evenly`). */
+      vAlign?: UndStackElement['vAlign'];
+      /** Lets items wrap onto further lines. A bare attribute wraps; the values `wrap`, `wrap-reverse` and `nowrap` are accepted too. */
       wrap?: UndStackElement['wrap'];
       /** Shrinks to its content instead of filling the line. */
       inline?: UndStackElement['inline'];
+      /** Scrolls its own overflow (`overflow: auto`). Give it a size, and an `aria-label` plus `tabindex="0"` when the content has nothing focusable. */
+      scrollable?: UndStackElement['scrollable'];
+      /** Padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). */
+      padding?: UndStackElement['padding'];
+      /** Inline (start and end) padding, a space step. Wins over `padding`. */
+      paddingInline?: UndStackElement['paddingInline'];
+      /** Block (top and bottom) padding, a space step. Wins over `padding`. */
+      paddingBlock?: UndStackElement['paddingBlock'];
+      /** Inline-start padding, a space step. Wins over `padding-inline`. */
+      paddingInlineStart?: UndStackElement['paddingInlineStart'];
+      /** Inline-end padding, a space step. Wins over `padding-inline`. */
+      paddingInlineEnd?: UndStackElement['paddingInlineEnd'];
+      /** Block-start padding, a space step. Wins over `padding-block`. */
+      paddingBlockStart?: UndStackElement['paddingBlockStart'];
+      /** Block-end padding, a space step. Wins over `padding-block`. */
+      paddingBlockEnd?: UndStackElement['paddingBlockEnd'];
       'align-items'?: UndStackElement['alignItems'];
       'justify-content'?: UndStackElement['justifyContent'];
+      'h-align'?: UndStackElement['hAlign'];
+      'v-align'?: UndStackElement['vAlign'];
+      'padding-inline'?: UndStackElement['paddingInline'];
+      'padding-block'?: UndStackElement['paddingBlock'];
+      'padding-inline-start'?: UndStackElement['paddingInlineStart'];
+      'padding-inline-end'?: UndStackElement['paddingInlineEnd'];
+      'padding-block-start'?: UndStackElement['paddingBlockStart'];
+      'padding-block-end'?: UndStackElement['paddingBlockEnd'];
     };
-    'und-status-dot': Omit<SvelteHTMLAttributes<UndStatusDotElement>, 'tone' | 'label'> & {
+    'und-status-dot': Omit<SvelteHTMLAttributes<UndStatusDotElement>, 'tone' | 'label' | 'shape' | 'pulse'> & {
       /** Color intent and shape. */
       tone?: UndStatusDotElement['tone'];
       /** Accessible name of a dot that has no visible text ("Online"). Ignored when the element has text. */
       label?: UndStatusDotElement['label'];
+      /** `auto` draws a different shape per tone; `dot` a round dot for every tone (only next to visible text). */
+      shape?: UndStatusDotElement['shape'];
+      /** Pulses the dot to show ongoing activity (still under reduced motion). */
+      pulse?: UndStatusDotElement['pulse'];
     };
     'und-step': Omit<SvelteHTMLAttributes<UndStepElement>, 'label' | 'description' | 'status' | 'state' | 'orientation' | 'index' | 'total' | 'clickable'> & {
       /** Visible label (or pass the label as children). */
@@ -1840,6 +2229,24 @@ declare module 'svelte/elements' {
       nonLinear?: UndStepperElement['nonLinear'];
       'non-linear'?: boolean;
       'onund-step-select'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-swipe': Omit<SvelteHTMLAttributes<UndSwipeElement>, 'behavior' | 'open' | 'disabled'> & {
+      /** What a swipe does: `reveal` rests the row open with every action a real button; `commit` runs the outermost action when the swipe goes far enough. */
+      behavior?: UndSwipeElement['behavior'];
+      /** The side currently open (`leading` or `trailing`), if any. Set it to open a side from code, or remove it to close. */
+      open?: UndSwipeElement['open'];
+      /** Turns the gesture off. The actions stay in the DOM. */
+      disabled?: UndSwipeElement['disabled'];
+      'onund-swipe-change'?: (event: CustomEvent<unknown>) => void;
+      'onund-swipe-action'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-swipe-action': Omit<SvelteHTMLAttributes<UndSwipeActionElement>, 'variant' | 'disabled' | 'label'> & {
+      /** Color: `accent`, `neutral`, `danger`, `success` or `warning`. */
+      variant?: UndSwipeActionElement['variant'];
+      /** Disables the action. */
+      disabled?: UndSwipeActionElement['disabled'];
+      /** Accessible name when the visible label is an icon only. */
+      label?: UndSwipeActionElement['label'];
     };
     'und-switch': Omit<SvelteHTMLAttributes<UndSwitchElement>, 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
@@ -1898,13 +2305,17 @@ declare module 'svelte/elements' {
       /** Matches the `value` of the tab that controls this panel. Defaults to the panel's position. */
       value?: UndTabPanelElement['value'];
     };
-    'und-table': Omit<SvelteHTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'stickyHeader' | 'sticky-header' | 'stickyFirstColumn' | 'sticky-first-column' | 'resizable' | 'selectionMessage' | 'selection-message' | 'resizeLabel' | 'resize-label' | 'sortMessage' | 'sort-message' | 'ascendingLabel' | 'ascending-label' | 'descendingLabel' | 'descending-label'> & {
+    'und-table': Omit<SvelteHTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'column-dividers' | 'stickyHeader' | 'sticky-header' | 'stickyFirstColumn' | 'sticky-first-column' | 'resizable' | 'selectionMessage' | 'selection-message' | 'resizeLabel' | 'resize-label' | 'sortMessage' | 'sort-message' | 'ascendingLabel' | 'ascending-label' | 'descendingLabel' | 'descending-label'> & {
       /** Accessible name of the scroll region. Defaults to the caption text. */
       label?: UndTableElement['label'];
-      /** Cell spacing. */
+      /** Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the default) and `spacious` (12/16 px). */
       density?: UndTableElement['density'];
       /** Shades every other body row. */
       striped?: UndTableElement['striped'];
+      /** Tints the body row under the pointer. */
+      hoverable?: UndTableElement['hoverable'];
+      /** Draws a divider between columns. */
+      columnDividers?: UndTableElement['columnDividers'];
       /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
       stickyHeader?: UndTableElement['stickyHeader'];
       /** Keeps the first column visible while the region scrolls horizontally. */
@@ -1921,6 +2332,7 @@ declare module 'svelte/elements' {
       ascendingLabel?: UndTableElement['ascendingLabel'];
       /** Word used for `{direction}` when sorting descending. */
       descendingLabel?: UndTableElement['descendingLabel'];
+      'column-dividers'?: boolean;
       'sticky-header'?: boolean;
       'sticky-first-column'?: boolean;
       'selection-message'?: UndTableElement['selectionMessage'];
@@ -1944,17 +2356,28 @@ declare module 'svelte/elements' {
       label?: UndTabsElement['label'];
       'onund-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-text': Omit<SvelteHTMLAttributes<UndTextElement>, 'size' | 'weight' | 'tone' | 'lines' | 'block'> & {
+    'und-text': Omit<SvelteHTMLAttributes<UndTextElement>, 'size' | 'type' | 'weight' | 'tone' | 'align' | 'textWrap' | 'text-wrap' | 'strikethrough' | 'tabular' | 'lines' | 'block'> & {
       /** Type scale step. `inherit` keeps the surrounding font size and line height. */
       size?: UndTextElement['size'];
+      /** Type role from the Astryx scale; wins over `size`. `body` 14/20, `large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code` 14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular. */
+      type?: UndTextElement['type'];
       /** Font weight. Unset keeps the weight of the size. */
       weight?: UndTextElement['weight'];
       /** Color intent. */
       tone?: UndTextElement['tone'];
+      /** Text alignment (logical: `start`, `center`, `end`). */
+      align?: UndTextElement['align'];
+      /** Line wrapping. */
+      textWrap?: UndTextElement['textWrap'];
+      /** Draws a line through the text. */
+      strikethrough?: UndTextElement['strikethrough'];
+      /** Uses tabular (equal width) numbers, for figures that line up. */
+      tabular?: UndTextElement['tabular'];
       /** Clamps the text to this many lines and ends it with an ellipsis (visual only; the full text stays available to assistive technology). Unset or 0 shows all of it. A clamped text is block level. */
       lines?: UndTextElement['lines'];
       /** Lays the text out as a block instead of inline. */
       block?: UndTextElement['block'];
+      'text-wrap'?: UndTextElement['textWrap'];
     };
     'und-text-field': Omit<SvelteHTMLAttributes<UndTextFieldElement>, 'clearable' | 'loading' | 'type' | 'value' | 'defaultValue' | 'default-value' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'inputMode' | 'inputmode' | 'enterKeyHint' | 'enterkeyhint' | 'minLength' | 'minlength' | 'maxLength' | 'maxlength' | 'pattern' | 'min' | 'max' | 'step' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** Shows a clear button while the input has a value. */
@@ -2091,7 +2514,7 @@ declare module 'svelte/elements' {
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
-    'und-thumbnail': Omit<SvelteHTMLAttributes<UndThumbnailElement>, 'src' | 'alt' | 'ratio' | 'fit' | 'loading'> & {
+    'und-thumbnail': Omit<SvelteHTMLAttributes<UndThumbnailElement>, 'src' | 'alt' | 'ratio' | 'fit' | 'loading' | 'busy' | 'disabled' | 'removable' | 'showRemoveOn' | 'show-remove-on' | 'removeLabel' | 'remove-label'> & {
       /** Image URL. Only http(s), blob, `data:image/...` and relative URLs load. */
       src?: UndThumbnailElement['src'];
       /** Text alternative. Required; `""` marks the image decorative. */
@@ -2102,8 +2525,21 @@ declare module 'svelte/elements' {
       fit?: UndThumbnailElement['fit'];
       /** Image loading strategy. */
       loading?: UndThumbnailElement['loading'];
+      /** Shows that the image is uploading or loading: a spinner over the image, or a shimmer while there is no image. Sets `aria-busy` on the host. */
+      busy?: UndThumbnailElement['busy'];
+      /** Dims the thumbnail and makes the remove button inert. */
+      disabled?: UndThumbnailElement['disabled'];
+      /** Adds an overlaid remove button that fires `und-remove`. */
+      removable?: UndThumbnailElement['removable'];
+      /** When the remove button shows: `hover` (on hover and keyboard focus, and always on touch screens) or `always`. */
+      showRemoveOn?: UndThumbnailElement['showRemoveOn'];
+      /** Accessible name of the remove button (localise it, and name the file, for example "Remove beach.jpg"). */
+      removeLabel?: UndThumbnailElement['removeLabel'];
+      'show-remove-on'?: UndThumbnailElement['showRemoveOn'];
+      'remove-label'?: UndThumbnailElement['removeLabel'];
       'onund-load'?: (event: CustomEvent<undefined>) => void;
       'onund-error'?: (event: CustomEvent<undefined>) => void;
+      'onund-remove'?: (event: CustomEvent<undefined>) => void;
     };
     'und-time-input': Omit<SvelteHTMLAttributes<UndTimeInputElement>, 'value' | 'defaultValue' | 'default-value' | 'min' | 'max' | 'step' | 'locale' | 'hourCycle' | 'hour-cycle' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** The time, `HH:MM` (24-hour), or empty. */
@@ -2181,7 +2617,7 @@ declare module 'svelte/elements' {
       'onund-tick'?: (event: CustomEvent<unknown>) => void;
       'onund-complete'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-timestamp': Omit<SvelteHTMLAttributes<UndTimestampElement>, 'datetime' | 'mode' | 'format' | 'dateStyle' | 'date-style' | 'timeStyle' | 'time-style' | 'relativeStyle' | 'relative-style' | 'numeric' | 'timeZone' | 'time-zone' | 'locale'> & {
+    'und-timestamp': Omit<SvelteHTMLAttributes<UndTimestampElement>, 'datetime' | 'mode' | 'format' | 'dateStyle' | 'date-style' | 'timeStyle' | 'time-style' | 'relativeStyle' | 'relative-style' | 'numeric' | 'timeZone' | 'time-zone' | 'locale' | 'type' | 'color'> & {
       /** The moment: an ISO 8601 string, a `Date` or epoch milliseconds. */
       datetime?: UndTimestampElement['datetime'];
       /** `absolute` writes the date and time, `relative` writes "3 hours ago" and keeps it current while the element is visible. */
@@ -2200,16 +2636,22 @@ declare module 'svelte/elements' {
       timeZone?: UndTimestampElement['timeZone'];
       /** BCP 47 language tag. Default: the `lang` of the page or an ancestor. */
       locale?: UndTimestampElement['locale'];
+      /** Text style: `supporting` (12px), `body` (14px) or `inherit` (the surrounding text). */
+      type?: UndTimestampElement['type'];
+      /** Text colour: `secondary`, `primary` or `inherit`. */
+      color?: UndTimestampElement['color'];
       'date-style'?: UndTimestampElement['dateStyle'];
       'time-style'?: UndTimestampElement['timeStyle'];
       'relative-style'?: UndTimestampElement['relativeStyle'];
       'time-zone'?: UndTimestampElement['timeZone'];
     };
-    'und-toast': Omit<SvelteHTMLAttributes<UndToastElement>, 'label' | 'tone' | 'duration' | 'priority' | 'dismissible' | 'closeLabel' | 'close-label'> & {
+    'und-toast': Omit<SvelteHTMLAttributes<UndToastElement>, 'label' | 'tone' | 'variant' | 'duration' | 'priority' | 'dismissible' | 'closeLabel' | 'close-label'> & {
       /** The title. */
       label?: UndToastElement['label'];
       /** Color intent. */
       tone?: UndToastElement['tone'];
+      /** Look of the card: `inverted` (default, dark on a light page; `danger` paints it in the danger color) or `surface` (a raised card with a stripe in the tone color). */
+      variant?: UndToastElement['variant'];
       /** Time in ms before the toast dismisses itself; `0` keeps it until closed. Defaults to 5000, or 0 when the toast has an action. */
       duration?: UndToastElement['duration'];
       /** `assertive` interrupts the screen reader; reserve it for errors. */
@@ -2228,6 +2670,53 @@ declare module 'svelte/elements' {
       label?: UndToasterElement['label'];
       /** Key (with optional `Alt+`, `Ctrl+`, `Shift+`, `Meta+`) that moves focus to the newest toast. Set it to an empty string to turn it off. */
       hotkey?: UndToasterElement['hotkey'];
+    };
+    'und-toggle-button': Omit<SvelteHTMLAttributes<UndToggleButtonElement>, 'toggle' | 'variant' | 'tone' | 'size' | 'type' | 'disabled' | 'disabledFocusable' | 'disabled-focusable' | 'loading' | 'loadingLabel' | 'loading-label' | 'label' | 'name' | 'value' | 'fullWidth' | 'full-width' | 'pressed' | 'href' | 'target' | 'rel' | 'download' | 'command' | 'commandFor' | 'commandfor'> & {
+      /** Makes it a toggle button: it exposes `aria-pressed` and flips `pressed` on activation, after a cancelable `und-pressed-change`. */
+      toggle?: UndToggleButtonElement['toggle'];
+      /** Visual style. */
+      variant?: UndToggleButtonElement['variant'];
+      /** Color intent. */
+      tone?: UndToggleButtonElement['tone'];
+      /** Size of the button. */
+      size?: UndToggleButtonElement['size'];
+      /** Behaviour inside a form, as on a native button. Ignored in link mode. */
+      type?: UndToggleButtonElement['type'];
+      /** Disables the button. It is removed from the tab order, as natively. */
+      disabled?: UndToggleButtonElement['disabled'];
+      /** Blocks activation but keeps the button in the tab order (`aria-disabled="true"`), so it can be found and explain why it is unavailable. */
+      disabledFocusable?: UndToggleButtonElement['disabledFocusable'];
+      /** Shows a spinner, sets `aria-busy` and blocks activation while keeping focus on the button. */
+      loading?: UndToggleButtonElement['loading'];
+      /** Text announced through a polite live region when `loading` turns on. */
+      loadingLabel?: UndToggleButtonElement['loadingLabel'];
+      /** Accessible name for icon-only buttons (forwarded as `aria-label` to the inner control). Prefer visible text when you can. */
+      label?: UndToggleButtonElement['label'];
+      /** Name submitted with the form data when this button submits the form. */
+      name?: UndToggleButtonElement['name'];
+      /** Value submitted with `name` when this button submits the form. */
+      value?: UndToggleButtonElement['value'];
+      /** Stretches the button to the inline size of its container. */
+      fullWidth?: UndToggleButtonElement['fullWidth'];
+      /** Pressed state of a toggle button. Setting it also exposes `aria-pressed`. */
+      pressed?: UndToggleButtonElement['pressed'];
+      /** Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */
+      href?: UndToggleButtonElement['href'];
+      /** Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds `rel="noopener noreferrer"`. */
+      target?: UndToggleButtonElement['target'];
+      /** Link relationship (link mode). */
+      rel?: UndToggleButtonElement['rel'];
+      /** Downloads the linked resource, optionally under this file name (link mode). */
+      download?: UndToggleButtonElement['download'];
+      /** Invoker command run on the `commandfor` element: `show-modal`, `close`, `request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a `--custom` command. */
+      command?: UndToggleButtonElement['command'];
+      /** Id of the element that `command` acts on, looked up in the button's own tree (document or shadow root). */
+      commandFor?: UndToggleButtonElement['commandFor'];
+      'disabled-focusable'?: boolean;
+      'loading-label'?: UndToggleButtonElement['loadingLabel'];
+      'full-width'?: boolean;
+      commandfor?: UndToggleButtonElement['commandFor'];
+      'onund-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
     };
     'und-toggle-button-group': Omit<SvelteHTMLAttributes<UndToggleButtonGroupElement>, 'multiple' | 'value' | 'name' | 'required' | 'disabled' | 'label' | 'variant' | 'orientation'> & {
       /** Allows more than one pressed item. */
@@ -2248,7 +2737,7 @@ declare module 'svelte/elements' {
       orientation?: UndToggleButtonGroupElement['orientation'];
       'onund-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-token': Omit<SvelteHTMLAttributes<UndTokenElement>, 'value' | 'removable' | 'disabled' | 'removeLabel' | 'remove-label'> & {
+    'und-token': Omit<SvelteHTMLAttributes<UndTokenElement>, 'value' | 'removable' | 'disabled' | 'removeLabel' | 'remove-label' | 'size' | 'color'> & {
       /** Identifies the token in `und-remove`; defaults to its text. */
       value?: UndTokenElement['value'];
       /** Shows the remove button. */
@@ -2257,6 +2746,10 @@ declare module 'svelte/elements' {
       disabled?: UndTokenElement['disabled'];
       /** Accessible name of the remove button; `{label}` is replaced by the token text. */
       removeLabel?: UndTokenElement['removeLabel'];
+      /** Height: `sm` 20px, `md` 24px, `lg` 28px. */
+      size?: UndTokenElement['size'];
+      /** Colour: `default` (a neutral tint) or a categorical colour (a tinted fill with dark text). */
+      color?: UndTokenElement['color'];
       'remove-label'?: UndTokenElement['removeLabel'];
       'onund-remove'?: (event: CustomEvent<unknown>) => void;
     };
@@ -2377,11 +2870,13 @@ declare module 'svelte/elements' {
       'onund-load-children'?: (event: CustomEvent<{ value: string }>) => void;
       'onund-activate'?: (event: CustomEvent<{ value: string }>) => void;
     };
-    'und-tree-list': Omit<SvelteHTMLAttributes<UndTreeListElement>, 'label' | 'selection' | 'value'> & {
+    'und-tree-list': Omit<SvelteHTMLAttributes<UndTreeListElement>, 'label' | 'selection' | 'density' | 'value'> & {
       /** Accessible name of the tree (localise it). */
       label?: UndTreeListElement['label'];
       /** `single` keeps one selected item, `multiple` allows many, `none` turns selection off (items are only expanded and activated). */
       selection?: UndTreeListElement['selection'];
+      /** Row height: `compact` (4 px row padding), `balanced` (8 px, default) or `spacious` (12 px). */
+      density?: UndTreeListElement['density'];
       /** The values of the selected items. Setting it selects the items with those values. */
       value?: UndTreeListElement['value'];
       'onund-select'?: (event: CustomEvent<unknown>) => void;
@@ -2444,4 +2939,4 @@ declare module 'svelte/elements' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-layout', 'und-chat-message', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-info-tip', 'und-input-group', 'und-kbd', 'und-lightbox', 'und-link', 'und-list', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-pagination', 'und-popover', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-layout', 'und-chat-message', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-indicator', 'und-info-tip', 'und-input-group', 'und-item', 'und-kbd', 'und-layout', 'und-lightbox', 'und-link', 'und-list', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-nav-icon', 'und-nav-item', 'und-nav-menu', 'und-nav-menu-item', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-pagination', 'und-popover', 'und-power-search', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-snap-paging', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-swipe', 'und-swipe-action', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;

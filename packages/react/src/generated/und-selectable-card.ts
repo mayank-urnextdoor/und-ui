@@ -8,9 +8,11 @@ import type { UndSelectableCard as UndSelectableCardElement } from '@und-ui/core
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndSelectableCardProps
-  extends Omit<HTMLAttributes<UndSelectableCardElement>, 'type' | 'checked' | 'defaultChecked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndSelectableCardElement>, 'type' | 'hideIndicator' | 'checked' | 'defaultChecked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange'> {
   /** `checkbox` toggles on its own; `radio` selects one card of those that share a `name`. */
   type?: UndSelectableCardElement['type'];
+  /** Hides the check circle or box: the selected ring alone shows the state. The native input stays for keyboard, forms and assistive technology. */
+  hideIndicator?: UndSelectableCardElement['hideIndicator'];
   /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
   checked?: UndSelectableCardElement['checked'];
   /** Checked state restored on form reset (defaults to the initial `checked`). */
