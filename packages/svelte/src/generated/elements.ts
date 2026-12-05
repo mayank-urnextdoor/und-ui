@@ -1207,11 +1207,22 @@ declare module 'svelte/elements' {
       /** The term (plain text). */
       label?: UndMetadataItemElement['label'];
     };
-    'und-metadata-list': Omit<SvelteHTMLAttributes<UndMetadataListElement>, 'layout' | 'divided'> & {
-      /** Label column placement: `stacked` puts the label above the value, `inline` puts it beside the value. */
+    'und-metadata-list': Omit<SvelteHTMLAttributes<UndMetadataListElement>, 'layout' | 'divided' | 'columns' | 'maxItems' | 'max-items' | 'showMoreLabel' | 'show-more-label' | 'showLessLabel' | 'show-less-label'> & {
+      /** Label placement: `stacked` puts the label above the value, `inline` puts it beside the value and `horizontal` flows stacked pairs in a wrapping row. */
       layout?: UndMetadataListElement['layout'];
       /** Draws a rule between rows. */
       divided?: UndMetadataListElement['divided'];
+      /** `multi` fills the width with columns at least `--und-metadata-list-column-min` wide. */
+      columns?: UndMetadataListElement['columns'];
+      /** Shows only this many rows, plus a button to reveal the rest. 0 shows all. */
+      maxItems?: UndMetadataListElement['maxItems'];
+      /** Text of the button that reveals the hidden rows (localise it). */
+      showMoreLabel?: UndMetadataListElement['showMoreLabel'];
+      /** Text of the button that hides the extra rows again (localise it). */
+      showLessLabel?: UndMetadataListElement['showLessLabel'];
+      'max-items'?: UndMetadataListElement['maxItems'];
+      'show-more-label'?: UndMetadataListElement['showMoreLabel'];
+      'show-less-label'?: UndMetadataListElement['showLessLabel'];
     };
     'und-mobile-nav': Omit<SvelteHTMLAttributes<UndMobileNavElement>, 'open' | 'label' | 'toggleLabel' | 'toggle-label' | 'closeLabel' | 'close-label' | 'placement'> & {
       /** Whether the panel is open. */
@@ -1800,13 +1811,17 @@ declare module 'svelte/elements' {
       /** Matches the `value` of the tab that controls this panel. Defaults to the panel's position. */
       value?: UndTabPanelElement['value'];
     };
-    'und-table': Omit<SvelteHTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'stickyHeader' | 'sticky-header' | 'stickyFirstColumn' | 'sticky-first-column' | 'resizable' | 'selectionMessage' | 'selection-message' | 'resizeLabel' | 'resize-label' | 'sortMessage' | 'sort-message' | 'ascendingLabel' | 'ascending-label' | 'descendingLabel' | 'descending-label'> & {
+    'und-table': Omit<SvelteHTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'column-dividers' | 'stickyHeader' | 'sticky-header' | 'stickyFirstColumn' | 'sticky-first-column' | 'resizable' | 'selectionMessage' | 'selection-message' | 'resizeLabel' | 'resize-label' | 'sortMessage' | 'sort-message' | 'ascendingLabel' | 'ascending-label' | 'descendingLabel' | 'descending-label'> & {
       /** Accessible name of the scroll region. Defaults to the caption text. */
       label?: UndTableElement['label'];
-      /** Cell spacing. */
+      /** Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the default) and `spacious` (12/16 px). */
       density?: UndTableElement['density'];
       /** Shades every other body row. */
       striped?: UndTableElement['striped'];
+      /** Tints the body row under the pointer. */
+      hoverable?: UndTableElement['hoverable'];
+      /** Draws a divider between columns. */
+      columnDividers?: UndTableElement['columnDividers'];
       /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
       stickyHeader?: UndTableElement['stickyHeader'];
       /** Keeps the first column visible while the region scrolls horizontally. */
@@ -1823,6 +1838,7 @@ declare module 'svelte/elements' {
       ascendingLabel?: UndTableElement['ascendingLabel'];
       /** Word used for `{direction}` when sorting descending. */
       descendingLabel?: UndTableElement['descendingLabel'];
+      'column-dividers'?: boolean;
       'sticky-header'?: boolean;
       'sticky-first-column'?: boolean;
       'selection-message'?: UndTableElement['selectionMessage'];
@@ -2227,11 +2243,13 @@ declare module 'svelte/elements' {
       'onund-load-children'?: (event: CustomEvent<{ value: string }>) => void;
       'onund-activate'?: (event: CustomEvent<{ value: string }>) => void;
     };
-    'und-tree-list': Omit<SvelteHTMLAttributes<UndTreeListElement>, 'label' | 'selection' | 'value'> & {
+    'und-tree-list': Omit<SvelteHTMLAttributes<UndTreeListElement>, 'label' | 'selection' | 'density' | 'value'> & {
       /** Accessible name of the tree (localise it). */
       label?: UndTreeListElement['label'];
       /** `single` keeps one selected item, `multiple` allows many, `none` turns selection off (items are only expanded and activated). */
       selection?: UndTreeListElement['selection'];
+      /** Row height: `compact` (4 px row padding), `balanced` (8 px, default) or `spacious` (12 px). */
+      density?: UndTreeListElement['density'];
       /** The values of the selected items. Setting it selects the items with those values. */
       value?: UndTreeListElement['value'];
       'onund-select'?: (event: CustomEvent<unknown>) => void;

@@ -1,5 +1,6 @@
-/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 /*
+ * Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md
+ *
  * .und-table: the CSS-only twin of <und-table>, for a native <table>.
  *
  *   <div class="und-table-scroll" role="region" aria-label="Orders" tabindex="0">

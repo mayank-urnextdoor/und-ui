@@ -28717,6 +28717,10 @@
               "name": "--und-metadata-list-gap"
             },
             {
+              "description": "Narrowest a column gets with `columns=\"multi\"`.",
+              "name": "--und-metadata-list-column-min"
+            },
+            {
               "description": "Widest the label column grows (inline layout).",
               "name": "--und-metadata-list-label-width"
             },
@@ -28745,6 +28749,10 @@
             {
               "description": "The `dd` element.",
               "name": "value"
+            },
+            {
+              "description": "The show more or show less button (with `max-items`).",
+              "name": "toggle"
             }
           ],
           "slots": [
@@ -28768,9 +28776,9 @@
               "name": "layout",
               "privacy": "public",
               "type": {
-                "text": "'stacked' | 'inline'"
+                "text": "'stacked' | 'inline' | 'horizontal'"
               },
-              "description": "Label column placement: `stacked` puts the label above the value,\n`inline` puts it beside the value.",
+              "description": "Label placement: `stacked` puts the label above the value, `inline`\nputs it beside the value and `horizontal` flows stacked pairs in a wrapping row.",
               "attribute": "layout",
               "default": "'stacked'",
               "reflects": true
@@ -28786,6 +28794,60 @@
               "attribute": "divided",
               "default": "false",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "'single' | 'multi'"
+              },
+              "description": "`multi` fills the width with columns at least `--und-metadata-list-column-min` wide.",
+              "attribute": "columns",
+              "default": "'single'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxItems",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shows only this many rows, plus a button to reveal the rest. 0 shows all.",
+              "attribute": "max-items",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "showMoreLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the button that reveals the hidden rows (localise it).",
+              "attribute": "show-more-label",
+              "default": "'Show more'"
+            },
+            {
+              "kind": "field",
+              "name": "showLessLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the button that hides the extra rows again (localise it).",
+              "attribute": "show-less-label",
+              "default": "'Show less'"
+            },
+            {
+              "kind": "field",
+              "name": "#more",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
             },
             {
               "kind": "field",
@@ -28821,9 +28883,9 @@
             {
               "name": "layout",
               "type": {
-                "text": "'stacked' | 'inline'"
+                "text": "'stacked' | 'inline' | 'horizontal'"
               },
-              "description": "Label column placement: `stacked` puts the label above the value,\n`inline` puts it beside the value.",
+              "description": "Label placement: `stacked` puts the label above the value, `inline`\nputs it beside the value and `horizontal` flows stacked pairs in a wrapping row.",
               "fieldName": "layout",
               "attribute": "layout",
               "default": "'stacked'"
@@ -28837,6 +28899,46 @@
               "fieldName": "divided",
               "attribute": "divided",
               "default": "false"
+            },
+            {
+              "name": "columns",
+              "type": {
+                "text": "'single' | 'multi'"
+              },
+              "description": "`multi` fills the width with columns at least `--und-metadata-list-column-min` wide.",
+              "fieldName": "columns",
+              "attribute": "columns",
+              "default": "'single'"
+            },
+            {
+              "name": "max-items",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shows only this many rows, plus a button to reveal the rest. 0 shows all.",
+              "fieldName": "maxItems",
+              "attribute": "max-items",
+              "default": "0"
+            },
+            {
+              "name": "show-more-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the button that reveals the hidden rows (localise it).",
+              "fieldName": "showMoreLabel",
+              "attribute": "show-more-label",
+              "default": "'Show more'"
+            },
+            {
+              "name": "show-less-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the button that hides the extra rows again (localise it).",
+              "fieldName": "showLessLabel",
+              "attribute": "show-less-label",
+              "default": "'Show less'"
             }
           ],
           "superclass": {
@@ -53482,6 +53584,14 @@
           "name": "UndTreeItem",
           "cssProperties": [
             {
+              "description": "Vertical gap between rows (default 2px).",
+              "name": "--und-tree-list-row-gap"
+            },
+            {
+              "description": "Block padding of a row (set by `density`).",
+              "name": "--und-tree-list-row-padding-block"
+            },
+            {
               "description": "Minimum block size of a row.",
               "name": "--und-tree-list-row-height"
             },
@@ -53888,6 +53998,18 @@
             },
             {
               "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "'compact' | 'balanced' | 'spacious'"
+              },
+              "description": "Row height: `compact` (4 px row padding), `balanced` (8 px, default) or\n`spacious` (12 px).",
+              "attribute": "density",
+              "default": "'balanced'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#dir",
               "privacy": "private",
               "readonly": true,
@@ -54097,6 +54219,16 @@
               "fieldName": "selection",
               "attribute": "selection",
               "default": "'single'"
+            },
+            {
+              "name": "density",
+              "type": {
+                "text": "'compact' | 'balanced' | 'spacious'"
+              },
+              "description": "Row height: `compact` (4 px row padding), `balanced` (8 px, default) or\n`spacious` (12 px).",
+              "fieldName": "density",
+              "attribute": "density",
+              "default": "'balanced'"
             }
           ],
           "superclass": {

@@ -63,6 +63,27 @@ props:
     type: number
     attribute: maxlength
     description: Maximum message length (native, UTF-16 code units).
+  elevation:
+    type: enum
+    values: [low, none]
+    default: 'low'
+    attribute: elevation
+    description: '`low` (default) floats the composer on a soft shadow; `none` flattens it'
+  dictation:
+    type: boolean
+    default: false
+    attribute: dictation
+    description: 'Shows a microphone button that toggles dictation (`und-dictation`).'
+  listening:
+    type: boolean
+    default: false
+    attribute: listening
+    description: 'Dictation is on: the microphone button is pressed and pulses.'
+  dictationLabel:
+    type: string
+    default: 'Dictate'
+    attribute: dictation-label
+    description: 'Accessible name of the dictation button.'
 
 events:
   - name: und-send

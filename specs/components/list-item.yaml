@@ -14,7 +14,34 @@ status:
   react-native: planned
 anatomy: [item, marker, leading, content, trailing]
 
-props: {}
+props:
+  href:
+    type: string
+    attribute: href
+    description: 'Renders the row as a link to this URL (checked by safe-url).'
+  target:
+    type: string
+    attribute: target
+    description: 'Link target.'
+  rel:
+    type: string
+    attribute: rel
+    description: 'Link rel.'
+  interactive:
+    type: boolean
+    default: false
+    attribute: interactive
+    description: 'Renders the row as a button.'
+  selected:
+    type: boolean
+    default: false
+    attribute: selected
+    description: 'Marks the row as selected.'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Disables the link or button row.'
 
 slots:
   default: 'The item content (text, or text and a nested und-list).'

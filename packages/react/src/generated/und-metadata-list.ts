@@ -7,11 +7,19 @@ import '@und-ui/core/metadata-list.js';
 import type { UndMetadataList as UndMetadataListElement } from '@und-ui/core';
 
 export interface UndMetadataListProps
-  extends Omit<HTMLAttributes<UndMetadataListElement>, 'layout' | 'divided'> {
-  /** Label column placement: `stacked` puts the label above the value, `inline` puts it beside the value. */
+  extends Omit<HTMLAttributes<UndMetadataListElement>, 'layout' | 'divided' | 'columns' | 'maxItems' | 'showMoreLabel' | 'showLessLabel'> {
+  /** Label placement: `stacked` puts the label above the value, `inline` puts it beside the value and `horizontal` flows stacked pairs in a wrapping row. */
   layout?: UndMetadataListElement['layout'];
   /** Draws a rule between rows. */
   divided?: UndMetadataListElement['divided'];
+  /** `multi` fills the width with columns at least `--und-metadata-list-column-min` wide. */
+  columns?: UndMetadataListElement['columns'];
+  /** Shows only this many rows, plus a button to reveal the rest. 0 shows all. */
+  maxItems?: UndMetadataListElement['maxItems'];
+  /** Text of the button that reveals the hidden rows (localise it). */
+  showMoreLabel?: UndMetadataListElement['showMoreLabel'];
+  /** Text of the button that hides the extra rows again (localise it). */
+  showLessLabel?: UndMetadataListElement['showLessLabel'];
   ref?: Ref<UndMetadataListElement>;
 }
 

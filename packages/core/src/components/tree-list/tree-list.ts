@@ -136,7 +136,9 @@ export class UndTreeItem extends UndElement {
 
   /** The tree this item belongs to. */
   get tree(): UndTreeList | null {
-    return this.closest('und-tree-list');
+    const tree = this.closest('und-tree-list');
+    // An item can upgrade before its tree does; until then the element has no methods.
+    return tree && typeof (tree as UndTreeList).requestSync === 'function' ? tree : null;
   }
 
   /** Direct child items. */
@@ -170,12 +172,19 @@ export class UndTreeItem extends UndElement {
     if (!this.hasAttribute('role')) this.setAttribute('role', 'treeitem');
     if (this.parentElement instanceof UndTreeItem && !this.slot) this.slot = 'children';
     this.#tree = this.tree;
-    this.#tree?.requestSync();
+    this.#tree?.requestSync?.();
+    if (!this.#tree && this.closest('und-tree-list')) {
+      void customElements.whenDefined('und-tree-list').then(() => {
+        if (!this.isConnected) return;
+        this.#tree = this.tree;
+        this.#tree?.requestSync?.();
+      });
+    }
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.#tree?.requestSync();
+    this.#tree?.requestSync?.();
     this.#tree = null;
   }
 

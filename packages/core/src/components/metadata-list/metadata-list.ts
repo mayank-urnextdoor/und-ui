@@ -1,10 +1,12 @@
-import { css, html, type TemplateResult } from 'lit';
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+import { css, html, nothing, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { indicLineHeight } from '../shared/indic.js';
 import type { UndMetadataItem } from './metadata-item.js';
 
-export type MetadataListLayout = 'stacked' | 'inline';
+export type MetadataListLayout = 'stacked' | 'inline' | 'horizontal';
+export type MetadataListColumns = 'single' | 'multi';
 
 const ITEM_TAG = 'UND-METADATA-ITEM';
 const ROW_SLOT = 'row-';
@@ -29,7 +31,9 @@ const ROW_SLOT = 'row-';
  * @csspart label - The `dt` element.
  * @csspart value - The `dd` element.
  *
+ * @csspart toggle - The show more or show less button (with `max-items`).
  * @cssprop [--und-metadata-list-gap] - Space between rows.
+ * @cssprop [--und-metadata-list-column-min] - Narrowest a column gets with `columns="multi"`.
  * @cssprop [--und-metadata-list-label-width] - Widest the label column grows (inline layout).
  * @cssprop [--und-metadata-list-label-color] - Label color.
  * @cssprop [--und-metadata-list-divider] - Color of the rules (with `divided`).
@@ -40,6 +44,10 @@ export class UndMetadataList extends UndElement {
   static override properties = {
     layout: { reflect: true },
     divided: { type: Boolean, reflect: true },
+    columns: { reflect: true },
+    maxItems: { type: Number, attribute: 'max-items' },
+    showMoreLabel: { attribute: 'show-more-label' },
+    showLessLabel: { attribute: 'show-less-label' },
   };
 
   static override styles = css`
@@ -59,8 +67,8 @@ export class UndMetadataList extends UndElement {
         gap: var(--und-metadata-list-gap, var(--und-space-3, 0.75rem));
         margin: 0;
         color: var(--und-fg-default, #23252c);
-        font-size: var(--und-text-body-md-size, 1rem);
-        line-height: var(--und-text-body-md-lh, 1.5);
+        font-size: var(--und-text-body-sm-size, 0.875rem);
+        line-height: var(--und-text-body-sm-lh, 1.45);
       }
 
       ${indicLineHeight('.list')}
@@ -71,11 +79,20 @@ export class UndMetadataList extends UndElement {
         min-inline-size: 0;
       }
 
+      .row[hidden] {
+        display: none;
+      }
+
       .label {
         color: var(--und-metadata-list-label-color, var(--und-fg-muted, #62646e));
         font-size: var(--und-text-body-sm-size, 0.875rem);
         font-weight: var(--und-font-weight-medium, 500);
         overflow-wrap: anywhere;
+      }
+
+      :host([layout='inline']) .label,
+      :host([layout='inline']) .value {
+        min-block-size: var(--und-space-6, 1.5rem);
       }
 
       .value {
@@ -89,13 +106,56 @@ export class UndMetadataList extends UndElement {
             0,
             1fr
           );
-        column-gap: var(--und-space-4, 1rem);
+        gap: var(--und-metadata-list-gap, var(--und-space-2, 0.5rem)) var(--und-space-4, 1rem);
       }
 
       :host([layout='inline']) .row {
         grid-template-columns: subgrid;
         grid-column: 1 / -1;
         align-items: baseline;
+      }
+
+      :host([layout='horizontal']) .list {
+        display: flex;
+        flex-flow: row wrap;
+        gap: var(--und-metadata-list-gap, var(--und-space-4, 1rem));
+      }
+
+      :host([columns='multi']) .list,
+      :host([columns='multi'][layout='inline']) .list {
+        grid-template-columns: repeat(
+          auto-fill,
+          minmax(min(var(--und-metadata-list-column-min, 17.5rem), 100%), 1fr)
+        );
+        gap: var(--und-metadata-list-gap, var(--und-space-4, 1rem));
+      }
+
+      :host([columns='multi'][layout='inline']) .row {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-column: auto;
+        column-gap: var(--und-space-4, 1rem);
+      }
+
+      .toggle {
+        justify-self: start;
+        margin-block-start: var(--und-space-2, 0.5rem);
+        padding: 0;
+        border: 0;
+        border-radius: var(--und-radius-control, 0.375rem);
+        background: none;
+        color: var(--und-accent-fg, #1f4fd1);
+        font: inherit;
+        font-weight: var(--und-font-weight-medium, 500);
+        cursor: pointer;
+      }
+
+      .toggle:hover {
+        text-decoration: underline;
+      }
+
+      .toggle:focus-visible {
+        outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+        outline-offset: var(--und-focus-ring-offset, 2px);
       }
 
       :host([divided]) .row:not(:first-child) {
@@ -113,8 +173,8 @@ export class UndMetadataList extends UndElement {
   `;
 
   /**
-   * Label column placement: `stacked` puts the label above the value,
-   * `inline` puts it beside the value.
+   * Label placement: `stacked` puts the label above the value, `inline`
+   * puts it beside the value and `horizontal` flows stacked pairs in a wrapping row.
    * @attr layout
    */
   declare layout: MetadataListLayout;
@@ -125,6 +185,32 @@ export class UndMetadataList extends UndElement {
    */
   declare divided: boolean;
 
+  /**
+   * `multi` fills the width with columns at least `--und-metadata-list-column-min` wide.
+   * @attr columns
+   */
+  declare columns: MetadataListColumns;
+
+  /**
+   * Shows only this many rows, plus a button to reveal the rest. 0 shows all.
+   * @attr max-items
+   */
+  declare maxItems: number;
+
+  /**
+   * Text of the button that reveals the hidden rows (localise it).
+   * @attr show-more-label
+   */
+  declare showMoreLabel: string;
+
+  /**
+   * Text of the button that hides the extra rows again (localise it).
+   * @attr show-less-label
+   */
+  declare showLessLabel: string;
+
+  #more = false;
+
   #observer: MutationObserver | undefined;
 
   #items = [] as UndMetadataItem[];
@@ -133,6 +219,10 @@ export class UndMetadataList extends UndElement {
     super();
     this.layout = 'stacked';
     this.divided = false;
+    this.columns = 'single';
+    this.maxItems = 0;
+    this.showMoreLabel = 'Show more';
+    this.showLessLabel = 'Show less';
   }
 
   override connectedCallback(): void {
@@ -167,15 +257,31 @@ export class UndMetadataList extends UndElement {
   }
 
   protected override render(): TemplateResult {
+    const limit = this.maxItems > 0 ? this.maxItems : this.#items.length;
+    const overflow = this.#items.length > limit;
     return html`<dl part="list" class="list">
       ${this.#items.map(
         (item, index) =>
-          html`<div part="row" class="row">
+          html`<div part="row" class="row" ?hidden=${overflow && !this.#more && index >= limit}>
             <dt part="label" class="label">${item.label ?? item.getAttribute('label')}</dt>
             <dd part="value" class="value"><slot name="${ROW_SLOT}${index}"></slot></dd>
           </div>`,
       )}
-    </dl>`;
+    </dl>
+    ${overflow
+      ? html`<button
+          part="toggle"
+          class="toggle"
+          type="button"
+          aria-expanded=${this.#more ? 'true' : 'false'}
+          @click=${(): void => {
+            this.#more = !this.#more;
+            this.requestUpdate();
+          }}
+        >
+          ${this.#more ? this.showLessLabel : this.showMoreLabel}
+        </button>`
+      : nothing}`;
   }
 }
 

@@ -1551,12 +1551,24 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:label'?: UndMetadataItemElement['label'];
       };
       'und-metadata-list': SolidJSX.HTMLAttributes<UndMetadataListElement> & {
-        /** Label column placement: `stacked` puts the label above the value, `inline` puts it beside the value. */
+        /** Label placement: `stacked` puts the label above the value, `inline` puts it beside the value and `horizontal` flows stacked pairs in a wrapping row. */
         layout?: UndMetadataListElement['layout'];
         'prop:layout'?: UndMetadataListElement['layout'];
         /** Draws a rule between rows. */
         divided?: boolean;
         'prop:divided'?: UndMetadataListElement['divided'];
+        /** `multi` fills the width with columns at least `--und-metadata-list-column-min` wide. */
+        columns?: UndMetadataListElement['columns'];
+        'prop:columns'?: UndMetadataListElement['columns'];
+        /** Shows only this many rows, plus a button to reveal the rest. 0 shows all. */
+        'max-items'?: UndMetadataListElement['maxItems'];
+        'prop:maxItems'?: UndMetadataListElement['maxItems'];
+        /** Text of the button that reveals the hidden rows (localise it). */
+        'show-more-label'?: UndMetadataListElement['showMoreLabel'];
+        'prop:showMoreLabel'?: UndMetadataListElement['showMoreLabel'];
+        /** Text of the button that hides the extra rows again (localise it). */
+        'show-less-label'?: UndMetadataListElement['showLessLabel'];
+        'prop:showLessLabel'?: UndMetadataListElement['showLessLabel'];
       };
       'und-mobile-nav': SolidJSX.HTMLAttributes<UndMobileNavElement> & {
         /** Whether the panel is open. */
@@ -2339,12 +2351,18 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the scroll region. Defaults to the caption text. */
         label?: UndTableElement['label'];
         'prop:label'?: UndTableElement['label'];
-        /** Cell spacing. */
+        /** Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the default) and `spacious` (12/16 px). */
         density?: UndTableElement['density'];
         'prop:density'?: UndTableElement['density'];
         /** Shades every other body row. */
         striped?: boolean;
         'prop:striped'?: UndTableElement['striped'];
+        /** Tints the body row under the pointer. */
+        hoverable?: boolean;
+        'prop:hoverable'?: UndTableElement['hoverable'];
+        /** Draws a divider between columns. */
+        'column-dividers'?: boolean;
+        'prop:columnDividers'?: UndTableElement['columnDividers'];
         /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
         'sticky-header'?: boolean;
         'prop:stickyHeader'?: UndTableElement['stickyHeader'];
@@ -2890,6 +2908,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `single` keeps one selected item, `multiple` allows many, `none` turns selection off (items are only expanded and activated). */
         selection?: UndTreeListElement['selection'];
         'prop:selection'?: UndTreeListElement['selection'];
+        /** Row height: `compact` (4 px row padding), `balanced` (8 px, default) or `spacious` (12 px). */
+        density?: UndTreeListElement['density'];
+        'prop:density'?: UndTreeListElement['density'];
         /** The values of the selected items. Setting it selects the items with those values. */
         value?: UndTreeListElement['value'];
         'prop:value'?: UndTreeListElement['value'];

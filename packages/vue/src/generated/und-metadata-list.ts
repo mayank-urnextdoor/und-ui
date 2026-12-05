@@ -11,10 +11,18 @@ export const UndMetadataList = defineComponent({
   name: 'UndMetadataList',
   props: {
     ...nativeListenerProps,
-    /** Label column placement: `stacked` puts the label above the value, `inline` puts it beside the value. */
+    /** Label placement: `stacked` puts the label above the value, `inline` puts it beside the value and `horizontal` flows stacked pairs in a wrapping row. */
     layout: { type: String as PropType<UndMetadataListElement['layout']>, default: undefined },
     /** Draws a rule between rows. */
     divided: { type: Boolean as PropType<UndMetadataListElement['divided']>, default: undefined },
+    /** `multi` fills the width with columns at least `--und-metadata-list-column-min` wide. */
+    columns: { type: String as PropType<UndMetadataListElement['columns']>, default: undefined },
+    /** Shows only this many rows, plus a button to reveal the rest. 0 shows all. */
+    maxItems: { type: Number as PropType<UndMetadataListElement['maxItems']>, default: undefined },
+    /** Text of the button that reveals the hidden rows (localise it). */
+    showMoreLabel: { type: String as PropType<UndMetadataListElement['showMoreLabel']>, default: undefined },
+    /** Text of the button that hides the extra rows again (localise it). */
+    showLessLabel: { type: String as PropType<UndMetadataListElement['showLessLabel']>, default: undefined },
   },
   emits: {
   },

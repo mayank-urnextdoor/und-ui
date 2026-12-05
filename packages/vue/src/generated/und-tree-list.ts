@@ -15,6 +15,8 @@ export const UndTreeList = defineComponent({
     label: { type: String as PropType<UndTreeListElement['label']>, default: undefined },
     /** `single` keeps one selected item, `multiple` allows many, `none` turns selection off (items are only expanded and activated). */
     selection: { type: String as PropType<UndTreeListElement['selection']>, default: undefined },
+    /** Row height: `compact` (4 px row padding), `balanced` (8 px, default) or `spacious` (12 px). */
+    density: { type: String as PropType<UndTreeListElement['density']>, default: undefined },
     /** The values of the selected items. Setting it selects the items with those values. */
     value: { type: null as unknown as PropType<UndTreeListElement['value']>, default: undefined },
   },
