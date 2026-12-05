@@ -326,4 +326,18 @@ describe('und-tree-list', () => {
     const row = item(tree, 'readme').shadowRoot!.querySelector<HTMLElement>('.row')!;
     expect(row.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
   });
+
+  it('sets the row padding from density', async () => {
+    const { tree } = await mount();
+    const row = item(tree, 'readme').shadowRoot!.querySelector<HTMLElement>('.row')!;
+    expect(tree.getAttribute('density')).toBe('balanced');
+    expect(getComputedStyle(row).paddingTop).toBe('8px');
+    tree.density = 'compact';
+    await tree.updateComplete;
+    expect(getComputedStyle(row).paddingTop).toBe('4px');
+    tree.density = 'spacious';
+    await tree.updateComplete;
+    expect(getComputedStyle(row).paddingTop).toBe('12px');
+    expect(getComputedStyle(item(tree, 'readme')).paddingTop).toBe('1px');
+  });
 });
