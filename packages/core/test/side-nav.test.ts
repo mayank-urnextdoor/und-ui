@@ -267,7 +267,7 @@ describe('und-side-nav', () => {
     const el = await mount();
     await commands.undEmulateMedia({ forcedColors: 'active' });
     expect(matchMedia('(forced-colors: active)').matches).toBe(true);
-    const link = items(el)[0]!.shadowRoot!.querySelector('a')!;
+    const link = items(el)[1]!.shadowRoot!.querySelector('a')!; // not current: current fills with Highlight
     const probe = document.createElement('span');
     probe.style.color = 'LinkText';
     document.body.append(probe);
