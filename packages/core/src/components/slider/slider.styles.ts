@@ -4,10 +4,26 @@ import { css } from 'lit';
 
 /** Light-DOM styles, identical to `@und-ui/css` (slider.css). */
 export const sliderStyles = css`
+  /*
+ * .und-slider: the CSS-only twin of <und-slider>. Native <input type="range">
+ * elements carry the semantics (role slider, keyboard, mobile screen-reader
+ * gestures, form value); this file only restyles their track and thumb.
+ *
+ *   <div class="und-field">
+ *     <label class="und-field__label" for="vol">Volume</label>
+ *     <div class="und-slider" style="--und-slider-end: 0.4">
+ *       <input class="und-slider__input" type="range" id="vol" name="vol" value="40" />
+ *     </div>
+ *   </div>
+ *
+ * The filled range runs from --und-slider-start to --und-slider-end (ratios
+ * 0..1 of the track). Without script, set them inline or leave the fill out.
+ * Range mode: .und-slider--range with two inputs (start, then end).
+ */
   @layer und.components {
     .und-slider {
       --_thumb: var(--und-slider-thumb-size, 1.25rem);
-      --_track: var(--und-slider-track-size, 0.375rem);
+      --_track: var(--und-slider-track-size, 0.25rem);
 
       position: relative;
       display: grid;
@@ -29,9 +45,7 @@ export const sliderStyles = css`
 
     .und-slider::before {
       inset-inline: 0;
-      box-sizing: border-box;
-      border: 1px solid var(--und-border-control, #898c96);
-      background: var(--und-bg-muted, #f1f2f6);
+      background: var(--und-slider-track-bg, var(--und-border-subtle, #d2d4dc));
     }
 
     .und-slider::after {
@@ -73,9 +87,11 @@ export const sliderStyles = css`
       margin-block-start: calc(
         (max(var(--_thumb), var(--und-target-min, 24px)) - var(--_thumb)) / 2
       );
-      border: var(--und-border-width-thick, 2px) solid var(--und-accent-solid, #504bf2);
+      border: 0;
       border-radius: 50%;
-      background: var(--und-bg-surface, #fff);
+      background: var(--und-accent-solid, #504bf2);
+      box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 0.2));
+      transition: background-color var(--und-duration-fast, 175ms) ease;
       cursor: grab;
       pointer-events: auto;
       appearance: none;
@@ -85,9 +101,11 @@ export const sliderStyles = css`
       box-sizing: border-box;
       inline-size: var(--_thumb);
       block-size: var(--_thumb);
-      border: var(--und-border-width-thick, 2px) solid var(--und-accent-solid, #504bf2);
+      border: 0;
       border-radius: 50%;
-      background: var(--und-bg-surface, #fff);
+      background: var(--und-accent-solid, #504bf2);
+      box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 0.2));
+      transition: background-color var(--und-duration-fast, 175ms) ease;
       cursor: grab;
       pointer-events: auto;
     }
@@ -103,11 +121,11 @@ export const sliderStyles = css`
     }
 
     .und-slider__input[aria-invalid='true']::-webkit-slider-thumb {
-      border-color: var(--und-status-danger-fg, #b81e27);
+      background: var(--und-status-danger-fg, #b81e27);
     }
 
     .und-slider__input[aria-invalid='true']::-moz-range-thumb {
-      border-color: var(--und-status-danger-fg, #b81e27);
+      background: var(--und-status-danger-fg, #b81e27);
     }
 
     .und-slider--range .und-slider__input {
@@ -115,7 +133,7 @@ export const sliderStyles = css`
     }
 
     .und-slider:has(.und-slider__input:disabled) {
-      opacity: var(--und-disabled-opacity, 0.55);
+      opacity: var(--und-disabled-opacity, 0.5);
     }
 
     .und-slider__input:disabled {
@@ -138,7 +156,8 @@ export const sliderStyles = css`
 
     @media (forced-colors: active) {
       .und-slider::before {
-        border-color: CanvasText;
+        box-sizing: border-box;
+        border: 1px solid CanvasText;
         background: Canvas;
       }
 
@@ -148,14 +167,14 @@ export const sliderStyles = css`
       }
 
       .und-slider__input::-webkit-slider-thumb {
-        border-color: Highlight;
-        background: Canvas;
+        border: 1px solid Canvas;
+        background: Highlight;
         forced-color-adjust: none;
       }
 
       .und-slider__input::-moz-range-thumb {
-        border-color: Highlight;
-        background: Canvas;
+        border: 1px solid Canvas;
+        background: Highlight;
         forced-color-adjust: none;
       }
 

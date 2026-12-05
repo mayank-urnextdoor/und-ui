@@ -4,6 +4,23 @@ import { css } from 'lit';
 
 /** Light-DOM styles, identical to `@und-ui/css` (radio.css). */
 export const radioStyles = css`
+  /*
+ * .und-radio / .und-radio-group: the CSS-only twin of <und-radio-group> and
+ * <und-radio>. Use a native <fieldset> and <legend> for the group; native
+ * radios that share a name already get arrow-key navigation.
+ *
+ *   <fieldset class="und-radio-group">
+ *     <legend class="und-field__label">Delivery</legend>
+ *     <div class="und-radio">
+ *       <span class="und-radio__control">
+ *         <input class="und-radio__input" type="radio" id="d1" name="delivery" value="std" />
+ *       </span>
+ *       <label class="und-radio__label" for="d1">Standard</label>
+ *     </div>
+ *   </fieldset>
+ *
+ * Modifier: .und-radio-group--horizontal.
+ */
   @layer und.components {
     .und-radio-group {
       display: flex;
@@ -49,26 +66,48 @@ export const radioStyles = css`
 
     .und-radio__input {
       box-sizing: border-box;
-      inline-size: var(--und-radio-size, 1.125rem);
-      block-size: var(--und-radio-size, 1.125rem);
+      inline-size: var(--und-radio-size, 1.5rem);
+      block-size: var(--und-radio-size, 1.5rem);
       margin: 0;
-      border: var(--und-border-width-thick, 2px) solid var(--und-border-control, #898c96);
+      border: var(--und-border-width, 1px) solid var(--und-border-control, #898c96);
       border-radius: 50%;
       background: var(--und-bg-surface, #fff);
       cursor: pointer;
       appearance: none;
       transition:
-        border-color var(--und-motion-hover, 130ms) ease,
-        border-width var(--und-motion-press, 80ms) ease;
+        background-color var(--und-motion-hover, 130ms) ease,
+        border-color var(--und-motion-hover, 130ms) ease;
     }
 
-    .und-radio__input:hover {
-      border-color: var(--und-border-control-hover, #7d808a);
+    @media (hover: hover) and (forced-colors: none) {
+      .und-radio__input:hover:not(:checked, :disabled) {
+        border-color: color-mix(in srgb, var(--und-border-control, #898c96), currentcolor 20%);
+        background: color-mix(in srgb, var(--und-bg-surface, #fff), currentcolor 5%);
+      }
+
+      .und-radio__input:hover:checked:not(:disabled) {
+        --_fill: color-mix(in srgb, var(--und-accent-solid, #504bf2), currentcolor 15%);
+      }
     }
 
+    /* Checked: accent disc with an on-accent dot, 10/24 of the circle. */
     .und-radio__input:checked {
-      border-width: calc(var(--und-radio-size, 1.125rem) * 0.3);
-      border-color: var(--und-accent-solid, #504bf2);
+      --_fill: var(--und-accent-solid, #504bf2);
+
+      border-color: var(--_fill);
+      background: radial-gradient(
+        circle closest-side,
+        var(--und-fg-on-accent, #fff) 0 41%,
+        var(--_fill) 43%
+      );
+    }
+
+    .und-radio__input:disabled {
+      border-color: var(--und-border-subtle, #d2d4dc);
+    }
+
+    .und-radio__input:disabled:not(:checked) {
+      background: var(--und-bg-muted, #f1f2f6);
     }
 
     .und-radio__input:focus-visible {
@@ -86,7 +125,7 @@ export const radioStyles = css`
     }
 
     .und-radio:has(.und-radio__input:disabled) {
-      opacity: var(--und-disabled-opacity, 0.55);
+      opacity: var(--und-disabled-opacity, 0.5);
     }
 
     .und-radio:has(.und-radio__input:disabled) .und-radio__input,
@@ -110,6 +149,7 @@ export const radioStyles = css`
 
       .und-radio__input:checked {
         border-color: Highlight;
+        background: radial-gradient(circle closest-side, HighlightText 0 41%, Highlight 43%);
       }
 
       .und-radio__input:focus-visible {

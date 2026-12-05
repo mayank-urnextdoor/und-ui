@@ -4,6 +4,19 @@ import { css } from 'lit';
 
 /** Light-DOM styles, identical to `@und-ui/css` (switch.css). */
 export const switchStyles = css`
+  /*
+ * .und-switch: the CSS-only twin of <und-switch>. A native checkbox with
+ * role="switch" is the track, so it keeps native toggling, form submission
+ * and validation; the thumb is decorative.
+ *
+ *   <div class="und-switch">
+ *     <span class="und-switch__control">
+ *       <input class="und-switch__input" type="checkbox" role="switch" id="wifi" name="wifi" />
+ *       <span class="und-switch__thumb" aria-hidden="true"></span>
+ *     </span>
+ *     <label class="und-switch__label" for="wifi">Wi-Fi</label>
+ *   </div>
+ */
   @layer und.components {
     .und-switch {
       display: grid;
@@ -20,10 +33,11 @@ export const switchStyles = css`
     }
 
     .und-switch__control {
-      --_track-w: var(--und-switch-width, 2.25rem);
-      --_track-h: var(--und-switch-height, 1.25rem);
-      --_inset: 0.1875rem;
-      --_thumb: calc(var(--_track-h) - 2 * var(--_inset));
+      --_track-w: var(--und-switch-width, 2.5rem);
+      --_track-h: var(--und-switch-height, 1.5rem);
+      --_thumb: var(--und-switch-thumb-off, 1rem);
+      --_thumb-on: var(--und-switch-thumb-on, 1.25rem);
+      --_off: var(--und-switch-off-bg, var(--und-border-control, #898c96));
 
       position: relative;
       display: inline-grid;
@@ -36,9 +50,9 @@ export const switchStyles = css`
       inline-size: var(--_track-w);
       block-size: var(--_track-h);
       margin: 0;
-      border: var(--und-border-width-thick, 2px) solid var(--und-border-control, #898c96);
+      border: 0;
       border-radius: 999px;
-      background: var(--und-border-control, #898c96);
+      background: var(--_off);
       cursor: pointer;
       appearance: none;
       transition:
@@ -46,9 +60,10 @@ export const switchStyles = css`
         border-color var(--und-motion-hover, 130ms) ease;
     }
 
-    .und-switch__input:hover {
-      border-color: var(--und-border-control-hover, #7d808a);
-      background: var(--und-border-control-hover, #7d808a);
+    @media (hover: hover) and (forced-colors: none) {
+      .und-switch__input:hover:not(:checked, :disabled) {
+        background: color-mix(in srgb, var(--_off), currentcolor 5%);
+      }
     }
 
     .und-switch__input:focus-visible {
@@ -57,35 +72,42 @@ export const switchStyles = css`
     }
 
     .und-switch__input:checked {
-      border-color: var(--und-accent-solid, #504bf2);
       background: var(--und-accent-solid, #504bf2);
     }
 
-    .und-switch__input:checked:hover {
-      border-color: var(--und-accent-solid-hover, #473de4);
-      background: var(--und-accent-solid-hover, #473de4);
+    @media (hover: hover) and (forced-colors: none) {
+      .und-switch__input:checked:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--und-accent-solid, #504bf2), currentcolor 15%);
+      }
     }
 
     .und-switch__input[aria-invalid='true'] {
-      border-color: var(--und-status-danger-fg, #b81e27);
+      box-shadow: 0 0 0 var(--und-border-width, 1px) var(--und-status-danger-fg, #b81e27);
     }
 
     .und-switch__thumb {
       position: absolute;
       inset-block-start: 50%;
-      inset-inline-start: var(--_inset);
+      inset-inline-start: calc((var(--_track-h) - var(--_thumb)) / 2);
       box-sizing: border-box;
       inline-size: var(--_thumb);
       block-size: var(--_thumb);
       border-radius: 50%;
       background: var(--und-bg-surface, #fff);
+      box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 0.2));
       pointer-events: none;
       translate: 0 -50%;
-      transition: inset-inline-start var(--und-motion-press, 80ms) ease;
+      transition-duration: var(--und-duration-fast, 175ms);
+      transition-property: inset-inline-start, inline-size, block-size;
+      transition-timing-function: var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
     }
 
     .und-switch__input:checked + .und-switch__thumb {
-      inset-inline-start: calc(var(--_track-w) - var(--_thumb) - var(--_inset));
+      inset-inline-start: calc(
+        var(--_track-w) - var(--_thumb-on) - (var(--_track-h) - var(--_thumb-on)) / 2
+      );
+      inline-size: var(--_thumb-on);
+      block-size: var(--_thumb-on);
     }
 
     .und-switch__label {
@@ -94,7 +116,7 @@ export const switchStyles = css`
     }
 
     .und-switch:has(.und-switch__input:disabled) {
-      opacity: var(--und-disabled-opacity, 0.55);
+      opacity: var(--und-disabled-opacity, 0.5);
     }
 
     .und-switch:has(.und-switch__input:disabled) .und-switch__input,
@@ -117,7 +139,7 @@ export const switchStyles = css`
 
       .und-switch__input,
       .und-switch__input:hover {
-        border-color: CanvasText;
+        border: 1px solid CanvasText;
         background: Canvas;
       }
 

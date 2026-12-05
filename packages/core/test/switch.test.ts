@@ -79,8 +79,10 @@ describe('und-switch', () => {
     const thumbOf = (el: UndSwitch): DOMRect =>
       el.querySelector('.und-switch__thumb')!.getBoundingClientRect();
     const trackOf = (el: UndSwitch): DOMRect => inputOf(el).getBoundingClientRect();
-    expect(thumbOf(ltr).left - trackOf(ltr).left).toBeGreaterThan(trackOf(ltr).width / 2 - 2);
-    expect(thumbOf(rtl).right - trackOf(rtl).left).toBeLessThan(trackOf(rtl).width / 2 + 2);
+    await vi.waitFor(() => {
+      expect(thumbOf(ltr).left - trackOf(ltr).left).toBeGreaterThanOrEqual(trackOf(ltr).width / 2 - 2);
+      expect(thumbOf(rtl).right - trackOf(rtl).left).toBeLessThanOrEqual(trackOf(rtl).width / 2 + 2);
+    });
   });
 
   it('has no axe violations in its documented states', async () => {

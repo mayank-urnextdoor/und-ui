@@ -4,6 +4,23 @@ import { css } from 'lit';
 
 /** Light-DOM styles, identical to `@und-ui/css` (checkbox.css). */
 export const checkboxStyles = css`
+  /*
+ * .und-checkbox: the CSS-only twin of <und-checkbox>. The native checkbox is
+ * the visible box (appearance: none), so it keeps native semantics, the
+ * indeterminate (mixed) state, form submission and validation.
+ *
+ *   <div class="und-checkbox">
+ *     <span class="und-checkbox__control">
+ *       <input class="und-checkbox__input" type="checkbox" id="terms" name="terms" />
+ *       <svg class="und-checkbox__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+ *         <path class="und-checkbox__check" d="M3.5 8.5l3 3 6-7" />
+ *         <path class="und-checkbox__dash" d="M4 8h8" />
+ *       </svg>
+ *     </span>
+ *     <label class="und-checkbox__label" for="terms">I accept the terms</label>
+ *     <p class="und-field__description">Optional description.</p>
+ *   </div>
+ */
   @layer und.components {
     .und-checkbox {
       display: grid;
@@ -30,15 +47,15 @@ export const checkboxStyles = css`
     .und-checkbox__icon {
       grid-area: 1 / 1;
       box-sizing: border-box;
-      inline-size: var(--und-checkbox-size, 1.125rem);
-      block-size: var(--und-checkbox-size, 1.125rem);
+      inline-size: var(--und-checkbox-size, 1.5rem);
+      block-size: var(--und-checkbox-size, 1.5rem);
     }
 
     .und-checkbox__input {
       appearance: none;
       margin: 0;
-      border: var(--und-border-width-thick, 2px) solid var(--und-border-control, #898c96);
-      border-radius: var(--und-checkbox-radius, 0.25rem);
+      border: var(--und-border-width, 1px) solid var(--und-border-control, #898c96);
+      border-radius: var(--und-checkbox-radius, var(--und-shape-control, 0.375rem));
       background: var(--und-bg-surface, #fff);
       cursor: pointer;
       transition:
@@ -46,14 +63,30 @@ export const checkboxStyles = css`
         border-color var(--und-motion-hover, 130ms) ease;
     }
 
-    .und-checkbox__input:hover {
-      border-color: var(--und-border-control-hover, #7d808a);
+    @media (hover: hover) and (forced-colors: none) {
+      .und-checkbox__input:hover:not(:checked, :indeterminate, :disabled) {
+        border-color: color-mix(in srgb, var(--und-border-control, #898c96), currentcolor 20%);
+        background: color-mix(in srgb, var(--und-bg-surface, #fff), currentcolor 5%);
+      }
+
+      .und-checkbox__input:hover:is(:checked, :indeterminate):not(:disabled) {
+        border-color: color-mix(in srgb, var(--und-accent-solid, #504bf2), currentcolor 15%);
+        background: color-mix(in srgb, var(--und-accent-solid, #504bf2), currentcolor 15%);
+      }
     }
 
     .und-checkbox__input:checked,
     .und-checkbox__input:indeterminate {
       border-color: var(--und-accent-solid, #504bf2);
       background: var(--und-accent-solid, #504bf2);
+    }
+
+    .und-checkbox__input:disabled {
+      border-color: var(--und-border-subtle, #d2d4dc);
+    }
+
+    .und-checkbox__input:disabled:not(:checked, :indeterminate) {
+      background: var(--und-bg-muted, #f1f2f6);
     }
 
     .und-checkbox__input:focus-visible {
@@ -91,7 +124,7 @@ export const checkboxStyles = css`
     }
 
     .und-checkbox:has(.und-checkbox__input:disabled) {
-      opacity: var(--und-disabled-opacity, 0.55);
+      opacity: var(--und-disabled-opacity, 0.5);
     }
 
     .und-checkbox:has(.und-checkbox__input:disabled) .und-checkbox__input,

@@ -7837,6 +7837,20 @@
             },
             {
               "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "control",
               "type": {
                 "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
@@ -8350,6 +8364,19 @@
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
               }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
             }
           ],
           "superclass": {
@@ -8831,6 +8858,20 @@
               "attribute": "label-hidden",
               "default": "false",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -9385,6 +9426,19 @@
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -14605,6 +14659,20 @@
             },
             {
               "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "control",
               "type": {
                 "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
@@ -15235,6 +15303,19 @@
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -16030,6 +16111,20 @@
             },
             {
               "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "control",
               "type": {
                 "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
@@ -16647,6 +16742,19 @@
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -19652,6 +19760,20 @@
             },
             {
               "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "control",
               "type": {
                 "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
@@ -20190,6 +20312,19 @@
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
               }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
             }
           ],
           "superclass": {
@@ -20506,6 +20641,16 @@
               "attribute": "label-hidden",
               "default": "false",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip"
             },
             {
               "kind": "field",
@@ -20916,12 +21061,51 @@
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
               "default": "false"
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip"
             }
           ],
           "superclass": {
             "name": "UndElement",
             "module": "/src/base/UndElement.js"
           }
+        },
+        {
+          "kind": "function",
+          "name": "syncLabelTooltip",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "label",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "name": "labelText",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Puts an info button after the label: label and button share a row\n(`.und-field__label-row`), because a button inside a `<label>` would join\nthe control's accessible name and activate it."
         }
       ],
       "exports": [
@@ -20930,6 +21114,14 @@
           "name": "UndFieldElement",
           "declaration": {
             "name": "UndFieldElement",
+            "module": "src/components/form-field/field-base.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "syncLabelTooltip",
+          "declaration": {
+            "name": "syncLabelTooltip",
             "module": "src/components/form-field/field-base.ts"
           }
         }
@@ -20955,7 +21147,7 @@
               }
             }
           ],
-          "description": "Replaces built-in field strings (for example with a Hindi bundle). Only the\nknown keys (`errorPrefix`, `required`, `optional`, `warningPrefix`,\n`successPrefix`, `clear`) with string values are\nread, from the object's own properties; anything else is ignored."
+          "description": "Replaces built-in field strings (for example with a Hindi bundle). Only the\nknown keys (`errorPrefix`, `required`, `optional`, `warningPrefix`,\n`successPrefix`, `clear`, `about`) with string values are\nread, from the object's own properties; anything else is ignored."
         },
         {
           "kind": "function",
@@ -21336,6 +21528,50 @@
             },
             {
               "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Non-blocking status: `warning` or `success` (or `error`, which marks the\ncontrol invalid without a custom validity message). A non-empty `error`\nalways wins.",
+              "attribute": "status",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "statusMessage",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status`.",
+              "attribute": "status-message"
+            },
+            {
+              "kind": "field",
+              "name": "statusVariant",
+              "privacy": "public",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "`detached` (default: its own box with an icon) or `attached` (tucked\nunder a bordered control such as a native input styled as a text field).",
+              "attribute": "status-variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility tree.",
+              "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#id",
               "privacy": "private",
               "readonly": true
@@ -21478,6 +21714,43 @@
               "fieldName": "optional",
               "attribute": "optional",
               "default": "false"
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "'error' | 'warning' | 'success' | undefined"
+              },
+              "description": "Non-blocking status: `warning` or `success` (or `error`, which marks the\ncontrol invalid without a custom validity message). A non-empty `error`\nalways wins.",
+              "fieldName": "status",
+              "attribute": "status"
+            },
+            {
+              "name": "status-message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Message shown for `status`.",
+              "fieldName": "statusMessage",
+              "attribute": "status-message"
+            },
+            {
+              "name": "status-variant",
+              "type": {
+                "text": "'attached' | 'detached' | undefined"
+              },
+              "description": "`detached` (default: its own box with an icon) or `attached` (tucked\nunder a bordered control such as a native input styled as a text field).",
+              "fieldName": "statusVariant",
+              "attribute": "status-variant"
+            },
+            {
+              "name": "label-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the label and description visually; they stay in the accessibility tree.",
+              "fieldName": "labelHidden",
+              "attribute": "label-hidden",
+              "default": "false"
             }
           ],
           "superclass": {
@@ -21540,6 +21813,17 @@
             },
             {
               "kind": "field",
+              "name": "direction",
+              "privacy": "public",
+              "type": {
+                "text": "'vertical' | 'horizontal' | 'horizontal-labels' | undefined"
+              },
+              "description": "Field arrangement: `vertical` (stacked, labels on top), `horizontal`\n(one equal column per field) or `horizontal-labels` (a label column,\nstacking when narrow; same as the default). Overrides `labels`.",
+              "attribute": "direction",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "labels",
               "privacy": "public",
               "type": {
@@ -21551,6 +21835,15 @@
             }
           ],
           "attributes": [
+            {
+              "name": "direction",
+              "type": {
+                "text": "'vertical' | 'horizontal' | 'horizontal-labels' | undefined"
+              },
+              "description": "Field arrangement: `vertical` (stacked, labels on top), `horizontal`\n(one equal column per field) or `horizontal-labels` (a label column,\nstacking when narrow; same as the default). Overrides `labels`.",
+              "fieldName": "direction",
+              "attribute": "direction"
+            },
             {
               "name": "labels",
               "type": {
@@ -23875,6 +24168,17 @@
             },
             {
               "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'xsm' | 'sm' | 'md' | 'lg' | undefined"
+              },
+              "description": "Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px).\nThe hit area stays at least 24px.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "open",
               "privacy": "public",
               "type": {
@@ -23960,6 +24264,15 @@
               "fieldName": "placement",
               "attribute": "placement",
               "default": "'bottom'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'xsm' | 'sm' | 'md' | 'lg' | undefined"
+              },
+              "description": "Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px).\nThe hit area stays at least 24px.",
+              "fieldName": "size",
+              "attribute": "size"
             },
             {
               "name": "open",
@@ -24684,6 +24997,20 @@
               "attribute": "label-hidden",
               "default": "false",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -25440,6 +25767,19 @@
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -30986,6 +31326,20 @@
             },
             {
               "kind": "field",
+              "name": "defaultStatusVariant",
+              "type": {
+                "text": "'attached' | 'detached'"
+              },
+              "static": true,
+              "default": "'attached'",
+              "description": "Status placement when `status-variant` is not set.",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "lightStyles",
               "type": {
                 "text": "readonly CSSResult[]"
@@ -31175,10 +31529,36 @@
             },
             {
               "kind": "field",
+              "name": "units",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Unit text shown after the number (\"kg\", \"%\"), outside the value.",
+              "attribute": "units"
+            },
+            {
+              "kind": "field",
               "name": "#hidden",
               "privacy": "private",
               "type": {
                 "text": "HTMLInputElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#units",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#status",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
               }
             },
             {
@@ -31579,20 +31959,6 @@
             },
             {
               "kind": "field",
-              "name": "defaultStatusVariant",
-              "type": {
-                "text": "'attached' | 'detached'"
-              },
-              "static": true,
-              "default": "'detached'",
-              "description": "Status placement when `status-variant` is not set.",
-              "inheritedFrom": {
-                "name": "UndFieldElement",
-                "module": "src/components/form-field/field-base.ts"
-              }
-            },
-            {
-              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -31751,6 +32117,20 @@
               "attribute": "label-hidden",
               "default": "false",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -32276,6 +32656,15 @@
               "attribute": "placeholder"
             },
             {
+              "name": "units",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Unit text shown after the number (\"kg\", \"%\"), outside the value.",
+              "fieldName": "units",
+              "attribute": "units"
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string | undefined"
@@ -32417,6 +32806,19 @@
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -38760,6 +39162,20 @@
             },
             {
               "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "control",
               "type": {
                 "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
@@ -39307,6 +39723,19 @@
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -42446,6 +42875,20 @@
             },
             {
               "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "control",
               "type": {
                 "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
@@ -43060,6 +43503,19 @@
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -44423,6 +44879,20 @@
             },
             {
               "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "control",
               "type": {
                 "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
@@ -44967,6 +45437,19 @@
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -47031,6 +47514,20 @@
             },
             {
               "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "control",
               "type": {
                 "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
@@ -47708,6 +48205,19 @@
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -48400,6 +48910,20 @@
             },
             {
               "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "control",
               "type": {
                 "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
@@ -49026,6 +49550,19 @@
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
@@ -49858,6 +50395,20 @@
             },
             {
               "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "attribute": "label-tooltip",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "control",
               "type": {
                 "text": "HTMLInputElement | HTMLTextAreaElement | undefined"
@@ -50480,6 +51031,19 @@
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndFieldElement",
+                "module": "src/components/form-field/field-base.ts"
+              }
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip",
               "inheritedFrom": {
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
