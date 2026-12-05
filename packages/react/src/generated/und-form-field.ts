@@ -7,7 +7,7 @@ import '@und-ui/core/form-field.js';
 import type { UndFormField as UndFormFieldElement } from '@und-ui/core';
 
 export interface UndFormFieldProps
-  extends Omit<HTMLAttributes<UndFormFieldElement>, 'label' | 'description' | 'error' | 'required' | 'optional'> {
+  extends Omit<HTMLAttributes<UndFormFieldElement>, 'label' | 'description' | 'error' | 'required' | 'optional' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden'> {
   /** Visible label text. */
   label?: UndFormFieldElement['label'];
   /** Help text under the label, referenced by `aria-describedby`. */
@@ -18,6 +18,14 @@ export interface UndFormFieldProps
   required?: UndFormFieldElement['required'];
   /** Shows an "(optional)" marker after the label. */
   optional?: UndFormFieldElement['optional'];
+  /** Non-blocking status: `warning` or `success` (or `error`, which marks the control invalid without a custom validity message). A non-empty `error` always wins. */
+  status?: UndFormFieldElement['status'];
+  /** Message shown for `status`. */
+  statusMessage?: UndFormFieldElement['statusMessage'];
+  /** `detached` (default: its own box with an icon) or `attached` (tucked under a bordered control such as a native input styled as a text field). */
+  statusVariant?: UndFormFieldElement['statusVariant'];
+  /** Hides the label and description visually; they stay in the accessibility tree. */
+  labelHidden?: UndFormFieldElement['labelHidden'];
   ref?: Ref<UndFormFieldElement>;
 }
 

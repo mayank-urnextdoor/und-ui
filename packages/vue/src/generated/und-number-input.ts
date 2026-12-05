@@ -41,6 +41,8 @@ export const UndNumberInput = defineComponent({
     readOnly: { type: Boolean as PropType<UndNumberInputElement['readOnly']>, default: undefined },
     /** Placeholder hint. Never a substitute for a label. */
     placeholder: { type: String as PropType<UndNumberInputElement['placeholder']>, default: undefined },
+    /** Unit text shown after the number ("kg", "%"), outside the value. */
+    units: { type: String as PropType<UndNumberInputElement['units']>, default: undefined },
     /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
     label: { type: String as PropType<UndNumberInputElement['label']>, default: undefined },
     /** Help text under the label, referenced by `aria-describedby`. */
@@ -55,6 +57,16 @@ export const UndNumberInput = defineComponent({
     disabled: { type: Boolean as PropType<UndNumberInputElement['disabled']>, default: undefined },
     /** Name submitted with the form data. */
     name: { type: String as PropType<UndNumberInputElement['name']>, default: undefined },
+    /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+    status: { type: String as PropType<UndNumberInputElement['status']>, default: undefined },
+    /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+    statusMessage: { type: String as PropType<UndNumberInputElement['statusMessage']>, default: undefined },
+    /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+    statusVariant: { type: String as PropType<UndNumberInputElement['statusVariant']>, default: undefined },
+    /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+    labelHidden: { type: Boolean as PropType<UndNumberInputElement['labelHidden']>, default: undefined },
+    /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+    labelTooltip: { type: String as PropType<UndNumberInputElement['labelTooltip']>, default: undefined },
     /** `v-model` value, bound to `value`. */
     modelValue: { type: null as unknown as PropType<UndNumberInputElement['value']>, default: undefined },
   },

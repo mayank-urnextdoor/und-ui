@@ -80,8 +80,12 @@ describe('und-switch', () => {
       el.querySelector('.und-switch__thumb')!.getBoundingClientRect();
     const trackOf = (el: UndSwitch): DOMRect => inputOf(el).getBoundingClientRect();
     await vi.waitFor(() => {
-      expect(thumbOf(ltr).left - trackOf(ltr).left).toBeGreaterThanOrEqual(trackOf(ltr).width / 2 - 2);
-      expect(thumbOf(rtl).right - trackOf(rtl).left).toBeLessThanOrEqual(trackOf(rtl).width / 2 + 2);
+      expect(thumbOf(ltr).left - trackOf(ltr).left).toBeGreaterThanOrEqual(
+        trackOf(ltr).width / 2 - 2,
+      );
+      expect(thumbOf(rtl).right - trackOf(rtl).left).toBeLessThanOrEqual(
+        trackOf(rtl).width / 2 + 2,
+      );
     });
   });
 

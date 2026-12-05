@@ -287,8 +287,11 @@ export interface UndIntrinsicElements {
     /** The popover is about to open or close (from `und-popover`). */
     'onund-open-change'?: (event: UndEvent<CustomEvent<{ open: boolean; reason: string }>, UndInfoTipElement>) => void;
   };
-  'und-input-group': Omit<UndInputGroupProps, 'onInput' | 'onChange'> &
-    Pick<HTMLAttributes<UndInputGroupElement>, 'onInput' | 'onChange'>;
+  'und-input-group': Omit<UndInputGroupProps, 'onInput' | 'onChange' | 'onUndClear'> &
+    Pick<HTMLAttributes<UndInputGroupElement>, 'onInput' | 'onChange'> & {
+    /** The clear button emptied the input (an `input` event fires too). */
+    'onund-clear'?: (event: UndEvent<CustomEvent<unknown>, UndInputGroupElement>) => void;
+  };
   'und-kbd': UndKbdProps;
   'und-lightbox': Omit<UndLightboxProps, 'onUndIndexChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> & {
     /** The shown image changed. */
@@ -418,8 +421,11 @@ export interface UndIntrinsicElements {
     'onund-change'?: (event: UndEvent<CustomEvent<unknown>, UndTabsElement>) => void;
   };
   'und-text': UndTextProps;
-  'und-text-field': Omit<UndTextFieldProps, 'onInput' | 'onChange'> &
-    Pick<HTMLAttributes<UndTextFieldElement>, 'onInput' | 'onChange'>;
+  'und-text-field': Omit<UndTextFieldProps, 'onUndClear' | 'onInput' | 'onChange'> &
+    Pick<HTMLAttributes<UndTextFieldElement>, 'onInput' | 'onChange'> & {
+    /** The clear button emptied the input (an `input` event fires too). */
+    'onund-clear'?: (event: UndEvent<CustomEvent<unknown>, UndTextFieldElement>) => void;
+  };
   'und-textarea': Omit<UndTextareaProps, 'onInput' | 'onChange'> &
     Pick<HTMLAttributes<UndTextareaElement>, 'onInput' | 'onChange'>;
   'und-thumbnail': Omit<UndThumbnailProps, 'onUndLoad' | 'onUndError'> & {

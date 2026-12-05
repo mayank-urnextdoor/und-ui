@@ -4,6 +4,30 @@ import { css } from 'lit';
 
 /** Light-DOM styles, identical to `@und-ui/css` (file-input.css). */
 export const fileInputStyles = css`
+  /*
+ * .und-file-input: the CSS-only twin of <und-file-input>. A native
+ * <input type="file"> sits in a drop zone; its own "Choose files" button
+ * stays the keyboard and screen reader control. Dropping needs the component
+ * (or a few lines of script); without JS the zone is simply a styled input.
+ *
+ *   <div class="und-field">
+ *     <label class="und-field__label" for="cv">CV</label>
+ *     <p class="und-field__description" id="cv-hint">PDF, up to 2 MB.</p>
+ *     <div class="und-file-input">
+ *       <input class="und-file-input__input" type="file" id="cv" name="cv" accept=".pdf" aria-describedby="cv-hint" />
+ *       <p class="und-file-input__prompt">or drop a file here</p>
+ *     </div>
+ *     <ul class="und-file-input__list">
+ *       <li class="und-file-input__item">
+ *         <span class="und-file-input__name">cv.pdf</span>
+ *         <span class="und-file-input__size">120 KB</span>
+ *         <button class="und-file-input__remove" type="button" aria-label="Remove cv.pdf">Remove</button>
+ *       </li>
+ *     </ul>
+ *   </div>
+ *
+ * Modifier: .und-file-input--dragging (a file is over the zone).
+ */
   @layer und.components {
     .und-file-input {
       box-sizing: border-box;

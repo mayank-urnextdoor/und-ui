@@ -102,17 +102,17 @@ export const radioStyles = css`
       );
     }
 
+    .und-radio__input:focus-visible {
+      outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
+      outline-offset: var(--und-focus-offset, 2px);
+    }
+
     .und-radio__input:disabled {
       border-color: var(--und-border-subtle, #d2d4dc);
     }
 
     .und-radio__input:disabled:not(:checked) {
       background: var(--und-bg-muted, #f1f2f6);
-    }
-
-    .und-radio__input:focus-visible {
-      outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
-      outline-offset: var(--und-focus-offset, 2px);
     }
 
     .und-radio__input[aria-invalid='true'] {

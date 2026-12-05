@@ -1,4 +1,5 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-switch: the CSS-only twin of <und-switch>. A native checkbox with
  * role="switch" is the track, so it keeps native toggling, form submission
@@ -89,7 +90,7 @@
     block-size: var(--_thumb);
     border-radius: 50%;
     background: var(--und-bg-surface, #fff);
-    box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 0.2));
+    box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 20%));
     pointer-events: none;
     translate: 0 -50%;
     transition-duration: var(--und-duration-fast, 175ms);
@@ -98,7 +99,9 @@
   }
 
   .und-switch__input:checked + .und-switch__thumb {
-    inset-inline-start: calc(var(--_track-w) - var(--_thumb-on) - (var(--_track-h) - var(--_thumb-on)) / 2);
+    inset-inline-start: calc(
+      var(--_track-w) - var(--_thumb-on) - (var(--_track-h) - var(--_thumb-on)) / 2
+    );
     inline-size: var(--_thumb-on);
     block-size: var(--_thumb-on);
   }

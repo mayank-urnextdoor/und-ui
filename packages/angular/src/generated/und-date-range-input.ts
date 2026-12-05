@@ -197,6 +197,51 @@ export class UndDateRangeInput {
     return this.#el.name;
   }
 
+  /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+  @Input()
+  set status(value: UndDateRangeInputElement['status']) {
+    this.#el.status = value;
+  }
+  get status(): UndDateRangeInputElement['status'] {
+    return this.#el.status;
+  }
+
+  /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+  @Input()
+  set statusMessage(value: UndDateRangeInputElement['statusMessage']) {
+    this.#el.statusMessage = value;
+  }
+  get statusMessage(): UndDateRangeInputElement['statusMessage'] {
+    return this.#el.statusMessage;
+  }
+
+  /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+  @Input()
+  set statusVariant(value: UndDateRangeInputElement['statusVariant']) {
+    this.#el.statusVariant = value;
+  }
+  get statusVariant(): UndDateRangeInputElement['statusVariant'] {
+    return this.#el.statusVariant;
+  }
+
+  /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+  @Input({ transform: booleanAttribute })
+  set labelHidden(value: boolean) {
+    this.#el.labelHidden = value;
+  }
+  get labelHidden(): UndDateRangeInputElement['labelHidden'] {
+    return this.#el.labelHidden;
+  }
+
+  /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+  @Input()
+  set labelTooltip(value: UndDateRangeInputElement['labelTooltip']) {
+    this.#el.labelTooltip = value;
+  }
+  get labelTooltip(): UndDateRangeInputElement['labelTooltip'] {
+    return this.#el.labelTooltip;
+  }
+
   /** The range was committed: both dates are set or both are empty. */
   @Output() readonly undChange = new EventEmitter<CustomEvent<{ start: string; end: string }>>();
 

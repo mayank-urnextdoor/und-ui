@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-file-input: the CSS-only twin of <und-file-input>. A native
  * <input type="file"> sits in a drop zone; its own "Choose files" button

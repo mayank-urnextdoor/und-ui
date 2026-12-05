@@ -94,7 +94,7 @@ export const switchStyles = css`
       block-size: var(--_thumb);
       border-radius: 50%;
       background: var(--und-bg-surface, #fff);
-      box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 0.2));
+      box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 20%));
       pointer-events: none;
       translate: 0 -50%;
       transition-duration: var(--und-duration-fast, 175ms);

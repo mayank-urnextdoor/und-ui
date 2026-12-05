@@ -8,7 +8,7 @@ import type { UndDateRangeInput as UndDateRangeInputElement } from '@und-ui/core
 import { type UndEvent } from './shared.js';
 
 export interface UndDateRangeInputProps
-  extends Omit<HTMLAttributes<UndDateRangeInputElement>, 'start' | 'end' | 'defaultStart' | 'defaultEnd' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'weekStart' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'onUndChange' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndDateRangeInputElement>, 'start' | 'end' | 'defaultStart' | 'defaultEnd' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'weekStart' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onUndChange' | 'onInput' | 'onChange'> {
   /** Range start, `YYYY-MM-DD`, or empty. */
   start?: UndDateRangeInputElement['start'];
   /** Range end, `YYYY-MM-DD`, or empty. */
@@ -49,6 +49,16 @@ export interface UndDateRangeInputProps
   disabled?: UndDateRangeInputElement['disabled'];
   /** Name submitted with the form data. */
   name?: UndDateRangeInputElement['name'];
+  /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+  status?: UndDateRangeInputElement['status'];
+  /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+  statusMessage?: UndDateRangeInputElement['statusMessage'];
+  /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+  statusVariant?: UndDateRangeInputElement['statusVariant'];
+  /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+  labelHidden?: UndDateRangeInputElement['labelHidden'];
+  /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+  labelTooltip?: UndDateRangeInputElement['labelTooltip'];
   /** The range was committed: both dates are set or both are empty. */
   onUndChange?: (event: UndEvent<CustomEvent<{ start: string; end: string }>, UndDateRangeInputElement>) => void;
   /** Native input event of either text input. */

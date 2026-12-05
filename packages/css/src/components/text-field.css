@@ -24,7 +24,10 @@
     --_border: var(--und-border-control, #898c96);
     --_ring: color-mix(in srgb, var(--_border) 30%, transparent);
     --_focus-border: var(--und-accent-solid, #4b4dd5);
-    --_focus-ring: var(--und-field-focus-ring, color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent));
+    --_focus-ring: var(
+      --und-field-focus-ring,
+      color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
+    );
     --_height: var(--und-text-field-height, var(--und-control-height-md, 2.5rem));
 
     position: relative;

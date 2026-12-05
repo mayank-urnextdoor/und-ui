@@ -8,11 +8,13 @@ import type { UndInfoTip as UndInfoTipElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndInfoTipProps
-  extends Omit<HTMLAttributes<UndInfoTipElement>, 'label' | 'placement' | 'open' | 'onUndOpenChange'> {
+  extends Omit<HTMLAttributes<UndInfoTipElement>, 'label' | 'placement' | 'size' | 'open' | 'onUndOpenChange'> {
   /** Accessible name of the button and the popover (localise it). */
   label?: UndInfoTipElement['label'];
   /** Preferred side of the popover relative to the button. */
   placement?: UndInfoTipElement['placement'];
+  /** Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px). The hit area stays at least 24px. */
+  size?: UndInfoTipElement['size'];
   /** Whether the popover is open. */
   open?: UndInfoTipElement['open'];
   /** The popover is about to open or close (from `und-popover`). */

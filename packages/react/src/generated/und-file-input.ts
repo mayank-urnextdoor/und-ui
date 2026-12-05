@@ -8,7 +8,7 @@ import type { UndFileInput as UndFileInputElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndFileInputProps
-  extends Omit<HTMLAttributes<UndFileInputElement>, 'accept' | 'multiple' | 'maxSize' | 'maxFiles' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'onChange' | 'onUndReject'> {
+  extends Omit<HTMLAttributes<UndFileInputElement>, 'accept' | 'multiple' | 'maxSize' | 'maxFiles' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onChange' | 'onUndReject'> {
   /** Accepted file types, as on a native file input: extensions (`.pdf`), MIME types (`image/png`) or wildcards (`image/*`), comma-separated. */
   accept?: UndFileInputElement['accept'];
   /** Allows choosing and dropping several files. */
@@ -31,6 +31,16 @@ export interface UndFileInputProps
   disabled?: UndFileInputElement['disabled'];
   /** Name submitted with the form data. */
   name?: UndFileInputElement['name'];
+  /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+  status?: UndFileInputElement['status'];
+  /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+  statusMessage?: UndFileInputElement['statusMessage'];
+  /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+  statusVariant?: UndFileInputElement['statusVariant'];
+  /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+  labelHidden?: UndFileInputElement['labelHidden'];
+  /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+  labelTooltip?: UndFileInputElement['labelTooltip'];
   /** The selection changed (pick, drop or remove). Read `files` for the accepted files. */
   onChange?: (event: UndEvent<Event, UndFileInputElement>) => void;
   /** Some files were left out; the detail names them and why. */

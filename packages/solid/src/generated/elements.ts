@@ -500,6 +500,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name submitted with the form data. */
         name?: UndCheckboxElement['name'];
         'prop:name'?: UndCheckboxElement['name'];
+        /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+        status?: UndCheckboxElement['status'];
+        'prop:status'?: UndCheckboxElement['status'];
+        /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+        'status-message'?: UndCheckboxElement['statusMessage'];
+        'prop:statusMessage'?: UndCheckboxElement['statusMessage'];
+        /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+        'status-variant'?: UndCheckboxElement['statusVariant'];
+        'prop:statusVariant'?: UndCheckboxElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndCheckboxElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+        'label-tooltip'?: UndCheckboxElement['labelTooltip'];
+        'prop:labelTooltip'?: UndCheckboxElement['labelTooltip'];
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
@@ -819,6 +834,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name submitted with the form data. */
         name?: UndDateInputElement['name'];
         'prop:name'?: UndDateInputElement['name'];
+        /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+        status?: UndDateInputElement['status'];
+        'prop:status'?: UndDateInputElement['status'];
+        /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+        'status-message'?: UndDateInputElement['statusMessage'];
+        'prop:statusMessage'?: UndDateInputElement['statusMessage'];
+        /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+        'status-variant'?: UndDateInputElement['statusVariant'];
+        'prop:statusVariant'?: UndDateInputElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndDateInputElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+        'label-tooltip'?: UndDateInputElement['labelTooltip'];
+        'prop:labelTooltip'?: UndDateInputElement['labelTooltip'];
         'onUnd-change'?: (event: CustomEvent<{ value: string }>) => void;
         'onInput'?: (event: Event) => void;
         'onChange'?: (event: Event) => void;
@@ -884,6 +914,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name submitted with the form data. */
         name?: UndDateRangeInputElement['name'];
         'prop:name'?: UndDateRangeInputElement['name'];
+        /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+        status?: UndDateRangeInputElement['status'];
+        'prop:status'?: UndDateRangeInputElement['status'];
+        /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+        'status-message'?: UndDateRangeInputElement['statusMessage'];
+        'prop:statusMessage'?: UndDateRangeInputElement['statusMessage'];
+        /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+        'status-variant'?: UndDateRangeInputElement['statusVariant'];
+        'prop:statusVariant'?: UndDateRangeInputElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndDateRangeInputElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+        'label-tooltip'?: UndDateRangeInputElement['labelTooltip'];
+        'prop:labelTooltip'?: UndDateRangeInputElement['labelTooltip'];
         'onUnd-change'?: (event: CustomEvent<{ start: string; end: string }>) => void;
         'onInput'?: (event: Event) => void;
         'onChange'?: (event: Event) => void;
@@ -1062,6 +1107,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name submitted with the form data. */
         name?: UndFileInputElement['name'];
         'prop:name'?: UndFileInputElement['name'];
+        /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+        status?: UndFileInputElement['status'];
+        'prop:status'?: UndFileInputElement['status'];
+        /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+        'status-message'?: UndFileInputElement['statusMessage'];
+        'prop:statusMessage'?: UndFileInputElement['statusMessage'];
+        /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+        'status-variant'?: UndFileInputElement['statusVariant'];
+        'prop:statusVariant'?: UndFileInputElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndFileInputElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+        'label-tooltip'?: UndFileInputElement['labelTooltip'];
+        'prop:labelTooltip'?: UndFileInputElement['labelTooltip'];
         'onChange'?: (event: Event) => void;
         'onUnd-reject'?: (event: CustomEvent<unknown>) => void;
       };
@@ -1081,8 +1141,23 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Shows an "(optional)" marker after the label. */
         optional?: boolean;
         'prop:optional'?: UndFormFieldElement['optional'];
+        /** Non-blocking status: `warning` or `success` (or `error`, which marks the control invalid without a custom validity message). A non-empty `error` always wins. */
+        status?: UndFormFieldElement['status'];
+        'prop:status'?: UndFormFieldElement['status'];
+        /** Message shown for `status`. */
+        'status-message'?: UndFormFieldElement['statusMessage'];
+        'prop:statusMessage'?: UndFormFieldElement['statusMessage'];
+        /** `detached` (default: its own box with an icon) or `attached` (tucked under a bordered control such as a native input styled as a text field). */
+        'status-variant'?: UndFormFieldElement['statusVariant'];
+        'prop:statusVariant'?: UndFormFieldElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndFormFieldElement['labelHidden'];
       };
       'und-form-layout': SolidJSX.HTMLAttributes<UndFormLayoutElement> & {
+        /** Field arrangement: `vertical` (stacked, labels on top), `horizontal` (one equal column per field) or `horizontal-labels` (a label column, stacking when narrow; same as the default). Overrides `labels`. */
+        direction?: UndFormLayoutElement['direction'];
+        'prop:direction'?: UndFormLayoutElement['direction'];
         /** Label position: `side` (default, a label column) or `top` (always stacked). */
         labels?: UndFormLayoutElement['labels'];
         'prop:labels'?: UndFormLayoutElement['labels'];
@@ -1237,12 +1312,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Preferred side of the popover relative to the button. */
         placement?: UndInfoTipElement['placement'];
         'prop:placement'?: UndInfoTipElement['placement'];
+        /** Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px). The hit area stays at least 24px. */
+        size?: UndInfoTipElement['size'];
+        'prop:size'?: UndInfoTipElement['size'];
         /** Whether the popover is open. */
         open?: boolean;
         'prop:open'?: UndInfoTipElement['open'];
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       };
       'und-input-group': SolidJSX.HTMLAttributes<UndInputGroupElement> & {
+        /** Shows a clear button while the input has a value. */
+        clearable?: boolean;
+        'prop:clearable'?: UndInputGroupElement['clearable'];
+        /** Shows a spinner at the end of the input (async validation, search). */
+        loading?: boolean;
+        'prop:loading'?: UndInputGroupElement['loading'];
         /** Input type. */
         type?: UndInputGroupElement['type'];
         'prop:type'?: UndInputGroupElement['type'];
@@ -1309,8 +1393,24 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name submitted with the form data. */
         name?: UndInputGroupElement['name'];
         'prop:name'?: UndInputGroupElement['name'];
+        /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+        status?: UndInputGroupElement['status'];
+        'prop:status'?: UndInputGroupElement['status'];
+        /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+        'status-message'?: UndInputGroupElement['statusMessage'];
+        'prop:statusMessage'?: UndInputGroupElement['statusMessage'];
+        /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+        'status-variant'?: UndInputGroupElement['statusVariant'];
+        'prop:statusVariant'?: UndInputGroupElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndInputGroupElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+        'label-tooltip'?: UndInputGroupElement['labelTooltip'];
+        'prop:labelTooltip'?: UndInputGroupElement['labelTooltip'];
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
+        'onUnd-clear'?: (event: CustomEvent<unknown>) => void;
       };
       'und-kbd': SolidJSX.HTMLAttributes<UndKbdElement> & {
       };
@@ -1618,6 +1718,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Placeholder hint. Never a substitute for a label. */
         placeholder?: UndNumberInputElement['placeholder'];
         'prop:placeholder'?: UndNumberInputElement['placeholder'];
+        /** Unit text shown after the number ("kg", "%"), outside the value. */
+        units?: UndNumberInputElement['units'];
+        'prop:units'?: UndNumberInputElement['units'];
         /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
         label?: UndNumberInputElement['label'];
         'prop:label'?: UndNumberInputElement['label'];
@@ -1639,6 +1742,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name submitted with the form data. */
         name?: UndNumberInputElement['name'];
         'prop:name'?: UndNumberInputElement['name'];
+        /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+        status?: UndNumberInputElement['status'];
+        'prop:status'?: UndNumberInputElement['status'];
+        /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+        'status-message'?: UndNumberInputElement['statusMessage'];
+        'prop:statusMessage'?: UndNumberInputElement['statusMessage'];
+        /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+        'status-variant'?: UndNumberInputElement['statusVariant'];
+        'prop:statusVariant'?: UndNumberInputElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndNumberInputElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+        'label-tooltip'?: UndNumberInputElement['labelTooltip'];
+        'prop:labelTooltip'?: UndNumberInputElement['labelTooltip'];
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
         'onUnd-value-change'?: (event: CustomEvent<unknown>) => void;
@@ -2003,6 +2121,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name submitted with the form data. */
         name?: UndSelectableCardElement['name'];
         'prop:name'?: UndSelectableCardElement['name'];
+        /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+        status?: UndSelectableCardElement['status'];
+        'prop:status'?: UndSelectableCardElement['status'];
+        /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+        'status-message'?: UndSelectableCardElement['statusMessage'];
+        'prop:statusMessage'?: UndSelectableCardElement['statusMessage'];
+        /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+        'status-variant'?: UndSelectableCardElement['statusVariant'];
+        'prop:statusVariant'?: UndSelectableCardElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndSelectableCardElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+        'label-tooltip'?: UndSelectableCardElement['labelTooltip'];
+        'prop:labelTooltip'?: UndSelectableCardElement['labelTooltip'];
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
@@ -2124,6 +2257,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name submitted with the form data. */
         name?: UndSliderElement['name'];
         'prop:name'?: UndSliderElement['name'];
+        /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+        status?: UndSliderElement['status'];
+        'prop:status'?: UndSliderElement['status'];
+        /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+        'status-message'?: UndSliderElement['statusMessage'];
+        'prop:statusMessage'?: UndSliderElement['statusMessage'];
+        /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+        'status-variant'?: UndSliderElement['statusVariant'];
+        'prop:statusVariant'?: UndSliderElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndSliderElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+        'label-tooltip'?: UndSliderElement['labelTooltip'];
+        'prop:labelTooltip'?: UndSliderElement['labelTooltip'];
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
@@ -2238,6 +2386,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name submitted with the form data. */
         name?: UndSwitchElement['name'];
         'prop:name'?: UndSwitchElement['name'];
+        /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+        status?: UndSwitchElement['status'];
+        'prop:status'?: UndSwitchElement['status'];
+        /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+        'status-message'?: UndSwitchElement['statusMessage'];
+        'prop:statusMessage'?: UndSwitchElement['statusMessage'];
+        /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+        'status-variant'?: UndSwitchElement['statusVariant'];
+        'prop:statusVariant'?: UndSwitchElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndSwitchElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+        'label-tooltip'?: UndSwitchElement['labelTooltip'];
+        'prop:labelTooltip'?: UndSwitchElement['labelTooltip'];
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
@@ -2337,6 +2500,12 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:block'?: UndTextElement['block'];
       };
       'und-text-field': SolidJSX.HTMLAttributes<UndTextFieldElement> & {
+        /** Shows a clear button while the input has a value. */
+        clearable?: boolean;
+        'prop:clearable'?: UndTextFieldElement['clearable'];
+        /** Shows a spinner at the end of the input (async validation, search). */
+        loading?: boolean;
+        'prop:loading'?: UndTextFieldElement['loading'];
         /** Input type. */
         type?: UndTextFieldElement['type'];
         'prop:type'?: UndTextFieldElement['type'];
@@ -2403,10 +2572,32 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name submitted with the form data. */
         name?: UndTextFieldElement['name'];
         'prop:name'?: UndTextFieldElement['name'];
+        /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+        status?: UndTextFieldElement['status'];
+        'prop:status'?: UndTextFieldElement['status'];
+        /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+        'status-message'?: UndTextFieldElement['statusMessage'];
+        'prop:statusMessage'?: UndTextFieldElement['statusMessage'];
+        /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+        'status-variant'?: UndTextFieldElement['statusVariant'];
+        'prop:statusVariant'?: UndTextFieldElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndTextFieldElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+        'label-tooltip'?: UndTextFieldElement['labelTooltip'];
+        'prop:labelTooltip'?: UndTextFieldElement['labelTooltip'];
+        'onUnd-clear'?: (event: CustomEvent<unknown>) => void;
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
       'und-textarea': SolidJSX.HTMLAttributes<UndTextareaElement> & {
+        /** Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike). */
+        size?: UndTextareaElement['size'];
+        'prop:size'?: UndTextareaElement['size'];
+        /** Shows a character counter in the bottom corner. With `maxlength` it reads "12/200" and turns red at the limit. */
+        'show-count'?: boolean;
+        'prop:showCount'?: UndTextareaElement['showCount'];
         /** Current value. The initial value is also the default restored by a form reset, as on a native textarea. */
         value?: UndTextareaElement['value'];
         'prop:value'?: UndTextareaElement['value'];
@@ -2458,6 +2649,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name submitted with the form data. */
         name?: UndTextareaElement['name'];
         'prop:name'?: UndTextareaElement['name'];
+        /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+        status?: UndTextareaElement['status'];
+        'prop:status'?: UndTextareaElement['status'];
+        /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+        'status-message'?: UndTextareaElement['statusMessage'];
+        'prop:statusMessage'?: UndTextareaElement['statusMessage'];
+        /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+        'status-variant'?: UndTextareaElement['statusVariant'];
+        'prop:statusVariant'?: UndTextareaElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndTextareaElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+        'label-tooltip'?: UndTextareaElement['labelTooltip'];
+        'prop:labelTooltip'?: UndTextareaElement['labelTooltip'];
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
       };
@@ -2535,6 +2741,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name submitted with the form data. */
         name?: UndTimeInputElement['name'];
         'prop:name'?: UndTimeInputElement['name'];
+        /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+        status?: UndTimeInputElement['status'];
+        'prop:status'?: UndTimeInputElement['status'];
+        /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+        'status-message'?: UndTimeInputElement['statusMessage'];
+        'prop:statusMessage'?: UndTimeInputElement['statusMessage'];
+        /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+        'status-variant'?: UndTimeInputElement['statusVariant'];
+        'prop:statusVariant'?: UndTimeInputElement['statusVariant'];
+        /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndTimeInputElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+        'label-tooltip'?: UndTimeInputElement['labelTooltip'];
+        'prop:labelTooltip'?: UndTimeInputElement['labelTooltip'];
         'onUnd-change'?: (event: CustomEvent<{ value: string }>) => void;
         'onInput'?: (event: Event) => void;
         'onChange'?: (event: Event) => void;

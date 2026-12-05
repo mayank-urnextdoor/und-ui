@@ -233,7 +233,10 @@ export class UndTextarea extends UndFieldElement {
     const length = [...(this.value ?? '')].length;
     const text = max ? `${length}/${max}` : String(length);
     if (counter.textContent !== text) counter.textContent = text;
-    counter.classList.toggle('und-textarea__counter--over', max !== undefined && max > 0 && length >= max);
+    counter.classList.toggle(
+      'und-textarea__counter--over',
+      max !== undefined && max > 0 && length >= max,
+    );
   }
 
   /** Script fallback for engines without `field-sizing: content`. */

@@ -8,7 +8,11 @@ import type { UndInputGroup as UndInputGroupElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndInputGroupProps
-  extends Omit<HTMLAttributes<UndInputGroupElement>, 'type' | 'value' | 'defaultValue' | 'size' | 'readOnly' | 'placeholder' | 'autocomplete' | 'inputMode' | 'enterKeyHint' | 'minLength' | 'maxLength' | 'pattern' | 'min' | 'max' | 'step' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndInputGroupElement>, 'clearable' | 'loading' | 'type' | 'value' | 'defaultValue' | 'size' | 'readOnly' | 'placeholder' | 'autocomplete' | 'inputMode' | 'enterKeyHint' | 'minLength' | 'maxLength' | 'pattern' | 'min' | 'max' | 'step' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange' | 'onUndClear'> {
+  /** Shows a clear button while the input has a value. */
+  clearable?: UndInputGroupElement['clearable'];
+  /** Shows a spinner at the end of the input (async validation, search). */
+  loading?: UndInputGroupElement['loading'];
   /** Input type. */
   type?: UndInputGroupElement['type'];
   /** Current value. The `value` attribute also sets the default value that a form reset restores, as on a native input. */
@@ -53,16 +57,28 @@ export interface UndInputGroupProps
   disabled?: UndInputGroupElement['disabled'];
   /** Name submitted with the form data. */
   name?: UndInputGroupElement['name'];
+  /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+  status?: UndInputGroupElement['status'];
+  /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+  statusMessage?: UndInputGroupElement['statusMessage'];
+  /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+  statusVariant?: UndInputGroupElement['statusVariant'];
+  /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+  labelHidden?: UndInputGroupElement['labelHidden'];
+  /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+  labelTooltip?: UndInputGroupElement['labelTooltip'];
   /** Native `input` from the inner `<input>`. */
   onInput?: (event: UndEvent<InputEvent, UndInputGroupElement>) => void;
   /** Native `change` when the value is committed. */
   onChange?: (event: UndEvent<Event, UndInputGroupElement>) => void;
+  /** The clear button emptied the input (an `input` event fires too). */
+  onUndClear?: (event: UndEvent<CustomEvent<unknown>, UndInputGroupElement>) => void;
   ref?: Ref<UndInputGroupElement>;
 }
 
 /** A text field with prefix and suffix text or buttons. */
 export function UndInputGroup(props: UndInputGroupProps): ReactElement {
-  const { onInput, onChange, ref, ...rest } = props;
+  const { onInput, onChange, onUndClear, ref, ...rest } = props;
   // Controlled when `value` is set: a change the handler rejects is undone.
   const controlled = useControlledProp<UndInputGroupElement, 'value'>('value', props.value, ref);
   return createElement('und-input-group', {
@@ -73,5 +89,6 @@ export function UndInputGroup(props: UndInputGroupProps): ReactElement {
       controlled.settle();
     },
     'onchange': onChange,
+    'onund-clear': onUndClear,
   });
 }

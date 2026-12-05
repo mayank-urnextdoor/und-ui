@@ -367,7 +367,7 @@ declare module 'svelte/elements' {
       'onund-message-streaming'?: (event: CustomEvent<{ streaming: boolean }>) => void;
       'onund-message-complete'?: (event: CustomEvent<{ author: string, text: string }>) => void;
     };
-    'und-checkbox': Omit<SvelteHTMLAttributes<UndCheckboxElement>, 'indeterminate' | 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+    'und-checkbox': Omit<SvelteHTMLAttributes<UndCheckboxElement>, 'indeterminate' | 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** Mixed state (`aria-checked="mixed"`), for a parent of partly checked children. Cleared when the user toggles the checkbox. */
       indeterminate?: UndCheckboxElement['indeterminate'];
       /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
@@ -390,7 +390,21 @@ declare module 'svelte/elements' {
       disabled?: UndCheckboxElement['disabled'];
       /** Name submitted with the form data. */
       name?: UndCheckboxElement['name'];
+      /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+      status?: UndCheckboxElement['status'];
+      /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+      statusMessage?: UndCheckboxElement['statusMessage'];
+      /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+      statusVariant?: UndCheckboxElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+      labelHidden?: UndCheckboxElement['labelHidden'];
+      /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+      labelTooltip?: UndCheckboxElement['labelTooltip'];
       'default-checked'?: UndCheckboxElement['defaultChecked'];
+      'status-message'?: UndCheckboxElement['statusMessage'];
+      'status-variant'?: UndCheckboxElement['statusVariant'];
+      'label-hidden'?: boolean;
+      'label-tooltip'?: UndCheckboxElement['labelTooltip'];
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
@@ -595,7 +609,7 @@ declare module 'svelte/elements' {
       'onund-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
       'onund-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
     };
-    'und-date-input': Omit<SvelteHTMLAttributes<UndDateInputElement>, 'value' | 'defaultValue' | 'default-value' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'weekStart' | 'week-start' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+    'und-date-input': Omit<SvelteHTMLAttributes<UndDateInputElement>, 'value' | 'defaultValue' | 'default-value' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'weekStart' | 'week-start' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** The date, `YYYY-MM-DD`, or empty. */
       value?: UndDateInputElement['value'];
       /** Value restored on form reset (defaults to the initial `value`). */
@@ -636,14 +650,28 @@ declare module 'svelte/elements' {
       disabled?: UndDateInputElement['disabled'];
       /** Name submitted with the form data. */
       name?: UndDateInputElement['name'];
+      /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+      status?: UndDateInputElement['status'];
+      /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+      statusMessage?: UndDateInputElement['statusMessage'];
+      /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+      statusVariant?: UndDateInputElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+      labelHidden?: UndDateInputElement['labelHidden'];
+      /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+      labelTooltip?: UndDateInputElement['labelTooltip'];
       'default-value'?: UndDateInputElement['defaultValue'];
       readonly?: boolean;
       'week-start'?: UndDateInputElement['weekStart'];
+      'status-message'?: UndDateInputElement['statusMessage'];
+      'status-variant'?: UndDateInputElement['statusVariant'];
+      'label-hidden'?: boolean;
+      'label-tooltip'?: UndDateInputElement['labelTooltip'];
       'onund-change'?: (event: CustomEvent<{ value: string }>) => void;
       'oninput'?: (event: Event) => void;
       'onchange'?: (event: Event) => void;
     };
-    'und-date-range-input': Omit<SvelteHTMLAttributes<UndDateRangeInputElement>, 'start' | 'end' | 'defaultStart' | 'default-start' | 'defaultEnd' | 'default-end' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'readonly' | 'weekStart' | 'week-start' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+    'und-date-range-input': Omit<SvelteHTMLAttributes<UndDateRangeInputElement>, 'start' | 'end' | 'defaultStart' | 'default-start' | 'defaultEnd' | 'default-end' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'readonly' | 'weekStart' | 'week-start' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** Range start, `YYYY-MM-DD`, or empty. */
       start?: UndDateRangeInputElement['start'];
       /** Range end, `YYYY-MM-DD`, or empty. */
@@ -684,10 +712,24 @@ declare module 'svelte/elements' {
       disabled?: UndDateRangeInputElement['disabled'];
       /** Name submitted with the form data. */
       name?: UndDateRangeInputElement['name'];
+      /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+      status?: UndDateRangeInputElement['status'];
+      /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+      statusMessage?: UndDateRangeInputElement['statusMessage'];
+      /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+      statusVariant?: UndDateRangeInputElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+      labelHidden?: UndDateRangeInputElement['labelHidden'];
+      /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+      labelTooltip?: UndDateRangeInputElement['labelTooltip'];
       'default-start'?: UndDateRangeInputElement['defaultStart'];
       'default-end'?: UndDateRangeInputElement['defaultEnd'];
       readonly?: boolean;
       'week-start'?: UndDateRangeInputElement['weekStart'];
+      'status-message'?: UndDateRangeInputElement['statusMessage'];
+      'status-variant'?: UndDateRangeInputElement['statusVariant'];
+      'label-hidden'?: boolean;
+      'label-tooltip'?: UndDateRangeInputElement['labelTooltip'];
       'onund-change'?: (event: CustomEvent<{ start: string; end: string }>) => void;
       'oninput'?: (event: Event) => void;
       'onchange'?: (event: Event) => void;
@@ -804,7 +846,7 @@ declare module 'svelte/elements' {
       headingLevel?: UndEmptyStateElement['headingLevel'];
       'heading-level'?: UndEmptyStateElement['headingLevel'];
     };
-    'und-file-input': Omit<SvelteHTMLAttributes<UndFileInputElement>, 'accept' | 'multiple' | 'maxSize' | 'max-size' | 'maxFiles' | 'max-files' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+    'und-file-input': Omit<SvelteHTMLAttributes<UndFileInputElement>, 'accept' | 'multiple' | 'maxSize' | 'max-size' | 'maxFiles' | 'max-files' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** Accepted file types, as on a native file input: extensions (`.pdf`), MIME types (`image/png`) or wildcards (`image/*`), comma-separated. */
       accept?: UndFileInputElement['accept'];
       /** Allows choosing and dropping several files. */
@@ -827,12 +869,26 @@ declare module 'svelte/elements' {
       disabled?: UndFileInputElement['disabled'];
       /** Name submitted with the form data. */
       name?: UndFileInputElement['name'];
+      /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+      status?: UndFileInputElement['status'];
+      /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+      statusMessage?: UndFileInputElement['statusMessage'];
+      /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+      statusVariant?: UndFileInputElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+      labelHidden?: UndFileInputElement['labelHidden'];
+      /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+      labelTooltip?: UndFileInputElement['labelTooltip'];
       'max-size'?: UndFileInputElement['maxSize'];
       'max-files'?: UndFileInputElement['maxFiles'];
+      'status-message'?: UndFileInputElement['statusMessage'];
+      'status-variant'?: UndFileInputElement['statusVariant'];
+      'label-hidden'?: boolean;
+      'label-tooltip'?: UndFileInputElement['labelTooltip'];
       'onchange'?: (event: Event) => void;
       'onund-reject'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-form-field': Omit<SvelteHTMLAttributes<UndFormFieldElement>, 'label' | 'description' | 'error' | 'required' | 'optional'> & {
+    'und-form-field': Omit<SvelteHTMLAttributes<UndFormFieldElement>, 'label' | 'description' | 'error' | 'required' | 'optional' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden'> & {
       /** Visible label text. */
       label?: UndFormFieldElement['label'];
       /** Help text under the label, referenced by `aria-describedby`. */
@@ -843,8 +899,21 @@ declare module 'svelte/elements' {
       required?: UndFormFieldElement['required'];
       /** Shows an "(optional)" marker after the label. */
       optional?: UndFormFieldElement['optional'];
+      /** Non-blocking status: `warning` or `success` (or `error`, which marks the control invalid without a custom validity message). A non-empty `error` always wins. */
+      status?: UndFormFieldElement['status'];
+      /** Message shown for `status`. */
+      statusMessage?: UndFormFieldElement['statusMessage'];
+      /** `detached` (default: its own box with an icon) or `attached` (tucked under a bordered control such as a native input styled as a text field). */
+      statusVariant?: UndFormFieldElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree. */
+      labelHidden?: UndFormFieldElement['labelHidden'];
+      'status-message'?: UndFormFieldElement['statusMessage'];
+      'status-variant'?: UndFormFieldElement['statusVariant'];
+      'label-hidden'?: boolean;
     };
-    'und-form-layout': Omit<SvelteHTMLAttributes<UndFormLayoutElement>, 'labels'> & {
+    'und-form-layout': Omit<SvelteHTMLAttributes<UndFormLayoutElement>, 'direction' | 'labels'> & {
+      /** Field arrangement: `vertical` (stacked, labels on top), `horizontal` (one equal column per field) or `horizontal-labels` (a label column, stacking when narrow; same as the default). Overrides `labels`. */
+      direction?: UndFormLayoutElement['direction'];
       /** Label position: `side` (default, a label column) or `top` (always stacked). */
       labels?: UndFormLayoutElement['labels'];
     };
@@ -958,16 +1027,22 @@ declare module 'svelte/elements' {
       commandfor?: UndIconButtonElement['commandFor'];
       'onund-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
     };
-    'und-info-tip': Omit<SvelteHTMLAttributes<UndInfoTipElement>, 'label' | 'placement' | 'open'> & {
+    'und-info-tip': Omit<SvelteHTMLAttributes<UndInfoTipElement>, 'label' | 'placement' | 'size' | 'open'> & {
       /** Accessible name of the button and the popover (localise it). */
       label?: UndInfoTipElement['label'];
       /** Preferred side of the popover relative to the button. */
       placement?: UndInfoTipElement['placement'];
+      /** Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px). The hit area stays at least 24px. */
+      size?: UndInfoTipElement['size'];
       /** Whether the popover is open. */
       open?: UndInfoTipElement['open'];
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
     };
-    'und-input-group': Omit<SvelteHTMLAttributes<UndInputGroupElement>, 'type' | 'value' | 'defaultValue' | 'default-value' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'inputMode' | 'inputmode' | 'enterKeyHint' | 'enterkeyhint' | 'minLength' | 'minlength' | 'maxLength' | 'maxlength' | 'pattern' | 'min' | 'max' | 'step' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+    'und-input-group': Omit<SvelteHTMLAttributes<UndInputGroupElement>, 'clearable' | 'loading' | 'type' | 'value' | 'defaultValue' | 'default-value' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'inputMode' | 'inputmode' | 'enterKeyHint' | 'enterkeyhint' | 'minLength' | 'minlength' | 'maxLength' | 'maxlength' | 'pattern' | 'min' | 'max' | 'step' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
+      /** Shows a clear button while the input has a value. */
+      clearable?: UndInputGroupElement['clearable'];
+      /** Shows a spinner at the end of the input (async validation, search). */
+      loading?: UndInputGroupElement['loading'];
       /** Input type. */
       type?: UndInputGroupElement['type'];
       /** Current value. The `value` attribute also sets the default value that a form reset restores, as on a native input. */
@@ -1012,14 +1087,29 @@ declare module 'svelte/elements' {
       disabled?: UndInputGroupElement['disabled'];
       /** Name submitted with the form data. */
       name?: UndInputGroupElement['name'];
+      /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+      status?: UndInputGroupElement['status'];
+      /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+      statusMessage?: UndInputGroupElement['statusMessage'];
+      /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+      statusVariant?: UndInputGroupElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+      labelHidden?: UndInputGroupElement['labelHidden'];
+      /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+      labelTooltip?: UndInputGroupElement['labelTooltip'];
       'default-value'?: UndInputGroupElement['defaultValue'];
       readonly?: boolean;
       inputmode?: UndInputGroupElement['inputMode'];
       enterkeyhint?: UndInputGroupElement['enterKeyHint'];
       minlength?: UndInputGroupElement['minLength'];
       maxlength?: UndInputGroupElement['maxLength'];
+      'status-message'?: UndInputGroupElement['statusMessage'];
+      'status-variant'?: UndInputGroupElement['statusVariant'];
+      'label-hidden'?: boolean;
+      'label-tooltip'?: UndInputGroupElement['labelTooltip'];
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
+      'onund-clear'?: (event: CustomEvent<unknown>) => void;
     };
     'und-kbd': Omit<SvelteHTMLAttributes<UndKbdElement>, never> & {
     };
@@ -1229,7 +1319,7 @@ declare module 'svelte/elements' {
       'onchange'?: (event: Event) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-number-input': Omit<SvelteHTMLAttributes<UndNumberInputElement>, 'value' | 'defaultValue' | 'default-value' | 'min' | 'max' | 'step' | 'largeStep' | 'large-step' | 'locale' | 'currency' | 'minimumFractionDigits' | 'minimum-fraction-digits' | 'maximumFractionDigits' | 'maximum-fraction-digits' | 'noGrouping' | 'no-grouping' | 'noSteppers' | 'no-steppers' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+    'und-number-input': Omit<SvelteHTMLAttributes<UndNumberInputElement>, 'value' | 'defaultValue' | 'default-value' | 'min' | 'max' | 'step' | 'largeStep' | 'large-step' | 'locale' | 'currency' | 'minimumFractionDigits' | 'minimum-fraction-digits' | 'maximumFractionDigits' | 'maximum-fraction-digits' | 'noGrouping' | 'no-grouping' | 'noSteppers' | 'no-steppers' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'units' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** The numeric value, or `null` when empty. The `value` attribute also sets the default that a form reset restores. */
       value?: UndNumberInputElement['value'];
       /** Value restored on form reset (defaults to the initial `value`). */
@@ -1260,6 +1350,8 @@ declare module 'svelte/elements' {
       readOnly?: UndNumberInputElement['readOnly'];
       /** Placeholder hint. Never a substitute for a label. */
       placeholder?: UndNumberInputElement['placeholder'];
+      /** Unit text shown after the number ("kg", "%"), outside the value. */
+      units?: UndNumberInputElement['units'];
       /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
       label?: UndNumberInputElement['label'];
       /** Help text under the label, referenced by `aria-describedby`. */
@@ -1274,6 +1366,16 @@ declare module 'svelte/elements' {
       disabled?: UndNumberInputElement['disabled'];
       /** Name submitted with the form data. */
       name?: UndNumberInputElement['name'];
+      /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+      status?: UndNumberInputElement['status'];
+      /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+      statusMessage?: UndNumberInputElement['statusMessage'];
+      /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+      statusVariant?: UndNumberInputElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+      labelHidden?: UndNumberInputElement['labelHidden'];
+      /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+      labelTooltip?: UndNumberInputElement['labelTooltip'];
       'default-value'?: UndNumberInputElement['defaultValue'];
       'large-step'?: UndNumberInputElement['largeStep'];
       'minimum-fraction-digits'?: UndNumberInputElement['minimumFractionDigits'];
@@ -1281,6 +1383,10 @@ declare module 'svelte/elements' {
       'no-grouping'?: boolean;
       'no-steppers'?: boolean;
       readonly?: boolean;
+      'status-message'?: UndNumberInputElement['statusMessage'];
+      'status-variant'?: UndNumberInputElement['statusVariant'];
+      'label-hidden'?: boolean;
+      'label-tooltip'?: UndNumberInputElement['labelTooltip'];
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
       'onund-value-change'?: (event: CustomEvent<unknown>) => void;
@@ -1529,7 +1635,7 @@ declare module 'svelte/elements' {
       'onchange'?: (event: Event) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-selectable-card': Omit<SvelteHTMLAttributes<UndSelectableCardElement>, 'type' | 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+    'und-selectable-card': Omit<SvelteHTMLAttributes<UndSelectableCardElement>, 'type' | 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** `checkbox` toggles on its own; `radio` selects one card of those that share a `name`. */
       type?: UndSelectableCardElement['type'];
       /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
@@ -1552,7 +1658,21 @@ declare module 'svelte/elements' {
       disabled?: UndSelectableCardElement['disabled'];
       /** Name submitted with the form data. */
       name?: UndSelectableCardElement['name'];
+      /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+      status?: UndSelectableCardElement['status'];
+      /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+      statusMessage?: UndSelectableCardElement['statusMessage'];
+      /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+      statusVariant?: UndSelectableCardElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+      labelHidden?: UndSelectableCardElement['labelHidden'];
+      /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+      labelTooltip?: UndSelectableCardElement['labelTooltip'];
       'default-checked'?: UndSelectableCardElement['defaultChecked'];
+      'status-message'?: UndSelectableCardElement['statusMessage'];
+      'status-variant'?: UndSelectableCardElement['statusVariant'];
+      'label-hidden'?: boolean;
+      'label-tooltip'?: UndSelectableCardElement['labelTooltip'];
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
@@ -1604,7 +1724,7 @@ declare module 'svelte/elements' {
       /** Number of text lines (`text` shape). The last of several lines is shorter. */
       lines?: UndSkeletonElement['lines'];
     };
-    'und-slider': Omit<SvelteHTMLAttributes<UndSliderElement>, 'value' | 'valueEnd' | 'value-end' | 'min' | 'max' | 'step' | 'largeStep' | 'large-step' | 'range' | 'startLabel' | 'start-label' | 'endLabel' | 'end-label' | 'formatOptions' | 'valueText' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+    'und-slider': Omit<SvelteHTMLAttributes<UndSliderElement>, 'value' | 'valueEnd' | 'value-end' | 'min' | 'max' | 'step' | 'largeStep' | 'large-step' | 'range' | 'startLabel' | 'start-label' | 'endLabel' | 'end-label' | 'formatOptions' | 'valueText' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** The value (single mode) or the start of the range (range mode). */
       value?: UndSliderElement['value'];
       /** The end of the range (range mode). Defaults to `max`. */
@@ -1641,10 +1761,24 @@ declare module 'svelte/elements' {
       disabled?: UndSliderElement['disabled'];
       /** Name submitted with the form data. */
       name?: UndSliderElement['name'];
+      /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+      status?: UndSliderElement['status'];
+      /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+      statusMessage?: UndSliderElement['statusMessage'];
+      /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+      statusVariant?: UndSliderElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+      labelHidden?: UndSliderElement['labelHidden'];
+      /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+      labelTooltip?: UndSliderElement['labelTooltip'];
       'value-end'?: UndSliderElement['valueEnd'];
       'large-step'?: UndSliderElement['largeStep'];
       'start-label'?: UndSliderElement['startLabel'];
       'end-label'?: UndSliderElement['endLabel'];
+      'status-message'?: UndSliderElement['statusMessage'];
+      'status-variant'?: UndSliderElement['statusVariant'];
+      'label-hidden'?: boolean;
+      'label-tooltip'?: UndSliderElement['labelTooltip'];
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
@@ -1707,7 +1841,7 @@ declare module 'svelte/elements' {
       'non-linear'?: boolean;
       'onund-step-select'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-switch': Omit<SvelteHTMLAttributes<UndSwitchElement>, 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+    'und-switch': Omit<SvelteHTMLAttributes<UndSwitchElement>, 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
       checked?: UndSwitchElement['checked'];
       /** Checked state restored on form reset (defaults to the initial `checked`). */
@@ -1728,7 +1862,21 @@ declare module 'svelte/elements' {
       disabled?: UndSwitchElement['disabled'];
       /** Name submitted with the form data. */
       name?: UndSwitchElement['name'];
+      /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+      status?: UndSwitchElement['status'];
+      /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+      statusMessage?: UndSwitchElement['statusMessage'];
+      /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+      statusVariant?: UndSwitchElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+      labelHidden?: UndSwitchElement['labelHidden'];
+      /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+      labelTooltip?: UndSwitchElement['labelTooltip'];
       'default-checked'?: UndSwitchElement['defaultChecked'];
+      'status-message'?: UndSwitchElement['statusMessage'];
+      'status-variant'?: UndSwitchElement['statusVariant'];
+      'label-hidden'?: boolean;
+      'label-tooltip'?: UndSwitchElement['labelTooltip'];
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
@@ -1808,7 +1956,11 @@ declare module 'svelte/elements' {
       /** Lays the text out as a block instead of inline. */
       block?: UndTextElement['block'];
     };
-    'und-text-field': Omit<SvelteHTMLAttributes<UndTextFieldElement>, 'type' | 'value' | 'defaultValue' | 'default-value' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'inputMode' | 'inputmode' | 'enterKeyHint' | 'enterkeyhint' | 'minLength' | 'minlength' | 'maxLength' | 'maxlength' | 'pattern' | 'min' | 'max' | 'step' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+    'und-text-field': Omit<SvelteHTMLAttributes<UndTextFieldElement>, 'clearable' | 'loading' | 'type' | 'value' | 'defaultValue' | 'default-value' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'inputMode' | 'inputmode' | 'enterKeyHint' | 'enterkeyhint' | 'minLength' | 'minlength' | 'maxLength' | 'maxlength' | 'pattern' | 'min' | 'max' | 'step' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
+      /** Shows a clear button while the input has a value. */
+      clearable?: UndTextFieldElement['clearable'];
+      /** Shows a spinner at the end of the input (async validation, search). */
+      loading?: UndTextFieldElement['loading'];
       /** Input type. */
       type?: UndTextFieldElement['type'];
       /** Current value. The `value` attribute also sets the default value that a form reset restores, as on a native input. */
@@ -1853,16 +2005,35 @@ declare module 'svelte/elements' {
       disabled?: UndTextFieldElement['disabled'];
       /** Name submitted with the form data. */
       name?: UndTextFieldElement['name'];
+      /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+      status?: UndTextFieldElement['status'];
+      /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+      statusMessage?: UndTextFieldElement['statusMessage'];
+      /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+      statusVariant?: UndTextFieldElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+      labelHidden?: UndTextFieldElement['labelHidden'];
+      /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+      labelTooltip?: UndTextFieldElement['labelTooltip'];
       'default-value'?: UndTextFieldElement['defaultValue'];
       readonly?: boolean;
       inputmode?: UndTextFieldElement['inputMode'];
       enterkeyhint?: UndTextFieldElement['enterKeyHint'];
       minlength?: UndTextFieldElement['minLength'];
       maxlength?: UndTextFieldElement['maxLength'];
+      'status-message'?: UndTextFieldElement['statusMessage'];
+      'status-variant'?: UndTextFieldElement['statusVariant'];
+      'label-hidden'?: boolean;
+      'label-tooltip'?: UndTextFieldElement['labelTooltip'];
+      'onund-clear'?: (event: CustomEvent<unknown>) => void;
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
-    'und-textarea': Omit<SvelteHTMLAttributes<UndTextareaElement>, 'value' | 'defaultValue' | 'default-value' | 'rows' | 'autoResize' | 'auto-resize' | 'resize' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'minLength' | 'minlength' | 'maxLength' | 'maxlength' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+    'und-textarea': Omit<SvelteHTMLAttributes<UndTextareaElement>, 'size' | 'showCount' | 'show-count' | 'value' | 'defaultValue' | 'default-value' | 'rows' | 'autoResize' | 'auto-resize' | 'resize' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'minLength' | 'minlength' | 'maxLength' | 'maxlength' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
+      /** Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike). */
+      size?: UndTextareaElement['size'];
+      /** Shows a character counter in the bottom corner. With `maxlength` it reads "12/200" and turns red at the limit. */
+      showCount?: UndTextareaElement['showCount'];
       /** Current value. The initial value is also the default restored by a form reset, as on a native textarea. */
       value?: UndTextareaElement['value'];
       /** Value restored on form reset (defaults to the initial `value`). */
@@ -1897,11 +2068,26 @@ declare module 'svelte/elements' {
       disabled?: UndTextareaElement['disabled'];
       /** Name submitted with the form data. */
       name?: UndTextareaElement['name'];
+      /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+      status?: UndTextareaElement['status'];
+      /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+      statusMessage?: UndTextareaElement['statusMessage'];
+      /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+      statusVariant?: UndTextareaElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+      labelHidden?: UndTextareaElement['labelHidden'];
+      /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+      labelTooltip?: UndTextareaElement['labelTooltip'];
+      'show-count'?: boolean;
       'default-value'?: UndTextareaElement['defaultValue'];
       'auto-resize'?: boolean;
       readonly?: boolean;
       minlength?: UndTextareaElement['minLength'];
       maxlength?: UndTextareaElement['maxLength'];
+      'status-message'?: UndTextareaElement['statusMessage'];
+      'status-variant'?: UndTextareaElement['statusVariant'];
+      'label-hidden'?: boolean;
+      'label-tooltip'?: UndTextareaElement['labelTooltip'];
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
@@ -1919,7 +2105,7 @@ declare module 'svelte/elements' {
       'onund-load'?: (event: CustomEvent<undefined>) => void;
       'onund-error'?: (event: CustomEvent<undefined>) => void;
     };
-    'und-time-input': Omit<SvelteHTMLAttributes<UndTimeInputElement>, 'value' | 'defaultValue' | 'default-value' | 'min' | 'max' | 'step' | 'locale' | 'hourCycle' | 'hour-cycle' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name'> & {
+    'und-time-input': Omit<SvelteHTMLAttributes<UndTimeInputElement>, 'value' | 'defaultValue' | 'default-value' | 'min' | 'max' | 'step' | 'locale' | 'hourCycle' | 'hour-cycle' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'autocomplete' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** The time, `HH:MM` (24-hour), or empty. */
       value?: UndTimeInputElement['value'];
       /** Value restored on form reset (defaults to the initial `value`). */
@@ -1956,9 +2142,23 @@ declare module 'svelte/elements' {
       disabled?: UndTimeInputElement['disabled'];
       /** Name submitted with the form data. */
       name?: UndTimeInputElement['name'];
+      /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+      status?: UndTimeInputElement['status'];
+      /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+      statusMessage?: UndTimeInputElement['statusMessage'];
+      /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+      statusVariant?: UndTimeInputElement['statusVariant'];
+      /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+      labelHidden?: UndTimeInputElement['labelHidden'];
+      /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+      labelTooltip?: UndTimeInputElement['labelTooltip'];
       'default-value'?: UndTimeInputElement['defaultValue'];
       'hour-cycle'?: UndTimeInputElement['hourCycle'];
       readonly?: boolean;
+      'status-message'?: UndTimeInputElement['statusMessage'];
+      'status-variant'?: UndTimeInputElement['statusVariant'];
+      'label-hidden'?: boolean;
+      'label-tooltip'?: UndTimeInputElement['labelTooltip'];
       'onund-change'?: (event: CustomEvent<{ value: string }>) => void;
       'oninput'?: (event: Event) => void;
       'onchange'?: (event: Event) => void;

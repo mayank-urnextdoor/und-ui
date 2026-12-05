@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 import { controlBox, listboxStyles } from '../listbox/listbox.styles.js';
 
@@ -48,12 +49,22 @@ export const selectStyles = [
       }
 
       .trigger:hover {
-        border-color: var(--und-input-border-color-hover, var(--und-border-control-hover, #60646c));
+        box-shadow: inset 0 0 0 2px
+          color-mix(
+            in srgb,
+            var(--und-input-border-color, var(--und-border-control, #80838d)) 30%,
+            transparent
+          );
       }
 
       .trigger:focus-visible {
-        outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-        outline-offset: var(--und-focus-ring-offset, 2px);
+        border-color: var(--und-accent-solid, #4b4dd5);
+        box-shadow: inset 0 0 0 2px
+          var(
+            --und-field-focus-ring,
+            color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
+          );
+        outline: 2px solid transparent;
       }
 
       .trigger[aria-disabled='true'] {
@@ -172,12 +183,22 @@ export const selectLightStyles = css`
     }
 
     :where(und-select) > select:hover {
-      border-color: var(--und-input-border-color-hover, var(--und-border-control-hover, #60646c));
+      box-shadow: inset 0 0 0 2px
+        color-mix(
+          in srgb,
+          var(--und-input-border-color, var(--und-border-control, #80838d)) 30%,
+          transparent
+        );
     }
 
     :where(und-select) > select:focus-visible {
-      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-      outline-offset: var(--und-focus-ring-offset, 2px);
+      border-color: var(--und-accent-solid, #4b4dd5);
+      box-shadow: inset 0 0 0 2px
+        var(
+          --und-field-focus-ring,
+          color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
+        );
+      outline: 2px solid transparent;
     }
 
     :where(und-select) > select:disabled {

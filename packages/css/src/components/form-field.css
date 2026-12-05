@@ -75,7 +75,7 @@
   }
 
   .und-field:has(:is(input, textarea, select):disabled) > .und-field__label {
-    color: var(--und-fg-disabled, #a4a7b1);
+    color: var(--und-fg-muted, #62646e);
     cursor: default;
   }
 
@@ -146,8 +146,18 @@
     position: relative;
     z-index: -1;
     display: block;
-    margin-block-start: calc(-1 * (var(--_status-overlap, calc(var(--und-control-height-md, 2.5rem) / 2)) + var(--und-field-gap, var(--und-space-1, 0.25rem))));
-    padding-block: calc(var(--_status-overlap, calc(var(--und-control-height-md, 2.5rem) / 2)) + var(--und-space-2, 0.5rem)) var(--und-space-2, 0.5rem);
+    margin-block-start: calc(
+      -1 *
+        (
+          var(--_status-overlap, calc(var(--und-control-height-md, 2.5rem) / 2)) +
+            var(--und-field-gap, var(--und-space-1, 0.25rem))
+        )
+    );
+    padding-block: calc(
+        var(--_status-overlap, calc(var(--und-control-height-md, 2.5rem) / 2)) +
+          var(--und-space-2, 0.5rem)
+      )
+      var(--und-space-2, 0.5rem);
     border-start-start-radius: 0;
     border-start-end-radius: 0;
     pointer-events: none;

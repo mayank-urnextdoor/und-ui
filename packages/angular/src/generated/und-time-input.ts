@@ -179,6 +179,51 @@ export class UndTimeInput {
     return this.#el.name;
   }
 
+  /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+  @Input()
+  set status(value: UndTimeInputElement['status']) {
+    this.#el.status = value;
+  }
+  get status(): UndTimeInputElement['status'] {
+    return this.#el.status;
+  }
+
+  /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+  @Input()
+  set statusMessage(value: UndTimeInputElement['statusMessage']) {
+    this.#el.statusMessage = value;
+  }
+  get statusMessage(): UndTimeInputElement['statusMessage'] {
+    return this.#el.statusMessage;
+  }
+
+  /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+  @Input()
+  set statusVariant(value: UndTimeInputElement['statusVariant']) {
+    this.#el.statusVariant = value;
+  }
+  get statusVariant(): UndTimeInputElement['statusVariant'] {
+    return this.#el.statusVariant;
+  }
+
+  /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+  @Input({ transform: booleanAttribute })
+  set labelHidden(value: boolean) {
+    this.#el.labelHidden = value;
+  }
+  get labelHidden(): UndTimeInputElement['labelHidden'] {
+    return this.#el.labelHidden;
+  }
+
+  /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+  @Input()
+  set labelTooltip(value: UndTimeInputElement['labelTooltip']) {
+    this.#el.labelTooltip = value;
+  }
+  get labelTooltip(): UndTimeInputElement['labelTooltip'] {
+    return this.#el.labelTooltip;
+  }
+
   /** The time was committed (blur, Enter, or a key step). `value` is `HH:MM`, or empty. */
   @Output() readonly undChange = new EventEmitter<CustomEvent<{ value: string }>>();
 

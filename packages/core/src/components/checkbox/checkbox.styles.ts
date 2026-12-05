@@ -81,17 +81,17 @@ export const checkboxStyles = css`
       background: var(--und-accent-solid, #504bf2);
     }
 
+    .und-checkbox__input:focus-visible {
+      outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
+      outline-offset: var(--und-focus-offset, 2px);
+    }
+
     .und-checkbox__input:disabled {
       border-color: var(--und-border-subtle, #d2d4dc);
     }
 
     .und-checkbox__input:disabled:not(:checked, :indeterminate) {
       background: var(--und-bg-muted, #f1f2f6);
-    }
-
-    .und-checkbox__input:focus-visible {
-      outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
-      outline-offset: var(--und-focus-offset, 2px);
     }
 
     .und-checkbox__input[aria-invalid='true'] {

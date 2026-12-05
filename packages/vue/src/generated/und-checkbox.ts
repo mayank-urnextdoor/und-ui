@@ -33,6 +33,16 @@ export const UndCheckbox = defineComponent({
     disabled: { type: Boolean as PropType<UndCheckboxElement['disabled']>, default: undefined },
     /** Name submitted with the form data. */
     name: { type: String as PropType<UndCheckboxElement['name']>, default: undefined },
+    /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+    status: { type: String as PropType<UndCheckboxElement['status']>, default: undefined },
+    /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+    statusMessage: { type: String as PropType<UndCheckboxElement['statusMessage']>, default: undefined },
+    /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+    statusVariant: { type: String as PropType<UndCheckboxElement['statusVariant']>, default: undefined },
+    /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+    labelHidden: { type: Boolean as PropType<UndCheckboxElement['labelHidden']>, default: undefined },
+    /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+    labelTooltip: { type: String as PropType<UndCheckboxElement['labelTooltip']>, default: undefined },
     /** `v-model` value, bound to `checked`. */
     modelValue: { type: Boolean as PropType<UndCheckboxElement['checked']>, default: undefined },
   },

@@ -50,7 +50,7 @@ export const fieldStyles = css`
     }
 
     .und-field:has(:is(input, textarea, select):disabled) > .und-field__label {
-      color: var(--und-fg-disabled, #a4a7b1);
+      color: var(--und-fg-muted, #62646e);
       cursor: default;
     }
 

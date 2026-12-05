@@ -11,6 +11,10 @@ export const UndTextField = defineComponent({
   name: 'UndTextField',
   props: {
     ...nativeListenerProps,
+    /** Shows a clear button while the input has a value. */
+    clearable: { type: Boolean as PropType<UndTextFieldElement['clearable']>, default: undefined },
+    /** Shows a spinner at the end of the input (async validation, search). */
+    loading: { type: Boolean as PropType<UndTextFieldElement['loading']>, default: undefined },
     /** Input type. */
     type: { type: String as PropType<UndTextFieldElement['type']>, default: undefined },
     /** Current value. The `value` attribute also sets the default value that a form reset restores, as on a native input. */
@@ -55,10 +59,21 @@ export const UndTextField = defineComponent({
     disabled: { type: Boolean as PropType<UndTextFieldElement['disabled']>, default: undefined },
     /** Name submitted with the form data. */
     name: { type: String as PropType<UndTextFieldElement['name']>, default: undefined },
+    /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+    status: { type: String as PropType<UndTextFieldElement['status']>, default: undefined },
+    /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+    statusMessage: { type: String as PropType<UndTextFieldElement['statusMessage']>, default: undefined },
+    /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+    statusVariant: { type: String as PropType<UndTextFieldElement['statusVariant']>, default: undefined },
+    /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+    labelHidden: { type: Boolean as PropType<UndTextFieldElement['labelHidden']>, default: undefined },
+    /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+    labelTooltip: { type: String as PropType<UndTextFieldElement['labelTooltip']>, default: undefined },
     /** `v-model` value, bound to `value`. */
     modelValue: { type: String as PropType<UndTextFieldElement['value']>, default: undefined },
   },
   emits: {
+    'und-clear': (_event: CustomEvent<unknown>) => true,
     'input': (_event: InputEvent) => true,
     'change': (_event: Event) => true,
     'update:modelValue': (_value: UndTextFieldElement['value']) => true,
@@ -74,6 +89,7 @@ export const UndTextField = defineComponent({
         'und-text-field',
         {
           ...defined,
+        onUndClear: (event: CustomEvent<unknown>) => emit('und-clear', event),
         onChange: (event: Event) => emit('change', event),
         onInput: (event: InputEvent) => {
           emit('input', event);

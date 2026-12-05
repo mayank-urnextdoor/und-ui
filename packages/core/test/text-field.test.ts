@@ -257,7 +257,11 @@ describe('und-text-field', () => {
   });
   it('shows warning and success statuses without marking the input invalid', async () => {
     const el = await fixture<UndTextField>(
-      html`<und-text-field label="Username" status="warning" status-message="Already taken"></und-text-field>`,
+      html`<und-text-field
+        label="Username"
+        status="warning"
+        status-message="Already taken"
+      ></und-text-field>`,
     );
     const input = inputOf(el);
     const box = el.querySelector<HTMLElement>('.und-text-field')!;

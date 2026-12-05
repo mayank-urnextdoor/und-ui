@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -19,14 +20,19 @@ export const controlBox = css`
   padding-inline: var(--_pad) calc(var(--_pad) + 1.25em);
   border: var(--und-border-width, 1px) solid
     var(--und-input-border-color, var(--und-border-control, #80838d));
-  border-radius: var(--und-input-radius, var(--und-radius-control, 0.375rem));
+  border-radius: var(
+    --und-input-radius,
+    var(--und-shape-control, var(--und-radius-control, 0.375rem))
+  );
   background-color: var(--und-input-bg, var(--und-bg-surface, #fff));
   color: var(--und-fg-default, #1c2024);
   font: inherit;
   font-size: var(--und-input-font-size, 1rem);
   line-height: 1.5;
   text-align: start;
-  transition: border-color var(--und-duration-fast, 120ms) ease;
+  transition:
+    border-color var(--und-duration-fast, 175ms) ease,
+    box-shadow var(--und-duration-fast, 175ms) ease;
 `;
 
 /** Listbox popup and options, rendered in the component's shadow root. */

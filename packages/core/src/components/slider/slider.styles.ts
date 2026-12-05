@@ -90,7 +90,7 @@ export const sliderStyles = css`
       border: 0;
       border-radius: 50%;
       background: var(--und-accent-solid, #504bf2);
-      box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 0.2));
+      box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 20%));
       transition: background-color var(--und-duration-fast, 175ms) ease;
       cursor: grab;
       pointer-events: auto;
@@ -104,7 +104,7 @@ export const sliderStyles = css`
       border: 0;
       border-radius: 50%;
       background: var(--und-accent-solid, #504bf2);
-      box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 0.2));
+      box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 20%));
       transition: background-color var(--und-duration-fast, 175ms) ease;
       cursor: grab;
       pointer-events: auto;
