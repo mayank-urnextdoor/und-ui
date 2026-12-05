@@ -172,6 +172,7 @@ Competitor cells are our reading of each project's documentation in December 202
 | Tailwind CSS v4                 | `@und-ui/tailwind`                  | Experimental. CSS-first preset: token `@theme`, variants and `und-*` utilities                               |
 | Email                           | `@und-ui/email`                     | Experimental. Button and card only                                                                           |
 | Charts                          | `@und-ui/charts`                    | Experimental. `und-chart`: line, area, bar, pie, donut and sparkline in plain SVG                            |
+| Rich text                       | `@und-ui/richtext`                  | Experimental. `und-rich-text-editor`: toolbar, Markdown shortcuts, sanitized HTML and Markdown values        |
 | Design tokens (every platform)  | `@und-ui/tokens`                    | Experimental. Six themes and all the outputs listed above                                                    |
 | Fonts                           | `@und-ui/fonts`                     | Experimental. 24 WOFF2 files, one subset per script                                                          |
 | Flutter                         | `und_ui` (`native/flutter`)         | Preview. 8 widgets: Text, Button, IconButton, Badge, Card, Switch, Checkbox, TextField                       |
@@ -264,9 +265,11 @@ Each component has a YAML spec in [`specs/components`](specs/components) that de
 
 **Charts** (`@und-ui/charts`): [chart](specs/components/chart.yaml) (line, area, bar grouped or stacked, pie, donut, sparkline; keyboard point focus and a data-table fallback).
 
+**Rich text** (`@und-ui/richtext`): [rich text editor](specs/components/rich-text-editor.yaml) (toolbar, Markdown shortcuts, autolinks, allowlist paste sanitizer, form value as sanitized HTML and Markdown).
+
 **AI chat**: [chat layout](specs/components/chat-layout.yaml), [chat message](specs/components/chat-message.yaml), [chat composer](specs/components/chat-composer.yaml), [markdown](specs/components/markdown.yaml) (a safe subset, built with DOM APIs, never HTML strings), [citation](specs/components/citation.yaml), [carousel](specs/components/carousel.yaml), [timer](specs/components/timer.yaml).
 
-Not built yet: a rich text editor, voice dictation and table virtualization.
+Not built yet: voice dictation and table virtualization.
 
 ## Theming
 

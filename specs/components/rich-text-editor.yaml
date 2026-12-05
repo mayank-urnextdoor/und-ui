@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: rich-text-editor
+name: Rich Text Editor
+tag: und-rich-text-editor
+specVersion: 0.1.0
+summary: A small, security-first rich text editor with a formatting toolbar, Markdown shortcuts and autolinks; the form value is sanitized HTML (and optionally Markdown). Ships in @und-ui/richtext.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
+anatomy: [label, frame, toolbar, button, separator, linkForm, linkInput, content]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: Visible label and accessible name of the editing area.
+  value:
+    type: string
+    attribute: value
+    description: The content as HTML. Input is sanitized; reading returns sanitized HTML.
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: Text shown while the editor is empty.
+  name:
+    type: string
+    attribute: name
+    description: Form field name for the sanitized HTML.
+  markdownName:
+    type: string
+    attribute: markdown-name
+    description: Optional form field name for the Markdown version.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables editing and the toolbar.
+  readOnly:
+    type: boolean
+    default: false
+    attribute: readonly
+    description: Shows the content without allowing edits.
+  required:
+    type: boolean
+    default: false
+    attribute: required
+    description: Requires some text before the form submits.
+  noToolbar:
+    type: boolean
+    default: false
+    attribute: no-toolbar
+    description: Hides the toolbar; keyboard and Markdown shortcuts still work.
+  markdown:
+    type: string
+    attribute: null
+    platforms: [web]
+    description: Read-only. The content as Markdown (CommonMark plus strikethrough).
+
+events:
+  - name: input
+    description: The content changed.
+  - name: change
+    description: The content changed and the editor lost focus.
+
+slots:
+  default: Initial content (its safe parts only); replaced by the editing area on upgrade.
+
+states: [enabled, hovered, focused, disabled, readonly, invalid]
+
+tokens:
+  frame.border: border.control
+  frame.background: bg.surface
+  frame.radius: shape.control
+  toolbar.separator: border.subtle
+  button.active: bg.muted.active
+  link.color: link.default
+  code.background: code.bg
+  focusRing.color: focus.ring
+
+a11y:
+  role: 'textbox (aria-multiline) for the light-DOM contenteditable; toolbar with toggle buttons (aria-pressed)'
+  name: The label prop, through aria-labelledby on the textbox.
+  keyboard:
+    - key: Control/Command + B, I, U
+      action: Bold, italic, underline.
+    - key: Control/Command + E
+      action: Inline code.
+    - key: Control/Command + Shift + X
+      action: Strikethrough.
+    - key: Control/Command + K
+      action: Opens the link form; Enter applies, Escape cancels.
+    - key: Left Arrow / Right Arrow, Home / End
+      action: In the toolbar, move between buttons (one tab stop).
+    - key: Escape
+      action: In the toolbar, returns focus to the text.
+  notes:
+    - Markdown shortcuts at the start of a paragraph (##, -, 1., >, ```) and inline (**bold**, _italic_, ~~strike~~, `code`).
+    - URLs become links after a space or Enter.
+    - Paste, drop and assigned HTML go through an allowlist sanitizer; only safe link URLs are kept.
+    - Form-associated through ElementInternals, with native constraint validation for required.
+
+platforms:
+  web:
+    element: und-rich-text-editor
+    notes: Package @und-ui/richtext (not in @und-ui/core). No CSS-only twin (editing needs script). The sanitizer is exported from @und-ui/richtext/sanitize.js.
+  flutter:
+    mapping: A TextField with a rich text controller and a formatting toolbar.
+  swiftui:
+    mapping: TextEditor with AttributedString and a formatting toolbar.
+  compose:
+    mapping: BasicTextField with AnnotatedString and a formatting toolbar.
+  react-native:
+    mapping: A WebView-free native rich text input with a toolbar (to be chosen).

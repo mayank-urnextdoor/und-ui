@@ -16,6 +16,7 @@ export const PUBLISHABLE = [
   'packages/fonts',
   'packages/email',
   'packages/charts',
+  'packages/richtext',
   'packages/react',
   'packages/vue',
   'packages/angular',

@@ -1,0 +1,80 @@
+{
+  "name": "@und-ui/richtext",
+  "version": "0.0.0",
+  "description": "UND UI rich text: a small, security-first rich text editor web component (und-rich-text-editor) with a toolbar, Markdown shortcuts, autolinks and an allowlist sanitizer; form value is sanitized HTML (and optionally Markdown).",
+  "license": "MIT",
+  "keywords": [
+    "web-components",
+    "rich-text",
+    "editor",
+    "wysiwyg",
+    "markdown",
+    "sanitizer",
+    "accessibility",
+    "und-ui"
+  ],
+  "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/richtext#readme",
+  "bugs": {
+    "url": "https://github.com/mayank-urnextdoor/und-ui/issues"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
+    "directory": "packages/richtext"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./rich-text-editor.js": {
+      "types": "./dist/rich-text-editor.d.ts",
+      "default": "./dist/rich-text-editor.js"
+    },
+    "./sanitize.js": {
+      "types": "./dist/sanitize.d.ts",
+      "default": "./dist/sanitize.js"
+    },
+    "./custom-elements.json": "./custom-elements.json",
+    "./package.json": "./package.json"
+  },
+  "customElements": "custom-elements.json",
+  "sideEffects": [
+    "./dist/rich-text-editor.js"
+  ],
+  "files": [
+    "dist",
+    "custom-elements.json",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cem analyze --config custom-elements-manifest.config.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project ssr && vitest run --project browser",
+    "test:chromium": "vitest run --project ssr && vitest run --project chromium",
+    "size": "size-limit"
+  },
+  "dependencies": {
+    "@und-ui/core": "workspace:^",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@lit-labs/ssr": "^4.1.0",
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@und-ui/test-utils": "workspace:*",
+    "@vitest/browser-playwright": "^4.1.12",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.65.1",
+    "size-limit": "^14.3.0",
+    "vitest": "^4.1.12"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

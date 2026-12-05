@@ -1,0 +1,29 @@
+// Size budget (minified + gzip, ESM) of und-rich-text-editor, excluding the
+// shared @und-ui/core runtime (Lit + UndElement + controllers), which a page
+// that uses any UND UI element already loads once.
+const RUNTIME = /^lit($|\/)|^@lit\/|^@und-ui\/core\//;
+
+/** Marks Lit and the shared core runtime as external. */
+const excludeRuntime = (config) => {
+  config.external = (id) => RUNTIME.test(id);
+  return config;
+};
+
+export default [
+  {
+    name: 'und-rich-text-editor (excl. runtime)',
+    path: 'dist/rich-text-editor.js',
+    import: '*',
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '10.4 kB',
+  },
+  {
+    name: 'sanitizer only',
+    path: 'dist/sanitize.js',
+    import: '*',
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    limit: '2.5 kB',
+  },
+];
