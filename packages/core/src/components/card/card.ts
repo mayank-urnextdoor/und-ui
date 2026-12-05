@@ -232,6 +232,7 @@ export class UndCard extends UndElement {
       @media (forced-colors: active) {
         .card {
           border-color: CanvasText;
+          transition: none;
         }
 
         .interactive:has(.link:focus-visible) {

@@ -122,10 +122,20 @@ export class UndSpinner extends UndElement {
         }
       }
 
+      @keyframes und-spinner-pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        /* Still turning, but slowly: one turn in three seconds. */
+        /* No turning: the ring stays still and pulses its opacity. */
+        .spinner {
+          animation: und-spinner-pulse var(--und-duration-slow-max, 1600ms) ease-in-out infinite;
+        }
+
         .spinner::before {
-          animation-duration: 3s;
+          animation: none;
         }
       }
 
