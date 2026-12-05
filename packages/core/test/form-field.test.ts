@@ -104,6 +104,10 @@ describe('und-form-field', () => {
       errorPrefix: 'Error:',
       required: '(must)',
       optional: '(optional)',
+      warningPrefix: 'Warning:',
+      successPrefix: 'Success:',
+      clear: 'Clear',
+      about: 'About',
     });
     expect(Object.getPrototypeOf(getFieldStrings())).toBe(Object.prototype);
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();

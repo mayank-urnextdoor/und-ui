@@ -30,7 +30,16 @@ export class UndFormLayout extends UndElement {
 
   static override properties = {
     labels: { reflect: true },
+    direction: { reflect: true },
   };
+
+  /**
+   * Field arrangement: `vertical` (stacked, labels on top), `horizontal`
+   * (one equal column per field) or `horizontal-labels` (a label column,
+   * stacking when narrow; same as the default). Overrides `labels`.
+   * @attr direction
+   */
+  declare direction: 'vertical' | 'horizontal' | 'horizontal-labels' | undefined;
 
   /**
    * Label position: `side` (default, a label column) or `top` (always stacked).

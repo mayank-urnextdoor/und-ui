@@ -1,5 +1,7 @@
 /*
- * .und-field: label, description and error parts shared by every UND UI form
+ * Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md
+ *
+ * .und-field: label, description and status parts shared by every UND UI form
  * control, plus the error summary. The CSS-only twin of <und-form-field>.
  *
  *   <div class="und-field">
@@ -7,21 +9,34 @@
  *       Email <span class="und-field__indicator" aria-hidden="true">(required)</span>
  *     </label>
  *     <p class="und-field__description" id="email-hint">We only use it for receipts.</p>
- *     <input class="und-text-field__input" id="email" required
- *            aria-describedby="email-hint email-error" aria-invalid="true" />
- *     <p class="und-field__error" id="email-error">
+ *     <div class="und-text-field und-text-field--error">
+ *       <input class="und-text-field__input" id="email" required
+ *              aria-describedby="email-hint email-error" aria-invalid="true" />
+ *     </div>
+ *     <p class="und-field__error und-field__error--attached" id="email-error" data-status="error">
  *       <span class="und-field__error-prefix">Error:</span> Enter an email address
  *     </p>
  *   </div>
+ *
+ * Status message: data-status="error" (default), "warning" or "success".
+ * Placement: --attached tucks the message box under a bordered control above
+ * it; without it the box is detached (own corners, leading status icon) for
+ * checkboxes, switches, sliders and groups. --label-hidden on .und-field hides
+ * the label and description visually (they stay in the accessibility tree);
+ * .und-field__label--hidden does the same for one part. A label with an info
+ * button: <span class="und-field__label-row"><label ...>..</label><und-info-tip>..</und-info-tip></span>.
  *
  * The web components render exactly this markup in the light DOM and adopt
  * the same CSS text; a parity test keeps the two identical.
  */
 @layer und.components {
   .und-field {
+    --_status-overlap: calc(var(--und-control-height-md, 2.5rem) / 2);
+
     display: flex;
     flex-direction: column;
-    gap: var(--und-field-gap, 0.375rem);
+    gap: var(--und-field-gap, var(--und-space-1, 0.25rem));
+    isolation: isolate;
     min-inline-size: 0;
     color: var(--und-fg-default, #23252c);
     font-size: var(--und-text-body-md-size, 1rem);
@@ -29,24 +44,54 @@
   }
 
   .und-field__label {
+    display: flex;
+    gap: var(--und-space-1, 0.25rem);
+    align-items: baseline;
     color: var(--und-fg-default, #23252c);
     font-size: var(--und-text-label-md-size, 0.875rem);
-    font-weight: var(--und-text-label-md-weight, 500);
-    line-height: var(--und-text-label-md-lh, 1.4);
+    font-weight: var(--und-field-label-weight, var(--und-font-weight-semibold, 600));
+    line-height: var(--und-field-label-lh, 1.4286);
     overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  div.und-field__label {
+    cursor: default;
+  }
+
+  .und-field__label-row {
+    display: flex;
+    gap: var(--und-space-1, 0.25rem);
+    align-items: center;
+  }
+
+  .und-field__label-row > und-info-tip {
+    margin-block: calc(-1 * var(--und-space-1, 0.25rem));
+  }
+
+  .und-field__label-row[hidden],
+  .und-field__label[hidden] {
+    display: none;
+  }
+
+  .und-field:has(:is(input, textarea, select):disabled) > .und-field__label {
+    color: var(--und-fg-disabled, #a4a7b1);
+    cursor: default;
   }
 
   .und-field__indicator {
-    margin-inline-start: 0.25em;
     color: var(--und-fg-muted, #62646e);
-    font-weight: 400;
+    font-size: var(--und-text-caption-size, 0.75rem);
+    font-weight: var(--und-font-weight-regular, 400);
+    line-height: var(--und-field-supporting-lh, 1.6667);
   }
 
   .und-field__description,
   .und-field__error {
     margin: 0;
-    font-size: var(--und-text-body-sm-size, 0.875rem);
-    line-height: var(--und-text-body-sm-lh, 1.45);
+    font-size: var(--und-text-caption-size, 0.75rem);
+    font-weight: var(--und-font-weight-regular, 400);
+    line-height: var(--und-field-supporting-lh, 1.6667);
     overflow-wrap: anywhere;
   }
 
@@ -54,16 +99,72 @@
     color: var(--und-fg-muted, #62646e);
   }
 
+  /* The label and its description read as one block. */
+  :is(.und-field__label, .und-field__label-row):not([hidden]) + .und-field__description {
+    margin-block-start: calc(-1 * var(--und-field-gap, var(--und-space-1, 0.25rem)));
+  }
+
+  /* Status message box (Astryx FieldStatus): tinted fill, status text colour. */
   .und-field__error {
-    color: var(--und-status-danger-fg, #b81e27);
-    font-weight: 600;
+    --_status-bg: var(--und-field-status-error-bg, var(--und-status-danger-bg-hover, #fdd8d8));
+    --_status-fg: var(--und-status-danger-fg-strong, #5c0d12);
+
+    display: flex;
+    gap: var(--und-space-1, 0.25rem);
+    align-items: flex-start;
+    margin-block-start: var(--und-space-1, 0.25rem);
+    padding: var(--und-space-2, 0.5rem);
+    border-radius: var(--und-shape-control, 0.375rem);
+    background: var(--_status-bg);
+    color: var(--_status-fg);
+  }
+
+  .und-field__error[data-status='warning'] {
+    --_status-bg: var(--und-field-status-warning-bg, var(--und-status-warning-bg-hover, #ffe7b3));
+    --_status-fg: var(--und-status-warning-fg-strong, #4f3422);
+  }
+
+  .und-field__error[data-status='success'] {
+    --_status-bg: var(--und-field-status-success-bg, var(--und-status-success-bg-hover, #d6f1df));
+    --_status-fg: var(--und-status-success-fg-strong, #193b2d);
+  }
+
+  .und-field__status-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    block-size: calc(var(--und-text-caption-size, 0.75rem) * 1.6667);
+  }
+
+  .und-field__status-icon svg {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  /* Attached: the box slides under the lower half of the bordered control. */
+  .und-field__error--attached {
+    position: relative;
+    z-index: -1;
+    display: block;
+    margin-block-start: calc(-1 * (var(--_status-overlap, calc(var(--und-control-height-md, 2.5rem) / 2)) + var(--und-field-gap, var(--und-space-1, 0.25rem))));
+    padding-block: calc(var(--_status-overlap, calc(var(--und-control-height-md, 2.5rem) / 2)) + var(--und-space-2, 0.5rem)) var(--und-space-2, 0.5rem);
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    pointer-events: none;
+  }
+
+  .und-field__error--attached .und-field__status-icon {
+    display: none;
   }
 
   .und-field__error[hidden] {
     display: none;
   }
 
-  .und-field__error-prefix {
+  .und-field__error-prefix,
+  .und-field__label--hidden,
+  .und-field--label-hidden > :is(.und-field__label, .und-field__description),
+  .und-field--label-hidden > .und-field__label-row:not(:focus-within) {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -74,6 +175,32 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+
+  /* The bordered controls sit above an attached status box. */
+  :is(.und-field, und-form-field)
+    > :is(.und-text-field, .und-textarea, .und-number-input, .und-input-group, .und-date-field) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .und-field:has(> .und-text-field--sm, > .und-number-input--sm, > .und-date-field--sm) {
+    --_status-overlap: calc(var(--und-control-height-sm, 2rem) / 2);
+  }
+
+  .und-field:has(> .und-text-field--lg, > .und-number-input--lg, > .und-date-field--lg) {
+    --_status-overlap: calc(var(--und-control-height-lg, 3rem) / 2);
+  }
+
+  .und-field:has(> .und-textarea) {
+    --_status-overlap: var(--und-space-4, 1rem);
+  }
+
+  @media (forced-colors: active) {
+    .und-field__error {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
 }
 
 /* Before upgrade: same stacking as the upgraded element, so nothing shifts. */
@@ -82,7 +209,7 @@
   und-radio-group:not(:defined) {
     display: flex;
     flex-direction: column;
-    gap: var(--und-field-gap, 0.375rem);
+    gap: var(--und-field-gap, var(--und-space-1, 0.25rem));
   }
 }
 

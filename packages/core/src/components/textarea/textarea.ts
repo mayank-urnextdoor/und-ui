@@ -2,6 +2,8 @@ import type { PropertyValues } from 'lit';
 import { supportsCss } from '../../utils/ssr-safe.js';
 import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';
 import { createPart, PART_ATTRIBUTE } from '../form-field/field-helpers.js';
+
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { textareaStyles } from './textarea.styles.js';
@@ -33,6 +35,7 @@ const PASS_THROUGH = [
  */
 export class UndTextarea extends UndFieldElement {
   static override tagName = 'und-textarea';
+  static override defaultStatusVariant = 'attached' as const;
   static override lightStyles = [fieldStyles, errorSummaryStyles, textareaStyles];
 
   static override properties = {
@@ -46,7 +49,24 @@ export class UndTextarea extends UndFieldElement {
     autocomplete: {},
     minLength: { type: Number, attribute: 'minlength' },
     maxLength: { type: Number, attribute: 'maxlength' },
+    size: { reflect: true },
+    showCount: { type: Boolean, attribute: 'show-count', reflect: true },
   };
+
+  /**
+   * Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike).
+   * @attr size
+   */
+  declare size: 'sm' | 'md' | 'lg';
+
+  /**
+   * Shows a character counter in the bottom corner. With `maxlength` it reads
+   * "12/200" and turns red at the limit.
+   * @attr show-count
+   */
+  declare showCount: boolean;
+
+  #counter: HTMLElement | undefined;
 
   /**
    * Current value. The initial value is also the default restored by a form
@@ -116,6 +136,8 @@ export class UndTextarea extends UndFieldElement {
     this.autoResize = false;
     this.resize = 'vertical';
     this.readOnly = false;
+    this.size = 'md';
+    this.showCount = false;
   }
 
   /** The native `<textarea>`. */
@@ -148,7 +170,11 @@ export class UndTextarea extends UndFieldElement {
       this.defaultValue ??= textarea.defaultValue;
     }
     const field = createPart('div', 'und-field', 'field');
-    field.append(parts.label, parts.description, textarea, parts.error);
+    const counter = createPart('span', 'und-textarea__counter', 'counter');
+    counter.hidden = true;
+    counter.setAttribute('aria-hidden', 'true');
+    this.#counter = counter;
+    field.append(parts.label, parts.description, textarea, counter, parts.error);
     this.prepend(field);
     textarea.addEventListener('input', () => {
       this.value = textarea.value;
@@ -186,8 +212,28 @@ export class UndTextarea extends UndFieldElement {
       if (this.autoResize) textarea.style.setProperty('--und-textarea-rows', String(textarea.rows));
       else textarea.style.removeProperty('--und-textarea-rows');
       this.#fitContent();
+      this.#syncCounter(textarea);
+      textarea.classList.toggle('und-textarea--lg', this.size === 'lg');
     }
     super.updated(changed);
+    const status = this.shownStatus;
+    for (const type of ['error', 'warning', 'success'] as const) {
+      textarea?.classList.toggle(`und-textarea--${type}`, status === type);
+    }
+  }
+
+  #syncCounter(textarea: HTMLTextAreaElement): void {
+    const counter = this.#counter;
+    if (!counter) return;
+    const max = this.maxLength;
+    const show = this.showCount;
+    counter.hidden = !show;
+    textarea.classList.toggle('und-textarea--counter', show);
+    if (!show) return;
+    const length = [...(this.value ?? '')].length;
+    const text = max ? `${length}/${max}` : String(length);
+    if (counter.textContent !== text) counter.textContent = text;
+    counter.classList.toggle('und-textarea__counter--over', max !== undefined && max > 0 && length >= max);
   }
 
   /** Script fallback for engines without `field-sizing: content`. */

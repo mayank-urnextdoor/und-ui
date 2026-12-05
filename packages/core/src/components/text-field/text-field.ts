@@ -1,12 +1,20 @@
 import type { PropertyValues } from 'lit';
 import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';
-import { createPart, PART_ATTRIBUTE } from '../form-field/field-helpers.js';
+import {
+  createPart,
+  createStatusGlyph,
+  getFieldStrings,
+  PART_ATTRIBUTE,
+  syncStatusGlyph,
+} from '../form-field/field-helpers.js';
 import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { textFieldStyles } from './text-field.styles.js';
 
 export type TextFieldType = 'text' | 'email' | 'url' | 'tel' | 'password' | 'search' | 'number';
 export type TextFieldSize = 'sm' | 'md' | 'lg';
+
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 
 /** Attributes passed straight through to the native `<input>`. */
 const PASS_THROUGH = [
@@ -37,6 +45,7 @@ const PASS_THROUGH = [
  *
  * @fires {InputEvent} input - Native `input` from the inner `<input>`, bubbling through the host. `event.isComposing` is true during IME composition.
  * @fires {Event} change - Native `change`: fires when the value is committed, never in the middle of IME composition.
+ * @fires {CustomEvent} und-clear - The clear button emptied the input (an `input` event fires too).
  *
  * @cssprop [--und-text-field-height] - Minimum block size (md).
  * @cssprop [--und-text-field-font-size] - Font size of the input.
@@ -44,6 +53,7 @@ const PASS_THROUGH = [
  */
 export class UndTextField extends UndFieldElement {
   static override tagName = 'und-text-field';
+  static override defaultStatusVariant = 'attached' as const;
   static override lightStyles = [fieldStyles, errorSummaryStyles, textFieldStyles];
 
   static override properties = {
@@ -62,7 +72,21 @@ export class UndTextField extends UndFieldElement {
     min: {},
     max: {},
     step: {},
+    clearable: { type: Boolean, reflect: true },
+    loading: { type: Boolean, reflect: true },
   };
+
+  /**
+   * Shows a clear button while the input has a value.
+   * @attr clearable
+   */
+  declare clearable: boolean;
+
+  /**
+   * Shows a spinner at the end of the input (async validation, search).
+   * @attr loading
+   */
+  declare loading: boolean;
 
   /**
    * Input type.
@@ -156,6 +180,9 @@ export class UndTextField extends UndFieldElement {
   declare step: string | undefined;
 
   #box: HTMLElement | undefined;
+  #clear: HTMLButtonElement | undefined;
+  #spinner: HTMLElement | undefined;
+  #status: HTMLElement | undefined;
 
   constructor() {
     super();
@@ -163,6 +190,8 @@ export class UndTextField extends UndFieldElement {
     this.value = '';
     this.size = 'md';
     this.readOnly = false;
+    this.clearable = false;
+    this.loading = false;
   }
 
   /** The native `<input>`. */
@@ -205,6 +234,30 @@ export class UndTextField extends UndFieldElement {
       box.append(wrapper);
     }
     box.insertBefore(input, box.querySelector('[data-und-part="end"]'));
+    const clear = createPart('button', 'und-text-field__clear', 'clear');
+    clear.type = 'button';
+    clear.hidden = true;
+    clear.append(clearGlyph());
+    clear.addEventListener('click', () => {
+      input.value = '';
+      this.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      this.dispatchEvent(new CustomEvent('und-clear', { bubbles: true, composed: true }));
+      input.focus();
+    });
+    const spinner = createPart('span', 'und-text-field__spinner', 'spinner');
+    spinner.hidden = true;
+    spinner.setAttribute('aria-hidden', 'true');
+    const status = createPart('span', 'und-text-field__status-icon', 'status-icon');
+    status.hidden = true;
+    status.setAttribute('aria-hidden', 'true');
+    const end = box.querySelector('[data-und-part="end"]');
+    box.insertBefore(clear, end);
+    box.insertBefore(spinner, end);
+    box.insertBefore(status, end);
+    this.#clear = clear;
+    this.#spinner = spinner;
+    this.#status = status;
     field.append(parts.label, parts.description, box, parts.error);
     this.prepend(field);
     box.addEventListener('click', (event) => {
@@ -213,6 +266,7 @@ export class UndTextField extends UndFieldElement {
     input.addEventListener('input', () => {
       this.value = input.value;
     });
+    input.setAttribute('aria-busy', 'false');
   }
 
   protected override resetControl(): void {
@@ -243,7 +297,32 @@ export class UndTextField extends UndFieldElement {
       this.#box?.classList.toggle('und-text-field--lg', this.size === 'lg');
     }
     super.updated(changed);
+    const status = this.shownStatus;
+    for (const type of ['error', 'warning', 'success'] as const) {
+      this.#box?.classList.toggle(`und-text-field--${type}`, status === type);
+    }
+    if (this.#status) syncStatusGlyph(this.#status, this.loading ? undefined : status);
+    if (this.#spinner) this.#spinner.hidden = !this.loading;
+    if (input) input.setAttribute('aria-busy', String(this.loading));
+    const clear = this.#clear;
+    if (clear) {
+      const label = getFieldStrings().clear;
+      if (clear.getAttribute('aria-label') !== label) clear.setAttribute('aria-label', label);
+      clear.hidden = !this.clearable || !this.value || this.disabled || this.readOnly;
+    }
   }
+}
+
+function clearGlyph(): SVGSVGElement {
+  const svg = createStatusGlyph('error');
+  svg.replaceChildren();
+  for (const d of ['M18 6 6 18', 'm6 6 12 12']) {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
+  svg.dataset['glyph'] = 'clear';
+  return svg;
 }
 
 declare global {
