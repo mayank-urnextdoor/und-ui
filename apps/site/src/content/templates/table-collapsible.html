@@ -1,0 +1,48 @@
+<!-- template: {"title": "Collapsible tables", "category": "Tables", "description": "Several tables in collapsible cards with their own columns, driven by one time range, with rows that expand into a small history chart."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-table-collapsible">
+  <header class="tpl-table-collapsible__head">
+    <und-heading level="1" size="lg">Usage</und-heading>
+    <und-segmented-control aria-label="Time range" value="7d" data-range>
+      <und-segmented-control-item value="7d" label="7 days"></und-segmented-control-item>
+      <und-segmented-control-item value="30d" label="30 days"></und-segmented-control-item>
+      <und-segmented-control-item value="90d" label="90 days"></und-segmented-control-item>
+    </und-segmented-control>
+  </header>
+  <und-collapsible class="tpl-table-collapsible__card">
+    <details open>
+      <summary>Accounts</summary>
+      <und-table label="Accounts, orders in the selected range">
+        <table>
+          <thead><tr><th scope="col">Account</th><th scope="col">Status</th><th scope="col" class="tpl-table-collapsible__num">Orders</th></tr></thead>
+          <tbody>
+          <tr id="tpl-tc-a1" data-metric data-v7d="12" data-v30d="48" data-v90d="140"><th scope="row"><button type="button" data-expand aria-expanded="false" aria-label="Show history for Sharma Textiles"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></button> Sharma Textiles</th><td>Active</td><td class="tpl-table-collapsible__num" data-out>12</td></tr>
+          <tr data-parent="tpl-tc-a1"><td colspan="3"><span class="tpl-table-collapsible__spark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span> <und-text size="xs" tone="muted">Daily orders, last 7 days</und-text></td></tr>
+          <tr id="tpl-tc-a2" data-metric data-v7d="9" data-v30d="35" data-v90d="112"><th scope="row"><button type="button" data-expand aria-expanded="false" aria-label="Show history for Bharat Pay"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></button> Bharat Pay</th><td>Active</td><td class="tpl-table-collapsible__num" data-out>9</td></tr>
+          <tr data-parent="tpl-tc-a2"><td colspan="3"><span class="tpl-table-collapsible__spark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span> <und-text size="xs" tone="muted">Daily orders, last 7 days</und-text></td></tr>
+          <tr id="tpl-tc-a3" data-metric data-v7d="4" data-v30d="21" data-v90d="66"><th scope="row"><button type="button" data-expand aria-expanded="false" aria-label="Show history for Dakshin Logistics"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></button> Dakshin Logistics</th><td>Active</td><td class="tpl-table-collapsible__num" data-out>4</td></tr>
+          <tr data-parent="tpl-tc-a3"><td colspan="3"><span class="tpl-table-collapsible__spark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span> <und-text size="xs" tone="muted">Daily orders, last 7 days</und-text></td></tr>
+          </tbody>
+        </table>
+      </und-table>
+    </details>
+  </und-collapsible>
+  <und-collapsible class="tpl-table-collapsible__card">
+    <details open>
+      <summary>Integrations</summary>
+      <und-table label="Integrations, API calls in the selected range">
+        <table>
+          <thead><tr><th scope="col">Integration</th><th scope="col">State</th><th scope="col" class="tpl-table-collapsible__num">API calls</th></tr></thead>
+          <tbody>
+          <tr id="tpl-tc-i4" data-metric data-v7d="820" data-v30d="3400" data-v90d="10100"><th scope="row"><button type="button" data-expand aria-expanded="false" aria-label="Show history for Razorpay"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></button> Razorpay</th><td><und-badge size="sm" variant="soft" tone="success">Connected</und-badge></td><td class="tpl-table-collapsible__num" data-out>820</td></tr>
+          <tr data-parent="tpl-tc-i4"><td colspan="3"><span class="tpl-table-collapsible__spark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span> <und-text size="xs" tone="muted">Calls per day, last 7 days</und-text></td></tr>
+          <tr id="tpl-tc-i5" data-metric data-v7d="140" data-v30d="610" data-v90d="1900"><th scope="row"><button type="button" data-expand aria-expanded="false" aria-label="Show history for Tally sync"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></button> Tally sync</th><td><und-badge size="sm" variant="soft" tone="success">Connected</und-badge></td><td class="tpl-table-collapsible__num" data-out>140</td></tr>
+          <tr data-parent="tpl-tc-i5"><td colspan="3"><span class="tpl-table-collapsible__spark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span> <und-text size="xs" tone="muted">Calls per day, last 7 days</und-text></td></tr>
+          <tr id="tpl-tc-i6" data-metric data-v7d="0" data-v30d="12" data-v90d="480"><th scope="row"><button type="button" data-expand aria-expanded="false" aria-label="Show history for WhatsApp alerts"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></button> WhatsApp alerts</th><td><und-badge size="sm" variant="soft" tone="warning">Paused</und-badge></td><td class="tpl-table-collapsible__num" data-out>0</td></tr>
+          <tr data-parent="tpl-tc-i6"><td colspan="3"><span class="tpl-table-collapsible__spark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span> <und-text size="xs" tone="muted">Calls per day, last 7 days</und-text></td></tr>
+          </tbody>
+        </table>
+      </und-table>
+    </details>
+  </und-collapsible>
+</main>
