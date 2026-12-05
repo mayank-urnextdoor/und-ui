@@ -106,3 +106,5 @@ export * from './date-input.js';
 export * from './date-range-input.js';
 export * from './time-input.js';
 export * from './date-time-input.js';
+// Wave 3: Astryx parity components.
+export * from './indicator.js';

@@ -22824,6 +22824,201 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/indicator/indicator.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A decorative control visual: the box a checkbox draws, the circle a radio\ndraws, or the check mark on a chosen option. It turns a state into a\npicture and nothing else: it is always `aria-hidden`, takes no focus and\nhas no role. The control that owns it keeps the input, role, name, state\nand keyboard behaviour.\n\nUse it to build custom rows (a selectable `und-item`, a listbox option, a\ncard) that need the same mark as the built-in controls. Children replace\nthe mark (for example a small spinner while a change is pending).\n\nHover tint comes from the owner: set `--und-indicator-hover: 1` on the\nhovered row (the CSS layer ships `.und-indicator-scope` for that), so a\nrow hover tints the box without any JavaScript.",
+          "name": "UndIndicator",
+          "cssProperties": [
+            {
+              "description": "Box size (20px for sm, 24px for md).",
+              "name": "--und-indicator-size"
+            },
+            {
+              "description": "Fill and border of a checked indicator.",
+              "name": "--und-indicator-color"
+            },
+            {
+              "description": "Color of the mark on the fill.",
+              "name": "--und-indicator-on-color"
+            },
+            {
+              "description": "Border of an unchecked indicator.",
+              "name": "--und-indicator-border-color"
+            },
+            {
+              "description": "Corner radius of the checkbox box.",
+              "name": "--und-indicator-radius"
+            },
+            {
+              "description": "1 while the owning row is hovered (tints the box), else 0.",
+              "name": "--und-indicator-hover"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The box, circle or glyph wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The check mark, indeterminate bar or radio dot.",
+              "name": "mark"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Optional content drawn inside the chrome instead of the mark.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-indicator'"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'checkbox' | 'radio' | 'check'"
+              },
+              "description": "The picture: `checkbox` (a box with a check or a bar), `radio` (a circle\nwith a dot) or `check` (a bare check mark, drawn only when checked).",
+              "attribute": "type",
+              "default": "'checkbox'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "state",
+              "privacy": "public",
+              "type": {
+                "text": "'unchecked' | 'checked' | 'indeterminate'"
+              },
+              "description": "The state to draw. `indeterminate` is a checkbox-only state; the other\ntypes treat it as checked.",
+              "attribute": "state",
+              "default": "'unchecked'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Size: `sm` (20px) or `md` (24px).",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the disabled look. Purely visual: the owning control keeps the real\ndisabled semantics.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#hasContent",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "#mark",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "'checkbox' | 'radio' | 'check'"
+              },
+              "description": "The picture: `checkbox` (a box with a check or a bar), `radio` (a circle\nwith a dot) or `check` (a bare check mark, drawn only when checked).",
+              "fieldName": "type",
+              "attribute": "type",
+              "default": "'checkbox'"
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "'unchecked' | 'checked' | 'indeterminate'"
+              },
+              "description": "The state to draw. `indeterminate` is a checkbox-only state; the other\ntypes treat it as checked.",
+              "fieldName": "state",
+              "attribute": "state",
+              "default": "'unchecked'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Size: `sm` (20px) or `md` (24px).",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the disabled look. Purely visual: the owning control keeps the real\ndisabled semantics.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-indicator",
+          "customElement": true,
+          "summary": "A decorative checkbox, radio or check mark for custom controls."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndIndicator",
+          "declaration": {
+            "name": "UndIndicator",
+            "module": "src/components/indicator/indicator.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/info-tip/info-tip.ts",
       "declarations": [
         {

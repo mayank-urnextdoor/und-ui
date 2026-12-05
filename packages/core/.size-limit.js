@@ -969,6 +969,16 @@ const entries = [
     limit: '1.55 kB',
   },
   {
+    name: 'und-indicator (excl. runtime)',
+    path: 'dist/indicator.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.80 kB measured (wave 3), plus ~3%.
+    limit: '1.86 kB',
+  },
+  {
     name: 'autoloader (excl. the elements it loads)',
     path: 'dist/autoloader.js',
     import: '*',

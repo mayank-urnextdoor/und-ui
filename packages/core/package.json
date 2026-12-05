@@ -530,6 +530,10 @@
       "types": "./dist/date-time-input.d.ts",
       "default": "./dist/date-time-input.js"
     },
+    "./indicator.js": {
+      "types": "./dist/indicator.d.ts",
+      "default": "./dist/indicator.js"
+    },
     "./cdn/*": "./dist/cdn/*"
   },
   "customElements": "custom-elements.json",
@@ -655,7 +659,8 @@
     "./dist/date-input.js",
     "./dist/date-range-input.js",
     "./dist/time-input.js",
-    "./dist/date-time-input.js"
+    "./dist/date-time-input.js",
+    "./dist/indicator.js"
   ],
   "files": [
     "dist",
