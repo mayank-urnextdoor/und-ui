@@ -95,6 +95,8 @@ import '@und-ui/core/button.js';
 import { tokens, cssVar, themes } from '@und-ui/tokens';
 import { button, emailTokens } from '@und-ui/email';
 import emailTable from '@und-ui/email/tokens';
+import { UndChart, niceDomain } from '@und-ui/charts';
+import '@und-ui/charts/chart.js';
 import { UndButton as ReactButton } from '@und-ui/react';
 import { UndButton as VueButton } from '@und-ui/vue';
 import { UndButton as NgButton } from '@und-ui/angular';
@@ -105,6 +107,8 @@ import type { SvelteHTMLElements } from 'svelte/elements';
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
 
 const el: core.UndButton = document.createElement('und-button');
+const chart: UndChart = document.createElement('und-chart');
+const ticks: number[] = niceDomain(0, 10).ticks;
 const html: string = button({ label: 'Save', href: 'https://example.com' });
 const accent: string = emailTokens('ujala', 'light').color.accent;
 const dark: string = emailTable.raat.dark.color.canvas;
@@ -114,7 +118,7 @@ const second: string = solidTags[0];
 // The svelte and solid packages augment the frameworks' element typings.
 const svelteProps: SvelteHTMLElements['und-button'] = { variant: 'solid', 'loading-label': 'Saving' };
 const solidProps: SolidJSX.IntrinsicElements['und-button'] = { variant: 'solid', 'prop:loading': true };
-export const smoke = [svelteProps, solidProps, el, html, accent, dark, name, first, second, tokens, themes, ReactButton, VueButton, NgButton, UndCheckboxValueAccessor];
+export const smoke = [chart, ticks, svelteProps, solidProps, el, html, accent, dark, name, first, second, tokens, themes, ReactButton, VueButton, NgButton, UndCheckboxValueAccessor];
 `;
 
 const SMOKE_MJS = `// Imports the runtime entry points in Node and resolves the CSS ones.
@@ -130,8 +134,12 @@ assert.ok(emailTable.ujala.light.color.accent.startsWith('#'), 'email tokens');
 const core = await import('@und-ui/core');
 assert.equal(typeof core.UndButton, 'function', 'core exports UndButton');
 
+const charts = await import('@und-ui/charts');
+assert.deepEqual(charts.niceDomain(0, 10, 5).domain, [0, 10], 'charts scale helpers');
+
 for (const spec of [
   '@und-ui/core/custom-elements.json',
+  '@und-ui/charts/custom-elements.json',
   '@und-ui/css',
   '@und-ui/css/und.css',
   '@und-ui/tokens/css',

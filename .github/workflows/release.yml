@@ -154,7 +154,7 @@ jobs:
         run: |
           dist_tag=latest
           if [ "$PRERELEASE" = 'true' ]; then dist_tag=next; fi
-          order="tokens core css tailwind fonts email react vue angular svelte solid react-native"
+          order="tokens core css tailwind fonts email charts react vue angular svelte solid react-native"
           for short in $order; do
             file=$(ls und-ui-"$short"-[0-9]*.tgz)
             name="@und-ui/$short"

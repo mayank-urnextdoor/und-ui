@@ -1,0 +1,78 @@
+{
+  "name": "@und-ui/charts",
+  "version": "0.0.0",
+  "description": "UND UI charts: a lightweight, accessible SVG chart web component (line, area, bar, pie, donut, sparkline) themed by the --und-dataviz-* tokens.",
+  "license": "MIT",
+  "keywords": [
+    "web-components",
+    "charts",
+    "svg",
+    "data-visualization",
+    "accessibility",
+    "und-ui"
+  ],
+  "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/charts#readme",
+  "bugs": {
+    "url": "https://github.com/mayank-urnextdoor/und-ui/issues"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
+    "directory": "packages/charts"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./chart.js": {
+      "types": "./dist/chart.d.ts",
+      "default": "./dist/chart.js"
+    },
+    "./scale.js": {
+      "types": "./dist/scale.d.ts",
+      "default": "./dist/scale.js"
+    },
+    "./custom-elements.json": "./custom-elements.json",
+    "./package.json": "./package.json"
+  },
+  "customElements": "custom-elements.json",
+  "sideEffects": [
+    "./dist/chart.js"
+  ],
+  "files": [
+    "dist",
+    "custom-elements.json",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cem analyze --config custom-elements-manifest.config.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project ssr && vitest run --project browser",
+    "test:chromium": "vitest run --project ssr && vitest run --project chromium",
+    "size": "size-limit"
+  },
+  "dependencies": {
+    "@und-ui/core": "workspace:^",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@lit-labs/ssr": "^4.1.0",
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@und-ui/test-utils": "workspace:*",
+    "@vitest/browser-playwright": "^4.1.12",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.65.1",
+    "size-limit": "^14.3.0",
+    "vitest": "^4.1.12"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

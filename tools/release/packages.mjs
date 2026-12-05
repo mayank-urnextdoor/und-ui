@@ -15,6 +15,7 @@ export const PUBLISHABLE = [
   'packages/tailwind',
   'packages/fonts',
   'packages/email',
+  'packages/charts',
   'packages/react',
   'packages/vue',
   'packages/angular',

@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chart
+name: Chart
+tag: und-chart
+specVersion: 0.1.0
+summary: An accessible SVG chart (line, area, bar grouped or stacked, pie, donut, sparkline) with axes, grid, legend, tooltip, keyboard point focus and a data-table fallback. Ships in @und-ui/charts.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy:
+  [figure, legend, legendItem, plot, svg, axis, grid, series, point, crosshair, tooltip, table]
+
+props:
+  type:
+    type: enum
+    values: [line, area, bar, pie, donut, sparkline]
+    default: line
+    attribute: type
+    description: Chart type.
+  data:
+    type: string
+    attribute: data
+    description: The data, { labels, series [{ name, data, color? }] }; JSON as an attribute.
+  label:
+    type: string
+    attribute: label
+    description: Accessible name of the chart and caption of its data table.
+  description:
+    type: string
+    attribute: description
+    description: A longer description, announced with the chart.
+  stacked:
+    type: boolean
+    default: false
+    attribute: stacked
+    description: Stacks bar and area series.
+  noLegend:
+    type: boolean
+    default: false
+    attribute: no-legend
+    description: Hides the legend.
+  noGrid:
+    type: boolean
+    default: false
+    attribute: no-grid
+    description: Hides the grid lines.
+  showTable:
+    type: boolean
+    default: false
+    attribute: show-table
+    description: Shows the data table (always available to assistive technology).
+  valueFormat:
+    type: string
+    attribute: null
+    platforms: [web]
+    description: Intl.NumberFormatOptions for values in the tooltip, axis and table.
+
+events:
+  - name: und-active-change
+    detail: '{ series: number; index: number } | null'
+    description: The highlighted data point changed (null when none).
+  - name: und-legend-change
+    detail: '{ hidden: number[] }'
+    description: A legend button showed or hid a series (or slice).
+
+slots: {}
+
+states: [enabled, hovered, focused]
+
+tokens:
+  series.color: dataviz.1 … dataviz.8
+  series.other: dataviz.other
+  axis.color: dataviz.axis
+  grid.color: dataviz.gridline
+  tooltip.background: bg.overlay
+  focusRing.color: focus.ring
+
+a11y:
+  role: 'figure named by the label; each data point is role img with a name like "Pune, Feb: 18"; a sparkline is a single img with a summary; legend items are toggle buttons (aria-pressed)'
+  name: The label prop.
+  keyboard:
+    - key: Tab
+      action: Moves into the chart (one tab stop for all points) and to the legend buttons.
+    - key: Left Arrow / Right Arrow
+      action: Moves to the previous or next point in the series (slice in a pie).
+    - key: Up Arrow / Down Arrow
+      action: Moves to the same category in the next or previous series (slice in a pie).
+    - key: Home / End
+      action: Moves to the first or last point of the series.
+    - key: Escape
+      action: Hides the tooltip.
+  notes:
+    - A data table with the same numbers is always in the accessibility tree; show-table shows it on screen.
+    - Colour is never the only cue; the tooltip and table name every series.
+    - No motion under prefers-reduced-motion; system colours in forced-colours mode.
+
+platforms:
+  web:
+    element: und-chart
+    notes: Package @und-ui/charts (not in @und-ui/core). Plain SVG, no d3. No CSS-only twin (layout needs script). Scale helpers exported from @und-ui/charts/scale.js.
+  flutter:
+    mapping: A CustomPainter chart with Semantics per point.
+  swiftui:
+    mapping: Swift Charts with accessibility labels per mark.
+  compose:
+    mapping: Canvas chart with semantics per point.
+  react-native:
+    mapping: react-native-svg chart with accessible points.

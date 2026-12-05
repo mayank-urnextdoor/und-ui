@@ -171,6 +171,7 @@ Competitor cells are our reading of each project's documentation in December 202
 | Plain HTML, PHP, Django, Rails  | `@und-ui/css`                       | Experimental. CSS twins for most components, one file each; overlays, menus and the chat kit need JavaScript |
 | Tailwind CSS v4                 | `@und-ui/tailwind`                  | Experimental. CSS-first preset: token `@theme`, variants and `und-*` utilities                               |
 | Email                           | `@und-ui/email`                     | Experimental. Button and card only                                                                           |
+| Charts                          | `@und-ui/charts`                    | Experimental. `und-chart`: line, area, bar, pie, donut and sparkline in plain SVG                            |
 | Design tokens (every platform)  | `@und-ui/tokens`                    | Experimental. Six themes and all the outputs listed above                                                    |
 | Fonts                           | `@und-ui/fonts`                     | Experimental. 24 WOFF2 files, one subset per script                                                          |
 | Flutter                         | `und_ui` (`native/flutter`)         | Preview. 8 widgets: Text, Button, IconButton, Badge, Card, Switch, Checkbox, TextField                       |
@@ -261,9 +262,11 @@ Each component has a YAML spec in [`specs/components`](specs/components) that de
 
 **Data**: [table](specs/components/table.yaml) (row selection, sorting, column resize, sticky header and first column, expandable and tree rows), [tokenizer](specs/components/tokenizer.yaml) (with [token](specs/components/token.yaml)), [multi-select](specs/components/multi-select.yaml), [typeahead](specs/components/typeahead.yaml), [power search](specs/components/power-search.yaml) (structured filters with operators and a query syntax).
 
+**Charts** (`@und-ui/charts`): [chart](specs/components/chart.yaml) (line, area, bar grouped or stacked, pie, donut, sparkline; keyboard point focus and a data-table fallback).
+
 **AI chat**: [chat layout](specs/components/chat-layout.yaml), [chat message](specs/components/chat-message.yaml), [chat composer](specs/components/chat-composer.yaml), [markdown](specs/components/markdown.yaml) (a safe subset, built with DOM APIs, never HTML strings), [citation](specs/components/citation.yaml), [carousel](specs/components/carousel.yaml), [timer](specs/components/timer.yaml).
 
-Not built yet: a rich text editor, voice dictation, charts and table virtualization.
+Not built yet: a rich text editor, voice dictation and table virtualization.
 
 ## Theming
 
