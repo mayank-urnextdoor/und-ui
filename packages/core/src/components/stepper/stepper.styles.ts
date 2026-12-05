@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -28,16 +29,17 @@ export const stepStyles = css`
   @layer und.components {
     :host {
       --_rail: var(--und-border-default, #c8c9d1);
-      --_marker-bg: var(--und-bg-surface, #fff);
+      --_marker-bg: var(--und-stepper-marker-bg, var(--und-bg-muted, #eceef2));
       --_marker-fg: var(--und-fg-muted, #62646e);
-      --_marker-border: var(--und-border-control, #898c96);
 
       box-sizing: border-box;
       display: block;
       flex: 1 1 var(--und-step-min-inline-size, 9rem);
       min-inline-size: 0;
-      padding-block-start: var(--und-space-3, 0.75rem);
-      border-block-start: var(--und-stepper-rail-width, 0.25rem) solid var(--_rail);
+      position: relative;
+      padding-block-start: calc(
+        var(--und-stepper-rail-width, 0.25rem) + var(--und-space-2, 0.5rem)
+      );
       color: var(--und-fg-muted, #62646e);
       font-size: var(--und-text-body-md-size, 1rem);
       line-height: var(--und-text-body-md-lh, 1.5);
@@ -46,9 +48,26 @@ export const stepStyles = css`
     :host([orientation='vertical']) {
       flex: none;
       padding-block: 0;
-      padding-inline-start: var(--und-space-3, 0.75rem);
-      border-block-start: 0;
-      border-inline-start: var(--und-stepper-rail-width, 0.25rem) solid var(--_rail);
+      padding-inline-start: calc(
+        var(--und-stepper-rail-width, 0.25rem) + var(--und-space-2, 0.5rem)
+      );
+    }
+
+    :host::before {
+      content: '';
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: var(--und-stepper-rail-width, 0.25rem);
+      border-radius: var(--und-radius-full, 9999px);
+      background: var(--_rail);
+    }
+
+    :host([orientation='vertical'])::before {
+      inset-block: 0;
+      inset-inline: 0 auto;
+      inline-size: var(--und-stepper-rail-width, 0.25rem);
+      block-size: auto;
     }
 
     :host([hidden]) {
@@ -58,7 +77,6 @@ export const stepStyles = css`
     :host([state='complete']),
     :host([state='current']) {
       --_rail: var(--und-accent-solid, #504bf2);
-      --_marker-border: var(--und-accent-solid, #504bf2);
     }
 
     :host([state='complete']) {
@@ -67,15 +85,16 @@ export const stepStyles = css`
     }
 
     :host([state='current']) {
-      --_marker-fg: var(--und-accent-fg, #3f3ac0);
+      --_marker-bg: var(--und-accent-solid, #504bf2);
+      --_marker-fg: var(--und-fg-on-accent, #fff);
 
       color: var(--und-fg-default, #23252c);
     }
 
     :host([state='error']) {
       --_rail: var(--und-status-danger-fg, #b81e27);
-      --_marker-border: var(--und-status-danger-fg, #b81e27);
-      --_marker-fg: var(--und-status-danger-fg, #b81e27);
+      --_marker-bg: var(--und-status-danger-fg, #b81e27);
+      --_marker-fg: var(--und-fg-on-accent, #fff);
 
       color: var(--und-fg-default, #23252c);
     }
@@ -113,13 +132,13 @@ export const stepStyles = css`
       display: inline-grid;
       flex: none;
       place-items: center;
-      inline-size: var(--und-step-marker-size, 1.75rem);
-      block-size: var(--und-step-marker-size, 1.75rem);
-      border: var(--und-border-width-thick, 2px) solid var(--_marker-border);
+      inline-size: var(--und-step-marker-size, 1rem);
+      block-size: var(--und-step-marker-size, 1rem);
+      border: 0;
       border-radius: 50%;
       background: var(--_marker-bg);
       color: var(--_marker-fg);
-      font-size: var(--und-text-body-sm-size, 0.875rem);
+      font-size: var(--und-step-marker-font-size, 0.625rem);
       font-variant-numeric: tabular-nums;
       font-weight: var(--und-font-weight-semibold, 600);
       line-height: 1;
@@ -139,11 +158,11 @@ export const stepStyles = css`
       display: flex;
       flex-direction: column;
       min-inline-size: 0;
-      padding-block-start: 0.125rem;
+      padding-block-start: 0;
     }
 
     .label {
-      font-weight: var(--und-font-weight-medium, 500);
+      font-weight: var(--und-font-weight-normal, 400);
       overflow-wrap: anywhere;
     }
 
@@ -185,30 +204,29 @@ export const stepStyles = css`
     }
 
     @media (forced-colors: active) {
-      :host {
-        border-color: CanvasText;
+      :host::before {
+        background: CanvasText;
       }
 
-      :host([state='complete']),
-      :host([state='current']) {
-        border-color: Highlight;
+      :host([state='complete'])::before,
+      :host([state='current'])::before {
+        background: Highlight;
       }
 
       .marker {
-        border-color: CanvasText;
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
         background: Canvas;
         color: CanvasText;
         forced-color-adjust: none;
       }
 
       :host([state='complete']) .marker {
-        border-color: Highlight;
         background: Highlight;
         color: HighlightText;
       }
 
       :host([state='current']) .marker {
-        border-color: Highlight;
         outline: var(--und-border-width-thick, 2px) solid Highlight;
         outline-offset: calc(-1 * var(--und-border-width-thick, 2px) * 2);
       }

@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
@@ -29,12 +30,12 @@ export const toolbarStyles = css`
       box-sizing: border-box;
       display: flex;
       flex-flow: row wrap;
-      gap: var(--und-toolbar-gap, var(--und-space-2, 0.5rem));
+      gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem));
       align-items: center;
-      padding: var(--und-toolbar-padding, var(--und-space-2, 0.5rem));
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d6d8dd);
-      border-radius: var(--und-toolbar-radius, var(--und-shape-control, 0.375rem));
-      background: var(--und-bg-surface, #fff);
+      padding: var(--und-toolbar-padding, 0);
+      border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd);
+      border-radius: var(--und-toolbar-radius, var(--und-radius-md, 0.5rem));
+      background: var(--und-toolbar-bg, transparent);
       color: var(--und-fg-default, #23252c);
     }
 
@@ -78,6 +79,8 @@ export const toolbarStyles = css`
  * @cssprop [--und-toolbar-gap] - Gap between controls.
  * @cssprop [--und-toolbar-padding] - Inner padding.
  * @cssprop [--und-toolbar-radius] - Corner radius.
+ * @cssprop [--und-toolbar-border-width] - Border width (default `0`).
+ * @cssprop [--und-toolbar-bg] - Background (default transparent).
  */
 export class UndToolbar extends UndElement {
   static override tagName = 'und-toolbar';

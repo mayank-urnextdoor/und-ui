@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { isServer } from '../../utils/ssr-safe.js';
@@ -24,6 +25,7 @@ const SLACK = 1;
  * @csspart viewport - The scrolling element.
  *
  * @cssprop [--und-scroll-area-fade] - Size of the edge fades (`0` turns them off).
+ * @cssprop [--und-scroll-area-thumb] - Scrollbar thumb color.
  */
 export class UndScrollArea extends UndElement {
   static override tagName = 'und-scroll-area';
@@ -59,6 +61,8 @@ export class UndScrollArea extends UndElement {
         max-block-size: inherit;
         overflow: hidden auto;
         overscroll-behavior: contain;
+        scrollbar-color: var(--und-scroll-area-thumb, var(--und-bg-muted-hover, rgb(0 0 0 / 20%)))
+          transparent;
       }
 
       :host([orientation='horizontal']) .viewport {
@@ -97,6 +101,12 @@ export class UndScrollArea extends UndElement {
       .viewport:focus-visible {
         outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
         outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
+      }
+
+      @media (pointer: coarse), (forced-colors: active) {
+        .viewport {
+          scrollbar-color: auto;
+        }
       }
 
       @media (forced-colors: active) {

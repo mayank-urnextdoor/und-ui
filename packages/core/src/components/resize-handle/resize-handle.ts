@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
@@ -60,7 +61,7 @@ export class UndResizeHandle extends UndElement {
     @layer und.components {
       :host {
         --_hit: var(--und-resize-handle-size, var(--und-space-6, 1.5rem));
-        --_line: var(--und-resize-handle-line, var(--und-border-width-thick, 2px));
+        --_line: var(--und-resize-handle-line, var(--und-border-width, 1px));
 
         position: relative;
         z-index: var(--und-z-raised, 1);
@@ -92,7 +93,8 @@ export class UndResizeHandle extends UndElement {
       .line {
         position: absolute;
         inset: 0;
-        background-color: var(--und-resize-handle-color, var(--und-border-control, #757780));
+        background-color: var(--und-resize-handle-color, var(--und-border-default, #c8c9d1));
+        transition: background-color var(--und-duration-fast, 120ms) ease;
       }
 
       :host(:hover) .line,
@@ -111,6 +113,18 @@ export class UndResizeHandle extends UndElement {
       :host([orientation='horizontal']) .line::after {
         inset-block: calc((var(--_line) - var(--_hit)) / 2);
         inset-inline: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .line {
+          transition: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .line {
+          transition: none;
+        }
       }
 
       @media (forced-colors: active) {

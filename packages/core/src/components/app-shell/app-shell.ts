@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { IdController } from '../../controllers/id.js';
@@ -35,6 +36,7 @@ export type PanelRole = 'navigation' | 'complementary';
  *
  * @cssprop [--und-app-shell-panel-size] - Panel width on wide layouts.
  * @cssprop [--und-app-shell-min-size] - Minimum block size of the shell.
+ * @cssprop [--und-app-shell-toggle-radius] - Corner radius of the navigation toggle.
  */
 export class UndAppShell extends UndElement {
   static override tagName = 'und-app-shell';
@@ -82,8 +84,10 @@ export class UndAppShell extends UndElement {
         padding: var(--und-space-2, 0.5rem) var(--und-space-4, 1rem);
         border-radius: var(--und-shape-control, 0.5rem);
         background-color: var(--und-bg-surface, #fff);
-        color: var(--und-fg-default, #23252c);
-        font-size: var(--und-text-label-md-size, 0.875rem);
+        color: var(--und-accent-fg, #3f3ac0);
+        font-size: var(--und-text-body-md-size, 1rem);
+        font-weight: 600;
+        text-decoration: none;
         transform: translateY(-200%);
       }
 
@@ -115,8 +119,8 @@ export class UndAppShell extends UndElement {
         flex: none;
         min-block-size: var(--und-space-10, 2.5rem);
         padding-inline: var(--und-space-3, 0.75rem);
-        border: var(--und-border-width-thin, 1px) solid var(--und-border-control, #757780);
-        border-radius: var(--und-shape-control, 0.5rem);
+        border: 0;
+        border-radius: var(--und-app-shell-toggle-radius, var(--und-radius-md, 0.5rem));
         background: transparent;
         color: inherit;
         font: inherit;

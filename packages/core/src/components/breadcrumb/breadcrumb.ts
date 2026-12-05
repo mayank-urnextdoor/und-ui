@@ -69,6 +69,7 @@ export class UndBreadcrumb extends UndElement {
  *
  * @cssprop [--und-breadcrumb-gap] - Gap between the label and the separator.
  * @cssprop [--und-breadcrumb-current-font-weight] - Font weight of the current page.
+ * @cssprop [--und-breadcrumb-link-radius] - Corner radius of a link (focus ring shape).
  */
 export class UndBreadcrumbItem extends UndElement {
   static override tagName = 'und-breadcrumb-item';

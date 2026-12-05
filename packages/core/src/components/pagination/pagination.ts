@@ -86,6 +86,9 @@ interface ControlOptions {
  * @cssprop [--und-pagination-item-size] - Minimum inline and block size of each item.
  * @cssprop [--und-pagination-radius] - Corner radius of each item.
  * @cssprop [--und-pagination-font-size] - Font size.
+ * @cssprop [--und-pagination-hover-bg] - Item background on hover.
+ * @cssprop [--und-pagination-selected-bg] - Background of the current page.
+ * @cssprop [--und-pagination-selected-font-weight] - Font weight of the current page.
  *
  * @fires {CustomEvent<PageChangeDetail>} und-page-change - Before the page changes. Cancelable: call `preventDefault()` to handle navigation yourself.
  */
