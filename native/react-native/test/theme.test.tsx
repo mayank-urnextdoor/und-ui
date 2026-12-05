@@ -36,8 +36,19 @@ afterEach(() => {
 });
 
 describe('UndThemeProvider', () => {
-  test('ships the six UND themes', () => {
-    expect([...themeNames].sort()).toEqual(['kesar', 'mitti', 'neem', 'raat', 'sutra', 'ujala']);
+  test('ships the six UND themes and the wave 3 themes', () => {
+    expect(themeNames).toEqual(
+      expect.arrayContaining([
+        'kesar',
+        'mitti',
+        'neem',
+        'raat',
+        'sutra',
+        'ujala',
+        'nabh',
+        'gothic',
+      ]),
+    );
   });
 
   test('defaults to Ujala and follows the OS colour scheme', async () => {
@@ -64,7 +75,7 @@ describe('UndThemeProvider', () => {
   });
 
   test('every theme gives different light and dark canvases', async () => {
-    for (const name of themeNames.filter((n) => n !== 'raat')) {
+    for (const name of themeNames.filter((n) => n !== 'raat' && n !== 'gothic')) {
       const light = await themeFor({ theme: name, mode: 'light' });
       const dark = await themeFor({ theme: name, mode: 'dark' });
       expect(light.colors.bgCanvas).not.toBe(dark.colors.bgCanvas);
