@@ -198,7 +198,7 @@
               "name": "--und-alert-padding-inline"
             },
             {
-              "description": "Width of the inline-start tone border.",
+              "description": "Width of the inline-start tone border (none by default).",
               "name": "--und-alert-accent-width"
             },
             {
@@ -212,6 +212,18 @@
             {
               "description": "Font weight of the title.",
               "name": "--und-alert-title-font-weight"
+            },
+            {
+              "description": "Size of the dismiss button.",
+              "name": "--und-alert-control-size"
+            },
+            {
+              "description": "Dismiss button tint on hover.",
+              "name": "--und-alert-overlay-hover"
+            },
+            {
+              "description": "Dismiss button tint while pressed.",
+              "name": "--und-alert-overlay-pressed"
             }
           ],
           "cssParts": [
@@ -238,7 +250,7 @@
               "name": ""
             },
             {
-              "description": "A short heading for the message.",
+              "description": "A short heading for the message (the message is then set smaller, as its description).",
               "name": "title"
             },
             {
@@ -318,6 +330,15 @@
             },
             {
               "kind": "field",
+              "name": "#hasTitle",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
               "name": "#ownsRole",
               "privacy": "private",
               "type": {
@@ -334,6 +355,11 @@
                 }
               },
               "description": "Hides the alert as the dismiss button does (fires `und-dismiss`)."
+            },
+            {
+              "kind": "field",
+              "name": "#onTitleChange",
+              "privacy": "private"
             },
             {
               "kind": "field",
@@ -719,7 +745,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Keeps its box at a fixed width-to-height ratio and makes slotted media\n(image, video, iframe, canvas or any element) fill it. Use it to reserve\nspace so a late-loading image does not shift the page.\n\nPresets (`1/1`, `4/3`, `3/2`, `16/9`, `21/9`, `9/16`, `3/4`, `2/3`) are\nplain CSS and work before the element upgrades; any other ratio is\napplied by script.",
+          "description": "Keeps its box at a fixed width-to-height ratio and makes slotted media\n(image, video, iframe, canvas or any element) fill it. Use it to reserve\nspace so a late-loading image does not shift the page.\n\nPresets (`1/1`, `4/3`, `3/2`, `16/9`, `21/9`, `9/16`, `3/4`, `2/3`) are\nplain CSS and work before the element upgrades; any other ratio is\napplied by script.\n\nAs in the Astryx AspectRatio, `shape=\"ellipse\"` clips the box to an\nellipse (a circle at `1/1`) and `fit=\"center\"` keeps the child at its\nnatural size, centered.",
           "name": "UndAspectRatio",
           "cssProperties": [
             {
@@ -763,10 +789,21 @@
               "name": "fit",
               "privacy": "public",
               "type": {
-                "text": "'cover' | 'contain' | 'fill' | undefined"
+                "text": "'cover' | 'contain' | 'fill' | 'center' | undefined"
               },
-              "description": "How an image or video fills the box: `cover` (default), `contain`, `fill`.",
+              "description": "How the child fills the box: `cover` (default), `contain`, `fill`, or\n`center` (natural size, centered).",
               "attribute": "fit",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "privacy": "public",
+              "type": {
+                "text": "'rectangle' | 'ellipse' | undefined"
+              },
+              "description": "Shape of the box: `rectangle` (default) or `ellipse` (a circle at `1/1`).",
+              "attribute": "shape",
               "reflects": true
             }
           ],
@@ -783,11 +820,20 @@
             {
               "name": "fit",
               "type": {
-                "text": "'cover' | 'contain' | 'fill' | undefined"
+                "text": "'cover' | 'contain' | 'fill' | 'center' | undefined"
               },
-              "description": "How an image or video fills the box: `cover` (default), `contain`, `fill`.",
+              "description": "How the child fills the box: `cover` (default), `contain`, `fill`, or\n`center` (natural size, centered).",
               "fieldName": "fit",
               "attribute": "fit"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'rectangle' | 'ellipse' | undefined"
+              },
+              "description": "Shape of the box: `rectangle` (default) or `ellipse` (a circle at `1/1`).",
+              "fieldName": "shape",
+              "attribute": "shape"
             }
           ],
           "superclass": {
@@ -820,8 +866,28 @@
           "name": "UndAvatarGroup",
           "cssProperties": [
             {
-              "description": "How far each avatar overlaps the previous one.",
+              "description": "Inline-start margin of each avatar after the first (negative to overlap; default: a quarter of the size, less the 2px rings).",
               "name": "--und-avatar-group-overlap"
+            },
+            {
+              "description": "Size used by `size=\"xs\"` (20px).",
+              "name": "--und-avatar-size-xs"
+            },
+            {
+              "description": "Size used by `size=\"sm\"` (24px).",
+              "name": "--und-avatar-size-sm"
+            },
+            {
+              "description": "Size used by `size=\"md\"` (36px).",
+              "name": "--und-avatar-size-md"
+            },
+            {
+              "description": "Size used by `size=\"lg\"` (48px).",
+              "name": "--und-avatar-size-lg"
+            },
+            {
+              "description": "Size used by `size=\"xl\"` (128px).",
+              "name": "--und-avatar-size-xl"
             },
             {
               "description": "Ring color around each avatar.",
@@ -881,9 +947,21 @@
               "type": {
                 "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
               },
-              "description": "Size of the \"+N\" counter; match it to the avatars.",
+              "description": "Size of the overlap and of the \"+N\" counter; match it to the avatars.",
               "attribute": "size",
               "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "privacy": "public",
+              "type": {
+                "text": "'circle' | 'rounded' | 'square'"
+              },
+              "description": "Corner style of the rings and the \"+N\" counter; match it to the avatars.",
+              "attribute": "shape",
+              "default": "'circle'",
               "reflects": true
             },
             {
@@ -954,10 +1032,20 @@
               "type": {
                 "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
               },
-              "description": "Size of the \"+N\" counter; match it to the avatars.",
+              "description": "Size of the overlap and of the \"+N\" counter; match it to the avatars.",
               "fieldName": "size",
               "attribute": "size",
               "default": "'md'"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'circle' | 'rounded' | 'square'"
+              },
+              "description": "Corner style of the rings and the \"+N\" counter; match it to the avatars.",
+              "fieldName": "shape",
+              "attribute": "shape",
+              "default": "'circle'"
             },
             {
               "name": "more-label",
@@ -1029,6 +1117,26 @@
               "name": "--und-avatar-size"
             },
             {
+              "description": "Diameter at `xs` (20px).",
+              "name": "--und-avatar-size-xs"
+            },
+            {
+              "description": "Diameter at `sm` (24px).",
+              "name": "--und-avatar-size-sm"
+            },
+            {
+              "description": "Diameter at `md` (36px).",
+              "name": "--und-avatar-size-md"
+            },
+            {
+              "description": "Diameter at `lg` (48px).",
+              "name": "--und-avatar-size-lg"
+            },
+            {
+              "description": "Diameter at `xl` (128px).",
+              "name": "--und-avatar-size-xl"
+            },
+            {
               "description": "Fallback background.",
               "name": "--und-avatar-bg"
             },
@@ -1037,7 +1145,7 @@
               "name": "--und-avatar-fg"
             },
             {
-              "description": "Ring color (used in groups).",
+              "description": "Ring color around the status dot (and around avatars in a group).",
               "name": "--und-avatar-ring"
             }
           ],
@@ -1100,7 +1208,7 @@
               "type": {
                 "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
               },
-              "description": "Size of the avatar.",
+              "description": "Size of the avatar: `xs` 20px, `sm` 24px, `md` 36px, `lg` 48px, `xl` 128px.",
               "attribute": "size",
               "default": "'md'",
               "reflects": true
@@ -1110,9 +1218,9 @@
               "name": "shape",
               "privacy": "public",
               "type": {
-                "text": "'circle' | 'square'"
+                "text": "'circle' | 'rounded' | 'square'"
               },
-              "description": "Corner style.",
+              "description": "Corner style: `circle`, `rounded` (8px corners) or `square`.",
               "attribute": "shape",
               "default": "'circle'",
               "reflects": true
@@ -1124,7 +1232,7 @@
               "type": {
                 "text": "'online' | 'away' | 'busy' | 'offline' | undefined"
               },
-              "description": "Presence indicator. It is part of the accessible name, not color only.",
+              "description": "Presence indicator. It is part of the accessible name, and each status\nhas its own look besides colour (offline is a hollow ring, busy a minus bar).",
               "attribute": "status",
               "reflects": true
             },
@@ -1220,7 +1328,7 @@
               "type": {
                 "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl'"
               },
-              "description": "Size of the avatar.",
+              "description": "Size of the avatar: `xs` 20px, `sm` 24px, `md` 36px, `lg` 48px, `xl` 128px.",
               "fieldName": "size",
               "attribute": "size",
               "default": "'md'"
@@ -1228,9 +1336,9 @@
             {
               "name": "shape",
               "type": {
-                "text": "'circle' | 'square'"
+                "text": "'circle' | 'rounded' | 'square'"
               },
-              "description": "Corner style.",
+              "description": "Corner style: `circle`, `rounded` (8px corners) or `square`.",
               "fieldName": "shape",
               "attribute": "shape",
               "default": "'circle'"
@@ -1240,7 +1348,7 @@
               "type": {
                 "text": "'online' | 'away' | 'busy' | 'offline' | undefined"
               },
-              "description": "Presence indicator. It is part of the accessible name, not color only.",
+              "description": "Presence indicator. It is part of the accessible name, and each status\nhas its own look besides colour (offline is a hollow ring, busy a minus bar).",
               "fieldName": "status",
               "attribute": "status"
             },
@@ -1335,6 +1443,14 @@
             {
               "description": "Corner radius.",
               "name": "--und-badge-radius"
+            },
+            {
+              "description": "Minimum height (default 20px at md, 16px sm, 24px lg).",
+              "name": "--und-badge-height"
+            },
+            {
+              "description": "Neutral soft fill (default: 10% of the text color).",
+              "name": "--und-badge-neutral-bg"
             }
           ],
           "cssParts": [
@@ -1345,12 +1461,20 @@
             {
               "description": "The status dot (with `dot`).",
               "name": "dot"
+            },
+            {
+              "description": "The text wrapper (truncates with an ellipsis).",
+              "name": "label"
             }
           ],
           "slots": [
             {
               "description": "Badge text.",
               "name": ""
+            },
+            {
+              "description": "Optional decorative icon before the text.",
+              "name": "icon"
             }
           ],
           "members": [
@@ -1410,6 +1534,17 @@
               "attribute": "dot",
               "default": "false",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "'blue' | 'cyan' | 'gray' | 'green' | 'orange' | 'pink' | 'purple' | 'red' | 'teal' | 'yellow' | undefined"
+              },
+              "description": "Categorical colour (a tinted fill with dark text); overrides `tone`.",
+              "attribute": "color",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -1452,6 +1587,15 @@
               "fieldName": "dot",
               "attribute": "dot",
               "default": "false"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "'blue' | 'cyan' | 'gray' | 'green' | 'orange' | 'pink' | 'purple' | 'red' | 'teal' | 'yellow' | undefined"
+              },
+              "description": "Categorical colour (a tinted fill with dark text); overrides `tone`.",
+              "fieldName": "color",
+              "attribute": "color"
             }
           ],
           "superclass": {
@@ -1480,7 +1624,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A page-level message bar: full width, square, usually at the top of the\npage or of a section (\"Scheduled maintenance on Sunday\", \"You are offline\",\n\"Verify your email\"), with optional actions and a dismiss button.\n\n`und-alert` is the other message component. Use an alert for feedback that\nbelongs to one part of the page (a form, a card), in the flow, with a\nrounded box and a tone accent. Use a banner for something that is true of\nthe whole page or app: it spans the available width, has no radius, sits in\na single row that wraps on narrow screens, can stay at the top while\nscrolling (`sticky`), and is a named region when it has a `label` so people\ncan jump to it. Like an alert it never moves focus, and `live` is `off` by\ndefault so a banner that is there on load is not announced.",
+          "description": "A page-level message bar: full width, square, usually at the top of the\npage or of a section (\"Scheduled maintenance on Sunday\", \"You are offline\",\n\"Verify your email\"), with optional actions and a dismiss button.\n\n`und-alert` is the other message component. Use an alert for feedback that\nbelongs to one part of the page (a form, a card), in the flow, with a\nrounded box and a tone accent. Use a banner for something that is true of\nthe whole page or app: it spans the available width, has no radius (unless\n`container=\"card\"`), sits in\na single row that wraps on narrow screens, can stay at the top while\nscrolling (`sticky`), and is a named region when it has a `label` so people\ncan jump to it. Like an alert it never moves focus, and `live` is `off` by\ndefault so a banner that is there on load is not announced.",
           "name": "UndBanner",
           "cssProperties": [
             {
@@ -1498,6 +1642,22 @@
             {
               "description": "Stacking order when `sticky`.",
               "name": "--und-banner-z-index"
+            },
+            {
+              "description": "Corner radius with `container=\"card\"`.",
+              "name": "--und-banner-radius"
+            },
+            {
+              "description": "Size of the dismiss button.",
+              "name": "--und-banner-control-size"
+            },
+            {
+              "description": "Dismiss button tint on hover.",
+              "name": "--und-banner-overlay-hover"
+            },
+            {
+              "description": "Dismiss button tint while pressed.",
+              "name": "--und-banner-overlay-pressed"
             }
           ],
           "cssParts": [
@@ -1510,8 +1670,12 @@
               "name": "icon"
             },
             {
-              "description": "The message wrapper.",
+              "description": "The message wrapper (heading and text).",
               "name": "message"
+            },
+            {
+              "description": "The heading line.",
+              "name": "heading"
             },
             {
               "description": "The actions wrapper.",
@@ -1524,8 +1688,12 @@
           ],
           "slots": [
             {
-              "description": "The message.",
+              "description": "The message (set as the description when there is a heading).",
               "name": ""
+            },
+            {
+              "description": "Rich heading content; replaces the `heading` attribute.",
+              "name": "heading"
             },
             {
               "description": "Replaces the default decorative tone icon.",
@@ -1617,6 +1785,39 @@
             },
             {
               "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short heading above the message (use the `heading` slot for rich\ncontent). With a heading, the message is set smaller, as its description.",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "'section' | 'card'"
+              },
+              "description": "`section` (default): square, for the top of a page or section. `card`:\nrounded, for a banner inside the page flow.",
+              "attribute": "container",
+              "default": "'section'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "elevation",
+              "privacy": "public",
+              "type": {
+                "text": "'none' | 'low' | 'med' | 'high' | undefined"
+              },
+              "description": "Shadow depth (`none`, `low`, `med`, `high`), for a floating banner.",
+              "attribute": "elevation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#ownedRole",
               "privacy": "private",
               "type": {
@@ -1643,6 +1844,15 @@
               "default": "false"
             },
             {
+              "kind": "field",
+              "name": "#hasHeadingSlot",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
               "kind": "method",
               "name": "dismiss",
               "return": {
@@ -1655,6 +1865,11 @@
             {
               "kind": "field",
               "name": "#onActions",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onHeading",
               "privacy": "private"
             }
           ],
@@ -1726,6 +1941,34 @@
               "fieldName": "dismissLabel",
               "attribute": "dismiss-label",
               "default": "'Dismiss'"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short heading above the message (use the `heading` slot for rich\ncontent). With a heading, the message is set smaller, as its description.",
+              "fieldName": "heading",
+              "attribute": "heading"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "'section' | 'card'"
+              },
+              "description": "`section` (default): square, for the top of a page or section. `card`:\nrounded, for a banner inside the page flow.",
+              "fieldName": "container",
+              "attribute": "container",
+              "default": "'section'"
+            },
+            {
+              "name": "elevation",
+              "type": {
+                "text": "'none' | 'low' | 'med' | 'high' | undefined"
+              },
+              "description": "Shadow depth (`none`, `low`, `med`, `high`), for a floating banner.",
+              "fieldName": "elevation",
+              "attribute": "elevation"
             }
           ],
           "superclass": {
@@ -1762,8 +2005,12 @@
               "name": "--und-blockquote-accent"
             },
             {
-              "description": "Width of the inline-start rule.",
+              "description": "Width of the inline-start rule (default 2px).",
               "name": "--und-blockquote-accent-width"
+            },
+            {
+              "description": "Text color of the quote and caption.",
+              "name": "--und-blockquote-fg"
             }
           ],
           "cssParts": [
@@ -3344,7 +3591,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A button with native `<button>` semantics. The real `<button>` lives in the\nshadow root (focus is delegated to it); the host is form-associated, so\n`type=\"submit\"` and `type=\"reset\"` act on the owning form through\n`ElementInternals`. With `href` it renders a native `<a>` instead and has\nlink semantics.",
+          "description": "A button with native `<button>` semantics. The real `<button>` lives in the\r\nshadow root (focus is delegated to it); the host is form-associated, so\r\n`type=\"submit\"` and `type=\"reset\"` act on the owning form through\r\n`ElementInternals`. With `href` it renders a native `<a>` instead and has\r\nlink semantics.",
           "name": "UndButton",
           "cssProperties": [
             {
@@ -3492,7 +3739,7 @@
               "name": "variant",
               "privacy": "public",
               "type": {
-                "text": "'solid' | 'soft' | 'outline' | 'ghost' | 'link'"
+                "text": "'solid' | 'primary' | 'secondary' | 'destructive' | 'soft' | 'outline' | 'ghost' | 'link'"
               },
               "description": "Visual style.",
               "attribute": "variant",
@@ -3554,7 +3801,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
               "attribute": "disabled-focusable",
               "default": "false",
               "reflects": true
@@ -3566,7 +3813,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
               "attribute": "loading",
               "default": "false",
               "reflects": true
@@ -3588,7 +3835,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
               "attribute": "label"
             },
             {
@@ -3632,7 +3879,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
               "attribute": "toggle",
               "default": "false",
               "reflects": true
@@ -3656,7 +3903,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "attribute": "href"
             },
             {
@@ -3666,7 +3913,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
               "attribute": "target"
             },
             {
@@ -3696,7 +3943,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
               "attribute": "command"
             },
             {
@@ -3706,7 +3953,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
               "attribute": "commandfor"
             },
             {
@@ -3783,7 +4030,7 @@
                   "text": "void"
                 }
               },
-              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the fallback's own record where unsupported)."
+              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\r\nthe inner button gets its target element through `commandForElement`\r\n(native, or the fallback's own record where unsupported)."
             },
             {
               "kind": "field",
@@ -3844,7 +4091,7 @@
             {
               "name": "variant",
               "type": {
-                "text": "'solid' | 'soft' | 'outline' | 'ghost' | 'link'"
+                "text": "'solid' | 'primary' | 'secondary' | 'destructive' | 'soft' | 'outline' | 'ghost' | 'link'"
               },
               "description": "Visual style.",
               "fieldName": "variant",
@@ -3896,7 +4143,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
               "fieldName": "disabledFocusable",
               "attribute": "disabled-focusable",
               "default": "false"
@@ -3906,7 +4153,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
               "fieldName": "loading",
               "attribute": "loading",
               "default": "false"
@@ -3925,7 +4172,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
               "fieldName": "label",
               "attribute": "label"
             },
@@ -3962,7 +4209,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
               "fieldName": "toggle",
               "attribute": "toggle",
               "default": "false"
@@ -3982,7 +4229,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "fieldName": "href",
               "attribute": "href"
             },
@@ -3991,7 +4238,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
               "fieldName": "target",
               "attribute": "target"
             },
@@ -4018,7 +4265,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
               "fieldName": "command",
               "attribute": "command"
             },
@@ -4027,7 +4274,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
               "fieldName": "commandFor",
               "attribute": "commandfor"
             }
@@ -4693,7 +4940,7 @@
           "name": "UndCard",
           "cssProperties": [
             {
-              "description": "Inner padding.",
+              "description": "Inner padding (the border is drawn inside it).",
               "name": "--und-card-padding"
             },
             {
@@ -4703,6 +4950,18 @@
             {
               "description": "Background.",
               "name": "--und-card-bg"
+            },
+            {
+              "description": "Font size of the heading (17px by default).",
+              "name": "--und-card-heading-size"
+            },
+            {
+              "description": "Tint over an interactive card on hover.",
+              "name": "--und-card-overlay-hover"
+            },
+            {
+              "description": "Tint over an interactive card while pressed.",
+              "name": "--und-card-overlay-pressed"
             }
           ],
           "cssParts": [
@@ -4768,11 +5027,22 @@
               "name": "variant",
               "privacy": "public",
               "type": {
-                "text": "'elevated' | 'outlined' | 'filled'"
+                "text": "'default' | 'elevated' | 'outlined' | 'filled' | 'muted' | 'transparent'"
               },
-              "description": "Surface style.",
+              "description": "Surface style. `default` (and its alias `outlined`) is a surface with a\nhairline border; `muted` (alias `filled`) is a tinted surface without a\nborder; `transparent` has neither; `elevated` is `default` with a low shadow.",
               "attribute": "variant",
-              "default": "'elevated'",
+              "default": "'default'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "elevation",
+              "privacy": "public",
+              "type": {
+                "text": "'none' | 'low' | 'med' | 'high' | undefined"
+              },
+              "description": "Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow\nof `variant=\"elevated\"`.",
+              "attribute": "elevation",
               "reflects": true
             },
             {
@@ -4919,12 +5189,21 @@
             {
               "name": "variant",
               "type": {
-                "text": "'elevated' | 'outlined' | 'filled'"
+                "text": "'default' | 'elevated' | 'outlined' | 'filled' | 'muted' | 'transparent'"
               },
-              "description": "Surface style.",
+              "description": "Surface style. `default` (and its alias `outlined`) is a surface with a\nhairline border; `muted` (alias `filled`) is a tinted surface without a\nborder; `transparent` has neither; `elevated` is `default` with a low shadow.",
               "fieldName": "variant",
               "attribute": "variant",
-              "default": "'elevated'"
+              "default": "'default'"
+            },
+            {
+              "name": "elevation",
+              "type": {
+                "text": "'none' | 'low' | 'med' | 'high' | undefined"
+              },
+              "description": "Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow\nof `variant=\"elevated\"`.",
+              "fieldName": "elevation",
+              "attribute": "elevation"
             },
             {
               "name": "heading-level",
@@ -5622,7 +5901,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Centers a column of content horizontally with a readable maximum width\nand side gutters. Pure layout: no role, no semantics.",
+          "description": "Centers a column of content horizontally with a readable maximum width\nand side gutters. Pure layout: no role, no semantics.\n\nSet `axis` for the Astryx Center behaviour instead: a full-width flex box\nthat centers its children on `both` axes, or only `horizontal`ly or\n`vertical`ly (give it a block size to center vertically). `inline` makes\nit an inline flex box that centers both ways, for icons and short text.",
           "name": "UndCenter",
           "cssProperties": [
             {
@@ -5684,6 +5963,106 @@
               "attribute": "text",
               "default": "false",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "axis",
+              "privacy": "public",
+              "type": {
+                "text": "'both' | 'horizontal' | 'vertical' | undefined"
+              },
+              "description": "Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the\nmax-width column.",
+              "attribute": "axis",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "inline",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "An inline flex box that centers its content (both axes unless `axis` says otherwise).",
+              "attribute": "inline",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "padding",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`).\nReplaces the gutter.",
+              "attribute": "padding",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingInline",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline (start and end) padding, a space step. Wins over `padding`.",
+              "attribute": "padding-inline",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingBlock",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block (top and bottom) padding, a space step. Wins over `padding`.",
+              "attribute": "padding-block",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingInlineStart",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline-start padding, a space step. Wins over `padding-inline`.",
+              "attribute": "padding-inline-start",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingInlineEnd",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline-end padding, a space step. Wins over `padding-inline`.",
+              "attribute": "padding-inline-end",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingBlockStart",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block-start padding, a space step. Wins over `padding-block`.",
+              "attribute": "padding-block-start",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingBlockEnd",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block-end padding, a space step. Wins over `padding-block`.",
+              "attribute": "padding-block-end",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -5715,6 +6094,88 @@
               "fieldName": "text",
               "attribute": "text",
               "default": "false"
+            },
+            {
+              "name": "axis",
+              "type": {
+                "text": "'both' | 'horizontal' | 'vertical' | undefined"
+              },
+              "description": "Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the\nmax-width column.",
+              "fieldName": "axis",
+              "attribute": "axis"
+            },
+            {
+              "name": "inline",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "An inline flex box that centers its content (both axes unless `axis` says otherwise).",
+              "fieldName": "inline",
+              "attribute": "inline",
+              "default": "false"
+            },
+            {
+              "name": "padding",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`).\nReplaces the gutter.",
+              "fieldName": "padding",
+              "attribute": "padding"
+            },
+            {
+              "name": "padding-inline",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline (start and end) padding, a space step. Wins over `padding`.",
+              "fieldName": "paddingInline",
+              "attribute": "padding-inline"
+            },
+            {
+              "name": "padding-block",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block (top and bottom) padding, a space step. Wins over `padding`.",
+              "fieldName": "paddingBlock",
+              "attribute": "padding-block"
+            },
+            {
+              "name": "padding-inline-start",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline-start padding, a space step. Wins over `padding-inline`.",
+              "fieldName": "paddingInlineStart",
+              "attribute": "padding-inline-start"
+            },
+            {
+              "name": "padding-inline-end",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline-end padding, a space step. Wins over `padding-inline`.",
+              "fieldName": "paddingInlineEnd",
+              "attribute": "padding-inline-end"
+            },
+            {
+              "name": "padding-block-start",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block-start padding, a space step. Wins over `padding-block`.",
+              "fieldName": "paddingBlockStart",
+              "attribute": "padding-block-start"
+            },
+            {
+              "name": "padding-block-end",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block-end padding, a space step. Wins over `padding-block`.",
+              "fieldName": "paddingBlockEnd",
+              "attribute": "padding-block-end"
             }
           ],
           "superclass": {
@@ -9107,12 +9568,16 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A numbered inline reference that links to a source, as in `...a claim [1]`.\nThe link goes through the URL allowlist (an unsafe or missing `href` renders\nthe number as plain text) and gets `rel=\"noopener noreferrer\"` when it opens\na new tab. Content in the `preview` slot appears on hover or keyboard focus\nas a description of the link (Escape hides it).",
+          "description": "A numbered inline reference that links to a source, as in `...a claim [1]`\n(`variant=\"number\"`, a small badge), or a pill with the source title and an\noptional favicon (`variant=\"label\"`).\nThe link goes through the URL allowlist (an unsafe or missing `href` renders\nthe number as plain text) and gets `rel=\"noopener noreferrer\"` when it opens\na new tab. Content in the `preview` slot appears on hover or keyboard focus\nas a description of the link (Escape hides it).",
           "name": "UndCitation",
           "cssProperties": [
             {
-              "description": "Minimum target size of the number.",
+              "description": "Minimum size of the number badge (default 1.25rem).",
               "name": "--und-citation-size"
+            },
+            {
+              "description": "Hover background of a linked citation (default a 5% tint of the text color).",
+              "name": "--und-citation-hover-bg"
             }
           ],
           "cssParts": [
@@ -9197,6 +9662,28 @@
             },
             {
               "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'number' | 'label'"
+              },
+              "description": "`number` (default) shows a small numbered badge; `label` shows a pill\nwith the source title (or the number) and an optional `src` icon.",
+              "attribute": "variant",
+              "default": "'number'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image URL of a favicon or logo for the `label` variant. Only safe image\nURLs are used.",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
               "name": "hasPreview",
               "privacy": "private",
               "type": {
@@ -9240,6 +9727,24 @@
               "kind": "field",
               "name": "#onSlot",
               "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#content",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "number",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
             }
           ],
           "attributes": [
@@ -9290,6 +9795,25 @@
               "description": "Title of the source, used in the accessible name.",
               "fieldName": "sourceTitle",
               "attribute": "source-title"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'number' | 'label'"
+              },
+              "description": "`number` (default) shows a small numbered badge; `label` shows a pill\nwith the source title (or the number) and an optional `src` icon.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'number'"
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image URL of a favicon or logo for the `label` variant. Only safe image\nURLs are used.",
+              "fieldName": "src",
+              "attribute": "src"
             }
           ],
           "superclass": {
@@ -9340,6 +9864,30 @@
             {
               "description": "Background.",
               "name": "--und-card-bg",
+              "inheritedFrom": {
+                "name": "UndCard",
+                "module": "src/components/card/card.ts"
+              }
+            },
+            {
+              "description": "Font size of the heading (17px by default).",
+              "name": "--und-card-heading-size",
+              "inheritedFrom": {
+                "name": "UndCard",
+                "module": "src/components/card/card.ts"
+              }
+            },
+            {
+              "description": "Tint over the card on hover.",
+              "name": "--und-card-overlay-hover",
+              "inheritedFrom": {
+                "name": "UndCard",
+                "module": "src/components/card/card.ts"
+              }
+            },
+            {
+              "description": "Tint over the card while pressed.",
+              "name": "--und-card-overlay-pressed",
               "inheritedFrom": {
                 "name": "UndCard",
                 "module": "src/components/card/card.ts"
@@ -9521,11 +10069,26 @@
               "name": "variant",
               "privacy": "public",
               "type": {
-                "text": "'elevated' | 'outlined' | 'filled'"
+                "text": "'default' | 'elevated' | 'outlined' | 'filled' | 'muted' | 'transparent'"
               },
-              "description": "Surface style.",
+              "description": "Surface style. `default` (and its alias `outlined`) is a surface with a\nhairline border; `muted` (alias `filled`) is a tinted surface without a\nborder; `transparent` has neither; `elevated` is `default` with a low shadow.",
               "attribute": "variant",
-              "default": "'elevated'",
+              "default": "'default'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndCard",
+                "module": "src/components/card/card.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "elevation",
+              "privacy": "public",
+              "type": {
+                "text": "'none' | 'low' | 'med' | 'high' | undefined"
+              },
+              "description": "Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow\nof `variant=\"elevated\"`.",
+              "attribute": "elevation",
               "reflects": true,
               "inheritedFrom": {
                 "name": "UndCard",
@@ -9678,12 +10241,25 @@
             {
               "name": "variant",
               "type": {
-                "text": "'elevated' | 'outlined' | 'filled'"
+                "text": "'default' | 'elevated' | 'outlined' | 'filled' | 'muted' | 'transparent'"
               },
-              "description": "Surface style.",
+              "description": "Surface style. `default` (and its alias `outlined`) is a surface with a\nhairline border; `muted` (alias `filled`) is a tinted surface without a\nborder; `transparent` has neither; `elevated` is `default` with a low shadow.",
               "fieldName": "variant",
               "attribute": "variant",
-              "default": "'elevated'",
+              "default": "'default'",
+              "inheritedFrom": {
+                "name": "UndCard",
+                "module": "src/components/card/card.ts"
+              }
+            },
+            {
+              "name": "elevation",
+              "type": {
+                "text": "'none' | 'low' | 'med' | 'high' | undefined"
+              },
+              "description": "Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow\nof `variant=\"elevated\"`.",
+              "fieldName": "elevation",
+              "attribute": "elevation",
               "inheritedFrom": {
                 "name": "UndCard",
                 "module": "src/components/card/card.ts"
@@ -9786,8 +10362,26 @@
           "description": "Removes blank lines at both ends and the indentation every line shares."
         },
         {
+          "kind": "function",
+          "name": "parseLineSet",
+          "return": {
+            "type": {
+              "text": "Set<number>"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string | undefined"
+              }
+            }
+          ],
+          "description": "Parses `highlight-lines` (\"2, 4-6\") into a set of line numbers. Ranges are\ncapped so a typo like `1-99999999` cannot allocate a huge set."
+        },
+        {
           "kind": "class",
-          "description": "A block of code in `pre` and `code`, with optional line numbers, a wrap\ntoggle and a copy button. The text is rendered as text, never as HTML, so\nmarkup in the code is shown, not run. Give the code as the element's text\n(a common indent and surrounding blank lines are removed) or in `code`.\n\nThere is no syntax highlighting engine in v1. `language` is reflected, put\non the `code` element (`class=\"language-xx\"`, `data-language`) and shown in\nthe toolbar, and the `--und-code-token-*` properties with the `.tok-*`\nclasses are the hook a later highlighter plugs into.\n\nThe scrolling code area is keyboard focusable (arrow keys scroll it). The\ncopy button uses the Clipboard API and announces \"Copied\" (or the failure)\nin a polite live region.",
+          "description": "A block of code in `pre` and `code`, with optional line numbers, a wrap\ntoggle and a copy button. The text is rendered as text, never as HTML, so\nmarkup in the code is shown, not run. Give the code as the element's text\n(a common indent and surrounding blank lines are removed) or in `code`.\n\nThere is no syntax highlighting engine in v1. `language` is reflected, put\non the `code` element (`class=\"language-xx\"`, `data-language`) and shown in\nthe header (after `heading`), and the `--und-code-token-*` properties with\nthe `.tok-*` classes are the hook a later highlighter plugs into.\n\n`highlight-lines` tints chosen lines, `diff` tints added and removed lines\nof a unified diff, `size=\"sm\"` uses the smaller code size and\n`container=\"section\"` drops the border and background to sit inside a card.\nWithout a header, the copy and wrap buttons sit in their own column beside\nthe first line.\n\nThe scrolling code area is keyboard focusable (arrow keys scroll it). The\ncopy button uses the Clipboard API and announces \"Copied\" (or the failure)\nin a polite live region.",
           "name": "UndCodeBlock",
           "cssProperties": [
             {
@@ -9833,6 +10427,42 @@
             {
               "description": "Highlight hook: function color.",
               "name": "--und-code-token-function"
+            },
+            {
+              "description": "Highlight hook: type color.",
+              "name": "--und-code-token-type"
+            },
+            {
+              "description": "Highlight hook: tag color.",
+              "name": "--und-code-token-tag"
+            },
+            {
+              "description": "Highlight hook: attribute color.",
+              "name": "--und-code-token-attribute"
+            },
+            {
+              "description": "Highlight hook: property and operator color.",
+              "name": "--und-code-token-property"
+            },
+            {
+              "description": "Maximum height of the code area before it scrolls (default none).",
+              "name": "--und-code-block-max-height"
+            },
+            {
+              "description": "Size of the copy and wrap buttons (default 28px).",
+              "name": "--und-code-block-button-size"
+            },
+            {
+              "description": "Background of `highlight-lines` lines.",
+              "name": "--und-code-block-highlight-bg"
+            },
+            {
+              "description": "Background of added diff lines.",
+              "name": "--und-code-block-added-bg"
+            },
+            {
+              "description": "Background of removed diff lines.",
+              "name": "--und-code-block-removed-bg"
             }
           ],
           "cssParts": [
@@ -9841,11 +10471,11 @@
               "name": "base"
             },
             {
-              "description": "The bar with the language and the buttons.",
+              "description": "The header with the title and the buttons (or the button column).",
               "name": "toolbar"
             },
             {
-              "description": "The language label.",
+              "description": "The title and language label.",
               "name": "language"
             },
             {
@@ -9865,7 +10495,7 @@
               "name": "code"
             },
             {
-              "description": "One line (only with `line-numbers`).",
+              "description": "One line (with `line-numbers`, `highlight-lines` or `diff`).",
               "name": "line"
             },
             {
@@ -9908,6 +10538,62 @@
               },
               "description": "Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar,\nand exposed to styles and a future highlighter; it does not change how the\ncode is rendered in v1.",
               "attribute": "language",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Title shown in the header (a file name, \"Example\"), before the language.",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Code size: `md` (default, 14 px) or `sm` (12 px).",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "public",
+              "type": {
+                "text": "'card' | 'section'"
+              },
+              "description": "`card` (default) draws a border and a muted background; `section` blends\ninto the surface around it.",
+              "attribute": "container",
+              "default": "'card'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "highlightLines",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Lines to highlight, by number as shown: \"3\", \"2, 4-6\".",
+              "attribute": "highlight-lines"
+            },
+            {
+              "kind": "field",
+              "name": "diff",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Treats the code as a unified diff: lines starting with `+` and `-` are\ntinted, hunk headers are muted. The text is unchanged.",
+              "attribute": "diff",
+              "default": "false",
               "reflects": true
             },
             {
@@ -10136,6 +10822,54 @@
               "attribute": "language"
             },
             {
+              "name": "heading",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Title shown in the header (a file name, \"Example\"), before the language.",
+              "fieldName": "heading",
+              "attribute": "heading"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Code size: `md` (default, 14 px) or `sm` (12 px).",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "container",
+              "type": {
+                "text": "'card' | 'section'"
+              },
+              "description": "`card` (default) draws a border and a muted background; `section` blends\ninto the surface around it.",
+              "fieldName": "container",
+              "attribute": "container",
+              "default": "'card'"
+            },
+            {
+              "name": "highlight-lines",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Lines to highlight, by number as shown: \"3\", \"2, 4-6\".",
+              "fieldName": "highlightLines",
+              "attribute": "highlight-lines"
+            },
+            {
+              "name": "diff",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Treats the code as a unified diff: lines starting with `+` and `-` are\ntinted, hunk headers are muted. The text is unchanged.",
+              "fieldName": "diff",
+              "attribute": "diff",
+              "default": "false"
+            },
+            {
               "name": "line-numbers",
               "type": {
                 "text": "boolean"
@@ -10256,6 +10990,14 @@
         },
         {
           "kind": "js",
+          "name": "parseLineSet",
+          "declaration": {
+            "name": "parseLineSet",
+            "module": "src/components/code-block/code-block.ts"
+          }
+        },
+        {
+          "kind": "js",
           "name": "UndCodeBlock",
           "declaration": {
             "name": "UndCodeBlock",
@@ -10270,7 +11012,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Inline code (a variable, a command, a file name) as a real `code` element.\nFor several lines use `und-code-block`.",
+          "description": "Inline code (a variable, a command, a file name) as a real `code` element.\nIt keeps left-to-right direction inside right-to-left text. For several\nlines use `und-code-block`.",
           "name": "UndCode",
           "cssProperties": [
             {
@@ -10278,7 +11020,7 @@
               "name": "--und-code-bg"
             },
             {
-              "description": "Text color.",
+              "description": "Text color (overrides `tone`).",
               "name": "--und-code-fg"
             },
             {
@@ -10307,6 +11049,52 @@
               },
               "static": true,
               "default": "'und-code'"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'muted' | 'inherit'"
+              },
+              "description": "Text color: `default`, `muted` or `inherit` (the surrounding color).",
+              "attribute": "tone",
+              "default": "'default'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'md' | 'inherit'"
+              },
+              "description": "`inherit` adopts the surrounding font size instead of the code size.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "'default' | 'muted' | 'inherit'"
+              },
+              "description": "Text color: `default`, `muted` or `inherit` (the surrounding color).",
+              "fieldName": "tone",
+              "attribute": "tone",
+              "default": "'default'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'md' | 'inherit'"
+              },
+              "description": "`inherit` adopts the surrounding font size instead of the code size.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
             }
           ],
           "superclass": {
@@ -17213,7 +18001,7 @@
           "name": "UndDivider",
           "cssProperties": [
             {
-              "description": "Line color.",
+              "description": "Line color (overrides `variant`).",
               "name": "--und-divider-color"
             },
             {
@@ -17223,6 +18011,10 @@
             {
               "description": "Space before and after the divider.",
               "name": "--und-divider-spacing"
+            },
+            {
+              "description": "How far a `full-bleed` divider reaches past its box on each side (default 1rem, the container padding).",
+              "name": "--und-divider-bleed"
             }
           ],
           "cssParts": [
@@ -17269,6 +18061,30 @@
             },
             {
               "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'subtle' | 'strong'"
+              },
+              "description": "Weight of the line: `subtle` (default) or `strong`.",
+              "attribute": "variant",
+              "default": "'subtle'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "fullBleed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reaches past the container padding to its edges (`--und-divider-bleed`).",
+              "attribute": "full-bleed",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "decorative",
               "privacy": "public",
               "type": {
@@ -17304,6 +18120,26 @@
               "fieldName": "orientation",
               "attribute": "orientation",
               "default": "'horizontal'"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'subtle' | 'strong'"
+              },
+              "description": "Weight of the line: `subtle` (default) or `strong`.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'subtle'"
+            },
+            {
+              "name": "full-bleed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Reaches past the container padding to its edges (`--und-divider-bleed`).",
+              "fieldName": "fullBleed",
+              "attribute": "full-bleed",
+              "default": "false"
             },
             {
               "name": "decorative",
@@ -18199,6 +19035,10 @@
             {
               "description": "Color of the icon slot.",
               "name": "--und-empty-state-icon-color"
+            },
+            {
+              "description": "Font size of the heading (17px by default; `compact` uses the label size).",
+              "name": "--und-empty-state-heading-size"
             }
           ],
           "cssParts": [
@@ -18274,6 +19114,18 @@
             },
             {
               "kind": "field",
+              "name": "compact",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Tighter spacing and smaller text for a panel, a table cell or a popover;\nthe actions stack.",
+              "attribute": "compact",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#filled",
               "privacy": "private",
               "default": "Object.freeze({})"
@@ -18336,6 +19188,16 @@
               "fieldName": "headingLevel",
               "attribute": "heading-level",
               "default": "2"
+            },
+            {
+              "name": "compact",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Tighter spacing and smaller text for a panel, a table cell or a popover;\nthe actions stack.",
+              "fieldName": "compact",
+              "attribute": "compact",
+              "default": "false"
             }
           ],
           "superclass": {
@@ -20716,7 +21578,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A grid whose columns adapt to the space: each column is at least `min`\nwide (`--und-grid-min`, 16rem by default) and the row fits as many as it\ncan, down to one column at 320 px. Set `columns` for a fixed count\ninstead. Pure layout: no role, no semantics.",
+          "description": "A grid whose columns adapt to the space: each column is at least `min`\nwide (`--und-grid-min`, 16rem by default) and the row fits as many as it\ncan, down to one column at 320 px. Set `columns` for a fixed count\ninstead. Pure layout: no role, no semantics.\n\nAs in the Astryx Grid, `max-columns` caps the responsive column count\n(the columns present still fill the row), `repeat=\"fill\"` keeps empty\ntracks, `row-gap` and `column-gap` set one axis, `justify-items` aligns\non the inline axis and `row-height` sizes implicit rows for masonry-like\nlayouts.",
           "name": "UndGrid",
           "cssProperties": [
             {
@@ -20726,6 +21588,10 @@
             {
               "description": "Minimum column width for the responsive grid.",
               "name": "--und-grid-min"
+            },
+            {
+              "description": "Height of implicit rows, `grid-auto-rows` (overrides `row-height`; default `auto`).",
+              "name": "--und-grid-row-height"
             }
           ],
           "slots": [
@@ -20760,9 +21626,9 @@
               "name": "min",
               "privacy": "public",
               "type": {
-                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | undefined"
+                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | `${number}` | undefined"
               },
-              "description": "Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`.",
+              "description": "Minimum column width of the responsive grid: `xs`, `sm`, `md` (default),\n`lg`, `xl`, or a number of pixels such as `240` (the Astryx `minWidth`).",
               "attribute": "min",
               "reflects": true
             },
@@ -20773,8 +21639,30 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Gap between cells, a space token step (`0` to `32`).",
+              "description": "Gap between cells, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4`.",
               "attribute": "gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rowGap",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Gap between rows, a space step. Wins over `gap` for rows.",
+              "attribute": "row-gap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "columnGap",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Gap between columns, a space step. Wins over `gap` for columns.",
+              "attribute": "column-gap",
               "reflects": true
             },
             {
@@ -20790,6 +21678,17 @@
             },
             {
               "kind": "field",
+              "name": "justifyItems",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'stretch' | undefined"
+              },
+              "description": "Inline-axis alignment of the items in their cells (the Astryx `justify`).",
+              "attribute": "justify-items",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "dense",
               "privacy": "public",
               "type": {
@@ -20799,6 +21698,64 @@
               "attribute": "dense",
               "default": "false",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxColumns",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Caps the number of responsive columns (1 to 12). The columns that are\npresent still fill the row, so a single column on a phone is full width.\nIgnored when `columns` is set.",
+              "attribute": "max-columns",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "repeat",
+              "privacy": "public",
+              "type": {
+                "text": "'fit' | 'fill' | undefined"
+              },
+              "description": "Responsive tracks: `fit` (default) stretches the items to fill the row,\n`fill` keeps empty tracks so every column has the same width.",
+              "attribute": "repeat",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rowHeight",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Height of every implicit row in pixels (`grid-auto-rows`), for\nmasonry-like layouts with `und-grid-item row-span`.",
+              "attribute": "row-height",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "#pixels",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "property",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | undefined"
+                  }
+                }
+              ],
+              "description": "Writes a validated pixel length to a private custom property, or clears it."
             }
           ],
           "attributes": [
@@ -20814,9 +21771,9 @@
             {
               "name": "min",
               "type": {
-                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | undefined"
+                "text": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | `${number}` | undefined"
               },
-              "description": "Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`.",
+              "description": "Minimum column width of the responsive grid: `xs`, `sm`, `md` (default),\n`lg`, `xl`, or a number of pixels such as `240` (the Astryx `minWidth`).",
               "fieldName": "min",
               "attribute": "min"
             },
@@ -20825,9 +21782,27 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Gap between cells, a space token step (`0` to `32`).",
+              "description": "Gap between cells, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4`.",
               "fieldName": "gap",
               "attribute": "gap"
+            },
+            {
+              "name": "row-gap",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Gap between rows, a space step. Wins over `gap` for rows.",
+              "fieldName": "rowGap",
+              "attribute": "row-gap"
+            },
+            {
+              "name": "column-gap",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Gap between columns, a space step. Wins over `gap` for columns.",
+              "fieldName": "columnGap",
+              "attribute": "column-gap"
             },
             {
               "name": "align-items",
@@ -20839,6 +21814,15 @@
               "attribute": "align-items"
             },
             {
+              "name": "justify-items",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'stretch' | undefined"
+              },
+              "description": "Inline-axis alignment of the items in their cells (the Astryx `justify`).",
+              "fieldName": "justifyItems",
+              "attribute": "justify-items"
+            },
+            {
               "name": "dense",
               "type": {
                 "text": "boolean"
@@ -20847,6 +21831,33 @@
               "fieldName": "dense",
               "attribute": "dense",
               "default": "false"
+            },
+            {
+              "name": "max-columns",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Caps the number of responsive columns (1 to 12). The columns that are\npresent still fill the row, so a single column on a phone is full width.\nIgnored when `columns` is set.",
+              "fieldName": "maxColumns",
+              "attribute": "max-columns"
+            },
+            {
+              "name": "repeat",
+              "type": {
+                "text": "'fit' | 'fill' | undefined"
+              },
+              "description": "Responsive tracks: `fit` (default) stretches the items to fill the row,\n`fill` keeps empty tracks so every column has the same width.",
+              "fieldName": "repeat",
+              "attribute": "repeat"
+            },
+            {
+              "name": "row-height",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Height of every implicit row in pixels (`grid-auto-rows`), for\nmasonry-like layouts with `und-grid-item row-span`.",
+              "fieldName": "rowHeight",
+              "attribute": "row-height"
             }
           ],
           "superclass": {
@@ -20875,7 +21886,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A real `h1` to `h6` whose visual size is independent of its level: pick the\nlevel for the document outline and the size for the design. Without `size`\nthe size follows the level. Lines grow taller for Indic scripts (Hindi,\nTamil, Bengali and so on) so vowel signs are never clipped.",
+          "description": "A real `h1` to `h6` whose visual size is independent of its level: pick the\nlevel for the document outline and the size for the design. Without `size`\nthe size follows the level. `type` switches to a display size (larger,\nregular weight) for hero titles and data callouts. Lines grow taller for\nIndic scripts (Hindi, Tamil, Bengali and so on) so vowel signs are never\nclipped.",
           "name": "UndHeading",
           "cssProperties": [
             {
@@ -20883,11 +21894,11 @@
               "name": "--und-heading-color"
             },
             {
-              "description": "Font size (overrides `size`).",
+              "description": "Font size (overrides `size` and `type`).",
               "name": "--und-heading-font-size"
             },
             {
-              "description": "Font weight.",
+              "description": "Font weight (overrides `weight`).",
               "name": "--und-heading-font-weight"
             }
           ],
@@ -20930,10 +21941,21 @@
               "name": "size",
               "privacy": "public",
               "type": {
-                "text": "'sm' | 'md' | 'lg' | 'xl' | '2xl' | undefined"
+                "text": "'2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | undefined"
               },
-              "description": "Visual size. Defaults by level (1 `xl`, 2 `lg`, 3 `md`, 4 to 6 `sm`).",
+              "description": "Visual size. Defaults by level (1 `xl`, 2 `lg`, 3 `md`, 4 `sm`, 5 `xs`,\n6 `2xs`).",
               "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'display-1' | 'display-2' | 'display-3' | undefined"
+              },
+              "description": "Display type (`display-1` largest to `display-3`); wins over `size`.",
+              "attribute": "type",
               "reflects": true
             },
             {
@@ -20941,12 +21963,79 @@
               "name": "tone",
               "privacy": "public",
               "type": {
-                "text": "'default' | 'muted'"
+                "text": "'default' | 'muted' | 'accent' | 'disabled' | 'inherit'"
               },
               "description": "Color intent.",
               "attribute": "tone",
               "default": "'default'",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "weight",
+              "privacy": "public",
+              "type": {
+                "text": "'regular' | 'medium' | 'semibold' | 'bold' | undefined"
+              },
+              "description": "Font weight. Unset keeps the weight of the size (semibold, or regular for\ndisplay types).",
+              "attribute": "weight",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center' | 'end' | undefined"
+              },
+              "description": "Text alignment (logical: `start`, `center`, `end`).",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "textWrap",
+              "privacy": "public",
+              "type": {
+                "text": "'wrap' | 'nowrap' | 'balance' | 'pretty' | undefined"
+              },
+              "description": "Line wrapping (default `balance`).",
+              "attribute": "text-wrap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lines",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Clamps the heading to this many lines with an ellipsis (visual only).",
+              "attribute": "lines",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "strikethrough",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a line through the text.",
+              "attribute": "strikethrough",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "#clamp",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "description": "The valid clamp, or 0."
             }
           ],
           "attributes": [
@@ -20963,21 +22052,76 @@
             {
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg' | 'xl' | '2xl' | undefined"
+                "text": "'2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | undefined"
               },
-              "description": "Visual size. Defaults by level (1 `xl`, 2 `lg`, 3 `md`, 4 to 6 `sm`).",
+              "description": "Visual size. Defaults by level (1 `xl`, 2 `lg`, 3 `md`, 4 `sm`, 5 `xs`,\n6 `2xs`).",
               "fieldName": "size",
               "attribute": "size"
             },
             {
+              "name": "type",
+              "type": {
+                "text": "'display-1' | 'display-2' | 'display-3' | undefined"
+              },
+              "description": "Display type (`display-1` largest to `display-3`); wins over `size`.",
+              "fieldName": "type",
+              "attribute": "type"
+            },
+            {
               "name": "tone",
               "type": {
-                "text": "'default' | 'muted'"
+                "text": "'default' | 'muted' | 'accent' | 'disabled' | 'inherit'"
               },
               "description": "Color intent.",
               "fieldName": "tone",
               "attribute": "tone",
               "default": "'default'"
+            },
+            {
+              "name": "weight",
+              "type": {
+                "text": "'regular' | 'medium' | 'semibold' | 'bold' | undefined"
+              },
+              "description": "Font weight. Unset keeps the weight of the size (semibold, or regular for\ndisplay types).",
+              "fieldName": "weight",
+              "attribute": "weight"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center' | 'end' | undefined"
+              },
+              "description": "Text alignment (logical: `start`, `center`, `end`).",
+              "fieldName": "align",
+              "attribute": "align"
+            },
+            {
+              "name": "text-wrap",
+              "type": {
+                "text": "'wrap' | 'nowrap' | 'balance' | 'pretty' | undefined"
+              },
+              "description": "Line wrapping (default `balance`).",
+              "fieldName": "textWrap",
+              "attribute": "text-wrap"
+            },
+            {
+              "name": "lines",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Clamps the heading to this many lines with an ellipsis (visual only).",
+              "fieldName": "lines",
+              "attribute": "lines"
+            },
+            {
+              "name": "strikethrough",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a line through the text.",
+              "fieldName": "strikethrough",
+              "attribute": "strikethrough",
+              "default": "false"
             }
           ],
           "superclass": {
@@ -21613,7 +22757,7 @@
               "name": "variant",
               "privacy": "public",
               "type": {
-                "text": "'solid' | 'soft' | 'outline' | 'ghost' | 'link'"
+                "text": "'solid' | 'primary' | 'secondary' | 'destructive' | 'soft' | 'outline' | 'ghost' | 'link'"
               },
               "description": "Visual style.",
               "attribute": "variant",
@@ -21764,7 +22908,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
               "attribute": "disabled-focusable",
               "default": "false",
               "reflects": true,
@@ -21780,7 +22924,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
               "attribute": "loading",
               "default": "false",
               "reflects": true,
@@ -21810,7 +22954,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
               "attribute": "label",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -21870,7 +23014,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
               "attribute": "toggle",
               "default": "false",
               "reflects": true,
@@ -21902,7 +23046,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "attribute": "href",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -21916,7 +23060,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
               "attribute": "target",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -21958,7 +23102,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
               "attribute": "command",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -21972,7 +23116,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
               "attribute": "commandfor",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -22081,7 +23225,7 @@
                   "text": "void"
                 }
               },
-              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the fallback's own record where unsupported).",
+              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\r\nthe inner button gets its target element through `commandForElement`\r\n(native, or the fallback's own record where unsupported).",
               "inheritedFrom": {
                 "name": "UndButton",
                 "module": "src/components/button/button.ts"
@@ -22177,7 +23321,7 @@
             {
               "name": "variant",
               "type": {
-                "text": "'solid' | 'soft' | 'outline' | 'ghost' | 'link'"
+                "text": "'solid' | 'primary' | 'secondary' | 'destructive' | 'soft' | 'outline' | 'ghost' | 'link'"
               },
               "description": "Visual style.",
               "fieldName": "variant",
@@ -22249,7 +23393,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
               "fieldName": "disabledFocusable",
               "attribute": "disabled-focusable",
               "default": "false",
@@ -22263,7 +23407,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
               "fieldName": "loading",
               "attribute": "loading",
               "default": "false",
@@ -22290,7 +23434,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
               "fieldName": "label",
               "attribute": "label",
               "inheritedFrom": {
@@ -22343,7 +23487,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
               "fieldName": "toggle",
               "attribute": "toggle",
               "default": "false",
@@ -22371,7 +23515,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "fieldName": "href",
               "attribute": "href",
               "inheritedFrom": {
@@ -22384,7 +23528,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
               "fieldName": "target",
               "attribute": "target",
               "inheritedFrom": {
@@ -22423,7 +23567,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
               "fieldName": "command",
               "attribute": "command",
               "inheritedFrom": {
@@ -22436,7 +23580,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
               "fieldName": "commandFor",
               "attribute": "commandfor",
               "inheritedFrom": {
@@ -22669,7 +23813,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Draws an icon from the registry (`registerIcons()`) or from a `definition`\nyou pass directly. Icons are path data and `[tag, attributes]` nodes, built\nwith DOM calls from an allowlist; SVG strings are not accepted, so an icon\ncan never inject markup. Lucide icons work as they are:\n`import { Check } from 'lucide'; registerIcons({ check: Check });`.\n\nIt is decorative by default (`aria-hidden`). Set `label` to give it a name\n(role `img`); an icon that is the only content of a button should be named\non the button instead. Strokes use `currentColor` and scale with the font\nsize unless `size` is set.",
+          "description": "Draws an icon from the registry (`registerIcons()`) or from a `definition`\nyou pass directly. Icons are path data and `[tag, attributes]` nodes, built\nwith DOM calls from an allowlist; SVG strings are not accepted, so an icon\ncan never inject markup. Lucide icons work as they are:\n`import { Check } from 'lucide'; registerIcons({ check: Check });`.\n\nIt is decorative by default (`aria-hidden`). Set `label` to give it a name\n(role `img`); an icon that is the only content of a button should be named\non the button instead. Strokes use `currentColor` and scale with the font\nsize unless `size` is set. `tone` colors it from the theme (semantic or\ncategorical); the default inherits the text color.",
           "name": "UndIcon",
           "cssProperties": [
             {
@@ -22677,11 +23821,11 @@
               "name": "--und-icon-size"
             },
             {
-              "description": "Stroke width on the 24 grid (default 2).",
+              "description": "Stroke width on the 24 grid (default 1.5).",
               "name": "--und-icon-stroke-width"
             },
             {
-              "description": "Color (default currentColor).",
+              "description": "Color (overrides `tone`; default currentColor).",
               "name": "--und-icon-color"
             }
           ],
@@ -22736,10 +23880,21 @@
               "name": "size",
               "privacy": "public",
               "type": {
-                "text": "'sm' | 'md' | 'lg' | 'xl' | undefined"
+                "text": "'xs' | 'xsm' | 'sm' | 'md' | 'lg' | 'xl' | undefined"
               },
-              "description": "Fixed size; without it the icon is `1em` (or `--und-icon-size`).",
+              "description": "Fixed size: `xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32 px (`xsm` is an\nalias of `xs`). Without it the icon is `1em` (or `--und-icon-size`).",
               "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'inherit' | 'primary' | 'secondary' | 'tertiary' | 'disabled' | 'accent' | 'info' | 'success' | 'warning' | 'danger' | 'error' | 'blue' | 'red' | 'green' | 'gray' | 'cyan' | 'teal' | 'yellow' | 'orange' | 'pink' | 'purple' | undefined"
+              },
+              "description": "Color from the theme: primary, secondary, tertiary, disabled, accent,\ninfo, success, warning, danger (or error), or a hue (blue, red, green,\ngray, cyan, teal, yellow, orange, pink, purple). Unset inherits the text\ncolor.",
+              "attribute": "tone",
               "reflects": true
             },
             {
@@ -22785,11 +23940,20 @@
             {
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg' | 'xl' | undefined"
+                "text": "'xs' | 'xsm' | 'sm' | 'md' | 'lg' | 'xl' | undefined"
               },
-              "description": "Fixed size; without it the icon is `1em` (or `--und-icon-size`).",
+              "description": "Fixed size: `xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32 px (`xsm` is an\nalias of `xs`). Without it the icon is `1em` (or `--und-icon-size`).",
               "fieldName": "size",
               "attribute": "size"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'inherit' | 'primary' | 'secondary' | 'tertiary' | 'disabled' | 'accent' | 'info' | 'success' | 'warning' | 'danger' | 'error' | 'blue' | 'red' | 'green' | 'gray' | 'cyan' | 'teal' | 'yellow' | 'orange' | 'pink' | 'purple' | undefined"
+              },
+              "description": "Color from the theme: primary, secondary, tertiary, disabled, accent,\ninfo, success, warning, danger (or error), or a hue (blue, red, green,\ngray, cyan, teal, yellow, orange, pink, purple). Unset inherits the text\ncolor.",
+              "fieldName": "tone",
+              "attribute": "tone"
             },
             {
               "name": "flip-rtl",
@@ -24244,12 +25408,74 @@
       "path": "src/components/kbd/kbd.ts",
       "declarations": [
         {
+          "kind": "function",
+          "name": "parseKeys",
+          "return": {
+            "type": {
+              "text": "string[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "keys",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Splits `mod+shift+p` into normalised key names."
+        },
+        {
+          "kind": "function",
+          "name": "keyDisplay",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "key",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "apple",
+              "default": "isApple()"
+            }
+          ],
+          "description": "What a key shows on this platform."
+        },
+        {
+          "kind": "function",
+          "name": "keyLabel",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "key",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "apple",
+              "default": "isApple()"
+            }
+          ],
+          "description": "What a key is called out loud on this platform."
+        },
+        {
           "kind": "class",
-          "description": "A keyboard key or shortcut part (`Ctrl`, `Esc`, `K`) as a real `kbd`\nelement. Write a chord as several keys: `<und-kbd>Ctrl</und-kbd> +\n<und-kbd>K</und-kbd>`. Translate key names for your audience; they are\nplain text.",
+          "description": "A keyboard key or shortcut part (`Ctrl`, `Esc`, `K`) as a real `kbd`\nelement. Write a chord as several keys: `<und-kbd>Ctrl</und-kbd> +\n<und-kbd>K</und-kbd>`, or give the whole shortcut in `keys`\n(`<und-kbd keys=\"mod+k\"></und-kbd>`): each key becomes its own badge,\nmodifiers show as symbols on Apple platforms and as text elsewhere, and the\ngroup is named in words for assistive technology (\"Control + K\").\nTranslate key names for your audience; slotted keys are plain text.",
           "name": "UndKbd",
           "cssProperties": [
             {
-              "description": "Background color.",
+              "description": "Background color (default a 10% tint of the text color).",
               "name": "--und-kbd-bg"
             },
             {
@@ -24257,23 +25483,31 @@
               "name": "--und-kbd-fg"
             },
             {
-              "description": "Border color.",
+              "description": "Color of the bottom edge.",
               "name": "--und-kbd-border"
             },
             {
               "description": "Corner radius.",
               "name": "--und-kbd-radius"
+            },
+            {
+              "description": "Height and minimum width of a key (default 1.25rem).",
+              "name": "--und-kbd-size"
             }
           ],
           "cssParts": [
             {
-              "description": "The `kbd` element.",
+              "description": "The `kbd` element (with `keys`: the group around the keys).",
               "name": "base"
+            },
+            {
+              "description": "Each key badge when `keys` is set.",
+              "name": "key"
             }
           ],
           "slots": [
             {
-              "description": "The key text.",
+              "description": "The key text (ignored when `keys` is set).",
               "name": ""
             }
           ],
@@ -24286,6 +25520,27 @@
               },
               "static": true,
               "default": "'und-kbd'"
+            },
+            {
+              "kind": "field",
+              "name": "keys",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A whole shortcut, keys joined by `+` (`mod+k`, `shift+plus`, `esc`).\nSpecial keys: mod (Command on Apple, Ctrl elsewhere), ctrl, alt, shift,\nmeta, enter, backspace, escape, tab, up, down, left, right, plus.",
+              "attribute": "keys"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "keys",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A whole shortcut, keys joined by `+` (`mod+k`, `shift+plus`, `esc`).\nSpecial keys: mod (Command on Apple, Ctrl elsewhere), ctrl, alt, shift,\nmeta, enter, backspace, escape, tab, up, down, left, right, plus.",
+              "fieldName": "keys",
+              "attribute": "keys"
             }
           ],
           "superclass": {
@@ -24298,6 +25553,30 @@
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "parseKeys",
+          "declaration": {
+            "name": "parseKeys",
+            "module": "src/components/kbd/kbd.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "keyDisplay",
+          "declaration": {
+            "name": "keyDisplay",
+            "module": "src/components/kbd/kbd.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "keyLabel",
+          "declaration": {
+            "name": "keyLabel",
+            "module": "src/components/kbd/kbd.ts"
+          }
+        },
         {
           "kind": "js",
           "name": "UndKbd",
@@ -31086,19 +32365,19 @@
           "name": "UndOutline",
           "cssProperties": [
             {
-              "description": "Font size.",
+              "description": "Font size (14 px).",
               "name": "--und-outline-font-size"
             },
             {
-              "description": "Indent of each nested level.",
+              "description": "Extra indent of each nested level (1rem).",
               "name": "--und-outline-indent"
             },
             {
-              "description": "Width of the marker beside an entry.",
+              "description": "Width of the track and of the current entry's bar (2 px).",
               "name": "--und-outline-indicator-width"
             },
             {
-              "description": "Color of the marker beside the current entry.",
+              "description": "Color of the current entry's bar (the default text colour).",
               "name": "--und-outline-indicator-color"
             }
           ],
@@ -31262,6 +32541,17 @@
                 "text": "boolean"
               },
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'compact' | undefined"
+              },
+              "description": "Row spacing: `default` or `compact` (half the block padding), as in Astryx.",
+              "attribute": "density",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -31482,6 +32772,15 @@
               "fieldName": "current",
               "attribute": "current",
               "default": "''"
+            },
+            {
+              "name": "density",
+              "type": {
+                "text": "'default' | 'compact' | undefined"
+              },
+              "description": "Row spacing: `default` or `compact` (half the block padding), as in Astryx.",
+              "fieldName": "density",
+              "attribute": "density"
             }
           ],
           "superclass": {
@@ -32592,7 +33891,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Shows how far a task has progressed (`role=\"progressbar\"`). Without a\n`value` it is indeterminate: `aria-valuenow` is omitted and the indicator\nanimates. The value text is a locale-formatted percentage\n(`Intl.NumberFormat`), unless `value-text` overrides it.",
+          "description": "Shows how far a task has progressed (`role=\"progressbar\"`). Without a\n`value` it is indeterminate: `aria-valuenow` is omitted and the indicator\nanimates. The value text is a locale-formatted percentage\n(`Intl.NumberFormat`), unless `value-text` overrides it. With `show-label`\nthe label is also shown above the bar, and with `show-value` the value\ntext next to it (both hidden from assistive technology, which already gets\nthem from the progressbar). `disabled` dims a cancelled or paused bar.",
           "name": "UndProgress",
           "cssProperties": [
             {
@@ -32620,6 +33919,18 @@
             {
               "description": "The filled part.",
               "name": "indicator"
+            },
+            {
+              "description": "The row above the bar (with `show-label` or `show-value`).",
+              "name": "header"
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            },
+            {
+              "description": "The visible value text.",
+              "name": "value"
             }
           ],
           "members": [
@@ -32670,9 +33981,9 @@
               "name": "tone",
               "privacy": "public",
               "type": {
-                "text": "'primary' | 'success' | 'warning' | 'danger'"
+                "text": "'primary' | 'success' | 'warning' | 'danger' | 'neutral'"
               },
-              "description": "Color intent of the indicator.",
+              "description": "Color intent of the indicator (`neutral` is the secondary text colour).",
               "attribute": "tone",
               "default": "'primary'",
               "reflects": true
@@ -32708,6 +34019,42 @@
               },
               "description": "Overrides the spoken value, such as \"3 of 10 files\".",
               "attribute": "value-text"
+            },
+            {
+              "kind": "field",
+              "name": "showLabel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the label above the bar.",
+              "attribute": "show-label",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showValue",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the value text above the bar, at the inline end (not when\nindeterminate).",
+              "attribute": "show-value",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dims the bar and its text, for a cancelled or paused task.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -32784,9 +34131,9 @@
             {
               "name": "tone",
               "type": {
-                "text": "'primary' | 'success' | 'warning' | 'danger'"
+                "text": "'primary' | 'success' | 'warning' | 'danger' | 'neutral'"
               },
-              "description": "Color intent of the indicator.",
+              "description": "Color intent of the indicator (`neutral` is the secondary text colour).",
               "fieldName": "tone",
               "attribute": "tone",
               "default": "'primary'"
@@ -32818,6 +34165,36 @@
               "description": "Overrides the spoken value, such as \"3 of 10 files\".",
               "fieldName": "valueText",
               "attribute": "value-text"
+            },
+            {
+              "name": "show-label",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the label above the bar.",
+              "fieldName": "showLabel",
+              "attribute": "show-label",
+              "default": "false"
+            },
+            {
+              "name": "show-value",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the value text above the bar, at the inline end (not when\nindeterminate).",
+              "fieldName": "showValue",
+              "attribute": "show-value",
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dims the bar and its text, for a cancelled or paused task.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
             }
           ],
           "superclass": {
@@ -34862,16 +36239,20 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A page section. A `<section>` is only a landmark (role `region`) when it\nhas an accessible name, so this element names itself from `label`, or from\nthe text of its `heading` slot. Without either it is a plain grouping\nelement and adds nothing to the landmark list.\n\nName only the sections that matter for navigation: too many regions make\nthe landmark list noisy.",
+          "description": "A page section. A `<section>` is only a landmark (role `region`) when it\r\nhas an accessible name, so this element names itself from `label`, or from\r\nthe text of its `heading` slot. Without either it is a plain grouping\r\nelement and adds nothing to the landmark list.\r\n\r\nName only the sections that matter for navigation: too many regions make\r\nthe landmark list noisy.\r\n\r\nAs in the Astryx Section it paints a surface background (`variant`) with\r\n16 px of padding by default, takes the spacing scale per axis or side, and\r\ncan draw `dividers` on any side.",
           "name": "UndSection",
           "cssProperties": [
             {
-              "description": "Inner padding (overrides `padding`).",
+              "description": "Inner padding (overrides `padding`; default 16 px).",
               "name": "--und-section-padding"
             },
             {
               "description": "Space between heading and content.",
               "name": "--und-section-gap"
+            },
+            {
+              "description": "Background colour (overrides `variant` and `tone`).",
+              "name": "--und-section-background"
             }
           ],
           "cssParts": [
@@ -34925,8 +36306,85 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Inner padding, a space token step (`0` to `32`).",
+              "description": "Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px).",
               "attribute": "padding",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingInline",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline (start and end) padding, a space step. Wins over `padding`.",
+              "attribute": "padding-inline",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingBlock",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block (top and bottom) padding, a space step. Wins over `padding`.",
+              "attribute": "padding-block",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingInlineStart",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline-start padding, a space step. Wins over `padding-inline`.",
+              "attribute": "padding-inline-start",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingInlineEnd",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline-end padding, a space step. Wins over `padding-inline`.",
+              "attribute": "padding-inline-end",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingBlockStart",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block-start padding, a space step. Wins over `padding-block`.",
+              "attribute": "padding-block-start",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingBlockEnd",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block-end padding, a space step. Wins over `padding-block`.",
+              "attribute": "padding-block-end",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'section' | 'transparent' | 'muted' | undefined"
+              },
+              "description": "Background: `section` (default, the surface colour), `transparent` or `muted`.",
+              "attribute": "variant",
               "reflects": true
             },
             {
@@ -34936,8 +36394,19 @@
               "type": {
                 "text": "'default' | 'subtle' | undefined"
               },
-              "description": "Background: `default` (none) or `subtle`.",
+              "description": "Legacy background, wins over `variant`: `default` (none) or `subtle`.",
               "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dividers",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Sides with a divider border, space separated: `top`, `bottom`, `start`, `end`.",
+              "attribute": "dividers",
               "reflects": true
             },
             {
@@ -34970,18 +36439,90 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Inner padding, a space token step (`0` to `32`).",
+              "description": "Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px).",
               "fieldName": "padding",
               "attribute": "padding"
+            },
+            {
+              "name": "padding-inline",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline (start and end) padding, a space step. Wins over `padding`.",
+              "fieldName": "paddingInline",
+              "attribute": "padding-inline"
+            },
+            {
+              "name": "padding-block",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block (top and bottom) padding, a space step. Wins over `padding`.",
+              "fieldName": "paddingBlock",
+              "attribute": "padding-block"
+            },
+            {
+              "name": "padding-inline-start",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline-start padding, a space step. Wins over `padding-inline`.",
+              "fieldName": "paddingInlineStart",
+              "attribute": "padding-inline-start"
+            },
+            {
+              "name": "padding-inline-end",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline-end padding, a space step. Wins over `padding-inline`.",
+              "fieldName": "paddingInlineEnd",
+              "attribute": "padding-inline-end"
+            },
+            {
+              "name": "padding-block-start",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block-start padding, a space step. Wins over `padding-block`.",
+              "fieldName": "paddingBlockStart",
+              "attribute": "padding-block-start"
+            },
+            {
+              "name": "padding-block-end",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block-end padding, a space step. Wins over `padding-block`.",
+              "fieldName": "paddingBlockEnd",
+              "attribute": "padding-block-end"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'section' | 'transparent' | 'muted' | undefined"
+              },
+              "description": "Background: `section` (default, the surface colour), `transparent` or `muted`.",
+              "fieldName": "variant",
+              "attribute": "variant"
             },
             {
               "name": "tone",
               "type": {
                 "text": "'default' | 'subtle' | undefined"
               },
-              "description": "Background: `default` (none) or `subtle`.",
+              "description": "Legacy background, wins over `variant`: `default` (none) or `subtle`.",
               "fieldName": "tone",
               "attribute": "tone"
+            },
+            {
+              "name": "dividers",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Sides with a divider border, space separated: `top`, `bottom`, `start`, `end`.",
+              "fieldName": "dividers",
+              "attribute": "dividers"
             }
           ],
           "superclass": {
@@ -36892,7 +38433,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A card that is a checkbox (pick any number) or a radio (pick one among\ncards that share a `name`). The native input is in the light DOM, so\nselection, keyboard (Space, or arrow keys across radio cards), form value,\n`required` validation and form reset are native. The label stretches over\nthe whole card, so a click anywhere selects it; the input's circle or box\nis the visible state, with a thicker border and tint on top (never colour\nalone). Children become the label (the card title); put supporting text in\n`description`. Do not put links or buttons inside: a label must not\ncontain interactive content. Use `und-clickable-card` for navigation.",
+          "description": "A card that is a checkbox (pick any number) or a radio (pick one among\ncards that share a `name`). The native input is in the light DOM, so\nselection, keyboard (Space, or arrow keys across radio cards), form value,\n`required` validation and form reset are native. The label stretches over\nthe whole card, so a click anywhere selects it; the input's circle or box\nis the visible state, with an accent border and inset ring on top (never\ncolour alone). With `hide-indicator` the circle or box is not drawn and the\nring alone shows the state. Children become the label (the card title); put supporting text in\n`description`. Do not put links or buttons inside: a label must not\ncontain interactive content. Use `und-clickable-card` for navigation.",
           "name": "UndSelectableCard",
           "cssProperties": [
             {
@@ -36906,6 +38447,18 @@
             {
               "description": "Size of the check circle or box.",
               "name": "--und-selectable-card-indicator-size"
+            },
+            {
+              "description": "Colour of the selected border and inset ring.",
+              "name": "--und-selectable-card-ring-color"
+            },
+            {
+              "description": "Tint over the card on hover.",
+              "name": "--und-selectable-card-overlay-hover"
+            },
+            {
+              "description": "Tint over the card while pressed.",
+              "name": "--und-selectable-card-overlay-pressed"
             }
           ],
           "slots": [
@@ -36948,6 +38501,18 @@
               "description": "`checkbox` toggles on its own; `radio` selects one card of those that share a `name`.",
               "attribute": "type",
               "default": "'checkbox'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hideIndicator",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the check circle or box: the selected ring alone shows the state.\nThe native input stays for keyboard, forms and assistive technology.",
+              "attribute": "hide-indicator",
+              "default": "false",
               "reflects": true
             },
             {
@@ -37646,6 +39211,16 @@
               "fieldName": "type",
               "attribute": "type",
               "default": "'checkbox'"
+            },
+            {
+              "name": "hide-indicator",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the check circle or box: the selected ring alone shows the state.\nThe native input stays for keyboard, forms and assistive technology.",
+              "fieldName": "hideIndicator",
+              "attribute": "hide-indicator",
+              "default": "false"
             },
             {
               "name": "checked",
@@ -39276,10 +40851,28 @@
           "kind": "variable",
           "name": "SPACE_STEPS",
           "type": {
-            "text": "[\n  '0',\n  '1',\n  '2',\n  '3',\n  '4',\n  '5',\n  '6',\n  '8',\n  '10',\n  '12',\n  '16',\n  '20',\n  '24',\n  '32',\n]"
+            "text": "[\n  '0',\n  '0.5',\n  '1',\n  '1.5',\n  '2',\n  '3',\n  '4',\n  '5',\n  '6',\n  '8',\n  '10',\n  '12',\n  '16',\n  '20',\n  '24',\n  '32',\n]"
           },
-          "default": "[ '0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16', '20', '24', '32', ]",
-          "description": "The space token steps a `gap` or `padding` attribute accepts (`--und-space-<step>`)."
+          "default": "[ '0', '0.5', '1', '1.5', '2', '3', '4', '5', '6', '8', '10', '12', '16', '20', '24', '32', ]",
+          "description": "The space steps a `gap` or `padding` attribute accepts (`--und-space-<step>`).\n`0.5` (2px) and `1.5` (6px) come from the Astryx spacing scale and have no\ntoken, so they resolve to a literal length."
+        },
+        {
+          "kind": "function",
+          "name": "spaceValue",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "step",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "The CSS value of a space step, e.g. `var(--und-space-4, 1rem)` or `0.125rem`."
         },
         {
           "kind": "function",
@@ -39311,6 +40904,40 @@
             }
           ],
           "description": "One declaration per space step, e.g. `:host([gap='4']) { gap: var(--und-space-4, 1rem) }`."
+        },
+        {
+          "kind": "variable",
+          "name": "PADDING_ATTRIBUTES",
+          "type": {
+            "text": "[\n  ['padding', 'padding'],\n  ['padding-inline', 'padding-inline'],\n  ['padding-block', 'padding-block'],\n  ['padding-inline-start', 'padding-inline-start'],\n  ['padding-inline-end', 'padding-inline-end'],\n  ['padding-block-start', 'padding-block-start'],\n  ['padding-block-end', 'padding-block-end'],\n]"
+          },
+          "default": "[ ['padding', 'padding'], ['padding-inline', 'padding-inline'], ['padding-block', 'padding-block'], ['padding-inline-start', 'padding-inline-start'], ['padding-inline-end', 'padding-inline-end'], ['padding-block-start', 'padding-block-start'], ['padding-block-end', 'padding-block-end'], ]",
+          "description": "Logical padding attributes, least to most specific: a later rule of the same\nspecificity wins, so an edge beats its axis and an axis beats `padding`\n(the Astryx resolution order)."
+        },
+        {
+          "kind": "function",
+          "name": "paddingRules",
+          "return": {
+            "type": {
+              "text": "CSSResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "selector",
+              "type": {
+                "text": "(attribute: string, step: string) => string"
+              }
+            },
+            {
+              "name": "skip",
+              "default": "[]",
+              "type": {
+                "text": "readonly string[]"
+              }
+            }
+          ],
+          "description": "Padding rules for every attribute and step, e.g.\n`:host([padding-inline='4']){padding-inline:var(--und-space-4, 1rem)}`.\n`skip` leaves out attributes a component styles itself (section keeps its\n`--und-section-padding` hook on `padding`)."
         },
         {
           "kind": "function",
@@ -39354,9 +40981,33 @@
         },
         {
           "kind": "js",
+          "name": "spaceValue",
+          "declaration": {
+            "name": "spaceValue",
+            "module": "src/components/shared/layout.ts"
+          }
+        },
+        {
+          "kind": "js",
           "name": "spaceRules",
           "declaration": {
             "name": "spaceRules",
+            "module": "src/components/shared/layout.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PADDING_ATTRIBUTES",
+          "declaration": {
+            "name": "PADDING_ATTRIBUTES",
+            "module": "src/components/shared/layout.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "paddingRules",
+          "declaration": {
+            "name": "paddingRules",
             "module": "src/components/shared/layout.ts"
           }
         },
@@ -40203,7 +41854,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A placeholder that reserves the space of content that is still loading, so\nnothing shifts when it arrives. Skeletons are hidden from assistive\ntechnology: put `aria-busy=\"true\"` and a visually hidden \"Loading...\" text\non the region that is loading. The shimmer stops under reduced motion.\n\nSize it like the final content: `text` takes the font's line height, and\n`circle` / `rect` take `--und-skeleton-width` and `--und-skeleton-height`.",
+          "description": "A placeholder that reserves the space of content that is still loading, so\nnothing shifts when it arrives. Skeletons are hidden from assistive\ntechnology: put `aria-busy=\"true\"` and a visually hidden \"Loading...\" text\non the region that is loading. The fill fades in steps (or, with\n`effect=\"shimmer\"`, a highlight sweeps across); the animation stops under\nreduced motion. Give a row of skeletons rising `index` values (0, 1, 2...)\nso they fade in a wave.\n\nSize it like the final content: `text` takes the font's line height, and\n`circle` / `rect` take `--und-skeleton-width` and `--und-skeleton-height`.",
           "name": "UndSkeleton",
           "cssProperties": [
             {
@@ -40219,12 +41870,16 @@
               "name": "--und-skeleton-color"
             },
             {
-              "description": "Shimmer highlight.",
+              "description": "Shimmer highlight (`effect=\"shimmer\"`).",
               "name": "--und-skeleton-highlight"
             },
             {
-              "description": "Corner radius (rect, text).",
+              "description": "Corner radius (rect, text; default 12px).",
               "name": "--und-skeleton-radius"
+            },
+            {
+              "description": "Delay before the fade starts (1000ms; `index` adds 100ms each).",
+              "name": "--und-skeleton-delay"
             }
           ],
           "cssParts": [
@@ -40270,6 +41925,40 @@
               "attribute": "lines",
               "default": "1",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "radius",
+              "privacy": "public",
+              "type": {
+                "text": "'none' | '0' | '1' | '2' | '3' | '4' | 'rounded' | undefined"
+              },
+              "description": "Corner radius: `none`/`0` square, `1` 4px, `2` 8px, `3`/`4` 12px\n(the default), `rounded` a pill. A circle stays round.",
+              "attribute": "radius",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "effect",
+              "privacy": "public",
+              "type": {
+                "text": "'pulse' | 'shimmer' | 'none'"
+              },
+              "description": "Animation: `pulse` (a stepped fade), `shimmer` (a moving highlight) or\n`none`.",
+              "attribute": "effect",
+              "default": "'pulse'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "index",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Position in a group of skeletons; each step delays the fade by 100ms so\nthe group fades in a wave.",
+              "attribute": "index",
+              "default": "0"
             }
           ],
           "attributes": [
@@ -40292,6 +41981,35 @@
               "fieldName": "lines",
               "attribute": "lines",
               "default": "1"
+            },
+            {
+              "name": "radius",
+              "type": {
+                "text": "'none' | '0' | '1' | '2' | '3' | '4' | 'rounded' | undefined"
+              },
+              "description": "Corner radius: `none`/`0` square, `1` 4px, `2` 8px, `3`/`4` 12px\n(the default), `rounded` a pill. A circle stays round.",
+              "fieldName": "radius",
+              "attribute": "radius"
+            },
+            {
+              "name": "effect",
+              "type": {
+                "text": "'pulse' | 'shimmer' | 'none'"
+              },
+              "description": "Animation: `pulse` (a stepped fade), `shimmer` (a moving highlight) or\n`none`.",
+              "fieldName": "effect",
+              "attribute": "effect",
+              "default": "'pulse'"
+            },
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "description": "Position in a group of skeletons; each step delays the fade by 100ms so\nthe group fades in a wave.",
+              "fieldName": "index",
+              "attribute": "index",
+              "default": "0"
             }
           ],
           "superclass": {
@@ -41407,12 +43125,24 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "An indeterminate loading indicator. It is a polite status (`role=\"status\"`)\nnamed by `label` (\"Loading\" by default; localize it). Inside something that\nalready announces its busy state, such as a loading button, set\n`decorative`. Under reduced motion it stops turning and pulses\nits opacity instead.",
+          "description": "An indeterminate loading indicator. It is a polite status (`role=\"status\"`)\nnamed by `label` (\"Loading\" by default; localize it). Inside something that\nalready announces its busy state, such as a loading button, set\n`decorative`. A 135 degree arc with round caps turns on a track; under\nreduced motion it turns slowly (one turn in three seconds).",
           "name": "UndSpinner",
           "cssProperties": [
             {
-              "description": "Diameter (md).",
+              "description": "Outer diameter at md (17px).",
               "name": "--und-spinner-size"
+            },
+            {
+              "description": "Outer diameter at sm (12px).",
+              "name": "--und-spinner-size-sm"
+            },
+            {
+              "description": "Outer diameter at lg (21px).",
+              "name": "--und-spinner-size-lg"
+            },
+            {
+              "description": "Outer diameter at xl (32px).",
+              "name": "--und-spinner-size-xl"
             },
             {
               "description": "Color of the moving arc.",
@@ -41444,11 +43174,23 @@
               "name": "size",
               "privacy": "public",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'sm' | 'md' | 'lg' | 'xl'"
               },
               "description": "Size of the spinner.",
               "attribute": "size",
               "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shade",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'subtle' | 'on-media' | 'inherit'"
+              },
+              "description": "Colour: `default` (accent), `subtle` (secondary text colour), `on-media`\n(white, for dark or photo backgrounds) or `inherit` (the current text\ncolour, such as inside a button).",
+              "attribute": "shade",
+              "default": "'default'",
               "reflects": true
             },
             {
@@ -41479,12 +43221,22 @@
             {
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'sm' | 'md' | 'lg' | 'xl'"
               },
               "description": "Size of the spinner.",
               "fieldName": "size",
               "attribute": "size",
               "default": "'md'"
+            },
+            {
+              "name": "shade",
+              "type": {
+                "text": "'default' | 'subtle' | 'on-media' | 'inherit'"
+              },
+              "description": "Colour: `default` (accent), `subtle` (secondary text colour), `on-media`\n(white, for dark or photo backgrounds) or `inherit` (the current text\ncolour, such as inside a button).",
+              "fieldName": "shade",
+              "attribute": "shade",
+              "default": "'default'"
             },
             {
               "name": "label",
@@ -41533,7 +43285,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Lays children out in one direction with a token-based gap. A column by\ndefault (a vertical stack); `direction=\"row\"` makes a horizontal stack.\nPure layout: it adds no role and no semantics.",
+          "description": "Lays children out in one direction with a token-based gap. A column by\ndefault (a vertical stack); `direction=\"row\"` (or `horizontal`) makes a\nhorizontal stack. Pure layout: it adds no role and no semantics.\n\nThe API follows the Astryx Stack, HStack and VStack: `h-align` and\n`v-align` align on the physical axes whatever the direction, the padding\nattributes take the spacing scale per axis or side, and `scrollable` lets\nit scroll.",
           "name": "UndStack",
           "cssProperties": [
             {
@@ -41562,9 +43314,9 @@
               "name": "direction",
               "privacy": "public",
               "type": {
-                "text": "'column' | 'row'"
+                "text": "'column' | 'row' | 'vertical' | 'horizontal'"
               },
-              "description": "Main axis: `column` (vertical) or `row` (horizontal).",
+              "description": "Main axis: `column` (default) or `vertical`, `row` or `horizontal`.",
               "attribute": "direction",
               "default": "'column'",
               "reflects": true
@@ -41576,7 +43328,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Gap between items, a space token step (`0` to `32`, for example `4`).",
+              "description": "Gap between items, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4`.",
               "attribute": "gap",
               "reflects": true
             },
@@ -41604,12 +43356,34 @@
             },
             {
               "kind": "field",
+              "name": "hAlign",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch' | undefined"
+              },
+              "description": "Horizontal alignment whatever the direction: the main axis of a row\n(`start`, `center`, `end`, `between`, `around`, `evenly`), the cross\naxis of a column (`start`, `center`, `end`, `stretch`). Wins over\n`align-items` and `justify-content`.",
+              "attribute": "h-align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "vAlign",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch' | undefined"
+              },
+              "description": "Vertical alignment whatever the direction: the cross axis of a row\n(`start`, `center`, `end`, `stretch`), the main axis of a column\n(`start`, `center`, `end`, `between`, `around`, `evenly`).",
+              "attribute": "v-align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "wrap",
               "privacy": "public",
               "type": {
-                "text": "boolean"
+                "text": "boolean | 'nowrap' | 'wrap' | 'wrap-reverse'"
               },
-              "description": "Lets items wrap onto further lines.",
+              "description": "Lets items wrap onto further lines. A bare attribute wraps; the values\n`wrap`, `wrap-reverse` and `nowrap` are accepted too.",
               "attribute": "wrap",
               "default": "false",
               "reflects": true
@@ -41625,15 +43399,104 @@
               "attribute": "inline",
               "default": "false",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "scrollable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Scrolls its own overflow (`overflow: auto`). Give it a size, and an\n`aria-label` plus `tabindex=\"0\"` when the content has nothing focusable.",
+              "attribute": "scrollable",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "padding",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`).",
+              "attribute": "padding",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingInline",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline (start and end) padding, a space step. Wins over `padding`.",
+              "attribute": "padding-inline",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingBlock",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block (top and bottom) padding, a space step. Wins over `padding`.",
+              "attribute": "padding-block",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingInlineStart",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline-start padding, a space step. Wins over `padding-inline`.",
+              "attribute": "padding-inline-start",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingInlineEnd",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline-end padding, a space step. Wins over `padding-inline`.",
+              "attribute": "padding-inline-end",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingBlockStart",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block-start padding, a space step. Wins over `padding-block`.",
+              "attribute": "padding-block-start",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "paddingBlockEnd",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block-end padding, a space step. Wins over `padding-block`.",
+              "attribute": "padding-block-end",
+              "reflects": true
             }
           ],
           "attributes": [
             {
               "name": "direction",
               "type": {
-                "text": "'column' | 'row'"
+                "text": "'column' | 'row' | 'vertical' | 'horizontal'"
               },
-              "description": "Main axis: `column` (vertical) or `row` (horizontal).",
+              "description": "Main axis: `column` (default) or `vertical`, `row` or `horizontal`.",
               "fieldName": "direction",
               "attribute": "direction",
               "default": "'column'"
@@ -41643,7 +43506,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Gap between items, a space token step (`0` to `32`, for example `4`).",
+              "description": "Gap between items, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4`.",
               "fieldName": "gap",
               "attribute": "gap"
             },
@@ -41666,11 +43529,29 @@
               "attribute": "justify-content"
             },
             {
+              "name": "h-align",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch' | undefined"
+              },
+              "description": "Horizontal alignment whatever the direction: the main axis of a row\n(`start`, `center`, `end`, `between`, `around`, `evenly`), the cross\naxis of a column (`start`, `center`, `end`, `stretch`). Wins over\n`align-items` and `justify-content`.",
+              "fieldName": "hAlign",
+              "attribute": "h-align"
+            },
+            {
+              "name": "v-align",
+              "type": {
+                "text": "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'stretch' | undefined"
+              },
+              "description": "Vertical alignment whatever the direction: the cross axis of a row\n(`start`, `center`, `end`, `stretch`), the main axis of a column\n(`start`, `center`, `end`, `between`, `around`, `evenly`).",
+              "fieldName": "vAlign",
+              "attribute": "v-align"
+            },
+            {
               "name": "wrap",
               "type": {
-                "text": "boolean"
+                "text": "boolean | 'nowrap' | 'wrap' | 'wrap-reverse'"
               },
-              "description": "Lets items wrap onto further lines.",
+              "description": "Lets items wrap onto further lines. A bare attribute wraps; the values\n`wrap`, `wrap-reverse` and `nowrap` are accepted too.",
               "fieldName": "wrap",
               "attribute": "wrap",
               "default": "false"
@@ -41684,6 +43565,79 @@
               "fieldName": "inline",
               "attribute": "inline",
               "default": "false"
+            },
+            {
+              "name": "scrollable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Scrolls its own overflow (`overflow: auto`). Give it a size, and an\n`aria-label` plus `tabindex=\"0\"` when the content has nothing focusable.",
+              "fieldName": "scrollable",
+              "attribute": "scrollable",
+              "default": "false"
+            },
+            {
+              "name": "padding",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`).",
+              "fieldName": "padding",
+              "attribute": "padding"
+            },
+            {
+              "name": "padding-inline",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline (start and end) padding, a space step. Wins over `padding`.",
+              "fieldName": "paddingInline",
+              "attribute": "padding-inline"
+            },
+            {
+              "name": "padding-block",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block (top and bottom) padding, a space step. Wins over `padding`.",
+              "fieldName": "paddingBlock",
+              "attribute": "padding-block"
+            },
+            {
+              "name": "padding-inline-start",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline-start padding, a space step. Wins over `padding-inline`.",
+              "fieldName": "paddingInlineStart",
+              "attribute": "padding-inline-start"
+            },
+            {
+              "name": "padding-inline-end",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inline-end padding, a space step. Wins over `padding-inline`.",
+              "fieldName": "paddingInlineEnd",
+              "attribute": "padding-inline-end"
+            },
+            {
+              "name": "padding-block-start",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block-start padding, a space step. Wins over `padding-block`.",
+              "fieldName": "paddingBlockStart",
+              "attribute": "padding-block-start"
+            },
+            {
+              "name": "padding-block-end",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Block-end padding, a space step. Wins over `padding-block`.",
+              "fieldName": "paddingBlockEnd",
+              "attribute": "padding-block-end"
             }
           ],
           "superclass": {
@@ -41712,7 +43666,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A small status marker (online, failed, pending). The shape changes with the\ntone, so it is readable without color. Put the status in words: either as\nthe element's text (`<und-status-dot tone=\"success\">Online</und-status-dot>`,\nthe dot is then decorative) or, for a dot on its own, in `label`, which\nbecomes its accessible name.",
+          "description": "A small status marker (online, failed, pending). The shape changes with the\ntone, so it is readable without color. Put the status in words: either as\nthe element's text (`<und-status-dot tone=\"success\">Online</und-status-dot>`,\nthe dot is then decorative) or, for a dot on its own, in `label`, which\nbecomes its accessible name. `shape=\"dot\"` draws a plain round dot for\nevery tone (the compact look); use it only next to visible status text,\nwhere colour is not the only signal. `pulse` makes the dot pulse (it stays\nstill under reduced motion).",
           "name": "UndStatusDot",
           "cssProperties": [
             {
@@ -41722,6 +43676,10 @@
             {
               "description": "Color of the shape.",
               "name": "--und-status-dot-color"
+            },
+            {
+              "description": "Length of one pulse (2s).",
+              "name": "--und-status-dot-pulse-duration"
             }
           ],
           "cssParts": [
@@ -41759,7 +43717,7 @@
               "name": "tone",
               "privacy": "public",
               "type": {
-                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'neutral' | 'accent' | 'info' | 'success' | 'warning' | 'danger'"
               },
               "description": "Color intent and shape.",
               "attribute": "tone",
@@ -41775,6 +43733,30 @@
               },
               "description": "Accessible name of a dot that has no visible text (\"Online\"). Ignored\nwhen the element has text.",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "privacy": "public",
+              "type": {
+                "text": "'auto' | 'dot'"
+              },
+              "description": "`auto` draws a different shape per tone; `dot` a round dot for every tone\n(only next to visible text).",
+              "attribute": "shape",
+              "default": "'auto'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pulse",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Pulses the dot to show ongoing activity (still under reduced motion).",
+              "attribute": "pulse",
+              "default": "false",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -41795,7 +43777,7 @@
             {
               "name": "tone",
               "type": {
-                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'neutral' | 'accent' | 'info' | 'success' | 'warning' | 'danger'"
               },
               "description": "Color intent and shape.",
               "fieldName": "tone",
@@ -41810,6 +43792,26 @@
               "description": "Accessible name of a dot that has no visible text (\"Online\"). Ignored\nwhen the element has text.",
               "fieldName": "label",
               "attribute": "label"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'auto' | 'dot'"
+              },
+              "description": "`auto` draws a different shape per tone; `dot` a round dot for every tone\n(only next to visible text).",
+              "fieldName": "shape",
+              "attribute": "shape",
+              "default": "'auto'"
+            },
+            {
+              "name": "pulse",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Pulses the dot to show ongoing activity (still under reduced motion).",
+              "fieldName": "pulse",
+              "attribute": "pulse",
+              "default": "false"
             }
           ],
           "superclass": {
@@ -45670,7 +47672,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Body text with a size, weight and tone from the type scale, and optional\nline clamping (`lines`). Truncation is visual only: the whole text stays in\nthe DOM and in the accessibility tree, and there is no `title` tooltip\n(tooltips do not work on touch or for keyboard users; show the full text\nsomewhere reachable instead). Line height grows for Indic scripts so vowel\nsigns are never clipped, also when clamped.",
+          "description": "Body text with a size (or a `type` role: body, large, label, supporting,\ncode, display), weight and tone from the type scale, and optional\nline clamping (`lines`). Truncation is visual only: the whole text stays in\nthe DOM and in the accessibility tree, and there is no `title` tooltip\n(tooltips do not work on touch or for keyboard users; show the full text\nsomewhere reachable instead). Line height grows for Indic scripts so vowel\nsigns are never clipped, also when clamped.",
           "name": "UndText",
           "cssParts": [
             {
@@ -45708,6 +47710,17 @@
             },
             {
               "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'body' | 'large' | 'label' | 'supporting' | 'code' | 'display-1' | 'display-2' | 'display-3' | undefined"
+              },
+              "description": "Type role from the Astryx scale; wins over `size`. `body` 14/20,\n`large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code`\n14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular.",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "weight",
               "privacy": "public",
               "type": {
@@ -45722,11 +47735,57 @@
               "name": "tone",
               "privacy": "public",
               "type": {
-                "text": "'default' | 'muted' | 'subtle' | 'accent' | 'success' | 'warning' | 'danger'"
+                "text": "'default' | 'muted' | 'subtle' | 'accent' | 'success' | 'warning' | 'danger' | 'disabled' | 'inherit'"
               },
               "description": "Color intent.",
               "attribute": "tone",
               "default": "'default'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center' | 'end' | undefined"
+              },
+              "description": "Text alignment (logical: `start`, `center`, `end`).",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "textWrap",
+              "privacy": "public",
+              "type": {
+                "text": "'wrap' | 'nowrap' | 'balance' | 'pretty' | undefined"
+              },
+              "description": "Line wrapping.",
+              "attribute": "text-wrap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "strikethrough",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a line through the text.",
+              "attribute": "strikethrough",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tabular",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses tabular (equal width) numbers, for figures that line up.",
+              "attribute": "tabular",
+              "default": "false",
               "reflects": true
             },
             {
@@ -45776,6 +47835,15 @@
               "default": "'md'"
             },
             {
+              "name": "type",
+              "type": {
+                "text": "'body' | 'large' | 'label' | 'supporting' | 'code' | 'display-1' | 'display-2' | 'display-3' | undefined"
+              },
+              "description": "Type role from the Astryx scale; wins over `size`. `body` 14/20,\n`large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code`\n14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular.",
+              "fieldName": "type",
+              "attribute": "type"
+            },
+            {
               "name": "weight",
               "type": {
                 "text": "'regular' | 'medium' | 'semibold' | 'bold' | undefined"
@@ -45787,12 +47855,50 @@
             {
               "name": "tone",
               "type": {
-                "text": "'default' | 'muted' | 'subtle' | 'accent' | 'success' | 'warning' | 'danger'"
+                "text": "'default' | 'muted' | 'subtle' | 'accent' | 'success' | 'warning' | 'danger' | 'disabled' | 'inherit'"
               },
               "description": "Color intent.",
               "fieldName": "tone",
               "attribute": "tone",
               "default": "'default'"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center' | 'end' | undefined"
+              },
+              "description": "Text alignment (logical: `start`, `center`, `end`).",
+              "fieldName": "align",
+              "attribute": "align"
+            },
+            {
+              "name": "text-wrap",
+              "type": {
+                "text": "'wrap' | 'nowrap' | 'balance' | 'pretty' | undefined"
+              },
+              "description": "Line wrapping.",
+              "fieldName": "textWrap",
+              "attribute": "text-wrap"
+            },
+            {
+              "name": "strikethrough",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a line through the text.",
+              "fieldName": "strikethrough",
+              "attribute": "strikethrough",
+              "default": "false"
+            },
+            {
+              "name": "tabular",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Uses tabular (equal width) numbers, for figures that line up.",
+              "fieldName": "tabular",
+              "attribute": "tabular",
+              "default": "false"
             },
             {
               "name": "lines",
@@ -46781,7 +48887,7 @@
         },
         {
           "kind": "class",
-          "description": "An image in a box with a fixed aspect ratio (so the page does not jump\nwhile it loads) and a fallback when there is no `src` or it fails. The\nsource goes through the URL allowlist (`http(s)`, `blob:`, `data:image/`\nand relative URLs). `alt` is required: use `alt=\"\"` only when a caption\nnext to the image already says what it shows. The fallback slot (or a\ndefault picture icon) takes the image's place and keeps its name.",
+          "description": "An image in a box with a fixed aspect ratio (so the page does not jump\nwhile it loads) and a fallback when there is no `src` or it fails. The\nsource goes through the URL allowlist (`http(s)`, `blob:`, `data:image/`\nand relative URLs). `alt` is required: use `alt=\"\"` only when a caption\nnext to the image already says what it shows. The fallback slot (or a\ndefault picture icon) takes the image's place and keeps its name.\n\nFor attachments, `removable` adds an overlaid remove button (shown on hover\nand keyboard focus, or always with `show-remove-on=\"always\"`; always shown\non touch screens) that fires `und-remove`, and `busy` shows an upload\nspinner over the image (or a shimmer while there is no image yet).",
           "name": "UndThumbnail",
           "cssProperties": [
             {
@@ -46795,6 +48901,14 @@
             {
               "description": "Background behind the image and the fallback.",
               "name": "--und-thumbnail-bg"
+            },
+            {
+              "description": "Scrim behind the remove button and the upload spinner.",
+              "name": "--und-thumbnail-scrim"
+            },
+            {
+              "description": "Icon colour on the scrim.",
+              "name": "--und-thumbnail-on-scrim"
             }
           ],
           "cssParts": [
@@ -46809,6 +48923,14 @@
             {
               "description": "Wrapper of the fallback.",
               "name": "fallback"
+            },
+            {
+              "description": "The remove button (with `removable`).",
+              "name": "remove"
+            },
+            {
+              "description": "The upload scrim and spinner (with `busy` and an image).",
+              "name": "busy"
             }
           ],
           "slots": [
@@ -46882,6 +49004,65 @@
             },
             {
               "kind": "field",
+              "name": "busy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows that the image is uploading or loading: a spinner over the image,\nor a shimmer while there is no image. Sets `aria-busy` on the host.",
+              "attribute": "busy",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dims the thumbnail and makes the remove button inert.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "removable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds an overlaid remove button that fires `und-remove`.",
+              "attribute": "removable",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showRemoveOn",
+              "privacy": "public",
+              "type": {
+                "text": "'hover' | 'always'"
+              },
+              "description": "When the remove button shows: `hover` (on hover and keyboard focus, and\nalways on touch screens) or `always`.",
+              "attribute": "show-remove-on",
+              "default": "'hover'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "removeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the remove button (localise it, and name the file,\nfor example \"Remove beach.jpg\").",
+              "attribute": "remove-label",
+              "default": "'Remove'"
+            },
+            {
+              "kind": "field",
               "name": "#failed",
               "privacy": "private",
               "type": {
@@ -46898,6 +49079,26 @@
               "kind": "field",
               "name": "#onError",
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onRemove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onRemoveKey",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderRemove",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              }
             }
           ],
           "events": [
@@ -46914,6 +49115,13 @@
               },
               "description": "The image failed; the fallback is shown.",
               "name": "und-error"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<undefined>"
+              },
+              "description": "The remove button was pressed (remove the thumbnail yourself).",
+              "name": "und-remove"
             }
           ],
           "attributes": [
@@ -46963,6 +49171,56 @@
               "fieldName": "loading",
               "attribute": "loading",
               "default": "'lazy'"
+            },
+            {
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows that the image is uploading or loading: a spinner over the image,\nor a shimmer while there is no image. Sets `aria-busy` on the host.",
+              "fieldName": "busy",
+              "attribute": "busy",
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dims the thumbnail and makes the remove button inert.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "removable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds an overlaid remove button that fires `und-remove`.",
+              "fieldName": "removable",
+              "attribute": "removable",
+              "default": "false"
+            },
+            {
+              "name": "show-remove-on",
+              "type": {
+                "text": "'hover' | 'always'"
+              },
+              "description": "When the remove button shows: `hover` (on hover and keyboard focus, and\nalways on touch screens) or `always`.",
+              "fieldName": "showRemoveOn",
+              "attribute": "show-remove-on",
+              "default": "'hover'"
+            },
+            {
+              "name": "remove-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the remove button (localise it, and name the file,\nfor example \"Remove beach.jpg\").",
+              "fieldName": "removeLabel",
+              "attribute": "remove-label",
+              "default": "'Remove'"
             }
           ],
           "superclass": {
@@ -48459,11 +50717,11 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A date and time in a real `time` element, formatted for the reader's\nlanguage with `Intl.DateTimeFormat` (absolute) or `Intl.RelativeTimeFormat`\n(\"3 hours ago\", relative). The language is the `lang` of the page or of an\nancestor, or the `locale` attribute. In relative mode the text refreshes on\na timer that only runs while the element is connected, the tab is visible\nand the element is in the viewport; the change is not announced.\n\nGive `datetime` an ISO 8601 string (with an offset, such as\n`2026-12-02T09:30:00+05:30`), a `Date` or epoch milliseconds. The element's\nown text is shown when `datetime` is missing or invalid.",
+          "description": "A date and time in a real `time` element, formatted for the reader's\nlanguage with `Intl.DateTimeFormat` (absolute) or `Intl.RelativeTimeFormat`\n(\"3 hours ago\", relative). The language is the `lang` of the page or of an\nancestor, or the `locale` attribute. In relative mode the text refreshes on\na timer that only runs while the element is connected, the tab is visible\nand the element is in the viewport; the change is not announced.\n\nGive `datetime` an ISO 8601 string (with an offset, such as\n`2026-12-02T09:30:00+05:30`), a `Date` or epoch milliseconds. The element's\nown text is shown when `datetime` is missing or invalid.\n\nIt reads as supporting text by default (12px, secondary colour); inside a\nsentence set `type=\"inherit\"` and `color=\"inherit\"`. A relative timestamp\ncarries the full date and time as its `title`.",
           "name": "UndTimestamp",
           "cssProperties": [
             {
-              "description": "Text color.",
+              "description": "Text color (overrides `color`).",
               "name": "--und-timestamp-color"
             }
           ],
@@ -48586,6 +50844,30 @@
             },
             {
               "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'supporting' | 'body' | 'inherit'"
+              },
+              "description": "Text style: `supporting` (12px), `body` (14px) or `inherit` (the\nsurrounding text).",
+              "attribute": "type",
+              "default": "'supporting'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "'secondary' | 'primary' | 'inherit'"
+              },
+              "description": "Text colour: `secondary`, `primary` or `inherit`.",
+              "attribute": "color",
+              "default": "'secondary'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#locale",
               "privacy": "private",
               "default": "new LocaleDirController(this)"
@@ -48686,6 +50968,25 @@
                 }
               ],
               "description": "The text for the current moment."
+            },
+            {
+              "kind": "method",
+              "name": "#fullText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "date",
+                  "type": {
+                    "text": "Date"
+                  }
+                }
+              ],
+              "description": "The full absolute date and time, for the title of a relative timestamp."
             }
           ],
           "attributes": [
@@ -48773,6 +51074,26 @@
               "description": "BCP 47 language tag. Default: the `lang` of the page or an ancestor.",
               "fieldName": "locale",
               "attribute": "locale"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "'supporting' | 'body' | 'inherit'"
+              },
+              "description": "Text style: `supporting` (12px), `body` (14px) or `inherit` (the\nsurrounding text).",
+              "fieldName": "type",
+              "attribute": "type",
+              "default": "'supporting'"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "'secondary' | 'primary' | 'inherit'"
+              },
+              "description": "Text colour: `secondary`, `primary` or `inherit`.",
+              "fieldName": "color",
+              "attribute": "color",
+              "default": "'secondary'"
             }
           ],
           "superclass": {
@@ -50012,8 +52333,20 @@
               "name": "--und-token-border"
             },
             {
-              "description": "Corner radius.",
+              "description": "Corner radius (4px).",
               "name": "--und-token-radius"
+            },
+            {
+              "description": "Minimum height (20px sm, 24px md, 28px lg).",
+              "name": "--und-token-height"
+            },
+            {
+              "description": "Remove button fill on hover (5% of the text color).",
+              "name": "--und-token-remove-hover"
+            },
+            {
+              "description": "Remove button fill while pressed (10% of the text color).",
+              "name": "--und-token-remove-pressed"
             }
           ],
           "cssParts": [
@@ -50034,6 +52367,10 @@
             {
               "description": "The token text.",
               "name": ""
+            },
+            {
+              "description": "Optional decorative icon before the text.",
+              "name": "icon"
             }
           ],
           "members": [
@@ -50091,6 +52428,30 @@
               "description": "Accessible name of the remove button; `{label}` is replaced by the token text.",
               "attribute": "remove-label",
               "default": "'Remove {label}'"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Height: `sm` 20px, `md` 24px, `lg` 28px.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'blue' | 'cyan' | 'gray' | 'green' | 'orange' | 'pink' | 'purple' | 'red' | 'teal' | 'yellow'"
+              },
+              "description": "Colour: `default` (a neutral tint) or a categorical colour (a tinted fill\nwith dark text).",
+              "attribute": "color",
+              "default": "'default'",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -50177,6 +52538,26 @@
               "fieldName": "removeLabel",
               "attribute": "remove-label",
               "default": "'Remove {label}'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Height: `sm` 20px, `md` 24px, `lg` 28px.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "'default' | 'blue' | 'cyan' | 'gray' | 'green' | 'orange' | 'pink' | 'purple' | 'red' | 'teal' | 'yellow'"
+              },
+              "description": "Colour: `default` (a neutral tint) or a categorical colour (a tinted fill\nwith dark text).",
+              "fieldName": "color",
+              "attribute": "color",
+              "default": "'default'"
             }
           ],
           "superclass": {

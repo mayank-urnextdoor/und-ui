@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-status-dot: the CSS-only twin of <und-status-dot>.
  *
@@ -6,43 +8,65 @@
  *     Online
  *   </span>
  *
- * Tones: neutral (default), --info, --success, --warning, --danger. Give the
- * status in words (the text, or role="img" and aria-label on a lone dot); use
- * a different svg shape per tone as the element does (ring, dot, dot with a
- * check, triangle, diamond) so color is never the only signal.
+ * Tones: neutral (default), --accent, --info, --success, --warning, --danger.
+ * --pulse pulses the dot (still under reduced motion). Give the status in
+ * words (the text, or role="img" and aria-label on a lone dot); use a
+ * different svg shape per tone as the element does (ring, dot with a hole,
+ * dot, dot with a check, triangle, diamond) so color is never the only
+ * signal; a plain round dot is fine next to visible text.
  */
 @layer und.components {
   .und-status-dot {
-    --_color: var(--und-fg-muted, #62646e);
+    --_color: var(--und-fg-subtle, #4e606f);
 
     display: inline-flex;
     gap: var(--und-space-2, 0.5rem);
     align-items: center;
     vertical-align: middle;
-    color: var(--und-fg-default, #23252c);
+    color: var(--und-fg-default, #0a1317);
+  }
+
+  .und-status-dot--accent {
+    --_color: var(--und-accent-solid, #0064e0);
   }
 
   .und-status-dot--info {
-    --_color: var(--und-status-info-fg, #0065b7);
+    --_color: var(--und-status-info-fg, #042f97);
   }
 
   .und-status-dot--success {
-    --_color: var(--und-status-success-fg, #03793c);
+    --_color: var(--und-status-success-fg, #09441f);
   }
 
   .und-status-dot--warning {
-    --_color: var(--und-status-warning-fg, #835d02);
+    --_color: var(--und-status-warning-fg, #753f07);
   }
 
   .und-status-dot--danger {
-    --_color: var(--und-status-danger-fg, #b81e27);
+    --_color: var(--und-status-danger-fg, #7b0210);
   }
 
   .und-status-dot__dot {
     flex: none;
-    inline-size: var(--und-status-dot-size, 0.75em);
-    block-size: var(--und-status-dot-size, 0.75em);
+    inline-size: var(--und-status-dot-size, 8px);
+    block-size: var(--und-status-dot-size, 8px);
     color: var(--und-status-dot-color, var(--_color));
+  }
+
+  .und-status-dot--pulse .und-status-dot__dot {
+    animation: und-status-dot-pulse var(--und-status-dot-pulse-duration, 2s) ease-in-out infinite;
+  }
+
+  @keyframes und-status-dot-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .und-status-dot--pulse .und-status-dot__dot {
+      animation: none;
+    }
   }
 
   @media (forced-colors: active) {

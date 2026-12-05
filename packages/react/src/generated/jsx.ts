@@ -422,11 +422,13 @@ export interface UndIntrinsicElements {
     Pick<HTMLAttributes<UndTextFieldElement>, 'onInput' | 'onChange'>;
   'und-textarea': Omit<UndTextareaProps, 'onInput' | 'onChange'> &
     Pick<HTMLAttributes<UndTextareaElement>, 'onInput' | 'onChange'>;
-  'und-thumbnail': Omit<UndThumbnailProps, 'onUndLoad' | 'onUndError'> & {
+  'und-thumbnail': Omit<UndThumbnailProps, 'onUndLoad' | 'onUndError' | 'onUndRemove'> & {
     /** The image loaded. */
     'onund-load'?: (event: UndEvent<CustomEvent<undefined>, UndThumbnailElement>) => void;
     /** The image failed; the fallback is shown. */
     'onund-error'?: (event: UndEvent<CustomEvent<undefined>, UndThumbnailElement>) => void;
+    /** The remove button was pressed (remove the thumbnail yourself). */
+    'onund-remove'?: (event: UndEvent<CustomEvent<undefined>, UndThumbnailElement>) => void;
   };
   'und-time-input': Omit<UndTimeInputProps, 'onUndChange' | 'onInput' | 'onChange'> &
     Pick<HTMLAttributes<UndTimeInputElement>, 'onInput' | 'onChange'> & {

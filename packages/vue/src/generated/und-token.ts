@@ -19,6 +19,10 @@ export const UndToken = defineComponent({
     disabled: { type: Boolean as PropType<UndTokenElement['disabled']>, default: undefined },
     /** Accessible name of the remove button; `{label}` is replaced by the token text. */
     removeLabel: { type: String as PropType<UndTokenElement['removeLabel']>, default: undefined },
+    /** Height: `sm` 20px, `md` 24px, `lg` 28px. */
+    size: { type: String as PropType<UndTokenElement['size']>, default: undefined },
+    /** Colour: `default` (a neutral tint) or a categorical colour (a tinted fill with dark text). */
+    color: { type: String as PropType<UndTokenElement['color']>, default: undefined },
   },
   emits: {
     'und-remove': (_event: CustomEvent<unknown>) => true,

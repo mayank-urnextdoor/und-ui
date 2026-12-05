@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { countRules } from '../shared/layout.js';
@@ -21,8 +22,10 @@ export class UndGridItem extends UndElement {
 
   static override styles = css`
     @layer und.components {
+      /* Astryx GridSpan: the cell fills its track and stretches its content. */
       :host {
-        display: block;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
         min-inline-size: 0;
       }
 

@@ -41,6 +41,36 @@ describe('und-center', () => {
     expect(getComputedStyle(el).textAlign).toBe('center');
   });
 
+  it('centers on both axes with axis (Astryx Center)', async () => {
+    const wrapper = await mount(
+      html`<und-center axis="both" style="block-size:200px"
+        ><span style="display:block;inline-size:100px;block-size:40px">x</span></und-center
+      >`,
+    );
+    const el = wrapper.querySelector('und-center')!;
+    expect(getComputedStyle(el).maxWidth).toBe('none');
+    expect(getComputedStyle(el).paddingLeft).toBe('0px');
+    const box = el.getBoundingClientRect();
+    const child = el.querySelector('span')!.getBoundingClientRect();
+    expect(Math.round(child.left - box.left)).toBe(Math.round(box.right - child.right));
+    expect(Math.round(child.top - box.top)).toBe(Math.round(box.bottom - child.bottom));
+    el.setAttribute('axis', 'horizontal');
+    expect(getComputedStyle(el).justifyContent).toBe('center');
+    expect(getComputedStyle(el).alignItems).toBe('normal');
+  });
+
+  it('is an inline flex box with inline, and takes padding steps', async () => {
+    const wrapper = await mount(
+      html`<und-center inline padding="2" padding-inline-start="0.5">x</und-center>`,
+    );
+    const style = getComputedStyle(wrapper.querySelector('und-center')!);
+    expect(style.display).toBe('inline-flex');
+    expect(style.alignItems).toBe('center');
+    expect(style.paddingTop).toBe('8px');
+    expect(style.paddingLeft).toBe('2px');
+    expect(style.paddingRight).toBe('8px');
+  });
+
   it('keeps gutters at 320 px and passes axe', async () => {
     const wrapper = await fixture<HTMLElement>(
       html`<div style="inline-size:320px"><und-center>Text</und-center></div>`,

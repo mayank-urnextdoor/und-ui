@@ -1,4 +1,5 @@
-import { css, html, type PropertyValues, type TemplateResult } from 'lit';
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+import { css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
 import { isServer } from '../../utils/ssr-safe.js';
@@ -7,6 +8,8 @@ export type TimestampMode = 'absolute' | 'relative';
 export type TimestampFormat = 'datetime' | 'date' | 'time';
 export type TimestampStyle = 'full' | 'long' | 'medium' | 'short';
 export type TimestampRelativeStyle = 'long' | 'short' | 'narrow';
+export type TimestampType = 'supporting' | 'body' | 'inherit';
+export type TimestampColor = 'secondary' | 'primary' | 'inherit';
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -45,6 +48,10 @@ function nextTickDelay(ageMs: number): number {
  * `2026-12-02T09:30:00+05:30`), a `Date` or epoch milliseconds. The element's
  * own text is shown when `datetime` is missing or invalid.
  *
+ * It reads as supporting text by default (12px, secondary colour); inside a
+ * sentence set `type="inherit"` and `color="inherit"`. A relative timestamp
+ * carries the full date and time as its `title`.
+ *
  * @summary A formatted date and time in a time element.
  * @tag und-timestamp
  *
@@ -52,7 +59,7 @@ function nextTickDelay(ageMs: number): number {
  *
  * @csspart time - The `time` element.
  *
- * @cssprop [--und-timestamp-color] - Text color.
+ * @cssprop [--und-timestamp-color] - Text color (overrides `color`).
  */
 export class UndTimestamp extends UndElement {
   static override tagName = 'und-timestamp';
@@ -67,6 +74,8 @@ export class UndTimestamp extends UndElement {
     numeric: {},
     timeZone: { attribute: 'time-zone' },
     locale: {},
+    type: { reflect: true },
+    color: { reflect: true },
   };
 
   static override styles = css`
@@ -80,8 +89,30 @@ export class UndTimestamp extends UndElement {
       }
 
       time {
-        color: var(--und-timestamp-color, inherit);
+        color: var(--und-timestamp-color, var(--und-fg-muted, #445564));
+        font-size: var(--und-text-caption-size, 0.75rem);
+        font-style: normal;
+        font-weight: inherit;
+        line-height: 1.6667;
         font-variant-numeric: tabular-nums;
+      }
+
+      :host([type='body']) time {
+        font-size: var(--und-text-body-sm-size, 0.875rem);
+        line-height: 1.4286;
+      }
+
+      :host([type='inherit']) time {
+        font-size: inherit;
+        line-height: inherit;
+      }
+
+      :host([color='primary']) time {
+        color: var(--und-timestamp-color, var(--und-fg-default, #0a1317));
+      }
+
+      :host([color='inherit']) time {
+        color: var(--und-timestamp-color, inherit);
       }
     }
   `;
@@ -141,6 +172,19 @@ export class UndTimestamp extends UndElement {
    */
   declare locale: string | undefined;
 
+  /**
+   * Text style: `supporting` (12px), `body` (14px) or `inherit` (the
+   * surrounding text).
+   * @attr type
+   */
+  declare type: TimestampType;
+
+  /**
+   * Text colour: `secondary`, `primary` or `inherit`.
+   * @attr color
+   */
+  declare color: TimestampColor;
+
   #locale = new LocaleDirController(this);
   #timer: ReturnType<typeof setTimeout> | undefined;
   #inView = true;
@@ -152,6 +196,8 @@ export class UndTimestamp extends UndElement {
     this.format = 'datetime';
     this.relativeStyle = 'long';
     this.numeric = 'auto';
+    this.type = 'supporting';
+    this.color = 'secondary';
   }
 
   /** The moment as a Date, or `undefined` when it is missing or invalid. */
@@ -248,10 +294,26 @@ export class UndTimestamp extends UndElement {
     }
   }
 
+  /** The full absolute date and time, for the title of a relative timestamp. */
+  #fullText(date: Date): string {
+    try {
+      return new Intl.DateTimeFormat(this.locale || this.#locale.lang || undefined, {
+        dateStyle: 'full',
+        timeStyle: 'short',
+        timeZone: this.timeZone,
+      }).format(date);
+    } catch {
+      return date.toISOString();
+    }
+  }
+
   protected override render(): TemplateResult {
     const date = this.date;
     if (!date) return html`<slot></slot>`;
-    return html`<time part="time" datetime=${date.toISOString()}>${this.#text(date)}</time>`;
+    const title = this.mode === 'relative' ? this.#fullText(date) : undefined;
+    return html`<time part="time" datetime=${date.toISOString()} title=${title ?? nothing}
+      >${this.#text(date)}</time
+    >`;
   }
 }
 

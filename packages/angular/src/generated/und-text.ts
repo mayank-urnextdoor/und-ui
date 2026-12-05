@@ -23,6 +23,15 @@ export class UndText {
     return this.#el.size;
   }
 
+  /** Type role from the Astryx scale; wins over `size`. `body` 14/20, `large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code` 14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular. */
+  @Input()
+  set type(value: UndTextElement['type']) {
+    this.#el.type = value;
+  }
+  get type(): UndTextElement['type'] {
+    return this.#el.type;
+  }
+
   /** Font weight. Unset keeps the weight of the size. */
   @Input()
   set weight(value: UndTextElement['weight']) {
@@ -39,6 +48,42 @@ export class UndText {
   }
   get tone(): UndTextElement['tone'] {
     return this.#el.tone;
+  }
+
+  /** Text alignment (logical: `start`, `center`, `end`). */
+  @Input()
+  set align(value: UndTextElement['align']) {
+    this.#el.align = value;
+  }
+  get align(): UndTextElement['align'] {
+    return this.#el.align;
+  }
+
+  /** Line wrapping. */
+  @Input()
+  set textWrap(value: UndTextElement['textWrap']) {
+    this.#el.textWrap = value;
+  }
+  get textWrap(): UndTextElement['textWrap'] {
+    return this.#el.textWrap;
+  }
+
+  /** Draws a line through the text. */
+  @Input({ transform: booleanAttribute })
+  set strikethrough(value: boolean) {
+    this.#el.strikethrough = value;
+  }
+  get strikethrough(): UndTextElement['strikethrough'] {
+    return this.#el.strikethrough;
+  }
+
+  /** Uses tabular (equal width) numbers, for figures that line up. */
+  @Input({ transform: booleanAttribute })
+  set tabular(value: boolean) {
+    this.#el.tabular = value;
+  }
+  get tabular(): UndTextElement['tabular'] {
+    return this.#el.tabular;
   }
 
   /** Clamps the text to this many lines and ends it with an ellipsis (visual only; the full text stays available to assistive technology). Unset or 0 shows all of it. A clamped text is block level. */

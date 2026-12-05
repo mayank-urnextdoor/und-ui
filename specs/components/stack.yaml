@@ -17,14 +17,14 @@ anatomy: [container]
 props:
   direction:
     type: enum
-    values: [column, row]
+    values: [column, row, vertical, horizontal]
     default: column
     attribute: direction
-    description: 'Main axis. column is a vertical stack, row a horizontal stack (there are no separate hstack and vstack elements).'
+    description: 'Main axis. column (or vertical) is a vertical stack, row (or horizontal) a horizontal stack: the Astryx VStack and HStack (there are no separate hstack and vstack elements).'
   gap:
     type: string
     attribute: gap
-    description: 'Gap, a space token step (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 or 32). Default 4.'
+    description: 'Gap, a space step (0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 or 32). Default 4.'
   alignItems:
     type: enum
     values: [start, center, end, stretch, baseline]
@@ -39,12 +39,55 @@ props:
     type: boolean
     default: false
     attribute: wrap
-    description: Lets items wrap onto further lines.
+    description: 'Lets items wrap onto further lines. A bare attribute wraps; the values wrap, wrap-reverse and nowrap are accepted too.'
   inline:
     type: boolean
     default: false
     attribute: inline
     description: Shrinks to its content instead of filling the line.
+  hAlign:
+    type: enum
+    values: [start, center, end, between, around, evenly, stretch]
+    attribute: h-align
+    description: 'Horizontal alignment whatever the direction (Astryx hAlign): main axis of a row, cross axis of a column. Wins over align-items and justify-content.'
+  vAlign:
+    type: enum
+    values: [start, center, end, between, around, evenly, stretch]
+    attribute: v-align
+    description: 'Vertical alignment whatever the direction (Astryx vAlign): cross axis of a row, main axis of a column.'
+  scrollable:
+    type: boolean
+    default: false
+    attribute: scrollable
+    description: Scrolls its own overflow (overflow auto).
+  padding:
+    type: string
+    attribute: padding
+    description: 'Padding on every side, a space step (0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 or 32).'
+  paddingInline:
+    type: string
+    attribute: padding-inline
+    description: Inline (start and end) padding, a space step. Wins over padding.
+  paddingBlock:
+    type: string
+    attribute: padding-block
+    description: Block (top and bottom) padding, a space step. Wins over padding.
+  paddingInlineStart:
+    type: string
+    attribute: padding-inline-start
+    description: Inline-start padding, a space step. Wins over padding-inline.
+  paddingInlineEnd:
+    type: string
+    attribute: padding-inline-end
+    description: Inline-end padding, a space step. Wins over padding-inline.
+  paddingBlockStart:
+    type: string
+    attribute: padding-block-start
+    description: Block-start padding, a space step. Wins over padding-block.
+  paddingBlockEnd:
+    type: string
+    attribute: padding-block-end
+    description: Block-end padding, a space step. Wins over padding-block.
 
 slots:
   default: The items to stack.

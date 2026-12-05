@@ -153,9 +153,33 @@ describe('und-outline', () => {
     expect(text).not.toMatch(/margin-left|padding-left|border-left/);
     const { el } = await mount('', 'rtl');
     await nextFrame();
-    const nested = el.shadowRoot!.querySelector('.list .list')!;
-    expect(getComputedStyle(nested).paddingRight).not.toBe('0px');
-    expect(getComputedStyle(nested).paddingLeft).toBe('0px');
+    // Astryx indents inside the row, so the hover fill and the track line up.
+    const [top, nested] = links(el);
+    expect(getComputedStyle(top!).paddingRight).toBe('12px');
+    expect(getComputedStyle(nested!).paddingRight).toBe('28px');
+    expect(getComputedStyle(nested!).paddingLeft).toBe('8px');
+    const track = el.shadowRoot!.querySelector('nav > .list')!;
+    expect(getComputedStyle(track).borderRightWidth).toBe('2px');
+    expect(getComputedStyle(track).borderLeftWidth).toBe('0px');
+  });
+
+  it('marks the current entry with a bar on the track and takes compact density', async () => {
+    const { el } = await mount();
+    el.current = 'intro';
+    await el.updateComplete;
+    const [first, second] = links(el);
+    const bar = getComputedStyle(first!, '::before');
+    expect(bar.content).toBe('""');
+    expect(bar.width).toBe('2px');
+    expect(getComputedStyle(first!).fontWeight).toBe('600');
+    expect(getComputedStyle(second!, '::before').content).toBe('none');
+    const barLeft = first!.getBoundingClientRect().left - 4;
+    const track = el.shadowRoot!.querySelector('nav > .list')!.getBoundingClientRect();
+    expect(Math.round(barLeft)).toBe(Math.round(track.left));
+    expect(getComputedStyle(first!).paddingTop).toBe('8px');
+    el.density = 'compact';
+    await el.updateComplete;
+    expect(getComputedStyle(first!).paddingTop).toBe('4px');
   });
 
   it('reflows at 320 px without horizontal overflow', async () => {

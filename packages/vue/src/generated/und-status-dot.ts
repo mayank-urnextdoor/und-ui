@@ -15,6 +15,10 @@ export const UndStatusDot = defineComponent({
     tone: { type: String as PropType<UndStatusDotElement['tone']>, default: undefined },
     /** Accessible name of a dot that has no visible text ("Online"). Ignored when the element has text. */
     label: { type: String as PropType<UndStatusDotElement['label']>, default: undefined },
+    /** `auto` draws a different shape per tone; `dot` a round dot for every tone (only next to visible text). */
+    shape: { type: String as PropType<UndStatusDotElement['shape']>, default: undefined },
+    /** Pulses the dot to show ongoing activity (still under reduced motion). */
+    pulse: { type: Boolean as PropType<UndStatusDotElement['pulse']>, default: undefined },
   },
   emits: {
   },

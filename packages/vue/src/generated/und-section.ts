@@ -13,10 +13,26 @@ export const UndSection = defineComponent({
     ...nativeListenerProps,
     /** Accessible name of the region. Takes precedence over the heading text. */
     label: { type: String as PropType<UndSectionElement['label']>, default: undefined },
-    /** Inner padding, a space token step (`0` to `32`). */
+    /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px). */
     padding: { type: String as PropType<UndSectionElement['padding']>, default: undefined },
-    /** Background: `default` (none) or `subtle`. */
+    /** Inline (start and end) padding, a space step. Wins over `padding`. */
+    paddingInline: { type: String as PropType<UndSectionElement['paddingInline']>, default: undefined },
+    /** Block (top and bottom) padding, a space step. Wins over `padding`. */
+    paddingBlock: { type: String as PropType<UndSectionElement['paddingBlock']>, default: undefined },
+    /** Inline-start padding, a space step. Wins over `padding-inline`. */
+    paddingInlineStart: { type: String as PropType<UndSectionElement['paddingInlineStart']>, default: undefined },
+    /** Inline-end padding, a space step. Wins over `padding-inline`. */
+    paddingInlineEnd: { type: String as PropType<UndSectionElement['paddingInlineEnd']>, default: undefined },
+    /** Block-start padding, a space step. Wins over `padding-block`. */
+    paddingBlockStart: { type: String as PropType<UndSectionElement['paddingBlockStart']>, default: undefined },
+    /** Block-end padding, a space step. Wins over `padding-block`. */
+    paddingBlockEnd: { type: String as PropType<UndSectionElement['paddingBlockEnd']>, default: undefined },
+    /** Background: `section` (default, the surface colour), `transparent` or `muted`. */
+    variant: { type: String as PropType<UndSectionElement['variant']>, default: undefined },
+    /** Legacy background, wins over `variant`: `default` (none) or `subtle`. */
     tone: { type: String as PropType<UndSectionElement['tone']>, default: undefined },
+    /** Sides with a divider border, space separated: `top`, `bottom`, `start`, `end`. */
+    dividers: { type: String as PropType<UndSectionElement['dividers']>, default: undefined },
   },
   emits: {
   },

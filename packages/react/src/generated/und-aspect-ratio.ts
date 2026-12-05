@@ -7,11 +7,13 @@ import '@und-ui/core/aspect-ratio.js';
 import type { UndAspectRatio as UndAspectRatioElement } from '@und-ui/core';
 
 export interface UndAspectRatioProps
-  extends Omit<HTMLAttributes<UndAspectRatioElement>, 'ratio' | 'fit'> {
+  extends Omit<HTMLAttributes<UndAspectRatioElement>, 'ratio' | 'fit' | 'shape'> {
   /** Width over height: `16/9`, `4:3` or a number such as `1.5`. */
   ratio?: UndAspectRatioElement['ratio'];
-  /** How an image or video fills the box: `cover` (default), `contain`, `fill`. */
+  /** How the child fills the box: `cover` (default), `contain`, `fill`, or `center` (natural size, centered). */
   fit?: UndAspectRatioElement['fit'];
+  /** Shape of the box: `rectangle` (default) or `ellipse` (a circle at `1/1`). */
+  shape?: UndAspectRatioElement['shape'];
   ref?: Ref<UndAspectRatioElement>;
 }
 

@@ -1,8 +1,13 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
  * Shadow styles for `und-alert`. `@und-ui/css` (`.und-alert`) reads the same
  * custom properties; a parity test keeps the two lists in sync.
+ *
+ * Astryx has no Alert: this is its Banner in the `card` container (a rounded,
+ * borderless status surface in the muted status colour, text in the matching
+ * dark status colour, a 20px icon, a 28px ghost dismiss button).
  */
 export const alertStyles = css`
   @layer und.components {
@@ -15,80 +20,91 @@ export const alertStyles = css`
     }
 
     .alert {
-      --_bg: var(--und-status-info-bg, #e8f1fd);
-      --_border: var(--und-status-info-border, #8db4ea);
-      --_fg: var(--und-status-info-fg, #0b4f9c);
+      --_bg: var(--und-status-info-bg, #0082fb33);
+      --_fg: var(--und-status-info-fg, #042f97);
+      --_accent: var(--und-status-info-solid, #0064e0);
 
       box-sizing: border-box;
       display: flex;
-      gap: var(--und-alert-gap, 0.75rem);
+      gap: var(--und-alert-gap, var(--und-space-2, 0.5rem));
       align-items: flex-start;
-      padding-block: var(--und-alert-padding-block, 0.75rem);
-      padding-inline: var(--und-alert-padding-inline, 1rem);
-      border: var(--und-border-width, 1px) solid var(--_border);
-      border-inline-start-width: var(--und-alert-accent-width, 4px);
-      border-radius: var(--und-alert-radius, var(--und-radius-control, 0.375rem));
+      padding-block: var(--und-alert-padding-block, var(--und-space-3, 0.75rem));
+      padding-inline: var(--und-alert-padding-inline, var(--und-space-4, 1rem));
+      border: 0 solid var(--_accent);
+      border-inline-start-width: var(--und-alert-accent-width, 0);
+      border-radius: var(--und-alert-radius, var(--und-radius-xl, 12px));
       background: var(--_bg);
-      color: var(--und-fg-default, #1a1d21);
-      font-size: var(--und-alert-font-size, 1rem);
-      line-height: 1.5;
+      color: var(--_fg);
+      font-size: var(--und-alert-font-size, var(--und-text-body-sm-size, 0.875rem));
+      line-height: 1.4286;
     }
 
     :host([tone='success']) .alert {
-      --_bg: var(--und-status-success-bg, #e6f4ea);
-      --_border: var(--und-status-success-border, #86c49a);
-      --_fg: var(--und-status-success-fg, #1b6e35);
+      --_bg: var(--und-status-success-bg, #0b991f33);
+      --_fg: var(--und-status-success-fg, #09441f);
+      --_accent: var(--und-status-success-solid, #0d8626);
     }
 
     :host([tone='warning']) .alert {
-      --_bg: var(--und-status-warning-bg, #fdf3dc);
-      --_border: var(--und-status-warning-border, #e0b45a);
-      --_fg: var(--und-status-warning-fg, #7a4f00);
+      --_bg: var(--und-status-warning-bg, #e2a40033);
+      --_fg: var(--und-status-warning-fg, #753f07);
+      --_accent: var(--und-status-warning-solid, #e9af08);
     }
 
     :host([tone='danger']) .alert {
-      --_bg: var(--und-status-danger-bg, #fdecea);
-      --_border: var(--und-status-danger-border, #eb9a93);
-      --_fg: var(--und-status-danger-fg, #b3261e);
+      --_bg: var(--und-status-danger-bg, #e3193b33);
+      --_fg: var(--und-status-danger-fg, #7b0210);
+      --_accent: var(--und-status-danger-solid, #e3193b);
     }
 
     :host([tone='neutral']) .alert {
-      --_bg: var(--und-bg-subtle, #f4f5f7);
-      --_border: var(--und-border-subtle, #d5d9de);
-      --_fg: var(--und-fg-muted, #4a5059);
+      --_bg: var(--und-bg-muted, #0536590c);
+      --_fg: var(--und-fg-default, #0a1317);
+      --_accent: var(--und-border-default, #ccd3db);
     }
 
     .icon {
       display: inline-flex;
       flex: none;
       align-items: center;
-      block-size: 1.5em;
-      color: var(--_fg);
+      block-size: 1.25rem;
+      color: inherit;
     }
 
     .icon svg {
-      inline-size: 1.25em;
-      block-size: 1.25em;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
     }
 
     .content {
       flex: 1 1 auto;
       min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* With a title, the message below it reads as its description. */
+    .has-title .content {
+      font-size: var(--und-text-caption-size, 0.75rem);
+      line-height: 1.6667;
     }
 
     .title {
       display: block;
-      font-weight: var(--und-alert-title-font-weight, 600);
+      font-size: var(--und-text-label-md-size, 0.875rem);
+      font-weight: var(--und-alert-title-font-weight, var(--und-font-weight-semibold, 600));
+      line-height: 1.4286;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: var(--und-space-2, 0.5rem);
+      align-items: center;
+      color: var(--und-fg-default, #0a1317);
     }
 
     .actions:not(.empty) {
-      margin-block-start: 0.5rem;
+      margin-block-start: var(--und-space-2, 0.5rem);
     }
 
     .dismiss {
@@ -96,31 +112,45 @@ export const alertStyles = css`
       flex: none;
       align-items: center;
       justify-content: center;
-      min-inline-size: var(--und-target-min, 24px);
-      min-block-size: var(--und-target-min, 24px);
-      margin: 0;
+      min-inline-size: var(--und-alert-control-size, 28px);
+      min-block-size: var(--und-alert-control-size, 28px);
+      margin: calc(var(--und-space-2, 0.5rem) - var(--und-space-3, 0.75rem)) 0;
       margin-inline-start: auto;
       padding: 0;
       border: 0;
-      border-radius: var(--und-radius-control, 0.375rem);
+      border-radius: var(--und-radius-lg, 8px);
       background: transparent;
       color: inherit;
       font: inherit;
       cursor: pointer;
+      transition: background-color var(--und-duration-fast, 175ms)
+        var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
     }
 
-    .dismiss:hover {
-      background: color-mix(in srgb, var(--_fg) 12%, transparent);
+    @media (hover: hover) {
+      .dismiss:hover {
+        background-color: var(
+          --und-alert-overlay-hover,
+          color-mix(in srgb, var(--und-fg-default, #0a1317) 5%, transparent)
+        );
+      }
+    }
+
+    .dismiss:active {
+      background-color: var(
+        --und-alert-overlay-pressed,
+        color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, transparent)
+      );
     }
 
     .dismiss:focus-visible {
-      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-      outline-offset: var(--und-focus-ring-offset, 2px);
+      outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #0064e0);
+      outline-offset: var(--und-focus-offset, 3px);
     }
 
     .dismiss svg {
-      inline-size: 1em;
-      block-size: 1em;
+      inline-size: 1rem;
+      block-size: 1rem;
     }
 
     @media (pointer: coarse) {
@@ -130,9 +160,17 @@ export const alertStyles = css`
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .dismiss {
+        transition: none;
+      }
+    }
+
     @media (forced-colors: active) {
       .alert {
         border-color: CanvasText;
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
       }
 
       .icon {

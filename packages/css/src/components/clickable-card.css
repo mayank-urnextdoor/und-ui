@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-clickable-card: the CSS-only twin of <und-clickable-card>. It is the
  * .und-card block-link pattern (card.css) with a <button> as the control
@@ -25,12 +27,24 @@
     cursor: pointer;
   }
 
-  .und-clickable-card__button:disabled {
-    cursor: not-allowed;
+  .und-card:has(.und-card__link) {
+    cursor: pointer;
   }
 
-  .und-clickable-card--disabled {
-    opacity: var(--und-disabled-opacity, 0.55);
+  .und-clickable-card__button:disabled {
+    cursor: default;
+  }
+
+  /* A disabled card dims and drops the hover and press tint. */
+  .und-card.und-clickable-card--disabled {
+    --_border-hover: var(--_border);
+
+    cursor: default;
+    opacity: var(--und-disabled-opacity, 0.5);
+  }
+
+  .und-card.und-clickable-card--disabled::after {
+    background-color: transparent;
   }
 
   @media (forced-colors: active) {

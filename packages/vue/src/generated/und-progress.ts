@@ -17,7 +17,7 @@ export const UndProgress = defineComponent({
     max: { type: Number as PropType<UndProgressElement['max']>, default: undefined },
     /** A horizontal bar or a ring. */
     variant: { type: String as PropType<UndProgressElement['variant']>, default: undefined },
-    /** Color intent of the indicator. */
+    /** Color intent of the indicator (`neutral` is the secondary text colour). */
     tone: { type: String as PropType<UndProgressElement['tone']>, default: undefined },
     /** Thickness (linear) or diameter (circular). */
     size: { type: String as PropType<UndProgressElement['size']>, default: undefined },
@@ -25,6 +25,12 @@ export const UndProgress = defineComponent({
     label: { type: String as PropType<UndProgressElement['label']>, default: undefined },
     /** Overrides the spoken value, such as "3 of 10 files". */
     valueText: { type: String as PropType<UndProgressElement['valueText']>, default: undefined },
+    /** Shows the label above the bar. */
+    showLabel: { type: Boolean as PropType<UndProgressElement['showLabel']>, default: undefined },
+    /** Shows the value text above the bar, at the inline end (not when indeterminate). */
+    showValue: { type: Boolean as PropType<UndProgressElement['showValue']>, default: undefined },
+    /** Dims the bar and its text, for a cancelled or paused task. */
+    disabled: { type: Boolean as PropType<UndProgressElement['disabled']>, default: undefined },
   },
   emits: {
   },

@@ -7,9 +7,11 @@ import '@und-ui/core/card.js';
 import type { UndCard as UndCardElement } from '@und-ui/core';
 
 export interface UndCardProps
-  extends Omit<HTMLAttributes<UndCardElement>, 'variant' | 'headingLevel' | 'href' | 'target' | 'rel'> {
-  /** Surface style. */
+  extends Omit<HTMLAttributes<UndCardElement>, 'variant' | 'elevation' | 'headingLevel' | 'href' | 'target' | 'rel'> {
+  /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
   variant?: UndCardElement['variant'];
+  /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
+  elevation?: UndCardElement['elevation'];
   /** Level of the heading (1 to 6), so the card fits the page outline. */
   headingLevel?: UndCardElement['headingLevel'];
   /** Makes the card interactive: the heading becomes a link whose hit area covers the card. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */

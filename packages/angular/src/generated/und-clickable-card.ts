@@ -23,13 +23,22 @@ export class UndClickableCard {
     return this.#el.disabled;
   }
 
-  /** Surface style. */
+  /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
   @Input()
   set variant(value: UndClickableCardElement['variant']) {
     this.#el.variant = value;
   }
   get variant(): UndClickableCardElement['variant'] {
     return this.#el.variant;
+  }
+
+  /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
+  @Input()
+  set elevation(value: UndClickableCardElement['elevation']) {
+    this.#el.elevation = value;
+  }
+  get elevation(): UndClickableCardElement['elevation'] {
+    return this.#el.elevation;
   }
 
   /** Level of the heading (1 to 6), so the card fits the page outline. */

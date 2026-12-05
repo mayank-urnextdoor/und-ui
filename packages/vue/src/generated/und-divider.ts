@@ -13,6 +13,10 @@ export const UndDivider = defineComponent({
     ...nativeListenerProps,
     /** Direction of the line. */
     orientation: { type: String as PropType<UndDividerElement['orientation']>, default: undefined },
+    /** Weight of the line: `subtle` (default) or `strong`. */
+    variant: { type: String as PropType<UndDividerElement['variant']>, default: undefined },
+    /** Reaches past the container padding to its edges (`--und-divider-bleed`). */
+    fullBleed: { type: Boolean as PropType<UndDividerElement['fullBleed']>, default: undefined },
     /** Purely visual: hides the divider from assistive technology. */
     decorative: { type: Boolean as PropType<UndDividerElement['decorative']>, default: undefined },
   },

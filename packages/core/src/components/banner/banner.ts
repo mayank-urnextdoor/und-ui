@@ -1,9 +1,12 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { CLOSE_GLYPH, TONE_GLYPHS, strokeIcon } from '../shared/status-icons.js';
 
 export type BannerTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 export type BannerLive = 'off' | 'polite' | 'assertive';
+export type BannerContainer = 'section' | 'card';
+export type BannerElevation = 'none' | 'low' | 'med' | 'high';
 
 /** Detail of the cancelable `und-dismiss` event. */
 export interface BannerDismissDetail {
@@ -18,7 +21,8 @@ export interface BannerDismissDetail {
  * `und-alert` is the other message component. Use an alert for feedback that
  * belongs to one part of the page (a form, a card), in the flow, with a
  * rounded box and a tone accent. Use a banner for something that is true of
- * the whole page or app: it spans the available width, has no radius, sits in
+ * the whole page or app: it spans the available width, has no radius (unless
+ * `container="card"`), sits in
  * a single row that wraps on narrow screens, can stay at the top while
  * scrolling (`sticky`), and is a named region when it has a `label` so people
  * can jump to it. Like an alert it never moves focus, and `live` is `off` by
@@ -27,13 +31,15 @@ export interface BannerDismissDetail {
  * @summary A full-width, page-level message bar.
  * @tag und-banner
  *
- * @slot - The message.
+ * @slot - The message (set as the description when there is a heading).
+ * @slot heading - Rich heading content; replaces the `heading` attribute.
  * @slot icon - Replaces the default decorative tone icon.
  * @slot actions - Buttons or links related to the message.
  *
  * @csspart base - The bar.
  * @csspart icon - The icon wrapper.
- * @csspart message - The message wrapper.
+ * @csspart message - The message wrapper (heading and text).
+ * @csspart heading - The heading line.
  * @csspart actions - The actions wrapper.
  * @csspart dismiss - The dismiss button.
  *
@@ -41,6 +47,10 @@ export interface BannerDismissDetail {
  * @cssprop [--und-banner-padding-inline] - Inline padding.
  * @cssprop [--und-banner-gap] - Gap between icon, message, actions and the button.
  * @cssprop [--und-banner-z-index] - Stacking order when `sticky`.
+ * @cssprop [--und-banner-radius] - Corner radius with `container="card"`.
+ * @cssprop [--und-banner-control-size] - Size of the dismiss button.
+ * @cssprop [--und-banner-overlay-hover] - Dismiss button tint on hover.
+ * @cssprop [--und-banner-overlay-pressed] - Dismiss button tint while pressed.
  *
  * @fires {CustomEvent<BannerDismissDetail>} und-dismiss - Before the banner hides after the dismiss button is pressed. Cancelable: call `preventDefault()` to keep it visible.
  */
@@ -54,6 +64,9 @@ export class UndBanner extends UndElement {
     sticky: { type: Boolean, reflect: true },
     label: {},
     dismissLabel: { attribute: 'dismiss-label' },
+    heading: {},
+    container: { reflect: true },
+    elevation: { reflect: true },
   };
 
   static override styles = css`
@@ -73,22 +86,22 @@ export class UndBanner extends UndElement {
       }
 
       .banner {
-        --_bg: var(--und-status-info-bg, #ecf3fb);
-        --_border: var(--und-status-info-border, #b0cdef);
-        --_fg: var(--und-status-info-fg, #0065b7);
+        --_bg: var(--und-status-info-bg, #0082fb33);
+        --_fg: var(--und-status-info-fg, #042f97);
 
         box-sizing: border-box;
         display: flex;
         flex-wrap: wrap;
-        gap: var(--und-banner-gap, var(--und-space-2, 0.5rem) var(--und-space-3, 0.75rem));
+        gap: var(--und-banner-gap, var(--und-space-3, 0.75rem) var(--und-space-2, 0.5rem));
         align-items: center;
-        padding-block: var(--und-banner-padding-block, var(--und-space-2, 0.5rem));
+        padding-block: var(--und-banner-padding-block, var(--und-space-3, 0.75rem));
         padding-inline: var(--und-banner-padding-inline, var(--und-space-4, 1rem));
-        border-block-end: var(--und-border-width, 1px) solid var(--_border);
+        border-radius: 0;
         background-color: var(--_bg);
-        color: var(--und-fg-default, #23252c);
-        font-size: var(--und-text-body-md-size, 1rem);
-        line-height: var(--und-text-body-md-lh, 1.5);
+        box-shadow: var(--_elevation, none);
+        color: var(--_fg);
+        font-size: var(--und-text-body-sm-size, 0.875rem);
+        line-height: 1.4286;
       }
 
       :host(
@@ -114,45 +127,76 @@ export class UndBanner extends UndElement {
       }
 
       :host([tone='success']) .banner {
-        --_bg: var(--und-status-success-bg, #edf5ef);
-        --_border: var(--und-status-success-border, #b4d3bb);
-        --_fg: var(--und-status-success-fg, #03793c);
+        --_bg: var(--und-status-success-bg, #0b991f33);
+        --_fg: var(--und-status-success-fg, #09441f);
       }
 
       :host([tone='warning']) .banner {
-        --_bg: var(--und-status-warning-bg, #f7f2ea);
-        --_border: var(--und-status-warning-border, #dcc7a5);
-        --_fg: var(--und-status-warning-fg, #835d02);
+        --_bg: var(--und-status-warning-bg, #e2a40033);
+        --_fg: var(--und-status-warning-fg, #753f07);
       }
 
       :host([tone='danger']) .banner {
-        --_bg: var(--und-status-danger-bg, #fdefed);
-        --_border: var(--und-status-danger-border, #f2bab4);
-        --_fg: var(--und-status-danger-fg, #b81e27);
+        --_bg: var(--und-status-danger-bg, #e3193b33);
+        --_fg: var(--und-status-danger-fg, #7b0210);
       }
 
       :host([tone='neutral']) .banner {
-        --_bg: var(--und-bg-subtle, #f9f9fb);
-        --_border: var(--und-border-subtle, #d6d8dd);
-        --_fg: var(--und-fg-muted, #62646e);
+        --_bg: var(--und-bg-muted, #0536590c);
+        --_fg: var(--und-fg-default, #0a1317);
+      }
+
+      :host([container='card']) .banner {
+        border-radius: var(--und-banner-radius, var(--und-radius-xl, 12px));
+      }
+
+      :host([elevation='low']) .banner {
+        --_elevation: var(--und-shadow-1, 0 1px 1px rgb(0 0 0 / 10%), 0 2px 8px rgb(0 0 0 / 10%));
+      }
+
+      :host([elevation='med']) .banner {
+        --_elevation: var(--und-shadow-2, 0 1px 2px rgb(0 0 0 / 10%), 0 2px 12px rgb(0 0 0 / 10%));
+      }
+
+      :host([elevation='high']) .banner {
+        --_elevation: var(--und-shadow-3, 0 2px 2px rgb(0 0 0 / 10%), 0 8px 24px rgb(0 0 0 / 10%));
+      }
+
+      /* With a heading, the icon and the controls line up with its first line. */
+      .has-heading {
+        align-items: flex-start;
       }
 
       .icon {
         display: inline-flex;
         flex: none;
         align-items: center;
-        color: var(--_fg);
+        color: inherit;
       }
 
       .icon svg {
-        inline-size: 1.25em;
-        block-size: 1.25em;
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
       }
 
       .message {
-        flex: 1 1 16rem;
+        flex: 1 1 8rem;
         min-inline-size: 0;
         overflow-wrap: anywhere;
+      }
+
+      .heading {
+        font-size: var(--und-text-label-md-size, 0.875rem);
+        font-weight: var(--und-font-weight-semibold, 600);
+      }
+
+      .heading.empty {
+        display: none;
+      }
+
+      .has-heading .text {
+        font-size: var(--und-text-caption-size, 0.75rem);
+        line-height: 1.6667;
       }
 
       .actions {
@@ -160,6 +204,7 @@ export class UndBanner extends UndElement {
         flex-wrap: wrap;
         gap: var(--und-space-2, 0.5rem);
         align-items: center;
+        color: var(--und-fg-default, #0a1317);
       }
 
       .actions.empty {
@@ -171,31 +216,45 @@ export class UndBanner extends UndElement {
         flex: none;
         align-items: center;
         justify-content: center;
-        min-inline-size: var(--und-target-min, 24px);
-        min-block-size: var(--und-target-min, 24px);
-        margin: 0;
+        min-inline-size: var(--und-banner-control-size, 28px);
+        min-block-size: var(--und-banner-control-size, 28px);
+        margin: calc(var(--und-space-2, 0.5rem) - var(--und-space-3, 0.75rem)) 0;
         margin-inline-start: auto;
         padding: 0;
         border: 0;
-        border-radius: var(--und-radius-control, 0.375rem);
-        background: transparent;
+        border-radius: var(--und-radius-lg, 8px);
+        background-color: transparent;
         color: inherit;
         font: inherit;
         cursor: pointer;
+        transition: background-color var(--und-duration-fast, 175ms)
+          var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
       }
 
-      .dismiss:hover {
-        background-color: color-mix(in srgb, var(--_fg) 12%, transparent);
+      @media (hover: hover) {
+        .dismiss:hover {
+          background-color: var(
+            --und-banner-overlay-hover,
+            color-mix(in srgb, var(--und-fg-default, #0a1317) 5%, transparent)
+          );
+        }
+      }
+
+      .dismiss:active {
+        background-color: var(
+          --und-banner-overlay-pressed,
+          color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, transparent)
+        );
       }
 
       .dismiss:focus-visible {
-        outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-        outline-offset: var(--und-focus-ring-offset, 2px);
+        outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #0064e0);
+        outline-offset: var(--und-focus-offset, 3px);
       }
 
       .dismiss svg {
-        inline-size: 1em;
-        block-size: 1em;
+        inline-size: 1rem;
+        block-size: 1rem;
       }
 
       @media (pointer: coarse) {
@@ -205,9 +264,16 @@ export class UndBanner extends UndElement {
         }
       }
 
+      @media (prefers-reduced-motion: reduce) {
+        .dismiss {
+          transition: none;
+        }
+      }
+
       @media (forced-colors: active) {
         .banner {
-          border-block-end-color: CanvasText;
+          outline: 1px solid CanvasText;
+          outline-offset: -1px;
         }
 
         .icon {
@@ -265,10 +331,31 @@ export class UndBanner extends UndElement {
    */
   declare dismissLabel: string;
 
+  /**
+   * A short heading above the message (use the `heading` slot for rich
+   * content). With a heading, the message is set smaller, as its description.
+   * @attr heading
+   */
+  declare heading: string | undefined;
+
+  /**
+   * `section` (default): square, for the top of a page or section. `card`:
+   * rounded, for a banner inside the page flow.
+   * @attr container
+   */
+  declare container: BannerContainer;
+
+  /**
+   * Shadow depth (`none`, `low`, `med`, `high`), for a floating banner.
+   * @attr elevation
+   */
+  declare elevation: BannerElevation | undefined;
+
   #ownedRole: string | null = null;
   #ownsLabel = false;
 
   #hasActions = false;
+  #hasHeadingSlot = false;
 
   constructor() {
     super();
@@ -277,6 +364,7 @@ export class UndBanner extends UndElement {
     this.dismissible = false;
     this.sticky = false;
     this.dismissLabel = 'Dismiss';
+    this.container = 'section';
   }
 
   protected override updated(changed: PropertyValues<this>): void {
@@ -318,12 +406,27 @@ export class UndBanner extends UndElement {
     this.requestUpdate();
   };
 
+  #onHeading = (event: Event): void => {
+    const filled = (event.target as HTMLSlotElement)
+      .assignedNodes()
+      .some((node) => node.nodeType === Node.ELEMENT_NODE || Boolean(node.textContent?.trim()));
+    if (filled === this.#hasHeadingSlot) return;
+    this.#hasHeadingSlot = filled;
+    this.requestUpdate();
+  };
+
   protected override render(): TemplateResult {
-    return html`<div part="base" class="banner">
+    const hasHeading = Boolean(this.heading) || this.#hasHeadingSlot;
+    return html`<div part="base" class="banner ${hasHeading ? 'has-heading' : ''}">
       <span part="icon" class="icon"
         ><slot name="icon">${strokeIcon(TONE_GLYPHS[this.tone] ?? TONE_GLYPHS.info)}</slot></span
       >
-      <div part="message" class="message"><slot></slot></div>
+      <div part="message" class="message">
+        <div part="heading" class="heading ${hasHeading ? '' : 'empty'}">
+          <slot name="heading" @slotchange=${this.#onHeading}>${this.heading}</slot>
+        </div>
+        <div class="text"><slot></slot></div>
+      </div>
       <div part="actions" class="actions ${this.#hasActions ? '' : 'empty'}">
         <slot name="actions" @slotchange=${this.#onActions}></slot>
       </div>

@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-progress: the CSS-only twin of <und-progress variant="linear">, on a
  * native <progress> (role, value and indeterminate state come for free).
@@ -5,13 +7,14 @@
  *   <progress class="und-progress" value="40" max="100" aria-label="Uploading photo">40%</progress>
  *   <progress class="und-progress" aria-label="Loading"></progress>   (indeterminate)
  *
- * Modifiers: tone (--success, --warning, --danger), size (--sm, --lg).
+ * Modifiers: tone (--success, --warning, --danger, --neutral), size (--sm,
+ * --lg), --disabled (a cancelled or paused task; dims the bar).
  * The circular variant needs the component.
  */
 @layer und.components {
   .und-progress {
-    --_color: var(--und-progress-color, var(--und-accent-solid, #504bf2));
-    --_track: var(--und-progress-track, var(--und-bg-muted, #f1f2f6));
+    --_color: var(--und-progress-color, var(--und-accent-solid, #0064e0));
+    --_track: var(--und-progress-track, var(--und-bg-muted, #0536590c));
     --_thickness: var(--und-progress-thickness, 0.5rem);
 
     box-sizing: border-box;
@@ -28,15 +31,24 @@
   }
 
   .und-progress--success {
-    --_color: var(--und-progress-color, var(--und-status-success-solid, #018241));
+    --_color: var(--und-progress-color, var(--und-status-success-fg, #09441f));
   }
 
   .und-progress--warning {
-    --_color: var(--und-progress-color, var(--und-status-warning-solid, #f9b306));
+    --_color: var(--und-progress-color, var(--und-status-warning-fg, #753f07));
   }
 
   .und-progress--danger {
-    --_color: var(--und-progress-color, var(--und-status-danger-solid, #dd1d2c));
+    --_color: var(--und-progress-color, var(--und-status-danger-fg, #7b0210));
+  }
+
+  .und-progress--neutral,
+  .und-progress--disabled {
+    --_color: var(--und-progress-color, var(--und-fg-muted, #445564));
+  }
+
+  .und-progress--disabled {
+    opacity: var(--und-disabled-opacity, 0.5);
   }
 
   .und-progress--sm {
@@ -55,7 +67,8 @@
   .und-progress::-webkit-progress-value {
     border-radius: inherit;
     background-color: var(--_color);
-    transition: inline-size var(--und-motion-reveal, 250ms) var(--und-ease-linear, linear);
+    transition: inline-size var(--und-duration-medium, 410ms)
+      var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
   }
 
   .und-progress::-moz-progress-bar {
@@ -66,7 +79,7 @@
   .und-progress:indeterminate {
     background: linear-gradient(90deg, transparent 30%, var(--_color) 30% 70%, transparent 70%) 0
       0 / 250% 100% no-repeat var(--_track);
-    animation: und-progress-sweep calc(2.5 * var(--und-motion-spinner, 800ms)) ease-in-out infinite;
+    animation: und-progress-sweep 1.5s ease-in-out infinite;
   }
 
   .und-progress:indeterminate:dir(rtl) {
@@ -106,7 +119,7 @@
     .und-progress:indeterminate {
       background: linear-gradient(var(--_color), var(--_color)) 0 0 / 100% 100% no-repeat
         var(--_track);
-      animation: und-progress-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
+      animation: und-progress-pulse 1.6s ease-in-out infinite;
     }
   }
 

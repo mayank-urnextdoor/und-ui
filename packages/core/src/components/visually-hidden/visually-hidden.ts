@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 
@@ -27,8 +28,12 @@ export class UndVisuallyHidden extends UndElement {
       padding: 0 !important;
       border: 0 !important;
       overflow: hidden !important;
+      inset-block-start: 0 !important;
+      inset-inline-start: 0 !important;
       clip-path: inset(50%) !important;
       white-space: nowrap !important;
+      pointer-events: none !important;
+      user-select: none !important;
     }
 
     :host([hidden]) {

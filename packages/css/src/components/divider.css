@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-divider: the CSS-only twin of <und-divider>.
  *
@@ -8,12 +10,15 @@
  *   <span class="und-divider und-divider--vertical" role="separator" aria-orientation="vertical"></span>
  *
  * Decorative dividers: add aria-hidden="true" (or use role="presentation" on
- * an <hr>).
+ * an <hr>). Modifiers: --strong (heavier line), --full-bleed (reaches past the
+ * container padding, --und-divider-bleed).
  */
 @layer und.components {
   .und-divider {
+    --_color: var(--und-border-subtle, #05365919);
+
     display: flex;
-    gap: var(--und-gap-inline-md, 0.75rem);
+    gap: var(--und-space-3, 0.75rem);
     align-items: center;
     block-size: auto;
     margin-block: var(--und-divider-spacing, var(--und-space-4, 1rem));
@@ -21,9 +26,13 @@
     padding: 0;
     overflow: visible;
     border: 0;
-    color: var(--und-fg-muted, #62646e);
-    font-size: var(--und-text-body-sm-size, 0.875rem);
-    line-height: 1.5;
+    color: var(--und-fg-muted, #445564);
+    font-size: var(--und-text-caption-size, 0.75rem);
+    line-height: 1.6667;
+  }
+
+  .und-divider--strong {
+    --_color: var(--und-border-default, #ccd3db);
   }
 
   .und-divider::before,
@@ -31,7 +40,7 @@
     content: '';
     flex: 1 1 0;
     border-block-start: var(--und-divider-thickness, var(--und-border-width-thin, 1px)) solid
-      var(--und-divider-color, var(--und-border-subtle, #d6d8dd));
+      var(--und-divider-color, var(--_color));
   }
 
   .und-divider:not(:has(.und-divider__label))::after {
@@ -52,7 +61,15 @@
   .und-divider--vertical::after {
     border-block-start: 0;
     border-inline-start: var(--und-divider-thickness, var(--und-border-width-thin, 1px)) solid
-      var(--und-divider-color, var(--und-border-subtle, #d6d8dd));
+      var(--und-divider-color, var(--_color));
+  }
+
+  .und-divider--full-bleed {
+    margin-inline: calc(var(--und-divider-bleed, var(--und-space-4, 1rem)) * -1);
+  }
+
+  .und-divider--vertical.und-divider--full-bleed {
+    margin-block: calc(var(--und-divider-bleed, var(--und-space-4, 1rem)) * -1);
   }
 
   @media (forced-colors: active) {

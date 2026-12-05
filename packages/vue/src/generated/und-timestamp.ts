@@ -29,6 +29,10 @@ export const UndTimestamp = defineComponent({
     timeZone: { type: String as PropType<UndTimestampElement['timeZone']>, default: undefined },
     /** BCP 47 language tag. Default: the `lang` of the page or an ancestor. */
     locale: { type: String as PropType<UndTimestampElement['locale']>, default: undefined },
+    /** Text style: `supporting` (12px), `body` (14px) or `inherit` (the surrounding text). */
+    type: { type: String as PropType<UndTimestampElement['type']>, default: undefined },
+    /** Text colour: `secondary`, `primary` or `inherit`. */
+    color: { type: String as PropType<UndTimestampElement['color']>, default: undefined },
   },
   emits: {
   },

@@ -1,44 +1,86 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-code-block: the CSS-only twin of <und-code-block> (no copy button, wrap
  * toggle or line numbers: those need script; use the element for them).
  *
  *   <div class="und-code-block">
+ *     <div class="und-code-block__header"><span class="und-code-block__title">app.js — js</span></div>
  *     <pre class="und-code-block__pre" tabindex="0" role="group" aria-label="Code"><code class="und-code-block__code">npm i @und-ui/css</code></pre>
  *   </div>
  *
- * Add --wrap to wrap long lines. The pre is focusable so the keyboard can
- * scroll it. Highlight hook: wrap tokens in spans with .und-code-block__tok--keyword
- * (or --string, --number, --comment, --function).
+ * Modifiers: --wrap wraps long lines, --sm uses the smaller code size,
+ * --section drops the border and background. The pre is focusable so the
+ * keyboard can scroll it. Lines: wrap each line in
+ * <span class="und-code-block__line"> (no newline between the spans) and add --highlighted, --added,
+ * --removed or --diff-header. Highlight hook: wrap tokens in spans with
+ * .und-code-block__tok--keyword (or --string, --number, --comment,
+ * --function, --type, --tag, --attribute, --property).
  */
 @layer und.components {
   .und-code-block {
+    --_pad-block: var(--und-space-3, 0.75rem);
+    --_pad-inline: var(--und-space-4, 1rem);
+    --_font-size: var(--und-code-block-font-size, var(--und-text-body-sm-size, 0.875rem));
+    --_lh: var(--und-code-block-line-height, 1.4286);
+
     box-sizing: border-box;
-    display: block;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     border: var(--und-border-width-thin, 1px) solid
-      var(--und-code-block-border, var(--und-border-subtle, #d6d8dd));
-    border-radius: var(--und-code-block-radius, var(--und-radius-md, 0.5rem));
-    background-color: var(--und-code-block-bg, var(--und-bg-subtle, #f9f9fb));
-    color: var(--und-code-block-fg, var(--und-fg-default, #23252c));
+      var(--und-code-block-border, var(--und-border-subtle, #05365919));
+    border-radius: var(--und-code-block-radius, var(--und-radius-lg, 8px));
+    background-color: var(--und-code-block-bg, var(--und-bg-muted, #0536590c));
+    color: var(--und-code-block-fg, var(--und-fg-default, #0a1317));
+  }
+
+  .und-code-block--sm {
+    --_font-size: var(--und-code-block-font-size, var(--und-text-caption-size, 0.75rem));
+    --_lh: var(--und-code-block-line-height, 1.6667);
+  }
+
+  .und-code-block--section {
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  .und-code-block__header {
+    display: flex;
+    gap: var(--und-space-2, 0.5rem);
+    align-items: center;
+    padding-block: var(--und-space-2, 0.5rem);
+    padding-inline: var(--und-space-4, 1rem);
+  }
+
+  .und-code-block__title {
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--und-fg-muted, #445564);
+    font-family: var(--und-typeface-code, 'SF Mono', Monaco, Consolas, monospace);
+    font-size: var(--und-text-caption-size, 0.75rem);
+    font-weight: var(--und-font-weight-medium, 500);
+    line-height: 1.6667;
+    overflow-wrap: anywhere;
   }
 
   .und-code-block__pre {
-    --_lh: var(--und-code-block-line-height, 1.6);
-
+    min-block-size: 0;
+    max-block-size: var(--und-code-block-max-height, none);
     margin: 0;
-    padding-block: var(--und-space-3, 0.75rem);
-    padding-inline: var(--und-space-4, 1rem);
+    padding: 0;
     overflow: auto;
-    font-family: var(--und-typeface-code, ui-monospace, monospace);
-    font-size: var(--und-code-block-font-size, 0.875rem);
+    font-family: var(--und-typeface-code, 'SF Mono', Monaco, Consolas, monospace);
+    font-size: var(--_font-size);
     line-height: var(--_lh);
     tab-size: 2;
     white-space: pre;
   }
 
   .und-code-block__pre:focus-visible {
-    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-    outline-offset: calc(var(--und-focus-ring-width, 2px) * -1);
+    outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #0064e0);
+    outline-offset: calc(var(--und-focus-width, 2px) * -1);
   }
 
   .und-code-block--wrap .und-code-block__pre {
@@ -47,8 +89,11 @@
   }
 
   .und-code-block__code {
+    box-sizing: border-box;
     display: block;
     min-inline-size: max-content;
+    padding-block: var(--_pad-block);
+    padding-inline: var(--_pad-inline);
     font: inherit;
   }
 
@@ -56,29 +101,92 @@
     min-inline-size: 0;
   }
 
+  .und-code-block__header + .und-code-block__pre .und-code-block__code {
+    padding-block-start: calc(var(--_pad-block) - var(--und-space-2, 0.5rem));
+  }
+
+  .und-code-block__line {
+    display: block;
+    min-block-size: 1lh;
+  }
+
+  .und-code-block__line--highlighted,
+  .und-code-block__line--added,
+  .und-code-block__line--removed,
+  .und-code-block__line--diff-header {
+    margin-inline: calc(var(--_pad-inline) * -1);
+    padding-inline: var(--_pad-inline);
+  }
+
+  .und-code-block__line--highlighted {
+    background-color: var(--und-code-block-highlight-bg, var(--und-accent-bg, #0082fb33));
+  }
+
+  .und-code-block__line--added {
+    background-color: var(
+      --und-code-block-added-bg,
+      color-mix(in srgb, var(--und-status-success-solid, #0d8626) 12%, transparent)
+    );
+  }
+
+  .und-code-block__line--removed {
+    background-color: var(
+      --und-code-block-removed-bg,
+      color-mix(in srgb, var(--und-status-danger-solid, #d31130) 12%, transparent)
+    );
+  }
+
+  .und-code-block__line--diff-header {
+    background-color: var(--und-bg-muted, #0536590c);
+    color: var(--und-fg-muted, #445564);
+  }
+
   .und-code-block__tok--keyword {
-    color: var(--und-code-token-keyword, #4b4dd5);
+    color: var(--und-code-token-keyword, #0064e0);
   }
 
   .und-code-block__tok--string {
-    color: var(--und-code-token-string, #03793c);
+    color: var(--und-code-token-string, #09441f);
   }
 
   .und-code-block__tok--number {
-    color: var(--und-code-token-number, #835d02);
+    color: var(--und-code-token-number, #6b2203);
   }
 
   .und-code-block__tok--comment {
-    color: var(--und-code-token-comment, #62646e);
+    color: var(--und-code-token-comment, #445564);
   }
 
   .und-code-block__tok--function {
-    color: var(--und-code-token-function, #0065b7);
+    color: var(--und-code-token-function, #042f97);
+  }
+
+  .und-code-block__tok--type {
+    color: var(--und-code-token-type, #3e0697);
+  }
+
+  .und-code-block__tok--tag {
+    color: var(--und-code-token-tag, #7b0210);
+  }
+
+  .und-code-block__tok--attribute {
+    color: var(--und-code-token-attribute, #083943);
+  }
+
+  .und-code-block__tok--property {
+    color: var(--und-code-token-property, #014975);
   }
 
   @media (forced-colors: active) {
     .und-code-block {
       border-color: CanvasText;
+    }
+
+    .und-code-block__line--highlighted,
+    .und-code-block__line--added,
+    .und-code-block__line--removed {
+      background-color: Highlight;
+      color: HighlightText;
     }
 
     .und-code-block__pre:focus-visible {

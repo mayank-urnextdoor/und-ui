@@ -1,7 +1,7 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
 import '@und-ui/core/status-dot.js';
 import type { UndStatusDot as UndStatusDotElement } from '@und-ui/core';
 
@@ -30,5 +30,23 @@ export class UndStatusDot {
   }
   get label(): UndStatusDotElement['label'] {
     return this.#el.label;
+  }
+
+  /** `auto` draws a different shape per tone; `dot` a round dot for every tone (only next to visible text). */
+  @Input()
+  set shape(value: UndStatusDotElement['shape']) {
+    this.#el.shape = value;
+  }
+  get shape(): UndStatusDotElement['shape'] {
+    return this.#el.shape;
+  }
+
+  /** Pulses the dot to show ongoing activity (still under reduced motion). */
+  @Input({ transform: booleanAttribute })
+  set pulse(value: boolean) {
+    this.#el.pulse = value;
+  }
+  get pulse(): UndStatusDotElement['pulse'] {
+    return this.#el.pulse;
   }
 }

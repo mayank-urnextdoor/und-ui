@@ -6,7 +6,16 @@ import { linkRel, safeHref } from '../../utils/safe-url.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { buttonStyles } from './button.styles.js';
 
-export type ButtonVariant = 'solid' | 'soft' | 'outline' | 'ghost' | 'link';
+/** `primary` is an alias of `solid`; `secondary` and `destructive` follow Astryx. */
+export type ButtonVariant =
+  | 'solid'
+  | 'primary'
+  | 'secondary'
+  | 'destructive'
+  | 'soft'
+  | 'outline'
+  | 'ghost'
+  | 'link';
 export type ButtonTone = 'neutral' | 'primary' | 'danger' | 'success' | 'warning';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 export type ButtonType = 'button' | 'submit' | 'reset';

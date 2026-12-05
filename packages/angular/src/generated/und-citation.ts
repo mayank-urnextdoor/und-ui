@@ -58,4 +58,22 @@ export class UndCitation {
   get sourceTitle(): UndCitationElement['sourceTitle'] {
     return this.#el.sourceTitle;
   }
+
+  /** `number` (default) shows a small numbered badge; `label` shows a pill with the source title (or the number) and an optional `src` icon. */
+  @Input()
+  set variant(value: UndCitationElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndCitationElement['variant'] {
+    return this.#el.variant;
+  }
+
+  /** Image URL of a favicon or logo for the `label` variant. Only safe image URLs are used. */
+  @Input()
+  set src(value: UndCitationElement['src']) {
+    this.#el.src = value;
+  }
+  get src(): UndCitationElement['src'] {
+    return this.#el.src;
+  }
 }

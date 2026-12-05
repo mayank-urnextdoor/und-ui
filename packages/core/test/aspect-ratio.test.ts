@@ -56,4 +56,19 @@ describe('und-aspect-ratio', () => {
     expect(getComputedStyle(img).objectFit).toBe('contain');
     await expectNoAxeViolations(el);
   });
+
+  it('clips to an ellipse and centers a child at its natural size (Astryx)', async () => {
+    const el = await fixture<UndAspectRatio>(
+      html`<und-aspect-ratio ratio="1/1" shape="ellipse" fit="center" style="inline-size:100px"
+        ><span style="display:block;inline-size:20px;block-size:10px">x</span></und-aspect-ratio
+      >`,
+    );
+    expect(getComputedStyle(el).borderTopLeftRadius).toBe('50%');
+    expect(getComputedStyle(el).overflowX).toBe('clip');
+    const box = el.getBoundingClientRect();
+    const child = el.querySelector('span')!.getBoundingClientRect();
+    expect(child.width).toBe(20);
+    expect(Math.round(child.left - box.left)).toBe(40);
+    expect(Math.round(child.top - box.top)).toBe(45);
+  });
 });

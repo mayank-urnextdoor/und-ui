@@ -53,9 +53,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Width over height: `16/9`, `4:3` or a number such as `1.5`. */
         ratio?: UndAspectRatioElement['ratio'];
         'prop:ratio'?: UndAspectRatioElement['ratio'];
-        /** How an image or video fills the box: `cover` (default), `contain`, `fill`. */
+        /** How the child fills the box: `cover` (default), `contain`, `fill`, or `center` (natural size, centered). */
         fit?: UndAspectRatioElement['fit'];
         'prop:fit'?: UndAspectRatioElement['fit'];
+        /** Shape of the box: `rectangle` (default) or `ellipse` (a circle at `1/1`). */
+        shape?: UndAspectRatioElement['shape'];
+        'prop:shape'?: UndAspectRatioElement['shape'];
       };
       'und-avatar': SolidJSX.HTMLAttributes<UndAvatarElement> & {
         /** Image URL. Loaded lazily; on error the initials are shown. Only http(s), blob, `data:image/...` and relative URLs are loaded (see `setAllowedUrlSchemes()`). */
@@ -64,13 +67,13 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Name of the person or entity: the accessible name and the source of the initials. */
         name?: UndAvatarElement['name'];
         'prop:name'?: UndAvatarElement['name'];
-        /** Size of the avatar. */
+        /** Size of the avatar: `xs` 20px, `sm` 24px, `md` 36px, `lg` 48px, `xl` 128px. */
         size?: UndAvatarElement['size'];
         'prop:size'?: UndAvatarElement['size'];
-        /** Corner style. */
+        /** Corner style: `circle`, `rounded` (8px corners) or `square`. */
         shape?: UndAvatarElement['shape'];
         'prop:shape'?: UndAvatarElement['shape'];
-        /** Presence indicator. It is part of the accessible name, not color only. */
+        /** Presence indicator. It is part of the accessible name, and each status has its own look besides colour (offline is a hollow ring, busy a minus bar). */
         status?: UndAvatarElement['status'];
         'prop:status'?: UndAvatarElement['status'];
         /** Spoken text for `status` (defaults to the status value). Localize it. */
@@ -93,9 +96,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Maximum number of avatars shown before the "+N" counter. */
         max?: UndAvatarGroupElement['max'];
         'prop:max'?: UndAvatarGroupElement['max'];
-        /** Size of the "+N" counter; match it to the avatars. */
+        /** Size of the overlap and of the "+N" counter; match it to the avatars. */
         size?: UndAvatarGroupElement['size'];
         'prop:size'?: UndAvatarGroupElement['size'];
+        /** Corner style of the rings and the "+N" counter; match it to the avatars. */
+        shape?: UndAvatarGroupElement['shape'];
+        'prop:shape'?: UndAvatarGroupElement['shape'];
         /** Spoken text of the counter; `{count}` is replaced by the hidden count. */
         'more-label'?: UndAvatarGroupElement['moreLabel'];
         'prop:moreLabel'?: UndAvatarGroupElement['moreLabel'];
@@ -113,6 +119,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Shows a status dot before the text (decorative; the text carries the meaning). */
         dot?: boolean;
         'prop:dot'?: UndBadgeElement['dot'];
+        /** Categorical colour (a tinted fill with dark text); overrides `tone`. */
+        color?: UndBadgeElement['color'];
+        'prop:color'?: UndBadgeElement['color'];
       };
       'und-banner': SolidJSX.HTMLAttributes<UndBannerElement> & {
         /** Color intent and default icon. */
@@ -133,6 +142,15 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the dismiss button (localise it). */
         'dismiss-label'?: UndBannerElement['dismissLabel'];
         'prop:dismissLabel'?: UndBannerElement['dismissLabel'];
+        /** A short heading above the message (use the `heading` slot for rich content). With a heading, the message is set smaller, as its description. */
+        heading?: UndBannerElement['heading'];
+        'prop:heading'?: UndBannerElement['heading'];
+        /** `section` (default): square, for the top of a page or section. `card`: rounded, for a banner inside the page flow. */
+        container?: UndBannerElement['container'];
+        'prop:container'?: UndBannerElement['container'];
+        /** Shadow depth (`none`, `low`, `med`, `high`), for a floating banner. */
+        elevation?: UndBannerElement['elevation'];
+        'prop:elevation'?: UndBannerElement['elevation'];
         'onUnd-dismiss'?: (event: CustomEvent<unknown>) => void;
       };
       'und-blockquote': SolidJSX.HTMLAttributes<UndBlockquoteElement> & {
@@ -316,9 +334,12 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-view-change'?: (event: CustomEvent<{ year: number; month: number }>) => void;
       };
       'und-card': SolidJSX.HTMLAttributes<UndCardElement> & {
-        /** Surface style. */
+        /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
         variant?: UndCardElement['variant'];
         'prop:variant'?: UndCardElement['variant'];
+        /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
+        elevation?: UndCardElement['elevation'];
+        'prop:elevation'?: UndCardElement['elevation'];
         /** Level of the heading (1 to 6), so the card fits the page outline. */
         'heading-level'?: UndCardElement['headingLevel'];
         'prop:headingLevel'?: UndCardElement['headingLevel'];
@@ -379,6 +400,33 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Centers the text too. */
         text?: boolean;
         'prop:text'?: UndCenterElement['text'];
+        /** Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
+        axis?: UndCenterElement['axis'];
+        'prop:axis'?: UndCenterElement['axis'];
+        /** An inline flex box that centers its content (both axes unless `axis` says otherwise). */
+        inline?: boolean;
+        'prop:inline'?: UndCenterElement['inline'];
+        /** Padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Replaces the gutter. */
+        padding?: UndCenterElement['padding'];
+        'prop:padding'?: UndCenterElement['padding'];
+        /** Inline (start and end) padding, a space step. Wins over `padding`. */
+        'padding-inline'?: UndCenterElement['paddingInline'];
+        'prop:paddingInline'?: UndCenterElement['paddingInline'];
+        /** Block (top and bottom) padding, a space step. Wins over `padding`. */
+        'padding-block'?: UndCenterElement['paddingBlock'];
+        'prop:paddingBlock'?: UndCenterElement['paddingBlock'];
+        /** Inline-start padding, a space step. Wins over `padding-inline`. */
+        'padding-inline-start'?: UndCenterElement['paddingInlineStart'];
+        'prop:paddingInlineStart'?: UndCenterElement['paddingInlineStart'];
+        /** Inline-end padding, a space step. Wins over `padding-inline`. */
+        'padding-inline-end'?: UndCenterElement['paddingInlineEnd'];
+        'prop:paddingInlineEnd'?: UndCenterElement['paddingInlineEnd'];
+        /** Block-start padding, a space step. Wins over `padding-block`. */
+        'padding-block-start'?: UndCenterElement['paddingBlockStart'];
+        'prop:paddingBlockStart'?: UndCenterElement['paddingBlockStart'];
+        /** Block-end padding, a space step. Wins over `padding-block`. */
+        'padding-block-end'?: UndCenterElement['paddingBlockEnd'];
+        'prop:paddingBlockEnd'?: UndCenterElement['paddingBlockEnd'];
       };
       'und-chat-composer': SolidJSX.HTMLAttributes<UndChatComposerElement> & {
         /** Accessible name of the textarea (it has no visible label). */
@@ -543,14 +591,23 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Title of the source, used in the accessible name. */
         'source-title'?: UndCitationElement['sourceTitle'];
         'prop:sourceTitle'?: UndCitationElement['sourceTitle'];
+        /** `number` (default) shows a small numbered badge; `label` shows a pill with the source title (or the number) and an optional `src` icon. */
+        variant?: UndCitationElement['variant'];
+        'prop:variant'?: UndCitationElement['variant'];
+        /** Image URL of a favicon or logo for the `label` variant. Only safe image URLs are used. */
+        src?: UndCitationElement['src'];
+        'prop:src'?: UndCitationElement['src'];
       };
       'und-clickable-card': SolidJSX.HTMLAttributes<UndClickableCardElement> & {
         /** Disables the card. A button is disabled natively; a link is not rendered. */
         disabled?: boolean;
         'prop:disabled'?: UndClickableCardElement['disabled'];
-        /** Surface style. */
+        /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
         variant?: UndClickableCardElement['variant'];
         'prop:variant'?: UndClickableCardElement['variant'];
+        /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
+        elevation?: UndClickableCardElement['elevation'];
+        'prop:elevation'?: UndClickableCardElement['elevation'];
         /** Level of the heading (1 to 6), so the card fits the page outline. */
         'heading-level'?: UndClickableCardElement['headingLevel'];
         'prop:headingLevel'?: UndClickableCardElement['headingLevel'];
@@ -565,6 +622,12 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:rel'?: UndClickableCardElement['rel'];
       };
       'und-code': SolidJSX.HTMLAttributes<UndCodeElement> & {
+        /** Text color: `default`, `muted` or `inherit` (the surrounding color). */
+        tone?: UndCodeElement['tone'];
+        'prop:tone'?: UndCodeElement['tone'];
+        /** `inherit` adopts the surrounding font size instead of the code size. */
+        size?: UndCodeElement['size'];
+        'prop:size'?: UndCodeElement['size'];
       };
       'und-code-block': SolidJSX.HTMLAttributes<UndCodeBlockElement> & {
         /** The code as a string. Wins over the element's text. */
@@ -573,6 +636,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar, and exposed to styles and a future highlighter; it does not change how the code is rendered in v1. */
         language?: UndCodeBlockElement['language'];
         'prop:language'?: UndCodeBlockElement['language'];
+        /** Title shown in the header (a file name, "Example"), before the language. */
+        heading?: UndCodeBlockElement['heading'];
+        'prop:heading'?: UndCodeBlockElement['heading'];
+        /** Code size: `md` (default, 14 px) or `sm` (12 px). */
+        size?: UndCodeBlockElement['size'];
+        'prop:size'?: UndCodeBlockElement['size'];
+        /** `card` (default) draws a border and a muted background; `section` blends into the surface around it. */
+        container?: UndCodeBlockElement['container'];
+        'prop:container'?: UndCodeBlockElement['container'];
+        /** Lines to highlight, by number as shown: "3", "2, 4-6". */
+        'highlight-lines'?: UndCodeBlockElement['highlightLines'];
+        'prop:highlightLines'?: UndCodeBlockElement['highlightLines'];
+        /** Treats the code as a unified diff: lines starting with `+` and `-` are tinted, hunk headers are muted. The text is unchanged. */
+        diff?: boolean;
+        'prop:diff'?: UndCodeBlockElement['diff'];
         /** Shows line numbers (not part of the copied text). */
         'line-numbers'?: boolean;
         'prop:lineNumbers'?: UndCodeBlockElement['lineNumbers'];
@@ -978,6 +1056,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Direction of the line. */
         orientation?: UndDividerElement['orientation'];
         'prop:orientation'?: UndDividerElement['orientation'];
+        /** Weight of the line: `subtle` (default) or `strong`. */
+        variant?: UndDividerElement['variant'];
+        'prop:variant'?: UndDividerElement['variant'];
+        /** Reaches past the container padding to its edges (`--und-divider-bleed`). */
+        'full-bleed'?: boolean;
+        'prop:fullBleed'?: UndDividerElement['fullBleed'];
         /** Purely visual: hides the divider from assistive technology. */
         decorative?: boolean;
         'prop:decorative'?: UndDividerElement['decorative'];
@@ -1027,6 +1111,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Outline level of the heading, 1 to 6. */
         'heading-level'?: UndEmptyStateElement['headingLevel'];
         'prop:headingLevel'?: UndEmptyStateElement['headingLevel'];
+        /** Tighter spacing and smaller text for a panel, a table cell or a popover; the actions stack. */
+        compact?: boolean;
+        'prop:compact'?: UndEmptyStateElement['compact'];
       };
       'und-file-input': SolidJSX.HTMLAttributes<UndFileInputElement> & {
         /** Accepted file types, as on a native file input: extensions (`.pdf`), MIME types (`image/png`) or wildcards (`image/*`), comma-separated. */
@@ -1091,18 +1178,36 @@ declare module '@solidjs/web/jsx-runtime' {
         /** A fixed number of equal columns (1 to 12). Unset: columns adapt to `min`. */
         columns?: UndGridElement['columns'];
         'prop:columns'?: UndGridElement['columns'];
-        /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`. */
+        /** Minimum column width of the responsive grid: `xs`, `sm`, `md` (default), `lg`, `xl`, or a number of pixels such as `240` (the Astryx `minWidth`). */
         min?: UndGridElement['min'];
         'prop:min'?: UndGridElement['min'];
-        /** Gap between cells, a space token step (`0` to `32`). */
+        /** Gap between cells, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4`. */
         gap?: UndGridElement['gap'];
         'prop:gap'?: UndGridElement['gap'];
+        /** Gap between rows, a space step. Wins over `gap` for rows. */
+        'row-gap'?: UndGridElement['rowGap'];
+        'prop:rowGap'?: UndGridElement['rowGap'];
+        /** Gap between columns, a space step. Wins over `gap` for columns. */
+        'column-gap'?: UndGridElement['columnGap'];
+        'prop:columnGap'?: UndGridElement['columnGap'];
         /** Cross-axis alignment of the items. */
         'align-items'?: UndGridElement['alignItems'];
         'prop:alignItems'?: UndGridElement['alignItems'];
+        /** Inline-axis alignment of the items in their cells (the Astryx `justify`). */
+        'justify-items'?: UndGridElement['justifyItems'];
+        'prop:justifyItems'?: UndGridElement['justifyItems'];
         /** Back-fills holes left by wide items (visual order may differ from DOM order). */
         dense?: boolean;
         'prop:dense'?: UndGridElement['dense'];
+        /** Caps the number of responsive columns (1 to 12). The columns that are present still fill the row, so a single column on a phone is full width. Ignored when `columns` is set. */
+        'max-columns'?: UndGridElement['maxColumns'];
+        'prop:maxColumns'?: UndGridElement['maxColumns'];
+        /** Responsive tracks: `fit` (default) stretches the items to fill the row, `fill` keeps empty tracks so every column has the same width. */
+        repeat?: UndGridElement['repeat'];
+        'prop:repeat'?: UndGridElement['repeat'];
+        /** Height of every implicit row in pixels (`grid-auto-rows`), for masonry-like layouts with `und-grid-item row-span`. */
+        'row-height'?: UndGridElement['rowHeight'];
+        'prop:rowHeight'?: UndGridElement['rowHeight'];
       };
       'und-grid-item': SolidJSX.HTMLAttributes<UndGridItemElement> & {
         /** Columns to span (1 to 12), or `full` for the whole row. */
@@ -1116,12 +1221,30 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Outline level, 1 to 6. It becomes the element (`h1` to `h6`); anything else falls back to 2. */
         level?: UndHeadingElement['level'];
         'prop:level'?: UndHeadingElement['level'];
-        /** Visual size. Defaults by level (1 `xl`, 2 `lg`, 3 `md`, 4 to 6 `sm`). */
+        /** Visual size. Defaults by level (1 `xl`, 2 `lg`, 3 `md`, 4 `sm`, 5 `xs`, 6 `2xs`). */
         size?: UndHeadingElement['size'];
         'prop:size'?: UndHeadingElement['size'];
+        /** Display type (`display-1` largest to `display-3`); wins over `size`. */
+        type?: UndHeadingElement['type'];
+        'prop:type'?: UndHeadingElement['type'];
         /** Color intent. */
         tone?: UndHeadingElement['tone'];
         'prop:tone'?: UndHeadingElement['tone'];
+        /** Font weight. Unset keeps the weight of the size (semibold, or regular for display types). */
+        weight?: UndHeadingElement['weight'];
+        'prop:weight'?: UndHeadingElement['weight'];
+        /** Text alignment (logical: `start`, `center`, `end`). */
+        align?: UndHeadingElement['align'];
+        'prop:align'?: UndHeadingElement['align'];
+        /** Line wrapping (default `balance`). */
+        'text-wrap'?: UndHeadingElement['textWrap'];
+        'prop:textWrap'?: UndHeadingElement['textWrap'];
+        /** Clamps the heading to this many lines with an ellipsis (visual only). */
+        lines?: UndHeadingElement['lines'];
+        'prop:lines'?: UndHeadingElement['lines'];
+        /** Draws a line through the text. */
+        strikethrough?: boolean;
+        'prop:strikethrough'?: UndHeadingElement['strikethrough'];
       };
       'und-hover-card': SolidJSX.HTMLAttributes<UndHoverCardElement> & {
         /** Whether the card is visible. Set it to show or hide the card from code. */
@@ -1160,9 +1283,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name. Without it the icon is decorative and hidden from assistive technology. */
         label?: UndIconElement['label'];
         'prop:label'?: UndIconElement['label'];
-        /** Fixed size; without it the icon is `1em` (or `--und-icon-size`). */
+        /** Fixed size: `xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32 px (`xsm` is an alias of `xs`). Without it the icon is `1em` (or `--und-icon-size`). */
         size?: UndIconElement['size'];
         'prop:size'?: UndIconElement['size'];
+        /** Color from the theme: primary, secondary, tertiary, disabled, accent, info, success, warning, danger (or error), or a hue (blue, red, green, gray, cyan, teal, yellow, orange, pink, purple). Unset inherits the text color. */
+        tone?: UndIconElement['tone'];
+        'prop:tone'?: UndIconElement['tone'];
         /** Mirrors the icon in right-to-left text (arrows, chevrons, "back"). */
         'flip-rtl'?: boolean;
         'prop:flipRtl'?: UndIconElement['flipRtl'];
@@ -1313,6 +1439,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'onChange'?: (event: Event) => void;
       };
       'und-kbd': SolidJSX.HTMLAttributes<UndKbdElement> & {
+        /** A whole shortcut, keys joined by `+` (`mod+k`, `shift+plus`, `esc`). Special keys: mod (Command on Apple, Ctrl elsewhere), ctrl, alt, shift, meta, enter, backspace, escape, tab, up, down, left, right, plus. */
+        keys?: UndKbdElement['keys'];
+        'prop:keys'?: UndKbdElement['keys'];
       };
       'und-lightbox': SolidJSX.HTMLAttributes<UndLightboxElement> & {
         /** The images, instead of `<img>` children. */
@@ -1668,6 +1797,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** The container to scan, as an element. Property only; wins over `target`. */
         targetElement?: UndOutlineElement['targetElement'];
         'prop:targetElement'?: UndOutlineElement['targetElement'];
+        /** Row spacing: `default` or `compact` (half the block padding), as in Astryx. */
+        density?: UndOutlineElement['density'];
+        'prop:density'?: UndOutlineElement['density'];
         'onUnd-current-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-overflow-list': SolidJSX.HTMLAttributes<UndOverflowListElement> & {
@@ -1742,7 +1874,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** A horizontal bar or a ring. */
         variant?: UndProgressElement['variant'];
         'prop:variant'?: UndProgressElement['variant'];
-        /** Color intent of the indicator. */
+        /** Color intent of the indicator (`neutral` is the secondary text colour). */
         tone?: UndProgressElement['tone'];
         'prop:tone'?: UndProgressElement['tone'];
         /** Thickness (linear) or diameter (circular). */
@@ -1754,6 +1886,15 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Overrides the spoken value, such as "3 of 10 files". */
         'value-text'?: UndProgressElement['valueText'];
         'prop:valueText'?: UndProgressElement['valueText'];
+        /** Shows the label above the bar. */
+        'show-label'?: boolean;
+        'prop:showLabel'?: UndProgressElement['showLabel'];
+        /** Shows the value text above the bar, at the inline end (not when indeterminate). */
+        'show-value'?: boolean;
+        'prop:showValue'?: UndProgressElement['showValue'];
+        /** Dims the bar and its text, for a cancelled or paused task. */
+        disabled?: boolean;
+        'prop:disabled'?: UndProgressElement['disabled'];
       };
       'und-radio': SolidJSX.HTMLAttributes<UndRadioElement> & {
         /** Value submitted, and the group's `value`, when this option is checked. */
@@ -1876,12 +2017,36 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the region. Takes precedence over the heading text. */
         label?: UndSectionElement['label'];
         'prop:label'?: UndSectionElement['label'];
-        /** Inner padding, a space token step (`0` to `32`). */
+        /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px). */
         padding?: UndSectionElement['padding'];
         'prop:padding'?: UndSectionElement['padding'];
-        /** Background: `default` (none) or `subtle`. */
+        /** Inline (start and end) padding, a space step. Wins over `padding`. */
+        'padding-inline'?: UndSectionElement['paddingInline'];
+        'prop:paddingInline'?: UndSectionElement['paddingInline'];
+        /** Block (top and bottom) padding, a space step. Wins over `padding`. */
+        'padding-block'?: UndSectionElement['paddingBlock'];
+        'prop:paddingBlock'?: UndSectionElement['paddingBlock'];
+        /** Inline-start padding, a space step. Wins over `padding-inline`. */
+        'padding-inline-start'?: UndSectionElement['paddingInlineStart'];
+        'prop:paddingInlineStart'?: UndSectionElement['paddingInlineStart'];
+        /** Inline-end padding, a space step. Wins over `padding-inline`. */
+        'padding-inline-end'?: UndSectionElement['paddingInlineEnd'];
+        'prop:paddingInlineEnd'?: UndSectionElement['paddingInlineEnd'];
+        /** Block-start padding, a space step. Wins over `padding-block`. */
+        'padding-block-start'?: UndSectionElement['paddingBlockStart'];
+        'prop:paddingBlockStart'?: UndSectionElement['paddingBlockStart'];
+        /** Block-end padding, a space step. Wins over `padding-block`. */
+        'padding-block-end'?: UndSectionElement['paddingBlockEnd'];
+        'prop:paddingBlockEnd'?: UndSectionElement['paddingBlockEnd'];
+        /** Background: `section` (default, the surface colour), `transparent` or `muted`. */
+        variant?: UndSectionElement['variant'];
+        'prop:variant'?: UndSectionElement['variant'];
+        /** Legacy background, wins over `variant`: `default` (none) or `subtle`. */
         tone?: UndSectionElement['tone'];
         'prop:tone'?: UndSectionElement['tone'];
+        /** Sides with a divider border, space separated: `top`, `bottom`, `start`, `end`. */
+        dividers?: UndSectionElement['dividers'];
+        'prop:dividers'?: UndSectionElement['dividers'];
       };
       'und-segmented-control': SolidJSX.HTMLAttributes<UndSegmentedControlElement> & {
         /** Layout of the segments. Unlike a plain radio group, a segmented control is horizontal by default. The arrow keys work in both directions either way. */
@@ -1973,6 +2138,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `checkbox` toggles on its own; `radio` selects one card of those that share a `name`. */
         type?: UndSelectableCardElement['type'];
         'prop:type'?: UndSelectableCardElement['type'];
+        /** Hides the check circle or box: the selected ring alone shows the state. The native input stays for keyboard, forms and assistive technology. */
+        'hide-indicator'?: boolean;
+        'prop:hideIndicator'?: UndSelectableCardElement['hideIndicator'];
         /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
         checked?: boolean;
         'prop:checked'?: UndSelectableCardElement['checked'];
@@ -2068,6 +2236,15 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Number of text lines (`text` shape). The last of several lines is shorter. */
         lines?: UndSkeletonElement['lines'];
         'prop:lines'?: UndSkeletonElement['lines'];
+        /** Corner radius: `none`/`0` square, `1` 4px, `2` 8px, `3`/`4` 12px (the default), `rounded` a pill. A circle stays round. */
+        radius?: UndSkeletonElement['radius'];
+        'prop:radius'?: UndSkeletonElement['radius'];
+        /** Animation: `pulse` (a stepped fade), `shimmer` (a moving highlight) or `none`. */
+        effect?: UndSkeletonElement['effect'];
+        'prop:effect'?: UndSkeletonElement['effect'];
+        /** Position in a group of skeletons; each step delays the fade by 100ms so the group fades in a wave. */
+        index?: UndSkeletonElement['index'];
+        'prop:index'?: UndSkeletonElement['index'];
       };
       'und-slider': SolidJSX.HTMLAttributes<UndSliderElement> & {
         /** The value (single mode) or the start of the range (range mode). */
@@ -2131,6 +2308,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Size of the spinner. */
         size?: UndSpinnerElement['size'];
         'prop:size'?: UndSpinnerElement['size'];
+        /** Colour: `default` (accent), `subtle` (secondary text colour), `on-media` (white, for dark or photo backgrounds) or `inherit` (the current text colour, such as inside a button). */
+        shade?: UndSpinnerElement['shade'];
+        'prop:shade'?: UndSpinnerElement['shade'];
         /** Accessible name. Localize it. */
         label?: UndSpinnerElement['label'];
         'prop:label'?: UndSpinnerElement['label'];
@@ -2139,10 +2319,10 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:decorative'?: UndSpinnerElement['decorative'];
       };
       'und-stack': SolidJSX.HTMLAttributes<UndStackElement> & {
-        /** Main axis: `column` (vertical) or `row` (horizontal). */
+        /** Main axis: `column` (default) or `vertical`, `row` or `horizontal`. */
         direction?: UndStackElement['direction'];
         'prop:direction'?: UndStackElement['direction'];
-        /** Gap between items, a space token step (`0` to `32`, for example `4`). */
+        /** Gap between items, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4`. */
         gap?: UndStackElement['gap'];
         'prop:gap'?: UndStackElement['gap'];
         /** Cross-axis alignment. */
@@ -2151,12 +2331,42 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Main-axis distribution. */
         'justify-content'?: UndStackElement['justifyContent'];
         'prop:justifyContent'?: UndStackElement['justifyContent'];
-        /** Lets items wrap onto further lines. */
-        wrap?: boolean;
+        /** Horizontal alignment whatever the direction: the main axis of a row (`start`, `center`, `end`, `between`, `around`, `evenly`), the cross axis of a column (`start`, `center`, `end`, `stretch`). Wins over `align-items` and `justify-content`. */
+        'h-align'?: UndStackElement['hAlign'];
+        'prop:hAlign'?: UndStackElement['hAlign'];
+        /** Vertical alignment whatever the direction: the cross axis of a row (`start`, `center`, `end`, `stretch`), the main axis of a column (`start`, `center`, `end`, `between`, `around`, `evenly`). */
+        'v-align'?: UndStackElement['vAlign'];
+        'prop:vAlign'?: UndStackElement['vAlign'];
+        /** Lets items wrap onto further lines. A bare attribute wraps; the values `wrap`, `wrap-reverse` and `nowrap` are accepted too. */
+        wrap?: UndStackElement['wrap'];
         'prop:wrap'?: UndStackElement['wrap'];
         /** Shrinks to its content instead of filling the line. */
         inline?: boolean;
         'prop:inline'?: UndStackElement['inline'];
+        /** Scrolls its own overflow (`overflow: auto`). Give it a size, and an `aria-label` plus `tabindex="0"` when the content has nothing focusable. */
+        scrollable?: boolean;
+        'prop:scrollable'?: UndStackElement['scrollable'];
+        /** Padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). */
+        padding?: UndStackElement['padding'];
+        'prop:padding'?: UndStackElement['padding'];
+        /** Inline (start and end) padding, a space step. Wins over `padding`. */
+        'padding-inline'?: UndStackElement['paddingInline'];
+        'prop:paddingInline'?: UndStackElement['paddingInline'];
+        /** Block (top and bottom) padding, a space step. Wins over `padding`. */
+        'padding-block'?: UndStackElement['paddingBlock'];
+        'prop:paddingBlock'?: UndStackElement['paddingBlock'];
+        /** Inline-start padding, a space step. Wins over `padding-inline`. */
+        'padding-inline-start'?: UndStackElement['paddingInlineStart'];
+        'prop:paddingInlineStart'?: UndStackElement['paddingInlineStart'];
+        /** Inline-end padding, a space step. Wins over `padding-inline`. */
+        'padding-inline-end'?: UndStackElement['paddingInlineEnd'];
+        'prop:paddingInlineEnd'?: UndStackElement['paddingInlineEnd'];
+        /** Block-start padding, a space step. Wins over `padding-block`. */
+        'padding-block-start'?: UndStackElement['paddingBlockStart'];
+        'prop:paddingBlockStart'?: UndStackElement['paddingBlockStart'];
+        /** Block-end padding, a space step. Wins over `padding-block`. */
+        'padding-block-end'?: UndStackElement['paddingBlockEnd'];
+        'prop:paddingBlockEnd'?: UndStackElement['paddingBlockEnd'];
       };
       'und-status-dot': SolidJSX.HTMLAttributes<UndStatusDotElement> & {
         /** Color intent and shape. */
@@ -2165,6 +2375,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of a dot that has no visible text ("Online"). Ignored when the element has text. */
         label?: UndStatusDotElement['label'];
         'prop:label'?: UndStatusDotElement['label'];
+        /** `auto` draws a different shape per tone; `dot` a round dot for every tone (only next to visible text). */
+        shape?: UndStatusDotElement['shape'];
+        'prop:shape'?: UndStatusDotElement['shape'];
+        /** Pulses the dot to show ongoing activity (still under reduced motion). */
+        pulse?: boolean;
+        'prop:pulse'?: UndStatusDotElement['pulse'];
       };
       'und-step': SolidJSX.HTMLAttributes<UndStepElement> & {
         /** Visible label (or pass the label as children). */
@@ -2323,12 +2539,27 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Type scale step. `inherit` keeps the surrounding font size and line height. */
         size?: UndTextElement['size'];
         'prop:size'?: UndTextElement['size'];
+        /** Type role from the Astryx scale; wins over `size`. `body` 14/20, `large` 17/24 semibold, `label` 14/20 medium, `supporting` 12/20, `code` 14/20 monospace, `display-1` to `display-3` 42, 35 and 29 px regular. */
+        type?: UndTextElement['type'];
+        'prop:type'?: UndTextElement['type'];
         /** Font weight. Unset keeps the weight of the size. */
         weight?: UndTextElement['weight'];
         'prop:weight'?: UndTextElement['weight'];
         /** Color intent. */
         tone?: UndTextElement['tone'];
         'prop:tone'?: UndTextElement['tone'];
+        /** Text alignment (logical: `start`, `center`, `end`). */
+        align?: UndTextElement['align'];
+        'prop:align'?: UndTextElement['align'];
+        /** Line wrapping. */
+        'text-wrap'?: UndTextElement['textWrap'];
+        'prop:textWrap'?: UndTextElement['textWrap'];
+        /** Draws a line through the text. */
+        strikethrough?: boolean;
+        'prop:strikethrough'?: UndTextElement['strikethrough'];
+        /** Uses tabular (equal width) numbers, for figures that line up. */
+        tabular?: boolean;
+        'prop:tabular'?: UndTextElement['tabular'];
         /** Clamps the text to this many lines and ends it with an ellipsis (visual only; the full text stays available to assistive technology). Unset or 0 shows all of it. A clamped text is block level. */
         lines?: UndTextElement['lines'];
         'prop:lines'?: UndTextElement['lines'];
@@ -2477,8 +2708,24 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Image loading strategy. */
         loading?: UndThumbnailElement['loading'];
         'prop:loading'?: UndThumbnailElement['loading'];
+        /** Shows that the image is uploading or loading: a spinner over the image, or a shimmer while there is no image. Sets `aria-busy` on the host. */
+        busy?: boolean;
+        'prop:busy'?: UndThumbnailElement['busy'];
+        /** Dims the thumbnail and makes the remove button inert. */
+        disabled?: boolean;
+        'prop:disabled'?: UndThumbnailElement['disabled'];
+        /** Adds an overlaid remove button that fires `und-remove`. */
+        removable?: boolean;
+        'prop:removable'?: UndThumbnailElement['removable'];
+        /** When the remove button shows: `hover` (on hover and keyboard focus, and always on touch screens) or `always`. */
+        'show-remove-on'?: UndThumbnailElement['showRemoveOn'];
+        'prop:showRemoveOn'?: UndThumbnailElement['showRemoveOn'];
+        /** Accessible name of the remove button (localise it, and name the file, for example "Remove beach.jpg"). */
+        'remove-label'?: UndThumbnailElement['removeLabel'];
+        'prop:removeLabel'?: UndThumbnailElement['removeLabel'];
         'onUnd-load'?: (event: CustomEvent<undefined>) => void;
         'onUnd-error'?: (event: CustomEvent<undefined>) => void;
+        'onUnd-remove'?: (event: CustomEvent<undefined>) => void;
       };
       'und-time-input': SolidJSX.HTMLAttributes<UndTimeInputElement> & {
         /** The time, `HH:MM` (24-hour), or empty. */
@@ -2589,6 +2836,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** BCP 47 language tag. Default: the `lang` of the page or an ancestor. */
         locale?: UndTimestampElement['locale'];
         'prop:locale'?: UndTimestampElement['locale'];
+        /** Text style: `supporting` (12px), `body` (14px) or `inherit` (the surrounding text). */
+        type?: UndTimestampElement['type'];
+        'prop:type'?: UndTimestampElement['type'];
+        /** Text colour: `secondary`, `primary` or `inherit`. */
+        color?: UndTimestampElement['color'];
+        'prop:color'?: UndTimestampElement['color'];
       };
       'und-toast': SolidJSX.HTMLAttributes<UndToastElement> & {
         /** The title. */
@@ -2662,6 +2915,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the remove button; `{label}` is replaced by the token text. */
         'remove-label'?: UndTokenElement['removeLabel'];
         'prop:removeLabel'?: UndTokenElement['removeLabel'];
+        /** Height: `sm` 20px, `md` 24px, `lg` 28px. */
+        size?: UndTokenElement['size'];
+        'prop:size'?: UndTokenElement['size'];
+        /** Colour: `default` (a neutral tint) or a categorical colour (a tinted fill with dark text). */
+        color?: UndTokenElement['color'];
+        'prop:color'?: UndTokenElement['color'];
         'onUnd-remove'?: (event: CustomEvent<unknown>) => void;
       };
       'und-tokenizer': SolidJSX.HTMLAttributes<UndTokenizerElement> & {

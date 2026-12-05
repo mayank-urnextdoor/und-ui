@@ -7,7 +7,7 @@ import '@und-ui/core/badge.js';
 import type { UndBadge as UndBadgeElement } from '@und-ui/core';
 
 export interface UndBadgeProps
-  extends Omit<HTMLAttributes<UndBadgeElement>, 'tone' | 'variant' | 'size' | 'dot'> {
+  extends Omit<HTMLAttributes<UndBadgeElement>, 'tone' | 'variant' | 'size' | 'dot' | 'color'> {
   /** Color intent. */
   tone?: UndBadgeElement['tone'];
   /** Visual style. */
@@ -16,6 +16,8 @@ export interface UndBadgeProps
   size?: UndBadgeElement['size'];
   /** Shows a status dot before the text (decorative; the text carries the meaning). */
   dot?: UndBadgeElement['dot'];
+  /** Categorical colour (a tinted fill with dark text); overrides `tone`. */
+  color?: UndBadgeElement['color'];
   ref?: Ref<UndBadgeElement>;
 }
 

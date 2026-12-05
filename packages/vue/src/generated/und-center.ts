@@ -17,6 +17,24 @@ export const UndCenter = defineComponent({
     intrinsic: { type: Boolean as PropType<UndCenterElement['intrinsic']>, default: undefined },
     /** Centers the text too. */
     text: { type: Boolean as PropType<UndCenterElement['text']>, default: undefined },
+    /** Astryx flex centering: `both`, `horizontal` or `vertical`. Unset keeps the max-width column. */
+    axis: { type: String as PropType<UndCenterElement['axis']>, default: undefined },
+    /** An inline flex box that centers its content (both axes unless `axis` says otherwise). */
+    inline: { type: Boolean as PropType<UndCenterElement['inline']>, default: undefined },
+    /** Padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Replaces the gutter. */
+    padding: { type: String as PropType<UndCenterElement['padding']>, default: undefined },
+    /** Inline (start and end) padding, a space step. Wins over `padding`. */
+    paddingInline: { type: String as PropType<UndCenterElement['paddingInline']>, default: undefined },
+    /** Block (top and bottom) padding, a space step. Wins over `padding`. */
+    paddingBlock: { type: String as PropType<UndCenterElement['paddingBlock']>, default: undefined },
+    /** Inline-start padding, a space step. Wins over `padding-inline`. */
+    paddingInlineStart: { type: String as PropType<UndCenterElement['paddingInlineStart']>, default: undefined },
+    /** Inline-end padding, a space step. Wins over `padding-inline`. */
+    paddingInlineEnd: { type: String as PropType<UndCenterElement['paddingInlineEnd']>, default: undefined },
+    /** Block-start padding, a space step. Wins over `padding-block`. */
+    paddingBlockStart: { type: String as PropType<UndCenterElement['paddingBlockStart']>, default: undefined },
+    /** Block-end padding, a space step. Wins over `padding-block`. */
+    paddingBlockEnd: { type: String as PropType<UndCenterElement['paddingBlockEnd']>, default: undefined },
   },
   emits: {
   },

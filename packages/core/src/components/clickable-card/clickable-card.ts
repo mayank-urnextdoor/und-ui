@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, type CSSResultGroup, type TemplateResult } from 'lit';
 import { UndCard } from '../card/card.js';
 
@@ -25,6 +26,9 @@ import { UndCard } from '../card/card.js';
  * @cssprop [--und-card-padding] - Inner padding.
  * @cssprop [--und-card-radius] - Corner radius.
  * @cssprop [--und-card-bg] - Background.
+ * @cssprop [--und-card-heading-size] - Font size of the heading (17px by default).
+ * @cssprop [--und-card-overlay-hover] - Tint over the card on hover.
+ * @cssprop [--und-card-overlay-pressed] - Tint over the card while pressed.
  */
 export class UndClickableCard extends UndCard {
   static override tagName = 'und-clickable-card';
@@ -43,12 +47,16 @@ export class UndClickableCard extends UndCard {
           cursor: pointer;
         }
 
+        .interactive {
+          cursor: pointer;
+        }
+
         :host([disabled]) .card {
-          opacity: var(--und-disabled-opacity, 0.55);
+          opacity: var(--und-disabled-opacity, 0.5);
         }
 
         button.link:disabled {
-          cursor: not-allowed;
+          cursor: default;
         }
 
         @media (forced-colors: active) {

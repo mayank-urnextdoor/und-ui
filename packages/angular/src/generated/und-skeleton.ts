@@ -31,4 +31,31 @@ export class UndSkeleton {
   get lines(): UndSkeletonElement['lines'] {
     return this.#el.lines;
   }
+
+  /** Corner radius: `none`/`0` square, `1` 4px, `2` 8px, `3`/`4` 12px (the default), `rounded` a pill. A circle stays round. */
+  @Input()
+  set radius(value: UndSkeletonElement['radius']) {
+    this.#el.radius = value;
+  }
+  get radius(): UndSkeletonElement['radius'] {
+    return this.#el.radius;
+  }
+
+  /** Animation: `pulse` (a stepped fade), `shimmer` (a moving highlight) or `none`. */
+  @Input()
+  set effect(value: UndSkeletonElement['effect']) {
+    this.#el.effect = value;
+  }
+  get effect(): UndSkeletonElement['effect'] {
+    return this.#el.effect;
+  }
+
+  /** Position in a group of skeletons; each step delays the fade by 100ms so the group fades in a wave. */
+  @Input()
+  set index(value: UndSkeletonElement['index']) {
+    this.#el.index = value;
+  }
+  get index(): UndSkeletonElement['index'] {
+    return this.#el.index;
+  }
 }

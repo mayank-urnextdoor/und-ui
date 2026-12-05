@@ -64,7 +64,7 @@ describe('und-skeleton', () => {
 
   it('stops the shimmer under reduced motion', async () => {
     const moving = await fixture<UndSkeleton>(html`<und-skeleton></und-skeleton>`);
-    expect(getComputedStyle(bones(moving)[0]!).animationName).toBe('und-skeleton-shimmer');
+    expect(getComputedStyle(bones(moving)[0]!).animationName).toBe('und-skeleton-fade');
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
     await vi.waitFor(() =>
       expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true),

@@ -1,12 +1,17 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-text: the CSS-only twin of <und-text>.
  *
  *   <span class="und-text und-text--sm und-text--muted">Posted by Asha Rao</span>
  *   <p class="und-text und-text--clamp">A long description...</p>
  *
- * Sizes: --inherit, --xs, --sm, --lg (default is md). Weights: --medium,
- * --semibold, --bold. Tones: --muted, --subtle, --accent, --success,
- * --warning, --danger. For clamping add --clamp and set the --_lines custom
+ * Sizes: --inherit, --xs, --sm, --lg (default is md). Types (win over
+ * sizes): --body, --large, --label, --supporting, --code, --display-1,
+ * --display-2, --display-3. Weights: --regular, --medium, --semibold, --bold.
+ * Tones: --muted, --subtle, --accent, --success, --warning, --danger,
+ * --disabled, --inherit-color. Also --center, --end, --nowrap, --balance,
+ * --pretty, --strikethrough, --tabular. For clamping add --clamp and set the --_lines custom
  * property in your own CSS (the element sets it for you); the default is one
  * line. Truncation is visual only: the whole text stays in the page.
  */
@@ -15,14 +20,16 @@
     --_size: var(--und-text-body-md-size, 1rem);
     --_lh: var(--und-text-body-md-lh, 1.5);
     --_lh-indic: var(--und-text-body-md-lh-indic, 1.75);
-    --_color: var(--und-fg-default, #23252c);
+    --_color: var(--und-fg-default, #0a1317);
     --_weight: var(--und-font-weight-regular, 400);
+    --_family: inherit;
 
     color: var(--_color);
+    font-family: var(--_family);
     font-size: var(--_size);
     font-weight: var(--_weight);
     line-height: var(--_lh);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .und-text--inherit {
@@ -49,6 +56,67 @@
     --_lh-indic: var(--und-text-body-lg-lh-indic, 1.8);
   }
 
+  .und-text--body {
+    --_size: var(--und-text-body-sm-size, 0.875rem);
+    --_lh: 1.4286;
+    --_lh-indic: var(--und-text-body-sm-lh-indic, 1.7);
+    --_weight: var(--und-font-weight-regular, 400);
+  }
+
+  .und-text--large {
+    --_size: var(--und-text-body-lg-size, 1.0625rem);
+    --_lh: 1.4118;
+    --_lh-indic: var(--und-text-body-lg-lh-indic, 1.8);
+    --_weight: var(--und-font-weight-semibold, 600);
+  }
+
+  .und-text--label {
+    --_size: var(--und-text-label-md-size, 0.875rem);
+    --_lh: 1.4286;
+    --_lh-indic: var(--und-text-label-md-lh-indic, 1.7);
+    --_weight: var(--und-text-label-md-weight, 500);
+  }
+
+  .und-text--supporting {
+    --_size: var(--und-text-caption-size, 0.75rem);
+    --_lh: 1.6667;
+    --_lh-indic: var(--und-text-caption-lh-indic, 1.8);
+    --_weight: var(--und-font-weight-regular, 400);
+  }
+
+  .und-text--code {
+    --_size: var(--und-text-body-sm-size, 0.875rem);
+    --_lh: 1.4286;
+    --_lh-indic: var(--und-text-code-lh-indic, 1.7);
+    --_weight: var(--und-font-weight-regular, 400);
+    --_family: var(--und-typeface-code, 'SF Mono', Monaco, Consolas, monospace);
+  }
+
+  .und-text--display-1 {
+    --_size: var(--und-text-display-2xl-size, 2.625rem);
+    --_lh: 1.2381;
+    --_lh-indic: var(--und-text-display-2xl-lh-indic, 1.35);
+    --_weight: var(--und-font-weight-regular, 400);
+  }
+
+  .und-text--display-2 {
+    --_size: var(--und-text-display-xl-size, 2.1875rem);
+    --_lh: 1.2571;
+    --_lh-indic: var(--und-text-display-xl-lh-indic, 1.35);
+    --_weight: var(--und-font-weight-regular, 400);
+  }
+
+  .und-text--display-3 {
+    --_size: var(--und-text-display-lg-size, 1.8125rem);
+    --_lh: 1.2414;
+    --_lh-indic: var(--und-text-display-lg-lh-indic, 1.35);
+    --_weight: var(--und-font-weight-regular, 400);
+  }
+
+  .und-text--regular {
+    --_weight: var(--und-font-weight-regular, 400);
+  }
+
   .und-text--medium {
     --_weight: var(--und-font-weight-medium, 500);
   }
@@ -62,27 +130,63 @@
   }
 
   .und-text--muted {
-    --_color: var(--und-fg-muted, #62646e);
+    --_color: var(--und-fg-muted, #445564);
   }
 
   .und-text--subtle {
-    --_color: var(--und-fg-subtle, #62646e);
+    --_color: var(--und-fg-subtle, #4e606f);
   }
 
   .und-text--accent {
-    --_color: var(--und-accent-fg, #4b4dd5);
+    --_color: var(--und-accent-fg, #0064e0);
   }
 
   .und-text--success {
-    --_color: var(--und-status-success-fg, #03793c);
+    --_color: var(--und-status-success-fg, #09441f);
   }
 
   .und-text--warning {
-    --_color: var(--und-status-warning-fg, #835d02);
+    --_color: var(--und-status-warning-fg, #753f07);
   }
 
   .und-text--danger {
-    --_color: var(--und-status-danger-fg, #b81e27);
+    --_color: var(--und-status-danger-fg, #7b0210);
+  }
+
+  .und-text--disabled {
+    --_color: var(--und-fg-disabled, #a4b0bc);
+  }
+
+  .und-text--inherit-color {
+    --_color: currentcolor;
+  }
+
+  .und-text--center {
+    text-align: center;
+  }
+
+  .und-text--end {
+    text-align: end;
+  }
+
+  .und-text--nowrap {
+    text-wrap: nowrap;
+  }
+
+  .und-text--balance {
+    text-wrap: balance;
+  }
+
+  .und-text--pretty {
+    text-wrap: pretty;
+  }
+
+  .und-text--strikethrough {
+    text-decoration-line: line-through;
+  }
+
+  .und-text--tabular {
+    font-variant-numeric: tabular-nums;
   }
 
   .und-text--clamp {

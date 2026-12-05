@@ -7,9 +7,13 @@ import '@und-ui/core/divider.js';
 import type { UndDivider as UndDividerElement } from '@und-ui/core';
 
 export interface UndDividerProps
-  extends Omit<HTMLAttributes<UndDividerElement>, 'orientation' | 'decorative'> {
+  extends Omit<HTMLAttributes<UndDividerElement>, 'orientation' | 'variant' | 'fullBleed' | 'decorative'> {
   /** Direction of the line. */
   orientation?: UndDividerElement['orientation'];
+  /** Weight of the line: `subtle` (default) or `strong`. */
+  variant?: UndDividerElement['variant'];
+  /** Reaches past the container padding to its edges (`--und-divider-bleed`). */
+  fullBleed?: UndDividerElement['fullBleed'];
   /** Purely visual: hides the divider from assistive technology. */
   decorative?: UndDividerElement['decorative'];
   ref?: Ref<UndDividerElement>;

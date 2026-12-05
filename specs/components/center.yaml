@@ -31,6 +31,44 @@ props:
     default: false
     attribute: text
     description: Centers the text too.
+  axis:
+    type: enum
+    values: [both, horizontal, vertical]
+    attribute: axis
+    description: 'Astryx flex centering: a full-width flex box that centers its children on both axes or one. Unset keeps the max-width column.'
+  inline:
+    type: boolean
+    default: false
+    attribute: inline
+    description: An inline flex box that centers its content.
+  padding:
+    type: string
+    attribute: padding
+    description: 'Padding on every side, a space step (0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 or 32). Replaces the gutter.'
+  paddingInline:
+    type: string
+    attribute: padding-inline
+    description: Inline (start and end) padding, a space step. Wins over padding.
+  paddingBlock:
+    type: string
+    attribute: padding-block
+    description: Block (top and bottom) padding, a space step. Wins over padding.
+  paddingInlineStart:
+    type: string
+    attribute: padding-inline-start
+    description: Inline-start padding, a space step. Wins over padding-inline.
+  paddingInlineEnd:
+    type: string
+    attribute: padding-inline-end
+    description: Inline-end padding, a space step. Wins over padding-inline.
+  paddingBlockStart:
+    type: string
+    attribute: padding-block-start
+    description: Block-start padding, a space step. Wins over padding-block.
+  paddingBlockEnd:
+    type: string
+    attribute: padding-block-end
+    description: Block-end padding, a space step. Wins over padding-block.
 
 slots:
   default: The content to center.

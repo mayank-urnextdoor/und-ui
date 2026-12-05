@@ -32,7 +32,7 @@ export class UndAvatar {
     return this.#el.name;
   }
 
-  /** Size of the avatar. */
+  /** Size of the avatar: `xs` 20px, `sm` 24px, `md` 36px, `lg` 48px, `xl` 128px. */
   @Input()
   set size(value: UndAvatarElement['size']) {
     this.#el.size = value;
@@ -41,7 +41,7 @@ export class UndAvatar {
     return this.#el.size;
   }
 
-  /** Corner style. */
+  /** Corner style: `circle`, `rounded` (8px corners) or `square`. */
   @Input()
   set shape(value: UndAvatarElement['shape']) {
     this.#el.shape = value;
@@ -50,7 +50,7 @@ export class UndAvatar {
     return this.#el.shape;
   }
 
-  /** Presence indicator. It is part of the accessible name, not color only. */
+  /** Presence indicator. It is part of the accessible name, and each status has its own look besides colour (offline is a hollow ring, busy a minus bar). */
   @Input()
   set status(value: UndAvatarElement['status']) {
     this.#el.status = value;
