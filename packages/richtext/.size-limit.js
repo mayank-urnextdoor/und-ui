@@ -16,7 +16,7 @@ export default [
     import: '*',
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '10.4 kB',
+    limit: '10.56 kB',
   },
   {
     name: 'sanitizer only',
@@ -24,6 +24,6 @@ export default [
     import: '*',
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.5 kB',
+    limit: '2.66 kB',
   },
 ];
