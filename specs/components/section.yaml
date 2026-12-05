@@ -19,16 +19,49 @@ props:
     type: string
     attribute: label
     description: Accessible name of the region. Takes precedence over the heading text.
-  padding:
-    type: string
-    attribute: padding
-    description: 'Inner padding, a space token step (0 to 32).'
   tone:
     type: enum
     values: [default, subtle]
-    default: default
     attribute: tone
-    description: 'Background: none, or the subtle surface.'
+    description: 'Legacy background, wins over variant: none, or the subtle surface.'
+  variant:
+    type: enum
+    values: [section, transparent, muted]
+    default: section
+    attribute: variant
+    description: 'Background (Astryx Section): the surface colour, transparent or muted.'
+  dividers:
+    type: string
+    attribute: dividers
+    description: 'Sides with a divider border, space separated: top, bottom, start, end.'
+  padding:
+    type: string
+    attribute: padding
+    description: 'Padding on every side, a space step (0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 or 32). Default 4 (16 px).'
+  paddingInline:
+    type: string
+    attribute: padding-inline
+    description: Inline (start and end) padding, a space step. Wins over padding.
+  paddingBlock:
+    type: string
+    attribute: padding-block
+    description: Block (top and bottom) padding, a space step. Wins over padding.
+  paddingInlineStart:
+    type: string
+    attribute: padding-inline-start
+    description: Inline-start padding, a space step. Wins over padding-inline.
+  paddingInlineEnd:
+    type: string
+    attribute: padding-inline-end
+    description: Inline-end padding, a space step. Wins over padding-inline.
+  paddingBlockStart:
+    type: string
+    attribute: padding-block-start
+    description: Block-start padding, a space step. Wins over padding-block.
+  paddingBlockEnd:
+    type: string
+    attribute: padding-block-end
+    description: Block-end padding, a space step. Wins over padding-block.
 
 slots:
   default: Section content.
@@ -37,7 +70,10 @@ slots:
 states: [enabled]
 
 tokens:
-  padding: space.0
+  padding: space.4
+  background: bg.surface
+  variant.muted.background: bg.muted
+  divider.border: border.subtle
   tone.subtle.background: bg.subtle
   gap: gap.stack.md
 

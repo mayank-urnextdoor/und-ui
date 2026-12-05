@@ -42,6 +42,12 @@ props:
     type: string
     attribute: current
     description: id of the current section. Updated while reading; set it to override.
+  density:
+    type: enum
+    values: [default, compact]
+    default: default
+    attribute: density
+    description: Row spacing; compact halves the block padding (Astryx density).
   items:
     type: string
     attribute: null
