@@ -54,14 +54,95 @@ The colour palettes and spring curves come from a generator in `src/`, so anyone
 
 ### Themes
 
-| Theme             | Accent                                              | Neutral                   | Radius | Tempo / character | Density / glass      | Modes         |
-| ----------------- | --------------------------------------------------- | ------------------------- | ------ | ----------------- | -------------------- | ------------- |
-| `ujala` (default) | UND Indigo `#504bf2`, white text                    | Slate Dusk (h 275)        | 1.0    | 1.0 / standard    | comfortable / chrome | light, dark   |
-| `kesar`           | Saffron `#f68001`, dark text, neutral-12 focus ring | warm (h 60)               | 1.25   | 1.0 / expressive  | comfortable / on     | light, dark   |
-| `neem`            | Green `#018241`                                     | sage (h 150)              | 1.0    | 1.0 / crisp       | comfortable / off    | light, dark   |
-| `mitti`           | Terracotta `#bb4d2a`, serif headings                | sand (h 70), cream canvas | 1.5    | 1.15 / standard   | comfortable / off    | light, dark   |
-| `raat`            | Indigo, step-11 glow                                | midnight (L1 0.13)        | 1.25   | 1.0 / expressive  | comfortable / on     | **dark only** |
-| `sutra`           | Neutral-12 solid, blue links                        | pure grey                 | 0.5    | 0.85 / crisp      | **compact** / off    | light, dark   |
+| Theme   | Accent                                              | Neutral                   | Radius | Tempo / character | Density / glass      | Modes         |
+| ------- | --------------------------------------------------- | ------------------------- | ------ | ----------------- | -------------------- | ------------- |
+| `ujala` | UND Indigo `#504bf2`, white text                    | Slate Dusk (h 275)        | 1.0    | 1.0 / standard    | comfortable / chrome | light, dark   |
+| `kesar` | Saffron `#f68001`, dark text, neutral-12 focus ring | warm (h 60)               | 1.25   | 1.0 / expressive  | comfortable / on     | light, dark   |
+| `neem`  | Green `#018241`                                     | sage (h 150)              | 1.0    | 1.0 / crisp       | comfortable / off    | light, dark   |
+| `mitti` | Terracotta `#bb4d2a`, serif headings                | sand (h 70), cream canvas | 1.5    | 1.15 / standard   | comfortable / off    | light, dark   |
+| `raat`  | Indigo, step-11 glow                                | midnight (L1 0.13)        | 1.25   | 1.0 / expressive  | comfortable / on     | **dark only** |
+| `sutra` | Neutral-12 solid, blue links                        | pure grey                 | 0.5    | 0.85 / crisp      | **compact** / off    | light, dark   |
+
+The default theme is now `nabh` (0.3). Un-themed pages get it; `ujala`, the default before 0.3,
+stays available unchanged as `data-und-theme="ujala"`.
+
+Palette themes carry literal light and dark colours, radii, type scale and motion ported from
+Astryx (MIT, (c) Meta Platforms, Inc.; see THIRD_PARTY_NOTICES.md), repaired to WCAG 2.2 AA where
+the source falls short (`src/themes/aa.ts` moves only the failing colour's OKLCH lightness, or
+softens a pastel status tint toward the page when no text colour can read on both):
+
+| Theme            | Look                                                        | Fonts (`@und-ui/fonts/themes/<name>.css`)           | Modes         |
+| ---------------- | ----------------------------------------------------------- | --------------------------------------------------- | ------------- |
+| `nabh` (default) | Sky blue `#0064e0` on cool greys, system fonts, crisp radii | system stack (nothing to download)                  | light, dark   |
+| `neutral`        | Restrained warm greys, near-black accent                    | Figtree                                             | light, dark   |
+| `stone`          | Warm stone and slate                                        | Figtree, Montserrat headings, JetBrains Mono        | light, dark   |
+| `butter`         | Creamy yellows, friendly blue accent                        | Outfit, Sarina display, JetBrains Mono              | light, dark   |
+| `chocolate`      | Rich browns, editorial                                      | Albert Sans, Fraunces headings, JetBrains Mono      | light, dark   |
+| `gothic`         | Deep blue-greys, blackletter display                        | Fustat, Manufacturing Consent, JetBrains Mono       | **dark only** |
+| `matcha`         | Earthy greens, roomy spacing                                | DM Sans, Playwrite US Trad headings, JetBrains Mono | light, dark   |
+| `y2k`            | Periwinkle, hot pink and lime, square corners               | Poppins, Crimson Text display, JetBrains Mono       | light, dark   |
+
+Each theme is its own lazy file: load `@und-ui/tokens/css/base.css` plus only the theme you use,
+`@und-ui/tokens/css/themes/<name>.css`, and its fonts `@und-ui/fonts/themes/<name>.css` (SIL OFL 1.1
+WOFF2, Latin and Latin Extended, SHA-256 pinned to a google/fonts commit; a file downloads only when
+text renders in that family). `css/tokens.css` still bundles every theme.
+
+### Your own theme from seeds (`@und-ui/tokens/generate`)
+
+```ts
+import { generateTheme } from '@und-ui/tokens/generate';
+
+const { css, failures } = generateTheme({
+  name: 'brand', // data-und-theme="brand"
+  accent: '#0f766e',
+  neutral: '#0f766e', // optional grey tint; neutralChroma 0-0.04
+  canvas: { light: '#fbfaf7' }, // optional page colour per mode
+  radius: 8, // px; inner, container and page radii follow
+  fonts: { body: '"Figtree", system-ui, sans-serif' },
+});
+// failures is []: every documented pair passes WCAG 2.2 AA in both modes.
+```
+
+The result is one `:where([data-und-theme="brand"])` block with `light-dark()` colours for the
+roles below; load it after `@und-ui/tokens/css`. Pure functions, no DOM or file system. Seeds are
+validated (hex colours, safe font lists), so a seed cannot break out of the CSS block.
+
+### Token map (new in 0.3)
+
+Old names keep working: palette themes write their colours into the existing roles (`bg-canvas`,
+`fg-muted`, `accent-solid`, `status-*` ...), so components on the old names follow every theme.
+New roles and the Astryx property each one ports (`--und-` prefix in CSS):
+
+| UND token                                                    | Source property                                  | Notes                                                                                                                             |
+| ------------------------------------------------------------ | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `bg-card`                                                    | `color-background-card`                          | cards                                                                                                                             |
+| `bg-hover`, `bg-pressed`                                     | `color-overlay-hover`, `color-overlay-pressed`   | translucent state layers                                                                                                          |
+| `bg-inverse-danger`                                          | `color-background-error-inverted`                | error toasts                                                                                                                      |
+| `bg-skeleton`, `bg-track`                                    | `color-skeleton`, `color-track`                  | loaders, sliders, progress                                                                                                        |
+| `fg-on-dark`, `fg-on-light`                                  | `color-on-dark`, `color-on-light`                | text on fixed dark or light fills                                                                                                 |
+| `icon-default`, `icon-muted`, `icon-disabled`, `icon-accent` | `color-icon-*`                                   | default to the matching `fg-*`                                                                                                    |
+| `status-{success,warning,danger,info}-icon`                  | `color-icon-{success,warning,error,info}`        |                                                                                                                                   |
+| `tone-<hue>-bg`, `-border`, `-icon`, `-fg`                   | `color-background-<hue>`, `color-border-<hue>` … | hues: blue, cyan, gray, green, orange, pink, purple, red, teal, yellow                                                            |
+| `data-categorical-<hue>`, `data-neutral`                     | `color-data-categorical-*`, `color-data-neutral` | `dataviz-1..8` point at these in palette themes                                                                                   |
+| `data-<ramp>-<1..5>`                                         | `color-data-<ramp>-<n>`                          | ramps: blue, shamrock, orange, pink, purple, red, teal, yellow, gray                                                              |
+| `syntax-<role>`                                              | `color-syntax-*`                                 | keyword, string, comment, number, function, type, variable, operator, constant, tag, attribute, property, punctuation, background |
+| `tint-hover`                                                 | `color-tint-hover`                               | mix target for solid hovers                                                                                                       |
+| `elevation-shadow-color`                                     | `color-shadow`                                   |                                                                                                                                   |
+| `shadow-inset-{hover,selected,success,warning,error}`        | `shadow-inset-*`                                 | `shadow-1..5` take `shadow-low/med/high`                                                                                          |
+| `radius-{inner,element,container,page,chat}`                 | `radius-*`                                       | `shape-*` point at these                                                                                                          |
+| `size-element-{sm,md,lg}`                                    | `size-element-*`                                 | 28 / 32 / 36 px                                                                                                                   |
+| `font-size-{4xs,3xs,2xs,xs,sm,base,lg,xl,2xl,3xl,4xl,5xl}`   | `font-size-*`                                    |                                                                                                                                   |
+| `type-<role>-{size,weight,leading}`                          | `text-<role>-*`                                  | roles: heading-1..6, display-1..3, body, large, label, code, supporting                                                           |
+
+Mapped onto existing roles: `color-background-body` to `bg-canvas`, `-surface` to `bg-surface`,
+`-popover` to `bg-raised`, `-muted` to `bg-subtle`; `color-neutral` to `bg-muted`;
+`color-text-primary`, `-secondary`, `-disabled` to `fg-default`, `fg-muted`, `fg-disabled`;
+`color-on-accent` to `fg-on-accent`; `color-border` to `border-subtle`; `color-border-emphasized` to
+`border-default`; `color-accent` and `-muted` to `accent-solid` and `accent-bg`; `color-text-accent`
+to `accent-fg` and `link-default`; `color-<status>`, `-muted`, `color-on-<status>`,
+`color-text-<status>`, `color-on-<status>-muted`, `color-border-<status>` to `status-<s>-solid`,
+`-bg`, `-on-solid`, `-fg`, `-fg-strong`, `-border` (`error` is `danger`). Palette themes derive hover
+and active fills, `fg-subtle`, `border-control` and `focus-ring` (AA-checked).
 
 Every theme also gets:
 
