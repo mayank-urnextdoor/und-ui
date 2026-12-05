@@ -4,6 +4,7 @@
  *   index.js   Platform-aware entry: resolves shadows, hit targets, hairlines and
  *              monospace families with Platform.select / StyleSheet.hairlineWidth.
  */
+import { DEFAULT_THEME } from '../../themes/definitions.js';
 import { hex8 } from '../css-values.js';
 import type { MatColor, MatShadow, NativeModel } from '../native-model.js';
 import { VARIANTS, camel, stepName } from '../native-model.js';
@@ -128,7 +129,7 @@ const MONO = { ios: 'Menlo', android: 'monospace', web: 'ui-monospace, monospace
  * @param {{ theme?: string, scheme?: 'light' | 'dark', highContrast?: boolean, hairlineWidth?: number }} [options]
  */
 export function createTheme(os, options = {}) {
-  const t = data.themes[options.theme ?? 'ujala'];
+  const t = data.themes[options.theme ?? ${JSON.stringify(DEFAULT_THEME)}];
   if (!t) throw new Error('Unknown UND theme: ' + options.theme);
   const dark = t.darkOnly || options.scheme === 'dark';
   const variant = (dark ? 'dark' : 'light') + (options.highContrast ? 'More' : '');

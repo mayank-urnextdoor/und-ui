@@ -15,7 +15,7 @@
 import type { FlatToken, ResolverDoc, TokenFiles } from '../../dtcg/engine.js';
 import { flattenFile } from '../../dtcg/engine.js';
 import type { DtcgType } from '../../dtcg/types.js';
-import { THEMES } from '../../themes/definitions.js';
+import { DEFAULT_THEME, THEMES } from '../../themes/definitions.js';
 import { PREFIX, colorP3Css, cssName, tokenDeclarations } from '../css-values.js';
 
 export const SCOPE_ATTRS = ['data-und-theme', 'data-und-mode', 'data-und-contrast'] as const;
@@ -245,12 +245,50 @@ export function buildCssBlocks(
     }
   }
 
-  // 3. Themes.
+  // 3. Themes (with their palette: per-mode literals merged through light-dark(),
+  // which follows the color-scheme every mode block sets).
   const theme = resolver.modifiers.theme!;
+  const palette = resolver.modifiers.palette;
   for (const [name, list] of Object.entries(theme.contexts)) {
     const { decls, p3 } = declsForSources(ctx, refs(list));
     const def = THEMES.find((t) => t.name === name);
     if (def && def.modes.length === 1) decls.set('color-scheme', def.modes[0]!);
+    if (palette) {
+      const per = (['light', 'dark'] as const)
+        .map((m) => palette.contexts[`${name}-${m}`])
+        .filter((c): c is { $ref: string }[] => c !== undefined)
+        .map((c) => declsForSources(ctx, refs(c)).decls);
+      if (per.length === 1)
+        for (const [k, v] of per[0]!) {
+          decls.delete(k);
+          decls.set(k, v);
+        }
+      if (per.length === 2) {
+        const [light, dark] = per as [Map<string, string>, Map<string, string>];
+        for (const [k, l] of light) {
+          const d = dark.get(k);
+          if (d === undefined) throw new Error(`Palette ${name}: ${k} has no dark value`);
+          decls.delete(k);
+          decls.set(k, mergeLightDark(l, d));
+        }
+      }
+    }
+    if (name === DEFAULT_THEME) {
+      // Un-themed scopes (no explicit other theme on them or above them) get the default theme.
+      const other = `[data-und-theme]:not([data-und-theme="${name}"])`;
+      pushWithP3(
+        blocks,
+        {
+          id: `theme:${name}:default`,
+          condition: { theme: name },
+          selector: `:where(:is(${S}):not(${other}):not(${other} *))`,
+          wrappers: [],
+          decls,
+          group: 'theme',
+        },
+        p3,
+      );
+    }
     pushWithP3(
       blocks,
       {
@@ -398,12 +436,78 @@ export function buildCssBlocks(
   return blocks;
 }
 
+/** Splits at top-level commas (not inside parentheses). */
+function splitTop(v: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let cur = '';
+  for (const ch of v) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth--;
+    if (ch === ',' && depth === 0) {
+      out.push(cur.trim());
+      cur = '';
+    } else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+/**
+ * One declaration for both modes. light-dark() only takes colours, so shadow
+ * lists are merged layer by layer (both modes must share the layer geometry).
+ */
+export function mergeLightDark(light: string, dark: string): string {
+  if (light === dark) return light;
+  const single = (v: string) => !/\s/.test(v) || /^var\([^)]*\)$/.test(v);
+  if (single(light) && single(dark)) return `light-dark(${light}, ${dark})`;
+  const ls = splitTop(light);
+  const ds = splitTop(dark);
+  if (ls.length !== ds.length) throw new Error(`Cannot merge "${light}" and "${dark}"`);
+  return ls
+    .map((l, i) => {
+      const d = ds[i]!;
+      const li = l.lastIndexOf(' ');
+      const di = d.lastIndexOf(' ');
+      if (l.slice(0, li) !== d.slice(0, di))
+        throw new Error(`Shadow layers differ in geometry: "${l}" vs "${d}"`);
+      const lc = l.slice(li + 1);
+      const dc = d.slice(di + 1);
+      return `${l.slice(0, li)} ${lc === dc ? lc : `light-dark(${lc}, ${dc})`}`;
+    })
+    .join(', ');
+}
+
+/** Picks one side of every light-dark() in a value (what the browser does per color-scheme). */
+export function pickLightDark(value: string, mode: 'light' | 'dark'): string {
+  let v = value;
+  for (let i = v.indexOf('light-dark('); i !== -1; i = v.indexOf('light-dark(')) {
+    const start = i + 'light-dark('.length;
+    let depth = 1;
+    let j = start;
+    for (; depth > 0; j++) {
+      if (v[j] === '(') depth++;
+      else if (v[j] === ')') depth--;
+    }
+    const [l, d] = splitTop(v.slice(start, j - 1));
+    v = v.slice(0, i) + (mode === 'light' ? l! : d!) + v.slice(j);
+  }
+  return v;
+}
+
 function forcedColors(baseDecls: Map<string, string>): Map<string, string> {
   const map = new Map<string, string>();
   const set = (k: string, v: string) => map.set(k, v);
   for (const k of ['canvas', 'surface', 'raised', 'subtle', 'muted', 'muted-hover', 'muted-active'])
     set(`--und-bg-${k}`, 'Canvas');
   set('--und-bg-inverse', 'CanvasText');
+  set('--und-bg-card', 'Canvas');
+  for (const k of ['hover', 'pressed', 'skeleton', 'track']) set(`--und-bg-${k}`, 'GrayText');
+  set('--und-bg-hover', 'transparent');
+  set('--und-bg-pressed', 'transparent');
+  for (const k of ['default', 'muted']) set(`--und-icon-${k}`, 'CanvasText');
+  set('--und-icon-disabled', 'GrayText');
+  set('--und-icon-accent', 'LinkText');
   set('--und-bg-overlay', 'transparent');
   for (const k of ['default', 'muted', 'subtle']) set(`--und-fg-${k}`, 'CanvasText');
   set('--und-fg-disabled', 'GrayText');
@@ -427,6 +531,7 @@ function forcedColors(baseDecls: Map<string, string>): Map<string, string> {
     for (const k of ['border', 'fg', 'fg-strong']) set(`--und-status-${s}-${k}`, 'CanvasText');
     for (const k of ['solid', 'solid-hover']) set(`--und-status-${s}-${k}`, 'Highlight');
     set(`--und-status-${s}-on-solid`, 'HighlightText');
+    set(`--und-status-${s}-icon`, 'CanvasText');
   }
   for (const m of ['thin', 'regular', 'thick', 'chrome']) {
     set(`--und-material-${m}-bg`, 'Canvas');
@@ -434,7 +539,7 @@ function forcedColors(baseDecls: Map<string, string>): Map<string, string> {
     set(`--und-material-${m}-filter`, 'none');
   }
   set('--und-material-chrome-highlight', 'transparent');
-  for (const [k] of baseDecls) if (/^--und-shadow-\d$/.test(k)) set(k, 'none');
+  for (const [k] of baseDecls) if (/^--und-shadow-(\d|inset-[a-z]+)$/.test(k)) set(k, 'none');
   for (let i = 0; i <= 5; i++) set(`--und-shadow-${i}`, 'none');
   set('--und-focus-width', '2px');
   // v0 component bridge.

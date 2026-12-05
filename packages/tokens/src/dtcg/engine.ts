@@ -5,6 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { DEFAULT_THEME } from '../themes/definitions.js';
 import { COLOR_SPACES, DTCG_TYPES, isReference, refPath } from './types.js';
 import type { DtcgType } from './types.js';
 
@@ -134,9 +135,27 @@ export function flattenFile(doc: Obj, source: string, errors: string[] = []): Fl
 
 // ---------------------------------------------------------------- resolver
 
+/**
+ * The `palette` modifier is derived, never chosen: `<theme>-<mode>` when that
+ * context exists, else the theme's only palette context (dark-only themes),
+ * else `none`.
+ */
+export function derivePalette(resolver: ResolverDoc, input: ResolverInput): string | undefined {
+  const mod = resolver.modifiers.palette;
+  if (!mod) return undefined;
+  const theme = input.theme ?? resolver.modifiers.theme?.default;
+  const mode = input.mode ?? resolver.modifiers.mode?.default;
+  const exact = `${theme}-${mode}`;
+  if (mod.contexts[exact]) return exact;
+  const own = Object.keys(mod.contexts).filter((k) => k.startsWith(`${theme}-`));
+  return own.length === 1 ? own[0] : (mod.default ?? 'none');
+}
+
 export function contextSources(resolver: ResolverDoc, input: ResolverInput = {}): string[] {
   if (resolver.version !== '2025.10')
     throw new TokenError(`Unsupported resolver version ${resolver.version}`);
+  if (input.palette === undefined && resolver.modifiers.palette)
+    input = { ...input, palette: derivePalette(resolver, input) };
   const files: string[] = [];
   for (const entry of resolver.resolutionOrder) {
     const ref = entry.$ref;
@@ -425,7 +444,7 @@ export interface Context {
 
 export const DEFAULT_INPUT: Context['input'] = {
   mode: 'light',
-  theme: 'ujala',
+  theme: DEFAULT_THEME,
   contrast: 'standard',
   density: 'auto',
   transparency: 'full',

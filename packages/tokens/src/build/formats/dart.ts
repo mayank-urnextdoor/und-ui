@@ -5,6 +5,7 @@
  * UndThemeData has ==, hashCode and lerp so it works with InheritedWidget and
  * implicit animations.
  */
+import { DEFAULT_THEME } from '../../themes/definitions.js';
 import type { MatColor, MatShadow, NativeModel } from '../native-model.js';
 import { VARIANTS, camel, stepName } from '../native-model.js';
 
@@ -366,7 +367,7 @@ class UndTheme extends InheritedWidget {
   final UndThemeData data;
 
   static UndThemeData of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<UndTheme>()?.data ?? UndThemeData.of(UndThemeName.ujala);
+      context.dependOnInheritedWidgetOfExactType<UndTheme>()?.data ?? UndThemeData.of(UndThemeName.${DEFAULT_THEME});
 
   @override
   bool updateShouldNotify(UndTheme oldWidget) => data != oldWidget.data;

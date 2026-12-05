@@ -159,8 +159,10 @@ def build_fonts() -> None:
     for fam in sources["families"]:
         src = cached(fam["source"]["path"], fam["source"]["sha256"])
         lic = cached(fam["license"]["path"], fam["license"]["sha256"])
-        (LICENSES / fam["id"]).mkdir(parents=True)
-        (LICENSES / fam["id"] / "OFL.txt").write_bytes(lic)
+        # Static weights of one family share a CSS file and a licence folder ("css").
+        group = fam.get("css", fam["id"])
+        (LICENSES / group).mkdir(parents=True, exist_ok=True)
+        (LICENSES / group / "OFL.txt").write_bytes(lic)
 
         font = TTFont(io.BytesIO(src), recalcTimestamp=False)
         if fam["pin"]:
@@ -202,6 +204,8 @@ def build_fonts() -> None:
             "family": fam["family"],
             "role": fam["role"],
             "display": fam["display"],
+            **({"css": fam["css"]} if "css" in fam else {}),
+            **({"weight": fam["weight"]} if "weight" in fam else {}),
             "sizeAdjust": fam.get("sizeAdjust"),
             "axes": axes(font),
             "pinned": fam["pin"],
@@ -216,7 +220,7 @@ def build_fonts() -> None:
                 "name": "SIL Open Font License 1.1",
                 "url": sources["upstream"]["rawBase"] + fam["license"]["path"],
                 "sha256": fam["license"]["sha256"],
-                "file": f"licenses/{fam['id']}/OFL.txt",
+                "file": f"licenses/{group}/OFL.txt",
             },
             "files": files,
         })

@@ -7,6 +7,7 @@
  */
 import type { Context } from '../../dtcg/engine.js';
 import { isBridge } from '../../dtcg/types.js';
+import { THEMES } from '../../themes/definitions.js';
 import { cssName } from '../css-values.js';
 import { materialize } from '../materialize.js';
 
@@ -23,6 +24,11 @@ export function renderTailwind(ctx: Context, themes: string[], version: string):
     'link',
     'dataviz',
     'selection',
+    'icon',
+    'tone',
+    'data',
+    'syntax',
+    'tint',
   ];
   const add = (k: string, v: string) => lines.push(`  ${k}: ${v};`);
 
@@ -53,7 +59,9 @@ export function renderTailwind(ctx: Context, themes: string[], version: string):
 
   lines.push('  /* Elevation */');
   for (const p of paths)
-    if (/^shadow\.\d$/.test(p)) add(`--shadow-${p.slice(7)}`, `var(${cssName(p)})`);
+    if (/^shadow\.(\d|low|med|high)$/.test(p)) add(`--shadow-${p.slice(7)}`, `var(${cssName(p)})`);
+  for (const p of paths)
+    if (/^shadow\.inset-/.test(p)) add(`--inset-shadow-${p.slice(13)}`, `var(${cssName(p)})`);
 
   lines.push('  /* Fonts */');
   add('--font-sans', 'var(--und-typeface-body)');
@@ -74,6 +82,15 @@ export function renderTailwind(ctx: Context, themes: string[], version: string):
     add(`--text-${n}--font-weight`, `var(${v}-weight)`);
   }
 
+  lines.push('  /* Element type scale (text-heading-1 ... text-supporting; follows the theme) */');
+  for (const p of paths) {
+    const m = /^type\.([a-z0-9-]+)\.size$/.exec(p);
+    if (!m) continue;
+    add(`--text-${m[1]}`, `var(--und-type-${m[1]}-size)`);
+    add(`--text-${m[1]}--line-height`, `var(--und-type-${m[1]}-leading)`);
+    add(`--text-${m[1]}--font-weight`, `var(--und-type-${m[1]}-weight)`);
+  }
+
   lines.push('  /* Motion */');
   for (const e of ['enter', 'exit', 'move', 'emphasized'])
     add(`--ease-${e}`, `var(--und-motion-ease-${e})`);
@@ -90,7 +107,11 @@ export function renderTailwind(ctx: Context, themes: string[], version: string):
   }
 
   const variants = [
-    '@custom-variant und-dark (&:where([data-und-mode="dark"], [data-und-mode="dark"] *, [data-und-theme="raat"], [data-und-theme="raat"] *));',
+    `@custom-variant und-dark (&:where([data-und-mode="dark"], [data-und-mode="dark"] *${THEMES.filter(
+      (t) => t.modes.length === 1 && t.modes[0] === 'dark',
+    )
+      .map((t) => `, [data-und-theme="${t.name}"], [data-und-theme="${t.name}"] *`)
+      .join('')}));`,
     '@custom-variant und-more (&:where([data-und-contrast="more"], [data-und-contrast="more"] *));',
     '@custom-variant und-compact (&:where([data-und-density="compact"], [data-und-density="compact"] *));',
     ...themes.map(

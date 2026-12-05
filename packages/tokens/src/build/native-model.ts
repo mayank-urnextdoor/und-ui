@@ -70,6 +70,12 @@ const COLOR_ROOTS = [
   'dataviz',
   'selection',
   'material',
+  'icon',
+  'tone',
+  'data',
+  'syntax',
+  'tint',
+  'elevation',
 ];
 
 function colorRoles(ctx: Context): [string, string][] {
