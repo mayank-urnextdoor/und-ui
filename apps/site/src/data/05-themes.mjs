@@ -45,6 +45,10 @@ export default async (ctx) => {
         colors: themeColors(join(ctx.root, '.cache/und-ui'), id, { dark: darkOnly }),
       };
     });
-  // Swatch dots for the theme menus: .sw-<id> paints the theme's accent.
-  ctx.assets.addCss('theme-swatches', ctx.themes.map((t) => `.sw-${t.id}{background:${t.colors.accent}}`).join('\n') + '\n');
+  // Swatch dots for the theme menus (.sw-<id>) and the theme tiles on /themes (.th-tile--<id>,
+  // the theme's own canvas, text and accent), generated from the token files.
+  ctx.assets.addCss('theme-swatches', ctx.themes.map((t) => {
+    const c = t.colors;
+    return `.sw-${t.id}{background:${c.accent}}\n.th-tile--${t.id}{background:linear-gradient(135deg,${c.canvas} 0%,${c.soft} 100%);color:${c.ink}}\n.th-tile--${t.id} .th-tile__dot{background:${c.accent}}`;
+  }).join('\n') + '\n');
 };

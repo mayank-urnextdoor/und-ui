@@ -93,6 +93,8 @@ export function stageUnd(siteRoot) {
       undCss: 'css/und.css',
       undefinedCss: 'css/undefined.css',
       fontsCss: 'fonts/css/inter.css',
+      // The official theme generator, when @und-ui/tokens ships one (browser ES module).
+      ...(gen && existsSync(join(out, 'tokens/generate/index.js')) ? { generator: 'tokens/generate/index.js' } : {}),
     },
   };
   for (const [k, rel] of Object.entries(manifest.files)) {

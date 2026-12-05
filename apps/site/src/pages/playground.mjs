@@ -104,8 +104,6 @@ const EXAMPLES = [
   },
 ];
 
-const THEMES = ['ujala', 'kesar', 'neem', 'mitti', 'raat', 'sutra'];
-const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 const FAQ = [
   { q: 'Is the UND UI playground safe to paste code into?', a: 'Your markup runs inside a sandboxed iframe with no access to this site. It is also sanitised first: scripts, event handler attributes, iframes, styles and javascript: or data: URLs are removed. Nothing you type is sent to a server.' },
@@ -144,7 +142,7 @@ export async function pages(ctx) {
       <select data-pg-example>${EXAMPLES.map((e) => html`<option value="${e.id}">${e.label}</option>`)}</select>
     </label>
     <label class="pg-field">Theme
-      <select data-pg-theme>${THEMES.map((t) => html`<option value="${t}">${cap(t)}</option>`)}</select>
+      <select data-pg-theme>${(ctx.themes || [{ id: 'ujala', name: 'Ujala' }]).map((t) => html`<option value="${t.id}">${t.name}</option>`)}</select>
     </label>
     <label class="pg-field">Mode
       <select data-pg-mode><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select>

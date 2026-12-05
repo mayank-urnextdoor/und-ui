@@ -1,50 +1,57 @@
-// Themes page: drives the live preview. Buttons carry data-preview-set="kind:value".
-const ATTR = { theme: 'data-und-theme', mode: 'data-und-mode', contrast: 'data-und-contrast', density: 'data-und-density' };
-const THEME_NAME = /^[a-z][a-z0-9-]*$/;
+// /themes explorer: pick a theme tile to restyle the showcase, toggle its mode, use the theme on
+// this site (same storage as the header menu) or open it in the playground.
+const ex = document.querySelector('[data-th-explorer]');
+if (ex) {
+  const stage = ex.querySelector('[data-th-stage]');
+  const base = ex.getAttribute('data-und-base') || '';
+  const status = ex.querySelector('[data-th-status]');
+  const current = ex.querySelector('[data-th-current]');
+  const modeBtn = ex.querySelector('[data-th-mode]');
+  const tryLink = ex.querySelector('[data-th-try]');
+  const ID = /^[a-z0-9][a-z0-9-]{0,30}$/;
+  const loaded = new Set(['ujala']);
+  let theme = stage.getAttribute('data-und-theme');
+  let name = current.textContent;
 
-const panel = document.querySelector('[data-theme-panel]');
-const preview = panel && panel.querySelector('[data-theme-preview]');
-
-if (panel && preview) {
-  const base = panel.getAttribute('data-und-base') || '';
-  const loaded = new Set();
-
-  const loadTheme = (name) => {
-    if (name === 'ujala' || loaded.has(name) || !THEME_NAME.test(name)) return;
-    loaded.add(name);
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = `${base}${name}.css`;
-    document.head.append(link);
+  const load = (id) => {
+    if (loaded.has(id) || !ID.test(id)) return;
+    loaded.add(id);
+    if (document.querySelector(`link[href$="/themes/${id}.css"]`)) return;
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = `${base}${id}.css`;
+    document.head.append(l);
+  };
+  const setMode = (dark) => {
+    stage.setAttribute('data-und-mode', dark ? 'dark' : 'light');
+    modeBtn?.setAttribute('aria-pressed', String(dark));
+  };
+  const pick = (b) => {
+    theme = b.dataset.thPick;
+    name = b.dataset.thName;
+    load(theme);
+    stage.setAttribute('data-und-theme', theme);
+    if (b.dataset.thDark) setMode(true);
+    current.textContent = name;
+    tryLink.href = `/playground?theme=${theme}`;
+    ex.querySelectorAll('[data-th-pick]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    status.textContent = `Showing ${name}`;
   };
 
-  const sync = () => {
-    for (const b of document.querySelectorAll('[data-preview-set]')) {
-      const [kind, value] = b.getAttribute('data-preview-set').split(':');
-      const current = preview.getAttribute(ATTR[kind]);
-      b.setAttribute('aria-pressed', String(current === value));
-    }
-  };
-
-  const apply = (kind, value) => {
-    if (!ATTR[kind]) return;
-    if (kind === 'theme') loadTheme(value);
-    preview.setAttribute(ATTR[kind], value);
-    sync();
-  };
-
-  for (const el of panel.querySelectorAll('[data-theme-controls], [data-theme-scroll]')) el.hidden = false;
-  for (const el of document.querySelectorAll('[data-theme-scroll]')) el.hidden = false;
-
-  document.addEventListener('click', (event) => {
-    const b = event.target instanceof Element ? event.target.closest('[data-preview-set]') : null;
-    if (!b) return;
-    const [kind, value] = b.getAttribute('data-preview-set').split(':');
-    apply(kind, value);
-    if (b.hasAttribute('data-theme-scroll')) {
-      panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    }
+  ex.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-th-pick]');
+    if (b) pick(b);
   });
-
-  sync();
+  modeBtn?.addEventListener('click', () => setMode(stage.getAttribute('data-und-mode') !== 'dark'));
+  ex.querySelector('[data-th-use]')?.addEventListener('click', () => {
+    try { localStorage.setItem('und-site-theme', theme); } catch { /* storage blocked */ }
+    load(theme);
+    document.documentElement.setAttribute('data-und-theme', theme);
+    document.querySelectorAll('[data-theme-set]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.themeSet === theme)));
+    status.textContent = `${name} is now the theme of this site. Change it any time from the palette button in the top bar.`;
+  });
+  // Deep link: /themes?theme=kesar
+  const q = new URLSearchParams(location.search).get('theme');
+  const b = q && ex.querySelector(`[data-th-pick="${CSS.escape(q)}"]`);
+  if (b) pick(b);
 }

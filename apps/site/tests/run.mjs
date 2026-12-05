@@ -155,7 +155,7 @@ async function main() {
     .map(rel)
     .filter((f) => f.endsWith('.html') && !f.startsWith('und/') && !f.startsWith('assets/'))
     .sort();
-  const isFrame = (f) => /^playground\/frame(\/|\.html$)/.test(f);
+  const isFrame = (f) => /^(playground\/frame|templates\/[a-z0-9-]+\/frame|sandbox\/frame)(\/|\.html$)/.test(f);
   const pages = htmlFiles.map((file) => {
     const text = readFileSync(join(dist, file), 'utf8');
     const robots = metaContent(text, 'name', 'robots');

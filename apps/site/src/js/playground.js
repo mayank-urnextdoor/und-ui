@@ -118,6 +118,11 @@ if (code && frame) {
         if (optionHas(mode, data.m)) mode.value = data.m;
       }
     } catch { /* ignore a bad hash and keep the default example */ }
+    // Deep links from the themes and component pages: /playground?theme=kesar&mode=dark&example=form
+    const q = new URLSearchParams(location.search);
+    if (q.get('example') && optionHas(picker, q.get('example')) && !location.hash) { picker.value = q.get('example'); code.value = examples[picker.value].html; }
+    if (q.get('theme') && optionHas(theme, q.get('theme'))) theme.value = q.get('theme');
+    if (q.get('mode') && optionHas(mode, q.get('mode'))) mode.value = q.get('mode');
     send(); // the frame may already be listening; if not, its ready message triggers send()
   })();
 }
