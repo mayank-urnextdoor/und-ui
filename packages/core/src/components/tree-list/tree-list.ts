@@ -165,12 +165,12 @@ export class UndTreeItem extends UndElement {
     if (!this.hasAttribute('role')) this.setAttribute('role', 'treeitem');
     if (this.parentElement instanceof UndTreeItem && !this.slot) this.slot = 'children';
     this.#tree = this.tree;
-    this.#tree?.requestSync();
+    this.#tree?.requestSync?.();
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.#tree?.requestSync();
+    this.#tree?.requestSync?.();
     this.#tree = null;
   }
 
@@ -226,7 +226,7 @@ export class UndTreeItem extends UndElement {
       changed.has('disabled') ||
       changed.has('lazy')
     ) {
-      this.tree?.requestSync();
+      this.tree?.requestSync?.();
     }
   }
 
@@ -244,7 +244,7 @@ export class UndTreeItem extends UndElement {
 
   #onChildrenChange = (): void => {
     this.requestUpdate();
-    this.tree?.requestSync();
+    this.tree?.requestSync?.();
   };
 
   #onLabelChange = (): void => {
