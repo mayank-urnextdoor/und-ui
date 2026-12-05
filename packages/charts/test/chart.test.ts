@@ -109,10 +109,13 @@ describe('und-chart', () => {
     expect($$(el, '.bar')).toHaveLength(7);
     el.stacked = true;
     await el.updateComplete;
-    const pune = $$(el, '.series')[0]!.querySelectorAll('.bar')[0]!.getBoundingClientRect();
-    const indore = $$(el, '.series')[1]!.querySelectorAll('.bar')[0]!.getBoundingClientRect();
-    expect(Math.round(pune.left)).toBe(Math.round(indore.left));
-    expect(indore.bottom).toBeLessThanOrEqual(pune.top + 2);
+    // Geometry boxes (getBBox) exclude strokes, which engines add differently.
+    const box = (s: number): DOMRect =>
+      ($$(el, '.series')[s]!.querySelectorAll('.bar')[0] as SVGGraphicsElement).getBBox();
+    const pune = box(0);
+    const indore = box(1);
+    expect(Math.round(pune.x)).toBe(Math.round(indore.x));
+    expect(indore.y + indore.height).toBeLessThanOrEqual(pune.y + 2);
     expect($$(el, '.bar')[4]!.getAttribute('d')).toContain('Q');
   });
 

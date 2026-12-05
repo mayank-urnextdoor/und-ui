@@ -103,9 +103,10 @@ describe('und-rich-text-editor', () => {
       '<b>bold</b><img src=x onerror="window.__pwned = 1"><a href="javascript:alert(1)">x</a>',
     );
     data.setData('text/plain', 'boldx');
-    el.editor!.dispatchEvent(
-      new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }),
-    );
+    // Some engines drop clipboardData from a synthetic event's init: attach it directly.
+    const paste = new ClipboardEvent('paste', { bubbles: true, cancelable: true });
+    Object.defineProperty(paste, 'clipboardData', { value: data });
+    el.editor!.dispatchEvent(paste);
     expect(el.value).toBe('<p>start<strong>bold</strong>x</p>');
     expect((window as { __pwned?: number }).__pwned).toBeUndefined();
   });

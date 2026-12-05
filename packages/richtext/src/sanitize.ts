@@ -247,7 +247,36 @@ export function sanitizeNode(source: Node, doc: Document = document): DocumentFr
   const fragment = doc.createDocumentFragment();
   copyChildren(source, fragment, doc, tagOf(source) === 'pre');
   wrapInlineRuns(fragment, doc, true);
+  orderMarks(fragment);
   return fragment;
+}
+
+/** Outer-to-inner order of marks that wrap the same content (engines nest them differently). */
+const MARK_RANK: Record<string, number> = { a: 0, strong: 1, em: 2, u: 3, s: 4, code: 5 };
+
+/** Puts directly nested marks in one canonical order, so output is engine-independent. */
+function orderMarks(node: Node): void {
+  for (const child of [...node.childNodes]) orderMarks(child);
+  let outer = node.firstChild;
+  // `node` wraps exactly one mark that should be outside it: swap the two tags.
+  if (
+    !(node instanceof Element) ||
+    node.childNodes.length !== 1 ||
+    !(outer instanceof Element) ||
+    (MARK_RANK[tagOf(node)] ?? -1) <= (MARK_RANK[tagOf(outer)] ?? 99)
+  ) {
+    return;
+  }
+  const doc = node.ownerDocument;
+  const inner = doc.createElement(tagOf(node));
+  const wrapper = outer.cloneNode(false) as Element;
+  inner.append(...outer.childNodes);
+  wrapper.append(inner);
+  node.replaceWith(wrapper);
+  orderMarks(inner);
+  outer = wrapper;
+  // The swapped pair may now be out of order with its new parent.
+  if (outer.parentNode instanceof Element) orderMarks(outer.parentNode);
 }
 
 /**
