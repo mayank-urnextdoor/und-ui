@@ -1,0 +1,32 @@
+<!-- template: {"title":"Login card","category":"Auth","description":"Centered sign-in card with email and password, social sign-in and terms below the card."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-login-card">
+  <div class="tpl-login-card__column">
+    <div class="tpl-login-card__brand">
+      <und-icon name="package" size="lg"></und-icon>
+      <und-text size="lg" weight="bold">Kirana Cloud</und-text>
+    </div>
+    <und-card class="tpl-login-card__card" variant="outlined">
+      <form class="tpl-login-card__form" novalidate>
+        <div class="tpl-login-card__head">
+          <und-heading level="1" size="lg">Welcome back</und-heading>
+          <und-text size="sm" tone="muted">Sign in to your account</und-text>
+        </div>
+        <div class="tpl-login-card__fields">
+          <und-text-field aria-label="Email" type="email" name="email" autocomplete="email" placeholder="name@company.in" size="md"></und-text-field>
+          <und-text-field aria-label="Password" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" size="md" data-password></und-text-field>
+          <und-link class="tpl-login-card__forgot" href="#" variant="subtle" hidden data-forgot>Forgot password?</und-link>
+        </div>
+        <und-button type="submit" variant="solid" tone="primary" size="md" full-width>Login</und-button>
+        <und-divider>Or continue with</und-divider>
+        <div class="tpl-login-card__social">
+          <und-button variant="soft" tone="neutral" size="md" full-width data-provider="Apple"><und-icon slot="start" name="apple"></und-icon>Login with Apple</und-button>
+          <und-button variant="soft" tone="neutral" size="md" full-width data-provider="Google"><span slot="start" class="tpl-login-card__g" aria-hidden="true">G</span>Login with Google</und-button>
+        </div>
+        <und-text size="sm" tone="muted" class="tpl-login-card__center">Don't have an account? <und-link href="#">Sign up</und-link></und-text>
+      </form>
+    </und-card>
+    <und-text size="sm" tone="muted" class="tpl-login-card__center">By clicking continue, you agree to our <und-link href="#">Terms of Service</und-link> and <und-link href="#">Privacy Policy</und-link>.</und-text>
+  </div>
+  <und-toaster placement="bottom-end"></und-toaster>
+</main>

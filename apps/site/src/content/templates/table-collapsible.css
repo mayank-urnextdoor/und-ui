@@ -1,0 +1,14 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-table-collapsible { max-inline-size: 56rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; display: grid; gap: var(--und-space-4); color: var(--und-fg-default); }
+.tpl-table-collapsible__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-table-collapsible__card { border: 1px solid var(--und-border-subtle); border-radius: var(--und-radius-lg); background: var(--und-bg-surface); }
+.tpl-table-collapsible__num { text-align: end; font-variant-numeric: tabular-nums; }
+.tpl-table-collapsible__spark { display: inline-flex; align-items: end; gap: 2px; block-size: 1.5rem; margin-inline-end: var(--und-space-2); vertical-align: middle; }
+.tpl-table-collapsible__spark span { inline-size: 6px; border-radius: 2px; background: var(--und-status-info-solid); }
+.tpl-table-collapsible__spark span:nth-child(1) { block-size: 40%; }
+.tpl-table-collapsible__spark span:nth-child(2) { block-size: 65%; }
+.tpl-table-collapsible__spark span:nth-child(3) { block-size: 50%; }
+.tpl-table-collapsible__spark span:nth-child(4) { block-size: 85%; }
+.tpl-table-collapsible__spark span:nth-child(5) { block-size: 70%; }
+.tpl-table-collapsible__spark span:nth-child(6) { block-size: 100%; }
+.tpl-table-collapsible__spark span:nth-child(7) { block-size: 80%; }

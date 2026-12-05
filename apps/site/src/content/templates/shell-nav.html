@@ -1,0 +1,130 @@
+<!-- template: {"title":"Nav shell","category":"Shells","description":"Desktop-app shell with a menu bar, command search, a file tree side panel and an editor canvas."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<und-app-shell class="tpl-shell-nav" panel-label="Explorer" toggle-label="Files">
+  <div slot="header" class="tpl-shell-nav__bar">
+    <div class="tpl-shell-nav__menus" role="group" aria-label="Menu bar">
+      <und-menu label="File" placement="bottom-start">
+        <und-button slot="trigger" variant="ghost" tone="neutral" size="sm">File</und-button>
+        <und-menu-item>New File<und-kbd slot="end">Ctrl N</und-kbd></und-menu-item>
+        <und-menu-item>New Window<und-kbd slot="end">Ctrl Shift N</und-kbd></und-menu-item>
+        <und-menu-separator></und-menu-separator>
+        <und-menu-item>Open…<und-kbd slot="end">Ctrl O</und-kbd></und-menu-item>
+        <und-menu-item>Save<und-kbd slot="end">Ctrl S</und-kbd></und-menu-item>
+        <und-menu-item>Save As…<und-kbd slot="end">Ctrl Shift S</und-kbd></und-menu-item>
+        <und-menu-separator></und-menu-separator>
+        <und-menu-item>Close Editor<und-kbd slot="end">Ctrl W</und-kbd></und-menu-item>
+      </und-menu>
+      <und-menu label="Edit" placement="bottom-start">
+        <und-button slot="trigger" variant="ghost" tone="neutral" size="sm">Edit</und-button>
+        <und-menu-item>Undo<und-kbd slot="end">Ctrl Z</und-kbd></und-menu-item>
+        <und-menu-item>Redo<und-kbd slot="end">Ctrl Shift Z</und-kbd></und-menu-item>
+        <und-menu-separator></und-menu-separator>
+        <und-menu-item>Cut<und-kbd slot="end">Ctrl X</und-kbd></und-menu-item>
+        <und-menu-item>Copy<und-kbd slot="end">Ctrl C</und-kbd></und-menu-item>
+        <und-menu-item>Paste<und-kbd slot="end">Ctrl V</und-kbd></und-menu-item>
+        <und-menu-separator></und-menu-separator>
+        <und-menu-item>Find<und-kbd slot="end">Ctrl F</und-kbd></und-menu-item>
+      </und-menu>
+      <und-menu label="View" placement="bottom-start">
+        <und-button slot="trigger" variant="ghost" tone="neutral" size="sm">View</und-button>
+        <und-menu-item>Command Palette<und-kbd slot="end">Ctrl Shift P</und-kbd></und-menu-item>
+        <und-menu-separator></und-menu-separator>
+        <und-menu-item>Explorer<und-kbd slot="end">Ctrl Shift E</und-kbd></und-menu-item>
+        <und-menu-item>Search<und-kbd slot="end">Ctrl Shift F</und-kbd></und-menu-item>
+        <und-menu-separator></und-menu-separator>
+        <und-menu-item>Toggle Terminal<und-kbd slot="end">Ctrl `</und-kbd></und-menu-item>
+        <und-menu-item>Zen Mode<und-kbd slot="end">Ctrl K Z</und-kbd></und-menu-item>
+      </und-menu>
+      <und-menu label="Window" placement="bottom-start">
+        <und-button slot="trigger" variant="ghost" tone="neutral" size="sm">Window</und-button>
+        <und-menu-item>Minimise<und-kbd slot="end">Ctrl M</und-kbd></und-menu-item>
+        <und-menu-item>Zoom</und-menu-item>
+        <und-menu-separator></und-menu-separator>
+        <und-menu-item>Next Tab<und-kbd slot="end">Ctrl Tab</und-kbd></und-menu-item>
+        <und-menu-item>Previous Tab<und-kbd slot="end">Ctrl Shift Tab</und-kbd></und-menu-item>
+        <und-menu-separator></und-menu-separator>
+        <und-menu-item>Bring All to Front</und-menu-item>
+      </und-menu>
+      <und-menu label="Help" placement="bottom-start">
+        <und-button slot="trigger" variant="ghost" tone="neutral" size="sm">Help</und-button>
+        <und-menu-item>Documentation</und-menu-item>
+        <und-menu-item>Release Notes</und-menu-item>
+        <und-menu-item>Report Issue</und-menu-item>
+        <und-menu-item>About</und-menu-item>
+      </und-menu>
+    </div>
+    <div class="tpl-shell-nav__end">
+      <und-button class="tpl-shell-nav__search" variant="outline" tone="neutral" size="sm" command="--und-open" commandfor="tpl-shell-nav-palette">
+        <und-icon slot="start" name="search"></und-icon>Search files and commands…
+      </und-button>
+      <und-icon-button variant="ghost" tone="neutral" size="sm" label="Run project" data-toast="Demo: the project would run here"><und-icon name="play"></und-icon></und-icon-button>
+      <und-button variant="soft" tone="neutral" size="sm" data-toast="Demo: sharing would start here">Share</und-button>
+    </div>
+  </div>
+
+  <und-tree-list slot="panel" class="tpl-shell-nav__tree" label="Project files" selection="single">
+    <und-tree-item value="src" expanded><und-icon slot="icon" name="folder"></und-icon>src
+      <und-tree-item value="components" expanded><und-icon slot="icon" name="folder"></und-icon>components
+        <und-tree-item value="app-shell" selected><und-icon slot="icon" name="file"></und-icon>AppShell.tsx</und-tree-item>
+        <und-tree-item value="top-nav"><und-icon slot="icon" name="file"></und-icon>TopNav.tsx</und-tree-item>
+        <und-tree-item value="side-nav"><und-icon slot="icon" name="file"></und-icon>SideNav.tsx</und-tree-item>
+      </und-tree-item>
+      <und-tree-item value="hooks" expanded><und-icon slot="icon" name="folder"></und-icon>hooks
+        <und-tree-item value="use-theme"><und-icon slot="icon" name="file"></und-icon>useTheme.ts</und-tree-item>
+        <und-tree-item value="use-resizable"><und-icon slot="icon" name="file"></und-icon>useResizable.ts</und-tree-item>
+      </und-tree-item>
+      <und-tree-item value="index"><und-icon slot="icon" name="file"></und-icon>index.tsx</und-tree-item>
+      <und-tree-item value="app"><und-icon slot="icon" name="file"></und-icon>App.tsx</und-tree-item>
+    </und-tree-item>
+    <und-tree-item value="public"><und-icon slot="icon" name="folder"></und-icon>public
+      <und-tree-item value="favicon"><und-icon slot="icon" name="file"></und-icon>favicon.ico</und-tree-item>
+      <und-tree-item value="robots"><und-icon slot="icon" name="file"></und-icon>robots.txt</und-tree-item>
+    </und-tree-item>
+    <und-tree-item value="package"><und-icon slot="icon" name="file"></und-icon>package.json</und-tree-item>
+    <und-tree-item value="tsconfig"><und-icon slot="icon" name="file"></und-icon>tsconfig.json</und-tree-item>
+    <und-tree-item value="readme"><und-icon slot="icon" name="file"></und-icon>README.md</und-tree-item>
+  </und-tree-list>
+
+  <div class="tpl-shell-nav__editor" role="img" aria-label="Editor placeholder">
+    <div class="tpl-shell-nav__tabs">
+      <span class="tpl-shell-nav__ph tpl-shell-nav__tab"></span>
+      <span class="tpl-shell-nav__ph tpl-shell-nav__tab"></span>
+      <span class="tpl-shell-nav__ph tpl-shell-nav__tab"></span>
+    </div>
+    <div class="tpl-shell-nav__code">
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--38"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--62"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--54"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--blank"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--46"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--70"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--58"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--34"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--blank"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--50"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--66"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--42"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--60"></span>
+      <span class="tpl-shell-nav__line tpl-shell-nav__line--28"></span>
+    </div>
+  </div>
+
+  <und-command-palette id="tpl-shell-nav-palette" label="Search files and commands" placeholder="Search files and commands…" hotkey>
+    <optgroup label="Commands">
+      <option value="new-file">New File</option>
+      <option value="open-file">Open File…</option>
+      <option value="save-all">Save All</option>
+      <option value="find-in-files">Find in Files</option>
+      <option value="toggle-terminal">Toggle Terminal</option>
+      <option value="go-to-symbol">Go to Symbol…</option>
+    </optgroup>
+    <optgroup label="Files">
+      <option value="appshell">AppShell.tsx</option>
+      <option value="topnav">TopNav.tsx</option>
+      <option value="sidenav">SideNav.tsx</option>
+      <option value="use-theme">useTheme.ts</option>
+      <option value="theme">theme.ts</option>
+    </optgroup>
+  </und-command-palette>
+  <und-toaster></und-toaster>
+</und-app-shell>

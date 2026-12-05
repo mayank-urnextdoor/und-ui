@@ -1,0 +1,69 @@
+<!-- template: {"title":"Settings","category":"Settings","description":"Account settings page with a section nav, a settings search and two-column groups for profile, password and advanced options."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<div class="tpl-settings">
+  <header class="tpl-settings__header">
+    <und-heading level="1" size="lg">Settings</und-heading>
+    <und-combobox filter="contains" class="tpl-settings__search" aria-label="Search settings" placeholder="Search settings…" size="sm" data-search>
+      <option value="username">Username</option>
+      <option value="first-name">First name</option>
+      <option value="last-name">Last name</option>
+      <option value="email">Email address</option>
+      <option value="password">Change password</option>
+      <option value="export">Data export access</option>
+      <option value="admin">Allow admin to add members</option>
+      <option value="two-factor">Two-factor authentication</option>
+    </und-combobox>
+  </header>
+  <div class="tpl-settings__body">
+    <und-side-nav class="tpl-settings__nav" label="Settings sections">
+      <und-side-nav-item href="#" current>Profile</und-side-nav-item>
+      <und-side-nav-item href="#" data-section="Account">Account</und-side-nav-item>
+      <und-side-nav-item href="#" data-section="Members">Members</und-side-nav-item>
+      <und-side-nav-item href="#" data-section="Billing">Billing</und-side-nav-item>
+      <und-side-nav-item href="#" data-section="Invoices">Invoices</und-side-nav-item>
+      <und-side-nav-item href="#" data-section="API">API</und-side-nav-item>
+    </und-side-nav>
+    <main class="tpl-settings__main">
+      <section class="tpl-settings__group" aria-labelledby="tpl-settings-basic">
+        <div class="tpl-settings__intro">
+          <und-heading level="2" size="sm" id="tpl-settings-basic">Basic information</und-heading>
+          <und-text size="sm" tone="muted">View and update your personal details and account information.</und-text>
+        </div>
+        <form class="tpl-settings__fields" data-save="Demo: your basic information would be saved here">
+          <und-text-field label="Username" value="meera.iyer" autocomplete="username" data-key="username"></und-text-field>
+          <und-text-field label="First name" value="Meera" autocomplete="given-name" data-key="first-name"></und-text-field>
+          <und-text-field label="Last name" value="Iyer" autocomplete="family-name" data-key="last-name"></und-text-field>
+          <und-text-field label="Email address" type="email" value="meera.iyer@example.in" autocomplete="email" data-key="email"></und-text-field>
+          <div><und-button type="submit" tone="primary">Save</und-button></div>
+        </form>
+      </section>
+      <und-divider decorative></und-divider>
+      <section class="tpl-settings__group" aria-labelledby="tpl-settings-password">
+        <div class="tpl-settings__intro">
+          <und-heading level="2" size="sm" id="tpl-settings-password">Change password</und-heading>
+          <und-text size="sm" tone="muted">Update your password to keep your account secure.</und-text>
+        </div>
+        <form class="tpl-settings__fields" data-save="Demo: your new password would be saved here">
+          <und-text-field label="Verify current password" type="password" value="password123" autocomplete="current-password" data-key="password"></und-text-field>
+          <und-text-field label="New password" type="password" value="password123" autocomplete="new-password"></und-text-field>
+          <und-text-field label="Confirm password" type="password" value="password123" autocomplete="new-password"></und-text-field>
+          <div><und-button type="submit" tone="primary">Save</und-button></div>
+        </form>
+      </section>
+      <und-divider decorative></und-divider>
+      <section class="tpl-settings__group" aria-labelledby="tpl-settings-advanced">
+        <div class="tpl-settings__intro">
+          <und-heading level="2" size="sm" id="tpl-settings-advanced">Advanced settings</und-heading>
+          <und-text size="sm" tone="muted">Configure detailed account preferences and security options.</und-text>
+        </div>
+        <form class="tpl-settings__fields tpl-settings__fields--loose" data-save="Demo: your advanced settings would be saved here">
+          <und-checkbox label="Data export access" description="Allow export of personal data and backups." data-key="export"></und-checkbox>
+          <und-checkbox label="Allow admin to add members" description="Admins can invite and manage members." data-key="admin"></und-checkbox>
+          <und-checkbox label="Enable two-factor authentication" description="Require 2FA for added account security." data-key="two-factor"></und-checkbox>
+          <div><und-button type="submit" tone="primary">Save</und-button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <und-toaster></und-toaster>
+</div>

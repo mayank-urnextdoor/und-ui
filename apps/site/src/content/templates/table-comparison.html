@@ -1,0 +1,26 @@
+<!-- template: {"title": "Comparison table", "category": "Tables", "description": "Plans in columns and grouped criteria in rows, with a pinned label column, columns you can show or hide, and best-in-row marks you can toggle."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-table-comparison">
+  <header class="tpl-table-comparison__head">
+    <und-heading level="1" size="lg">Compare plans</und-heading>
+    <und-switch label="Mark best in row" data-best></und-switch>
+  </header>
+  <div class="tpl-table-comparison__cols" role="group" aria-label="Plans to compare"><und-checkbox label="Starter" checked data-toggle="Starter"></und-checkbox><und-checkbox label="Growth" checked data-toggle="Growth"></und-checkbox><und-checkbox label="Business" checked data-toggle="Business"></und-checkbox><und-checkbox label="Enterprise" checked data-toggle="Enterprise"></und-checkbox></div>
+  <und-table label="Plan comparison" sticky-first-column>
+    <table>
+      <thead><tr><th scope="col"><und-visually-hidden>Feature</und-visually-hidden></th><th scope="col" data-plan="Starter">Starter</th><th scope="col" data-plan="Growth">Growth</th><th scope="col" data-plan="Business">Business</th><th scope="col" data-plan="Enterprise">Enterprise</th></tr></thead>
+      <tbody>
+        <tr class="tpl-table-comparison__group"><th scope="colgroup" colspan="5">Pricing</th></tr>
+        <tr><th scope="row">Monthly price</th><td data-plan="Starter" data-best>₹0</td><td data-plan="Growth">₹999</td><td data-plan="Business">₹2,999</td><td data-plan="Enterprise">Custom</td></tr>
+        <tr><th scope="row">Team members</th><td data-plan="Starter">2</td><td data-plan="Growth">10</td><td data-plan="Business">50</td><td data-plan="Enterprise" data-best>Unlimited</td></tr>
+        <tr class="tpl-table-comparison__group"><th scope="colgroup" colspan="5">Features</th></tr>
+        <tr><th scope="row">Invoices per month</th><td data-plan="Starter">25</td><td data-plan="Growth">500</td><td data-plan="Business">5,000</td><td data-plan="Enterprise" data-best>Unlimited</td></tr>
+        <tr><th scope="row">GST filing support</th><td data-plan="Starter">No</td><td data-plan="Growth" data-best>Yes</td><td data-plan="Business" data-best>Yes</td><td data-plan="Enterprise" data-best>Yes</td></tr>
+        <tr><th scope="row">API access</th><td data-plan="Starter">No</td><td data-plan="Growth">No</td><td data-plan="Business" data-best>Yes</td><td data-plan="Enterprise" data-best>Yes</td></tr>
+        <tr class="tpl-table-comparison__group"><th scope="colgroup" colspan="5">Support</th></tr>
+        <tr><th scope="row">Response time</th><td data-plan="Starter">2 days</td><td data-plan="Growth">1 day</td><td data-plan="Business">4 hours</td><td data-plan="Enterprise" data-best>1 hour</td></tr>
+        <tr><th scope="row">Dedicated manager</th><td data-plan="Starter">No</td><td data-plan="Growth">No</td><td data-plan="Business">No</td><td data-plan="Enterprise" data-best>Yes</td></tr>
+      </tbody>
+    </table>
+  </und-table>
+</main>

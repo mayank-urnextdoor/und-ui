@@ -1,0 +1,71 @@
+<!-- template: {"title":"Product detail","category":"Commerce","description":"Product page with a large image and thumbnails, rating, sale price, glaze and finish pickers, quantity, cart actions and an accordion of details."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-product-detail">
+  <div class="tpl-product-detail__grid">
+    <div class="tpl-product-detail__gallery">
+      <div class="tpl-product-detail__hero tpl-product-detail__scene" role="img" aria-label="Speckled stoneware mug on a pale backdrop" data-hero data-variant="1">
+        <span class="tpl-product-detail__mug"></span>
+      </div>
+      <div class="tpl-product-detail__thumbs" role="group" aria-label="Product images">
+        <button type="button" class="tpl-product-detail__thumb tpl-product-detail__scene" data-variant="1" aria-label="Product image 1" aria-pressed="true"><span class="tpl-product-detail__mug"></span></button>
+        <button type="button" class="tpl-product-detail__thumb tpl-product-detail__scene" data-variant="2" aria-label="Product image 2" aria-pressed="false"><span class="tpl-product-detail__mug"></span></button>
+        <button type="button" class="tpl-product-detail__thumb tpl-product-detail__scene" data-variant="3" aria-label="Product image 3" aria-pressed="false"><span class="tpl-product-detail__mug"></span></button>
+      </div>
+    </div>
+
+    <div class="tpl-product-detail__info">
+      <h1 class="tpl-product-detail__title">Khurja Mug &amp; Plate Set</h1>
+      <div class="tpl-product-detail__rating">
+        <span class="tpl-product-detail__stars" role="img" aria-label="Rated 4.3 out of 5">
+          <und-icon name="star"></und-icon><und-icon name="star"></und-icon><und-icon name="star"></und-icon><und-icon name="star"></und-icon><und-icon name="star" class="tpl-product-detail__star-off"></und-icon>
+        </span>
+        <und-text size="sm" tone="muted">4.3 (128)</und-text>
+      </div>
+      <div class="tpl-product-detail__price">
+        <und-text size="lg" weight="bold">₹2,499</und-text>
+        <del class="tpl-product-detail__was"><span class="tpl-product-detail__sr">Was </span>₹3,299</del>
+        <und-badge tone="danger" variant="solid" size="sm">Sale</und-badge>
+      </div>
+      <p class="tpl-product-detail__lede">A hand-thrown mug and plate set that brings quiet warmth to every meal. The mug sits easy in the hand with a generous 350 ml capacity, while the 20 cm plate works for everything from paratha to poha. Each piece is kiln-fired at 1,260°C for a finish that resists chips and stains. Subtle variations in the reactive glaze mean no two sets are exactly alike. Dishwasher and microwave safe.</p>
+
+      <div class="tpl-product-detail__option">
+        <und-text weight="medium" id="tpl-pd-glaze">Glaze</und-text>
+        <und-segmented-control aria-labelledby="tpl-pd-glaze" name="glaze" value="snow" data-glaze>
+          <und-segmented-control-item value="snow" label="Snow"></und-segmented-control-item>
+          <und-segmented-control-item value="sage" label="Sage"></und-segmented-control-item>
+          <und-segmented-control-item value="charcoal" label="Charcoal"></und-segmented-control-item>
+        </und-segmented-control>
+      </div>
+      <div class="tpl-product-detail__option">
+        <und-text weight="medium" id="tpl-pd-finish">Finish</und-text>
+        <und-segmented-control aria-labelledby="tpl-pd-finish" name="finish" value="matte">
+          <und-segmented-control-item value="matte" label="Matte"></und-segmented-control-item>
+          <und-segmented-control-item value="satin" label="Satin"></und-segmented-control-item>
+          <und-segmented-control-item value="speckled" label="Speckled"></und-segmented-control-item>
+        </und-segmented-control>
+      </div>
+      <und-number-input class="tpl-product-detail__qty" label="Quantity" value="1" min="1" max="10"></und-number-input>
+
+      <div class="tpl-product-detail__actions">
+        <und-button tone="primary" full-width data-toast="Added to cart">Add to cart</und-button>
+        <und-button variant="soft" tone="neutral" full-width data-toast="Demo: checkout would open here">Buy it now</und-button>
+      </div>
+
+      <und-accordion class="tpl-product-detail__details">
+        <details open>
+          <summary>Composition</summary>
+          <p>High-fire stoneware clay from Khurja, wheel-thrown and trimmed by hand. Reactive glaze applied by dipping: colour pools and breaks naturally over the clay body. Lead-free and food-safe. Unglazed foot ring reveals the raw clay underneath.</p>
+        </details>
+        <details>
+          <summary>Delivery &amp; returns</summary>
+          <p>Free delivery on ceramics orders over ₹1,999. Each piece is wrapped in recycled kraft paper and cushioned for transit. Returns accepted within 30 days if unused and in original packaging.</p>
+        </details>
+        <details>
+          <summary>Dimensions</summary>
+          <p>Mug height 9.5 cm, diameter 8.5 cm, capacity 350 ml. Plate diameter 20 cm, height 2 cm. Weight 680 g (set).</p>
+        </details>
+      </und-accordion>
+    </div>
+  </div>
+  <und-toaster></und-toaster>
+</main>

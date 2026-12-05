@@ -1,0 +1,83 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-messaging-shell {
+  --und-app-shell-panel-size: 16.25rem;
+  background: var(--und-bg-surface);
+}
+.tpl-messaging-shell::part(panel) {
+  padding: var(--und-space-2);
+  background: var(--und-bg-subtle);
+  border-inline-end: 0;
+}
+.tpl-messaging-shell::part(main) { padding: 0; }
+.tpl-messaging-shell__side {
+  --und-side-nav-width: 100%;
+  --und-side-nav-padding: 0;
+  --und-side-nav-item-height: 2.125rem;
+  --und-side-nav-font-weight: var(--und-font-weight-regular);
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-3);
+  min-block-size: calc(100dvh - var(--und-space-4));
+}
+.tpl-messaging-shell__workspace {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--und-space-2);
+  padding-inline-start: var(--und-space-1);
+}
+.tpl-messaging-shell__nav { flex: 1; }
+.tpl-messaging-shell__end { display: inline-flex; align-items: center; gap: var(--und-space-2); }
+.tpl-messaging-shell__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21.25rem;
+  block-size: 100dvh;
+}
+.tpl-messaging-shell__body.is-thread-closed { grid-template-columns: minmax(0, 1fr); }
+.tpl-messaging-shell__body.is-thread-closed .tpl-messaging-shell__thread { display: none; }
+.tpl-messaging-shell__stream { min-block-size: 0; block-size: 100%; }
+.tpl-messaging-shell__channel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--und-space-3);
+  padding-block-start: var(--und-space-10);
+}
+.tpl-messaging-shell__thread {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  border-inline-start: 1px solid var(--und-border-subtle);
+}
+.tpl-messaging-shell__thread-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--und-space-3);
+  border-block-end: 1px solid var(--und-border-subtle);
+}
+.tpl-messaging-shell__replies {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--und-space-3);
+  list-style: none;
+}
+.tpl-messaging-shell__reply {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--und-space-2);
+  padding-block: var(--und-space-2);
+}
+.tpl-messaging-shell__reply--root {
+  padding-block-end: var(--und-space-4);
+  margin-block-end: var(--und-space-2);
+  border-block-end: 1px solid var(--und-border-subtle);
+}
+.tpl-messaging-shell__reply p { margin: 0; }
+.tpl-messaging-shell__reply und-timestamp { color: var(--und-fg-muted); font: var(--und-text-body-sm-font); }
+.tpl-messaging-shell__thread-composer { margin: var(--und-space-3); }
+@media (max-width: 64rem) {
+  .tpl-messaging-shell__body { grid-template-columns: minmax(0, 1fr); }
+  .tpl-messaging-shell__thread { display: none; }
+}

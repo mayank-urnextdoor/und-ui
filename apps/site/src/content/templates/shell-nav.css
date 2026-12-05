@@ -1,0 +1,92 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-shell-nav {
+  --und-app-shell-panel-size: 15rem;
+  background: var(--und-bg-subtle);
+}
+.tpl-shell-nav::part(header) {
+  padding: var(--und-space-2) var(--und-space-2) var(--und-space-2) var(--und-space-3);
+  border-block-end: 0;
+}
+.tpl-shell-nav::part(panel) {
+  padding: var(--und-space-2);
+  background: transparent;
+  border: 0;
+}
+.tpl-shell-nav::part(main) {
+  padding: 0;
+  background: var(--und-bg-surface);
+  border-start-start-radius: var(--und-radius-2xl);
+  border-inline-start: 1px solid var(--und-border-subtle);
+  border-block-start: 1px solid var(--und-border-subtle);
+}
+.tpl-shell-nav__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--und-space-3);
+}
+.tpl-shell-nav__menus,
+.tpl-shell-nav__end {
+  display: flex;
+  align-items: center;
+  gap: var(--und-space-1);
+}
+.tpl-shell-nav__end { gap: var(--und-space-2); }
+.tpl-shell-nav__search {
+  inline-size: 15rem;
+  --und-button-justify: start;
+}
+.tpl-shell-nav__tree { font: var(--und-text-body-sm-font); }
+.tpl-shell-nav__editor { min-block-size: calc(100dvh - var(--und-space-12)); }
+.tpl-shell-nav__tabs {
+  display: flex;
+  gap: var(--und-space-2);
+  padding: var(--und-space-16) var(--und-space-6) var(--und-space-6);
+  border-block-end: 1px solid var(--und-border-subtle);
+}
+.tpl-shell-nav__ph,
+.tpl-shell-nav__line {
+  display: block;
+  border-radius: var(--und-radius-lg);
+  background: var(--und-bg-muted);
+}
+.tpl-shell-nav__tab { inline-size: 8.25rem; block-size: 2.25rem; }
+.tpl-shell-nav__code {
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-2);
+  padding: var(--und-space-6);
+}
+.tpl-shell-nav__line {
+  position: relative;
+  block-size: 0.875rem;
+  margin-inline-start: var(--und-space-8);
+  border-radius: var(--und-radius-full);
+}
+.tpl-shell-nav__line::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--und-space-8));
+  inline-size: 1.25rem;
+  border-radius: var(--und-radius-full);
+  background: var(--und-bg-muted);
+}
+.tpl-shell-nav__line--blank { background: transparent; }
+.tpl-shell-nav__line--blank::before { display: none; }
+.tpl-shell-nav__line--28 { inline-size: 28%; }
+.tpl-shell-nav__line--34 { inline-size: 34%; }
+.tpl-shell-nav__line--38 { inline-size: 38%; }
+.tpl-shell-nav__line--42 { inline-size: 42%; }
+.tpl-shell-nav__line--46 { inline-size: 46%; }
+.tpl-shell-nav__line--50 { inline-size: 50%; }
+.tpl-shell-nav__line--54 { inline-size: 54%; }
+.tpl-shell-nav__line--58 { inline-size: 58%; }
+.tpl-shell-nav__line--60 { inline-size: 60%; }
+.tpl-shell-nav__line--62 { inline-size: 62%; }
+.tpl-shell-nav__line--66 { inline-size: 66%; }
+.tpl-shell-nav__line--70 { inline-size: 70%; }
+@media (max-width: 48rem) {
+  .tpl-shell-nav__search { inline-size: auto; }
+  .tpl-shell-nav__menus und-menu:nth-child(n + 3) { display: none; }
+}

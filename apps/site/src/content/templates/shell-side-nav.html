@@ -1,0 +1,51 @@
+<!-- template: {"title":"Side nav shell","category":"Shells","description":"Assistant-style app shell with a collapsible side nav of workspaces and conversations beside a chat canvas."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<und-app-shell class="tpl-shell-side-nav" panel-label="Conversations" toggle-label="Menu">
+  <div slot="panel" class="tpl-shell-side-nav__panel">
+    <a class="tpl-shell-side-nav__brand" href="#">
+      <span class="tpl-shell-side-nav__logo"><und-icon name="sparkles" size="sm"></und-icon></span>
+      AI Assistant
+    </a>
+    <und-side-nav class="tpl-shell-side-nav__nav" label="Assistant navigation" collapsible>
+      <und-side-nav-item href="#"><und-icon slot="icon" name="plus"></und-icon>New chat</und-side-nav-item>
+      <und-side-nav-item href="#"><und-icon slot="icon" name="search"></und-icon>Search</und-side-nav-item>
+      <und-side-nav-item href="#"><und-icon slot="icon" name="book-open"></und-icon>Library</und-side-nav-item>
+      <und-divider decorative></und-divider>
+      <und-side-nav-section label="Personal" expanded>
+        <und-icon slot="icon" name="user"></und-icon>
+        <und-side-nav-item href="#">Weekend trip to Coorg<und-status-dot slot="end" tone="success" label="Active"></und-status-dot></und-side-nav-item>
+        <und-side-nav-item href="#">Recipe ideas for the week<und-status-dot slot="end" tone="neutral" label="Idle"></und-status-dot></und-side-nav-item>
+        <und-side-nav-item href="#">Book recommendations<und-status-dot slot="end" tone="warning" label="Needs review"></und-status-dot></und-side-nav-item>
+        <und-side-nav-item href="#">Home workout plan<und-status-dot slot="end" tone="neutral" label="Idle"></und-status-dot></und-side-nav-item>
+      </und-side-nav-section>
+      <und-side-nav-section label="Sharma Textiles" expanded>
+        <und-icon slot="icon" name="building"></und-icon>
+        <und-side-nav-item href="#">Q3 roadmap draft<und-status-dot slot="end" tone="info" label="In progress"></und-status-dot></und-side-nav-item>
+        <und-side-nav-item href="#">Customer onboarding flow<und-status-dot slot="end" tone="success" label="Active"></und-status-dot></und-side-nav-item>
+        <und-side-nav-item href="#">Pricing strategy review<und-status-dot slot="end" tone="warning" label="Needs review"></und-status-dot></und-side-nav-item>
+        <und-side-nav-item href="#">Standup summary<und-status-dot slot="end" tone="neutral" label="Idle"></und-status-dot></und-side-nav-item>
+      </und-side-nav-section>
+      <und-side-nav-section label="Open source" expanded>
+        <und-icon slot="icon" name="code"></und-icon>
+        <und-side-nav-item href="#" current>Token migration notes<und-status-dot slot="end" tone="info" label="In progress"></und-status-dot></und-side-nav-item>
+        <und-side-nav-item href="#">Skeleton loading states<und-status-dot slot="end" tone="success" label="Active"></und-status-dot></und-side-nav-item>
+        <und-side-nav-item href="#">Accessibility audit<und-status-dot slot="end" tone="danger" label="Blocked"></und-status-dot></und-side-nav-item>
+        <und-side-nav-item href="#">Release notes v4.0<und-status-dot slot="end" tone="neutral" label="Idle"></und-status-dot></und-side-nav-item>
+      </und-side-nav-section>
+    </und-side-nav>
+    <und-side-nav class="tpl-shell-side-nav__footer" label="Account">
+      <und-side-nav-item href="#"><und-icon slot="icon" name="settings"></und-icon>Settings</und-side-nav-item>
+      <und-side-nav-item href="#"><und-icon slot="icon" name="circle-user"></und-icon>Asha Rao</und-side-nav-item>
+    </und-side-nav>
+  </div>
+
+  <div class="tpl-shell-side-nav__canvas">
+    <div class="tpl-shell-side-nav__thread" aria-label="Conversation placeholder" role="img">
+      <span class="tpl-shell-side-nav__ph tpl-shell-side-nav__ph--a"></span>
+      <span class="tpl-shell-side-nav__ph tpl-shell-side-nav__ph--b"></span>
+      <span class="tpl-shell-side-nav__ph tpl-shell-side-nav__ph--c"></span>
+      <span class="tpl-shell-side-nav__ph tpl-shell-side-nav__ph--d"></span>
+    </div>
+    <span class="tpl-shell-side-nav__ph tpl-shell-side-nav__composer" aria-hidden="true"></span>
+  </div>
+</und-app-shell>

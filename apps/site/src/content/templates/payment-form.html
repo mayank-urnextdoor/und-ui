@@ -1,0 +1,57 @@
+<!-- template: {"title": "Payment form", "category": "Commerce", "description": "Long sectioned checkout form beside a sticky order summary that recalculates with the delivery choice, ending on a confirm of the total."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-payment-form">
+  <form class="tpl-payment-form__form" novalidate>
+    <und-heading level="1" size="lg">Checkout</und-heading>
+    <section class="tpl-payment-form__section" aria-labelledby="tpl-pf-contact">
+      <und-heading level="2" size="sm" id="tpl-pf-contact">Contact</und-heading>
+      <und-text-field label="Email" type="email" name="email" autocomplete="email" placeholder="asha.rao@example.in" required></und-text-field>
+      <und-text-field label="Mobile number" type="tel" name="phone" autocomplete="tel-national" placeholder="98765 43210" required></und-text-field>
+    </section>
+    <section class="tpl-payment-form__section" aria-labelledby="tpl-pf-address">
+      <und-heading level="2" size="sm" id="tpl-pf-address">Delivery address</und-heading>
+      <und-text-field label="Full name" name="name" autocomplete="name" placeholder="Asha Rao" required></und-text-field>
+      <und-text-field label="Address" name="address" autocomplete="address-line1" placeholder="14, 3rd Cross, Indiranagar" required></und-text-field>
+      <div class="tpl-payment-form__pair">
+        <und-text-field label="City" name="city" autocomplete="address-level2" placeholder="Bengaluru" required></und-text-field>
+        <und-text-field label="PIN code" name="pin" autocomplete="postal-code" inputmode="numeric" maxlength="6" placeholder="560038" required></und-text-field>
+      </div>
+      <und-select label="State">
+        <select name="state" autocomplete="address-level1"><option>Karnataka</option><option>Maharashtra</option><option>Tamil Nadu</option><option>Delhi</option><option>Gujarat</option></select>
+      </und-select>
+    </section>
+    <section class="tpl-payment-form__section" aria-labelledby="tpl-pf-delivery">
+      <und-heading level="2" size="sm" id="tpl-pf-delivery">Delivery</und-heading>
+      <und-radio-group label="Delivery speed" name="delivery" value="standard" data-delivery>
+        <und-radio value="standard" label="Standard" description="Arrives in 4 to 6 days. Free over ₹1,500."></und-radio>
+        <und-radio value="express" label="Express" description="Arrives in 1 to 2 days. ₹149."></und-radio>
+        <und-radio value="pickup" label="Store pickup" description="Ready the next day at Indiranagar. Free."></und-radio>
+      </und-radio-group>
+    </section>
+    <section class="tpl-payment-form__section" aria-labelledby="tpl-pf-card">
+      <und-heading level="2" size="sm" id="tpl-pf-card">Payment</und-heading>
+      <und-text-field label="Card number" name="card" autocomplete="cc-number" inputmode="numeric" placeholder="4111 1111 1111 1111" required></und-text-field>
+      <div class="tpl-payment-form__pair">
+        <und-text-field label="Expiry" name="exp" autocomplete="cc-exp" placeholder="MM / YY" required></und-text-field>
+        <und-text-field label="CVV" name="cvv" autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder="123" required></und-text-field>
+      </div>
+      <und-checkbox label="Save this card for next time"></und-checkbox>
+    </section>
+    <und-button type="submit" tone="primary" size="lg" full-width data-pay>Pay ₹3,498</und-button>
+    <und-text size="xs" tone="muted" role="status" data-status>Demo only: nothing is charged.</und-text>
+  </form>
+
+  <aside class="tpl-payment-form__summary" aria-labelledby="tpl-pf-summary">
+    <und-heading level="2" size="sm" id="tpl-pf-summary">Order summary</und-heading>
+    <ul class="tpl-payment-form__lines">
+      <li><span class="tpl-payment-form__thumb tpl-payment-form__thumb--1" aria-hidden="true"></span><span class="tpl-payment-form__name">Khadi kurta, indigo<br><und-text size="xs" tone="muted">Size M · Qty 1</und-text></span><span>₹1,899</span></li>
+      <li><span class="tpl-payment-form__thumb tpl-payment-form__thumb--2" aria-hidden="true"></span><span class="tpl-payment-form__name">Block-print dupatta<br><und-text size="xs" tone="muted">Qty 2</und-text></span><span>₹1,599</span></li>
+    </ul>
+    <dl class="tpl-payment-form__totals">
+      <div><dt>Subtotal</dt><dd data-subtotal>₹3,498</dd></div>
+      <div><dt>Delivery</dt><dd data-shipping>Free</dd></div>
+      <div><dt>GST (5%, included)</dt><dd data-gst>₹167</dd></div>
+      <div class="tpl-payment-form__total"><dt>Total</dt><dd data-total>₹3,498</dd></div>
+    </dl>
+  </aside>
+</main>

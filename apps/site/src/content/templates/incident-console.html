@@ -1,0 +1,71 @@
+<!-- template: {"title":"Incident console","category":"Tools","description":"Dense incident queue grouped by status with severity dots, a search and status filter, and a resizable inspector with details and a timeline."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-incident-console">
+  <section class="tpl-incident-console__queue" id="tpl-ic-queue" aria-labelledby="tpl-ic-title">
+    <header class="tpl-incident-console__bar">
+      <und-heading level="1" size="sm" id="tpl-ic-title">Incidents</und-heading>
+      <und-button size="sm" tone="primary" data-toast="Demo: declaring an incident">Declare incident</und-button>
+    </header>
+    <div class="tpl-incident-console__filters">
+      <und-text-field type="search" aria-label="Search incidents" placeholder="Search incidents" data-search></und-text-field>
+      <und-segmented-control aria-label="Filter by status" value="all" data-status>
+        <und-segmented-control-item value="all" label="All"></und-segmented-control-item>
+        <und-segmented-control-item value="investigating" label="Investigating"></und-segmented-control-item>
+        <und-segmented-control-item value="mitigated" label="Mitigated"></und-segmented-control-item>
+        <und-segmented-control-item value="resolved" label="Resolved"></und-segmented-control-item>
+      </und-segmented-control>
+    </div>
+    <div class="tpl-incident-console__groups">
+      <section class="tpl-incident-console__group" data-group="investigating" aria-label="Investigating">
+        <h2 class="tpl-incident-console__group-title">Investigating</h2>
+        <ul class="tpl-incident-console__rows">
+          <li><button type="button" class="tpl-incident-console__row" data-incident data-status="investigating" data-sev="SEV1" data-tone="danger" data-service="Payments" data-commander="Asha Rao" data-started="14 min ago" data-impact="About 8% of checkout requests fail with a 502." aria-pressed="true"><und-status-dot tone="danger" label="Severity 1"></und-status-dot><span class="tpl-incident-console__row-text"><span class="tpl-incident-console__row-title">Checkout API elevated 5xx rate</span><span class="tpl-incident-console__row-meta">Payments · Asha Rao · 14 min ago</span></span><und-badge size="sm" tone="danger">SEV1</und-badge></button></li>
+          <li><button type="button" class="tpl-incident-console__row" data-incident data-status="investigating" data-sev="SEV2" data-tone="warning" data-service="Catalogue" data-commander="Ravi Menon" data-started="52 min ago" data-impact="New listings take over 30 minutes to appear in search." aria-pressed="false"><und-status-dot tone="warning" label="Severity 2"></und-status-dot><span class="tpl-incident-console__row-text"><span class="tpl-incident-console__row-title">Search indexing lag above 30 minutes</span><span class="tpl-incident-console__row-meta">Catalogue · Ravi Menon · 52 min ago</span></span><und-badge size="sm" tone="warning">SEV2</und-badge></button></li>
+          <li><button type="button" class="tpl-incident-console__row" data-incident data-status="investigating" data-sev="SEV3" data-tone="info" data-service="Platform" data-commander="Meera Iyer" data-started="2 h ago" data-impact="Some merchant webhooks are delivered late." aria-pressed="false"><und-status-dot tone="info" label="Severity 3"></und-status-dot><span class="tpl-incident-console__row-text"><span class="tpl-incident-console__row-title">Webhook delivery retries exhausting queue</span><span class="tpl-incident-console__row-meta">Platform · Meera Iyer · 2 h ago</span></span><und-badge size="sm" tone="info">SEV3</und-badge></button></li>
+        </ul>
+      </section>
+      <section class="tpl-incident-console__group" data-group="mitigated" aria-label="Mitigated">
+        <h2 class="tpl-incident-console__group-title">Mitigated</h2>
+        <ul class="tpl-incident-console__rows">
+          <li><button type="button" class="tpl-incident-console__row" data-incident data-status="mitigated" data-sev="SEV1" data-tone="danger" data-service="Payments" data-commander="Sana Qureshi" data-started="5 h ago" data-impact="Settlements to two banks are delayed by a day." aria-pressed="false"><und-status-dot tone="danger" label="Severity 1"></und-status-dot><span class="tpl-incident-console__row-text"><span class="tpl-incident-console__row-title">Payments settlement job stalled</span><span class="tpl-incident-console__row-meta">Payments · Sana Qureshi · 5 h ago</span></span><und-badge size="sm" tone="danger">SEV1</und-badge></button></li>
+          <li><button type="button" class="tpl-incident-console__row" data-incident data-status="mitigated" data-sev="SEV2" data-tone="warning" data-service="Edge" data-commander="Dev Malhotra" data-started="7 h ago" data-impact="Pages in Mumbai load about 400 ms slower." aria-pressed="false"><und-status-dot tone="warning" label="Severity 2"></und-status-dot><span class="tpl-incident-console__row-text"><span class="tpl-incident-console__row-title">CDN cache hit ratio degraded in Mumbai</span><span class="tpl-incident-console__row-meta">Edge · Dev Malhotra · 7 h ago</span></span><und-badge size="sm" tone="warning">SEV2</und-badge></button></li>
+        </ul>
+      </section>
+      <section class="tpl-incident-console__group" data-group="resolved" aria-label="Resolved">
+        <h2 class="tpl-incident-console__group-title">Resolved</h2>
+        <ul class="tpl-incident-console__rows">
+          <li><button type="button" class="tpl-incident-console__row" data-incident data-status="resolved" data-sev="SEV2" data-tone="warning" data-service="Identity" data-commander="Asha Rao" data-started="Yesterday" data-impact="SSO users were rate limited after one sign-in." aria-pressed="false"><und-status-dot tone="success" label="Severity 2"></und-status-dot><span class="tpl-incident-console__row-text"><span class="tpl-incident-console__row-title">Login rate limiting misfiring for SSO users</span><span class="tpl-incident-console__row-meta">Identity · Asha Rao · Yesterday</span></span><und-badge size="sm" tone="warning">SEV2</und-badge></button></li>
+          <li><button type="button" class="tpl-incident-console__row" data-incident data-status="resolved" data-sev="SEV3" data-tone="info" data-service="Messaging" data-commander="Ravi Menon" data-started="2 days ago" data-impact="Customers received each digest email twice." aria-pressed="false"><und-status-dot tone="success" label="Severity 3"></und-status-dot><span class="tpl-incident-console__row-text"><span class="tpl-incident-console__row-title">Notification digests sent twice</span><span class="tpl-incident-console__row-meta">Messaging · Ravi Menon · 2 days ago</span></span><und-badge size="sm" tone="info">SEV3</und-badge></button></li>
+        </ul>
+      </section>
+      <und-empty-state heading="No matching incidents" hidden data-empty>Adjust the status filter or clear the search.</und-empty-state>
+    </div>
+  </section>
+
+  <und-resize-handle for="tpl-ic-queue" label="Resize incident list" value="60" min="35" max="75" class="tpl-incident-console__handle"></und-resize-handle>
+
+  <aside class="tpl-incident-console__inspector" aria-label="Incident details">
+    <und-heading level="2" size="sm" data-title>Checkout API elevated 5xx rate</und-heading>
+    <div class="tpl-incident-console__chips">
+      <und-badge tone="danger" data-severity>SEV1</und-badge>
+      <und-token data-state>Investigating</und-token>
+    </div>
+    <div class="tpl-incident-console__actions">
+      <und-button tone="primary" size="sm" data-advance>Mark as mitigated</und-button>
+      <und-button variant="soft" tone="neutral" size="sm" data-toast="Demo: escalated to the on-call lead">Escalate</und-button>
+    </div>
+    <und-metadata-list divided>
+      <und-metadata-item label="Service" data-service>Payments</und-metadata-item>
+      <und-metadata-item label="Commander" data-commander>Asha Rao</und-metadata-item>
+      <und-metadata-item label="Started" data-started>14 min ago</und-metadata-item>
+      <und-metadata-item label="Impact" data-impact>About 8% of checkout requests fail with a 502.</und-metadata-item>
+    </und-metadata-list>
+    <und-heading level="3" size="sm">Timeline</und-heading>
+    <ol class="tpl-incident-console__timeline">
+      <li><und-text size="sm" weight="medium" block>Alert fired</und-text><und-text size="xs" tone="muted">11:02 · Error budget burn above 14x</und-text></li>
+      <li><und-text size="sm" weight="medium" block>Incident declared</und-text><und-text size="xs" tone="muted">11:06 · Asha Rao took command</und-text></li>
+      <li><und-text size="sm" weight="medium" block>Rollback started</und-text><und-text size="xs" tone="muted">11:15 · Build 4812 to 4809</und-text></li>
+    </ol>
+  </aside>
+  <und-toaster></und-toaster>
+</main>

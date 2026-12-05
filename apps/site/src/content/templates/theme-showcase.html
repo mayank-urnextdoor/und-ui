@@ -1,0 +1,84 @@
+<!-- template: {"title": "Theme showcase", "category": "Marketing", "description": "A shop-style landing page built only from tokens and components, so it shows how the active theme looks across navigation, hero, cards, forms, dialogs and tables."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-theme-showcase">
+  <header class="tpl-theme-showcase__bar">
+    <span class="tpl-theme-showcase__brand">Lumen</span>
+    <nav aria-label="Shop sections" class="tpl-theme-showcase__nav"><und-link href="#new" variant="subtle">New</und-link><und-link href="#shop" variant="subtle">Shop</und-link><und-link href="#stock" variant="subtle">Stock</und-link><und-link href="#help" variant="subtle">Help</und-link></nav>
+    <div class="tpl-theme-showcase__actions">
+      <und-badge tone="primary" size="sm" data-bag>0 in bag</und-badge>
+      <und-button size="sm" variant="outline" tone="neutral" command="--und-open" commandfor="tpl-ts-account">Account</und-button>
+    </div>
+  </header>
+
+  <section class="tpl-theme-showcase__hero" id="new" aria-labelledby="tpl-ts-hero">
+    <div class="tpl-theme-showcase__hero-copy">
+      <und-badge variant="soft" tone="primary">Festive edit</und-badge>
+      <h1 id="tpl-ts-hero" class="tpl-theme-showcase__title">Handloom for every occasion</h1>
+      <und-text tone="muted" size="lg">Weaves from Jaipur, Lucknow and Kutch, made by artisans and shipped across India in 4 to 6 days.</und-text>
+      <div class="tpl-theme-showcase__cta"><und-button tone="primary" size="lg" href="#shop">Shop the edit</und-button><und-button variant="soft" tone="neutral" size="lg" href="#help">How it works</und-button></div>
+    </div>
+    <div class="tpl-theme-showcase__hero-art" role="img" aria-label="Decorative colour blocks"><span></span><span></span><span></span></div>
+  </section>
+
+  <section class="tpl-theme-showcase__section" id="shop" aria-labelledby="tpl-ts-shop">
+    <div class="tpl-theme-showcase__row">
+      <und-heading level="2" size="lg" id="tpl-ts-shop">Bestsellers</und-heading>
+      <und-segmented-control aria-label="Category" value="all"><und-segmented-control-item value="all" label="All"></und-segmented-control-item><und-segmented-control-item value="women" label="Women"></und-segmented-control-item><und-segmented-control-item value="men" label="Men"></und-segmented-control-item></und-segmented-control>
+    </div>
+    <ul class="tpl-theme-showcase__grid" aria-label="Products">
+        <li><und-card variant="outlined"><span slot="media" class="tpl-theme-showcase__art tpl-theme-showcase__art--1" aria-hidden="true"><und-badge size="sm" tone="primary" variant="solid" class="tpl-theme-showcase__tag">New</und-badge></span><span slot="heading">Khadi kurta, indigo</span><und-text size="sm" tone="muted" block>Handwoven cotton</und-text><und-text weight="bold" block>₹1,899</und-text><und-button slot="footer" size="sm" variant="soft" tone="neutral" data-add>Add to bag</und-button></und-card></li>
+        <li><und-card variant="outlined"><span slot="media" class="tpl-theme-showcase__art tpl-theme-showcase__art--2" aria-hidden="true"></span><span slot="heading">Block-print dupatta</span><und-text size="sm" tone="muted" block>Jaipur, cotton mul</und-text><und-text weight="bold" block>₹799</und-text><und-button slot="footer" size="sm" variant="soft" tone="neutral" data-add>Add to bag</und-button></und-card></li>
+        <li><und-card variant="outlined"><span slot="media" class="tpl-theme-showcase__art tpl-theme-showcase__art--3" aria-hidden="true"><und-badge size="sm" tone="danger" variant="solid" class="tpl-theme-showcase__tag">Sale</und-badge></span><span slot="heading">Chikankari tunic</span><und-text size="sm" tone="muted" block>Lucknow, georgette</und-text><und-text weight="bold" block>₹2,450</und-text><und-button slot="footer" size="sm" variant="soft" tone="neutral" data-add>Add to bag</und-button></und-card></li>
+        <li><und-card variant="outlined"><span slot="media" class="tpl-theme-showcase__art tpl-theme-showcase__art--4" aria-hidden="true"></span><span slot="heading">Kolhapuri sandals</span><und-text size="sm" tone="muted" block>Vegetable-tanned leather</und-text><und-text weight="bold" block>₹1,299</und-text><und-button slot="footer" size="sm" variant="soft" tone="neutral" data-add>Add to bag</und-button></und-card></li>
+        <li><und-card variant="outlined"><span slot="media" class="tpl-theme-showcase__art tpl-theme-showcase__art--5" aria-hidden="true"><und-badge size="sm" tone="primary" variant="solid" class="tpl-theme-showcase__tag">New</und-badge></span><span slot="heading">Bandhani stole</span><und-text size="sm" tone="muted" block>Kutch, silk blend</und-text><und-text weight="bold" block>₹1,650</und-text><und-button slot="footer" size="sm" variant="soft" tone="neutral" data-add>Add to bag</und-button></und-card></li>
+        <li><und-card variant="outlined"><span slot="media" class="tpl-theme-showcase__art tpl-theme-showcase__art--6" aria-hidden="true"></span><span slot="heading">Linen shirt, sand</span><und-text size="sm" tone="muted" block>Relaxed fit</und-text><und-text weight="bold" block>₹1,499</und-text><und-button slot="footer" size="sm" variant="soft" tone="neutral" data-add>Add to bag</und-button></und-card></li>
+    </ul>
+  </section>
+
+  <section class="tpl-theme-showcase__split">
+    <und-card variant="filled">
+      <span slot="heading">Order summary</span>
+      <dl class="tpl-theme-showcase__sum"><div><dt>Subtotal</dt><dd>₹3,698</dd></div><div><dt>Delivery</dt><dd>Free</dd></div><div class="tpl-theme-showcase__sum-total"><dt>Total</dt><dd>₹3,698</dd></div></dl>
+      <und-progress value="3698" max="4000" label="Spend ₹302 more for a free gift"></und-progress>
+      <und-button slot="footer" tone="primary" full-width>Checkout</und-button>
+    </und-card>
+    <und-card variant="outlined">
+      <span slot="heading">Get 10% off your first order</span>
+      <form class="tpl-theme-showcase__form" novalidate data-news>
+        <und-text-field label="Email" type="email" name="email" autocomplete="email" placeholder="you@example.in"></und-text-field>
+        <und-switch label="Send me festival offers" checked></und-switch>
+        <und-button type="submit" tone="primary">Subscribe</und-button>
+        <und-text size="sm" tone="muted" role="status" data-news-status></und-text>
+      </form>
+    </und-card>
+  </section>
+
+  <section class="tpl-theme-showcase__section" id="stock" aria-labelledby="tpl-ts-stock">
+    <und-heading level="2" size="lg" id="tpl-ts-stock">Inventory</und-heading>
+    <und-table label="Inventory by warehouse">
+      <table>
+        <thead><tr><th scope="col" aria-sort="none"><button type="button">Item</button></th><th scope="col">Warehouse</th><th scope="col">Status</th><th scope="col" class="tpl-theme-showcase__num" aria-sort="none"><button type="button">Units</button></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Khadi kurta</th><td>Jaipur</td><td><und-status-dot tone="success">In stock</und-status-dot></td><td class="tpl-theme-showcase__num">240</td></tr>
+          <tr><th scope="row">Chikankari tunic</th><td>Lucknow</td><td><und-status-dot tone="warning">Low</und-status-dot></td><td class="tpl-theme-showcase__num">18</td></tr>
+          <tr><th scope="row">Bandhani stole</th><td>Bhuj</td><td><und-status-dot tone="danger">Out</und-status-dot></td><td class="tpl-theme-showcase__num">0</td></tr>
+        </tbody>
+      </table>
+    </und-table>
+  </section>
+
+  <section class="tpl-theme-showcase__section" id="help" aria-labelledby="tpl-ts-help">
+    <und-heading level="2" size="lg" id="tpl-ts-help">Questions</und-heading>
+    <und-accordion>
+      <details open><summary>How long does delivery take?</summary><p>Most pin codes receive their order in 4 to 6 days. Express delivery arrives in 1 to 2 days.</p></details>
+      <details><summary>Can I return an item?</summary><p>Yes, within 15 days if it is unworn and the tags are attached. Refunds go back to the original payment method.</p></details>
+    </und-accordion>
+  </section>
+
+  <und-dialog id="tpl-ts-account" label="Your account" size="sm">
+    <und-text-field label="Name" value="Asha Rao" autocomplete="name"></und-text-field>
+    <und-text-field label="Email" type="email" value="asha.rao@example.in" autocomplete="email"></und-text-field>
+    <und-button slot="footer" variant="ghost" tone="neutral" command="--und-close" commandfor="tpl-ts-account">Cancel</und-button>
+    <und-button slot="footer" tone="primary" command="--und-close" commandfor="tpl-ts-account">Save</und-button>
+  </und-dialog>
+</main>

@@ -1,0 +1,184 @@
+<!-- template: {"title":"Settings with sidebar","category":"Settings","description":"Account settings with an icon sidebar and editable detail rows for personal info, login and security, privacy, and language and currency."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<div class="tpl-settings-sidebar">
+  <nav class="tpl-settings-sidebar__nav" aria-labelledby="tpl-settings-sidebar-title">
+    <und-heading level="1" size="md" id="tpl-settings-sidebar-title" class="tpl-settings-sidebar__title">Account settings</und-heading>
+    <und-side-nav label="Account settings sections">
+      <und-side-nav-item href="#personal" current data-nav="personal"><und-icon slot="icon" name="user"></und-icon>Personal information</und-side-nav-item>
+      <und-side-nav-item href="#security" data-nav="security"><und-icon slot="icon" name="lock"></und-icon>Login &amp; security</und-side-nav-item>
+      <und-side-nav-item href="#privacy" data-nav="privacy"><und-icon slot="icon" name="shield"></und-icon>Privacy</und-side-nav-item>
+      <und-side-nav-item href="#" data-demo="Notifications"><und-icon slot="icon" name="bell"></und-icon>Notifications</und-side-nav-item>
+      <und-side-nav-item href="#" data-demo="Taxes"><und-icon slot="icon" name="file-text"></und-icon>Taxes</und-side-nav-item>
+      <und-side-nav-item href="#" data-demo="Payments"><und-icon slot="icon" name="credit-card"></und-icon>Payments</und-side-nav-item>
+      <und-side-nav-item href="#languages" data-nav="languages"><und-icon slot="icon" name="globe"></und-icon>Languages &amp; currency</und-side-nav-item>
+      <und-side-nav-item href="#" data-demo="Travel for work"><und-icon slot="icon" name="briefcase"></und-icon>Travel for work</und-side-nav-item>
+      <und-divider decorative></und-divider>
+      <und-side-nav-item href="#" data-demo="Professional hosting tools"><und-icon slot="icon" name="wrench"></und-icon>Professional hosting tools</und-side-nav-item>
+    </und-side-nav>
+  </nav>
+
+  <main class="tpl-settings-sidebar__main">
+    <section class="tpl-settings-sidebar__panel" data-panel="personal" aria-labelledby="tpl-ss-personal">
+      <und-heading level="2" size="lg" id="tpl-ss-personal">Personal info</und-heading>
+      <div class="tpl-settings-sidebar__rows">
+        <div class="tpl-settings-sidebar__row" data-row>
+          <div class="tpl-settings-sidebar__summary"><strong>Legal name</strong><span data-value>Kavya Nair</span></div>
+          <und-link href="#" data-edit>Edit</und-link>
+          <form class="tpl-settings-sidebar__editor" hidden><und-text-field aria-label="Legal name" value="Kavya Nair" data-input></und-text-field><div class="tpl-settings-sidebar__actions"><und-button type="submit" tone="primary">Save</und-button><und-button variant="ghost" tone="neutral" data-cancel>Cancel</und-button></div></form>
+        </div>
+        <div class="tpl-settings-sidebar__row" data-row>
+          <div class="tpl-settings-sidebar__summary"><strong>Preferred first name</strong><span data-value data-empty="Not provided">Not provided</span></div>
+          <und-link href="#" data-edit>Edit</und-link>
+          <form class="tpl-settings-sidebar__editor" hidden><und-text-field aria-label="Preferred first name" data-input></und-text-field><div class="tpl-settings-sidebar__actions"><und-button type="submit" tone="primary">Save</und-button><und-button variant="ghost" tone="neutral" data-cancel>Cancel</und-button></div></form>
+        </div>
+        <div class="tpl-settings-sidebar__row" data-row>
+          <div class="tpl-settings-sidebar__summary"><strong>Email address</strong><span data-value>k***r@example.in</span></div>
+          <und-link href="#" data-edit>Edit</und-link>
+          <form class="tpl-settings-sidebar__editor" hidden><und-text-field aria-label="Email address" type="email" value="k***r@example.in" data-input></und-text-field><div class="tpl-settings-sidebar__actions"><und-button type="submit" tone="primary">Save</und-button><und-button variant="ghost" tone="neutral" data-cancel>Cancel</und-button></div></form>
+        </div>
+        <div class="tpl-settings-sidebar__row" data-row>
+          <div class="tpl-settings-sidebar__summary"><strong>Phone number</strong><span data-value>+91 ***** **123</span></div>
+          <und-link href="#" data-edit>Edit</und-link>
+          <form class="tpl-settings-sidebar__editor" hidden><und-text-field aria-label="Phone number" type="tel" value="+91 ***** **123" data-input></und-text-field><div class="tpl-settings-sidebar__actions"><und-button type="submit" tone="primary">Save</und-button><und-button variant="ghost" tone="neutral" data-cancel>Cancel</und-button></div></form>
+        </div>
+        <div class="tpl-settings-sidebar__row">
+          <div class="tpl-settings-sidebar__summary"><strong>Identity verification</strong><span>Verified</span></div>
+        </div>
+        <div class="tpl-settings-sidebar__row" data-row>
+          <div class="tpl-settings-sidebar__summary"><strong>Residential address</strong><span data-value data-empty="Not provided">Not provided</span></div>
+          <und-link href="#" data-edit>Edit</und-link>
+          <form class="tpl-settings-sidebar__editor" hidden><und-text-field aria-label="Residential address" data-input></und-text-field><div class="tpl-settings-sidebar__actions"><und-button type="submit" tone="primary">Save</und-button><und-button variant="ghost" tone="neutral" data-cancel>Cancel</und-button></div></form>
+        </div>
+        <div class="tpl-settings-sidebar__row" data-row>
+          <div class="tpl-settings-sidebar__summary"><strong>Mailing address</strong><span data-value data-empty="Not provided">Not provided</span></div>
+          <und-link href="#" data-edit>Edit</und-link>
+          <form class="tpl-settings-sidebar__editor" hidden><und-text-field aria-label="Mailing address" data-input></und-text-field><div class="tpl-settings-sidebar__actions"><und-button type="submit" tone="primary">Save</und-button><und-button variant="ghost" tone="neutral" data-cancel>Cancel</und-button></div></form>
+        </div>
+        <div class="tpl-settings-sidebar__row" data-row>
+          <div class="tpl-settings-sidebar__summary"><strong>Emergency contact</strong><span data-value>Provided</span></div>
+          <und-link href="#" data-edit>Edit</und-link>
+          <form class="tpl-settings-sidebar__editor" hidden><und-text-field aria-label="Emergency contact" value="Provided" data-input></und-text-field><div class="tpl-settings-sidebar__actions"><und-button type="submit" tone="primary">Save</und-button><und-button variant="ghost" tone="neutral" data-cancel>Cancel</und-button></div></form>
+        </div>
+      </div>
+      <und-card variant="outlined" class="tpl-settings-sidebar__faq">
+        <div class="tpl-settings-sidebar__tip"><span class="tpl-settings-sidebar__tile"><und-icon name="lock"></und-icon></span><div><strong>Why isn't my info shown here?</strong><und-text size="sm" tone="muted" block>We're hiding some account details to protect your identity.</und-text></div></div>
+        <und-divider decorative></und-divider>
+        <div class="tpl-settings-sidebar__tip"><span class="tpl-settings-sidebar__tile"><und-icon name="square-pen"></und-icon></span><div><strong>Which details can be edited?</strong><und-text size="sm" tone="muted" block>Contact info and personal details can be edited. If this info was used to verify your identity, you'll need to get verified again the next time you book, or to continue hosting.</und-text></div></div>
+        <und-divider decorative></und-divider>
+        <div class="tpl-settings-sidebar__tip"><span class="tpl-settings-sidebar__tile"><und-icon name="share-2"></und-icon></span><div><strong>What info is shared with others?</strong><und-text size="sm" tone="muted" block>We only release contact information after a reservation is confirmed.</und-text></div></div>
+      </und-card>
+    </section>
+
+    <section class="tpl-settings-sidebar__panel" data-panel="security" hidden aria-labelledby="tpl-ss-security">
+      <und-heading level="2" size="lg" id="tpl-ss-security">Login &amp; security</und-heading>
+      <und-tabs value="login" label="Login and security">
+        <und-tab value="login">Login</und-tab>
+        <und-tab value="shared">Shared access</und-tab>
+        <und-tab-panel value="login">
+          <div class="tpl-settings-sidebar__groups">
+            <div>
+              <und-heading level="3" size="sm">Login</und-heading>
+              <div class="tpl-settings-sidebar__rows">
+                <div class="tpl-settings-sidebar__row"><div class="tpl-settings-sidebar__summary"><strong>Password</strong><span>Not created</span></div><und-link href="#">Create</und-link></div>
+              </div>
+            </div>
+            <div>
+              <und-heading level="3" size="sm">Social accounts</und-heading>
+              <div class="tpl-settings-sidebar__rows">
+                <div class="tpl-settings-sidebar__row"><div class="tpl-settings-sidebar__summary"><strong>Google</strong><span>Connected</span></div><und-link href="#">Disconnect</und-link></div>
+              </div>
+            </div>
+            <div>
+              <und-heading level="3" size="sm">Device history</und-heading>
+              <div class="tpl-settings-sidebar__rows">
+                <div class="tpl-settings-sidebar__row tpl-settings-sidebar__row--device"><und-icon name="monitor"></und-icon><div class="tpl-settings-sidebar__summary"><strong>Windows 11 · Chrome <und-badge size="sm">Current session</und-badge></strong><span>Kochi, Kerala · 30 March 2026 at 19:31</span></div></div>
+                <div class="tpl-settings-sidebar__row tpl-settings-sidebar__row--device"><und-icon name="monitor"></und-icon><div class="tpl-settings-sidebar__summary"><strong>Session</strong><span>9 August 2023 at 04:19</span></div><und-link href="#">Log out</und-link></div>
+                <div class="tpl-settings-sidebar__row tpl-settings-sidebar__row--device"><und-icon name="monitor"></und-icon><div class="tpl-settings-sidebar__summary"><strong>macOS 14 · unknown</strong><span>Bengaluru, Karnataka · 14 April 2023 at 17:47</span></div><und-link href="#">Log out</und-link></div>
+              </div>
+            </div>
+            <div>
+              <und-heading level="3" size="sm">Account</und-heading>
+              <div class="tpl-settings-sidebar__rows">
+                <div class="tpl-settings-sidebar__row"><div class="tpl-settings-sidebar__summary"><strong>Deactivate your account</strong><span>This action cannot be undone</span></div><und-link href="#">Deactivate</und-link></div>
+              </div>
+            </div>
+          </div>
+        </und-tab-panel>
+        <und-tab-panel value="shared">
+          <div class="tpl-settings-sidebar__groups">
+            <div>
+              <und-heading level="3" size="sm">Shared access</und-heading>
+              <und-text tone="muted" block>Review each request carefully before approving access. We'll email your employee or co-worker a 4-digit code that lets them log into your account with their trusted device.</und-text>
+            </div>
+            <und-card variant="filled">
+              <div class="tpl-settings-sidebar__tip"><span class="tpl-settings-sidebar__tile"><und-icon name="lock"></und-icon></span><div><strong>Adding devices from people you trust</strong><und-text tone="muted" block>When you approve a request, you grant someone full access to your account. They'll be able to change reservations and send messages on your behalf.</und-text></div></div>
+            </und-card>
+          </div>
+        </und-tab-panel>
+      </und-tabs>
+    </section>
+
+    <section class="tpl-settings-sidebar__panel" data-panel="privacy" hidden aria-labelledby="tpl-ss-privacy">
+      <und-heading level="2" size="lg" id="tpl-ss-privacy">Privacy</und-heading>
+      <div class="tpl-settings-sidebar__groups">
+        <div class="tpl-settings-sidebar__stack">
+          <und-heading level="3" size="sm">Messages</und-heading>
+          <und-switch label="Show people when I've read their messages." checked></und-switch>
+          <div class="tpl-settings-sidebar__row"><div class="tpl-settings-sidebar__summary"><strong>Blocked people</strong></div><und-icon name="chevron-right" flip-rtl></und-icon></div>
+        </div>
+        <div class="tpl-settings-sidebar__stack">
+          <und-heading level="3" size="sm">Listings</und-heading>
+          <und-switch label="Include my listing(s) in search engines" description="Turning this on means search engines will display your listing pages in search results." checked></und-switch>
+        </div>
+        <div class="tpl-settings-sidebar__stack">
+          <und-heading level="3" size="sm">Reviews</und-heading>
+          <und-text size="sm" tone="muted">Choose what's shared when you write a review. <und-link href="#">Learn more</und-link></und-text>
+          <und-switch label="Show my home city and state" description="Ex: Kochi, Kerala" checked></und-switch>
+          <und-switch label="Show my trip type" description="Ex: Stayed with kids or pets" checked></und-switch>
+          <und-switch label="Show my length of stay" description="Ex: A few nights, about a week, etc." checked></und-switch>
+          <und-switch label="Show my booked services" description="Ex: Kerala sadya or a backwater cruise" checked></und-switch>
+        </div>
+        <div class="tpl-settings-sidebar__stack">
+          <und-heading level="3" size="sm">Data privacy</und-heading>
+          <div class="tpl-settings-sidebar__row"><div class="tpl-settings-sidebar__summary"><span>Request my personal data</span></div><und-icon name="chevron-right" flip-rtl></und-icon></div>
+          <und-switch label="Help improve AI-powered features" description="When this is on, we use your data to develop and improve AI models." checked></und-switch>
+          <div class="tpl-settings-sidebar__row"><div class="tpl-settings-sidebar__summary"><span>Delete my account</span></div><und-icon name="chevron-right" flip-rtl></und-icon></div>
+        </div>
+        <und-card variant="outlined">
+          <div class="tpl-settings-sidebar__tip"><span class="tpl-settings-sidebar__tile"><und-icon name="shield-check"></und-icon></span><div><strong>Committed to privacy</strong><und-text size="sm" tone="muted" block>We're committed to keeping your data protected. See details in our <und-link href="#">Privacy Policy</und-link>.</und-text></div></div>
+        </und-card>
+      </div>
+    </section>
+
+    <section class="tpl-settings-sidebar__panel" data-panel="languages" hidden aria-labelledby="tpl-ss-languages">
+      <und-heading level="2" size="lg" id="tpl-ss-languages">Languages &amp; currency</und-heading>
+      <div class="tpl-settings-sidebar__rows">
+        <div class="tpl-settings-sidebar__row" data-row>
+          <div class="tpl-settings-sidebar__summary"><strong>Preferred language</strong><span data-value>English (India)</span></div>
+          <und-link href="#" data-edit>Edit</und-link>
+          <form class="tpl-settings-sidebar__editor" hidden>
+            <und-select aria-label="Language" data-input><select><option>English (India)</option><option>हिन्दी</option><option>मराठी</option><option>தமிழ்</option><option>বাংলা</option><option>മലയാളം</option></select></und-select>
+            <div class="tpl-settings-sidebar__actions"><und-button type="submit" tone="primary">Save</und-button><und-button variant="ghost" tone="neutral" data-cancel>Cancel</und-button></div>
+          </form>
+        </div>
+        <div class="tpl-settings-sidebar__row" data-row>
+          <div class="tpl-settings-sidebar__summary"><strong>Preferred currency</strong><span data-value>Indian rupee (INR)</span></div>
+          <und-link href="#" data-edit>Edit</und-link>
+          <form class="tpl-settings-sidebar__editor" hidden>
+            <und-select aria-label="Currency" data-input><select><option>Indian rupee (INR)</option><option>US dollar (USD)</option><option>Euro (EUR)</option><option>UAE dirham (AED)</option><option>Singapore dollar (SGD)</option></select></und-select>
+            <div class="tpl-settings-sidebar__actions"><und-button type="submit" tone="primary">Save</und-button><und-button variant="ghost" tone="neutral" data-cancel>Cancel</und-button></div>
+          </form>
+        </div>
+        <div class="tpl-settings-sidebar__row" data-row>
+          <div class="tpl-settings-sidebar__summary"><strong>Time zone</strong><span data-value>(GMT+05:30) India Standard Time</span></div>
+          <und-link href="#" data-edit>Edit</und-link>
+          <form class="tpl-settings-sidebar__editor" hidden>
+            <und-select aria-label="Time zone" data-input><select><option>(GMT+05:30) India Standard Time</option><option>(GMT+04:00) Gulf Standard Time</option><option>(GMT+08:00) Singapore</option><option>(GMT+00:00) UTC</option><option>(GMT+01:00) London</option></select></und-select>
+            <div class="tpl-settings-sidebar__actions"><und-button type="submit" tone="primary">Save</und-button><und-button variant="ghost" tone="neutral" data-cancel>Cancel</und-button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <und-toaster></und-toaster>
+</div>

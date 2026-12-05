@@ -1,0 +1,50 @@
+<!-- template: {"title":"SSO login","category":"Auth","description":"Email-first sign-in that detects a company SSO provider from the domain and falls back to a password step."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-login-sso">
+  <und-card class="tpl-login-sso__card" variant="elevated">
+    <form class="tpl-login-sso__step" novalidate data-step="email">
+      <div class="tpl-login-sso__head">
+        <h1 class="tpl-login-sso__title">Welcome back</h1>
+        <und-text size="sm" tone="muted">Enter your details to sign in to your account</und-text>
+      </div>
+      <div class="tpl-login-sso__fields">
+        <und-text-field aria-label="Work email" type="email" name="email" autocomplete="email" placeholder="you@company.in" data-email></und-text-field>
+        <und-text-field aria-label="Password" type="password" name="password" autocomplete="current-password" placeholder="Password"></und-text-field>
+      </div>
+      <und-text size="sm"><und-link href="#" variant="subtle">Having trouble signing in?</und-link></und-text>
+      <und-button type="submit" tone="primary" full-width disabled data-continue>Sign in</und-button>
+      <und-divider>Or sign in with</und-divider>
+      <und-button variant="soft" tone="neutral" full-width disabled data-continue data-sso>Continue with SSO</und-button>
+      <und-text size="sm" tone="muted" class="tpl-login-sso__center">Don't have an account? <und-link href="#">Request access</und-link></und-text>
+      <und-text size="xs" tone="subtle" class="tpl-login-sso__center">Tip: try an address at sharma-textiles.in or bharatpay.co.in to see the SSO step.</und-text>
+    </form>
+
+    <div class="tpl-login-sso__step" hidden data-step="sso">
+      <div class="tpl-login-sso__head">
+        <und-avatar size="lg" data-provider-avatar name="Provider"></und-avatar>
+        <h1 class="tpl-login-sso__title tpl-login-sso__title--sm">Sign in with <span data-provider-name>your provider</span></h1>
+        <und-text size="sm" tone="muted">You will be redirected back after signing in.</und-text>
+      </div>
+      <div class="tpl-login-sso__provider">
+        <und-icon name="shield" class="tpl-login-sso__muted-icon"></und-icon>
+        <div>
+          <und-text weight="medium" block data-provider-name>Provider</und-text>
+          <und-text size="sm" tone="muted" block data-email-echo></und-text>
+        </div>
+      </div>
+      <und-button tone="primary" full-width data-redirect>Continue with <span data-provider-name>provider</span></und-button>
+      <und-button variant="ghost" tone="neutral" full-width data-back>Use a different email</und-button>
+    </div>
+
+    <form class="tpl-login-sso__step" novalidate hidden data-step="password">
+      <div class="tpl-login-sso__head">
+        <h1 class="tpl-login-sso__title">Welcome back</h1>
+        <und-text size="sm" tone="muted" data-email-echo></und-text>
+      </div>
+      <und-text-field label="Password" type="password" name="password" autocomplete="current-password" data-password></und-text-field>
+      <und-link class="tpl-login-sso__forgot" href="#" variant="subtle" hidden data-forgot>Forgot password?</und-link>
+      <und-button type="submit" tone="primary" full-width>Sign in</und-button>
+      <und-button variant="ghost" tone="neutral" full-width data-back>Use a different email</und-button>
+    </form>
+  </und-card>
+</main>

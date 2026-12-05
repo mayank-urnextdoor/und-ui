@@ -1,0 +1,38 @@
+<!-- template: {"title": "Grouped table", "category": "Tables", "description": "Rows bundled into collapsible sections with per-group counts, a text filter, and an inspector for the opened row."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-table-grouped">
+  <section class="tpl-table-grouped__main">
+    <header class="tpl-table-grouped__head">
+      <und-heading level="1" size="lg">Roadmap</und-heading>
+      <und-text-field type="search" aria-label="Filter roadmap" placeholder="Filter items" data-search></und-text-field>
+    </header>
+    <und-table label="Roadmap items grouped by stage">
+      <table>
+        <thead><tr><th scope="col"><input type="checkbox" data-select-all aria-label="Select all items"></th><th scope="col">Item</th><th scope="col">Owner</th><th scope="col">Priority</th></tr></thead>
+        <tbody>
+        <tr class="tpl-table-grouped__group" id="tpl-tg-g0"><th scope="row" colspan="4"><button type="button" data-expand aria-expanded="true" aria-label="Backlog, 3 items"><und-icon name="chevron-down" aria-hidden="true"></und-icon></button> Backlog <und-badge size="sm" variant="soft" tone="neutral">3</und-badge></th></tr>
+        <tr data-parent="tpl-tg-g0" data-row data-title="Add UPI autopay" data-who="Asha Rao" data-pri="Medium" data-group="Backlog"><td><input type="checkbox" data-select-row value="t1" aria-label="Select Add UPI autopay"></td><td><button type="button" class="tpl-table-grouped__link" data-open>Add UPI autopay</button></td><td>Asha Rao</td><td>Medium</td></tr>
+        <tr data-parent="tpl-tg-g0" data-row data-title="Dark mode for dashboards" data-who="Ravi Menon" data-pri="Low" data-group="Backlog"><td><input type="checkbox" data-select-row value="t2" aria-label="Select Dark mode for dashboards"></td><td><button type="button" class="tpl-table-grouped__link" data-open>Dark mode for dashboards</button></td><td>Ravi Menon</td><td>Low</td></tr>
+        <tr data-parent="tpl-tg-g0" data-row data-title="Bulk invoice import" data-who="Meera Iyer" data-pri="High" data-group="Backlog"><td><input type="checkbox" data-select-row value="t3" aria-label="Select Bulk invoice import"></td><td><button type="button" class="tpl-table-grouped__link" data-open>Bulk invoice import</button></td><td>Meera Iyer</td><td>High</td></tr>
+        <tr class="tpl-table-grouped__group" id="tpl-tg-g1"><th scope="row" colspan="4"><button type="button" data-expand aria-expanded="true" aria-label="In progress, 2 items"><und-icon name="chevron-down" aria-hidden="true"></und-icon></button> In progress <und-badge size="sm" variant="soft" tone="info">2</und-badge></th></tr>
+        <tr data-parent="tpl-tg-g1" data-row data-title="Rework onboarding checklist" data-who="Dev Malhotra" data-pri="High" data-group="In progress"><td><input type="checkbox" data-select-row value="t4" aria-label="Select Rework onboarding checklist"></td><td><button type="button" class="tpl-table-grouped__link" data-open>Rework onboarding checklist</button></td><td>Dev Malhotra</td><td>High</td></tr>
+        <tr data-parent="tpl-tg-g1" data-row data-title="GST report export" data-who="Sana Qureshi" data-pri="Medium" data-group="In progress"><td><input type="checkbox" data-select-row value="t5" aria-label="Select GST report export"></td><td><button type="button" class="tpl-table-grouped__link" data-open>GST report export</button></td><td>Sana Qureshi</td><td>Medium</td></tr>
+        <tr class="tpl-table-grouped__group" id="tpl-tg-g2"><th scope="row" colspan="4"><button type="button" data-expand aria-expanded="true" aria-label="Done, 2 items"><und-icon name="chevron-down" aria-hidden="true"></und-icon></button> Done <und-badge size="sm" variant="soft" tone="success">2</und-badge></th></tr>
+        <tr data-parent="tpl-tg-g2" data-row data-title="Fix PIN code validation" data-who="Asha Rao" data-pri="Low" data-group="Done"><td><input type="checkbox" data-select-row value="t6" aria-label="Select Fix PIN code validation"></td><td><button type="button" class="tpl-table-grouped__link" data-open>Fix PIN code validation</button></td><td>Asha Rao</td><td>Low</td></tr>
+        <tr data-parent="tpl-tg-g2" data-row data-title="Hindi and Tamil translations" data-who="Kabir Shah" data-pri="Medium" data-group="Done"><td><input type="checkbox" data-select-row value="t7" aria-label="Select Hindi and Tamil translations"></td><td><button type="button" class="tpl-table-grouped__link" data-open>Hindi and Tamil translations</button></td><td>Kabir Shah</td><td>Medium</td></tr>
+        </tbody>
+      </table>
+    </und-table>
+  </section>
+  <aside class="tpl-table-grouped__inspector" aria-label="Item details">
+    <und-empty-state heading="No item open" data-none>Select an item title to see its details.</und-empty-state>
+    <div hidden data-detail>
+      <und-heading level="2" size="sm" data-title></und-heading>
+      <und-metadata-list divided>
+        <und-metadata-item label="Stage" data-f-group></und-metadata-item>
+        <und-metadata-item label="Owner" data-f-who></und-metadata-item>
+        <und-metadata-item label="Priority" data-f-pri></und-metadata-item>
+      </und-metadata-list>
+    </div>
+  </aside>
+</main>
