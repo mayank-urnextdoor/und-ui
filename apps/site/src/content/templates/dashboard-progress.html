@@ -1,0 +1,35 @@
+<!-- template: {"title":"Project Status Dashboard","category":"Dashboard","description":"Status analytics mixing progress and time shapes: a completion donut, a dated timeline against a today marker, a per-owner table, an at-risk list and a burndown."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-dashboard-progress">
+  <header class="tpl-dashboard-progress__head"><und-stack gap="1"><und-heading level="1" size="xl">Website relaunch</und-heading><und-text tone="muted" block>Status for the Q3 programme.</und-text></und-stack><div class="tpl-dashboard-progress__filters">
+    <und-select label="Date range" size="sm"><select><option>Last 30 days</option><option>Last 7 days</option><option>This quarter</option></select></und-select>
+    <und-select label="Region" size="sm"><select><option>All regions</option><option>North</option><option>South</option><option>West</option><option>East</option></select></und-select>
+  </div></header>
+  <section class="tpl-dashboard-progress__panels">
+    <und-card variant="outlined"><div class="tpl-dashboard-progress__panel tpl-dashboard-progress__donut-wrap"><und-heading level="2" size="sm">Completion</und-heading>
+      <und-progress variant="circular" value="64" label="Overall completion" value-text="64 percent" size="lg"></und-progress>
+      <und-text size="sm" tone="muted" block>64 of 100 tasks complete</und-text></div></und-card>
+    <und-card variant="outlined"><div class="tpl-dashboard-progress__panel"><und-heading level="2" size="sm">Burndown</und-heading><svg class="tpl-dashboard-progress__chart" viewBox="0 0 600 220" role="img" aria-label="Burndown: remaining work falling toward zero, slightly above plan" preserveAspectRatio="none">
+  <g class="tpl-dashboard-progress__grid"><path d="M0 40H600M0 90H600M0 140H600M0 190H600"></path></g>
+  <path class="tpl-dashboard-progress__series tpl-dashboard-progress__series--1" d="M12.0 12.0 L76.0 47.6 L140.0 29.8 L204.0 101.1 L268.0 83.3 L332.0 136.7 L396.0 118.9 L460.0 172.4 L524.0 154.5 L588.0 208.0"></path>
+  <path class="tpl-dashboard-progress__series tpl-dashboard-progress__series--2" d="M12.0 12.0 L76.0 36.5 L140.0 61.0 L204.0 80.6 L268.0 100.2 L332.0 124.7 L396.0 144.3 L460.0 163.9 L524.0 183.5 L588.0 208.0"></path>
+</svg><ul class="tpl-dashboard-progress__legend"><li>Actual</li><li>Plan</li></ul></div></und-card>
+  </section>
+  <und-card variant="outlined"><div class="tpl-dashboard-progress__panel"><und-heading level="2" size="sm">Timeline</und-heading>
+    <ol class="tpl-dashboard-progress__timeline">
+      <li class="tpl-dashboard-progress__row"><und-text size="sm">Discovery</und-text><span class="tpl-dashboard-progress__track"><span class="tpl-dashboard-progress__span tpl-dashboard-progress__span--s0 tpl-dashboard-progress__span--w20 tpl-dashboard-progress__span--done"></span></span></li>
+      <li class="tpl-dashboard-progress__row"><und-text size="sm">Design</und-text><span class="tpl-dashboard-progress__track"><span class="tpl-dashboard-progress__span tpl-dashboard-progress__span--s15 tpl-dashboard-progress__span--w35 tpl-dashboard-progress__span--done"></span></span></li>
+      <li class="tpl-dashboard-progress__row"><und-text size="sm">Build</und-text><span class="tpl-dashboard-progress__track"><span class="tpl-dashboard-progress__span tpl-dashboard-progress__span--s30 tpl-dashboard-progress__span--w40 tpl-dashboard-progress__span--now"></span></span></li>
+      <li class="tpl-dashboard-progress__row"><und-text size="sm">Testing</und-text><span class="tpl-dashboard-progress__track"><span class="tpl-dashboard-progress__span tpl-dashboard-progress__span--s60 tpl-dashboard-progress__span--w20 tpl-dashboard-progress__span--next"></span></span></li>
+      <li class="tpl-dashboard-progress__row"><und-text size="sm">Launch</und-text><span class="tpl-dashboard-progress__track"><span class="tpl-dashboard-progress__span tpl-dashboard-progress__span--s85 tpl-dashboard-progress__span--w10 tpl-dashboard-progress__span--next"></span></span></li>
+    </ol><und-text size="sm" tone="muted" block>Today falls inside Build, week 6 of 10.</und-text></div></und-card>
+  <section class="tpl-dashboard-progress__panels">
+    <und-card variant="outlined"><div class="tpl-dashboard-progress__panel"><und-heading level="2" size="sm">Owners</und-heading><und-table label="Progress by owner" density="compact"><table><thead><tr><th scope="col">Owner</th><th scope="col">Progress</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row">Asha Rao</th><td><und-progress value="82" label="Asha Rao progress" size="sm"></und-progress></td><td><und-badge tone="success" variant="soft" size="sm">On track</und-badge></td></tr>
+<tr><th scope="row">Ravi Menon</th><td><und-progress value="55" label="Ravi Menon progress" size="sm"></und-progress></td><td><und-badge tone="warning" variant="soft" size="sm">At risk</und-badge></td></tr>
+<tr><th scope="row">Meera Iyer</th><td><und-progress value="38" label="Meera Iyer progress" size="sm"></und-progress></td><td><und-badge tone="danger" variant="soft" size="sm">Blocked</und-badge></td></tr>
+</tbody></table></und-table></div></und-card>
+    <und-card variant="outlined"><div class="tpl-dashboard-progress__panel"><und-heading level="2" size="sm">At risk</und-heading>
+      <und-list type="plain"><und-list-item><und-status-dot slot="leading" tone="danger"></und-status-dot>Payment gateway sign-off<und-text slot="trailing" size="sm" tone="muted">Due 18 Dec</und-text></und-list-item><und-list-item><und-status-dot slot="leading" tone="warning"></und-status-dot>Content migration<und-text slot="trailing" size="sm" tone="muted">Due 22 Dec</und-text></und-list-item><und-list-item><und-status-dot slot="leading" tone="warning"></und-status-dot>Accessibility audit<und-text slot="trailing" size="sm" tone="muted">Due 29 Dec</und-text></und-list-item></und-list></div></und-card>
+  </section>
+</main>

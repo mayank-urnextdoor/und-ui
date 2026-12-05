@@ -1,0 +1,26 @@
+<!-- template: {"title":"Centered Hero","category":"Marketing","description":"A centered headline, short blurb and paired calls to action resting on one wide full-bleed picture."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-centered-hero">
+  <header class="tpl-centered-hero__intro">
+    <und-heading level="1" size="2xl" class="tpl-centered-hero__title">Little joys, everywhere you go</und-heading>
+    <und-text tone="muted" block class="tpl-centered-hero__lede">Sometimes all it takes is one small thing to turn your whole day around.</und-text>
+    <div class="tpl-centered-hero__actions">
+      <und-button variant="solid" tone="neutral" href="#">
+        Get started
+        <und-icon slot="end" name="arrow-right" flip-rtl></und-icon>
+      </und-button>
+      <und-button variant="soft" tone="neutral" href="#">Learn more</und-button>
+    </div>
+  </header>
+  <und-aspect-ratio ratio="16/9" class="tpl-centered-hero__frame">
+    <svg class="tpl-centered-hero__art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An evening coastline with waves rolling onto a long beach">
+      <rect class="tpl-centered-hero__sky" width="1600" height="900"></rect>
+      <circle class="tpl-centered-hero__sun" cx="1180" cy="470" r="90"></circle>
+      <rect class="tpl-centered-hero__sea" y="480" width="1600" height="420"></rect>
+      <path class="tpl-centered-hero__wave" d="M0 640 C 260 600 520 690 800 640 S 1340 600 1600 650 V 900 H 0 Z"></path>
+      <path class="tpl-centered-hero__hill-far" d="M0 470 C 220 380 420 410 640 440 S 960 500 1100 510 L 1100 520 L 0 560 Z"></path>
+      <path class="tpl-centered-hero__sand" d="M0 600 C 240 560 420 520 760 540 C 560 600 340 680 180 900 H 0 Z"></path>
+      <path class="tpl-centered-hero__hill" d="M0 700 C 160 660 320 700 480 820 C 560 880 620 900 640 900 H 0 Z"></path>
+    </svg>
+  </und-aspect-ratio>
+</main>

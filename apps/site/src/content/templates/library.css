@@ -1,0 +1,12 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-library { min-block-size: 100dvh; padding: var(--und-space-6); box-sizing: border-box; background: var(--und-bg-surface); color: var(--und-fg-default); }
+.tpl-library > * { max-inline-size: 64rem; margin-inline: auto; }
+.tpl-library__head { display: grid; gap: var(--und-space-1); margin-block-end: var(--und-space-4); }
+.tpl-library__tools { display: flex; flex-wrap: wrap; gap: var(--und-space-3); margin-block-end: var(--und-space-5); }
+.tpl-library__tools und-text-field { flex: 1 1 16rem; }
+.tpl-library__grid { list-style: none; padding: 0; margin-block: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--und-space-4); }
+.tpl-library__art { display: grid; place-items: center; aspect-ratio: 16 / 9; font-size: 2rem; color: var(--und-fg-default); background: color-mix(in oklab, var(--und-status-info-solid) 22%, var(--und-bg-surface)); }
+.tpl-library__art--2 { background: color-mix(in oklab, var(--und-status-warning-solid) 24%, var(--und-bg-surface)); }
+.tpl-library__art--3 { background: color-mix(in oklab, var(--und-status-success-solid) 22%, var(--und-bg-surface)); }
+.tpl-library__art--4 { background: color-mix(in oklab, var(--und-status-danger-solid) 18%, var(--und-bg-surface)); }
+.tpl-library__live { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }

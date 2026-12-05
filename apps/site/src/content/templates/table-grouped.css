@@ -1,0 +1,11 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-table-grouped { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: var(--und-space-5); max-inline-size: 72rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; color: var(--und-fg-default); }
+.tpl-table-grouped__main { display: grid; gap: var(--und-space-4); align-content: start; min-inline-size: 0; }
+.tpl-table-grouped__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-table-grouped__head und-text-field { inline-size: 16rem; }
+.tpl-table-grouped__group th { background: var(--und-bg-subtle); font-weight: 600; text-align: start; }
+.tpl-table-grouped__link { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.tpl-table-grouped__link:focus-visible { outline: 2px solid var(--und-focus-ring); outline-offset: 2px; }
+.tpl-table-grouped__inspector { padding: var(--und-space-4); border-radius: var(--und-radius-lg); border: 1px solid var(--und-border-subtle); align-self: start; display: grid; gap: var(--und-space-3); }
+.tpl-table-grouped tr[data-hidden] { display: none; }
+@media (max-width: 52rem) { .tpl-table-grouped { grid-template-columns: 1fr; } }

@@ -1,0 +1,6 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-form-wizard-inline { box-sizing: border-box; min-block-size: 100dvh; padding: var(--und-space-10) var(--und-space-6); background: var(--und-bg-surface); }
+.tpl-form-wizard-inline__col { display: flex; flex-direction: column; gap: var(--und-space-6); max-inline-size: 40rem; margin-inline: auto; }
+.tpl-form-wizard-inline__body { padding-block: var(--und-space-3) var(--und-space-5); }
+.tpl-form-wizard-inline__checks { display: flex; flex-direction: column; gap: var(--und-space-2); margin: 0; padding-inline-start: 0; list-style: none; }
+.tpl-form-wizard-inline__foot { display: flex; justify-content: flex-end; }

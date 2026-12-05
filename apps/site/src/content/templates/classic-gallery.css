@@ -1,0 +1,93 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-classic-gallery {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-8);
+  inline-size: 100%;
+  min-block-size: 100dvh;
+  background: var(--und-bg-surface);
+  padding-block: var(--und-space-8);
+  padding-inline: max(var(--und-space-6), (100% - 75rem) / 2);
+}
+
+.tpl-classic-gallery__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-2);
+  max-inline-size: 42.5rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.tpl-classic-gallery__tabs::part(tablist) {
+  justify-content: center;
+  margin-block-end: var(--und-space-6);
+}
+
+.tpl-classic-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16.25rem, 1fr));
+  gap: var(--und-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-classic-gallery__tile {
+  aspect-ratio: 3 / 2;
+  overflow: clip;
+  border-radius: var(--und-radius-2xl);
+}
+
+/* Moody placeholder scenes: layered gradients instead of photographs. */
+.tpl-classic-gallery__tile--s1 {
+  background:
+    radial-gradient(ellipse 80% 40% at 30% 100%, var(--und-color-midnight-11) 0 98%, transparent 100%),
+    radial-gradient(ellipse 70% 45% at 85% 100%, var(--und-color-sage-8) 0 98%, transparent 100%),
+    linear-gradient(180deg, var(--und-color-midnight-7), var(--und-color-midnight-10));
+}
+.tpl-classic-gallery__tile--s2 {
+  background:
+    linear-gradient(180deg, transparent 55%, var(--und-color-midnight-8) 55% 70%, var(--und-color-midnight-10) 70%),
+    linear-gradient(180deg, var(--und-color-gray-5), var(--und-color-gray-8));
+}
+.tpl-classic-gallery__tile--s3 {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9%, var(--und-color-sage-11) 9% 11%, transparent 11% 17%),
+    linear-gradient(180deg, var(--und-color-sage-4), var(--und-color-sage-8));
+}
+.tpl-classic-gallery__tile--s4 {
+  background:
+    radial-gradient(circle at 65% 52%, var(--und-color-saffron-6) 0 7%, transparent 8%),
+    linear-gradient(180deg, var(--und-color-terracotta-6) 0 55%, var(--und-color-midnight-9) 55%);
+}
+.tpl-classic-gallery__tile--l1 {
+  background:
+    linear-gradient(90deg, transparent 0 58%, var(--und-color-warm-9) 58% 74%, transparent 74%),
+    linear-gradient(180deg, var(--und-color-warm-6) 0 70%, var(--und-color-warm-10) 70%);
+}
+.tpl-classic-gallery__tile--l2 {
+  background:
+    radial-gradient(ellipse 12% 16% at 40% 66%, var(--und-color-terracotta-8) 0 98%, transparent 100%),
+    linear-gradient(90deg, var(--und-color-sand-4) 0 50%, var(--und-color-sand-6) 50%);
+}
+.tpl-classic-gallery__tile--l3 {
+  background:
+    radial-gradient(ellipse 6% 22% at 52% 62%, var(--und-color-midnight-11) 0 98%, transparent 100%),
+    linear-gradient(180deg, var(--und-color-pink-6), var(--und-color-midnight-8));
+}
+.tpl-classic-gallery__tile--h1 {
+  background:
+    radial-gradient(circle at 30% 35%, var(--und-color-amber-4) 0 9%, transparent 22%),
+    linear-gradient(180deg, var(--und-color-warm-8), var(--und-color-warm-11));
+}
+.tpl-classic-gallery__tile--h2 {
+  background:
+    repeating-linear-gradient(0deg, var(--und-color-sand-5) 0 14px, var(--und-color-sand-6) 14px 16px),
+    var(--und-color-sand-5);
+}
+.tpl-classic-gallery__tile--h3 {
+  background:
+    linear-gradient(180deg, var(--und-color-gray-4) 0 62%, var(--und-color-warm-8) 62% 66%, var(--und-color-gray-7) 66%);
+}

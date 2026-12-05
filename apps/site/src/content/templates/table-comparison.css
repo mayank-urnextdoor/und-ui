@@ -1,0 +1,7 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-table-comparison { max-inline-size: 60rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; display: grid; gap: var(--und-space-4); color: var(--und-fg-default); }
+.tpl-table-comparison__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-table-comparison__cols { display: flex; flex-wrap: wrap; gap: var(--und-space-4); }
+.tpl-table-comparison__group th { background: var(--und-bg-subtle); text-align: start; font-weight: 600; }
+.tpl-table-comparison [data-plan][hidden] { display: none; }
+.tpl-table-comparison[data-marking] td[data-best] { background: color-mix(in oklab, var(--und-status-success-solid) 16%, transparent); font-weight: 600; }

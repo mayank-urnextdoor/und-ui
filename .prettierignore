@@ -13,3 +13,5 @@ CHANGELOG.md
 packages/tokens/tokens
 packages/tokens/test/__snapshots__
 .artifacts
+# apps/site keeps its own compact style (long template lines, see apps/site/ARCHITECTURE.md).
+apps/site

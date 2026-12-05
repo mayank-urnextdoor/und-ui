@@ -1,0 +1,34 @@
+<!-- example: Modal dialog -->
+<und-button command="--und-open" commandfor="dialog-basic">Edit address</und-button>
+<und-dialog id="dialog-basic" label="Delivery address">
+  <span slot="description">Orders ship to this address from tomorrow.</span>
+  <und-stack gap="3">
+    <und-text-field label="Address line" name="line1" value="12, Koregaon Park Road"></und-text-field>
+    <und-text-field label="City" name="city" value="Pune"></und-text-field>
+  </und-stack>
+  <und-stack slot="footer" direction="row" gap="2" justify-content="end">
+    <und-button variant="ghost" tone="neutral" command="--und-close" commandfor="dialog-basic">Cancel</und-button>
+    <und-button command="--und-close" commandfor="dialog-basic">Save address</und-button>
+  </und-stack>
+</und-dialog>
+
+<!-- example: Alert dialog -->
+<und-button tone="danger" command="--und-open" commandfor="dialog-alert">Delete account</und-button>
+<und-dialog id="dialog-alert" variant="alert" label="Delete this account?" size="sm">
+  <span slot="description">Asha Rao's orders and saved addresses will be removed. This cannot be undone.</span>
+  <und-stack slot="footer" direction="row" gap="2" justify-content="end">
+    <und-button variant="outline" tone="neutral" command="--und-close" commandfor="dialog-alert">Keep account</und-button>
+    <und-button tone="danger" command="--und-close" commandfor="dialog-alert">Delete</und-button>
+  </und-stack>
+</und-dialog>
+
+<!-- example: Large, scrolling body -->
+<und-button variant="outline" command="--und-open" commandfor="dialog-terms">Read terms</und-button>
+<und-dialog id="dialog-terms" label="Seller terms" size="lg" close-label="Close terms">
+  <p>Payouts are made every Tuesday to the bank account on file. A fee of 2% applies to each order above ₹1,499.</p>
+  <p>Returns are accepted within 7 days of delivery. Refunds reach the buyer within 5 working days.</p>
+  <p>नमस्ते: सभी शर्तें हिंदी और अंग्रेज़ी दोनों में उपलब्ध हैं।</p>
+  <und-stack slot="footer" direction="row" justify-content="end">
+    <und-button command="--und-close" commandfor="dialog-terms">I agree</und-button>
+  </und-stack>
+</und-dialog>

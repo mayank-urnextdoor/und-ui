@@ -1,0 +1,102 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-documentation {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-10);
+  min-block-size: 100dvh;
+  padding-block: var(--und-space-8);
+  padding-inline: max(var(--und-space-8), (100% - 71rem) / 2);
+  background: var(--und-bg-surface);
+}
+
+.tpl-documentation__hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: var(--und-space-10);
+  border-radius: var(--und-radius-2xl);
+  background: var(--und-bg-muted);
+}
+
+.tpl-documentation__hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--und-space-4);
+}
+
+.tpl-documentation__title {
+  margin: 0;
+  font-family: var(--und-typeface-display, var(--und-font-sans));
+  font-size: var(--und-text-display-lg-size);
+  font-weight: var(--und-font-weight-regular);
+  line-height: var(--und-text-display-lg-lh);
+  letter-spacing: var(--und-text-display-lg-tracking);
+}
+
+.tpl-documentation__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-4);
+}
+
+.tpl-documentation__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16.25rem, 1fr));
+  gap: var(--und-space-2);
+  margin: calc(var(--und-space-2) * -1);
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-documentation__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-1);
+  box-sizing: border-box;
+  block-size: 100%;
+  padding: var(--und-space-2);
+  border-radius: var(--und-radius-xl);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--und-duration-fast) var(--und-ease-move);
+}
+
+.tpl-documentation__item:hover {
+  background: var(--und-bg-subtle);
+}
+
+.tpl-documentation__item:focus-visible {
+  outline: var(--und-focus-ring-width) solid var(--und-focus-ring-color);
+  outline-offset: var(--und-focus-ring-offset);
+}
+
+.tpl-documentation__preview {
+  display: block;
+  min-block-size: 10rem;
+  margin-block-end: var(--und-space-2);
+  border-radius: var(--und-radius-lg);
+  background: var(--und-bg-muted);
+}
+
+.tpl-documentation__name {
+  font-size: var(--und-text-body-sm-size);
+  font-weight: var(--und-font-weight-semibold);
+}
+
+.tpl-documentation__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--und-fg-muted);
+  font-size: var(--und-text-body-sm-size);
+  line-height: var(--und-text-body-sm-lh);
+}
+
+@media (width < 40rem) {
+  .tpl-documentation__hero {
+    grid-template-columns: 1fr;
+    padding: var(--und-space-6);
+  }
+}

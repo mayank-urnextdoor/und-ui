@@ -1,0 +1,31 @@
+/* /playground page and its sandboxed frame. Uses --und-* tokens only. */
+.pg { max-width: 84rem; margin-inline: auto; padding-block: var(--und-space-8, 2rem); }
+.pg [hidden] { display: none !important; }
+.pg h1 { margin: 0 0 var(--und-space-3, 0.75rem); }
+.pg-lead { max-width: 62ch; font-size: 1.125rem; color: var(--und-fg-muted); }
+.pg-note { padding: var(--und-space-3, 0.75rem) var(--und-space-4, 1rem); background: var(--und-status-info-bg); color: var(--und-status-info-fg); border: var(--und-border-width-thin, 1px) solid var(--und-status-info-border); border-radius: var(--und-shape-control); }
+
+.pg-controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--und-space-3, 0.75rem) var(--und-space-4, 1rem); margin-block: var(--und-space-4, 1rem); }
+.pg-field { display: grid; gap: var(--und-space-1, 0.25rem); font-size: 0.8125rem; font-weight: 600; color: var(--und-fg-muted); }
+.pg-field select { font: inherit; font-weight: 400; min-block-size: 2.5rem; padding-inline: var(--und-space-3, 0.75rem); background: var(--und-bg-surface); color: var(--und-fg-default); border: var(--und-border-width-thin, 1px) solid var(--und-border-control); border-radius: var(--und-shape-control); }
+.pg-actions { display: flex; flex-wrap: wrap; gap: var(--und-space-2, 0.5rem); margin-inline-start: auto; }
+
+.pg-btn { white-space: nowrap; font: inherit; font-size: 0.9375rem; min-block-size: 2.5rem; padding-inline: var(--und-space-4, 1rem); background: var(--und-bg-surface); color: var(--und-fg-default); border: var(--und-border-width-thin, 1px) solid var(--und-border-control); border-radius: var(--und-shape-control); cursor: pointer; }
+.pg-btn:hover { background: var(--und-bg-subtle); }
+.pg-btn--primary { background: var(--und-accent-solid); color: var(--und-fg-on-accent); border-color: var(--und-accent-solid); }
+.pg-btn--primary:hover { background: var(--und-accent-solid-hover); }
+.pg-btn:focus-visible, .pg-code:focus-visible, .pg-field select:focus-visible { outline: var(--und-focus-width, 2px) solid var(--und-focus-ring); outline-offset: var(--und-focus-offset, 2px); }
+
+.pg-panes { display: grid; gap: var(--und-space-4, 1rem); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .js .pg-panes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.pg-pane { display: flex; flex-direction: column; gap: var(--und-space-2, 0.5rem); min-width: 0; }
+.pg-label { font-size: 0.8125rem; font-weight: 600; color: var(--und-fg-muted); }
+.pg-code { box-sizing: border-box; inline-size: 100%; min-block-size: 420px; flex: 1; padding: var(--und-space-4, 1rem); font-family: var(--und-font-mono); font-size: 0.875rem; line-height: 1.6; tab-size: 2; white-space: pre; overflow: auto; resize: vertical; background: var(--und-bg-subtle); color: var(--und-fg-default); border: var(--und-border-width-thin, 1px) solid var(--und-border-default); border-radius: var(--und-shape-card); }
+.pg-hint { margin: 0; font-size: 0.8125rem; color: var(--und-fg-muted); }
+.pg-frame { box-sizing: border-box; inline-size: 100%; min-block-size: 420px; flex: 1; background: var(--und-bg-canvas); border: var(--und-border-width-thin, 1px) solid var(--und-border-default); border-radius: var(--und-shape-card); }
+.pg-status { min-block-size: 1.5rem; margin: var(--und-space-2, 0.5rem) 0 0; font-size: 0.875rem; color: var(--und-fg-muted); }
+.pg-more { margin-block-start: var(--und-space-10, 3rem); max-width: 62ch; }
+
+/* The frame page (body.is-bare): just padding and the theme canvas. */
+body.is-bare { margin: 0; background: var(--und-bg-canvas); color: var(--und-fg-default); }
+.pg-frame-root { padding: var(--und-space-4, 1rem); }

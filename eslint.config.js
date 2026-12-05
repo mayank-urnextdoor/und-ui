@@ -35,6 +35,8 @@ export default defineConfig(
     '**/dist/**',
     '**/node_modules/**',
     '**/.turbo/**',
+    // apps/site build scratch (the staged library copy).
+    '**/.cache/**',
     '**/coverage/**',
     '.artifacts/**',
     '**/src/generated/**',

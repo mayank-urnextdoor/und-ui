@@ -1,0 +1,11 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-table-tree { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem); gap: var(--und-space-5); max-inline-size: 72rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; color: var(--und-fg-default); }
+.tpl-table-tree__main { display: grid; gap: var(--und-space-4); align-content: start; min-inline-size: 0; }
+.tpl-table-tree__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-table-tree__head und-text-field { inline-size: 16rem; }
+.tpl-table-tree__link { all: unset; cursor: pointer; }
+.tpl-table-tree__link:hover { text-decoration: underline; }
+.tpl-table-tree__link:focus-visible { outline: 2px solid var(--und-focus-ring); outline-offset: 2px; }
+.tpl-table-tree__side { padding: var(--und-space-4); border-radius: var(--und-radius-lg); border: 1px solid var(--und-border-subtle); align-self: start; display: grid; gap: var(--und-space-3); }
+.tpl-table-tree tr[data-hidden] { display: none; }
+@media (max-width: 52rem) { .tpl-table-tree { grid-template-columns: 1fr; } }

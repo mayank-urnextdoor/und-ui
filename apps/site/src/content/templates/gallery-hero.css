@@ -1,0 +1,68 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-gallery-hero {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-10);
+  min-block-size: 100dvh;
+  padding: var(--und-space-6);
+  background: var(--und-bg-surface);
+}
+
+.tpl-gallery-hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--und-space-3);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tpl-gallery-hero__title {
+  --und-text-heading-xl-size: var(--und-text-display-lg-size);
+}
+
+.tpl-gallery-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--und-space-3);
+  margin-block-start: var(--und-space-3);
+}
+
+.tpl-gallery-hero__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: var(--und-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-gallery-hero__tile {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--und-radius-2xl);
+}
+
+.tpl-gallery-hero__tile--room {
+  background:
+    radial-gradient(circle at 70% 30%, var(--und-color-saffron-6) 0 18%, transparent 19%),
+    linear-gradient(to top, var(--und-color-terracotta-8) 0 32%, transparent 32%),
+    linear-gradient(160deg, var(--und-color-teal-5), var(--und-color-teal-8));
+}
+
+.tpl-gallery-hero__tile--portrait {
+  background:
+    radial-gradient(ellipse 28% 22% at 50% 38%, var(--und-color-saffron-7) 0 98%, transparent 100%),
+    radial-gradient(ellipse 46% 40% at 50% 100%, var(--und-color-pink-8) 0 98%, transparent 100%),
+    linear-gradient(170deg, var(--und-color-pink-4), var(--und-color-pink-6));
+}
+
+.tpl-gallery-hero__tile--market {
+  background:
+    radial-gradient(circle at 25% 25%, var(--und-color-amber-3) 0 10%, transparent 11%),
+    radial-gradient(circle at 75% 20%, var(--und-color-amber-3) 0 8%, transparent 9%),
+    linear-gradient(to top, var(--und-color-terracotta-9) 0 40%, transparent 40%),
+    linear-gradient(180deg, var(--und-color-saffron-5), var(--und-color-saffron-8));
+}

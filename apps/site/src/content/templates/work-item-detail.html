@@ -1,0 +1,37 @@
+<!-- template: {"title": "Work item detail", "category": "Tools", "description": "A tracked item in two columns: title with status, description, subtask checklist with progress, attachments and a comment feed, plus a property rail."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-work-item-detail">
+  <div class="tpl-work-item-detail__main">
+    <und-breadcrumb label="Breadcrumb"><und-breadcrumb-item href="#">Projects</und-breadcrumb-item><und-breadcrumb-item href="#">Billing</und-breadcrumb-item><und-breadcrumb-item current>BIL-482</und-breadcrumb-item></und-breadcrumb>
+    <header class="tpl-work-item-detail__head">
+      <und-heading level="1" size="lg">Add GST report export</und-heading>
+      <und-select size="sm" aria-label="Status"><select data-status><option>To do</option><option selected>In progress</option><option>In review</option><option>Done</option></select></und-select>
+    </header>
+    <section aria-labelledby="tpl-wi-desc"><und-heading level="2" size="sm" id="tpl-wi-desc">Description</und-heading>
+      <p class="tpl-work-item-detail__text">Finance needs a monthly GST report as a CSV file, grouped by HSN code and rate. The totals must match the filed return to the rupee, so rounding is applied per invoice line and not per report.</p></section>
+    <section aria-labelledby="tpl-wi-sub"><und-heading level="2" size="sm" id="tpl-wi-sub">Subtasks</und-heading>
+      <und-progress value="2" max="4" label="Subtasks done" data-progress></und-progress>
+      <ul class="tpl-work-item-detail__subs"><li><und-checkbox label="Draft the GST export spec" checked data-sub></und-checkbox></li><li><und-checkbox label="Review the spec with finance" checked data-sub></und-checkbox></li><li><und-checkbox label="Build the CSV export" data-sub></und-checkbox></li><li><und-checkbox label="Write tests for rounding" data-sub></und-checkbox></li></ul></section>
+    <section aria-labelledby="tpl-wi-att"><und-heading level="2" size="sm" id="tpl-wi-att">Attachments</und-heading>
+      <ul class="tpl-work-item-detail__files"><li><und-icon name="file-text" aria-hidden="true"></und-icon> gst-report-sample.csv <und-text size="xs" tone="muted">14 KB</und-text></li><li><und-icon name="file-text" aria-hidden="true"></und-icon> rounding-rules.pdf <und-text size="xs" tone="muted">212 KB</und-text></li></ul></section>
+    <section aria-labelledby="tpl-wi-act"><und-heading level="2" size="sm" id="tpl-wi-act">Activity</und-heading>
+      <ol class="tpl-work-item-detail__feed" data-feed>
+        <li><und-avatar name="Meera Iyer" size="sm"></und-avatar><div><strong>Meera Iyer</strong> <und-text size="xs" tone="muted">2 h ago</und-text><p>The sample file matches the October return. Moving on to the rounding tests.</p></div></li>
+        <li><und-avatar name="Ravi Menon" size="sm"></und-avatar><div><strong>Ravi Menon</strong> <und-text size="xs" tone="muted">Yesterday</und-text><p>Spec approved by finance with one change: include the cess column.</p></div></li>
+      </ol>
+      <form class="tpl-work-item-detail__comment" data-comment novalidate>
+        <und-textarea label="Add a comment" rows="3" placeholder="Write a comment"></und-textarea>
+        <und-button type="submit" tone="primary" size="sm">Comment</und-button>
+      </form></section>
+  </div>
+  <aside class="tpl-work-item-detail__rail" aria-label="Properties">
+    <und-metadata-list divided>
+      <und-metadata-item label="Assignee"><span class="tpl-work-item-detail__who"><und-avatar name="Meera Iyer" size="xs"></und-avatar> Meera Iyer</span></und-metadata-item>
+      <und-metadata-item label="Reporter"><span class="tpl-work-item-detail__who"><und-avatar name="Asha Rao" size="xs"></und-avatar> Asha Rao</span></und-metadata-item>
+      <und-metadata-item label="Due"><und-timestamp datetime="2026-12-20" mode="absolute" date-style="medium">20 Dec 2026</und-timestamp></und-metadata-item>
+      <und-metadata-item label="Priority"><und-badge size="sm" tone="warning" variant="soft">High</und-badge></und-metadata-item>
+      <und-metadata-item label="Labels"><und-token>finance</und-token> <und-token>export</und-token></und-metadata-item>
+      <und-metadata-item label="Linked"><und-link href="#">BIL-455 Invoice rounding</und-link></und-metadata-item>
+    </und-metadata-list>
+  </aside>
+</main>

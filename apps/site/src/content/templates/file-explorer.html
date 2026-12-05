@@ -1,0 +1,20 @@
+<!-- template: {"title":"File Explorer","category":"Tools","description":"A hierarchical browser that drills through nested levels as adjacent columns, with breadcrumb history, list and grid density, and a metadata pane."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-file-explorer">
+  <header class="tpl-file-explorer__bar">
+    <und-breadcrumb label="Location"><und-breadcrumb-item href="#">Home</und-breadcrumb-item><und-breadcrumb-item current data-crumb>Documents</und-breadcrumb-item></und-breadcrumb>
+    <und-segmented-control label="Density" value="list" data-density><und-segmented-control-item value="list" label="List"></und-segmented-control-item><und-segmented-control-item value="grid" label="Grid"></und-segmented-control-item></und-segmented-control>
+  </header>
+  <div class="tpl-file-explorer__body">
+    <div class="tpl-file-explorer__cols" data-cols>
+      <ul class="tpl-file-explorer__col" id="tpl-file-explorer-Documents" role="listbox" aria-label="Documents"><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Invoices" data-meta="Folder, 3 items" data-children="tpl-file-explorer-Invoices" aria-selected="false"><und-icon name="folder" size="sm"></und-icon><span>Invoices</span></li><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Photos" data-meta="Folder, 2 items" data-children="tpl-file-explorer-Photos" aria-selected="false"><und-icon name="folder" size="sm"></und-icon><span>Photos</span></li><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Notes.txt" data-meta="Text file, 2 KB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>Notes.txt</span></li></ul>
+      <ul class="tpl-file-explorer__col" id="tpl-file-explorer-Invoices" role="listbox" aria-label="Invoices" hidden><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="2026" data-meta="Folder, 2 items" data-children="tpl-file-explorer-2026" aria-selected="false"><und-icon name="folder" size="sm"></und-icon><span>2026</span></li><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Template.xlsx" data-meta="Spreadsheet, 38 KB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>Template.xlsx</span></li><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Summary.pdf" data-meta="PDF, 214 KB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>Summary.pdf</span></li></ul>
+      <ul class="tpl-file-explorer__col" id="tpl-file-explorer-Photos" role="listbox" aria-label="Photos" hidden><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Diwali.png" data-meta="Image, 1.2 MB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>Diwali.png</span></li><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Shop.png" data-meta="Image, 940 KB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>Shop.png</span></li></ul>
+      <ul class="tpl-file-explorer__col" id="tpl-file-explorer-2026" role="listbox" aria-label="2026" hidden><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="KT-20418.pdf" data-meta="PDF, 96 KB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>KT-20418.pdf</span></li><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="KT-20419.pdf" data-meta="PDF, 101 KB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>KT-20419.pdf</span></li></ul>
+    </div>
+    <aside class="tpl-file-explorer__meta" aria-label="Details">
+      <und-heading level="2" size="sm" data-title>Documents</und-heading>
+      <und-text size="sm" tone="muted" block data-info>Select an item to see its details.</und-text>
+    </aside>
+  </div>
+</main>

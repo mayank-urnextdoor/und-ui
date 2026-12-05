@@ -1,0 +1,66 @@
+<!-- template: {"title":"Form Wizard","category":"Form","description":"A linear multi-step form that shows one panel at a time under a horizontal progress track, so each step keeps the full content width."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-form-wizard">
+  <header class="tpl-form-wizard__head">
+    <div class="tpl-form-wizard__title-row">
+      <und-heading level="1" size="xl">Create workspace</und-heading>
+      <und-button variant="ghost" tone="neutral" href="#">Cancel</und-button>
+    </div>
+    <und-stepper label="Create workspace progress" current="0">
+      <und-step label="Workspace"></und-step>
+      <und-step label="Team" description="Optional"></und-step>
+      <und-step label="Plan"></und-step>
+      <und-step label="Review"></und-step>
+    </und-stepper>
+  </header>
+  <div class="tpl-form-wizard__content">
+    <section data-step aria-labelledby="tpl-form-wizard-s1">
+      <und-heading level="2" size="lg" id="tpl-form-wizard-s1">Workspace details</und-heading>
+      <und-text tone="muted" block>Name your workspace and pick where its data lives. The region is permanent.</und-text>
+      <und-form-layout>
+        <und-text-field label="Workspace name" value="Kaveri Robotics" required></und-text-field>
+        <und-text-field label="Workspace URL" value="kaveri-robotics" description="terrace.app/kaveri-robotics" required></und-text-field>
+        <und-select label="Region"><select><option>Mumbai (ap-south-1)</option><option>Hyderabad (ap-south-2)</option><option>Singapore (ap-southeast-1)</option></select></und-select>
+      </und-form-layout>
+    </section>
+    <section data-step aria-labelledby="tpl-form-wizard-s2" hidden>
+      <und-heading level="2" size="lg" id="tpl-form-wizard-s2">Invite your team</und-heading>
+      <und-text tone="muted" block>Add teammates now or skip and invite them later.</und-text>
+      <und-form-layout>
+        <und-textarea label="Email addresses" rows="4" placeholder="asha@example.in, ravi@example.in" description="Separate addresses with commas."></und-textarea>
+        <und-select label="Role"><select><option>Member</option><option>Admin</option><option>Guest</option></select></und-select>
+      </und-form-layout>
+    </section>
+    <section data-step aria-labelledby="tpl-form-wizard-s3" hidden>
+      <und-heading level="2" size="lg" id="tpl-form-wizard-s3">Choose a plan</und-heading>
+      
+<und-radio-group label="Plan" value="growth">
+  <und-radio value="starter" label="Starter" description="Up to 5 members, 3 projects, community support. 0 per seat."></und-radio>
+  <und-radio value="growth" label="Growth" description="Unlimited projects, integrations and standard support. 799 per seat."></und-radio>
+  <und-radio value="scale" label="Scale" description="Advanced controls, a 99.9% SLA and a dedicated manager. 1,499 per seat."></und-radio>
+</und-radio-group>
+      <und-number-input label="Seats" value="8" min="1"></und-number-input>
+      <und-checkbox-list label="Add-ons">
+        <und-checkbox value="sso" label="SSO / SAML" description="Single sign-on through your identity provider."></und-checkbox>
+        <und-checkbox value="audit" label="Audit log export" description="Stream audit events to your SIEM." checked></und-checkbox>
+        <und-checkbox value="support" label="Priority support" description="Four-hour response target."></und-checkbox>
+      </und-checkbox-list>
+    </section>
+    <section data-step aria-labelledby="tpl-form-wizard-s4" hidden>
+      <und-heading level="2" size="lg" id="tpl-form-wizard-s4">Review and create</und-heading>
+      <und-card variant="outlined">
+        <und-metadata-list divided>
+          <und-metadata-item label="Workspace">Kaveri Robotics</und-metadata-item>
+          <und-metadata-item label="Region">Mumbai (ap-south-1)</und-metadata-item>
+          <und-metadata-item label="Plan">Growth, 8 seats</und-metadata-item>
+          <und-metadata-item label="Monthly total">7,192 INR</und-metadata-item>
+        </und-metadata-list>
+      </und-card>
+      <und-checkbox label="I accept the terms of service" required></und-checkbox>
+    </section>
+  </div>
+  <footer class="tpl-form-wizard__foot">
+    <und-button variant="outline" tone="neutral" data-back>Back</und-button>
+    <und-button variant="solid" tone="primary" data-next>Continue</und-button>
+  </footer>
+</main>

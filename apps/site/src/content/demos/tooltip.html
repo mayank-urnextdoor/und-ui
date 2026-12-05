@@ -1,0 +1,12 @@
+<!-- example: Tooltip on hover and focus -->
+<und-stack direction="row" gap="4" wrap>
+  <und-button id="tooltip-demo-trigger-1" variant="outline">Save draft</und-button>
+  <und-tooltip id="tooltip-demo-1" for="tooltip-demo-trigger-1">Saved automatically every minute</und-tooltip>
+
+  <und-button id="tooltip-demo-trigger-2" variant="outline">Share</und-button>
+  <und-tooltip id="tooltip-demo-2" for="tooltip-demo-trigger-2" placement="bottom">Copy link for Vikram Singh</und-tooltip>
+</und-stack>
+
+<!-- example: Placement and delay -->
+<und-button id="tooltip-demo-trigger-3" variant="outline">Download</und-button>
+<und-tooltip id="tooltip-demo-3" for="tooltip-demo-trigger-3" placement="right" open-delay="100">Invoice PDF, ₹ 1,299</und-tooltip>

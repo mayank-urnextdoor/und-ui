@@ -1,0 +1,22 @@
+<!-- template: {"title":"Course Detail","category":"Marketing","description":"A long-form sales page in two columns: read the pitch, syllabus and reviews, then enrol from a sticky rail."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-course-detail">
+  <div class="tpl-course-detail__main">
+    <und-breadcrumb label="Breadcrumb"><und-breadcrumb-item href="#">Courses</und-breadcrumb-item><und-breadcrumb-item current>Data analysis with spreadsheets</und-breadcrumb-item></und-breadcrumb>
+    <und-heading level="1" size="2xl">Data analysis with spreadsheets</und-heading>
+    <und-aspect-ratio ratio="16/9" class="tpl-course-detail__poster"><svg viewBox="0 0 640 360" role="img" aria-label="Course preview poster with a bar chart" preserveAspectRatio="xMidYMid slice"><rect class="tpl-course-detail__sky" width="640" height="360"></rect><rect class="tpl-course-detail__b1" x="140" y="200" width="60" height="110" rx="6"></rect><rect class="tpl-course-detail__b2" x="230" y="150" width="60" height="160" rx="6"></rect><rect class="tpl-course-detail__b3" x="320" y="110" width="60" height="200" rx="6"></rect><rect class="tpl-course-detail__b4" x="410" y="70" width="60" height="240" rx="6"></rect></svg></und-aspect-ratio>
+    <und-metadata-list layout="inline"><und-metadata-item label="Duration">6 weeks</und-metadata-item><und-metadata-item label="Level">Beginner</und-metadata-item><und-metadata-item label="Language">English and Hindi</und-metadata-item><und-metadata-item label="Rating">4.8 of 5</und-metadata-item></und-metadata-list>
+    <section aria-labelledby="tpl-course-detail-about"><und-heading level="2" size="lg" id="tpl-course-detail-about">About this course</und-heading><und-text block>Learn to clean, summarise and present data with the tools you already have. Every lesson uses real examples from small Indian businesses.</und-text>
+      <ul class="tpl-course-detail__skills"><li><und-token>Pivot tables</und-token></li><li><und-token>Lookups</und-token></li><li><und-token>Charts</und-token></li><li><und-token>Data cleaning</und-token></li></ul></section>
+    <section aria-labelledby="tpl-course-detail-syllabus"><und-heading level="2" size="lg" id="tpl-course-detail-syllabus">Syllabus</und-heading>
+      <und-accordion type="multiple"><details open><summary>Module 1: Foundations</summary><und-list type="plain"><und-list-item>Cells, ranges and formulas</und-list-item><und-list-item>Cleaning messy data</und-list-item></und-list></details><details><summary>Module 2: Summaries</summary><und-list type="plain"><und-list-item>Pivot tables</und-list-item><und-list-item>Lookups and joins</und-list-item></und-list></details><details><summary>Module 3: Presenting</summary><und-list type="plain"><und-list-item>Charts that say something</und-list-item><und-list-item>Final project</und-list-item></und-list></details></und-accordion></section>
+    <section aria-labelledby="tpl-course-detail-instructor"><und-heading level="2" size="lg" id="tpl-course-detail-instructor">Your instructor</und-heading>
+      <und-card variant="outlined"><und-stack direction="row" gap="4" align-items="center"><und-avatar name="Meera Iyer" size="xl"></und-avatar><und-stack gap="1"><und-text weight="semibold" block>Meera Iyer</und-text><und-text size="sm" tone="muted" block>Finance analyst with twelve years of teaching experience.</und-text></und-stack></und-stack></und-card></section>
+    <section aria-labelledby="tpl-course-detail-reviews"><und-heading level="2" size="lg" id="tpl-course-detail-reviews">What learners say</und-heading>
+      <und-blockquote><p>I now build my shop's monthly report in twenty minutes.</p><span slot="caption">Ravi Menon, shop owner</span></und-blockquote></section>
+  </div>
+  <aside class="tpl-course-detail__rail" aria-label="Enrol">
+    <und-card variant="elevated"><und-stack gap="4"><und-text class="tpl-course-detail__price" block>2,499 INR</und-text><und-text size="sm" tone="muted" block>Lifetime access, 30-day refund.</und-text><und-button variant="solid" tone="primary" size="lg">Enrol now</und-button><und-button variant="outline" tone="neutral">Add to wishlist</und-button>
+      <ul class="tpl-course-detail__incl"><li>42 video lessons</li><li>Practice sheets</li><li>Certificate of completion</li></ul></und-stack></und-card>
+  </aside>
+</main>

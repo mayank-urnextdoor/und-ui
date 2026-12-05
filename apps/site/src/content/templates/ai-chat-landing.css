@@ -1,0 +1,6 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-ai-chat-landing { box-sizing: border-box; display: grid; place-items: center; min-block-size: 100dvh; padding: var(--und-space-6); background: var(--und-bg-surface); }
+.tpl-ai-chat-landing__center { display: flex; flex-direction: column; align-items: center; gap: var(--und-space-3); inline-size: 100%; max-inline-size: 42rem; text-align: center; }
+.tpl-ai-chat-landing__mark { inline-size: 3rem; block-size: 3rem; border-radius: var(--und-radius-xl); background: linear-gradient(135deg, var(--und-color-blue-7), var(--und-color-saffron-6)); }
+.tpl-ai-chat-landing__composer { inline-size: 100%; margin-block-start: var(--und-space-4); text-align: start; }
+.tpl-ai-chat-landing__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--und-space-2); margin: var(--und-space-3) 0 0; padding: 0; list-style: none; }

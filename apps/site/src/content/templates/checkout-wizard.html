@@ -1,0 +1,57 @@
+<!-- template: {"title":"Checkout Wizard","category":"Form","description":"A multi-step checkout with cart, delivery and payment steps and a running order summary that stays beside the form."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-checkout-wizard">
+  <div class="tpl-checkout-wizard__form">
+    <und-heading level="1" size="xl">Checkout</und-heading>
+    <und-stepper label="Checkout progress" current="0">
+      <und-step label="Cart"></und-step>
+      <und-step label="Delivery"></und-step>
+      <und-step label="Payment"></und-step>
+    </und-stepper>
+    <section data-step aria-label="Cart">
+      <ul class="tpl-checkout-wizard__lines">
+        <li><span class="tpl-checkout-wizard__thumb tpl-checkout-wizard__thumb--a" aria-hidden="true"></span><und-stack gap="1"><und-text weight="semibold" block>Cotton kurta, indigo</und-text><und-text size="sm" tone="muted" block>Size M, quantity 1</und-text></und-stack><und-text weight="semibold">1,899</und-text></li>
+        <li><span class="tpl-checkout-wizard__thumb tpl-checkout-wizard__thumb--b" aria-hidden="true"></span><und-stack gap="1"><und-text weight="semibold" block>Handloom stole, saffron</und-text><und-text size="sm" tone="muted" block>One size, quantity 2</und-text></und-stack><und-text weight="semibold">2,400</und-text></li>
+      </ul>
+    </section>
+    <section data-step aria-label="Delivery" hidden>
+      <und-form-layout>
+        <und-text-field label="Full name" value="Asha Rao" required></und-text-field>
+        <und-text-field label="Address" value="14, 3rd Cross, Jayanagar" required></und-text-field>
+        <und-grid min="sm" gap="3">
+          <und-text-field label="City" value="Bengaluru"></und-text-field>
+          <und-text-field label="PIN code" value="560011" inputmode="numeric"></und-text-field>
+        </und-grid>
+        <und-radio-group label="Delivery speed" value="std">
+          <und-radio value="std" label="Standard, 4 to 6 days" description="Free"></und-radio>
+          <und-radio value="exp" label="Express, 1 to 2 days" description="149"></und-radio>
+        </und-radio-group>
+      </und-form-layout>
+    </section>
+    <section data-step aria-label="Payment" hidden>
+      <und-radio-group label="Pay with" value="upi">
+        <und-radio value="upi" label="UPI" description="Pay with any UPI app."></und-radio>
+        <und-radio value="card" label="Credit or debit card"></und-radio>
+        <und-radio value="cod" label="Cash on delivery" description="An extra 50 applies."></und-radio>
+      </und-radio-group>
+      <und-text-field label="UPI ID" placeholder="asha@okbank"></und-text-field>
+    </section>
+    <div class="tpl-checkout-wizard__foot">
+      <und-button variant="outline" tone="neutral" data-back>Back</und-button>
+      <und-button variant="solid" tone="primary" data-next>Continue</und-button>
+    </div>
+  </div>
+  <aside class="tpl-checkout-wizard__summary" aria-label="Order summary">
+    <und-card variant="outlined">
+      <und-stack gap="3">
+        <und-heading level="2" size="sm">Order summary</und-heading>
+        <dl class="tpl-checkout-wizard__totals">
+          <div><dt>Subtotal</dt><dd>4,299</dd></div>
+          <div><dt>Shipping</dt><dd>Free</dd></div>
+          <div><dt>GST (5%)</dt><dd>215</dd></div>
+          <div class="tpl-checkout-wizard__total"><dt>Total</dt><dd>4,514</dd></div>
+        </dl>
+      </und-stack>
+    </und-card>
+  </aside>
+</main>

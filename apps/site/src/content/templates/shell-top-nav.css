@@ -1,0 +1,121 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-shell-top-nav { background: var(--und-bg-surface); }
+.tpl-shell-top-nav::part(header) {
+  padding: var(--und-space-2);
+  border-block-end: 0;
+}
+.tpl-shell-top-nav::part(main) { padding: var(--und-space-6); }
+.tpl-shell-top-nav__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--und-space-4);
+}
+.tpl-shell-top-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--und-space-2);
+  color: var(--und-fg-default);
+  font: var(--und-text-heading-sm-font);
+  text-decoration: none;
+}
+.tpl-shell-top-nav__logo {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--und-size-control-sm);
+  block-size: var(--und-size-control-sm);
+  border-radius: var(--und-radius-full);
+  background: var(--und-bg-inverse);
+  color: var(--und-fg-inverse);
+}
+.tpl-shell-top-nav__end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--und-space-2);
+}
+.tpl-shell-top-nav__mega {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--und-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  inline-size: min(32.5rem, 100%);
+}
+.tpl-shell-top-nav__mega a {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--und-space-3);
+  padding: var(--und-space-2);
+  border-radius: var(--und-radius-md);
+  color: var(--und-fg-default);
+  text-decoration: none;
+}
+.tpl-shell-top-nav__mega a:hover { background: var(--und-bg-muted); }
+.tpl-shell-top-nav__mega und-icon { color: var(--und-fg-muted); margin-block-start: var(--und-space-0_5); }
+.tpl-shell-top-nav__mega strong,
+.tpl-shell-top-nav__featured strong { display: block; font-weight: var(--und-font-weight-medium); }
+.tpl-shell-top-nav__mega small,
+.tpl-shell-top-nav__featured small { display: block; color: var(--und-fg-muted); font: var(--und-text-body-sm-font); }
+.tpl-shell-top-nav__featured {
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-1);
+  inline-size: 15rem;
+  color: var(--und-fg-default);
+  text-decoration: none;
+}
+.tpl-shell-top-nav__swatch {
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin-block-end: var(--und-space-2);
+  border-radius: var(--und-radius-lg);
+}
+.tpl-shell-top-nav__swatch--warm {
+  background: linear-gradient(135deg, var(--und-status-warning-bg), color-mix(in oklab, var(--und-status-warning-solid) 45%, var(--und-bg-surface)));
+}
+.tpl-shell-top-nav__swatch--cool {
+  background: linear-gradient(135deg, var(--und-accent-bg), color-mix(in oklab, var(--und-accent-solid) 45%, var(--und-bg-surface)));
+}
+.tpl-shell-top-nav__more { color: var(--und-accent-fg); font: var(--und-text-label-md-font); }
+.tpl-shell-top-nav__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-10);
+  max-inline-size: 68.75rem;
+  margin-inline: auto;
+  padding-block-start: var(--und-space-6);
+}
+.tpl-shell-top-nav__ph,
+.tpl-shell-top-nav__tile,
+.tpl-shell-top-nav__tile::after {
+  display: block;
+  border-radius: var(--und-radius-xl);
+  background: var(--und-bg-muted);
+}
+.tpl-shell-top-nav__hero { block-size: 22.5rem; }
+.tpl-shell-top-nav__section { display: flex; flex-direction: column; gap: var(--und-space-4); }
+.tpl-shell-top-nav__title { inline-size: 12.5rem; block-size: 1.5rem; border-radius: var(--und-radius-full); }
+.tpl-shell-top-nav__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--und-space-4);
+}
+.tpl-shell-top-nav__tile {
+  position: relative;
+  block-size: 7.5rem;
+  margin-block-end: var(--und-space-6);
+}
+.tpl-shell-top-nav__tile::after {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(100% + var(--und-space-2));
+  inline-size: 60%;
+  block-size: 0.875rem;
+  border-radius: var(--und-radius-full);
+}
+@media (max-width: 48rem) {
+  .tpl-shell-top-nav__bar { grid-template-columns: 1fr auto; }
+  .tpl-shell-top-nav__nav { grid-column: 1 / -1; grid-row: 2; }
+}

@@ -1,0 +1,13 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-table-inbox { display: flex; min-block-size: 100dvh; color: var(--und-fg-default); background: var(--und-bg-surface); }
+.tpl-table-inbox__list { flex: 0 0 40%; min-inline-size: 0; padding: var(--und-space-4); box-sizing: border-box; display: grid; gap: var(--und-space-3); align-content: start; }
+.tpl-table-inbox__reader { flex: 1; min-inline-size: 0; padding: var(--und-space-5); display: grid; gap: var(--und-space-4); align-content: start; }
+.tpl-table-inbox__row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 2px var(--und-space-3); inline-size: 100%; cursor: pointer; }
+.tpl-table-inbox__row:focus-visible { outline: 2px solid var(--und-focus-ring); outline-offset: 2px; }
+.tpl-table-inbox__row[aria-pressed='true'] .tpl-table-inbox__subject { text-decoration: underline; }
+.tpl-table-inbox [data-unread] .tpl-table-inbox__from { font-weight: 700; }
+.tpl-table-inbox__subject { grid-column: 1 / -1; color: var(--und-fg-muted); font-size: var(--und-text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tpl-table-inbox__when { font-size: var(--und-text-xs); color: var(--und-fg-muted); grid-row: 1; grid-column: 2; }
+.tpl-table-inbox__composer { display: grid; gap: var(--und-space-3); }
+.tpl-table-inbox__actions { display: flex; gap: var(--und-space-2); }
+@media (max-width: 44rem) { .tpl-table-inbox { flex-direction: column; } .tpl-table-inbox__list { flex: none; } .tpl-table-inbox und-resize-handle { display: none; } }

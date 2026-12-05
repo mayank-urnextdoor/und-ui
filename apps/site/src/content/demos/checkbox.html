@@ -1,0 +1,25 @@
+<!-- example: States -->
+<und-stack gap="3">
+  <und-checkbox label="Send me order updates on WhatsApp">
+    <input type="checkbox" name="checkbox-updates" aria-label="Send me order updates on WhatsApp" />
+  </und-checkbox>
+  <und-checkbox label="Save this address" checked>
+    <input type="checkbox" name="checkbox-address" aria-label="Save this address" checked />
+  </und-checkbox>
+  <und-checkbox label="Select all items" indeterminate>
+    <input type="checkbox" name="checkbox-all" aria-label="Select all items" />
+  </und-checkbox>
+  <und-checkbox label="Express delivery (unavailable)" disabled>
+    <input type="checkbox" name="checkbox-express" aria-label="Express delivery (unavailable)" disabled />
+  </und-checkbox>
+</und-stack>
+
+<!-- example: Description, required and error -->
+<und-stack gap="3">
+  <und-checkbox label="Gift wrap" description="Adds ₹99 to your order">
+    <input type="checkbox" name="checkbox-gift" aria-label="Gift wrap" />
+  </und-checkbox>
+  <und-checkbox label="I accept the terms" required error="You must accept the terms to continue.">
+    <input type="checkbox" name="checkbox-terms" aria-label="I accept the terms" required />
+  </und-checkbox>
+</und-stack>

@@ -1,0 +1,38 @@
+<!-- template: {"title":"Dialog Wizard","category":"Form","description":"A short step-by-step flow inside a dialog launched from the page underneath, with compact step markers and a pinned action row."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-form-wizard-dialog">
+  <und-stack gap="3" align-items="center">
+    <und-heading level="1" size="xl">Projects</und-heading>
+    <und-text tone="muted" block>The page stays where it was while the wizard is open.</und-text>
+    <und-button variant="solid" tone="primary" command="--und-open" commandfor="tpl-form-wizard-dialog-dlg">New project</und-button>
+  </und-stack>
+  <und-dialog id="tpl-form-wizard-dialog-dlg" size="md" label="New project" class="tpl-form-wizard-dialog__dlg">
+    <und-stepper label="New project progress" current="0" slot="description">
+      <und-step label="Basics"></und-step>
+      <und-step label="Access"></und-step>
+      <und-step label="Finish"></und-step>
+    </und-stepper>
+    <div class="tpl-form-wizard-dialog__panels">
+      <section data-step>
+        <und-form-layout>
+          <und-text-field label="Project name" placeholder="Monsoon campaign" required></und-text-field>
+          <und-textarea label="Description" rows="3"></und-textarea>
+        </und-form-layout>
+      </section>
+      <section data-step hidden>
+        <und-radio-group label="Who can see this project?" value="team">
+          <und-radio value="team" label="Only my team" description="Members you invite can view and edit."></und-radio>
+          <und-radio value="org" label="Everyone in the organisation" description="Anyone at Rao Textiles can view."></und-radio>
+        </und-radio-group>
+      </section>
+      <section data-step hidden>
+        <und-alert tone="success"><span slot="title">Ready to create</span>Monsoon campaign will be created with team access.</und-alert>
+      </section>
+    </div>
+    <div slot="footer" class="tpl-form-wizard-dialog__foot">
+      <und-button variant="ghost" tone="neutral" command="--und-close" commandfor="tpl-form-wizard-dialog-dlg">Cancel</und-button>
+      <und-button variant="outline" tone="neutral" data-back>Back</und-button>
+      <und-button variant="solid" tone="primary" data-next>Continue</und-button>
+    </div>
+  </und-dialog>
+</main>

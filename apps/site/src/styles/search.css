@@ -1,0 +1,20 @@
+/* Search dialog (native <dialog>). */
+.search { width: min(640px, calc(100vw - 1.5rem)); max-height: min(560px, calc(100vh - 6rem)); margin: 10vh auto auto; padding: 0; border: 1px solid var(--site-line); border-radius: 24px; background: var(--site-surface); color: var(--und-fg-default); box-shadow: 0 24px 80px rgb(16 24 40 / 0.3); overflow: hidden; }
+.search[open] { display: flex; flex-direction: column; }
+.search::backdrop { background: rgb(10 14 20 / 0.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.search__box { display: flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0.35rem 0.75rem 0.35rem 1.1rem; border-bottom: 1px solid var(--site-line); }
+.search__ico { display: inline-flex; color: var(--und-fg-muted); }
+.search__input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: transparent; color: inherit; font: 500 1rem inherit; font-family: inherit; appearance: none; -webkit-appearance: none; }
+.search__input:focus-visible { outline: none; }
+.search__input::-webkit-search-cancel-button { display: none; }
+.search__box:focus-within { box-shadow: inset 0 -2px 0 var(--und-accent-solid); }
+.search__close { min-height: 28px; padding: 0 0.55rem; border: 1px solid var(--und-border-default); border-radius: 8px; background: var(--und-bg-subtle); color: var(--und-fg-muted); font: 600 0.72rem var(--und-font-mono, monospace); cursor: pointer; }
+.search__results { list-style: none; margin: 0; padding: 0.4rem; overflow-y: auto; flex: 1; }
+.search__results:empty { display: none; }
+.search__results a { display: block; padding: 0.6rem 0.8rem; border-radius: 12px; color: inherit; text-decoration: none; }
+.search__results a:hover, .search__results a[aria-selected="true"] { background: var(--und-accent-bg); }
+.search__results a[aria-selected="true"] { outline: 2px solid var(--und-accent-solid); outline-offset: -2px; }
+.search__t { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.95rem; }
+.search__s { margin-left: auto; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--und-fg-muted); }
+.search__d { display: block; margin-top: 0.15rem; font-size: 0.84rem; color: var(--und-fg-muted); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search__hint { margin: 0; padding: 0.6rem 1.1rem; border-top: 1px solid var(--site-line); font-size: 0.8rem; color: var(--und-fg-muted); }

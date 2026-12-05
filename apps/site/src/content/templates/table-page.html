@@ -1,0 +1,35 @@
+<!-- template: {"title": "Table page", "category": "Tables", "description": "A uniform invoice list under record-level facts, narrowed by search, a scope toggle and a status filter, with totals that follow the visible rows."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-table-page">
+  <header class="tpl-table-page__head">
+    <und-heading level="1" size="lg">Invoices, FY 2026-27</und-heading>
+    <und-metadata-list layout="horizontal">
+      <und-metadata-item label="Account manager">Asha Rao</und-metadata-item>
+      <und-metadata-item label="Region">India</und-metadata-item>
+      <und-metadata-item label="Currency">INR</und-metadata-item>
+    </und-metadata-list>
+  </header>
+  <div class="tpl-table-page__tools">
+    <und-text-field type="search" aria-label="Search invoices" placeholder="Search invoices" data-search></und-text-field>
+    <und-segmented-control aria-label="Scope" value="all" data-scope>
+      <und-segmented-control-item value="all" label="All"></und-segmented-control-item>
+      <und-segmented-control-item value="open" label="Open"></und-segmented-control-item>
+    </und-segmented-control>
+    <und-select size="sm" aria-label="Status"><select data-status><option value="">Any status</option><option>Paid</option><option>Pending</option><option>Overdue</option></select></und-select>
+  </div>
+  <und-table label="Invoices">
+    <table>
+      <thead><tr><th scope="col" aria-sort="none"><button type="button">Invoice</button></th><th scope="col" aria-sort="none"><button type="button">Client</button></th><th scope="col" aria-sort="none"><button type="button">City</button></th><th scope="col">Status</th><th scope="col" aria-sort="none" class="tpl-table-page__num"><button type="button">Amount</button></th></tr></thead>
+      <tbody data-body>
+        <tr data-status="Paid" data-amount="48200"><th scope="row">INV-301</th><td>Sharma Textiles</td><td>Mumbai</td><td><und-badge size="sm" variant="soft" tone="success">Paid</und-badge></td><td class="tpl-table-page__num" data-sort-value="48200">₹48,200</td></tr>
+        <tr data-status="Overdue" data-amount="91500"><th scope="row">INV-302</th><td>Bharat Pay</td><td>Pune</td><td><und-badge size="sm" variant="soft" tone="danger">Overdue</und-badge></td><td class="tpl-table-page__num" data-sort-value="91500">₹91,500</td></tr>
+        <tr data-status="Pending" data-amount="27400"><th scope="row">INV-303</th><td>Dakshin Logistics</td><td>Chennai</td><td><und-badge size="sm" variant="soft" tone="warning">Pending</und-badge></td><td class="tpl-table-page__num" data-sort-value="27400">₹27,400</td></tr>
+        <tr data-status="Paid" data-amount="15800"><th scope="row">INV-304</th><td>Kaveri Foods</td><td>Bengaluru</td><td><und-badge size="sm" variant="soft" tone="success">Paid</und-badge></td><td class="tpl-table-page__num" data-sort-value="15800">₹15,800</td></tr>
+        <tr data-status="Pending" data-amount="33900"><th scope="row">INV-305</th><td>Himalaya Crafts</td><td>Dehradun</td><td><und-badge size="sm" variant="soft" tone="warning">Pending</und-badge></td><td class="tpl-table-page__num" data-sort-value="33900">₹33,900</td></tr>
+        <tr data-status="Overdue" data-amount="12600"><th scope="row">INV-306</th><td>Konkan Spices</td><td>Goa</td><td><und-badge size="sm" variant="soft" tone="danger">Overdue</und-badge></td><td class="tpl-table-page__num" data-sort-value="12600">₹12,600</td></tr>
+        <tr data-status="Paid" data-amount="120000"><th scope="row">INV-307</th><td>Narmada Steel</td><td>Vadodara</td><td><und-badge size="sm" variant="soft" tone="success">Paid</und-badge></td><td class="tpl-table-page__num" data-sort-value="120000">₹1,20,000</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="4"><span data-count>7 invoices</span> <und-badge size="sm" variant="soft" tone="warning" hidden data-partial>Filtered total</und-badge></th><td class="tpl-table-page__num" data-total>₹3,49,400</td></tr></tfoot>
+    </table>
+  </und-table>
+</main>

@@ -1,0 +1,42 @@
+name: site
+
+# Builds ui.urnextdoor.com (apps/site) from the workspace packages and runs its conformance
+# suite. Deploying stays manual (apps/site/DEPLOY.md): this workflow has no secrets and
+# never writes anywhere.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+  TURBO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  site:
+    name: build and test the website
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1 (version from packageManager)
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the library packages and the site
+        run: pnpm turbo run build --filter @und-ui/site...
+      - name: Site conformance suite (pages, SEO/GEO files, CSP, links, templates)
+        run: pnpm --filter @und-ui/site test

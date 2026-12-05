@@ -1,0 +1,29 @@
+<!-- example: Right-click menu -->
+<div id="context-menu-basic-target" tabindex="0">
+  Right-click here, long-press, or press Shift+F10 when focused.
+</div>
+<und-context-menu for="context-menu-basic-target" label="File actions">
+  <und-menu-item>Open</und-menu-item>
+  <und-menu-item>Rename</und-menu-item>
+  <und-menu-item>Download</und-menu-item>
+  <und-menu-separator></und-menu-separator>
+  <und-menu-item>Move to bin</und-menu-item>
+</und-context-menu>
+
+<!-- example: Groups and checkable items -->
+<div id="context-menu-groups-target" tabindex="0">
+  Right-click this note: Diwali shopping list
+</div>
+<und-context-menu for="context-menu-groups-target" label="Note options" placement="bottom-start">
+  <und-menu-group label="View">
+    <und-menu-item type="checkbox" checked>Show checked items</und-menu-item>
+    <und-menu-item type="checkbox">Show dates</und-menu-item>
+  </und-menu-group>
+  <und-menu-separator></und-menu-separator>
+  <und-menu-group label="Sort by">
+    <und-menu-item type="radio" name="context-menu-sort" value="date" checked>Date</und-menu-item>
+    <und-menu-item type="radio" name="context-menu-sort" value="title">Title</und-menu-item>
+  </und-menu-group>
+  <und-menu-separator></und-menu-separator>
+  <und-menu-item disabled>Share (unavailable)</und-menu-item>
+</und-context-menu>

@@ -1,0 +1,33 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-theme-showcase { color: var(--und-fg-default); background: var(--und-bg-surface); min-block-size: 100dvh; }
+.tpl-theme-showcase > section { max-inline-size: 70rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; }
+.tpl-theme-showcase__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--und-space-5); padding: var(--und-space-3) var(--und-space-6); border-block-end: 1px solid var(--und-border-subtle); }
+.tpl-theme-showcase__brand { font-weight: 700; font-size: var(--und-text-lg); letter-spacing: -0.01em; }
+.tpl-theme-showcase__nav { display: flex; gap: var(--und-space-4); flex: 1; }
+.tpl-theme-showcase__actions { display: flex; align-items: center; gap: var(--und-space-3); }
+.tpl-theme-showcase__hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--und-space-6); align-items: center; }
+.tpl-theme-showcase__hero-copy { display: grid; gap: var(--und-space-4); justify-items: start; }
+.tpl-theme-showcase__title { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -0.025em; }
+.tpl-theme-showcase__cta { display: flex; flex-wrap: wrap; gap: var(--und-space-3); }
+.tpl-theme-showcase__hero-art { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 9rem 9rem; gap: var(--und-space-3); }
+.tpl-theme-showcase__hero-art span { border-radius: var(--und-radius-xl); background: color-mix(in oklab, var(--und-accent-solid, var(--und-status-info-solid)) 30%, var(--und-bg-surface)); }
+.tpl-theme-showcase__hero-art span:first-child { grid-row: span 2; }
+.tpl-theme-showcase__hero-art span:nth-child(2) { background: color-mix(in oklab, var(--und-status-warning-solid) 30%, var(--und-bg-surface)); }
+.tpl-theme-showcase__hero-art span:nth-child(3) { background: var(--und-bg-muted); }
+.tpl-theme-showcase__section { display: grid; gap: var(--und-space-4); }
+.tpl-theme-showcase__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-theme-showcase__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--und-space-4); }
+.tpl-theme-showcase__art { position: relative; display: block; aspect-ratio: 4 / 5; background: linear-gradient(150deg, color-mix(in oklab, var(--und-status-info-solid) 38%, var(--und-bg-surface)), var(--und-bg-muted)); }
+.tpl-theme-showcase__art--2 { background: linear-gradient(150deg, color-mix(in oklab, var(--und-status-warning-solid) 38%, var(--und-bg-surface)), var(--und-bg-muted)); }
+.tpl-theme-showcase__art--3 { background: linear-gradient(150deg, color-mix(in oklab, var(--und-status-danger-solid) 28%, var(--und-bg-surface)), var(--und-bg-muted)); }
+.tpl-theme-showcase__art--4 { background: linear-gradient(150deg, color-mix(in oklab, var(--und-status-success-solid) 34%, var(--und-bg-surface)), var(--und-bg-muted)); }
+.tpl-theme-showcase__art--5 { background: linear-gradient(150deg, color-mix(in oklab, var(--und-status-info-solid) 25%, var(--und-status-warning-solid) 20%), var(--und-bg-muted)); }
+.tpl-theme-showcase__tag { position: absolute; inset: var(--und-space-2) auto auto var(--und-space-2); }
+.tpl-theme-showcase__split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--und-space-5); align-items: start; }
+.tpl-theme-showcase__form { display: grid; gap: var(--und-space-3); justify-items: start; }
+.tpl-theme-showcase__sum { margin: 0; display: grid; gap: var(--und-space-2); }
+.tpl-theme-showcase__sum div { display: flex; justify-content: space-between; }
+.tpl-theme-showcase__sum dt { color: var(--und-fg-muted); }
+.tpl-theme-showcase__sum dd { margin: 0; font-variant-numeric: tabular-nums; }
+.tpl-theme-showcase__sum-total { font-weight: 600; padding-block-start: var(--und-space-2); border-block-start: 1px solid var(--und-border-subtle); }
+.tpl-theme-showcase__num { text-align: end; font-variant-numeric: tabular-nums; }

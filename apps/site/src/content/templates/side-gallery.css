@@ -1,0 +1,11 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-side-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--und-space-7); align-items: center; min-block-size: 100dvh; max-inline-size: 72rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; color: var(--und-fg-default); }
+.tpl-side-gallery__copy { display: grid; gap: var(--und-space-4); justify-items: start; }
+.tpl-side-gallery__title { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.02em; }
+.tpl-side-gallery__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--und-space-4); }
+.tpl-side-gallery__collage { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 11rem 9rem 10rem; gap: var(--und-space-3); }
+.tpl-side-gallery__tile { border-radius: var(--und-radius-xl); }
+.tpl-side-gallery__tile--a { grid-row: span 2; background: linear-gradient(160deg, color-mix(in oklab, var(--und-status-success-solid) 45%, var(--und-bg-surface)), var(--und-bg-muted)); }
+.tpl-side-gallery__tile--b { background: linear-gradient(135deg, color-mix(in oklab, var(--und-status-warning-solid) 45%, var(--und-bg-surface)), var(--und-bg-muted)); }
+.tpl-side-gallery__tile--c { background: radial-gradient(circle at 60% 40%, color-mix(in oklab, var(--und-status-info-solid) 40%, var(--und-bg-surface)), var(--und-bg-subtle) 75%); }
+.tpl-side-gallery__tile--d { grid-column: span 2; background: linear-gradient(100deg, color-mix(in oklab, var(--und-status-danger-solid) 30%, var(--und-bg-surface)), var(--und-bg-muted)); }

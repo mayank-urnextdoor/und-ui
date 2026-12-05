@@ -1,0 +1,47 @@
+<!-- template: {"title":"Split login","category":"Auth","description":"Two-column sign-in card with the form and social sign-in beside a cover illustration, stacking on narrow screens."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-login-split">
+  <div class="tpl-login-split__column">
+    <und-card class="tpl-login-split__card" variant="outlined">
+      <div class="tpl-login-split__grid">
+        <section class="tpl-login-split__form-side" aria-label="Sign in">
+          <div class="tpl-login-split__brand">
+            <und-icon name="layout-grid"></und-icon>
+            <und-text weight="bold">Kirana Cloud</und-text>
+          </div>
+          <div class="tpl-login-split__middle">
+            <form class="tpl-login-split__form" novalidate data-form>
+              <div class="tpl-login-split__head">
+                <h1 class="tpl-login-split__title">Welcome back</h1>
+                <und-text size="sm" tone="muted">Login to your Kirana Cloud account</und-text>
+              </div>
+              <div class="tpl-login-split__fields">
+                <und-text-field aria-label="Email" type="email" name="email" autocomplete="email" placeholder="name@company.in" data-email></und-text-field>
+                <und-text-field aria-label="Password" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" data-password></und-text-field>
+                <und-link class="tpl-login-split__forgot" href="#" variant="subtle" hidden data-forgot>Forgot your password?</und-link>
+              </div>
+              <und-button type="submit" tone="primary" full-width>Login</und-button>
+              <und-divider>Or continue with</und-divider>
+              <div class="tpl-login-split__social">
+                <und-button variant="soft" tone="neutral" full-width data-provider="Apple"><und-icon slot="start" name="apple"></und-icon>Apple</und-button>
+                <und-button variant="soft" tone="neutral" full-width data-provider="Google"><span slot="start" class="tpl-login-split__g" aria-hidden="true">G</span>Google</und-button>
+              </div>
+            </form>
+            <und-empty-state heading="You're signed in" heading-level="1" hidden data-success>
+              <und-icon slot="icon" name="circle-check" size="lg"></und-icon>
+              Redirecting to your dashboard…
+            </und-empty-state>
+          </div>
+          <und-text size="sm" tone="muted" data-signup>Don't have an account? <und-link href="#">Sign up</und-link></und-text>
+        </section>
+        <div class="tpl-login-split__art" role="img" aria-label="Abstract illustration of hills under an evening sun">
+          <span class="tpl-login-split__sun"></span>
+          <span class="tpl-login-split__hill tpl-login-split__hill--back"></span>
+          <span class="tpl-login-split__hill tpl-login-split__hill--front"></span>
+        </div>
+      </div>
+    </und-card>
+    <und-text size="sm" tone="muted" class="tpl-login-split__terms">By clicking continue, you agree to our <und-link href="#">Terms of Service</und-link> and <und-link href="#">Privacy Policy</und-link>.</und-text>
+  </div>
+  <und-toaster></und-toaster>
+</main>

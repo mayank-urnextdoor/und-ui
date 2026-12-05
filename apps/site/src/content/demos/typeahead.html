@@ -1,0 +1,19 @@
+<!-- example: Filter as you type -->
+<und-typeahead id="typeahead-demo-1" label="Destination" name="destination" placeholder="Start typing a city" description="Try Pu or Pa.">
+  <option value="pune">Pune</option>
+  <option value="patna">Patna</option>
+  <option value="panaji">Panaji</option>
+  <option value="bengaluru">Bengaluru</option>
+  <option value="jaipur">Jaipur</option>
+</und-typeahead>
+
+<!-- example: Custom values and states -->
+<und-typeahead id="typeahead-demo-2" label="Tag" allow-custom-value filter="starts-with" size="sm" placeholder="Pick or type">
+  <option value="travel">Travel</option>
+  <option value="food">Food</option>
+  <option value="tech">Tech</option>
+</und-typeahead>
+<und-typeahead id="typeahead-demo-3" label="Assignee" error="Choose someone from the list." required>
+  <option value="asha">Asha Rao</option>
+  <option value="vikram">Vikram Singh</option>
+</und-typeahead>

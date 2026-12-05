@@ -1,0 +1,14 @@
+<!-- example: Header, side panel and footer -->
+<und-app-shell panel-label="Main menu" toggle-label="Menu">
+  <span slot="header">Ur Next Door</span>
+  <nav slot="panel" aria-label="Sections">
+    <und-stack gap="2">
+      <und-link href="#home" variant="standalone">Home</und-link>
+      <und-link href="#groups" variant="standalone">Groups</und-link>
+      <und-link href="#events" variant="standalone">Events in Pune</und-link>
+    </und-stack>
+  </nav>
+  <und-heading level="1" size="lg">Welcome, Asha</und-heading>
+  <und-text>Three neighbours near Koregaon Park joined your group today.</und-text>
+  <span slot="footer">2026 Ur Next Door</span>
+</und-app-shell>

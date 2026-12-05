@@ -1,0 +1,22 @@
+<!-- template: {"title":"Basic login","category":"Auth","description":"Minimal centered credential form on a plain ground: two fields and a submit, nothing competing for attention."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-login">
+  <div class="tpl-login__column">
+    <div class="tpl-login__brand">
+      <und-icon name="package" size="lg"></und-icon>
+      <und-text size="lg" weight="bold">Kirana Cloud</und-text>
+    </div>
+    <und-card class="tpl-login__card" variant="outlined">
+      <form class="tpl-login__form" novalidate>
+        <div class="tpl-login__head">
+          <und-heading level="1" size="lg">Sign in</und-heading>
+          <und-text size="sm" tone="muted">Enter your credentials to continue</und-text>
+        </div>
+        <und-alert tone="danger" hidden data-error><span slot="title">Please enter both email and password.</span></und-alert>
+        <und-text-field label="Email" type="email" name="email" autocomplete="email" placeholder="you@example.in" data-email></und-text-field>
+        <und-text-field label="Password" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" data-password></und-text-field>
+        <und-button type="submit" tone="primary" full-width>Sign in</und-button>
+      </form>
+    </und-card>
+  </div>
+</main>

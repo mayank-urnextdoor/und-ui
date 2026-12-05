@@ -1,0 +1,7 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-blank {
+  box-sizing: border-box;
+  min-block-size: 100dvh;
+  padding: var(--und-space-6);
+  background: var(--und-bg-surface);
+}

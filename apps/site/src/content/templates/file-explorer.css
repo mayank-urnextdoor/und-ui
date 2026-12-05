@@ -1,0 +1,16 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-file-explorer { box-sizing: border-box; display: flex; flex-direction: column; min-block-size: 100dvh; background: var(--und-bg-surface); }
+.tpl-file-explorer__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--und-space-3); padding: var(--und-space-3) var(--und-space-4); border-block-end: var(--und-border-width) solid var(--und-border-subtle); }
+.tpl-file-explorer__body { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; flex: 1; }
+.tpl-file-explorer__cols { display: flex; overflow-x: auto; }
+.tpl-file-explorer__col { flex: 0 0 14rem; margin: 0; padding: var(--und-space-2); list-style: none; border-inline-end: var(--und-border-width) solid var(--und-border-subtle); }
+.tpl-file-explorer__col[hidden] { display: none; }
+.tpl-file-explorer__item { display: flex; align-items: center; gap: var(--und-space-2); padding: var(--und-space-2) var(--und-space-3); border-radius: var(--und-radius-md); cursor: pointer; }
+.tpl-file-explorer__item:hover { background: var(--und-bg-muted); }
+.tpl-file-explorer__item[aria-selected="true"] { background: var(--und-accent-bg); color: var(--und-accent-fg-strong); }
+.tpl-file-explorer__item:focus-visible { outline: var(--und-focus-ring-width) solid var(--und-focus-ring-color); outline-offset: calc(var(--und-focus-ring-width) * -1); }
+.tpl-file-explorer__meta { display: flex; flex-direction: column; gap: var(--und-space-2); padding: var(--und-space-4); background: var(--und-bg-subtle); }
+.tpl-file-explorer[data-density="grid"] .tpl-file-explorer__col { display: grid; grid-template-columns: repeat(2, 1fr); align-content: start; gap: var(--und-space-1); flex-basis: 20rem; }
+.tpl-file-explorer[data-density="grid"] .tpl-file-explorer__col[hidden] { display: none; }
+.tpl-file-explorer[data-density="grid"] .tpl-file-explorer__item { flex-direction: column; text-align: center; padding-block: var(--und-space-4); }
+@media (max-width: 48rem) { .tpl-file-explorer__body { grid-template-columns: minmax(0, 1fr); } }

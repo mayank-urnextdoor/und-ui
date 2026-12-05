@@ -1,0 +1,24 @@
+<!-- example: Link card -->
+<und-clickable-card href="#sinhagad" heading-level="2">
+  <span slot="heading">Sinhagad sunrise trek</span>
+  Meet at 5 am near Swargate. Entry ₹250 per person.
+  <span slot="footer">
+    <und-badge tone="success">12 spots left</und-badge>
+  </span>
+</und-clickable-card>
+
+<!-- example: Variants and disabled -->
+<und-grid columns="3" gap="4">
+  <und-clickable-card variant="outlined" href="#yoga">
+    <span slot="heading">Morning yoga</span>
+    Free for members.
+  </und-clickable-card>
+  <und-clickable-card variant="filled" href="#book-club">
+    <span slot="heading">Book club</span>
+    First Sunday each month.
+  </und-clickable-card>
+  <und-clickable-card variant="outlined" href="#full" disabled>
+    <span slot="heading">Cooking class</span>
+    Fully booked.
+  </und-clickable-card>
+</und-grid>

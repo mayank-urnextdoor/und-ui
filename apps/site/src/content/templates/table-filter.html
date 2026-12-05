@@ -1,0 +1,39 @@
+<!-- template: {"title": "Filtered table", "category": "Tables", "description": "A support queue built around progressive filtering: a query bar with status, owner and priority tokens, saved views, and a detail pane for the opened ticket."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-table-filter">
+  <section class="tpl-table-filter__main">
+    <header class="tpl-table-filter__head">
+      <und-heading level="1" size="lg">Support queue</und-heading>
+      <und-segmented-control aria-label="Saved views" value="all" data-views>
+        <und-segmented-control-item value="all" label="All"></und-segmented-control-item>
+        <und-segmented-control-item value="status:open" label="Open"></und-segmented-control-item>
+        <und-segmented-control-item value="owner:asha" label="Mine"></und-segmented-control-item>
+        <und-segmented-control-item value="priority:high" label="Urgent"></und-segmented-control-item>
+      </und-segmented-control>
+    </header>
+    <und-text-field type="search" aria-label="Filter tickets" placeholder="Type to search, or use status:open owner:asha priority:high" data-query></und-text-field>
+    <und-text size="xs" tone="muted" role="status" data-count>7 tickets</und-text>
+    <und-table label="Tickets">
+      <table>
+        <thead><tr><th scope="col" aria-sort="none"><button type="button">ID</button></th><th scope="col" aria-sort="none"><button type="button">Title</button></th><th scope="col" aria-sort="none"><button type="button">Status</button></th><th scope="col" aria-sort="none"><button type="button">Owner</button></th><th scope="col" aria-sort="none"><button type="button">Priority</button></th></tr></thead>
+        <tbody data-body>
+        <tr data-status="Open" data-owner="Asha Rao" data-pri="High" data-title="Refund not received" data-id="T-101"><th scope="row">T-101</th><td><button type="button" class="tpl-table-filter__link" data-open>Refund not received</button></td><td>Open</td><td>Asha Rao</td><td>High</td></tr>
+        <tr data-status="Open" data-owner="Ravi Menon" data-pri="Medium" data-title="GST invoice mismatch" data-id="T-102"><th scope="row">T-102</th><td><button type="button" class="tpl-table-filter__link" data-open>GST invoice mismatch</button></td><td>Open</td><td>Ravi Menon</td><td>Medium</td></tr>
+        <tr data-status="In progress" data-owner="Meera Iyer" data-pri="High" data-title="App crashes on login" data-id="T-103"><th scope="row">T-103</th><td><button type="button" class="tpl-table-filter__link" data-open>App crashes on login</button></td><td>In progress</td><td>Meera Iyer</td><td>High</td></tr>
+        <tr data-status="Closed" data-owner="Asha Rao" data-pri="Low" data-title="Change registered mobile" data-id="T-104"><th scope="row">T-104</th><td><button type="button" class="tpl-table-filter__link" data-open>Change registered mobile</button></td><td>Closed</td><td>Asha Rao</td><td>Low</td></tr>
+        <tr data-status="In progress" data-owner="Dev Malhotra" data-pri="Medium" data-title="Delivery delayed to Pune" data-id="T-105"><th scope="row">T-105</th><td><button type="button" class="tpl-table-filter__link" data-open>Delivery delayed to Pune</button></td><td>In progress</td><td>Dev Malhotra</td><td>Medium</td></tr>
+        <tr data-status="Closed" data-owner="Sana Qureshi" data-pri="Low" data-title="Update billing address" data-id="T-106"><th scope="row">T-106</th><td><button type="button" class="tpl-table-filter__link" data-open>Update billing address</button></td><td>Closed</td><td>Sana Qureshi</td><td>Low</td></tr>
+        <tr data-status="Open" data-owner="Sana Qureshi" data-pri="Medium" data-title="Coupon code rejected" data-id="T-107"><th scope="row">T-107</th><td><button type="button" class="tpl-table-filter__link" data-open>Coupon code rejected</button></td><td>Open</td><td>Sana Qureshi</td><td>Medium</td></tr>
+        </tbody>
+      </table>
+    </und-table>
+  </section>
+  <aside class="tpl-table-filter__detail" aria-label="Ticket details">
+    <und-heading level="2" size="sm" data-title>Select a ticket</und-heading>
+    <und-metadata-list divided>
+      <und-metadata-item label="Status" data-f-status>None</und-metadata-item>
+      <und-metadata-item label="Owner" data-f-owner>None</und-metadata-item>
+      <und-metadata-item label="Priority" data-f-pri>None</und-metadata-item>
+    </und-metadata-list>
+  </aside>
+</main>

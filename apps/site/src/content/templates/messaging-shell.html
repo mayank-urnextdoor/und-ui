@@ -1,0 +1,65 @@
+<!-- template: {"title":"Messaging shell","category":"Shells","description":"Team messaging app frame: channels and direct messages in a side nav, a message stream with a composer, and a thread panel."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<und-app-shell class="tpl-messaging-shell" panel-label="Conversations" toggle-label="Channels">
+  <div slot="panel" class="tpl-messaging-shell__side">
+    <div class="tpl-messaging-shell__workspace">
+      <und-avatar name="Kirana HQ" size="sm" shape="square"></und-avatar>
+      <und-text weight="bold" size="lg">Kirana HQ</und-text>
+      <und-icon-button variant="ghost" tone="neutral" size="sm" label="New message"><und-icon name="square-pen"></und-icon></und-icon-button>
+    </div>
+    <und-text-field type="search" size="sm" aria-label="Jump to a conversation" placeholder="Jump to…" data-jump><und-icon slot="start" name="search"></und-icon></und-text-field>
+    <und-side-nav class="tpl-messaging-shell__nav" label="Conversations">
+      <und-side-nav-heading>Channels</und-side-nav-heading>
+      <und-side-nav-item href="#" current data-conv="design-systems"><und-icon slot="icon" name="hash"></und-icon>design-systems</und-side-nav-item>
+      <und-side-nav-item href="#" data-conv="frontend-guild"><und-icon slot="icon" name="hash"></und-icon>frontend-guild<und-badge slot="end" size="sm" variant="soft" tone="neutral">4</und-badge></und-side-nav-item>
+      <und-side-nav-item href="#" data-conv="releases"><und-icon slot="icon" name="hash"></und-icon>releases<und-badge slot="end" size="sm" variant="soft" tone="neutral">12</und-badge></und-side-nav-item>
+      <und-side-nav-item href="#" data-conv="random"><und-icon slot="icon" name="hash"></und-icon>random</und-side-nav-item>
+      <und-side-nav-heading>Direct messages</und-side-nav-heading>
+      <und-side-nav-item href="#" data-conv="dm-meera">Meera Iyer<und-status-dot slot="end" tone="success" label="Online"></und-status-dot></und-side-nav-item>
+      <und-side-nav-item href="#" data-conv="dm-dev">Dev Malhotra<span slot="end" class="tpl-messaging-shell__end"><und-status-dot tone="danger" label="Busy"></und-status-dot><und-badge size="sm" variant="soft" tone="neutral">2</und-badge></span></und-side-nav-item>
+      <und-side-nav-item href="#" data-conv="dm-sana">Sana Qureshi<und-status-dot slot="end" tone="neutral" label="Offline"></und-status-dot></und-side-nav-item>
+    </und-side-nav>
+    <und-side-nav class="tpl-messaging-shell__foot" label="Workspace">
+      <und-side-nav-item href="#"><und-icon slot="icon" name="settings"></und-icon>Preferences</und-side-nav-item>
+    </und-side-nav>
+  </div>
+
+  <div class="tpl-messaging-shell__body">
+    <und-chat-layout class="tpl-messaging-shell__stream" label="#design-systems messages">
+      <div slot="header" class="tpl-messaging-shell__channel">
+        <und-icon name="hash" size="md"></und-icon>
+        <div>
+          <und-heading level="1" size="sm">design-systems</und-heading>
+          <und-text size="xs" tone="muted">Component APIs, tokens and release coordination</und-text>
+        </div>
+        <und-icon-button variant="ghost" tone="neutral" size="sm" label="Channel members"><und-icon name="users"></und-icon></und-icon-button>
+      </div>
+      <und-chat-message variant="assistant" author="Meera Iyer" format="plain" time="2026-06-30T09:12:00+05:30" text="Morning! The Timestamp component now supports a system_date format, worth switching the audit log over."><und-avatar slot="avatar" name="Meera Iyer" size="sm"></und-avatar></und-chat-message>
+      <und-chat-message variant="assistant" author="Meera Iyer" format="plain" text="I put the migration notes in the wiki under Decisions."></und-chat-message>
+      <und-chat-message variant="assistant" author="Dev Malhotra" format="plain" time="2026-06-30T09:15:00+05:30" text="Nice. Does that unblock the incident console timeline work?"><und-avatar slot="avatar" name="Dev Malhotra" size="sm"></und-avatar></und-chat-message>
+      <und-chat-message variant="user" author="Ravi Menon" format="plain" text="It does. I will pick that up after the template review."></und-chat-message>
+      <und-chat-message variant="user" author="Ravi Menon" format="plain" time="2026-06-30T09:17:00+05:30" text="One question on the List density defaults: should channel sidebars use compact or balanced? The spec shows both.">
+        <und-button slot="actions" size="sm" variant="ghost" tone="neutral" data-open-thread>2 replies</und-button>
+      </und-chat-message>
+      <und-chat-message variant="assistant" author="Sana Qureshi" format="plain" time="2026-06-30T09:24:00+05:30" text="Heads up: the token sync job ran clean overnight, no drift between core and the theme packages."><und-avatar slot="avatar" name="Sana Qureshi" size="sm"></und-avatar></und-chat-message>
+      <und-chat-message variant="assistant" author="Meera Iyer" format="plain" time="2026-06-30T09:26:00+05:30" text="Great, closing out the drift task then."><und-avatar slot="avatar" name="Meera Iyer" size="sm"></und-avatar></und-chat-message>
+      <und-chat-composer slot="composer" label="Message #design-systems" placeholder="Message #design-systems" data-composer></und-chat-composer>
+    </und-chat-layout>
+
+    <aside class="tpl-messaging-shell__thread" aria-labelledby="tpl-ms-thread" data-thread>
+      <header class="tpl-messaging-shell__thread-head">
+        <div>
+          <und-heading level="2" size="sm" id="tpl-ms-thread">Thread</und-heading>
+          <und-text size="xs" tone="muted">#design-systems</und-text>
+        </div>
+        <und-icon-button variant="ghost" tone="neutral" size="sm" label="Close thread" data-close-thread><und-icon name="x"></und-icon></und-icon-button>
+      </header>
+      <ol class="tpl-messaging-shell__replies" data-replies>
+        <li class="tpl-messaging-shell__reply tpl-messaging-shell__reply--root"><und-avatar name="Ravi Menon" size="xs"></und-avatar><div><p><strong>Ravi Menon</strong> <und-timestamp datetime="2026-06-30T09:17:00+05:30" format="time"></und-timestamp></p><p>One question on the List density defaults: should channel sidebars use compact or balanced? The spec shows both.</p></div></li>
+        <li class="tpl-messaging-shell__reply"><und-avatar name="Meera Iyer" size="xs"></und-avatar><div><p><strong>Meera Iyer</strong> <und-timestamp datetime="2026-06-30T09:19:00+05:30" format="time"></und-timestamp></p><p>Compact for navigation surfaces. Balanced is for content lists where descriptions carry weight.</p></div></li>
+        <li class="tpl-messaging-shell__reply"><und-avatar name="Dev Malhotra" size="xs"></und-avatar><div><p><strong>Dev Malhotra</strong> <und-timestamp datetime="2026-06-30T09:21:00+05:30" format="time"></und-timestamp></p><p>Agreed. The sidebar rows here are a good reference implementation.</p></div></li>
+      </ol>
+      <und-chat-composer class="tpl-messaging-shell__thread-composer" label="Reply in thread" placeholder="Reply in thread" data-thread-composer></und-chat-composer>
+    </aside>
+  </div>
+</und-app-shell>

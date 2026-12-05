@@ -1,0 +1,18 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-checkout-wizard { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--und-space-8); max-inline-size: 66rem; min-block-size: 100dvh; margin-inline: auto; padding: var(--und-space-8) var(--und-space-6); background: var(--und-bg-surface); }
+.tpl-checkout-wizard__form { display: flex; flex-direction: column; gap: var(--und-space-6); }
+.tpl-checkout-wizard__form [data-step] { display: flex; flex-direction: column; gap: var(--und-space-4); }
+.tpl-checkout-wizard__form [data-step][hidden] { display: none; }
+.tpl-checkout-wizard__lines { display: flex; flex-direction: column; gap: var(--und-space-3); margin: 0; padding: 0; list-style: none; }
+.tpl-checkout-wizard__lines li { display: grid; grid-template-columns: 4rem 1fr auto; align-items: center; gap: var(--und-space-4); padding: var(--und-space-3); border: var(--und-border-width) solid var(--und-border-subtle); border-radius: var(--und-radius-lg); }
+.tpl-checkout-wizard__thumb { aspect-ratio: 1; border-radius: var(--und-radius-md); }
+.tpl-checkout-wizard__thumb--a { background: var(--und-color-midnight-8); }
+.tpl-checkout-wizard__thumb--b { background: var(--und-color-saffron-6); }
+.tpl-checkout-wizard__foot { display: flex; justify-content: space-between; }
+.tpl-checkout-wizard__summary { align-self: start; position: sticky; inset-block-start: var(--und-space-8); }
+.tpl-checkout-wizard__totals { display: flex; flex-direction: column; gap: var(--und-space-2); margin: 0; }
+.tpl-checkout-wizard__totals div { display: flex; justify-content: space-between; }
+.tpl-checkout-wizard__totals dt { color: var(--und-fg-muted); }
+.tpl-checkout-wizard__totals dd { margin: 0; }
+.tpl-checkout-wizard__total { padding-block-start: var(--und-space-3); border-block-start: var(--und-border-width) solid var(--und-border-subtle); font-weight: var(--und-font-weight-semibold); }
+@media (max-width: 52rem) { .tpl-checkout-wizard { grid-template-columns: minmax(0, 1fr); } .tpl-checkout-wizard__summary { order: -1; position: static; } }
