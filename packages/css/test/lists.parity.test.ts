@@ -5,8 +5,8 @@
 import { cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html, type TemplateResult } from 'lit';
 // The element sources, so the comparison does not depend on a fresh core build.
-import '../../core/src/list.js';
-import '../../core/src/metadata-list.js';
+import '@und-ui/core/list.js';
+import '@und-ui/core/metadata-list.js';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import list from '../src/components/list.css?raw';
 import metadataList from '../src/components/metadata-list.css?raw';
