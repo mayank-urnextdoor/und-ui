@@ -48,7 +48,7 @@
       "name": "@und-ui/css (all layers)",
       "path": "dist/und.css",
       "gzip": true,
-      "limit": "43 kB"
+      "limit": "44.5 kB"
     },
     {
       "name": "@und-ui/css/base.css (layer order + base)",

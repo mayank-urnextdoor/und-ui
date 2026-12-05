@@ -20,6 +20,10 @@
               "name": "--und-accordion-font-weight"
             },
             {
+              "description": "Font size of headers.",
+              "name": "--und-accordion-font-size"
+            },
+            {
               "description": "Space below open content.",
               "name": "--und-accordion-panel-padding"
             }
@@ -428,6 +432,10 @@
             {
               "description": "Minimum block size of the shell.",
               "name": "--und-app-shell-min-size"
+            },
+            {
+              "description": "Corner radius of the navigation toggle.",
+              "name": "--und-app-shell-toggle-radius"
             }
           ],
           "cssParts": [
@@ -3138,6 +3146,10 @@
             {
               "description": "Font weight of the current page.",
               "name": "--und-breadcrumb-current-font-weight"
+            },
+            {
+              "description": "Corner radius of a link (focus ring shape).",
+              "name": "--und-breadcrumb-link-radius"
             }
           ],
           "cssParts": [
@@ -11600,6 +11612,18 @@
             {
               "description": "Preferred inline size.",
               "name": "--und-command-palette-width"
+            },
+            {
+              "description": "Block padding of the search row.",
+              "name": "--und-command-palette-search-padding-block"
+            },
+            {
+              "description": "Inline padding of the search row.",
+              "name": "--und-command-palette-search-padding-inline"
+            },
+            {
+              "description": "Corner radius of an option.",
+              "name": "--und-command-palette-item-radius"
             },
             {
               "description": "Preferred inline size (overrides `size`).",
@@ -27995,6 +28019,14 @@
               "name": "--und-mobile-nav-toggle-radius"
             },
             {
+              "description": "Toggle background on hover.",
+              "name": "--und-mobile-nav-toggle-hover-bg"
+            },
+            {
+              "description": "Toggle background while pressed.",
+              "name": "--und-mobile-nav-toggle-pressed-bg"
+            },
+            {
               "description": "Inline size of the panel.",
               "name": "--und-drawer-size"
             }
@@ -28246,6 +28278,18 @@
                 "name": "UndMenu",
                 "module": "src/components/menu/menu.ts"
               }
+            },
+            {
+              "description": "Size of the trigger button.",
+              "name": "--und-more-menu-size"
+            },
+            {
+              "description": "Corner radius of the trigger button.",
+              "name": "--und-more-menu-radius"
+            },
+            {
+              "description": "Trigger background while pressed.",
+              "name": "--und-more-menu-pressed-bg"
             }
           ],
           "cssParts": [
@@ -31793,6 +31837,18 @@
             {
               "description": "Corner radius of the panel.",
               "name": "--und-overflow-list-panel-radius"
+            },
+            {
+              "description": "Button background on hover.",
+              "name": "--und-overflow-list-hover-bg"
+            },
+            {
+              "description": "Panel border width (default `0`).",
+              "name": "--und-overflow-list-panel-border-width"
+            },
+            {
+              "description": "Panel shadow.",
+              "name": "--und-overflow-list-panel-shadow"
             }
           ],
           "cssParts": [
@@ -32126,6 +32182,18 @@
             {
               "description": "Font size.",
               "name": "--und-pagination-font-size"
+            },
+            {
+              "description": "Item background on hover.",
+              "name": "--und-pagination-hover-bg"
+            },
+            {
+              "description": "Background of the current page.",
+              "name": "--und-pagination-selected-bg"
+            },
+            {
+              "description": "Font weight of the current page.",
+              "name": "--und-pagination-selected-font-weight"
             }
           ],
           "cssParts": [
@@ -35002,6 +35070,10 @@
             {
               "description": "Size of the edge fades (`0` turns them off).",
               "name": "--und-scroll-area-fade"
+            },
+            {
+              "description": "Scrollbar thumb color.",
+              "name": "--und-scroll-area-thumb"
             }
           ],
           "cssParts": [
@@ -40065,12 +40137,20 @@
               "name": "--und-side-nav-font-weight"
             },
             {
-              "description": "Thickness of the current-page indicator.",
-              "name": "--und-side-nav-indicator-width"
+              "description": "Corner radius of an item.",
+              "name": "--und-side-nav-item-radius"
             },
             {
-              "description": "Color of the current-page indicator.",
-              "name": "--und-side-nav-indicator-color"
+              "description": "Item background on hover.",
+              "name": "--und-side-nav-hover-bg"
+            },
+            {
+              "description": "Background of the current item.",
+              "name": "--und-side-nav-selected-bg"
+            },
+            {
+              "description": "Font weight of the current item.",
+              "name": "--und-side-nav-selected-font-weight"
             }
           ],
           "cssParts": [
@@ -43482,6 +43562,22 @@
             {
               "description": "Color of the current-page indicator.",
               "name": "--und-tab-menu-indicator-color"
+            },
+            {
+              "description": "Corner radius of a link.",
+              "name": "--und-tab-menu-radius"
+            },
+            {
+              "description": "Link background on hover.",
+              "name": "--und-tab-menu-hover-bg"
+            },
+            {
+              "description": "Link background while pressed.",
+              "name": "--und-tab-menu-pressed-bg"
+            },
+            {
+              "description": "Font weight of the current link.",
+              "name": "--und-tab-menu-selected-font-weight"
             }
           ],
           "cssParts": [
@@ -51627,7 +51723,7 @@
         {
           "kind": "variable",
           "name": "toolbarStyles",
-          "default": "css` @layer und.components { :host { box-sizing: border-box; display: flex; flex-flow: row wrap; gap: var(--und-toolbar-gap, var(--und-space-2, 0.5rem)); align-items: center; padding: var(--und-toolbar-padding, var(--und-space-2, 0.5rem)); border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d6d8dd); border-radius: var(--und-toolbar-radius, var(--und-shape-control, 0.375rem)); background: var(--und-bg-surface, #fff); color: var(--und-fg-default, #23252c); } :host([orientation='vertical']) { flex-direction: column; align-items: stretch; inline-size: max-content; } :host([hidden]) { display: none; } ::slotted(und-divider) { align-self: stretch; margin: 0; } @media (forced-colors: active) { :host { border-color: CanvasText; } } } `"
+          "default": "css` @layer und.components { :host { box-sizing: border-box; display: flex; flex-flow: row wrap; gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem)); align-items: center; padding: var(--und-toolbar-padding, 0); border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd); border-radius: var(--und-toolbar-radius, var(--und-radius-md, 0.5rem)); background: var(--und-toolbar-bg, transparent); color: var(--und-fg-default, #23252c); } :host([orientation='vertical']) { flex-direction: column; align-items: stretch; inline-size: max-content; } :host([hidden]) { display: none; } ::slotted(und-divider) { align-self: stretch; margin: 0; } @media (forced-colors: active) { :host { border-color: CanvasText; } } } `"
         },
         {
           "kind": "class",
@@ -51645,6 +51741,14 @@
             {
               "description": "Corner radius.",
               "name": "--und-toolbar-radius"
+            },
+            {
+              "description": "Border width (default `0`).",
+              "name": "--und-toolbar-border-width"
+            },
+            {
+              "description": "Background (default transparent).",
+              "name": "--und-toolbar-bg"
             }
           ],
           "slots": [
@@ -52266,12 +52370,28 @@
               "name": "--und-top-nav-font-weight"
             },
             {
-              "description": "Thickness of the current-page indicator.",
-              "name": "--und-top-nav-indicator-width"
+              "description": "Corner radius of an item.",
+              "name": "--und-top-nav-item-radius"
             },
             {
-              "description": "Color of the current-page indicator.",
-              "name": "--und-top-nav-indicator-color"
+              "description": "Item background on hover.",
+              "name": "--und-top-nav-hover-bg"
+            },
+            {
+              "description": "Background of the current item.",
+              "name": "--und-top-nav-selected-bg"
+            },
+            {
+              "description": "Font weight of the current item.",
+              "name": "--und-top-nav-selected-font-weight"
+            },
+            {
+              "description": "Panel border width (default `0`: the shadow is the edge).",
+              "name": "--und-top-nav-panel-border-width"
+            },
+            {
+              "description": "Panel shadow.",
+              "name": "--und-top-nav-panel-shadow"
             }
           ],
           "cssParts": [

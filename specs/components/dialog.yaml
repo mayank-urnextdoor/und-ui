@@ -16,6 +16,11 @@ apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 anatomy: [backdrop, panel, header, title, description, body, footer, closeButton]
 
 props:
+  description:
+    type: string
+    attribute: description
+    description: A short plain-text description under the title, announced with it. The description slot takes rich content and wins.
+    platforms: [web]
   open:
     type: boolean
     default: false

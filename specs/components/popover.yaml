@@ -15,6 +15,17 @@ status:
 anatomy: [trigger, panel]
 
 props:
+  padding:
+    type: enum
+    values: ['0', '1', '2', '3', '4', '5', '6', '8']
+    attribute: padding
+    description: Inner padding as a spacing-scale step (default 3, 0.75rem). 0 is edge to edge.
+    platforms: [web]
+  width:
+    type: string
+    attribute: width
+    description: Preferred inline size as a CSS length; the popover never exceeds the viewport.
+    platforms: [web]
   open:
     type: boolean
     default: false
