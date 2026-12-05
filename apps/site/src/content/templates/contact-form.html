@@ -1,0 +1,40 @@
+<!-- template: {"title":"Contact Form","category":"Form","description":"A flat single-column enquiry form mixing text fields, pill toggles, dropdowns and free text, ending in one full-width submit."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-contact-form">
+  <form class="tpl-contact-form__body" novalidate>
+    <header class="tpl-contact-form__intro">
+      <und-heading level="1" size="2xl">Let's work together</und-heading>
+      <und-text tone="muted" block>Tell us a bit about what you're working on and we'd love to help.</und-text>
+    </header>
+    <und-grid min="sm" gap="4">
+      <und-card variant="outlined"><und-stack gap="2"><und-icon name="sparkles" size="lg"></und-icon><und-text weight="semibold" block>Senior team</und-text><und-text size="sm" tone="muted" block>Every project is led by people with ten years in the craft.</und-text></und-stack></und-card>
+      <und-card variant="outlined"><und-stack gap="2"><und-icon name="clock" size="lg"></und-icon><und-text weight="semibold" block>Fast replies</und-text><und-text size="sm" tone="muted" block>You hear back from a person within one working day.</und-text></und-stack></und-card>
+      <und-card variant="outlined"><und-stack gap="2"><und-icon name="shield-check" size="lg"></und-icon><und-text weight="semibold" block>Fixed scope</und-text><und-text size="sm" tone="muted" block>Clear quotes in INR, with no surprise invoices later.</und-text></und-stack></und-card>
+    </und-grid>
+    <und-grid min="md" gap="4">
+      <und-text-field label="Full name" placeholder="Asha Rao" required></und-text-field>
+      <und-text-field label="Email" type="email" placeholder="asha@example.in" required></und-text-field>
+      <und-text-field label="Company" placeholder="Rao Textiles" required></und-text-field>
+      <und-text-field label="Phone" type="tel" placeholder="+91 98765 43210" required></und-text-field>
+    </und-grid>
+    <und-divider></und-divider>
+    <und-stack gap="2">
+      <und-text weight="medium" block>What are you going for?</und-text>
+      <und-toggle-button-group multiple label="What are you going for?">
+        <und-button value="brand" size="sm">Brand awareness</und-button>
+        <und-button value="leads" size="sm">Lead generation</und-button>
+        <und-button value="launch" size="sm">Product launch</und-button>
+        <und-button value="retention" size="sm">Customer retention</und-button>
+        <und-button value="events" size="sm">Events</und-button>
+      </und-toggle-button-group>
+    </und-stack>
+    <und-grid min="md" gap="4">
+      <und-select label="When are you thinking?"><select><option value="">Pick a launch window</option><option>This month</option><option>Next quarter</option><option>Later this year</option><option>Just exploring</option></select></und-select>
+      <und-select label="Budget"><select><option value="">Pick a range</option><option>Under 2,00,000</option><option>2,00,000 to 5,00,000</option><option>5,00,000 to 15,00,000</option><option>Above 15,00,000</option></select></und-select>
+    </und-grid>
+    <und-textarea label="Tell us more" rows="5" placeholder="What are you trying to achieve?"></und-textarea>
+    <und-select label="How did you hear about us?"><select><option>A friend or colleague</option><option>Search</option><option>Social media</option><option>Event</option></select></und-select>
+    <und-checkbox label="I am the decision maker for this project"></und-checkbox>
+    <und-button type="submit" variant="solid" tone="primary" size="lg">Send enquiry</und-button>
+  </form>
+</main>

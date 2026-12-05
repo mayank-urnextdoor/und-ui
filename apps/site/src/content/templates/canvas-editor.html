@@ -1,0 +1,34 @@
+<!-- template: {"title":"Canvas Editor","category":"Tools","description":"A layered artboard workspace: document tabs over a layer rail, a fixed-size frame you zoom on a muted backdrop, and an inspector that retargets to the selected layer."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-canvas-editor">
+  <und-tabs value="poster" label="Documents" class="tpl-canvas-editor__docs"><und-tab value="poster">Diwali poster</und-tab><und-tab value="banner">Shop banner</und-tab><und-tab-panel value="poster"></und-tab-panel><und-tab-panel value="banner"></und-tab-panel></und-tabs>
+  <div class="tpl-canvas-editor__work">
+    <aside class="tpl-canvas-editor__layers" aria-label="Layers">
+      <und-text size="sm" weight="semibold" tone="muted" block>LAYERS</und-text>
+      <ul class="tpl-canvas-editor__layer-list" data-layers>
+        <li><button type="button" class="tpl-canvas-editor__layer" data-layer="title" aria-pressed="true">Headline</button></li>
+        <li><button type="button" class="tpl-canvas-editor__layer" data-layer="sun" aria-pressed="false">Diya glow</button></li>
+        <li><button type="button" class="tpl-canvas-editor__layer" data-layer="card" aria-pressed="false">Offer card</button></li>
+        <li><button type="button" class="tpl-canvas-editor__layer" data-layer="bg" aria-pressed="false">Background</button></li>
+      </ul>
+    </aside>
+    <section class="tpl-canvas-editor__stage" aria-label="Artboard">
+      <div class="tpl-canvas-editor__frame" data-frame>
+        <div class="tpl-canvas-editor__art tpl-canvas-editor__art--bg" data-obj="bg"></div>
+        <div class="tpl-canvas-editor__art tpl-canvas-editor__art--sun" data-obj="sun"></div>
+        <div class="tpl-canvas-editor__art tpl-canvas-editor__art--card" data-obj="card"><und-text weight="semibold" block>Up to 40% off</und-text></div>
+        <div class="tpl-canvas-editor__art tpl-canvas-editor__art--title" data-obj="title">Happy Diwali</div>
+      </div>
+      <und-slider label="Zoom" min="50" max="150" step="10" value="100" data-zoom class="tpl-canvas-editor__zoom"></und-slider>
+    </section>
+    <aside class="tpl-canvas-editor__inspector" aria-label="Inspector">
+      <und-text size="sm" weight="semibold" tone="muted" block>INSPECTOR</und-text>
+      <und-form-layout>
+        <und-text-field label="Layer name" data-prop="name" value="Headline"></und-text-field>
+        <und-grid columns="2" gap="3"><und-number-input label="X" value="48"></und-number-input><und-number-input label="Y" value="64"></und-number-input></und-grid>
+        <und-slider label="Opacity" min="0" max="100" value="100" data-opacity></und-slider>
+        <und-select label="Blend"><select><option>Normal</option><option>Multiply</option><option>Screen</option></select></und-select>
+      </und-form-layout>
+    </aside>
+  </div>
+</main>

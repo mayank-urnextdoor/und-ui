@@ -1,0 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-form-wizard-dialog { box-sizing: border-box; display: grid; place-items: center; min-block-size: 100dvh; padding: var(--und-space-6); background: var(--und-bg-surface); }
+.tpl-form-wizard-dialog__panels { display: flex; flex-direction: column; gap: var(--und-space-4); min-block-size: 11rem; padding-block: var(--und-space-4); }
+.tpl-form-wizard-dialog__panels [data-step][hidden] { display: none; }
+.tpl-form-wizard-dialog__foot { display: flex; justify-content: flex-end; gap: var(--und-space-2); }

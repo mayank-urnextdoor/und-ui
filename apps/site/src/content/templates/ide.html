@@ -1,0 +1,39 @@
+<!-- template: {"title":"IDE","category":"Tools","description":"A dense multi-pane workspace of resizable regions: a file tree, a read-only code pane, a docked bottom drawer and an inspector."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-ide">
+  <aside id="tpl-ide-tree" class="tpl-ide__tree" aria-label="Files">
+    <und-text size="sm" weight="semibold" tone="muted" block>EXPLORER</und-text>
+    <und-tree-list label="Project files" selection="single">
+      <und-tree-item value="src" expanded>src
+        <und-tree-item value="app" slot="children">app.js</und-tree-item>
+        <und-tree-item value="cart" slot="children" selected>cart.js</und-tree-item>
+        <und-tree-item value="util" slot="children">format.js</und-tree-item>
+      </und-tree-item>
+      <und-tree-item value="tests">tests
+        <und-tree-item value="cart-test" slot="children">cart.test.js</und-tree-item>
+      </und-tree-item>
+      <und-tree-item value="pkg">package.json</und-tree-item>
+    </und-tree-list>
+  </aside>
+  <und-resize-handle orientation="horizontal" for="tpl-ide-tree" label="Resize file tree" value="220" min="140" max="360" step="10"></und-resize-handle>
+  <section class="tpl-ide__center">
+    <und-tabs value="cart" label="Open files"><und-tab value="cart">cart.js</und-tab><und-tab value="app">app.js</und-tab>
+      <und-tab-panel value="cart"><und-code-block language="js" line-numbers label="cart.js" code="export function total(items) {&#10;  return items.reduce((sum, item) =&gt; sum + item.price * item.qty, 0);&#10;}&#10;&#10;export function withGst(amount) {&#10;  return Math.round(amount * 1.05);&#10;}"></und-code-block></und-tab-panel>
+      <und-tab-panel value="app"><und-code-block language="js" line-numbers label="app.js" code="import { total, withGst } from './cart.js';&#10;&#10;console.log(withGst(total([{ price: 1899, qty: 1 }])));"></und-code-block></und-tab-panel>
+    </und-tabs>
+    <und-resize-handle orientation="vertical" for="tpl-ide-drawer" label="Resize terminal" value="160" min="80" max="360" step="10"></und-resize-handle>
+    <section id="tpl-ide-drawer" class="tpl-ide__drawer" aria-label="Terminal">
+      <und-text size="sm" weight="semibold" tone="muted" block>TERMINAL</und-text>
+      <pre class="tpl-ide__term">$ npm test
+ PASS  tests/cart.test.js
+  total adds line items
+  withGst rounds to the nearest rupee
+
+Tests: 2 passed</pre>
+    </section>
+  </section>
+  <aside class="tpl-ide__inspector" aria-label="Inspector">
+    <und-text size="sm" weight="semibold" tone="muted" block>INSPECTOR</und-text>
+    <und-metadata-list divided><und-metadata-item label="File">src/cart.js</und-metadata-item><und-metadata-item label="Lines">7</und-metadata-item><und-metadata-item label="Exports">total, withGst</und-metadata-item><und-metadata-item label="Modified">Today, 10:12</und-metadata-item></und-metadata-list>
+  </aside>
+</main>

@@ -1,0 +1,48 @@
+<!-- template: {"title":"Two-column Form","category":"Form","description":"A form split under a hero header: inputs on one flank and a persistent context panel on the other that stays put while the fields scroll."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-form-two-column">
+  <div class="tpl-form-two-column__grid">
+    <aside class="tpl-form-two-column__context">
+      <und-heading level="1" size="2xl">Let's work together</und-heading>
+      <und-text tone="muted" block>Tell us what you're working on and we'll help you find the best path forward.</und-text>
+      <und-aspect-ratio ratio="4/3" class="tpl-form-two-column__art">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Two people working at a shared desk" preserveAspectRatio="xMidYMid slice">
+          <rect class="tpl-form-two-column__wall" width="400" height="300"></rect>
+          <rect class="tpl-form-two-column__desk" y="210" width="400" height="90"></rect>
+          <circle class="tpl-form-two-column__p1" cx="130" cy="130" r="34"></circle>
+          <rect class="tpl-form-two-column__p1" x="92" y="168" width="76" height="60" rx="26"></rect>
+          <circle class="tpl-form-two-column__p2" cx="270" cy="136" r="30"></circle>
+          <rect class="tpl-form-two-column__p2" x="236" y="170" width="68" height="58" rx="24"></rect>
+        </svg>
+      </und-aspect-ratio>
+    </aside>
+    <und-card variant="outlined" class="tpl-form-two-column__card">
+      <form class="tpl-form-two-column__form" novalidate>
+        <und-text weight="semibold" block>Your details</und-text>
+        <und-text-field label="Full name" placeholder="Ravi Menon" required></und-text-field>
+        <und-grid min="sm" gap="3">
+          <und-text-field label="Email" type="email" placeholder="ravi@example.in" required></und-text-field>
+          <und-text-field label="Company name" placeholder="Menon Logistics"></und-text-field>
+          <und-text-field label="Job title" placeholder="Operations lead"></und-text-field>
+          <und-text-field label="Phone number" type="tel" placeholder="+91 91234 56789"></und-text-field>
+        </und-grid>
+        <und-radio-group label="What are you reaching out about?" orientation="horizontal" value="project">
+          <und-radio value="project" label="New project"></und-radio>
+          <und-radio value="support" label="Support"></und-radio>
+          <und-radio value="other" label="Something else"></und-radio>
+        </und-radio-group>
+        <und-select label="Budget range"><select><option value="">Select a budget range</option><option>Under 2,00,000</option><option>2,00,000 to 10,00,000</option><option>Above 10,00,000</option></select></und-select>
+        <und-textarea label="Project details" rows="4" required></und-textarea>
+        <und-button type="submit" variant="solid" tone="primary">Let's connect</und-button>
+      </form>
+    </und-card>
+  </div>
+  <section class="tpl-form-two-column__strip" aria-label="Other ways to reach us">
+    <und-divider></und-divider>
+    <und-grid min="sm" gap="6">
+      <und-stack gap="1"><und-text weight="semibold" block>Email</und-text><und-text size="sm" tone="muted" block>hello@example.in</und-text></und-stack>
+      <und-stack gap="1"><und-text weight="semibold" block>Phone</und-text><und-text size="sm" tone="muted" block>+91 80 4000 0000</und-text></und-stack>
+      <und-stack gap="1"><und-text weight="semibold" block>Studio</und-text><und-text size="sm" tone="muted" block>Indiranagar, Bengaluru</und-text></und-stack>
+    </und-grid>
+  </section>
+</main>

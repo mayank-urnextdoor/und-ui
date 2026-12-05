@@ -1,0 +1,55 @@
+<!-- template: {"title":"Vertical Wizard","category":"Form","description":"A multi-step wizard with the steps in a fixed left rail beside the form and a side panel of guidance, suited to long or unequal steps."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-form-wizard-vertical">
+  <aside class="tpl-form-wizard-vertical__rail">
+    <und-heading level="1" size="md">Vendor onboarding</und-heading>
+    <und-stepper orientation="vertical" label="Onboarding progress" current="0" clickable>
+      <und-step label="Company" description="Legal and tax details"></und-step>
+      <und-step label="Documents" description="Uploads for verification"></und-step>
+      <und-step label="Bank account" description="Where we pay you"></und-step>
+      <und-step label="Review" description="Check and submit"></und-step>
+    </und-stepper>
+  </aside>
+  <div class="tpl-form-wizard-vertical__main">
+    <section data-step aria-labelledby="tpl-form-wizard-vertical-s1">
+      <und-heading level="2" size="lg" id="tpl-form-wizard-vertical-s1">Company details</und-heading>
+      <und-form-layout>
+        <und-text-field label="Registered name" value="Iyer Handlooms Pvt Ltd" required></und-text-field>
+        <und-text-field label="GSTIN" placeholder="29ABCDE1234F1Z5" required></und-text-field>
+        <und-text-field label="PAN" placeholder="ABCDE1234F" required></und-text-field>
+        <und-select label="Business type"><select><option>Private limited</option><option>Partnership</option><option>Sole proprietor</option></select></und-select>
+      </und-form-layout>
+    </section>
+    <section data-step aria-labelledby="tpl-form-wizard-vertical-s2" hidden>
+      <und-heading level="2" size="lg" id="tpl-form-wizard-vertical-s2">Documents</und-heading>
+      <und-file-input label="GST certificate" accept=".pdf,image/*" description="PDF or image, up to 5 MB."></und-file-input>
+      <und-file-input label="Cancelled cheque" accept=".pdf,image/*" description="PDF or image, up to 5 MB."></und-file-input>
+    </section>
+    <section data-step aria-labelledby="tpl-form-wizard-vertical-s3" hidden>
+      <und-heading level="2" size="lg" id="tpl-form-wizard-vertical-s3">Bank account</und-heading>
+      <und-form-layout>
+        <und-text-field label="Account holder" value="Iyer Handlooms Pvt Ltd"></und-text-field>
+        <und-text-field label="Account number" inputmode="numeric"></und-text-field>
+        <und-text-field label="IFSC" placeholder="HDFC0001234"></und-text-field>
+      </und-form-layout>
+    </section>
+    <section data-step aria-labelledby="tpl-form-wizard-vertical-s4" hidden>
+      <und-heading level="2" size="lg" id="tpl-form-wizard-vertical-s4">Review</und-heading>
+      <und-metadata-list divided>
+        <und-metadata-item label="Company">Iyer Handlooms Pvt Ltd</und-metadata-item>
+        <und-metadata-item label="Documents">2 uploaded</und-metadata-item>
+        <und-metadata-item label="Payout cycle">Weekly, every Tuesday</und-metadata-item>
+      </und-metadata-list>
+      <und-checkbox label="The details above are correct" required></und-checkbox>
+    </section>
+    <div class="tpl-form-wizard-vertical__foot">
+      <und-button variant="outline" tone="neutral" data-back>Back</und-button>
+      <und-button variant="solid" tone="primary" data-next>Continue</und-button>
+    </div>
+  </div>
+  <aside class="tpl-form-wizard-vertical__guide" aria-label="Guidance">
+    <und-heading level="2" size="sm">Why we ask</und-heading>
+    <und-text size="sm" tone="muted" block>Your GSTIN and PAN let us issue compliant invoices and release payouts without holds.</und-text>
+    <und-alert tone="info">Verification usually takes one working day.</und-alert>
+  </aside>
+</main>

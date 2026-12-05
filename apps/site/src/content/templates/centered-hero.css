@@ -1,0 +1,53 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-centered-hero {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--und-space-10);
+  min-block-size: 100dvh;
+  padding: var(--und-space-6);
+  background: var(--und-bg-surface);
+}
+
+.tpl-centered-hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--und-space-3);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tpl-centered-hero__title {
+  --und-text-heading-xl-size: var(--und-text-display-lg-size);
+}
+
+.tpl-centered-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--und-space-3);
+  margin-block-start: var(--und-space-3);
+}
+
+.tpl-centered-hero__frame {
+  inline-size: 100%;
+  max-inline-size: 75rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--und-radius-3xl);
+}
+
+.tpl-centered-hero__art {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.tpl-centered-hero__sky { fill: var(--und-color-blue-4); }
+.tpl-centered-hero__sun { fill: var(--und-color-saffron-5); }
+.tpl-centered-hero__sea { fill: var(--und-color-blue-9); }
+.tpl-centered-hero__wave { fill: var(--und-color-blue-7); }
+.tpl-centered-hero__hill-far { fill: var(--und-color-sage-8); }
+.tpl-centered-hero__sand { fill: var(--und-color-saffron-7); }
+.tpl-centered-hero__hill { fill: var(--und-color-sage-10); }

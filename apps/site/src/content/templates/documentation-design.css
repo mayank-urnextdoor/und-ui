@@ -1,0 +1,11 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-documentation-design { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: var(--und-space-10); max-inline-size: 66rem; min-block-size: 100dvh; margin-inline: auto; padding: var(--und-space-10) var(--und-space-6); background: var(--und-bg-surface); }
+.tpl-documentation-design__article { display: flex; flex-direction: column; gap: var(--und-space-6); max-inline-size: 46rem; }
+.tpl-documentation-design__article section { display: flex; flex-direction: column; gap: var(--und-space-3); }
+.tpl-documentation-design__outline { align-self: start; position: sticky; inset-block-start: var(--und-space-6); }
+.tpl-documentation-design__swatches { display: flex; flex-wrap: wrap; gap: var(--und-space-4); margin: 0; padding: 0; list-style: none; }
+.tpl-documentation-design__swatches li { display: flex; flex-direction: column; gap: var(--und-space-2); font-size: var(--und-text-body-sm-size); }
+.tpl-documentation-design__sw { inline-size: 5rem; block-size: 3rem; border-radius: var(--und-radius-lg); }
+.tpl-documentation-design__sw--1 { background: var(--und-color-blue-7); } .tpl-documentation-design__sw--2 { background: var(--und-color-saffron-6); } .tpl-documentation-design__sw--3 { background: var(--und-color-sage-8); } .tpl-documentation-design__sw--4 { background: var(--und-color-terracotta-8); } .tpl-documentation-design__sw--5 { background: var(--und-color-sand-5); }
+.tpl-documentation-design__do, .tpl-documentation-design__dont { display: flex; flex-direction: column; align-items: start; gap: var(--und-space-3); padding: var(--und-space-4); border-radius: var(--und-radius-xl); border: var(--und-border-width) solid var(--und-border-subtle); }
+@media (max-width: 56rem) { .tpl-documentation-design { grid-template-columns: minmax(0, 1fr); } .tpl-documentation-design__outline { display: none; } }

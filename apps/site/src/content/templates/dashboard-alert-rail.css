@@ -1,0 +1,34 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-dashboard-alert-rail { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--und-space-6); min-block-size: 100dvh; padding: var(--und-space-6); background: var(--und-bg-canvas); }
+.tpl-dashboard-alert-rail__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--und-space-4); }
+.tpl-dashboard-alert-rail__filters { display: flex; flex-wrap: wrap; gap: var(--und-space-3); }
+.tpl-dashboard-alert-rail__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--und-space-4); }
+.tpl-dashboard-alert-rail__tile { position: relative; overflow: hidden; }
+.tpl-dashboard-alert-rail__value { display: block; font-size: var(--und-text-heading-xl-size); line-height: var(--und-text-heading-xl-lh); font-weight: var(--und-font-weight-semibold); font-variant-numeric: tabular-nums; }
+.tpl-dashboard-alert-rail__spark { display: block; inline-size: 100%; block-size: 2.5rem; margin-block-start: var(--und-space-3); }
+.tpl-dashboard-alert-rail__spark-line { fill: none; stroke: var(--und-accent-solid); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.tpl-dashboard-alert-rail__spark-area { fill: var(--und-accent-bg); stroke: none; }
+.tpl-dashboard-alert-rail__spark--danger .tpl-dashboard-alert-rail__spark-line { stroke: var(--und-color-terracotta-9); }
+.tpl-dashboard-alert-rail__spark--danger .tpl-dashboard-alert-rail__spark-area { fill: var(--und-color-terracotta-4); }
+.tpl-dashboard-alert-rail__spark--success .tpl-dashboard-alert-rail__spark-line { stroke: var(--und-color-sage-9); }
+.tpl-dashboard-alert-rail__spark--success .tpl-dashboard-alert-rail__spark-area { fill: var(--und-color-sage-4); }
+.tpl-dashboard-alert-rail__spark--warning .tpl-dashboard-alert-rail__spark-line { stroke: var(--und-color-saffron-9); }
+.tpl-dashboard-alert-rail__spark--warning .tpl-dashboard-alert-rail__spark-area { fill: var(--und-color-saffron-4); }
+.tpl-dashboard-alert-rail__panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: var(--und-space-4); }
+.tpl-dashboard-alert-rail__panel { display: flex; flex-direction: column; gap: var(--und-space-3); }
+.tpl-dashboard-alert-rail__chart { display: block; inline-size: 100%; block-size: 14rem; }
+.tpl-dashboard-alert-rail__grid path { fill: none; stroke: var(--und-border-subtle); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.tpl-dashboard-alert-rail__series { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.tpl-dashboard-alert-rail__series--1 { stroke: var(--und-accent-solid); }
+.tpl-dashboard-alert-rail__series--2 { stroke: var(--und-color-saffron-8); }
+.tpl-dashboard-alert-rail__series--3 { stroke: var(--und-color-sage-8); }
+.tpl-dashboard-alert-rail__bars { display: block; inline-size: 100%; block-size: 9rem; }
+.tpl-dashboard-alert-rail__bars rect { fill: var(--und-accent-solid); }
+.tpl-dashboard-alert-rail__legend { display: flex; flex-wrap: wrap; gap: var(--und-space-4); margin: 0; padding: 0; list-style: none; font-size: var(--und-text-body-sm-size); color: var(--und-fg-muted); }
+
+.tpl-dashboard-alert-rail__layout { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--und-space-4); align-items: start; }
+.tpl-dashboard-alert-rail__main { display: flex; flex-direction: column; gap: var(--und-space-4); }
+.tpl-dashboard-alert-rail__rail { display: flex; flex-direction: column; gap: var(--und-space-3); position: sticky; inset-block-start: var(--und-space-6); }
+.tpl-dashboard-alert-rail__scroll { max-block-size: calc(100dvh - 8rem); }
+.tpl-dashboard-alert-rail__alerts { display: flex; flex-direction: column; gap: var(--und-space-2); margin: 0; padding: 0; list-style: none; }
+@media (max-width: 60rem) { .tpl-dashboard-alert-rail__layout { grid-template-columns: minmax(0, 1fr); } .tpl-dashboard-alert-rail__rail { position: static; } .tpl-dashboard-alert-rail__scroll { max-block-size: none; } }

@@ -1,0 +1,13 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-form-two-column { box-sizing: border-box; min-block-size: 100dvh; padding: var(--und-space-10) var(--und-space-6); background: var(--und-bg-surface); display: flex; flex-direction: column; gap: var(--und-space-10); max-inline-size: 69rem; margin-inline: auto; }
+.tpl-form-two-column__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--und-space-10); align-items: start; }
+.tpl-form-two-column__context { display: flex; flex-direction: column; gap: var(--und-space-6); position: sticky; inset-block-start: var(--und-space-6); }
+.tpl-form-two-column__art { overflow: hidden; border-radius: var(--und-radius-2xl); }
+.tpl-form-two-column__art svg { display: block; inline-size: 100%; block-size: 100%; }
+.tpl-form-two-column__wall { fill: var(--und-color-sand-5); }
+.tpl-form-two-column__desk { fill: var(--und-color-warm-8); }
+.tpl-form-two-column__p1 { fill: var(--und-color-teal-8); }
+.tpl-form-two-column__p2 { fill: var(--und-color-saffron-7); }
+.tpl-form-two-column__card { padding: var(--und-space-8); }
+.tpl-form-two-column__form { display: flex; flex-direction: column; gap: var(--und-space-4); }
+.tpl-form-two-column__strip { display: flex; flex-direction: column; gap: var(--und-space-6); }
