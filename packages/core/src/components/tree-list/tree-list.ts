@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
@@ -31,6 +32,8 @@ const CHEVRON = html`<svg
   <path d="m6 3.5 4.5 4.5L6 12.5" />
 </svg>`;
 
+export type TreeDensity = 'compact' | 'balanced' | 'spacious';
+
 /**
  * One node of an `und-tree-list`. Nest further `und-tree-item` elements
  * directly inside it to make a branch; they move themselves into the
@@ -50,6 +53,8 @@ const CHEVRON = html`<svg
  * @csspart label - Wraps the label.
  * @csspart group - Wraps the child items.
  *
+ * @cssprop [--und-tree-list-row-gap] - Vertical gap between rows (default 2px).
+ * @cssprop [--und-tree-list-row-padding-block] - Block padding of a row (set by `density`).
  * @cssprop [--und-tree-list-row-height] - Minimum block size of a row.
  * @cssprop [--und-tree-list-indent] - Indent added per level.
  * @cssprop [--und-tree-list-radius] - Corner radius of a row.
@@ -131,7 +136,9 @@ export class UndTreeItem extends UndElement {
 
   /** The tree this item belongs to. */
   get tree(): UndTreeList | null {
-    return this.closest('und-tree-list');
+    const tree = this.closest('und-tree-list');
+    // An item can upgrade before its tree does; until then the element has no methods.
+    return tree && typeof (tree as UndTreeList).requestSync === 'function' ? tree : null;
   }
 
   /** Direct child items. */
@@ -165,12 +172,19 @@ export class UndTreeItem extends UndElement {
     if (!this.hasAttribute('role')) this.setAttribute('role', 'treeitem');
     if (this.parentElement instanceof UndTreeItem && !this.slot) this.slot = 'children';
     this.#tree = this.tree;
-    this.#tree?.requestSync();
+    this.#tree?.requestSync?.();
+    if (!this.#tree && this.closest('und-tree-list')) {
+      void customElements.whenDefined('und-tree-list').then(() => {
+        if (!this.isConnected) return;
+        this.#tree = this.tree;
+        this.#tree?.requestSync?.();
+      });
+    }
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.#tree?.requestSync();
+    this.#tree?.requestSync?.();
     this.#tree = null;
   }
 
@@ -306,6 +320,7 @@ export class UndTreeList extends UndElement {
   static override properties = {
     label: {},
     selection: { reflect: true },
+    density: { reflect: true },
   };
 
   /**
@@ -320,6 +335,13 @@ export class UndTreeList extends UndElement {
    * @attr selection
    */
   declare selection: TreeSelection;
+
+  /**
+   * Row height: `compact` (4 px row padding), `balanced` (8 px, default) or
+   * `spacious` (12 px).
+   * @attr density
+   */
+  declare density: TreeDensity;
 
   readonly #dir = new LocaleDirController(this);
   #active: UndTreeItem | null = null;
@@ -337,6 +359,7 @@ export class UndTreeList extends UndElement {
   constructor() {
     super();
     this.selection = 'single';
+    this.density = 'balanced';
   }
 
   /** The values of the selected items. Setting it selects the items with those values. */

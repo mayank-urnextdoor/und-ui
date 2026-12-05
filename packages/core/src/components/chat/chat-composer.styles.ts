@@ -1,11 +1,20 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /** Shadow styles for `und-chat-composer`. */
 export const chatComposerStyles = css`
   @layer und.components {
     :host {
-      display: block;
+      --_radius: var(--und-chat-composer-radius, var(--und-radius-3xl, 1.5rem));
+      --_pad: var(--und-chat-composer-padding, var(--und-space-3, 0.75rem));
+      --_button: var(--und-chat-composer-button-size, 2rem);
+
+      position: relative;
+      display: flex;
+      flex-direction: column;
       color: var(--und-fg-default, #1b1d22);
+      font-size: var(--und-text-body-sm-size, 0.875rem);
+      line-height: var(--und-text-body-sm-lh, 1.45);
     }
 
     :host([hidden]) {
@@ -13,39 +22,78 @@ export const chatComposerStyles = css`
     }
 
     .base {
+      position: relative;
+      z-index: 1;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
-      padding: var(--und-chat-composer-padding, 0.5rem);
-      border: var(--und-border-width, 1px) solid var(--und-border-control, #8b909c);
-      border-radius: var(--und-chat-composer-radius, 0.75rem);
-      background: var(--und-bg-surface, #fff);
+      gap: var(--und-space-2, 0.5rem);
+      padding: calc(var(--_pad) - var(--und-border-width, 1px));
+      border: var(--und-border-width, 1px) solid var(--und-chat-composer-border, transparent);
+      border-radius: var(--_radius);
+      background: var(--und-bg-raised, #fff);
+      box-shadow: var(--und-shadow-1, 0 1px 3px rgb(0 0 0 / 10%));
+      cursor: text;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .base {
+        transition:
+          box-shadow var(--und-duration-fast, 175ms)
+            var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1)),
+          border-color var(--und-duration-fast, 175ms)
+            var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+      }
+    }
+
+    @media (hover: hover) {
+      :host(:not([disabled], [elevation='none'])) .base:hover {
+        box-shadow: var(--und-shadow-2, 0 4px 12px rgb(0 0 0 / 15%));
+      }
+
+      :host([elevation='none']:not([disabled])) .base:hover:not(:focus-within) {
+        border-color: var(--und-border-control-hover, #6f7582);
+      }
+    }
+
+    :host([elevation='none']) .base {
+      border-color: var(--und-border-control, #8b909c);
+      box-shadow: none;
     }
 
     .base:focus-within {
-      border-color: var(--und-focus-ring-color, #1f4fd1);
       outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
       outline-offset: 0;
+      box-shadow: var(--und-shadow-2, 0 4px 12px rgb(0 0 0 / 15%));
+    }
+
+    :host([elevation='none']) .base:focus-within {
+      border-color: transparent;
+      box-shadow: none;
     }
 
     :host([disabled]) .base {
+      cursor: default;
       opacity: var(--und-disabled-opacity, 0.5);
     }
 
-    .row {
-      display: flex;
-      gap: 0.5rem;
-      align-items: flex-end;
+    /* Drawer: a muted panel tucked behind the top edge of the surface. */
+    .drawer {
+      box-sizing: border-box;
+      margin-block-end: calc(var(--_radius) * -1);
+      margin-inline: var(--und-space-3, 0.75rem);
+      padding: var(--und-space-2, 0.5rem) var(--und-space-3, 0.75rem)
+        calc(var(--und-space-2, 0.5rem) + var(--_radius));
+      border-start-start-radius: var(--_radius);
+      border-start-end-radius: var(--_radius);
+      background: var(--und-bg-muted, #eceef2);
+      font-size: var(--und-text-caption-size, 0.75rem);
     }
 
-    .field {
-      flex: 1 1 auto;
-      min-inline-size: 0;
-    }
-
+    .drawer:not(.has-content),
     .attachments:not(.has-content),
     .leading:not(.has-content),
+    .trailing-slot:not(.has-content),
     .hint:not(.has-content) {
       display: none;
     }
@@ -53,12 +101,44 @@ export const chatComposerStyles = css`
     .attachments {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: var(--und-space-1, 0.25rem);
+    }
+
+    .field {
+      min-inline-size: 0;
+    }
+
+    .footer {
+      display: flex;
+      gap: var(--und-space-2, 0.5rem);
+      align-items: center;
+      justify-content: space-between;
+      min-block-size: var(--_button);
+    }
+
+    .leading,
+    .trailing,
+    .trailing-slot {
+      display: flex;
+      gap: var(--und-space-1, 0.25rem);
+      align-items: center;
+    }
+
+    .leading {
+      flex-wrap: wrap;
+      min-inline-size: 0;
+    }
+
+    .trailing {
+      flex: none;
+      margin-inline-start: auto;
     }
 
     .hint {
+      padding: var(--und-space-1, 0.25rem) var(--und-space-4, 1rem) 0;
       color: var(--und-fg-muted, #4a5059);
-      font-size: var(--und-text-body-sm-size, 0.875rem);
+      font-size: var(--und-text-caption-size, 0.75rem);
+      line-height: var(--und-space-5, 1.25rem);
     }
 
     .action {
@@ -67,15 +147,27 @@ export const chatComposerStyles = css`
       flex: none;
       align-items: center;
       justify-content: center;
-      inline-size: var(--und-chat-composer-button-size, 2.5rem);
-      block-size: var(--und-chat-composer-button-size, 2.5rem);
+      inline-size: var(--_button);
+      block-size: var(--_button);
       padding: 0;
       border: 0;
-      border-radius: var(--und-radius-control, 0.5rem);
+      border-radius: var(--und-radius-full, 9999px);
       background: var(--und-accent-solid, #4a45d1);
       color: var(--und-fg-on-accent, #fff);
       font: inherit;
       cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .action {
+        transition:
+          background-color var(--und-motion-hover, 130ms) ease,
+          transform var(--und-motion-press, 90ms) ease;
+      }
+
+      .action:active:not(:disabled, [aria-disabled='true']) {
+        transform: scale(var(--und-motion-press-scale, 0.96));
+      }
     }
 
     .action:hover:not(:disabled, [aria-disabled='true']) {
@@ -89,38 +181,59 @@ export const chatComposerStyles = css`
 
     .action:disabled,
     .action[aria-disabled='true'] {
-      background: var(--und-bg-muted, #eceef2);
-      color: var(--und-fg-muted, #4a5059);
+      background: var(--und-fg-disabled, #b9bdc7);
+      color: var(--und-bg-canvas, #fff);
       cursor: not-allowed;
     }
 
-    .action.stop {
+    .action.stop,
+    .action.stop:hover:not(:disabled) {
       background: var(--und-bg-inverse, #1b1d22);
       color: var(--und-fg-inverse, #fff);
     }
 
-    .action svg {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
-      fill: none;
-      stroke: currentcolor;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 2;
+    .action.dictation {
+      background: transparent;
+      color: var(--und-fg-muted, #4a5059);
     }
 
-    .action:dir(rtl) svg.send {
-      transform: scaleX(-1);
+    .action.dictation:hover:not(:disabled) {
+      background: var(--und-bg-muted, #eceef2);
+      color: var(--und-fg-default, #1b1d22);
+    }
+
+    .action.dictation[aria-pressed='true'] {
+      background: var(--und-accent-bg, #ebebff);
+      color: var(--und-accent-fg, #3f3ac0);
+      animation: und-composer-listen 1.6s ease-in-out infinite;
+    }
+
+    .action.dictation:disabled {
+      background: transparent;
+      color: var(--und-fg-disabled, #b9bdc7);
+    }
+
+    @keyframes und-composer-listen {
+      50% {
+        box-shadow: 0 0 0 var(--und-space-1, 0.25rem) var(--und-accent-bg, #ebebff);
+      }
+    }
+
+    .action .icon {
+      inline-size: var(--und-size-icon-sm, 16px);
+      block-size: var(--und-size-icon-sm, 16px);
     }
 
     .action svg.stop-icon {
+      inline-size: var(--und-size-icon-md, 20px);
+      block-size: var(--und-size-icon-md, 20px);
       fill: currentcolor;
-      stroke: none;
     }
 
     .spinner {
-      inline-size: 1.125rem;
-      block-size: 1.125rem;
+      box-sizing: border-box;
+      inline-size: 1rem;
+      block-size: 1rem;
       border: 2px solid currentcolor;
       border-block-start-color: transparent;
       border-radius: 50%;
@@ -138,6 +251,10 @@ export const chatComposerStyles = css`
         border-block-start-color: currentcolor;
         animation: none;
         opacity: 0.6;
+      }
+
+      .action.dictation[aria-pressed='true'] {
+        animation: none;
       }
     }
 
@@ -163,6 +280,12 @@ export const chatComposerStyles = css`
         color: ButtonText;
       }
 
+      .action.dictation[aria-pressed='true'] {
+        border-color: Highlight;
+        background: Highlight;
+        color: HighlightText;
+      }
+
       .action:disabled,
       .action[aria-disabled='true'] {
         border-color: GrayText;
@@ -179,18 +302,18 @@ export const chatComposerLightStyles = css`
       box-sizing: border-box;
       display: block;
       inline-size: 100%;
-      min-block-size: var(--und-chat-composer-min-height, 2.5rem);
-      max-block-size: var(--und-chat-composer-max-height, 12rem);
+      min-block-size: var(--und-chat-composer-min-height, 1.5rem);
+      max-block-size: var(--und-chat-composer-max-height, 11rem);
       margin: 0;
-      padding-block: 0.5rem;
-      padding-inline: 0.5rem;
+      padding: 0.125rem var(--und-space-1, 0.25rem);
       overflow-y: auto;
       border: 0;
       background: transparent;
       color: inherit;
+      caret-color: var(--und-accent-solid, #4a45d1);
       field-sizing: content;
       font: inherit;
-      line-height: 1.5;
+      line-height: var(--und-space-5, 1.25rem);
       outline: none;
       resize: none;
     }

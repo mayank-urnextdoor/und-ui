@@ -11,6 +11,18 @@ export const UndListItem = defineComponent({
   name: 'UndListItem',
   props: {
     ...nativeListenerProps,
+    /** Makes the row a link to this URL (checked against the safe URL schemes). */
+    href: { type: String as PropType<UndListItemElement['href']>, default: undefined },
+    /** Where to open the link (`_blank` adds `rel="noopener noreferrer"`). */
+    target: { type: String as PropType<UndListItemElement['target']>, default: undefined },
+    /** Link relationship. */
+    rel: { type: String as PropType<UndListItemElement['rel']>, default: undefined },
+    /** Makes the row a button (when it has no `href`); listen for `click`. */
+    interactive: { type: Boolean as PropType<UndListItemElement['interactive']>, default: undefined },
+    /** Highlights the row as the current or chosen one. */
+    selected: { type: Boolean as PropType<UndListItemElement['selected']>, default: undefined },
+    /** Dims the row and turns its link or button off. */
+    disabled: { type: Boolean as PropType<UndListItemElement['disabled']>, default: undefined },
     context: { type: null as unknown as PropType<UndListItemElement['context']>, default: undefined },
   },
   emits: {

@@ -50,6 +50,12 @@ props:
     attribute: table-label
     default: Table
     description: Accessible name of scrollable tables.
+  density:
+    type: enum
+    values: [default, compact]
+    default: 'default'
+    attribute: density
+    description: 'Space between blocks: `default`, or `compact` for chat bubbles and'
 
 states: [enabled]
 

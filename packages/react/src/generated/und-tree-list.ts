@@ -8,11 +8,13 @@ import type { UndTreeList as UndTreeListElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndTreeListProps
-  extends Omit<HTMLAttributes<UndTreeListElement>, 'label' | 'selection' | 'value' | 'onUndSelect'> {
+  extends Omit<HTMLAttributes<UndTreeListElement>, 'label' | 'selection' | 'density' | 'value' | 'onUndSelect'> {
   /** Accessible name of the tree (localise it). */
   label?: UndTreeListElement['label'];
   /** `single` keeps one selected item, `multiple` allows many, `none` turns selection off (items are only expanded and activated). */
   selection?: UndTreeListElement['selection'];
+  /** Row height: `compact` (4 px row padding), `balanced` (8 px, default) or `spacious` (12 px). */
+  density?: UndTreeListElement['density'];
   /** The values of the selected items. Setting it selects the items with those values. */
   value?: UndTreeListElement['value'];
   /** The user selected or deselected an item. */

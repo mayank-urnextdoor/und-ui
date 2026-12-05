@@ -366,6 +366,18 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Wrap from the last slide to the first and back. */
         loop?: boolean;
         'prop:loop'?: UndCarouselElement['loop'];
+        /** `slide` (default) shows one slide at a time; `scroll` shows a horizontal scroll strip of slides. */
+        layout?: UndCarouselElement['layout'];
+        'prop:layout'?: UndCarouselElement['layout'];
+        /** With `layout="scroll"`: how many slides fill one view. Unset (0) keeps each slide at its own width. */
+        'slides-per-view'?: UndCarouselElement['slidesPerView'];
+        'prop:slidesPerView'?: UndCarouselElement['slidesPerView'];
+        /** With `layout="scroll"` and `slides-per-view`: leave room so part of the next slide shows. */
+        peek?: boolean;
+        'prop:peek'?: UndCarouselElement['peek'];
+        /** With `layout="scroll"`: snap slides to the start edge. */
+        snap?: boolean;
+        'prop:snap'?: UndCarouselElement['snap'];
         /** Rotate automatically. Off by default; see the class description. */
         autoplay?: boolean;
         'prop:autoplay'?: UndCarouselElement['autoplay'];
@@ -459,11 +471,24 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Maximum length of the message (UTF-16 code units, native). */
         maxlength?: UndChatComposerElement['maxLength'];
         'prop:maxLength'?: UndChatComposerElement['maxLength'];
+        /** `low` (default) floats the composer on a soft shadow; `none` flattens it and draws a text-field border. */
+        elevation?: UndChatComposerElement['elevation'];
+        'prop:elevation'?: UndChatComposerElement['elevation'];
+        /** Shows a microphone button that toggles dictation (`und-dictation`). */
+        dictation?: boolean;
+        'prop:dictation'?: UndChatComposerElement['dictation'];
+        /** Dictation is on: the microphone button is pressed and pulses. */
+        listening?: boolean;
+        'prop:listening'?: UndChatComposerElement['listening'];
+        /** Accessible name of the dictation button. */
+        'dictation-label'?: UndChatComposerElement['dictationLabel'];
+        'prop:dictationLabel'?: UndChatComposerElement['dictationLabel'];
         /** The current text. */
         value?: UndChatComposerElement['value'];
         'prop:value'?: UndChatComposerElement['value'];
         'onUnd-send'?: (event: CustomEvent<{ value: string }>) => void;
         'onUnd-stop'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-dictation'?: (event: CustomEvent<{ listening: boolean }>) => void;
       };
       'und-chat-layout': SolidJSX.HTMLAttributes<UndChatLayoutElement> & {
         /** Accessible name of the message log. */
@@ -472,6 +497,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Text of the jump button. */
         'jump-label'?: UndChatLayoutElement['jumpLabel'];
         'prop:jumpLabel'?: UndChatLayoutElement['jumpLabel'];
+        /** Text the jump button widens to when new content arrives below the fold. */
+        'new-label'?: UndChatLayoutElement['newLabel'];
+        'prop:newLabel'?: UndChatLayoutElement['newLabel'];
         /** Longest text announced when a streamed message completes (characters). */
         'announce-max-length'?: UndChatLayoutElement['announceMaxLength'];
         'prop:announceMaxLength'?: UndChatLayoutElement['announceMaxLength'];
@@ -484,13 +512,13 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Who the message is from. System messages are centred and muted. */
         variant?: UndChatMessageElement['variant'];
         'prop:variant'?: UndChatMessageElement['variant'];
-        /** Display name of the author. */
+        /** Display name of the author, shown above the bubble. */
         author?: UndChatMessageElement['author'];
         'prop:author'?: UndChatMessageElement['author'];
         /** When the message was sent: an ISO 8601 string or epoch milliseconds. Formatted with `Intl.DateTimeFormat` in the page language. */
         time?: UndChatMessageElement['time'];
         'prop:time'?: UndChatMessageElement['time'];
-        /** Delivery state, shown next to the time. */
+        /** Delivery state, shown with an icon next to the time. */
         status?: UndChatMessageElement['status'];
         'prop:status'?: UndChatMessageElement['status'];
         /** Message text. Use `appendText()` to add streamed chunks. */
@@ -499,13 +527,22 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `markdown` renders safe Markdown, `plain` keeps the text as typed; `auto` (default) is `plain` for user messages and `markdown` for the rest. */
         format?: UndChatMessageElement['format'];
         'prop:format'?: UndChatMessageElement['format'];
-        /** The message is still arriving: shows a typing cursor. */
+        /** `filled` (default) draws the bubble; `ghost` keeps the padding without a background, for long answers that read better as page text. */
+        bubble?: UndChatMessageElement['bubble'];
+        'prop:bubble'?: UndChatMessageElement['bubble'];
+        /** Position in a run of consecutive messages from the same sender: tightens the sender-side corners so the bubbles read as one group. */
+        group?: UndChatMessageElement['group'];
+        'prop:group'?: UndChatMessageElement['group'];
+        /** System messages only: draws a rule on both sides (a date separator). */
+        divider?: boolean;
+        'prop:divider'?: UndChatMessageElement['divider'];
+        /** The message is still arriving: shows a typing indicator, then a cursor. */
         streaming?: boolean;
         'prop:streaming'?: UndChatMessageElement['streaming'];
         /** Sources listed under the message (links go through the URL allowlist). */
         citations?: UndChatMessageElement['citations'];
         'prop:citations'?: UndChatMessageElement['citations'];
-        /** Tool calls shown as disclosures under the message. */
+        /** Tool calls listed under the message; calls with input or output expand. */
         toolCalls?: UndChatMessageElement['toolCalls'];
         'prop:toolCalls'?: UndChatMessageElement['toolCalls'];
         /** Overrides for the built-in English strings. */
@@ -1536,8 +1573,38 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Number of the first item when `type` is `ordered`. */
         start?: UndListElement['start'];
         'prop:start'?: UndListElement['start'];
+        /** Marker shape: `disc`, `circle` or `square` bullets for an unordered list; `decimal`, `lower-alpha` or `lower-roman` counters for an ordered one. Unset: `disc` and `decimal`. */
+        marker?: UndListElement['marker'];
+        'prop:marker'?: UndListElement['marker'];
+        /** Row height: `compact`, `balanced` (default) or `spacious`. */
+        density?: UndListElement['density'];
+        'prop:density'?: UndListElement['density'];
+        /** Where the row text sits: `padded` (default) inside the row padding, `flush` on the list's edge, `outset` on the edge with row fills reaching past it. */
+        edge?: UndListElement['edge'];
+        'prop:edge'?: UndListElement['edge'];
+        /** Draws a rule between rows. */
+        dividers?: boolean;
+        'prop:dividers'?: UndListElement['dividers'];
       };
       'und-list-item': SolidJSX.HTMLAttributes<UndListItemElement> & {
+        /** Makes the row a link to this URL (checked against the safe URL schemes). */
+        href?: UndListItemElement['href'];
+        'prop:href'?: UndListItemElement['href'];
+        /** Where to open the link (`_blank` adds `rel="noopener noreferrer"`). */
+        target?: UndListItemElement['target'];
+        'prop:target'?: UndListItemElement['target'];
+        /** Link relationship. */
+        rel?: UndListItemElement['rel'];
+        'prop:rel'?: UndListItemElement['rel'];
+        /** Makes the row a button (when it has no `href`); listen for `click`. */
+        interactive?: boolean;
+        'prop:interactive'?: UndListItemElement['interactive'];
+        /** Highlights the row as the current or chosen one. */
+        selected?: boolean;
+        'prop:selected'?: UndListItemElement['selected'];
+        /** Dims the row and turns its link or button off. */
+        disabled?: boolean;
+        'prop:disabled'?: UndListItemElement['disabled'];
         context?: UndListItemElement['context'];
         'prop:context'?: UndListItemElement['context'];
       };
@@ -1557,6 +1624,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Shows a typing cursor and batches re-renders to one per frame. */
         streaming?: boolean;
         'prop:streaming'?: UndMarkdownElement['streaming'];
+        /** Space between blocks: `default`, or `compact` for chat bubbles and other tight places. */
+        density?: UndMarkdownElement['density'];
+        'prop:density'?: UndMarkdownElement['density'];
         /** Accessible name of scrollable code blocks. */
         'code-label'?: UndMarkdownElement['codeLabel'];
         'prop:codeLabel'?: UndMarkdownElement['codeLabel'];
@@ -1610,12 +1680,24 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:label'?: UndMetadataItemElement['label'];
       };
       'und-metadata-list': SolidJSX.HTMLAttributes<UndMetadataListElement> & {
-        /** Label column placement: `stacked` puts the label above the value, `inline` puts it beside the value. */
+        /** Label placement: `stacked` puts the label above the value, `inline` puts it beside the value and `horizontal` flows stacked pairs in a wrapping row. */
         layout?: UndMetadataListElement['layout'];
         'prop:layout'?: UndMetadataListElement['layout'];
         /** Draws a rule between rows. */
         divided?: boolean;
         'prop:divided'?: UndMetadataListElement['divided'];
+        /** `multi` fills the width with columns at least `--und-metadata-list-column-min` wide. */
+        columns?: UndMetadataListElement['columns'];
+        'prop:columns'?: UndMetadataListElement['columns'];
+        /** Shows only this many rows, plus a button to reveal the rest. 0 shows all. */
+        'max-items'?: UndMetadataListElement['maxItems'];
+        'prop:maxItems'?: UndMetadataListElement['maxItems'];
+        /** Text of the button that reveals the hidden rows (localise it). */
+        'show-more-label'?: UndMetadataListElement['showMoreLabel'];
+        'prop:showMoreLabel'?: UndMetadataListElement['showMoreLabel'];
+        /** Text of the button that hides the extra rows again (localise it). */
+        'show-less-label'?: UndMetadataListElement['showLessLabel'];
+        'prop:showLessLabel'?: UndMetadataListElement['showLessLabel'];
       };
       'und-mobile-nav': SolidJSX.HTMLAttributes<UndMobileNavElement> & {
         /** Whether the panel is open. */
@@ -2485,12 +2567,18 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the scroll region. Defaults to the caption text. */
         label?: UndTableElement['label'];
         'prop:label'?: UndTableElement['label'];
-        /** Cell spacing. */
+        /** Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the default) and `spacious` (12/16 px). */
         density?: UndTableElement['density'];
         'prop:density'?: UndTableElement['density'];
         /** Shades every other body row. */
         striped?: boolean;
         'prop:striped'?: UndTableElement['striped'];
+        /** Tints the body row under the pointer. */
+        hoverable?: boolean;
+        'prop:hoverable'?: UndTableElement['hoverable'];
+        /** Draws a divider between columns. */
+        'column-dividers'?: boolean;
+        'prop:columnDividers'?: UndTableElement['columnDividers'];
         /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
         'sticky-header'?: boolean;
         'prop:stickyHeader'?: UndTableElement['stickyHeader'];
@@ -3079,6 +3167,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `single` keeps one selected item, `multiple` allows many, `none` turns selection off (items are only expanded and activated). */
         selection?: UndTreeListElement['selection'];
         'prop:selection'?: UndTreeListElement['selection'];
+        /** Row height: `compact` (4 px row padding), `balanced` (8 px, default) or `spacious` (12 px). */
+        density?: UndTreeListElement['density'];
+        'prop:density'?: UndTreeListElement['density'];
         /** The values of the selected items. Setting it selects the items with those values. */
         value?: UndTreeListElement['value'];
         'prop:value'?: UndTreeListElement['value'];

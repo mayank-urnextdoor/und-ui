@@ -412,6 +412,47 @@ describe('und-markdown rendering', () => {
     expect(getComputedStyle(link).color).toBe(expected);
   });
 
+  it('sizes headings by Markdown level, not by the rendered tag', async () => {
+    const el = await mount('# One\n\n## Two\n\n### Three\n\n#### Four\n\n##### Five\n\nBody', {
+      headingOffset: 2,
+    });
+    const headings = [...content(el).querySelectorAll<HTMLElement>('.und-markdown__heading')];
+    expect(headings.map((h) => h.tagName)).toEqual(['H3', 'H4', 'H5', 'H6', 'H6']);
+    expect(headings.map((h) => h.dataset['level'])).toEqual(['1', '2', '3', '4', '5']);
+    const sizes = headings.map((h) => parseFloat(getComputedStyle(h).fontSize));
+    expect(sizes[0]).toBe(24);
+    expect(sizes[1]).toBe(20);
+    expect(sizes[2]).toBe(17);
+    expect(sizes[3]).toBe(14);
+    expect(sizes[4]).toBeLessThan(14);
+    const body = content(el).querySelector('p')!;
+    expect(getComputedStyle(body).fontSize).toBe('14px');
+    expect(Math.round(parseFloat(getComputedStyle(body).lineHeight))).toBe(20);
+  });
+
+  it('tightens block spacing with density="compact"', async () => {
+    const el = await mount('Para one\n\nPara two\n\n## Title\n\nText');
+    expect(el.getAttribute('density')).toBe('default');
+    const second = (): HTMLElement => content(el).querySelectorAll<HTMLElement>('p')[1]!;
+    expect(getComputedStyle(second()).marginBlockStart).toBe('12px');
+    expect(getComputedStyle(content(el).querySelector('h4')!).marginBlockStart).toBe('24px');
+    el.density = 'compact';
+    await el.updateComplete;
+    expect(el.getAttribute('density')).toBe('compact');
+    expect(getComputedStyle(second()).marginBlockStart).toBe('4px');
+    expect(getComputedStyle(content(el).querySelector('h4')!).marginBlockStart).toBe('16px');
+  });
+
+  it('labels code blocks with the fence language from an attribute', async () => {
+    const el = await mount('```ts\nlet x = 1;\n```\n\n```\nplain\n```');
+    const [withLanguage, plain] = content(el).querySelectorAll('pre');
+    expect(withLanguage!.getAttribute('data-language')).toBe('ts');
+    expect(getComputedStyle(withLanguage!, '::before').content).toBe('"ts"');
+    expect(withLanguage!.querySelector('code')!.textContent).toBe('let x = 1;');
+    expect(getComputedStyle(plain!, '::before').content).toBe('none');
+    expect(getComputedStyle(withLanguage!).borderRadius).toBe('8px');
+  });
+
   it('keeps long code and tables scrollable at 320px', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div style="inline-size:320px"><und-markdown></und-markdown></div>`,

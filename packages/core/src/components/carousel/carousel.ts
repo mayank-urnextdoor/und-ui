@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, nothing, svg, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
@@ -5,6 +6,7 @@ import { isServer } from '../../utils/ssr-safe.js';
 import { carouselStyles } from './carousel.styles.js';
 
 export type CarouselPicker = 'tabs' | 'buttons' | 'none';
+export type CarouselLayout = 'slide' | 'scroll';
 
 export interface CarouselChangeDetail {
   index: number;
@@ -13,6 +15,8 @@ export interface CarouselChangeDetail {
 
 /** Horizontal distance (px) a touch must travel to count as a swipe. */
 const SWIPE_DISTANCE = 48;
+/** Longest wait for `scrollend` after a programmatic scroll (browsers without the event). */
+const SCROLL_SETTLE = 900;
 
 /**
  * A carousel after the WAI-ARIA Authoring Practices pattern. Each direct child
@@ -21,6 +25,12 @@ const SWIPE_DISTANCE = 48;
  * with the tab picker) with `aria-roledescription="slide"` and a label such as
  * "2 of 5". Previous and next buttons and a slide picker (tabs by default)
  * move between slides; touch users can swipe.
+ *
+ * `layout="scroll"` turns it into a horizontal scroll strip: every slide stays
+ * visible at its own width (or `slides-per-view` per view, with an optional
+ * `peek` of the next one), `snap` snaps slides to the start edge, the edges
+ * fade while more content is off screen, and previous and next page by one
+ * view. The current index follows the slide nearest the start edge.
  *
  * Automatic rotation is OFF by default. With `autoplay` it shows a
  * start/stop button, stops when the pointer is over the carousel, stops for
@@ -35,17 +45,21 @@ const SWIPE_DISTANCE = 48;
  *
  * @fires {CustomEvent<{ index: number, count: number }>} und-slide-change - The current slide changed.
  *
- * @csspart viewport - The slide area.
- * @csspart controls - The row with previous, picker and next.
+ * @csspart viewport - The slide area (the scroller with `layout="scroll"`).
+ * @csspart controls - The row with the slide picker, below the slides.
  * @csspart rotation - The row with the start/stop rotation button.
- * @csspart previous - The previous button.
- * @csspart next - The next button.
+ * @csspart previous - The previous button, over the start edge of the slides.
+ * @csspart next - The next button, over the end edge of the slides.
  * @csspart picker - The slide picker.
  * @csspart dot - One picker button.
  *
  * @cssprop [--und-carousel-radius] - Corner radius of the slide area.
- * @cssprop [--und-carousel-button-size] - Size of the round buttons.
- * @cssprop [--und-carousel-dot-size] - Size of the picker dots.
+ * @cssprop [--und-carousel-button-size] - Size of the round previous/next buttons (default 1.75rem).
+ * @cssprop [--und-carousel-dot-size] - Size of the picker dots (default 0.375rem).
+ * @cssprop [--und-carousel-gap] - Space between slides with `layout="scroll"`.
+ * @cssprop [--und-carousel-padding] - Inline padding inside the scroller (also the snap edge).
+ * @cssprop [--und-carousel-peek] - How much of the next slide shows with `peek`.
+ * @cssprop [--und-carousel-fade-size] - Width of the edge fade with `layout="scroll"` (0 turns it off).
  */
 export class UndCarousel extends UndElement {
   static override tagName = 'und-carousel';
@@ -56,6 +70,10 @@ export class UndCarousel extends UndElement {
     label: {},
     picker: { reflect: true },
     loop: { type: Boolean, reflect: true },
+    layout: { reflect: true },
+    slidesPerView: { type: Number, attribute: 'slides-per-view' },
+    peek: { type: Boolean, reflect: true },
+    snap: { type: Boolean, reflect: true },
     autoplay: { type: Boolean, reflect: true },
     interval: { type: Number },
     previousLabel: { attribute: 'previous-label' },
@@ -67,6 +85,9 @@ export class UndCarousel extends UndElement {
     pauseLabel: { attribute: 'pause-label' },
     count: { state: true, attribute: false },
     playing: { state: true, attribute: false },
+    atStart: { state: true, attribute: false },
+    atEnd: { state: true, attribute: false },
+    overflowing: { state: true, attribute: false },
   };
 
   /**
@@ -92,6 +113,33 @@ export class UndCarousel extends UndElement {
    * @attr loop
    */
   declare loop: boolean;
+
+  /**
+   * `slide` (default) shows one slide at a time; `scroll` shows a
+   * horizontal scroll strip of slides.
+   * @attr layout
+   */
+  declare layout: CarouselLayout;
+
+  /**
+   * With `layout="scroll"`: how many slides fill one view. Unset (0) keeps
+   * each slide at its own width.
+   * @attr slides-per-view
+   */
+  declare slidesPerView: number;
+
+  /**
+   * With `layout="scroll"` and `slides-per-view`: leave room so part of
+   * the next slide shows.
+   * @attr peek
+   */
+  declare peek: boolean;
+
+  /**
+   * With `layout="scroll"`: snap slides to the start edge.
+   * @attr snap
+   */
+  declare snap: boolean;
 
   /**
    * Rotate automatically. Off by default; see the class description.
@@ -128,11 +176,20 @@ export class UndCarousel extends UndElement {
 
   declare private count: number;
   declare private playing: boolean;
+  declare private atStart: boolean;
+  declare private atEnd: boolean;
+  declare private overflowing: boolean;
 
   readonly #locale = new LocaleDirController(this);
   #timer: ReturnType<typeof setTimeout> | undefined;
   #hovering = false;
   #swipeStart: { x: number; y: number; id: number } | undefined;
+  #resize: ResizeObserver | undefined;
+  #measureFrame = 0;
+  /** A programmatic scroll is running: scroll events do not move `index`. */
+  #steering: ReturnType<typeof setTimeout> | undefined;
+  /** The last `index` change came from the reader scrolling. */
+  #fromScroll = false;
 
   constructor() {
     super();
@@ -140,6 +197,10 @@ export class UndCarousel extends UndElement {
     this.label = 'Carousel';
     this.picker = 'tabs';
     this.loop = false;
+    this.layout = 'slide';
+    this.slidesPerView = 0;
+    this.peek = false;
+    this.snap = false;
     this.autoplay = false;
     this.interval = 5000;
     this.previousLabel = 'Previous slide';
@@ -151,6 +212,9 @@ export class UndCarousel extends UndElement {
     this.pauseLabel = 'Stop automatic slide show';
     this.count = 0;
     this.playing = false;
+    this.atStart = true;
+    this.atEnd = true;
+    this.overflowing = false;
     this.addEventListener('pointerenter', this.#onEnter);
     this.addEventListener('pointerleave', this.#onLeave);
     this.addEventListener('focusin', this.#onFocusIn);
@@ -164,14 +228,16 @@ export class UndCarousel extends UndElement {
     );
   }
 
-  /** Shows the next slide (wraps only with `loop`). */
+  /** Shows the next slide, or the next view with `layout="scroll"` (wraps only with `loop`). */
   next(): void {
-    this.goTo(this.index + 1);
+    if (this.#scrolling) this.#page(1);
+    else this.goTo(this.index + 1);
   }
 
-  /** Shows the previous slide (wraps only with `loop`). */
+  /** Shows the previous slide, or view with `layout="scroll"` (wraps only with `loop`). */
   previous(): void {
-    this.goTo(this.index - 1);
+    if (this.#scrolling) this.#page(-1);
+    else this.goTo(this.index - 1);
   }
 
   /** Shows slide `index` (zero-based). Wraps when `loop` is set. */
@@ -202,6 +268,113 @@ export class UndCarousel extends UndElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     clearTimeout(this.#timer);
+    clearTimeout(this.#steering);
+    this.#steering = undefined;
+    cancelAnimationFrame(this.#measureFrame);
+    this.#measureFrame = 0;
+    this.#resize?.disconnect();
+    this.#resize = undefined;
+  }
+
+  get #scrolling(): boolean {
+    return this.layout === 'scroll';
+  }
+
+  get #viewport(): HTMLElement | null {
+    return this.renderRoot.querySelector<HTMLElement>('.viewport');
+  }
+
+  /* ------------------------------------------------------ scroll layout */
+
+  #measure = (): void => {
+    this.#measureFrame = 0;
+    const viewport = this.#viewport;
+    if (!viewport || !this.#scrolling) return;
+    const max = viewport.scrollWidth - viewport.clientWidth;
+    // RTL scroll offsets are negative; the distance from the start edge is not.
+    const at = Math.abs(viewport.scrollLeft);
+    this.overflowing = max > 1;
+    this.atStart = at <= 1;
+    this.atEnd = at >= max - 1;
+    if (this.#steering === undefined) {
+      const nearest = this.#nearestSlide(viewport);
+      if (nearest !== this.index) {
+        this.#fromScroll = true;
+        this.index = nearest;
+      }
+    }
+  };
+
+  #scheduleMeasure = (): void => {
+    if (!this.#measureFrame) this.#measureFrame = requestAnimationFrame(this.#measure);
+  };
+
+  #startPadding(viewport: HTMLElement): number {
+    return parseFloat(getComputedStyle(viewport).paddingInlineStart) || 0;
+  }
+
+  /** Distance from the snap edge to the slide's start edge, along the reading direction. */
+  #distance(viewport: HTMLElement, slide: HTMLElement, pad: number): number {
+    const view = viewport.getBoundingClientRect();
+    const box = slide.getBoundingClientRect();
+    return this.#locale.isRtl ? view.right - pad - box.right : box.left - view.left - pad;
+  }
+
+  #nearestSlide(viewport: HTMLElement): number {
+    const slides = this.slides;
+    if (slides.length === 0) return 0;
+    // At the end the last slides cannot reach the start edge: the last one counts.
+    if (this.overflowing && this.atEnd && !this.atStart) return slides.length - 1;
+    const pad = this.#startPadding(viewport);
+    let best = 0;
+    let bestDistance = Infinity;
+    slides.forEach((slide, i) => {
+      const distance = Math.abs(this.#distance(viewport, slide, pad));
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = i;
+      }
+    });
+    return best;
+  }
+
+  /** Marks the coming scroll as ours until it settles. */
+  #steer(viewport: HTMLElement): void {
+    clearTimeout(this.#steering);
+    const settle = (): void => {
+      clearTimeout(this.#steering);
+      this.#steering = undefined;
+      viewport.removeEventListener('scrollend', settle);
+      this.#scheduleMeasure();
+    };
+    viewport.addEventListener('scrollend', settle, { once: true });
+    this.#steering = setTimeout(settle, SCROLL_SETTLE);
+  }
+
+  #scrollToSlide(index: number): void {
+    const viewport = this.#viewport;
+    const slide = this.slides[index];
+    if (!viewport || !slide) return;
+    const distance = this.#distance(viewport, slide, this.#startPadding(viewport));
+    if (Math.abs(distance) < 1) return;
+    this.#steer(viewport);
+    viewport.scrollBy({ left: this.#locale.isRtl ? -distance : distance });
+  }
+
+  /** Scrolls about one view; wraps to the other end with `loop` or `autoplay`. */
+  #page(direction: -1 | 1): void {
+    const viewport = this.#viewport;
+    if (!viewport || !this.overflowing) return;
+    const rtl = this.#locale.isRtl ? -1 : 1;
+    const atEdge = direction === 1 ? this.atEnd : this.atStart;
+    if (atEdge) {
+      if (!this.loop && !this.autoplay) return;
+      const target = direction === 1 ? 0 : viewport.scrollWidth - viewport.clientWidth;
+      viewport.scrollTo({ left: target * rtl });
+      return;
+    }
+    const step = viewport.clientWidth - this.#startPadding(viewport) * 2;
+    viewport.scrollBy({ left: direction * Math.max(step, 1) * rtl });
   }
 
   #reducedMotion(): boolean {
@@ -242,13 +415,14 @@ export class UndCarousel extends UndElement {
     const slides = this.slides;
     const total = slides.length;
     const tabs = this.picker === 'tabs';
+    const all = this.#scrolling;
     slides.forEach((slide, i) => {
       const active = i === this.index;
-      slide.hidden = !active;
+      slide.hidden = !all && !active;
       slide.toggleAttribute('data-und-active', active);
       // Fade only when the slide changes, never on first render (contrast checks, no flash).
-      slide.toggleAttribute('data-und-fade', active && fade);
-      slide.toggleAttribute('inert', !active);
+      slide.toggleAttribute('data-und-fade', !all && active && fade);
+      slide.toggleAttribute('inert', !all && !active);
       slide.setAttribute('role', tabs ? 'tabpanel' : 'group');
       slide.setAttribute('aria-roledescription', 'slide');
       slide.setAttribute(
@@ -257,6 +431,7 @@ export class UndCarousel extends UndElement {
       );
     });
     if (updateCount && this.count !== total) this.count = total;
+    if (all) this.#scheduleMeasure();
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
@@ -271,7 +446,29 @@ export class UndCarousel extends UndElement {
 
   protected override updated(changed: PropertyValues<this>): void {
     const total = this.slides.length;
+    const viewport = this.#viewport;
+    if (viewport && (changed.has('layout') || changed.has('slidesPerView'))) {
+      if (this.#scrolling && !isServer) {
+        this.#resize ??= new ResizeObserver(this.#scheduleMeasure);
+        this.#resize.observe(viewport);
+      } else {
+        this.#resize?.disconnect();
+        this.#resize = undefined;
+      }
+      const perView = Number.isFinite(this.slidesPerView) ? Math.max(this.slidesPerView, 1) : 1;
+      // CSSOM, not a style attribute string: slides read it for their width.
+      viewport.style.setProperty('--_und-per-view', String(perView));
+    }
     this.#syncSlides(false, changed.has('index') && changed.get('index') !== undefined);
+    if (
+      this.#scrolling &&
+      changed.has('index') &&
+      changed.get('index') !== undefined &&
+      !this.#fromScroll
+    ) {
+      this.#scrollToSlide(this.index);
+    }
+    this.#fromScroll = false;
     this.setAttribute('aria-label', this.label);
     if (changed.has('index') && changed.get('index') !== undefined) {
       this.emit<CarouselChangeDetail>('und-slide-change', { index: this.index, count: total });
@@ -282,6 +479,7 @@ export class UndCarousel extends UndElement {
   /* ------------------------------------------------------------- swipe */
 
   #onPointerDown = (event: PointerEvent): void => {
+    if (this.#scrolling) return;
     if (event.pointerType === 'mouse' || !event.isPrimary) return;
     this.#swipeStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
   };
@@ -328,6 +526,11 @@ export class UndCarousel extends UndElement {
   }
 
   #canStep(direction: -1 | 1): boolean {
+    if (this.#scrolling) {
+      if (!this.overflowing) return false;
+      if (this.loop || this.autoplay) return true;
+      return direction === 1 ? !this.atEnd : !this.atStart;
+    }
     if (this.loop || this.autoplay) return this.slides.length > 1;
     const target = this.index + direction;
     return target >= 0 && target < this.slides.length;
@@ -387,7 +590,7 @@ export class UndCarousel extends UndElement {
     const rotating = this.autoplay && this.playing;
     const arrow = (direction: -1 | 1, label: string): TemplateResult =>
       html`<button
-        class="step"
+        class="step ${direction === -1 ? 'step-start' : 'step-end'}"
         part=${direction === -1 ? 'previous' : 'next'}
         type="button"
         aria-label=${label}
@@ -402,6 +605,8 @@ export class UndCarousel extends UndElement {
             : svg`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>`
         }
       </button>`;
+    const scrolling = this.#scrolling;
+    const picker = this.#renderPicker(total);
     return html`<div class="rotation ${this.autoplay ? 'has-rotation' : ''}" part="rotation">
         <button
           class="rotate"
@@ -416,20 +621,29 @@ export class UndCarousel extends UndElement {
           }
         </button>
       </div>
-      <div
-        class="viewport"
-        part="viewport"
-        aria-live=${rotating ? 'off' : 'polite'}
-        aria-atomic="false"
-        @pointerdown=${this.#onPointerDown}
-        @pointerup=${this.#onPointerUp}
-        @pointercancel=${this.#onPointerCancel}
-      >
-        <slot @slotchange=${() => this.#syncSlides(true)}></slot>
-      </div>
-      <div class="controls" part="controls">
-        ${total > 1 ? arrow(-1, this.previousLabel) : nothing} ${this.#renderPicker(total)}
+      <div class="stage">
+        <div
+          class="viewport ${scrolling && this.slidesPerView >= 1 ? 'per-view' : ''} ${
+            scrolling && !this.atStart ? 'fade-start' : ''
+          } ${scrolling && !this.atEnd ? 'fade-end' : ''}"
+          part="viewport"
+          role=${scrolling && this.overflowing ? 'group' : nothing}
+          aria-label=${scrolling && this.overflowing ? this.label : nothing}
+          tabindex=${scrolling && this.overflowing ? '0' : nothing}
+          aria-live=${rotating || scrolling ? 'off' : 'polite'}
+          aria-atomic="false"
+          @scroll=${scrolling ? this.#scheduleMeasure : nothing}
+          @pointerdown=${this.#onPointerDown}
+          @pointerup=${this.#onPointerUp}
+          @pointercancel=${this.#onPointerCancel}
+        >
+          <slot @slotchange=${() => this.#syncSlides(true)}></slot>
+        </div>
+        ${total > 1 ? arrow(-1, this.previousLabel) : nothing}
         ${total > 1 ? arrow(1, this.nextLabel) : nothing}
+      </div>
+      <div class="controls ${picker === nothing ? 'is-empty' : ''}" part="controls">
+        ${picker}
       </div>`;
   }
 }

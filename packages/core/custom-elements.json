@@ -5269,7 +5269,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A carousel after the WAI-ARIA Authoring Practices pattern. Each direct child\nis one slide; only the current slide is visible. The host is a `region` with\n`aria-roledescription=\"carousel\"`, every slide is a `group` (or `tabpanel`\nwith the tab picker) with `aria-roledescription=\"slide\"` and a label such as\n\"2 of 5\". Previous and next buttons and a slide picker (tabs by default)\nmove between slides; touch users can swipe.\n\nAutomatic rotation is OFF by default. With `autoplay` it shows a\nstart/stop button, stops when the pointer is over the carousel, stops for\ngood when keyboard focus enters it (until the reader presses start), does\nnot start under `prefers-reduced-motion`, and makes the slide area\n`aria-live=\"off\"` while rotating (`polite` otherwise).",
+          "description": "A carousel after the WAI-ARIA Authoring Practices pattern. Each direct child\nis one slide; only the current slide is visible. The host is a `region` with\n`aria-roledescription=\"carousel\"`, every slide is a `group` (or `tabpanel`\nwith the tab picker) with `aria-roledescription=\"slide\"` and a label such as\n\"2 of 5\". Previous and next buttons and a slide picker (tabs by default)\nmove between slides; touch users can swipe.\n\n`layout=\"scroll\"` turns it into a horizontal scroll strip: every slide stays\nvisible at its own width (or `slides-per-view` per view, with an optional\n`peek` of the next one), `snap` snaps slides to the start edge, the edges\nfade while more content is off screen, and previous and next page by one\nview. The current index follows the slide nearest the start edge.\n\nAutomatic rotation is OFF by default. With `autoplay` it shows a\nstart/stop button, stops when the pointer is over the carousel, stops for\ngood when keyboard focus enters it (until the reader presses start), does\nnot start under `prefers-reduced-motion`, and makes the slide area\n`aria-live=\"off\"` while rotating (`polite` otherwise).",
           "name": "UndCarousel",
           "cssProperties": [
             {
@@ -5277,21 +5277,37 @@
               "name": "--und-carousel-radius"
             },
             {
-              "description": "Size of the round buttons.",
+              "description": "Size of the round previous/next buttons (default 1.75rem).",
               "name": "--und-carousel-button-size"
             },
             {
-              "description": "Size of the picker dots.",
+              "description": "Size of the picker dots (default 0.375rem).",
               "name": "--und-carousel-dot-size"
+            },
+            {
+              "description": "Space between slides with `layout=\"scroll\"`.",
+              "name": "--und-carousel-gap"
+            },
+            {
+              "description": "Inline padding inside the scroller (also the snap edge).",
+              "name": "--und-carousel-padding"
+            },
+            {
+              "description": "How much of the next slide shows with `peek`.",
+              "name": "--und-carousel-peek"
+            },
+            {
+              "description": "Width of the edge fade with `layout=\"scroll\"` (0 turns it off).",
+              "name": "--und-carousel-fade-size"
             }
           ],
           "cssParts": [
             {
-              "description": "The slide area.",
+              "description": "The slide area (the scroller with `layout=\"scroll\"`).",
               "name": "viewport"
             },
             {
-              "description": "The row with previous, picker and next.",
+              "description": "The row with the slide picker, below the slides.",
               "name": "controls"
             },
             {
@@ -5299,11 +5315,11 @@
               "name": "rotation"
             },
             {
-              "description": "The previous button.",
+              "description": "The previous button, over the start edge of the slides.",
               "name": "previous"
             },
             {
-              "description": "The next button.",
+              "description": "The next button, over the end edge of the slides.",
               "name": "next"
             },
             {
@@ -5375,6 +5391,53 @@
               },
               "description": "Wrap from the last slide to the first and back.",
               "attribute": "loop",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "'slide' | 'scroll'"
+              },
+              "description": "`slide` (default) shows one slide at a time; `scroll` shows a\nhorizontal scroll strip of slides.",
+              "attribute": "layout",
+              "default": "'slide'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "slidesPerView",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "With `layout=\"scroll\"`: how many slides fill one view. Unset (0) keeps\neach slide at its own width.",
+              "attribute": "slides-per-view",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "peek",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "With `layout=\"scroll\"` and `slides-per-view`: leave room so part of\nthe next slide shows.",
+              "attribute": "peek",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "snap",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "With `layout=\"scroll\"`: snap slides to the start edge.",
+              "attribute": "snap",
               "default": "false",
               "reflects": true
             },
@@ -5493,6 +5556,33 @@
             },
             {
               "kind": "field",
+              "name": "atStart",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "atEnd",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "overflowing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
               "name": "#locale",
               "privacy": "private",
               "readonly": true,
@@ -5525,6 +5615,42 @@
             },
             {
               "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#measureFrame",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#steering",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "description": "A programmatic scroll is running: scroll events do not move `index`."
+            },
+            {
+              "kind": "field",
+              "name": "#fromScroll",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The last `index` change came from the reader scrolling."
+            },
+            {
+              "kind": "field",
               "name": "slides",
               "type": {
                 "text": "HTMLElement[]"
@@ -5540,7 +5666,7 @@
                   "text": "void"
                 }
               },
-              "description": "Shows the next slide (wraps only with `loop`)."
+              "description": "Shows the next slide, or the next view with `layout=\"scroll\"` (wraps only with `loop`)."
             },
             {
               "kind": "method",
@@ -5550,7 +5676,7 @@
                   "text": "void"
                 }
               },
-              "description": "Shows the previous slide (wraps only with `loop`)."
+              "description": "Shows the previous slide, or view with `layout=\"scroll\"` (wraps only with `loop`)."
             },
             {
               "kind": "method",
@@ -5589,6 +5715,157 @@
                 }
               },
               "description": "Stops automatic rotation."
+            },
+            {
+              "kind": "field",
+              "name": "#scrolling",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#viewport",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#measure",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#scheduleMeasure",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#startPadding",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "viewport",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#distance",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "viewport",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "slide",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "pad",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Distance from the snap edge to the slide's start edge, along the reading direction."
+            },
+            {
+              "kind": "method",
+              "name": "#nearestSlide",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "viewport",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#steer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "viewport",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Marks the coming scroll as ours until it settles."
+            },
+            {
+              "kind": "method",
+              "name": "#scrollToSlide",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#page",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "-1 | 1"
+                  }
+                }
+              ],
+              "description": "Scrolls about one view; wraps to the other end with `loop` or `autoplay`."
             },
             {
               "kind": "method",
@@ -5787,6 +6064,46 @@
               "description": "Wrap from the last slide to the first and back.",
               "fieldName": "loop",
               "attribute": "loop",
+              "default": "false"
+            },
+            {
+              "name": "layout",
+              "type": {
+                "text": "'slide' | 'scroll'"
+              },
+              "description": "`slide` (default) shows one slide at a time; `scroll` shows a\nhorizontal scroll strip of slides.",
+              "fieldName": "layout",
+              "attribute": "layout",
+              "default": "'slide'"
+            },
+            {
+              "name": "slides-per-view",
+              "type": {
+                "text": "number"
+              },
+              "description": "With `layout=\"scroll\"`: how many slides fill one view. Unset (0) keeps\neach slide at its own width.",
+              "fieldName": "slidesPerView",
+              "attribute": "slides-per-view",
+              "default": "0"
+            },
+            {
+              "name": "peek",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "With `layout=\"scroll\"` and `slides-per-view`: leave room so part of\nthe next slide shows.",
+              "fieldName": "peek",
+              "attribute": "peek",
+              "default": "false"
+            },
+            {
+              "name": "snap",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "With `layout=\"scroll\"`: snap slides to the start edge.",
+              "fieldName": "snap",
+              "attribute": "snap",
               "default": "false"
             },
             {
@@ -6204,7 +6521,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The message box of a conversation: a textarea that grows with its text, a\nsend button and, while a reply is being generated, a stop button. The\n`<textarea>` is a real light-DOM element (native spellcheck, autofill,\npassword managers and form participation through `name`).\n\nEnter sends and Shift+Enter inserts a newline (`send-key=\"mod-enter\"`\nflips that, `none` leaves sending to the button). Input method editors\nare respected: a key pressed while composing (`isComposing`, keyCode 229,\nor between `compositionstart` and `compositionend`) never sends.\n\n`und-send` is cancelable: the composer clears itself after it unless the\nhandler calls `preventDefault()`.",
+          "description": "The message box of a conversation: a textarea that grows with its text, a\nsend button and, while a reply is being generated, a stop button. The\n`<textarea>` is a real light-DOM element (native spellcheck, autofill,\npassword managers and form participation through `name`).\n\nEnter sends and Shift+Enter inserts a newline (`send-key=\"mod-enter\"`\nflips that, `none` leaves sending to the button). Input method editors\nare respected: a key pressed while composing (`isComposing`, keyCode 229,\nor between `compositionstart` and `compositionend`) never sends.\n\n`und-send` is cancelable: the composer clears itself after it unless the\nhandler calls `preventDefault()`.\n\nThe input sits on top and a toolbar below it: `leading` controls at the\nstart (attach, a model picker), `trailing` controls and the round send\nbutton at the end. `dictation` adds a microphone toggle that fires\n`und-dictation`; the app runs the speech recognition and the composer only\nreflects `listening`. The `drawer` slot is a panel tucked behind the top\nedge (attachments, suggestions).",
           "name": "UndChatComposer",
           "cssProperties": [
             {
@@ -6216,18 +6533,50 @@
               "name": "--und-chat-composer-max-height"
             },
             {
-              "description": "Corner radius.",
+              "description": "Corner radius (default `--und-radius-3xl`).",
               "name": "--und-chat-composer-radius"
             },
             {
-              "description": "Size of the send and stop buttons.",
+              "description": "Inner padding (default `--und-space-3`).",
+              "name": "--und-chat-composer-padding"
+            },
+            {
+              "description": "Size of the round send, stop and dictation buttons (default 2rem).",
               "name": "--und-chat-composer-button-size"
+            },
+            {
+              "description": "Border color with `elevation=\"low\"` (default transparent).",
+              "name": "--und-chat-composer-border"
             }
           ],
           "cssParts": [
             {
-              "description": "The bordered box.",
+              "description": "The composer surface.",
               "name": "base"
+            },
+            {
+              "description": "The drawer panel.",
+              "name": "drawer"
+            },
+            {
+              "description": "The attachment row.",
+              "name": "attachments"
+            },
+            {
+              "description": "The toolbar below the input.",
+              "name": "footer"
+            },
+            {
+              "description": "The start of the toolbar.",
+              "name": "leading"
+            },
+            {
+              "description": "The end of the toolbar.",
+              "name": "trailing"
+            },
+            {
+              "description": "The dictation button.",
+              "name": "dictation"
             },
             {
               "description": "The send button.",
@@ -6236,6 +6585,10 @@
             {
               "description": "The stop button.",
               "name": "stop"
+            },
+            {
+              "description": "The helper text.",
+              "name": "hint"
             }
           ],
           "slots": [
@@ -6244,15 +6597,23 @@
               "name": "input"
             },
             {
-              "description": "Attachment chips shown above the input.",
+              "description": "Attachment chips or tokens shown above the input.",
               "name": "attachments"
             },
             {
-              "description": "Controls before the input (an attach button).",
+              "description": "Controls at the start of the toolbar (attach, a model picker).",
               "name": "leading"
             },
             {
-              "description": "Helper text below the input.",
+              "description": "Controls at the end of the toolbar, before the send button.",
+              "name": "trailing"
+            },
+            {
+              "description": "A panel tucked behind the top edge (attachments, suggestions).",
+              "name": "drawer"
+            },
+            {
+              "description": "Helper text below the composer.",
               "name": "hint"
             }
           ],
@@ -6379,6 +6740,53 @@
             },
             {
               "kind": "field",
+              "name": "elevation",
+              "privacy": "public",
+              "type": {
+                "text": "'low' | 'none'"
+              },
+              "description": "`low` (default) floats the composer on a soft shadow; `none` flattens it\nand draws a text-field border.",
+              "attribute": "elevation",
+              "default": "'low'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dictation",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a microphone button that toggles dictation (`und-dictation`).",
+              "attribute": "dictation",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "listening",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dictation is on: the microphone button is pressed and pulses.",
+              "attribute": "listening",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dictationLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the dictation button.",
+              "attribute": "dictation-label",
+              "default": "'Dictate'"
+            },
+            {
+              "kind": "field",
               "name": "hasText",
               "privacy": "private",
               "type": {
@@ -6407,6 +6815,24 @@
             {
               "kind": "field",
               "name": "hasHint",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasTrailing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasDrawer",
               "privacy": "private",
               "type": {
                 "text": "boolean"
@@ -6536,6 +6962,17 @@
             },
             {
               "kind": "field",
+              "name": "#onDictation",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onSurface",
+              "privacy": "private",
+              "description": "A press on the bare surface (not on a control) puts the caret in the input."
+            },
+            {
+              "kind": "field",
               "name": "#slotFlag",
               "privacy": "private"
             }
@@ -6554,6 +6991,13 @@
               },
               "description": "The user pressed the stop-generation button.",
               "name": "und-stop"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ listening: boolean }>"
+              },
+              "description": "The user toggled dictation; `listening` is the requested state (cancelable).",
+              "name": "und-dictation"
             }
           ],
           "attributes": [
@@ -6653,6 +7097,46 @@
               "description": "Maximum length of the message (UTF-16 code units, native).",
               "fieldName": "maxLength",
               "attribute": "maxlength"
+            },
+            {
+              "name": "elevation",
+              "type": {
+                "text": "'low' | 'none'"
+              },
+              "description": "`low` (default) floats the composer on a soft shadow; `none` flattens it\nand draws a text-field border.",
+              "fieldName": "elevation",
+              "attribute": "elevation",
+              "default": "'low'"
+            },
+            {
+              "name": "dictation",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a microphone button that toggles dictation (`und-dictation`).",
+              "fieldName": "dictation",
+              "attribute": "dictation",
+              "default": "false"
+            },
+            {
+              "name": "listening",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dictation is on: the microphone button is pressed and pulses.",
+              "fieldName": "listening",
+              "attribute": "listening",
+              "default": "false"
+            },
+            {
+              "name": "dictation-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the dictation button.",
+              "fieldName": "dictationLabel",
+              "attribute": "dictation-label",
+              "default": "'Dictate'"
             }
           ],
           "superclass": {
@@ -6677,11 +7161,59 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/chat/chat-icons.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "CHAT_GLYPHS",
+          "default": "{ check: svg`<path d=\"M20 6 9 17l-5-5\"/>`, checkDouble: svg`<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>`, clock: svg`<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>`, alert: svg`<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v4M12 16h.01\"/>`, done: svg`<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>`, failed: svg`<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6M9 9l6 6\"/>`, wrench: svg`<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z\"/>`, chevron: svg`<path d=\"m6 9 6 6 6-6\"/>`, arrowUp: svg`<path d=\"m5 12 7-7 7 7M12 19V5\"/>`, arrowDown: svg`<path d=\"M12 5v14M19 12l-7 7-7-7\"/>`, mic: svg`<path d=\"M12 19v3M19 10v2a7 7 0 0 1-14 0v-2\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>`, } satisfies Record<string, SVGTemplateResult>",
+          "description": "Decorative 24-grid glyphs for the chat kit, drawn with `chatIcon()`.\nShapes follow Lucide (ISC licence): check, check-check, clock,\ncircle-alert, circle-check, circle-x, wrench, chevron-down, arrow-up,\narrow-down, mic."
+        },
+        {
+          "kind": "function",
+          "name": "chatIcon",
+          "return": {
+            "type": {
+              "text": "TemplateResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "glyph",
+              "type": {
+                "text": "SVGTemplateResult"
+              }
+            }
+          ],
+          "description": "A decorative stroke icon, hidden from assistive technology. Written on one\nline so it adds no whitespace to the text of the element it sits in."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CHAT_GLYPHS",
+          "declaration": {
+            "name": "CHAT_GLYPHS",
+            "module": "src/components/chat/chat-icons.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "chatIcon",
+          "declaration": {
+            "name": "chatIcon",
+            "module": "src/components/chat/chat-icons.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/chat/chat-layout.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "The frame of a conversation: a scrolling message list and a composer\nregion. The list is a `role=\"log\"` region. It follows new content while the\nreader is at the bottom, stops following as soon as they scroll up, and then\nshows a \"Jump to latest\" button.\n\nStreaming does not spam screen readers: while any `und-chat-message` inside\nis `streaming`, the log is `aria-live=\"off\"` and `aria-busy`. When the\nmessage completes, the log announces it once (author and the start of the\ntext, through the shared live announcer). Messages that are not streamed\nare announced by the log itself (`polite`).\n\nGive the element a height (`--und-chat-layout-height`, or a sized parent):\nthe list scrolls inside it and the composer stays at the bottom.",
+          "description": "The frame of a conversation: a scrolling message list and a composer\nregion. The list is a `role=\"log\"` region. It follows new content while the\nreader is at the bottom, stops following as soon as they scroll up, and then\nshows a round scroll-to-bottom button, which widens to \"New messages\" when\ncontent arrives below the fold. Short conversations sit at the bottom, next\nto the composer, and an `empty` slot fills the log while it has no messages.\n\nStreaming does not spam screen readers: while any `und-chat-message` inside\nis `streaming`, the log is `aria-live=\"off\"` and `aria-busy`. When the\nmessage completes, the log announces it once (author and the start of the\ntext, through the shared live announcer). Messages that are not streamed\nare announced by the log itself (`polite`).\n\nGive the element a height (`--und-chat-layout-height`, or a sized parent):\nthe list scrolls inside it and the composer stays at the bottom.",
           "name": "UndChatLayout",
           "cssProperties": [
             {
@@ -6689,16 +7221,24 @@
               "name": "--und-chat-layout-height"
             },
             {
-              "description": "Widest the message column grows.",
+              "description": "Widest the message column and composer grow (default 50rem).",
               "name": "--und-chat-layout-max-width"
             },
             {
-              "description": "Space between messages.",
+              "description": "Space between messages (default `--und-space-4`).",
               "name": "--und-chat-layout-gap"
             },
             {
               "description": "Background.",
               "name": "--und-chat-layout-bg"
+            },
+            {
+              "description": "Block padding of the message list.",
+              "name": "--und-chat-layout-padding-block"
+            },
+            {
+              "description": "Inline padding of the message list and composer.",
+              "name": "--und-chat-layout-padding-inline"
             }
           ],
           "cssParts": [
@@ -6711,12 +7251,16 @@
               "name": "content"
             },
             {
-              "description": "The \"Jump to latest\" button.",
+              "description": "The scroll-to-bottom button.",
               "name": "jump"
             },
             {
               "description": "The composer region.",
               "name": "composer"
+            },
+            {
+              "description": "The empty-state region.",
+              "name": "empty"
             }
           ],
           "slots": [
@@ -6731,6 +7275,10 @@
             {
               "description": "The composer (`und-chat-composer`) below the list.",
               "name": "composer"
+            },
+            {
+              "description": "Shown in place of the messages while there are none (for example `und-empty-state`).",
+              "name": "empty"
             }
           ],
           "members": [
@@ -6764,6 +7312,17 @@
               "description": "Text of the jump button.",
               "attribute": "jump-label",
               "default": "'Jump to latest'"
+            },
+            {
+              "kind": "field",
+              "name": "newLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text the jump button widens to when new content arrives below the fold.",
+              "attribute": "new-label",
+              "default": "'New messages'"
             },
             {
               "kind": "field",
@@ -6817,6 +7376,33 @@
             {
               "kind": "field",
               "name": "hasComposer",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasMessages",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasEmpty",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "unseen",
               "privacy": "private",
               "type": {
                 "text": "boolean"
@@ -6941,6 +7527,11 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "field",
+              "name": "#onDefaultSlot",
+              "privacy": "private"
             }
           ],
           "events": [
@@ -6972,6 +7563,16 @@
               "fieldName": "jumpLabel",
               "attribute": "jump-label",
               "default": "'Jump to latest'"
+            },
+            {
+              "name": "new-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text the jump button widens to when new content arrives below the fold.",
+              "fieldName": "newLabel",
+              "attribute": "new-label",
+              "default": "'New messages'"
             },
             {
               "name": "announce-max-length",
@@ -7020,7 +7621,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "One message in a conversation: avatar, author, time, status, a bubble, an\noptional list of tool calls and a list of sources. Content is the `text`\nproperty (plain or safe Markdown) and/or the default slot.\n\nFor streaming, set `streaming`, call `appendText(chunk)` for every chunk and\n`finish()` (or clear `streaming`) at the end. A typing cursor shows while\nstreaming (still under reduced motion). On completion the element fires\n`und-message-complete`, which `und-chat-layout` turns into one screen reader\nannouncement instead of a stream of partial updates.",
+          "description": "One message in a conversation: avatar, author name above a bubble, a\nmetadata line (time and delivery status) below it, optional tool calls,\nsources and actions. Content is the `text` property (plain or safe\nMarkdown) and/or the default slot.\n\nUser and assistant bubbles share one neutral fill; user messages sit at\nthe inline end with their avatar mirrored. `bubble=\"ghost\"` drops the fill\nbut keeps the padding (for long assistant answers), `group` tightens the\nsender-side corners of consecutive messages, and the system variant is a\nsmall centred notice (`divider` adds rules on both sides, for dates).\n\nFor streaming, set `streaming`, call `appendText(chunk)` for every chunk and\n`finish()` (or clear `streaming`) at the end. While nothing has arrived the\nbubble shows a typing indicator, then a cursor (both still under reduced\nmotion). On completion the element fires `und-message-complete`, which\n`und-chat-layout` turns into one screen reader announcement instead of a\nstream of partial updates.",
           "name": "UndChatMessage",
           "cssProperties": [
             {
@@ -7040,12 +7641,24 @@
               "name": "--und-chat-user-bubble-fg"
             },
             {
-              "description": "Widest the bubble grows.",
+              "description": "Widest the bubble grows (default `max(80%, 280px)`).",
               "name": "--und-chat-bubble-max-width"
             },
             {
               "description": "Bubble padding.",
               "name": "--und-chat-bubble-padding"
+            },
+            {
+              "description": "Bubble corner radius (default 20px, scaled by `--und-radius-factor`).",
+              "name": "--und-chat-bubble-radius"
+            },
+            {
+              "description": "Tightened corner of grouped bubbles.",
+              "name": "--und-chat-bubble-radius-inner"
+            },
+            {
+              "description": "Space between the avatar and the message.",
+              "name": "--und-chat-message-gap"
             }
           ],
           "cssParts": [
@@ -7054,16 +7667,48 @@
               "name": "base"
             },
             {
+              "description": "The avatar column.",
+              "name": "avatar"
+            },
+            {
               "description": "The bubble.",
               "name": "bubble"
             },
             {
-              "description": "Author, time and status.",
+              "description": "The author row above the bubble.",
               "name": "header"
             },
             {
               "description": "The author name.",
               "name": "author"
+            },
+            {
+              "description": "The time and status line below the bubble.",
+              "name": "metadata"
+            },
+            {
+              "description": "The time.",
+              "name": "time"
+            },
+            {
+              "description": "The delivery or streaming status.",
+              "name": "status"
+            },
+            {
+              "description": "The typing indicator shown before the first streamed chunk.",
+              "name": "typing"
+            },
+            {
+              "description": "The tool call list.",
+              "name": "tools"
+            },
+            {
+              "description": "The source list.",
+              "name": "sources"
+            },
+            {
+              "description": "The actions row.",
+              "name": "actions"
             }
           ],
           "slots": [
@@ -7074,6 +7719,10 @@
             {
               "description": "The author's avatar (for example `und-avatar`).",
               "name": "avatar"
+            },
+            {
+              "description": "Extra items on the metadata line (for example \"Edited\" or a model name).",
+              "name": "metadata"
             },
             {
               "description": "Buttons below the message (copy, regenerate).",
@@ -7109,7 +7758,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Display name of the author.",
+              "description": "Display name of the author, shown above the bubble.",
               "attribute": "author",
               "default": "''"
             },
@@ -7128,9 +7777,9 @@
               "name": "status",
               "privacy": "public",
               "type": {
-                "text": "'sending' | 'sent' | 'error' | undefined"
+                "text": "'sending' | 'sent' | 'delivered' | 'read' | 'error' | undefined"
               },
-              "description": "Delivery state, shown next to the time.",
+              "description": "Delivery state, shown with an icon next to the time.",
               "attribute": "status",
               "reflects": true
             },
@@ -7158,12 +7807,47 @@
             },
             {
               "kind": "field",
+              "name": "bubble",
+              "privacy": "public",
+              "type": {
+                "text": "'filled' | 'ghost'"
+              },
+              "description": "`filled` (default) draws the bubble; `ghost` keeps the padding without a\nbackground, for long answers that read better as page text.",
+              "attribute": "bubble",
+              "default": "'filled'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "group",
+              "privacy": "public",
+              "type": {
+                "text": "'first' | 'middle' | 'last' | undefined"
+              },
+              "description": "Position in a run of consecutive messages from the same sender: tightens\nthe sender-side corners so the bubbles read as one group.",
+              "attribute": "group",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "divider",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "System messages only: draws a rule on both sides (a date separator).",
+              "attribute": "divider",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "streaming",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
-              "description": "The message is still arriving: shows a typing cursor.",
+              "description": "The message is still arriving: shows a typing indicator, then a cursor.",
               "attribute": "streaming",
               "default": "false",
               "reflects": true
@@ -7185,7 +7869,7 @@
               "type": {
                 "text": "ChatToolCall[]"
               },
-              "description": "Tool calls shown as disclosures under the message.",
+              "description": "Tool calls listed under the message; calls with input or output expand.",
               "default": "[]"
             },
             {
@@ -7210,6 +7894,24 @@
             {
               "kind": "field",
               "name": "hasSlotted",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasMeta",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasActions",
               "privacy": "private",
               "type": {
                 "text": "boolean"
@@ -7307,7 +8009,7 @@
             },
             {
               "kind": "field",
-              "name": "#onAvatarSlot",
+              "name": "#slotFlag",
               "privacy": "private"
             },
             {
@@ -7345,6 +8047,30 @@
             },
             {
               "kind": "method",
+              "name": "#renderCall",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "call",
+                  "type": {
+                    "text": "ChatToolCall"
+                  }
+                },
+                {
+                  "name": "strings",
+                  "type": {
+                    "text": "ChatMessageStrings"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "#renderTools",
               "privacy": "private",
               "return": {
@@ -7368,6 +8094,24 @@
               "return": {
                 "type": {
                   "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "strings",
+                  "type": {
+                    "text": "ChatMessageStrings"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderMeta",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
                 }
               },
               "parameters": [
@@ -7412,7 +8156,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Display name of the author.",
+              "description": "Display name of the author, shown above the bubble.",
               "fieldName": "author",
               "attribute": "author",
               "default": "''"
@@ -7429,9 +8173,9 @@
             {
               "name": "status",
               "type": {
-                "text": "'sending' | 'sent' | 'error' | undefined"
+                "text": "'sending' | 'sent' | 'delivered' | 'read' | 'error' | undefined"
               },
-              "description": "Delivery state, shown next to the time.",
+              "description": "Delivery state, shown with an icon next to the time.",
               "fieldName": "status",
               "attribute": "status"
             },
@@ -7456,11 +8200,40 @@
               "default": "'auto'"
             },
             {
+              "name": "bubble",
+              "type": {
+                "text": "'filled' | 'ghost'"
+              },
+              "description": "`filled` (default) draws the bubble; `ghost` keeps the padding without a\nbackground, for long answers that read better as page text.",
+              "fieldName": "bubble",
+              "attribute": "bubble",
+              "default": "'filled'"
+            },
+            {
+              "name": "group",
+              "type": {
+                "text": "'first' | 'middle' | 'last' | undefined"
+              },
+              "description": "Position in a run of consecutive messages from the same sender: tightens\nthe sender-side corners so the bubbles read as one group.",
+              "fieldName": "group",
+              "attribute": "group"
+            },
+            {
+              "name": "divider",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "System messages only: draws a rule on both sides (a date separator).",
+              "fieldName": "divider",
+              "attribute": "divider",
+              "default": "false"
+            },
+            {
               "name": "streaming",
               "type": {
                 "text": "boolean"
               },
-              "description": "The message is still arriving: shows a typing cursor.",
+              "description": "The message is still arriving: shows a typing indicator, then a cursor.",
               "fieldName": "streaming",
               "attribute": "streaming",
               "default": "false"
@@ -26962,8 +27735,26 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "One entry of an `und-list`. The default slot is the content; `leading` and\n`trailing` add an icon, avatar, badge or action before or after it. A\n`leading` slot replaces the bullet or number.",
+          "description": "One entry of an `und-list`. The default slot is the label; `description`\nadds a muted second line, and `leading` and `trailing` add an icon,\navatar, badge or action before or after it. A `leading` slot replaces the\nbullet or number.\n\nGive the item an `href` to make the row a link, or `interactive` to make it\na button (listen for `click`): the whole row is then the hit area, with\nhover and pressed fills. Controls in `leading` and `trailing` stay\nseparately clickable; keep other interactive content out of an interactive\nrow. `selected` highlights the row (and sets `aria-current` on its link or\nbutton), `disabled` dims it.",
           "name": "UndListItem",
+          "cssProperties": [
+            {
+              "description": "Corner radius of the row fill.",
+              "name": "--und-list-item-radius"
+            },
+            {
+              "description": "Row fill on hover (link and button rows).",
+              "name": "--und-list-item-hover-bg"
+            },
+            {
+              "description": "Row fill while pressed.",
+              "name": "--und-list-item-active-bg"
+            },
+            {
+              "description": "Row fill when `selected`.",
+              "name": "--und-list-item-selected-bg"
+            }
+          ],
           "cssParts": [
             {
               "description": "The item row.",
@@ -26978,8 +27769,16 @@
               "name": "leading"
             },
             {
-              "description": "Wrapper of the content.",
+              "description": "Wrapper of the label and description.",
               "name": "content"
+            },
+            {
+              "description": "Wrapper of the description slot.",
+              "name": "description"
+            },
+            {
+              "description": "The link or button of an `href` or `interactive` item.",
+              "name": "action"
             },
             {
               "description": "Wrapper of the trailing slot.",
@@ -26990,6 +27789,10 @@
             {
               "description": "The item content (text, or text and a nested und-list).",
               "name": ""
+            },
+            {
+              "description": "A secondary line below the label.",
+              "name": "description"
             },
             {
               "description": "Content before the text; replaces the marker.",
@@ -27009,6 +27812,75 @@
               },
               "static": true,
               "default": "'und-list-item'"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Makes the row a link to this URL (checked against the safe URL schemes).",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Where to open the link (`_blank` adds `rel=\"noopener noreferrer\"`).",
+              "attribute": "target",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship.",
+              "attribute": "rel",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "interactive",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the row a button (when it has no `href`); listen for `click`.",
+              "attribute": "interactive",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Highlights the row as the current or chosen one.",
+              "attribute": "selected",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dims the row and turns its link or button off.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -27035,14 +27907,52 @@
               "default": "false"
             },
             {
+              "kind": "field",
+              "name": "#hasDescription",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
               "kind": "method",
-              "name": "#marker",
+              "name": "#number",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "string"
                 }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "marker",
+                  "type": {
+                    "text": "ListMarker | undefined"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#marker",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
               }
+            },
+            {
+              "kind": "field",
+              "name": "#slotHas",
+              "privacy": "private"
             },
             {
               "kind": "field",
@@ -27056,8 +27966,93 @@
             },
             {
               "kind": "field",
+              "name": "#onDescription",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#content",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#body",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ body: TemplateResult; active: boolean }"
+                }
+              },
+              "description": "The row's link or button around the content, and whether the row reacts to hover."
+            },
+            {
+              "kind": "field",
               "name": "context",
               "privacy": "public"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Makes the row a link to this URL (checked against the safe URL schemes).",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Where to open the link (`_blank` adds `rel=\"noopener noreferrer\"`).",
+              "fieldName": "target",
+              "attribute": "target"
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship.",
+              "fieldName": "rel",
+              "attribute": "rel"
+            },
+            {
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the row a button (when it has no `href`); listen for `click`.",
+              "fieldName": "interactive",
+              "attribute": "interactive",
+              "default": "false"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Highlights the row as the current or chosen one.",
+              "fieldName": "selected",
+              "attribute": "selected",
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Dims the row and turns its link or button off.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
             }
           ],
           "superclass": {
@@ -27086,11 +28081,11 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A list of `und-list-item`s: bulleted (`unordered`), numbered (`ordered`) or\nwithout markers (`plain`). The host has role `list` and the items role\n`listitem`, so assistive technology announces \"list, 3 items\". Markers are\ndecorative; numbers follow the page language (`Intl.NumberFormat`). Nested\nlists go inside an item.",
+          "description": "A list of `und-list-item`s: bulleted (`unordered`), numbered (`ordered`) or\nwithout markers (`plain`). The host has role `list` and the items role\n`listitem`, so assistive technology announces \"list, 3 items\". Markers are\ndecorative; numbers follow the page language (`Intl.NumberFormat`). Nested\nlists go inside an item.\n\nRows have padding and rounded fills: `density` sets their height,\n`dividers` draws a rule between rows, and `edge` decides where the row\ntext sits (`padded` inside the row padding, `flush` on the list's edge,\n`outset` on the edge with the fills reaching past it).",
           "name": "UndList",
           "cssProperties": [
             {
-              "description": "Space between items.",
+              "description": "Space between items (without `dividers`).",
               "name": "--und-list-gap"
             },
             {
@@ -27100,6 +28095,10 @@
             {
               "description": "Width reserved for the marker.",
               "name": "--und-list-marker-width"
+            },
+            {
+              "description": "Color of the rules (with `dividers`).",
+              "name": "--und-list-divider-color"
             }
           ],
           "slots": [
@@ -27143,6 +28142,53 @@
             },
             {
               "kind": "field",
+              "name": "marker",
+              "privacy": "public",
+              "type": {
+                "text": "'disc' | 'circle' | 'square' | 'decimal' | 'lower-alpha' | 'lower-roman' | undefined"
+              },
+              "description": "Marker shape: `disc`, `circle` or `square` bullets for an unordered\nlist; `decimal`, `lower-alpha` or `lower-roman` counters for an ordered\none. Unset: `disc` and `decimal`.",
+              "attribute": "marker",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "'compact' | 'balanced' | 'spacious'"
+              },
+              "description": "Row height: `compact`, `balanced` (default) or `spacious`.",
+              "attribute": "density",
+              "default": "'balanced'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "edge",
+              "privacy": "public",
+              "type": {
+                "text": "'padded' | 'flush' | 'outset'"
+              },
+              "description": "Where the row text sits: `padded` (default) inside the row padding,\n`flush` on the list's edge, `outset` on the edge with row fills reaching\npast it.",
+              "attribute": "edge",
+              "default": "'padded'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dividers",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a rule between rows.",
+              "attribute": "dividers",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#observer",
               "privacy": "private",
               "type": {
@@ -27180,6 +28226,45 @@
               "fieldName": "start",
               "attribute": "start",
               "default": "1"
+            },
+            {
+              "name": "marker",
+              "type": {
+                "text": "'disc' | 'circle' | 'square' | 'decimal' | 'lower-alpha' | 'lower-roman' | undefined"
+              },
+              "description": "Marker shape: `disc`, `circle` or `square` bullets for an unordered\nlist; `decimal`, `lower-alpha` or `lower-roman` counters for an ordered\none. Unset: `disc` and `decimal`.",
+              "fieldName": "marker",
+              "attribute": "marker"
+            },
+            {
+              "name": "density",
+              "type": {
+                "text": "'compact' | 'balanced' | 'spacious'"
+              },
+              "description": "Row height: `compact`, `balanced` (default) or `spacious`.",
+              "fieldName": "density",
+              "attribute": "density",
+              "default": "'balanced'"
+            },
+            {
+              "name": "edge",
+              "type": {
+                "text": "'padded' | 'flush' | 'outset'"
+              },
+              "description": "Where the row text sits: `padded` (default) inside the row padding,\n`flush` on the list's edge, `outset` on the edge with row fills reaching\npast it.",
+              "fieldName": "edge",
+              "attribute": "edge",
+              "default": "'padded'"
+            },
+            {
+              "name": "dividers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a rule between rows.",
+              "fieldName": "dividers",
+              "attribute": "dividers",
+              "default": "false"
             }
           ],
           "superclass": {
@@ -27522,12 +28607,44 @@
           "name": "UndMarkdown",
           "cssProperties": [
             {
-              "description": "Space between blocks.",
+              "description": "Body text size (default: the small body size, 14px).",
+              "name": "--und-markdown-font-size"
+            },
+            {
+              "description": "Body line height (default 20/14).",
+              "name": "--und-markdown-line-height"
+            },
+            {
+              "description": "Space between blocks (overrides both densities).",
               "name": "--und-markdown-block-gap"
             },
             {
               "description": "Space above headings.",
               "name": "--und-markdown-heading-gap"
+            },
+            {
+              "description": "Size of `#` headings (default 1.5rem).",
+              "name": "--und-markdown-h1-size"
+            },
+            {
+              "description": "Size of `##` headings (default 1.25rem).",
+              "name": "--und-markdown-h2-size"
+            },
+            {
+              "description": "Size of `###` headings (default 1.0625rem).",
+              "name": "--und-markdown-h3-size"
+            },
+            {
+              "description": "Size of `####` headings (default: body size).",
+              "name": "--und-markdown-h4-size"
+            },
+            {
+              "description": "Size of `#####` and `######` headings (default: caption size).",
+              "name": "--und-markdown-h5-size"
+            },
+            {
+              "description": "Indent of list items.",
+              "name": "--und-markdown-list-indent"
             },
             {
               "description": "Padding of code blocks.",
@@ -27536,7 +28653,7 @@
           ],
           "cssParts": [
             {
-              "description": "The wrapper around the rendered nodes.",
+              "description": "The wrapper around the rendered nodes. Text is set on a 14/20 body scale with headings sized by their Markdown level (`#` 24/32 down to `######` 12/20), whatever `heading-offset` makes the rendered tag. `density=\"compact\"` tightens the space between blocks.",
               "name": "content"
             }
           ],
@@ -27604,6 +28721,18 @@
               "description": "Shows a typing cursor and batches re-renders to one per frame.",
               "attribute": "streaming",
               "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'compact'"
+              },
+              "description": "Space between blocks: `default`, or `compact` for chat bubbles and\nother tight places.",
+              "attribute": "density",
+              "default": "'default'",
               "reflects": true
             },
             {
@@ -27725,6 +28854,16 @@
               "fieldName": "streaming",
               "attribute": "streaming",
               "default": "false"
+            },
+            {
+              "name": "density",
+              "type": {
+                "text": "'default' | 'compact'"
+              },
+              "description": "Space between blocks: `default`, or `compact` for chat bubbles and\nother tight places.",
+              "fieldName": "density",
+              "attribute": "density",
+              "default": "'default'"
             },
             {
               "name": "code-label",
@@ -28857,6 +29996,10 @@
               "name": "--und-metadata-list-gap"
             },
             {
+              "description": "Narrowest a column gets with `columns=\"multi\"`.",
+              "name": "--und-metadata-list-column-min"
+            },
+            {
               "description": "Widest the label column grows (inline layout).",
               "name": "--und-metadata-list-label-width"
             },
@@ -28885,6 +30028,10 @@
             {
               "description": "The `dd` element.",
               "name": "value"
+            },
+            {
+              "description": "The show more or show less button (with `max-items`).",
+              "name": "toggle"
             }
           ],
           "slots": [
@@ -28908,9 +30055,9 @@
               "name": "layout",
               "privacy": "public",
               "type": {
-                "text": "'stacked' | 'inline'"
+                "text": "'stacked' | 'inline' | 'horizontal'"
               },
-              "description": "Label column placement: `stacked` puts the label above the value,\n`inline` puts it beside the value.",
+              "description": "Label placement: `stacked` puts the label above the value, `inline`\nputs it beside the value and `horizontal` flows stacked pairs in a wrapping row.",
               "attribute": "layout",
               "default": "'stacked'",
               "reflects": true
@@ -28926,6 +30073,60 @@
               "attribute": "divided",
               "default": "false",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "'single' | 'multi'"
+              },
+              "description": "`multi` fills the width with columns at least `--und-metadata-list-column-min` wide.",
+              "attribute": "columns",
+              "default": "'single'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxItems",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shows only this many rows, plus a button to reveal the rest. 0 shows all.",
+              "attribute": "max-items",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "showMoreLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the button that reveals the hidden rows (localise it).",
+              "attribute": "show-more-label",
+              "default": "'Show more'"
+            },
+            {
+              "kind": "field",
+              "name": "showLessLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the button that hides the extra rows again (localise it).",
+              "attribute": "show-less-label",
+              "default": "'Show less'"
+            },
+            {
+              "kind": "field",
+              "name": "#more",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
             },
             {
               "kind": "field",
@@ -28961,9 +30162,9 @@
             {
               "name": "layout",
               "type": {
-                "text": "'stacked' | 'inline'"
+                "text": "'stacked' | 'inline' | 'horizontal'"
               },
-              "description": "Label column placement: `stacked` puts the label above the value,\n`inline` puts it beside the value.",
+              "description": "Label placement: `stacked` puts the label above the value, `inline`\nputs it beside the value and `horizontal` flows stacked pairs in a wrapping row.",
               "fieldName": "layout",
               "attribute": "layout",
               "default": "'stacked'"
@@ -28977,6 +30178,46 @@
               "fieldName": "divided",
               "attribute": "divided",
               "default": "false"
+            },
+            {
+              "name": "columns",
+              "type": {
+                "text": "'single' | 'multi'"
+              },
+              "description": "`multi` fills the width with columns at least `--und-metadata-list-column-min` wide.",
+              "fieldName": "columns",
+              "attribute": "columns",
+              "default": "'single'"
+            },
+            {
+              "name": "max-items",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shows only this many rows, plus a button to reveal the rest. 0 shows all.",
+              "fieldName": "maxItems",
+              "attribute": "max-items",
+              "default": "0"
+            },
+            {
+              "name": "show-more-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the button that reveals the hidden rows (localise it).",
+              "fieldName": "showMoreLabel",
+              "attribute": "show-more-label",
+              "default": "'Show more'"
+            },
+            {
+              "name": "show-less-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the button that hides the extra rows again (localise it).",
+              "fieldName": "showLessLabel",
+              "attribute": "show-less-label",
+              "default": "'Show less'"
             }
           ],
           "superclass": {
@@ -45399,6 +46640,22 @@
               "name": "--und-table-cell-padding-inline"
             },
             {
+              "description": "Block padding of cells (spacious).",
+              "name": "--und-table-cell-padding-block-spacious"
+            },
+            {
+              "description": "Inline padding of cells (spacious).",
+              "name": "--und-table-cell-padding-inline-spacious"
+            },
+            {
+              "description": "Background of the row under the pointer (hoverable).",
+              "name": "--und-table-row-hover-bg"
+            },
+            {
+              "description": "Background of group header rows (`data-group`).",
+              "name": "--und-table-group-bg"
+            },
+            {
               "description": "Block padding of cells (compact).",
               "name": "--und-table-cell-padding-block-compact"
             },
@@ -45476,9 +46733,9 @@
               "name": "density",
               "privacy": "public",
               "type": {
-                "text": "'comfortable' | 'compact'"
+                "text": "'comfortable' | 'balanced' | 'spacious' | 'compact'"
               },
-              "description": "Cell spacing.",
+              "description": "Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the\ndefault) and `spacious` (12/16 px).",
               "attribute": "density",
               "default": "'comfortable'",
               "reflects": true
@@ -45492,6 +46749,30 @@
               },
               "description": "Shades every other body row.",
               "attribute": "striped",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hoverable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Tints the body row under the pointer.",
+              "attribute": "hoverable",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "columnDividers",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a divider between columns.",
+              "attribute": "column-dividers",
               "default": "false",
               "reflects": true
             },
@@ -46038,9 +47319,9 @@
             {
               "name": "density",
               "type": {
-                "text": "'comfortable' | 'compact'"
+                "text": "'comfortable' | 'balanced' | 'spacious' | 'compact'"
               },
-              "description": "Cell spacing.",
+              "description": "Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the\ndefault) and `spacious` (12/16 px).",
               "fieldName": "density",
               "attribute": "density",
               "default": "'comfortable'"
@@ -46053,6 +47334,26 @@
               "description": "Shades every other body row.",
               "fieldName": "striped",
               "attribute": "striped",
+              "default": "false"
+            },
+            {
+              "name": "hoverable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Tints the body row under the pointer.",
+              "fieldName": "hoverable",
+              "attribute": "hoverable",
+              "default": "false"
+            },
+            {
+              "name": "column-dividers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a divider between columns.",
+              "fieldName": "columnDividers",
+              "attribute": "column-dividers",
               "default": "false"
             },
             {
@@ -54664,6 +55965,14 @@
           "name": "UndTreeItem",
           "cssProperties": [
             {
+              "description": "Vertical gap between rows (default 2px).",
+              "name": "--und-tree-list-row-gap"
+            },
+            {
+              "description": "Block padding of a row (set by `density`).",
+              "name": "--und-tree-list-row-padding-block"
+            },
+            {
               "description": "Minimum block size of a row.",
               "name": "--und-tree-list-row-height"
             },
@@ -55070,6 +56379,18 @@
             },
             {
               "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "'compact' | 'balanced' | 'spacious'"
+              },
+              "description": "Row height: `compact` (4 px row padding), `balanced` (8 px, default) or\n`spacious` (12 px).",
+              "attribute": "density",
+              "default": "'balanced'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#dir",
               "privacy": "private",
               "readonly": true,
@@ -55279,6 +56600,16 @@
               "fieldName": "selection",
               "attribute": "selection",
               "default": "'single'"
+            },
+            {
+              "name": "density",
+              "type": {
+                "text": "'compact' | 'balanced' | 'spacious'"
+              },
+              "description": "Row height: `compact` (4 px row padding), `balanced` (8 px, default) or\n`spacious` (12 px).",
+              "fieldName": "density",
+              "attribute": "density",
+              "default": "'balanced'"
             }
           ],
           "superclass": {

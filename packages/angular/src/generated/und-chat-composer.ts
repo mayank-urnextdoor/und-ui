@@ -104,6 +104,42 @@ export class UndChatComposer {
     return this.#el.maxLength;
   }
 
+  /** `low` (default) floats the composer on a soft shadow; `none` flattens it and draws a text-field border. */
+  @Input()
+  set elevation(value: UndChatComposerElement['elevation']) {
+    this.#el.elevation = value;
+  }
+  get elevation(): UndChatComposerElement['elevation'] {
+    return this.#el.elevation;
+  }
+
+  /** Shows a microphone button that toggles dictation (`und-dictation`). */
+  @Input({ transform: booleanAttribute })
+  set dictation(value: boolean) {
+    this.#el.dictation = value;
+  }
+  get dictation(): UndChatComposerElement['dictation'] {
+    return this.#el.dictation;
+  }
+
+  /** Dictation is on: the microphone button is pressed and pulses. */
+  @Input({ transform: booleanAttribute })
+  set listening(value: boolean) {
+    this.#el.listening = value;
+  }
+  get listening(): UndChatComposerElement['listening'] {
+    return this.#el.listening;
+  }
+
+  /** Accessible name of the dictation button. */
+  @Input()
+  set dictationLabel(value: UndChatComposerElement['dictationLabel']) {
+    this.#el.dictationLabel = value;
+  }
+  get dictationLabel(): UndChatComposerElement['dictationLabel'] {
+    return this.#el.dictationLabel;
+  }
+
   /** The current text. */
   @Input()
   set value(value: UndChatComposerElement['value']) {
@@ -117,6 +153,8 @@ export class UndChatComposer {
   @Output() readonly undSend = new EventEmitter<CustomEvent<{ value: string }>>();
   /** The user pressed the stop-generation button. */
   @Output() readonly undStop = new EventEmitter<CustomEvent<unknown>>();
+  /** The user toggled dictation; `listening` is the requested state (cancelable). */
+  @Output() readonly undDictation = new EventEmitter<CustomEvent<{ listening: boolean }>>();
 
   constructor() {
     const zone = inject(NgZone);
@@ -125,6 +163,9 @@ export class UndChatComposer {
     );
     this.#el.addEventListener('und-stop', (event) =>
       zone.run(() => this.undStop.emit(event as CustomEvent<unknown>)),
+    );
+    this.#el.addEventListener('und-dictation', (event) =>
+      zone.run(() => this.undDictation.emit(event as CustomEvent<{ listening: boolean }>)),
     );
   }
 }

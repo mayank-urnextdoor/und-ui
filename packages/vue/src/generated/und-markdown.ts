@@ -21,6 +21,8 @@ export const UndMarkdown = defineComponent({
     maxLength: { type: Number as PropType<UndMarkdownElement['maxLength']>, default: undefined },
     /** Shows a typing cursor and batches re-renders to one per frame. */
     streaming: { type: Boolean as PropType<UndMarkdownElement['streaming']>, default: undefined },
+    /** Space between blocks: `default`, or `compact` for chat bubbles and other tight places. */
+    density: { type: String as PropType<UndMarkdownElement['density']>, default: undefined },
     /** Accessible name of scrollable code blocks. */
     codeLabel: { type: String as PropType<UndMarkdownElement['codeLabel']>, default: undefined },
     /** Accessible name of scrollable tables. */

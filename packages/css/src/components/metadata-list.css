@@ -1,4 +1,6 @@
 /*
+ * Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md
+ *
  * .und-metadata-list: the CSS-only twin of <und-metadata-list>. Use a real dl.
  *
  *   <dl class="und-metadata-list">
@@ -8,8 +10,9 @@
  *     </div>
  *   </dl>
  *
- * Modifiers: --inline (label beside the value, wraps on narrow screens) and
- * --divided (a rule between rows).
+ * Modifiers: --inline (label beside the value, wraps on narrow screens),
+ * --horizontal (stacked pairs in a wrapping row), --multi (fills the width
+ * with columns) and --divided (a rule between rows).
  */
 @layer und.components {
   .und-metadata-list {
@@ -19,8 +22,8 @@
     gap: var(--und-metadata-list-gap, var(--und-space-3, 0.75rem));
     margin: 0;
     color: var(--und-fg-default, #23252c);
-    font-size: var(--und-text-body-md-size, 1rem);
-    line-height: var(--und-text-body-md-lh, 1.5);
+    font-size: var(--und-text-body-sm-size, 0.875rem);
+    line-height: var(--und-text-body-sm-lh, 1.45);
   }
 
   .und-metadata-list:is(
@@ -61,15 +64,41 @@
     overflow-wrap: anywhere;
   }
 
+  .und-metadata-list--inline .und-metadata-list__label,
+  .und-metadata-list--inline .und-metadata-list__value {
+    min-block-size: var(--und-space-6, 1.5rem);
+  }
+
   .und-metadata-list--inline {
     grid-template-columns: fit-content(var(--und-metadata-list-label-width, 40%)) minmax(0, 1fr);
-    column-gap: var(--und-space-4, 1rem);
+    gap: var(--und-metadata-list-gap, var(--und-space-2, 0.5rem)) var(--und-space-4, 1rem);
   }
 
   .und-metadata-list--inline .und-metadata-list__row {
     grid-template-columns: subgrid;
     grid-column: 1 / -1;
     align-items: baseline;
+  }
+
+  .und-metadata-list--horizontal {
+    display: flex;
+    flex-flow: row wrap;
+    gap: var(--und-metadata-list-gap, var(--und-space-4, 1rem));
+  }
+
+  .und-metadata-list--multi,
+  .und-metadata-list--multi.und-metadata-list--inline {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(var(--und-metadata-list-column-min, 17.5rem), 100%), 1fr)
+    );
+    gap: var(--und-metadata-list-gap, var(--und-space-4, 1rem));
+  }
+
+  .und-metadata-list--multi.und-metadata-list--inline .und-metadata-list__row {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-column: auto;
+    column-gap: var(--und-space-4, 1rem);
   }
 
   .und-metadata-list--divided .und-metadata-list__row:not(:first-child) {

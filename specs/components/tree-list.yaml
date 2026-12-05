@@ -30,6 +30,12 @@ props:
     type: string
     attribute: null
     description: 'Values of the selected items, as an array (property only). Setting it selects the items with those values. Item props: value, expanded, selected, disabled, lazy, loading.'
+  density:
+    type: enum
+    values: [compact, balanced, spacious]
+    default: 'balanced'
+    attribute: density
+    description: 'Row height: `compact` (4 px row padding), `balanced` (8 px, default) or'
 
 events:
   - name: und-select

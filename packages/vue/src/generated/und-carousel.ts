@@ -19,6 +19,14 @@ export const UndCarousel = defineComponent({
     picker: { type: String as PropType<UndCarouselElement['picker']>, default: undefined },
     /** Wrap from the last slide to the first and back. */
     loop: { type: Boolean as PropType<UndCarouselElement['loop']>, default: undefined },
+    /** `slide` (default) shows one slide at a time; `scroll` shows a horizontal scroll strip of slides. */
+    layout: { type: String as PropType<UndCarouselElement['layout']>, default: undefined },
+    /** With `layout="scroll"`: how many slides fill one view. Unset (0) keeps each slide at its own width. */
+    slidesPerView: { type: Number as PropType<UndCarouselElement['slidesPerView']>, default: undefined },
+    /** With `layout="scroll"` and `slides-per-view`: leave room so part of the next slide shows. */
+    peek: { type: Boolean as PropType<UndCarouselElement['peek']>, default: undefined },
+    /** With `layout="scroll"`: snap slides to the start edge. */
+    snap: { type: Boolean as PropType<UndCarouselElement['snap']>, default: undefined },
     /** Rotate automatically. Off by default; see the class description. */
     autoplay: { type: Boolean as PropType<UndCarouselElement['autoplay']>, default: undefined },
     /** Milliseconds each slide shows while rotating. */

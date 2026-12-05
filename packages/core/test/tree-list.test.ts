@@ -326,4 +326,35 @@ describe('und-tree-list', () => {
     const row = item(tree, 'readme').shadowRoot!.querySelector<HTMLElement>('.row')!;
     expect(row.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
   });
+
+  it('sets the row padding from density', async () => {
+    const { tree } = await mount();
+    const row = item(tree, 'readme').shadowRoot!.querySelector<HTMLElement>('.row')!;
+    expect(tree.getAttribute('density')).toBe('balanced');
+    expect(getComputedStyle(row).paddingTop).toBe('8px');
+    tree.density = 'compact';
+    await tree.updateComplete;
+    expect(getComputedStyle(row).paddingTop).toBe('4px');
+    tree.density = 'spacious';
+    await tree.updateComplete;
+    expect(getComputedStyle(row).paddingTop).toBe('12px');
+    expect(getComputedStyle(item(tree, 'readme')).paddingTop).toBe('1px');
+  });
+
+  it('survives an item upgrading before its tree list is defined', () => {
+    const tree = document.createElement('und-tree-list');
+    const leaf = document.createElement('und-tree-item');
+    tree.append(leaf);
+    document.body.append(tree);
+    // The tree is already upgraded here; emulate the early state through the getter guard.
+    Object.defineProperty(tree, 'requestSync', { value: undefined, configurable: true });
+    expect(() => leaf.dispatchEvent(new Event('x'))).not.toThrow();
+    expect(leaf.tree).toBeNull();
+    expect(() => {
+      leaf.remove();
+      document.body.append(leaf);
+    }).not.toThrow();
+    tree.remove();
+    leaf.remove();
+  });
 });

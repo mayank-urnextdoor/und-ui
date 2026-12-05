@@ -63,6 +63,22 @@ props:
     type: string
     attribute: null
     description: Property only. Overrides for the built-in English strings (sending, sent, error, streaming, sources, toolInput, toolOutput, toolRunning, toolDone, toolError).
+  bubble:
+    type: enum
+    values: [filled, ghost]
+    default: 'filled'
+    attribute: bubble
+    description: '`filled` (default) draws the bubble; `ghost` keeps the padding without a'
+  group:
+    type: enum
+    values: [first, middle, last]
+    attribute: group
+    description: 'Position in a run of consecutive messages from the same sender: tightens'
+  divider:
+    type: boolean
+    default: false
+    attribute: divider
+    description: 'System messages only: draws a rule on both sides (a date separator).'
 
 events:
   - name: und-message-streaming

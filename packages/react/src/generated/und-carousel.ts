@@ -8,7 +8,7 @@ import type { UndCarousel as UndCarouselElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndCarouselProps
-  extends Omit<HTMLAttributes<UndCarouselElement>, 'index' | 'label' | 'picker' | 'loop' | 'autoplay' | 'interval' | 'previousLabel' | 'nextLabel' | 'pickerLabel' | 'pickLabel' | 'slideLabel' | 'playLabel' | 'pauseLabel' | 'onUndSlideChange'> {
+  extends Omit<HTMLAttributes<UndCarouselElement>, 'index' | 'label' | 'picker' | 'loop' | 'layout' | 'slidesPerView' | 'peek' | 'snap' | 'autoplay' | 'interval' | 'previousLabel' | 'nextLabel' | 'pickerLabel' | 'pickLabel' | 'slideLabel' | 'playLabel' | 'pauseLabel' | 'onUndSlideChange'> {
   /** Zero-based index of the current slide. */
   index?: UndCarouselElement['index'];
   /** Accessible name of the carousel. */
@@ -17,6 +17,14 @@ export interface UndCarouselProps
   picker?: UndCarouselElement['picker'];
   /** Wrap from the last slide to the first and back. */
   loop?: UndCarouselElement['loop'];
+  /** `slide` (default) shows one slide at a time; `scroll` shows a horizontal scroll strip of slides. */
+  layout?: UndCarouselElement['layout'];
+  /** With `layout="scroll"`: how many slides fill one view. Unset (0) keeps each slide at its own width. */
+  slidesPerView?: UndCarouselElement['slidesPerView'];
+  /** With `layout="scroll"` and `slides-per-view`: leave room so part of the next slide shows. */
+  peek?: UndCarouselElement['peek'];
+  /** With `layout="scroll"`: snap slides to the start edge. */
+  snap?: UndCarouselElement['snap'];
   /** Rotate automatically. Off by default; see the class description. */
   autoplay?: UndCarouselElement['autoplay'];
   /** Milliseconds each slide shows while rotating. */

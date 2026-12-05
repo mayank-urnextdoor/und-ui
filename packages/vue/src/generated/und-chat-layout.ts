@@ -15,6 +15,8 @@ export const UndChatLayout = defineComponent({
     label: { type: String as PropType<UndChatLayoutElement['label']>, default: undefined },
     /** Text of the jump button. */
     jumpLabel: { type: String as PropType<UndChatLayoutElement['jumpLabel']>, default: undefined },
+    /** Text the jump button widens to when new content arrives below the fold. */
+    newLabel: { type: String as PropType<UndChatLayoutElement['newLabel']>, default: undefined },
     /** Longest text announced when a streamed message completes (characters). */
     announceMaxLength: { type: Number as PropType<UndChatLayoutElement['announceMaxLength']>, default: undefined },
     /** Turns off the completion announcement (for apps that announce themselves). */

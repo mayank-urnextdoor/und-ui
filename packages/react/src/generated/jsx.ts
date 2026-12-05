@@ -174,11 +174,13 @@ export interface UndIntrinsicElements {
     'onund-slide-change'?: (event: UndEvent<CustomEvent<{ index: number, count: number }>, UndCarouselElement>) => void;
   };
   'und-center': UndCenterProps;
-  'und-chat-composer': Omit<UndChatComposerProps, 'onUndSend' | 'onUndStop'> & {
+  'und-chat-composer': Omit<UndChatComposerProps, 'onUndSend' | 'onUndStop' | 'onUndDictation'> & {
     /** The user sent a message (cancelable). */
     'onund-send'?: (event: UndEvent<CustomEvent<{ value: string }>, UndChatComposerElement>) => void;
     /** The user pressed the stop-generation button. */
     'onund-stop'?: (event: UndEvent<CustomEvent<unknown>, UndChatComposerElement>) => void;
+    /** The user toggled dictation; `listening` is the requested state (cancelable). */
+    'onund-dictation'?: (event: UndEvent<CustomEvent<{ listening: boolean }>, UndChatComposerElement>) => void;
   };
   'und-chat-layout': Omit<UndChatLayoutProps, 'onUndScrollState'> & {
     /** The reader scrolled away from or back to the bottom. */
