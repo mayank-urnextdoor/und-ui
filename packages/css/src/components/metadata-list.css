@@ -101,6 +101,29 @@
     column-gap: var(--und-space-4, 1rem);
   }
 
+  /* A "show more" button after the rows (the element renders it for you). */
+  .und-metadata-list__toggle {
+    justify-self: start;
+    margin-block-start: var(--und-space-2, 0.5rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--und-radius-control, 0.375rem);
+    background: none;
+    color: var(--und-accent-fg, #1f4fd1);
+    font: inherit;
+    font-weight: var(--und-font-weight-medium, 500);
+    cursor: pointer;
+  }
+
+  .und-metadata-list__toggle:hover {
+    text-decoration: underline;
+  }
+
+  .und-metadata-list__toggle:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: var(--und-focus-ring-offset, 2px);
+  }
+
   .und-metadata-list--divided .und-metadata-list__row:not(:first-child) {
     padding-block-start: var(--und-metadata-list-gap, var(--und-space-3, 0.75rem));
     border-block-start: var(--und-border-width-thin, 1px) solid

@@ -184,6 +184,7 @@
   @media (forced-colors: active) {
     .und-card {
       border-color: CanvasText;
+      transition: none;
     }
 
     .und-card:has(.und-card__link:focus-visible) {
