@@ -50,13 +50,12 @@ describe('und-spinner', () => {
     expect(sizes).toEqual([12, 17, 21]);
   });
 
-  it('turns slowly under reduced motion', async () => {
+  it('pulses instead of turning under reduced motion', async () => {
     const el = await fixture<UndSpinner>(html`<und-spinner></und-spinner>`);
-    const arc = () => getComputedStyle(ring(el), '::before');
-    expect(arc().animationDuration).toBe('0.73s');
+    expect(getComputedStyle(ring(el), '::before').animationName).toBe('und-spinner-spin');
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
-    await vi.waitFor(() => expect(arc().animationDuration).toBe('3s'));
-    expect(arc().animationName).toBe('und-spinner-spin');
+    await vi.waitFor(() => expect(getComputedStyle(ring(el)).animationName).toBe('und-spinner-pulse'));
+    expect(getComputedStyle(ring(el), '::before').animationName).toBe('none');
   });
 
   it.runIf(server.browser === 'chromium')('uses system colors in forced colors', async () => {
