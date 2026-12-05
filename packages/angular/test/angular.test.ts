@@ -125,7 +125,7 @@ describe('@und-ui/angular', () => {
     expect(ref.instance.name.invalid).toBe(true);
     expect(field.error).toBe('');
 
-    await userEvent.click(host!.querySelector('button')!);
+    await userEvent.click(host!.querySelector('button:not([data-und-part])')!);
     await app!.whenStable();
     await field.updateComplete;
     expect(field.error).toBe('Enter your name');
