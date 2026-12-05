@@ -46,4 +46,43 @@ describe('SSR of the wave 3 Astryx ports (@lit-labs/ssr)', () => {
     expect(output).toContain('part="mark"');
     expect(touchedByUnd).toEqual([]);
   });
+  it('renders item, layout, nav parts, toggle button, snap paging and swipe', async () => {
+    const { html } = await import('lit');
+    await Promise.all([
+      import('../../src/item.js'),
+      import('../../src/layout.js'),
+      import('../../src/nav-icon.js'),
+      import('../../src/nav-item.js'),
+      import('../../src/nav-menu.js'),
+      import('../../src/toggle-button.js'),
+      import('../../src/snap-paging.js'),
+      import('../../src/swipe.js'),
+    ]);
+    const output = await renderToString(
+      html`<und-item interactive>Asha Rao<span slot="description">Designer</span></und-item>
+        <und-layout
+          ><div slot="header">H</div>
+          <p>Body</p></und-layout
+        >
+        <und-nav-icon label="Home"><svg></svg></und-nav-icon>
+        <und-nav-item href="/home" current>Home</und-nav-item>
+        <und-nav-menu label="Products"
+          ><und-nav-menu-item>Dashboard</und-nav-menu-item></und-nav-menu
+        >
+        <und-toggle-button pressed>Bold</und-toggle-button>
+        <und-snap-paging label="Photos"><div>One</div></und-snap-paging>
+        <und-swipe><und-swipe-action slot="trailing">Delete</und-swipe-action>Row</und-swipe>`,
+    );
+    expect(output).toContain('shadowrootmode="open"');
+    for (const part of [
+      'class="action"',
+      'class="layout"',
+      'class="item',
+      'class="row"',
+      'class="surface"',
+    ]) {
+      expect(output).toContain(part);
+    }
+    expect(touchedByUnd).toEqual([]);
+  });
 });

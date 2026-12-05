@@ -21,7 +21,7 @@ export const setToggleButtonGroupStrings = strings.set;
 
 type ToggleItem = HTMLElement & { pressed?: boolean; toggle?: boolean; disabled?: boolean };
 
-const ITEMS = 'und-button, und-icon-button, button';
+const ITEMS = 'und-button, und-toggle-button, und-icon-button, button';
 
 const tokens = (value: string | null): string[] => (value ?? '').split(/\s+/).filter(Boolean);
 

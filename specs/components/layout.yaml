@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: layout
+name: Layout
+tag: und-layout
+specVersion: 0.1.0
+summary: 'Header, start panel, content, end panel and footer regions with scroll containment.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [base, header, start, content, end, footer]
+
+props:
+  height:
+    type: enum
+    values: [fill, auto]
+    default: 'fill'
+    attribute: height
+    description: 'fill fits the container and scrolls the content inside; auto grows with the content.'
+  contentWidth:
+    type: string
+    attribute: content-width
+    description: 'Maximum width the header, content and footer children align to (any CSS length).'
+  padding:
+    type: string
+    attribute: padding
+    description: 'Inset of the regions, a space token step (0 is full bleed).'
+  dividers:
+    type: boolean
+    default: False
+    attribute: dividers
+    description: 'Draws a divider between the header, footer and panels and the rest.'
+  startLabel:
+    type: string
+    attribute: start-label
+    description: 'Names the start panel and exposes it as a region.'
+  endLabel:
+    type: string
+    attribute: end-label
+    description: 'Names the end panel and exposes it as a region.'
+
+slots:
+  default: The main content.
+  header: Top region.
+  start: Panel at the inline start.
+  end: Panel at the inline end.
+  footer: Bottom region.
+
+states: [enabled]
+
+tokens:
+  divider: border.subtle
+
+a11y:
+  role: 'none (a labelled panel is a region)'
+  name: 'Panels are named with start-label and end-label.'
+  keyboard: []
+  notes:
+    - 'Adds no landmarks: und-app-shell owns the page shell.'
+    - 'Regions without content take no space; panels mirror in RTL.'
+    - 'A scrolling content region needs a focusable child or a tabindex on a wrapper so keyboard users can scroll it.'
+
+platforms:
+  web:
+    element: und-layout
+    cssClass: .und-layout
+    notes: 'The CSS twin uses .und-layout with __header, __middle, __start, __content, __end, __footer, __panel and --auto, --dividers.'
+  flutter:
+    mapping: 'Column with Expanded middle row.'
+  swiftui:
+    mapping: 'VStack with HStack.'
+  compose:
+    mapping: 'Column with weighted Row.'
+  react-native:
+    mapping: 'Flex column.'

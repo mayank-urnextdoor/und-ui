@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: item
+name: Item
+tag: und-item
+specVersion: 0.1.0
+summary: 'The universal row: marker, start content, label, description and end content.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [base, marker, start, label, description, end, action]
+
+props:
+  align:
+    type: enum
+    values: [center, start, first-line]
+    default: 'center'
+    attribute: align
+    description: 'Vertical alignment of the start and end slots.'
+  density:
+    type: enum
+    values: [compact, balanced, spacious]
+    default: 'balanced'
+    attribute: density
+    description: 'Block padding: 4, 8 or 12px (and 12px inline when spacious).'
+  layout:
+    type: enum
+    values: [stacked, inline]
+    default: 'stacked'
+    attribute: layout
+    description: 'Description under the label, or on one line with it.'
+  labelLines:
+    type: number
+    attribute: label-lines
+    description: 'Lines before the label truncates.'
+  descriptionLines:
+    type: number
+    attribute: description-lines
+    description: 'Lines before the description truncates.'
+  interactive:
+    type: boolean
+    default: False
+    attribute: interactive
+    description: 'Makes the whole row one button.'
+  href:
+    type: string
+    attribute: href
+    description: 'Makes the whole row one link (safe URLs only).'
+  target:
+    type: string
+    attribute: target
+    description: 'Link target; a target other than _self adds rel noopener noreferrer.'
+  rel:
+    type: string
+    attribute: rel
+    description: 'Link relationship.'
+  highlighted:
+    type: boolean
+    default: False
+    attribute: highlighted
+    description: 'Draws the hover or keyboard-focus look for a parent that drives highlight.'
+  selected:
+    type: boolean
+    default: False
+    attribute: selected
+    description: 'Draws the selected look and exposes it as aria-selected or aria-current.'
+  disabled:
+    type: boolean
+    default: False
+    attribute: disabled
+    description: 'Disabled; an interactive row stays focusable but cannot activate.'
+
+slots:
+  default: The label.
+  description: Secondary text.
+  start: Icon, avatar or checkbox before the label.
+  end: Badge, timestamp or action after the label.
+  marker: A list bullet or counter before the start content.
+
+states: [enabled, hovered, focused, selected, disabled]
+
+tokens:
+  radius: radius.control
+  selected.background: accent.bg
+  hover.background: bg.subtle
+
+a11y:
+  role: 'none (static), button or link (interactive, on the inner element)'
+  name: 'The label and description text.'
+  keyboard:
+    - key: Tab
+      action: One tab stop on an interactive row; start and end controls are their own stops.
+    - key: Enter / Space
+      action: Activates an interactive row (native button) or follows the link (Enter).
+  notes:
+    - 'One focusable control per row: the invisible action stretches over the row, so there is no second tab stop.'
+    - 'selected sets aria-selected when the host role allows it (option, tab, row, gridcell, treeitem) and aria-current otherwise; an author aria-current wins.'
+    - 'A disabled link drops its address so no path can navigate.'
+    - 'Forced colors: the selected row uses Highlight and HighlightText.'
+
+platforms:
+  web:
+    element: und-item
+    cssClass: .und-item
+    notes: 'The CSS twin uses .und-item with __start, __content, __label, __description, __end, __marker, __action children and --compact, --spacious, --inline, --align-start, --align-first-line, --interactive, --selected, --highlighted, --disabled modifiers.'
+  flutter:
+    mapping: 'ListTile.'
+  swiftui:
+    mapping: 'HStack row with a Button label.'
+  compose:
+    mapping: 'ListItem.'
+  react-native:
+    mapping: 'Pressable row.'

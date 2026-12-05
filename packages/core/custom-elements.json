@@ -24436,6 +24436,426 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/item/item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The universal row: an optional marker, start content, a label with an\noptional description, and end content. Use it as the building block of\nlists, menus, contact rows and notification rows.\n\nIt is static by default. Set `interactive` and it becomes one button for\nthe whole row (the click event reaches the host); set `href` and it becomes\none link. Either way the label and description are the accessible name and\nthe row adds exactly one tab stop. Controls placed in the `start` or `end`\nslots stay separately clickable. For a row that must carry a widget role\n(`role=\"option\"`) set the role on the host and leave `interactive` off:\nthe parent widget owns keyboard access.\n\n`selected` always draws the selected look; it is exposed as `aria-selected`\nwhen the host role allows it and as `aria-current` otherwise.",
+          "name": "UndItem",
+          "cssProperties": [
+            {
+              "description": "Inline padding (8px, 12px when spacious).",
+              "name": "--und-item-inset-inline"
+            },
+            {
+              "description": "Gap between the parts.",
+              "name": "--und-item-gap"
+            },
+            {
+              "description": "Label color.",
+              "name": "--und-item-label-color"
+            },
+            {
+              "description": "Description color.",
+              "name": "--und-item-description-color"
+            },
+            {
+              "description": "Corner radius of the row.",
+              "name": "--und-item-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The row.",
+              "name": "base"
+            },
+            {
+              "description": "The invisible button or link that makes the row clickable.",
+              "name": "action"
+            },
+            {
+              "description": "Wraps the label.",
+              "name": "label"
+            },
+            {
+              "description": "Wraps the description.",
+              "name": "description"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label.",
+              "name": ""
+            },
+            {
+              "description": "Secondary text under (or beside) the label.",
+              "name": "description"
+            },
+            {
+              "description": "Content before the label: an icon, avatar or checkbox.",
+              "name": "start"
+            },
+            {
+              "description": "Content after the label: a badge, timestamp or action.",
+              "name": "end"
+            },
+            {
+              "description": "A list bullet or counter before the start content.",
+              "name": "marker"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-item'"
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'center' | 'start' | 'first-line'"
+              },
+              "description": "Vertical alignment of the start and end slots: `center` on the whole\ntext block, `start` on its top, `first-line` on the label's first line.",
+              "attribute": "align",
+              "default": "'center'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "'compact' | 'balanced' | 'spacious'"
+              },
+              "description": "Block padding: `compact` (4px), `balanced` (8px) or `spacious` (12px,\nand 12px inline).",
+              "attribute": "density",
+              "default": "'balanced'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "'stacked' | 'inline'"
+              },
+              "description": "`stacked` puts the description under the label; `inline` keeps both on\none line, with the description ellipsizing first.",
+              "attribute": "layout",
+              "default": "'stacked'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelLines",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Lines before the label truncates with an ellipsis.",
+              "attribute": "label-lines"
+            },
+            {
+              "kind": "field",
+              "name": "descriptionLines",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Lines before the description truncates with an ellipsis.",
+              "attribute": "description-lines"
+            },
+            {
+              "kind": "field",
+              "name": "interactive",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the whole row one button. Listen for `click` on the element.\nIgnored with `href`.",
+              "attribute": "interactive",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Makes the whole row one link. Only http(s), mailto, tel and relative URLs\nare linked.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target. Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship.",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "highlighted",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the hover or keyboard-focus look (for a parent that drives\nhighlight, such as a listbox).",
+              "attribute": "highlighted",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the selected look and exposes the state to assistive technology.",
+              "attribute": "selected",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disabled. An interactive row stays focusable but cannot activate.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#presence",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new SlotPresenceController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#ownsCurrent",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#guardDisabled",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#isAction",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#clamp",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "lines",
+                  "type": {
+                    "text": "number | undefined"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "align",
+              "type": {
+                "text": "'center' | 'start' | 'first-line'"
+              },
+              "description": "Vertical alignment of the start and end slots: `center` on the whole\ntext block, `start` on its top, `first-line` on the label's first line.",
+              "fieldName": "align",
+              "attribute": "align",
+              "default": "'center'"
+            },
+            {
+              "name": "density",
+              "type": {
+                "text": "'compact' | 'balanced' | 'spacious'"
+              },
+              "description": "Block padding: `compact` (4px), `balanced` (8px) or `spacious` (12px,\nand 12px inline).",
+              "fieldName": "density",
+              "attribute": "density",
+              "default": "'balanced'"
+            },
+            {
+              "name": "layout",
+              "type": {
+                "text": "'stacked' | 'inline'"
+              },
+              "description": "`stacked` puts the description under the label; `inline` keeps both on\none line, with the description ellipsizing first.",
+              "fieldName": "layout",
+              "attribute": "layout",
+              "default": "'stacked'"
+            },
+            {
+              "name": "label-lines",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Lines before the label truncates with an ellipsis.",
+              "fieldName": "labelLines",
+              "attribute": "label-lines"
+            },
+            {
+              "name": "description-lines",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Lines before the description truncates with an ellipsis.",
+              "fieldName": "descriptionLines",
+              "attribute": "description-lines"
+            },
+            {
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the whole row one button. Listen for `click` on the element.\nIgnored with `href`.",
+              "fieldName": "interactive",
+              "attribute": "interactive",
+              "default": "false"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Makes the whole row one link. Only http(s), mailto, tel and relative URLs\nare linked.",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target. Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
+              "fieldName": "target",
+              "attribute": "target"
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship.",
+              "fieldName": "rel",
+              "attribute": "rel"
+            },
+            {
+              "name": "highlighted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the hover or keyboard-focus look (for a parent that drives\nhighlight, such as a listbox).",
+              "fieldName": "highlighted",
+              "attribute": "highlighted",
+              "default": "false"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws the selected look and exposes the state to assistive technology.",
+              "fieldName": "selected",
+              "attribute": "selected",
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disabled. An interactive row stays focusable but cannot activate.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The row is selected.",
+              "name": "selected"
+            },
+            {
+              "description": "The row is a button or link.",
+              "name": "interactive"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-item",
+          "customElement": true,
+          "summary": "A row of marker, start content, label, description and end content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndItem",
+          "declaration": {
+            "name": "UndItem",
+            "module": "src/components/item/item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/kbd/kbd.ts",
       "declarations": [
         {
@@ -24499,6 +24919,241 @@
           "declaration": {
             "name": "UndKbd",
             "module": "src/components/kbd/kbd.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/layout/layout.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Arranges a page or a bounded container into header, start panel, content,\nend panel and footer. The content scrolls inside the layout (`height=\"fill\"`,\nthe default) or the page scrolls (`height=\"auto\"`). Regions without content\ntake no space, the panels sit at the inline start and end (mirrored in\nRTL), and header, footer and content share one inset.\n\n`content-width` caps the readable width: the header, content and footer\ninsets grow so their children line up to that width, while the scrollbar\nstays at the outer edge. With side panels the panels keep the outer edges.\n`und-app-shell` owns the page landmarks; this is the plain arrangement\nprimitive, so it adds no roles. Give a panel a name with `start-label` or\n`end-label` to expose it as a labelled region. A content region that\nscrolls needs a focusable child or `tabindex=\"0\"` on a wrapper so keyboard\nusers can scroll it.",
+          "name": "UndLayout",
+          "cssProperties": [
+            {
+              "description": "Maximum aligned width (same as `content-width`).",
+              "name": "--und-layout-content-width"
+            },
+            {
+              "description": "Width of the start panel (default 16rem).",
+              "name": "--und-layout-start-width"
+            },
+            {
+              "description": "Width of the end panel (default 16rem).",
+              "name": "--und-layout-end-width"
+            },
+            {
+              "description": "Color of the dividers.",
+              "name": "--und-layout-divider-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The layout box.",
+              "name": "base"
+            },
+            {
+              "description": "The header region.",
+              "name": "header"
+            },
+            {
+              "description": "The start panel.",
+              "name": "start"
+            },
+            {
+              "description": "The scrolling content region.",
+              "name": "content"
+            },
+            {
+              "description": "The end panel.",
+              "name": "end"
+            },
+            {
+              "description": "The footer region.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The main content.",
+              "name": ""
+            },
+            {
+              "description": "Top region.",
+              "name": "header"
+            },
+            {
+              "description": "Panel at the inline start.",
+              "name": "start"
+            },
+            {
+              "description": "Panel at the inline end.",
+              "name": "end"
+            },
+            {
+              "description": "Bottom region.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-layout'"
+            },
+            {
+              "kind": "field",
+              "name": "height",
+              "privacy": "public",
+              "type": {
+                "text": "'fill' | 'auto'"
+              },
+              "description": "`fill` fits the container and scrolls the content inside; `auto` grows\nwith the content and lets the page scroll.",
+              "attribute": "height",
+              "default": "'fill'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "contentWidth",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Maximum width the header, content and footer children align to, as any\nCSS length (`60ch`, `960px`).",
+              "attribute": "content-width"
+            },
+            {
+              "kind": "field",
+              "name": "padding",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inset of the regions, a space token step (`0` is full bleed).",
+              "attribute": "padding",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dividers",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a divider between the header, the footer and the panels and the rest.",
+              "attribute": "dividers",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "startLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Names the start panel and exposes it as a region.",
+              "attribute": "start-label"
+            },
+            {
+              "kind": "field",
+              "name": "endLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Names the end panel and exposes it as a region.",
+              "attribute": "end-label"
+            },
+            {
+              "kind": "field",
+              "name": "#presence",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new SlotPresenceController(this)"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "height",
+              "type": {
+                "text": "'fill' | 'auto'"
+              },
+              "description": "`fill` fits the container and scrolls the content inside; `auto` grows\nwith the content and lets the page scroll.",
+              "fieldName": "height",
+              "attribute": "height",
+              "default": "'fill'"
+            },
+            {
+              "name": "content-width",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Maximum width the header, content and footer children align to, as any\nCSS length (`60ch`, `960px`).",
+              "fieldName": "contentWidth",
+              "attribute": "content-width"
+            },
+            {
+              "name": "padding",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Inset of the regions, a space token step (`0` is full bleed).",
+              "fieldName": "padding",
+              "attribute": "padding"
+            },
+            {
+              "name": "dividers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a divider between the header, the footer and the panels and the rest.",
+              "fieldName": "dividers",
+              "attribute": "dividers",
+              "default": "false"
+            },
+            {
+              "name": "start-label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Names the start panel and exposes it as a region.",
+              "fieldName": "startLabel",
+              "attribute": "start-label"
+            },
+            {
+              "name": "end-label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Names the end panel and exposes it as a region.",
+              "fieldName": "endLabel",
+              "attribute": "end-label"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-layout",
+          "customElement": true,
+          "summary": "Header, start, content, end and footer regions with scroll containment."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndLayout",
+          "declaration": {
+            "name": "UndLayout",
+            "module": "src/components/layout/layout.ts"
           }
         }
       ]
@@ -29753,6 +30408,654 @@
           "declaration": {
             "name": "UndMultiSelect",
             "module": "src/components/multi-select/multi-select.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/nav-icon/nav-icon.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A circular accent badge around an icon, the logo mark of a navigation\nheading (a top bar or side navigation title). Decorative by default: the\nheading beside it carries the name. Give it `label` to expose the icon as an\nimage with that name.",
+          "name": "UndNavIcon",
+          "cssProperties": [
+            {
+              "description": "Diameter of the circle.",
+              "name": "--und-nav-icon-size"
+            },
+            {
+              "description": "Fill of the circle.",
+              "name": "--und-nav-icon-background"
+            },
+            {
+              "description": "Color of the icon.",
+              "name": "--und-nav-icon-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The circle.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The icon (an `und-icon` or an inline SVG).",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-nav-icon'"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name. Without it the icon is decorative and hidden from\nassistive technology.",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name. Without it the icon is decorative and hidden from\nassistive technology.",
+              "fieldName": "label",
+              "attribute": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-nav-icon",
+          "customElement": true,
+          "summary": "A round accent-colored container for a navigation logo icon."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndNavIcon",
+          "declaration": {
+            "name": "UndNavIcon",
+            "module": "src/components/nav-icon/nav-icon.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/nav-item/nav-item.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "navItemStyles",
+          "default": "css` @layer und.components { .item { --_height: var(--und-control-height-md, 2.5rem); box-sizing: border-box; display: flex; align-items: center; gap: var(--und-space-2, 0.5rem); inline-size: 100%; /* A minimum, so the row grows with a larger text size. */ min-block-size: var(--_height); padding-block: 0; padding-inline: var(--und-space-2, 0.5rem); border: 0; border-radius: var(--und-nav-item-radius, var(--und-radius-control, 6px)); background-color: transparent; color: var(--und-fg-default, #1c2024); cursor: pointer; font: inherit; font-size: var(--und-text-body-sm-size, 0.875rem); font-weight: var(--und-font-weight-normal, 400); line-height: var(--und-text-body-sm-lh, 1.45); text-align: start; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color var(--und-duration-fast, 175ms) var(--und-ease-move, ease); } :host([size='sm']) .item { --_height: var(--und-control-height-sm, 2rem); padding-inline: var(--und-space-1, 0.25rem); } :host([size='lg']) .item { --_height: var(--und-control-height-lg, 3rem); } @media (hover: hover) { .item:hover:not(.disabled) { background-color: var(--und-bg-subtle, #f1f2f5); } } .item:active:not(.disabled) { background-color: var(--und-bg-muted, #e8e8ec); } .item:focus-visible { outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1); outline-offset: calc(-1 * var(--und-focus-ring-width, 2px)); } .item.disabled { color: var(--und-fg-disabled, #b9bbc6); cursor: default; } @media (prefers-reduced-motion: reduce) { .item { transition-duration: 0s; } } } `",
+          "description": "The shared navigation row look; reused by `und-nav-menu-item`."
+        },
+        {
+          "kind": "class",
+          "description": "A navigation row for a side bar, a drawer or a custom menu. It is a native\nlink with `href` and a native button without. `current` marks the page you\nare on (`aria-current=\"page\"`) with a deemphasized fill and a medium weight\n(Highlight in forced colors). A disabled link drops its address, so no path\ncan navigate.",
+          "name": "UndNavItem",
+          "cssProperties": [
+            {
+              "description": "Corner radius.",
+              "name": "--und-nav-item-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The link or button.",
+              "name": "base"
+            },
+            {
+              "description": "Wraps the label.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label.",
+              "name": ""
+            },
+            {
+              "description": "An icon before the label.",
+              "name": "start"
+            },
+            {
+              "description": "A badge or hint after the label.",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-nav-item'"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size: `sm`, `md` or `lg` (minimum height 32, 40 or 48px).",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the current page (`aria-current=\"page\"`).",
+              "attribute": "current",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the item. A disabled link has no destination.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Renders a native link. Only http(s), mailto, tel and relative URLs are\nlinked.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target. Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship.",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name for an icon-only item.",
+              "attribute": "label"
+            },
+            {
+              "kind": "method",
+              "name": "#body",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size: `sm`, `md` or `lg` (minimum height 32, 40 or 48px).",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the current page (`aria-current=\"page\"`).",
+              "fieldName": "current",
+              "attribute": "current",
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the item. A disabled link has no destination.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Renders a native link. Only http(s), mailto, tel and relative URLs are\nlinked.",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target. Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
+              "fieldName": "target",
+              "attribute": "target"
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship.",
+              "fieldName": "rel",
+              "attribute": "rel"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name for an icon-only item.",
+              "fieldName": "label",
+              "attribute": "label"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The item marks the current page.",
+              "name": "current"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-nav-item",
+          "customElement": true,
+          "summary": "A navigation link or button row with a current-page state."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "navItemStyles",
+          "declaration": {
+            "name": "navItemStyles",
+            "module": "src/components/nav-item/nav-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndNavItem",
+          "declaration": {
+            "name": "UndNavItem",
+            "module": "src/components/nav-item/nav-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/nav-menu/nav-menu-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A row of an `und-nav-menu`: an optional icon, a label and an optional\ndescription. With `href` it follows the link (http(s), mailto, tel and\nrelative URLs only; a modified click opens a new tab) and closes the menu;\nwithout it, listen for `click`. A disabled item takes focus but does\nnothing, so it stays discoverable.",
+          "name": "UndNavMenuItem",
+          "cssParts": [
+            {
+              "description": "Wraps the label.",
+              "name": "label"
+            },
+            {
+              "description": "Wraps the description.",
+              "name": "description"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label.",
+              "name": ""
+            },
+            {
+              "description": "Secondary text under the label.",
+              "name": "description"
+            },
+            {
+              "description": "An icon before the label.",
+              "name": "start"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-nav-menu-item'"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Follows this address when chosen. Only http(s), mailto, tel and relative\nURLs are followed.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target. Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship.",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the item. It takes focus but cannot be chosen.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#presence",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new SlotPresenceController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Follows this address when chosen. Only http(s), mailto, tel and relative\nURLs are followed.",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target. Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
+              "fieldName": "target",
+              "attribute": "target"
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship.",
+              "fieldName": "rel",
+              "attribute": "rel"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the item. It takes focus but cannot be chosen.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-nav-menu-item",
+          "customElement": true,
+          "summary": "An item of a navigation menu."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndNavMenuItem",
+          "declaration": {
+            "name": "UndNavMenuItem",
+            "module": "src/components/nav-menu/nav-menu-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/nav-menu/nav-menu.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The menu inside a navigation heading's popover: a vertical `role=\"menu\"`\nof `und-nav-menu-item` rows with arrow-key, Home, End and typeahead\nnavigation. It has no trigger of its own. Put it in a popover (or an\nexpanded side navigation) and listen for `und-close`, which fires when an\nitem is chosen or Escape is pressed, so the host can dismiss itself.\nThe menu holds one tab stop; disabled items are skipped by Tab and by the\narrow keys alike but stay announced.",
+          "name": "UndNavMenu",
+          "cssProperties": [
+            {
+              "description": "Minimum width (160, 200 or 240px by size).",
+              "name": "--und-nav-menu-min-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The menu surface.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`und-nav-menu-item` elements (and `und-divider`).",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-nav-menu'"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size: `sm` (160px), `md` (200px) or `lg` (240px) minimum width. The items\ntake their padding from it.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the menu, when its heading does not name it through\n`aria-labelledby`.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "#dir",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RovingTabindexController(this, { getItems: () => this.items, orientation: 'vertical', getDirection: () => this.#dir.dir, // Disabled rows stay inert but take focus, as in the Astryx menu. isDisabled: () => false, })"
+            },
+            {
+              "kind": "field",
+              "name": "#typeahead",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new TypeaheadController(this, { getItems: () => this.items, getActiveIndex: () => this.items.findIndex((item) => item === document.activeElement), onMatch: (index) => this.#roving.focusItem(index), getLabel: (item) => item.textContent ?? '', })"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "description": "The menu items, in DOM order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onChoose",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onSlot",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ reason: 'select' | 'escape' }>"
+              },
+              "description": "An item was chosen or Escape was pressed.",
+              "name": "und-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size: `sm` (160px), `md` (200px) or `lg` (240px) minimum width. The items\ntake their padding from it.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the menu, when its heading does not name it through\n`aria-labelledby`.",
+              "fieldName": "label",
+              "attribute": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-nav-menu",
+          "customElement": true,
+          "summary": "A vertical menu of navigation items for a heading popover."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndNavMenu",
+          "declaration": {
+            "name": "UndNavMenu",
+            "module": "src/components/nav-menu/nav-menu.ts"
           }
         }
       ]
@@ -38000,6 +39303,59 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/shared/activate-link.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "activateLink",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "name": "source",
+              "optional": true,
+              "type": {
+                "text": "MouseEvent | KeyboardEvent"
+              }
+            }
+          ],
+          "description": "Follows `href` the way a click on an anchor would, for rows that carry a\nwidget role (menu item, option) and therefore cannot contain a real link.\nThe URL goes through the allowlist; a modified click keeps its meaning\n(new tab, new window) because its modifier keys are forwarded."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "activateLink",
+          "declaration": {
+            "name": "activateLink",
+            "module": "src/components/shared/activate-link.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/shared/calendar-picker.ts",
       "declarations": [
         {
@@ -39601,6 +40957,74 @@
           "declaration": {
             "name": "adoptLightStyles",
             "module": "src/components/shared/light-styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/shared/slot-presence.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Tracks which named slots of an element have content (`''` is the default\r\nslot) so a wrapper can collapse when its slot is empty. Wire it up with\r\n`@slotchange=${presence.onSlotChange}` on each slot.",
+          "name": "SlotPresenceController",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#host",
+              "privacy": "private",
+              "type": {
+                "text": "ReactiveControllerHost"
+              },
+              "readonly": true,
+              "default": "host"
+            },
+            {
+              "kind": "field",
+              "name": "#present",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Set<string>()"
+            },
+            {
+              "kind": "method",
+              "name": "hostConnected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "has",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "default": "''"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "onSlotChange"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SlotPresenceController",
+          "declaration": {
+            "name": "SlotPresenceController",
+            "module": "src/components/shared/slot-presence.ts"
           }
         }
       ]
@@ -41598,6 +43022,325 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/snap-paging/snap-paging.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "viewPages",
+          "return": {
+            "type": {
+              "text": "number[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "stops",
+              "type": {
+                "text": "readonly number[]"
+              }
+            },
+            {
+              "name": "anchor",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "The view pages starting from stop `anchor`: each page lies on the stop\nnearest one view further on, and at least one stop on."
+        },
+        {
+          "kind": "class",
+          "description": "A row of items that pages the way a phone does: a flick moves one view\n(`pages=\"view\"`, the default) or one item (`pages=\"item\"`) and never skips\npast the next stop, under a finger and on a trackpad swipe. It builds on\nCSS scroll snapping (`scroll-snap-type` and `scroll-snap-stop: always`), so\nthere is no gesture code to load; the element only works out which items\nare page stops when a view holds several.\n\nChildren are the pages. In `pages=\"view\"` mode the element writes\n`data-und-page-start` on the children that start a page. The row scrolls\nwith the keyboard once focused (it is a labelled, focusable group), and\n`previous()`, `next()` and `goTo()` move it from code. Use it for onboarding\nscreens or a photo strip read one view at a time; leave plain scrolling for\nrows people scan quickly.",
+          "name": "UndSnapPaging",
+          "cssProperties": [
+            {
+              "description": "Gap between items.",
+              "name": "--und-snap-paging-gap"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The scrolling row.",
+              "name": "row"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The items of the row.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-snap-paging'"
+            },
+            {
+              "kind": "field",
+              "name": "pages",
+              "privacy": "public",
+              "type": {
+                "text": "'view' | 'item'"
+              },
+              "description": "What one flick moves: `view` lands on the item start nearest one\nviewport on; `item` moves one item.",
+              "attribute": "pages",
+              "default": "'view'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the scrolling row.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The settled page, from 0.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "pageCount",
+              "type": {
+                "text": "number"
+              },
+              "description": "The number of pages.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#page",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#stopIndexes",
+              "privacy": "private",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#resizeObserver",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#scrollTimer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#row",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#items",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#rtl",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#stops",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number[]"
+                }
+              },
+              "description": "Distance of every item's start edge from the row's start edge."
+            },
+            {
+              "kind": "method",
+              "name": "#measure",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#currentPage",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "description": "The page whose stop is nearest the current scroll position."
+            },
+            {
+              "kind": "method",
+              "name": "#settle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "announce",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onScroll",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "goTo",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Scrolls to a page (from 0)."
+            },
+            {
+              "kind": "method",
+              "name": "next",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Scrolls to the next page."
+            },
+            {
+              "kind": "method",
+              "name": "previous",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Scrolls to the previous page."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ page: number; pages: number }>"
+              },
+              "description": "The settled page changed.",
+              "name": "und-page-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "pages",
+              "type": {
+                "text": "'view' | 'item'"
+              },
+              "description": "What one flick moves: `view` lands on the item start nearest one\nviewport on; `item` moves one item.",
+              "fieldName": "pages",
+              "attribute": "pages",
+              "default": "'view'"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the scrolling row.",
+              "fieldName": "label",
+              "attribute": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-snap-paging",
+          "customElement": true,
+          "summary": "A scrolling row that moves one view or one item per flick."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "viewPages",
+          "declaration": {
+            "name": "viewPages",
+            "module": "src/components/snap-paging/snap-paging.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndSnapPaging",
+          "declaration": {
+            "name": "UndSnapPaging",
+            "module": "src/components/snap-paging/snap-paging.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/spinner/spinner.ts",
       "declarations": [
         {
@@ -42474,6 +44217,568 @@
           "declaration": {
             "name": "UndStepper",
             "module": "src/components/stepper/stepper.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/swipe/swipe-action.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One action of an `und-swipe` panel: a native button that fills the\nrevealed area, with an optional icon above its label. Listen for `click`\n(or the `und-swipe-action` event on the row, which also closes it).",
+          "name": "UndSwipeAction",
+          "cssProperties": [
+            {
+              "description": "Minimum width of the action (default 4.5rem).",
+              "name": "--und-swipe-action-min-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The button.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label.",
+              "name": ""
+            },
+            {
+              "description": "An icon above the label.",
+              "name": "start"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-swipe-action'"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'accent' | 'neutral' | 'danger' | 'success' | 'warning'"
+              },
+              "description": "Color: `accent`, `neutral`, `danger`, `success` or `warning`.",
+              "attribute": "variant",
+              "default": "'accent'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the action.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name when the visible label is an icon only.",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'accent' | 'neutral' | 'danger' | 'success' | 'warning'"
+              },
+              "description": "Color: `accent`, `neutral`, `danger`, `success` or `warning`.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'accent'"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the action.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name when the visible label is an icon only.",
+              "fieldName": "label",
+              "attribute": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-swipe-action",
+          "customElement": true,
+          "summary": "An action revealed by swiping an `und-swipe` row."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndSwipeAction",
+          "declaration": {
+            "name": "UndSwipeAction",
+            "module": "src/components/swipe/swipe-action.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/swipe/swipe.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A row that uncovers actions when it is swiped sideways, the way a mail row\nshows Archive and Delete on a phone. Put the row in the default slot and\n`und-swipe-action` buttons in the `leading` (uncovered by dragging toward\nthe inline end) and `trailing` slots. A finger, a pen or a trackpad's\ntwo-finger swipe drags the row; a mouse drag and a mouse wheel never do,\nand a mostly vertical drag stays the scroller's.\n\nThe gesture is a touch accelerator and never the only path to a verb: every\naction must also be reachable through the row's own content (a menu or a\nbutton). So the panels are `inert` while the row is closed and no hidden\nbutton is a tab stop. An open row closes on a tap on its content (which\nactivates nothing), on a press elsewhere, when the page scrolls, on Escape\nand after an action runs.\n\n`behavior=\"commit\"` runs the outermost action when the swipe goes far\nenough, instead of resting open. Clip the inline axis of the element that\nholds the rows (`overflow-inline: clip`) if rows sit beside each other.",
+          "name": "UndSwipe",
+          "cssProperties": [
+            {
+              "description": "Background of the row (opaque, so it hides the panels).",
+              "name": "--und-swipe-surface"
+            },
+            {
+              "description": "Settle duration.",
+              "name": "--und-swipe-duration"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The row, drawn above the panels.",
+              "name": "surface"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The row content.",
+              "name": ""
+            },
+            {
+              "description": "`und-swipe-action` elements uncovered by dragging toward the inline end.",
+              "name": "leading"
+            },
+            {
+              "description": "`und-swipe-action` elements uncovered by dragging toward the inline start.",
+              "name": "trailing"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-swipe'"
+            },
+            {
+              "kind": "field",
+              "name": "behavior",
+              "privacy": "public",
+              "type": {
+                "text": "'reveal' | 'commit'"
+              },
+              "description": "What a swipe does: `reveal` rests the row open with every action a real\nbutton; `commit` runs the outermost action when the swipe goes far enough.",
+              "attribute": "behavior",
+              "default": "'reveal'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "'leading' | 'trailing' | null"
+              },
+              "description": "The side currently open (`leading` or `trailing`), if any. Set it to\nopen a side from code, or remove it to close.",
+              "attribute": "open",
+              "default": "null",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns the gesture off. The actions stay in the DOM.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#offset",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#dragging",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "#setDragging",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#pointer",
+              "privacy": "private",
+              "type": {
+                "text": "{ id: number; x: number; y: number; start: number; locked: boolean } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#samples",
+              "privacy": "private",
+              "type": {
+                "text": "{ x: number; t: number }[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#wheelTimer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sign",
+              "privacy": "private",
+              "type": {
+                "text": "1 | -1"
+              },
+              "description": "`1` when the inline end is physically right.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#panelWidth",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "SwipeSide"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#setOffset",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "offset",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Moves the row to a logical offset (positive: toward the inline end)."
+            },
+            {
+              "kind": "method",
+              "name": "#restingOffset",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "SwipeSide | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "openSide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "SwipeSide"
+                  }
+                }
+              ],
+              "description": "Opens a side."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the row."
+            },
+            {
+              "kind": "method",
+              "name": "#watchOutside",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#unwatchOutside",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onOutside",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onScrollOutside",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClickCapture",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerEnd",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onWheel",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#drag",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "offset",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Follows the gesture, clamped to the panels' widths."
+            },
+            {
+              "kind": "method",
+              "name": "#release",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "velocity",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#outermost",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "side",
+                  "type": {
+                    "text": "SwipeSide"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<SwipeChangeDetail>"
+              },
+              "description": "The open side changed.",
+              "name": "und-swipe-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<SwipeActionDetail>"
+              },
+              "description": "An action was activated.",
+              "name": "und-swipe-action"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "behavior",
+              "type": {
+                "text": "'reveal' | 'commit'"
+              },
+              "description": "What a swipe does: `reveal` rests the row open with every action a real\nbutton; `commit` runs the outermost action when the swipe goes far enough.",
+              "fieldName": "behavior",
+              "attribute": "behavior",
+              "default": "'reveal'"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "'leading' | 'trailing' | null"
+              },
+              "description": "The side currently open (`leading` or `trailing`), if any. Set it to\nopen a side from code, or remove it to close.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "null"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns the gesture off. The actions stay in the DOM.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-swipe",
+          "customElement": true,
+          "summary": "A row that uncovers actions when swiped sideways."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndSwipe",
+          "declaration": {
+            "name": "UndSwipe",
+            "module": "src/components/swipe/swipe.ts"
           }
         }
       ]
@@ -49718,7 +52023,7 @@
         },
         {
           "kind": "class",
-          "description": "A group of toggle buttons with single or multiple selection. Items are\n`und-button` / `und-icon-button` (or native `<button>`) children with a\n`value`; the group owns their pressed state (`aria-pressed`), keeps one\ntab stop (arrow keys, Home and End move between items, mirrored in RTL\nfor the horizontal layout) and submits the pressed values under `name`\nthrough `ElementInternals` (one entry per pressed item). In single mode,\npressing the pressed item clears the selection unless `required` is set.",
+          "description": "A group of toggle buttons with single or multiple selection. Items are\r\n`und-button` / `und-icon-button` (or native `<button>`) children with a\r\n`value`; the group owns their pressed state (`aria-pressed`), keeps one\r\ntab stop (arrow keys, Home and End move between items, mirrored in RTL\r\nfor the horizontal layout) and submits the pressed values under `name`\r\nthrough `ElementInternals` (one entry per pressed item). In single mode,\r\npressing the pressed item clears the selection unless `required` is set.",
           "name": "UndToggleButtonGroup",
           "cssProperties": [
             {
@@ -49790,7 +52095,7 @@
               "type": {
                 "text": "string[]"
               },
-              "description": "Values of the pressed items. As an attribute: space-separated values\n(use the property for values that contain spaces). The initial value is\nwhat a form reset restores.",
+              "description": "Values of the pressed items. As an attribute: space-separated values\r\n(use the property for values that contain spaces). The initial value is\r\nwhat a form reset restores.",
               "attribute": "value",
               "default": "[]"
             },
@@ -49812,7 +52117,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Requires a selection: in single mode the pressed item cannot be cleared,\nand the form does not submit while nothing is pressed.",
+              "description": "Requires a selection: in single mode the pressed item cannot be cleared,\r\nand the form does not submit while nothing is pressed.",
               "attribute": "required",
               "default": "false",
               "reflects": true
@@ -50081,7 +52386,7 @@
               "type": {
                 "text": "string[]"
               },
-              "description": "Values of the pressed items. As an attribute: space-separated values\n(use the property for values that contain spaces). The initial value is\nwhat a form reset restores.",
+              "description": "Values of the pressed items. As an attribute: space-separated values\r\n(use the property for values that contain spaces). The initial value is\r\nwhat a form reset restores.",
               "fieldName": "value",
               "attribute": "value",
               "default": "[]"
@@ -50100,7 +52405,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Requires a selection: in single mode the pressed item cannot be cleared,\nand the form does not submit while nothing is pressed.",
+              "description": "Requires a selection: in single mode the pressed item cannot be cleared,\r\nand the form does not submit while nothing is pressed.",
               "fieldName": "required",
               "attribute": "required",
               "default": "false"
@@ -50181,6 +52486,1028 @@
           "declaration": {
             "name": "UndToggleButtonGroup",
             "module": "src/components/toggle-button-group/toggle-button-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/toggle-button/toggle-button.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A button that toggles between pressed and unpressed. It is `und-button`\nwith `toggle` always on and the Astryx look: a quiet ghost button that\ntakes a soft neutral fill and a semibold label when pressed (Highlight in\nforced colors). Use it for toolbar actions, view modes and formatting\ncontrols. For an on/off setting use `und-switch`.\n\nSwap icons with `data-when=\"pressed\"` and\n`data-when=\"unpressed\"` on elements in the `start` slot.\n\nEverything else (`size`, `disabled`, `loading`, `href`-less form behaviour,\n`und-pressed-change`, `pressed`, `label` for icon-only use) is inherited\nfrom `und-button`. Inside `und-toggle-button-group` the group owns the\npressed state.",
+          "name": "UndToggleButton",
+          "slots": [
+            {
+              "description": "The label.",
+              "name": "",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "An icon before the label (elements with `data-when` swap on press).",
+              "name": "start",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Content after the label.",
+              "name": "end",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-toggle-button'",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "toggle",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
+              "attribute": "toggle",
+              "default": "true",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'solid' | 'soft' | 'outline' | 'ghost' | 'link'"
+              },
+              "description": "Visual style.",
+              "attribute": "variant",
+              "default": "'ghost'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "typeof UndElement"
+                  }
+                },
+                {
+                  "name": "tagName",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element and the invoker commands fallback where it is needed.",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "referenceTarget",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'control'",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'neutral' | 'primary' | 'danger' | 'success' | 'warning'"
+              },
+              "description": "Color intent.",
+              "attribute": "tone",
+              "default": "'primary'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the button.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "description": "Behaviour inside a form, as on a native button. Ignored in link mode.",
+              "attribute": "type",
+              "default": "'button'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the button. It is removed from the tab order, as natively.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabledFocusable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
+              "attribute": "disabled-focusable",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
+              "attribute": "loading",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loadingLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text announced through a polite live region when `loading` turns on.",
+              "attribute": "loading-label",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data when this button submits the form.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value submitted with `name` when this button submits the form.",
+              "attribute": "value",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fullWidth",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stretches the button to the inline size of its container.",
+              "attribute": "full-width",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pressed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Pressed state of a toggle button. Setting it also exposes `aria-pressed`.",
+              "attribute": "pressed",
+              "default": "false",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "attribute": "href",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
+              "attribute": "target",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship (link mode).",
+              "attribute": "rel",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "download",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Downloads the linked resource, optionally under this file name (link mode).",
+              "attribute": "download",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "command",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
+              "attribute": "command",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "commandFor",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
+              "attribute": "commandfor",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form the button is associated with, if any.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Activates the button as a user click would (respects disabled and loading).",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#isToggle",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#disabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#blocked",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#control",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#linkCommandTarget",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the fallback's own record where unsupported).",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#handleClick",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#flip",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#submit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#content",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#renderLink",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ pressed: boolean }>"
+              },
+              "description": "About to change the pressed state. Cancelable.",
+              "name": "und-pressed-change",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UndButton",
+            "module": "/src/components/button/button.js"
+          },
+          "tagName": "und-toggle-button",
+          "customElement": true,
+          "summary": "A button with a pressed state.",
+          "cssParts": [
+            {
+              "description": "The native `<button>` (or `<a>` in link mode).",
+              "name": "base",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "The loading indicator.",
+              "name": "spinner",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            }
+          ],
+          "cssProperties": [
+            {
+              "description": "Fill color of the tone (solid variant, pressed toggles).",
+              "name": "--und-button-tone",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Fill color on hover.",
+              "name": "--und-button-tone-hover",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Text color on the fill.",
+              "name": "--und-button-on-tone",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Text color of the soft, outline, ghost and link variants.",
+              "name": "--und-button-tone-text",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Background of the soft variant and hover of outline/ghost.",
+              "name": "--und-button-tone-subtle",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Hover background of the soft variant.",
+              "name": "--und-button-tone-subtle-hover",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Border color of the outline variant.",
+              "name": "--und-button-tone-border",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Minimum block size (md).",
+              "name": "--und-button-height",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Inline padding (md).",
+              "name": "--und-button-padding-inline",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-button-radius",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Gap between icon slots and label.",
+              "name": "--und-button-gap",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Font size (md).",
+              "name": "--und-button-font-size",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "description": "Font weight.",
+              "name": "--und-button-font-weight",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'solid' | 'soft' | 'outline' | 'ghost' | 'link'"
+              },
+              "description": "Visual style.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'solid'",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'primary' | 'danger' | 'success' | 'warning'"
+              },
+              "description": "Color intent.",
+              "fieldName": "tone",
+              "attribute": "tone",
+              "default": "'primary'",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the button.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "description": "Behaviour inside a form, as on a native button. Ignored in link mode.",
+              "fieldName": "type",
+              "attribute": "type",
+              "default": "'button'",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the button. It is removed from the tab order, as natively.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "disabled-focusable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
+              "fieldName": "disabledFocusable",
+              "attribute": "disabled-focusable",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
+              "fieldName": "loading",
+              "attribute": "loading",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "loading-label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text announced through a polite live region when `loading` turns on.",
+              "fieldName": "loadingLabel",
+              "attribute": "loading-label",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
+              "fieldName": "label",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with the form data when this button submits the form.",
+              "fieldName": "name",
+              "attribute": "name",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value submitted with `name` when this button submits the form.",
+              "fieldName": "value",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "full-width",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stretches the button to the inline size of its container.",
+              "fieldName": "fullWidth",
+              "attribute": "full-width",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "toggle",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
+              "fieldName": "toggle",
+              "attribute": "toggle",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Pressed state of a toggle button. Setting it also exposes `aria-pressed`.",
+              "fieldName": "pressed",
+              "attribute": "pressed",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "fieldName": "href",
+              "attribute": "href",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
+              "fieldName": "target",
+              "attribute": "target",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link relationship (link mode).",
+              "fieldName": "rel",
+              "attribute": "rel",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "download",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Downloads the linked resource, optionally under this file name (link mode).",
+              "fieldName": "download",
+              "attribute": "download",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "command",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
+              "fieldName": "command",
+              "attribute": "command",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "name": "commandfor",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
+              "fieldName": "commandFor",
+              "attribute": "commandfor",
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndToggleButton",
+          "declaration": {
+            "name": "UndToggleButton",
+            "module": "src/components/toggle-button/toggle-button.ts"
           }
         }
       ]

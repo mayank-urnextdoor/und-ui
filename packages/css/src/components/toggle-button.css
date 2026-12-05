@@ -1,0 +1,39 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
+/*
+ * .und-toggle-button: the CSS-only twin of <und-toggle-button>. A modifier for
+ * the button twin: a quiet ghost button that takes a soft neutral fill and a
+ * semibold label when pressed. Flip aria-pressed yourself.
+ *
+ *   <button class="und-button und-button--ghost und-toggle-button"
+ *     type="button" aria-pressed="false">Bold</button>
+ *
+ * Swap icons with data-when="pressed" and data-when="unpressed" on children.
+ */
+@layer und.components {
+  .und-button.und-toggle-button[aria-pressed='true'] {
+    --_bg: color-mix(in srgb, currentcolor 12%, transparent);
+    --_bg-hover: color-mix(in srgb, currentcolor 16%, transparent);
+    --_fg: var(--und-fg-default, #1c2024);
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    box-shadow: none;
+    font-weight: var(--und-font-weight-semibold, 600);
+  }
+
+  .und-toggle-button[aria-pressed='false'] [data-when='pressed'],
+  .und-toggle-button[aria-pressed='true'] [data-when='unpressed'] {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    .und-button.und-toggle-button[aria-pressed='true'],
+    .und-button.und-toggle-button[aria-pressed='true']:hover {
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}

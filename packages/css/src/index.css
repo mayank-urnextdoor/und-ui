@@ -81,5 +81,12 @@
 @import url('./components/tab-menu.css');
 @import url('./components/top-nav.css');
 @import url('./components/date-field.css');
+
 /* Wave 3: Astryx parity components. */
 @import url('./components/indicator.css');
+@import url('./components/item.css');
+@import url('./components/layout.css');
+@import url('./components/nav-icon.css');
+@import url('./components/nav-item.css');
+@import url('./components/snap-paging.css');
+@import url('./components/toggle-button.css');

@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: nav-icon
+name: Nav icon
+tag: und-nav-icon
+specVersion: 0.1.0
+summary: 'A circular accent badge around a navigation logo icon.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [base, icon]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name; without it the icon is decorative.'
+
+slots:
+  default: The icon.
+
+states: [enabled]
+
+tokens:
+  background: accent.solid
+  icon: fg.on-accent
+
+a11y:
+  role: 'img when labelled, otherwise none (aria-hidden)'
+  name: 'The label attribute.'
+  keyboard: []
+  notes:
+    - 'Decorative by default; the heading beside it carries the name.'
+    - 'Forced colors: an outlined circle in CanvasText.'
+
+platforms:
+  web:
+    element: und-nav-icon
+    cssClass: .und-nav-icon
+  flutter:
+    mapping: 'CircleAvatar.'
+  swiftui:
+    mapping: 'Circle with an Image.'
+  compose:
+    mapping: 'Box with CircleShape.'
+  react-native:
+    mapping: 'View with a round border.'

@@ -108,3 +108,11 @@ export * from './time-input.js';
 export * from './date-time-input.js';
 // Wave 3: Astryx parity components.
 export * from './indicator.js';
+export * from './item.js';
+export * from './layout.js';
+export * from './nav-icon.js';
+export * from './nav-item.js';
+export * from './nav-menu.js';
+export * from './snap-paging.js';
+export * from './swipe.js';
+export * from './toggle-button.js';

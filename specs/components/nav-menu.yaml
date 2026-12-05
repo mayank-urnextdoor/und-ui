@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: nav-menu
+name: Nav menu
+tag: und-nav-menu
+specVersion: 0.1.0
+summary: 'A vertical menu of navigation items for a heading popover.'
+status:
+  web: experimental
+  css: planned
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [base, item, label, description]
+
+props:
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: 'md'
+    attribute: size
+    description: 'Minimum width 160, 200 or 240px; items take their padding from it.'
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name of the menu.'
+
+events:
+  - name: und-close
+    description: An item was chosen or Escape was pressed; the host should dismiss itself.
+    detail: "{ reason: 'select' | 'escape' }"
+
+slots:
+  default: und-nav-menu-item elements.
+
+states: [enabled, focused, disabled]
+
+tokens:
+  hover.background: bg.subtle
+
+a11y:
+  role: menu (items are menuitem)
+  name: 'The label attribute or aria-labelledby.'
+  keyboard:
+    - key: Down / Up Arrow
+      action: Next / previous item, wrapping; disabled items take focus too.
+    - key: Home / End
+      action: First / last item.
+    - key: Enter / Space
+      action: Chooses the item (a link item follows its address) and emits und-close.
+    - key: Escape
+      action: Emits und-close.
+    - key: Type a character
+      action: Jumps to the next item starting with it.
+  notes:
+    - 'One tab stop; disabled items take focus but cannot be chosen.'
+    - 'und-nav-menu-item is its row: attributes href, target, rel and disabled, slots default, description and start.'
+
+platforms:
+  web:
+    element: und-nav-menu
+    notes: 'No CSS twin: roving focus, typeahead and link activation need JavaScript. The item element is und-nav-menu-item.'
+  flutter:
+    mapping: 'PopupMenuButton items.'
+  swiftui:
+    mapping: 'Menu.'
+  compose:
+    mapping: 'DropdownMenu.'
+  react-native:
+    mapping: 'Menu with accessibilityRole menu.'

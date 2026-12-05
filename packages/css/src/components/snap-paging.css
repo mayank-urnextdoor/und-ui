@@ -1,0 +1,46 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
+/*
+ * .und-snap-paging: the CSS-only twin of <und-snap-paging> in one-item mode:
+ * a row where a flick moves one item and cannot skip the next stop. The
+ * one-view mode needs JavaScript to find the page stops, so use the element
+ * for it. Give the row a name and make it focusable:
+ *
+ *   <div class="und-snap-paging" role="group" aria-label="Photos" tabindex="0">
+ *     <figure>...</figure>
+ *     <figure>...</figure>
+ *   </div>
+ */
+@layer und.components {
+  .und-snap-paging {
+    display: flex;
+    gap: var(--und-snap-paging-gap, var(--und-space-3, 0.75rem));
+    min-inline-size: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .und-snap-paging::-webkit-scrollbar {
+    display: none;
+  }
+
+  .und-snap-paging:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: var(--und-focus-offset, 2px);
+  }
+
+  .und-snap-paging > * {
+    flex: none;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .und-snap-paging {
+      scroll-behavior: smooth;
+    }
+  }
+}
