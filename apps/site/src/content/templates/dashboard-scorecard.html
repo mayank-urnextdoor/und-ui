@@ -1,0 +1,36 @@
+<!-- template: {"title":"Executive Summary Dashboard","category":"Dashboard","description":"Report-shaped analytics with a prose rail beside the charts: a headline scorecard, goal-attainment bars, a trend grid and a written commentary column."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-dashboard-scorecard">
+  <header class="tpl-dashboard-scorecard__head"><und-stack gap="1"><und-heading level="1" size="xl">Quarterly summary</und-heading><und-text tone="muted" block>Q2 results for the leadership team.</und-text></und-stack><div class="tpl-dashboard-scorecard__filters">
+    <und-select label="Date range" size="sm"><select><option>Last 30 days</option><option>Last 7 days</option><option>This quarter</option></select></und-select>
+    <und-select label="Region" size="sm"><select><option>All regions</option><option>North</option><option>South</option><option>West</option><option>East</option></select></und-select>
+  </div></header>
+  <div class="tpl-dashboard-scorecard__layout">
+    <div class="tpl-dashboard-scorecard__main">
+      <section class="tpl-dashboard-scorecard__tiles" aria-label="Scorecard">
+        <und-card variant="outlined" class="tpl-dashboard-scorecard__tile"><und-stack gap="1"><und-text size="sm" tone="muted" block>Revenue</und-text><und-text class="tpl-dashboard-scorecard__value" block>2.4 crore</und-text><und-badge tone="success" variant="soft" size="sm">+9% vs plan</und-badge></und-stack></und-card>
+        <und-card variant="outlined" class="tpl-dashboard-scorecard__tile"><und-stack gap="1"><und-text size="sm" tone="muted" block>Gross margin</und-text><und-text class="tpl-dashboard-scorecard__value" block>41%</und-text><und-badge tone="warning" variant="soft" size="sm">-1 pt vs plan</und-badge></und-stack></und-card>
+        <und-card variant="outlined" class="tpl-dashboard-scorecard__tile"><und-stack gap="1"><und-text size="sm" tone="muted" block>Customer satisfaction</und-text><und-text class="tpl-dashboard-scorecard__value" block>4.6 of 5</und-text><und-badge tone="success" variant="soft" size="sm">On plan</und-badge></und-stack></und-card>
+        <und-card variant="outlined" class="tpl-dashboard-scorecard__tile"><und-stack gap="1"><und-text size="sm" tone="muted" block>Churn</und-text><und-text class="tpl-dashboard-scorecard__value" block>3.1%</und-text><und-badge tone="danger" variant="soft" size="sm">+0.6 pt vs plan</und-badge></und-stack></und-card>
+      </section>
+      <und-card variant="outlined"><div class="tpl-dashboard-scorecard__panel"><und-heading level="2" size="sm">Goal attainment</und-heading><ul class="tpl-dashboard-scorecard__goals"><li><und-stack direction="row" justify-content="space-between"><und-text>New customers</und-text><und-text size="sm" tone="muted">108%</und-text></und-stack><und-progress value="100" label="New customers attainment" tone="success" size="sm"></und-progress></li><li><und-stack direction="row" justify-content="space-between"><und-text>Revenue</und-text><und-text size="sm" tone="muted">94%</und-text></und-stack><und-progress value="94" label="Revenue attainment" tone="primary" size="sm"></und-progress></li><li><und-stack direction="row" justify-content="space-between"><und-text>Margin</und-text><und-text size="sm" tone="muted">82%</und-text></und-stack><und-progress value="82" label="Margin attainment" tone="warning" size="sm"></und-progress></li><li><und-stack direction="row" justify-content="space-between"><und-text>Retention</und-text><und-text size="sm" tone="muted">71%</und-text></und-stack><und-progress value="71" label="Retention attainment" tone="danger" size="sm"></und-progress></li></ul></div></und-card>
+      <section class="tpl-dashboard-scorecard__panels" aria-label="Trends">
+        <und-card variant="outlined"><div class="tpl-dashboard-scorecard__panel"><und-heading level="2" size="sm">Revenue trend</und-heading><svg class="tpl-dashboard-scorecard__chart" viewBox="0 0 600 220" role="img" aria-label="Revenue trend rising" preserveAspectRatio="none">
+  <g class="tpl-dashboard-scorecard__grid"><path d="M0 40H600M0 90H600M0 140H600M0 190H600"></path></g>
+  <path class="tpl-dashboard-scorecard__series tpl-dashboard-scorecard__series--1" d="M12.0 208.0 L76.0 168.8 L140.0 188.4 L204.0 129.6 L268.0 142.7 L332.0 90.4 L396.0 103.5 L460.0 51.2 L524.0 70.8 L588.0 12.0"></path>
+</svg></div></und-card>
+        <und-card variant="outlined"><div class="tpl-dashboard-scorecard__panel"><und-heading level="2" size="sm">Churn trend</und-heading><svg class="tpl-dashboard-scorecard__chart" viewBox="0 0 600 220" role="img" aria-label="Churn trend creeping up" preserveAspectRatio="none">
+  <g class="tpl-dashboard-scorecard__grid"><path d="M0 40H600M0 90H600M0 140H600M0 190H600"></path></g>
+  <path class="tpl-dashboard-scorecard__series tpl-dashboard-scorecard__series--1" d="M12.0 208.0 L76.0 193.5 L140.0 164.4 L204.0 171.7 L268.0 128.1 L332.0 106.4 L396.0 113.6 L460.0 62.8 L524.0 33.8 L588.0 12.0"></path>
+</svg></div></und-card>
+      </section>
+    </div>
+    <aside class="tpl-dashboard-scorecard__rail" aria-label="Commentary">
+      <und-heading level="2" size="md">Commentary</und-heading>
+      <und-text size="sm" block>Revenue closed nine percent above plan, led by repeat orders from the southern region.</und-text>
+      <und-text size="sm" block>Margin slipped a point because of higher freight costs; renegotiation with two carriers is under way.</und-text>
+      <und-text size="sm" block>Churn needs attention: three enterprise accounts left after the pricing change. A retention task force starts in July.</und-text>
+      <und-text size="sm" tone="muted" block>Prepared by Asha Rao, Finance.</und-text>
+    </aside>
+  </div>
+</main>
