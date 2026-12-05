@@ -1,0 +1,16 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-kanban-board { display: flex; flex-direction: column; min-block-size: 100dvh; background: var(--und-bg-surface); color: var(--und-fg-default); }
+.tpl-kanban-board__bar { display: flex; align-items: center; justify-content: space-between; padding: var(--und-space-4) var(--und-space-5); }
+.tpl-kanban-board__lanes { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(16rem, 1fr); gap: var(--und-space-4); padding: 0 var(--und-space-5) var(--und-space-5); overflow-x: auto; }
+.tpl-kanban-board__lane { display: flex; flex-direction: column; gap: var(--und-space-3); padding: var(--und-space-3); border-radius: var(--und-radius-lg); background: var(--und-bg-subtle); }
+.tpl-kanban-board__lane[data-over] { outline: 2px dashed var(--und-focus-ring); }
+.tpl-kanban-board__lane-head { display: flex; align-items: center; justify-content: space-between; padding-inline: var(--und-space-1); }
+.tpl-kanban-board__lane-title { margin: 0; font-size: var(--und-text-sm); font-weight: 600; }
+.tpl-kanban-board__cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--und-space-2); align-content: start; min-block-size: 4rem; }
+.tpl-kanban-board__card { display: grid; gap: var(--und-space-2); padding: var(--und-space-3); border-radius: var(--und-radius-md); background: var(--und-bg-surface); border: 1px solid var(--und-border-subtle); box-shadow: var(--und-shadow-sm); cursor: grab; }
+.tpl-kanban-board__card[data-dragging] { opacity: 0.5; }
+.tpl-kanban-board__card-title { font-weight: 500; }
+.tpl-kanban-board__card-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--und-space-2); font-size: var(--und-text-xs); color: var(--und-fg-muted); }
+.tpl-kanban-board__who { display: inline-flex; align-items: center; gap: var(--und-space-1); }
+.tpl-kanban-board__move { display: flex; justify-content: flex-end; }
+.tpl-kanban-board__hint { margin: 0; padding: 0 var(--und-space-5) var(--und-space-3); font-size: var(--und-text-xs); color: var(--und-fg-muted); min-block-size: 1.5em; }

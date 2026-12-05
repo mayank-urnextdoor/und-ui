@@ -1,0 +1,66 @@
+<!-- template: {"title": "Kanban board", "category": "Tools", "description": "Horizontal lanes of cards where the lane is the status: drag a card between lanes, or use the move buttons, to change it."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-kanban-board">
+  <header class="tpl-kanban-board__bar">
+    <und-heading level="1" size="sm">Sprint 14 board</und-heading>
+    <und-button size="sm" tone="primary" data-add>Add task</und-button>
+  </header>
+  <div class="tpl-kanban-board__lanes">
+      <section class="tpl-kanban-board__lane" aria-labelledby="tpl-kb-todo" data-lane>
+        <header class="tpl-kanban-board__lane-head"><h2 class="tpl-kanban-board__lane-title" id="tpl-kb-todo">To do</h2><und-badge size="sm" variant="soft" tone="neutral" data-count>2</und-badge></header>
+        <ul class="tpl-kanban-board__cards" aria-label="To do cards" data-cards>
+          <li class="tpl-kanban-board__card" draggable="true" data-card>
+            <span class="tpl-kanban-board__card-title">Draft project kickoff brief</span>
+            <span class="tpl-kanban-board__card-foot"><und-badge size="sm" tone="danger" variant="soft">High</und-badge><span class="tpl-kanban-board__who"><und-avatar name="Asha Rao" size="xs"></und-avatar>Asha Rao</span></span>
+            <span class="tpl-kanban-board__move"><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Draft project kickoff brief to previous column" data-move="-1"><und-icon name="chevron-left" flip-rtl aria-hidden="true"></und-icon></und-icon-button><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Draft project kickoff brief to next column" data-move="1"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></und-icon-button></span>
+          </li>
+          <li class="tpl-kanban-board__card" draggable="true" data-card>
+            <span class="tpl-kanban-board__card-title">Collect feedback from stakeholders</span>
+            <span class="tpl-kanban-board__card-foot"><und-badge size="sm" tone="warning" variant="soft">Medium</und-badge><span class="tpl-kanban-board__who"><und-avatar name="Ravi Menon" size="xs"></und-avatar>Ravi Menon</span></span>
+            <span class="tpl-kanban-board__move"><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Collect feedback from stakeholders to previous column" data-move="-1"><und-icon name="chevron-left" flip-rtl aria-hidden="true"></und-icon></und-icon-button><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Collect feedback from stakeholders to next column" data-move="1"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></und-icon-button></span>
+          </li>
+        </ul>
+      </section>
+      <section class="tpl-kanban-board__lane" aria-labelledby="tpl-kb-doing" data-lane>
+        <header class="tpl-kanban-board__lane-head"><h2 class="tpl-kanban-board__lane-title" id="tpl-kb-doing">In progress</h2><und-badge size="sm" variant="soft" tone="neutral" data-count>2</und-badge></header>
+        <ul class="tpl-kanban-board__cards" aria-label="In progress cards" data-cards>
+          <li class="tpl-kanban-board__card" draggable="true" data-card>
+            <span class="tpl-kanban-board__card-title">Design the landing page layout</span>
+            <span class="tpl-kanban-board__card-foot"><und-badge size="sm" tone="danger" variant="soft">High</und-badge><span class="tpl-kanban-board__who"><und-avatar name="Meera Iyer" size="xs"></und-avatar>Meera Iyer</span></span>
+            <span class="tpl-kanban-board__move"><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Design the landing page layout to previous column" data-move="-1"><und-icon name="chevron-left" flip-rtl aria-hidden="true"></und-icon></und-icon-button><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Design the landing page layout to next column" data-move="1"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></und-icon-button></span>
+          </li>
+          <li class="tpl-kanban-board__card" draggable="true" data-card>
+            <span class="tpl-kanban-board__card-title">Set up the project workspace</span>
+            <span class="tpl-kanban-board__card-foot"><und-badge size="sm" tone="neutral" variant="soft">Low</und-badge><span class="tpl-kanban-board__who"><und-avatar name="Dev Malhotra" size="xs"></und-avatar>Dev Malhotra</span></span>
+            <span class="tpl-kanban-board__move"><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Set up the project workspace to previous column" data-move="-1"><und-icon name="chevron-left" flip-rtl aria-hidden="true"></und-icon></und-icon-button><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Set up the project workspace to next column" data-move="1"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></und-icon-button></span>
+          </li>
+        </ul>
+      </section>
+      <section class="tpl-kanban-board__lane" aria-labelledby="tpl-kb-review" data-lane>
+        <header class="tpl-kanban-board__lane-head"><h2 class="tpl-kanban-board__lane-title" id="tpl-kb-review">In review</h2><und-badge size="sm" variant="soft" tone="neutral" data-count>1</und-badge></header>
+        <ul class="tpl-kanban-board__cards" aria-label="In review cards" data-cards>
+          <li class="tpl-kanban-board__card" draggable="true" data-card>
+            <span class="tpl-kanban-board__card-title">Prepare the demo walkthrough</span>
+            <span class="tpl-kanban-board__card-foot"><und-badge size="sm" tone="warning" variant="soft">Medium</und-badge><span class="tpl-kanban-board__who"><und-avatar name="Sana Qureshi" size="xs"></und-avatar>Sana Qureshi</span></span>
+            <span class="tpl-kanban-board__move"><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Prepare the demo walkthrough to previous column" data-move="-1"><und-icon name="chevron-left" flip-rtl aria-hidden="true"></und-icon></und-icon-button><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Prepare the demo walkthrough to next column" data-move="1"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></und-icon-button></span>
+          </li>
+        </ul>
+      </section>
+      <section class="tpl-kanban-board__lane" aria-labelledby="tpl-kb-done" data-lane>
+        <header class="tpl-kanban-board__lane-head"><h2 class="tpl-kanban-board__lane-title" id="tpl-kb-done">Done</h2><und-badge size="sm" variant="soft" tone="neutral" data-count>2</und-badge></header>
+        <ul class="tpl-kanban-board__cards" aria-label="Done cards" data-cards>
+          <li class="tpl-kanban-board__card" draggable="true" data-card>
+            <span class="tpl-kanban-board__card-title">Write the weekly status update</span>
+            <span class="tpl-kanban-board__card-foot"><und-badge size="sm" tone="neutral" variant="soft">Low</und-badge><span class="tpl-kanban-board__who"><und-avatar name="Asha Rao" size="xs"></und-avatar>Asha Rao</span></span>
+            <span class="tpl-kanban-board__move"><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Write the weekly status update to previous column" data-move="-1"><und-icon name="chevron-left" flip-rtl aria-hidden="true"></und-icon></und-icon-button><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Write the weekly status update to next column" data-move="1"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></und-icon-button></span>
+          </li>
+          <li class="tpl-kanban-board__card" draggable="true" data-card>
+            <span class="tpl-kanban-board__card-title">Review and merge open changes</span>
+            <span class="tpl-kanban-board__card-foot"><und-badge size="sm" tone="warning" variant="soft">Medium</und-badge><span class="tpl-kanban-board__who"><und-avatar name="Ravi Menon" size="xs"></und-avatar>Ravi Menon</span></span>
+            <span class="tpl-kanban-board__move"><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Review and merge open changes to previous column" data-move="-1"><und-icon name="chevron-left" flip-rtl aria-hidden="true"></und-icon></und-icon-button><und-icon-button variant="ghost" tone="neutral" size="sm" label="Move Review and merge open changes to next column" data-move="1"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></und-icon-button></span>
+          </li>
+        </ul>
+      </section>
+  </div>
+  <p class="tpl-kanban-board__hint" role="status" data-status></p>
+</main>

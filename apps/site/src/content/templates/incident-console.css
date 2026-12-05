@@ -1,0 +1,25 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-incident-console { display: flex; min-block-size: 100dvh; background: var(--und-bg-surface); color: var(--und-fg-default); }
+.tpl-incident-console__queue { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; }
+.tpl-incident-console__bar { display: flex; align-items: center; justify-content: space-between; padding: var(--und-space-4) var(--und-space-5); }
+.tpl-incident-console__filters { display: flex; flex-wrap: wrap; gap: var(--und-space-3); padding: 0 var(--und-space-5) var(--und-space-3); }
+.tpl-incident-console__filters und-text-field { flex: 1 1 14rem; }
+.tpl-incident-console__groups { overflow: auto; flex: 1; }
+.tpl-incident-console__group-title { margin: 0; padding: var(--und-space-2) var(--und-space-5); font-size: var(--und-text-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--und-fg-muted); background: var(--und-bg-subtle); border-block: 1px solid var(--und-border-subtle); }
+.tpl-incident-console__rows { list-style: none; margin: 0; padding: 0; }
+.tpl-incident-console__row { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: var(--und-space-3); inline-size: 100%; padding: var(--und-space-3) var(--und-space-5); border-block-end: 1px solid var(--und-border-subtle); cursor: pointer; }
+.tpl-incident-console__row:hover { background: var(--und-bg-subtle); }
+.tpl-incident-console__row[aria-pressed='true'] { background: var(--und-bg-muted); }
+.tpl-incident-console__row:focus-visible { outline: 2px solid var(--und-focus-ring); outline-offset: -2px; }
+.tpl-incident-console__row-text { display: grid; flex: 1; min-inline-size: 0; }
+.tpl-incident-console__row-title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tpl-incident-console__row-meta { font-size: var(--und-text-xs); color: var(--und-fg-muted); }
+.tpl-incident-console__handle { flex: none; }
+.tpl-incident-console__inspector { flex: 0 0 min(26rem, 40%); display: flex; flex-direction: column; gap: var(--und-space-4); padding: var(--und-space-5); border-inline-start: 1px solid var(--und-border-subtle); overflow: auto; box-sizing: border-box; }
+.tpl-incident-console__chips, .tpl-incident-console__actions { display: flex; flex-wrap: wrap; gap: var(--und-space-2); }
+.tpl-incident-console__timeline { list-style: none; margin: 0; padding: 0 0 0 var(--und-space-4); border-inline-start: 2px solid var(--und-border-subtle); display: grid; gap: var(--und-space-3); }
+@media (max-width: 52rem) {
+  .tpl-incident-console { flex-direction: column; }
+  .tpl-incident-console__handle { display: none; }
+  .tpl-incident-console__inspector { flex: none; border-inline-start: 0; border-block-start: 1px solid var(--und-border-subtle); }
+}
