@@ -15,7 +15,7 @@ import { searchDialog } from './partials/search.mjs';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const PREPAINT_JS = `(function(){try{var d=document.documentElement;d.classList.add('js');var s=localStorage,t=s.getItem('und-site-theme'),m=s.getItem('und-site-mode');if(m==='light'||m==='dark'||m==='system')d.setAttribute('data-und-mode',m);if(/^(kesar|neem|mitti|raat|sutra)$/.test(t||'')){d.setAttribute('data-und-theme',t);var l=document.createElement('link');l.rel='stylesheet';l.href=d.getAttribute('data-und-base')+'/tokens/css/themes/'+t+'.css';document.head.appendChild(l)}}catch(e){}})();`;
+export const PREPAINT_JS = `(function(){try{var d=document.documentElement;d.classList.add('js');var s=localStorage,t=s.getItem('und-site-theme'),m=s.getItem('und-site-mode');if(m==='light'||m==='dark'||m==='system')d.setAttribute('data-und-mode',m);if(t&&t!=='ujala'&&/^[a-z0-9][a-z0-9-]{0,30}$/.test(t)){d.setAttribute('data-und-theme',t);var l=document.createElement('link');l.rel='stylesheet';l.href=d.getAttribute('data-und-base')+'/tokens/css/themes/'+t+'.css';document.head.appendChild(l)}}catch(e){}})();`;
 
 export const updatedLine = updated;
 

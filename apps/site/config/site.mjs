@@ -45,12 +45,26 @@ export default {
     tools: 'https://tools.urnextdoor.com',
   },
 
-  // Header navigation (order matters).
+  // Header navigation (order matters), centred in the top bar like the Astryx docsite.
   nav: [
-    { label: 'Docs', href: '/docs/getting-started' },
+    { label: 'Docs', href: '/docs/getting-started', match: '/docs' },
     { label: 'Components', href: '/components' },
+    { label: 'Templates', href: '/templates' },
     { label: 'Themes', href: '/themes' },
     { label: 'Playground', href: '/playground' },
+  ],
+
+  // Footer link row (the Astryx docsite footer: one centred row).
+  footerNav: [
+    { label: 'Docs', href: '/docs/getting-started' },
+    { label: 'Components', href: '/components' },
+    { label: 'Templates', href: '/templates' },
+    { label: 'Themes', href: '/themes' },
+    { label: 'Theme builder', href: '/themes/builder' },
+    { label: 'Playground', href: '/playground' },
+    { label: 'Sandbox', href: '/sandbox' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Community', href: '/community' },
     { label: 'Changelog', href: '/changelog' },
   ],
 

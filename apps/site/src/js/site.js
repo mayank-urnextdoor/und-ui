@@ -6,13 +6,14 @@ const store = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked: keep the in-page state only */ } },
 };
-const THEMES = ['ujala', 'kesar', 'neem', 'mitti', 'raat', 'sutra'];
+// Any theme id the tokens package ships (the build lists them in the theme menu).
+const THEME_ID = /^[a-z0-9][a-z0-9-]{0,30}$/;
 const MODES = ['system', 'light', 'dark'];
 root.classList.add('js');
 
 // ---- theme + mode ----
 function applyTheme(t) {
-  if (!THEMES.includes(t)) t = 'ujala';
+  if (!THEME_ID.test(t || '')) t = 'ujala';
   root.setAttribute('data-und-theme', t);
   if (t !== 'ujala' && !$(`link[href$="/themes/${t}.css"]`)) {
     const l = document.createElement('link');
@@ -33,6 +34,21 @@ function syncPressed() {
   $$('[data-mode-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeSet === m)));
 }
 syncPressed();
+// One-click dark mode toggle (the panel still offers System / Light / Dark).
+const isDark = () => {
+  const m = root.getAttribute('data-und-mode');
+  return m === 'dark' || ((!m || m === 'system') && matchMedia('(prefers-color-scheme: dark)').matches);
+};
+$$('[data-mode-toggle]').forEach((b) => {
+  const sync = () => b.setAttribute('aria-pressed', String(isDark()));
+  sync();
+  b.addEventListener('click', () => {
+    const m = isDark() ? 'light' : 'dark';
+    applyMode(m);
+    store.set('und-site-mode', m);
+    sync();
+  });
+});
 const panel = $('#theme-panel'), tbtn = $('[data-theme-toggle]');
 function togglePanel(open) {
   if (!panel) return;

@@ -4,6 +4,7 @@
 //   ctx.assets.css()                     -> '/assets/site.<hash>.css'  (src/styles bundle, in CSS_ORDER)
 //   ctx.assets.js('site.js')             -> '/assets/js/site.<hash>.js' (from src/js/)
 //   ctx.assets.publish(absPath, 'img')   -> '/assets/img/<name>.<hash>.<ext>'
+//   ctx.assets.addCss(name, text)        -> append generated CSS to the bundle (data modules only)
 //   ctx.assets.list()                    -> [{ url, source }] for the manifest hook
 
 import { createHash } from 'node:crypto';
@@ -21,7 +22,11 @@ export const CSS_ORDER = [
   'docs.css',
   'components.css',
   'themes.css',
+  'theme-builder.css',
+  'templates.css',
   'playground.css',
+  'blog.css',
+  'community.css',
   'code.css',
   'search.css',
 ];
@@ -31,6 +36,7 @@ const hash = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 10
 export function createAssets({ root, dist }) {
   const done = new Map(); // key -> url
   const list = [];
+  const extraCss = []; // generated CSS appended to the bundle (addCss), e.g. theme swatches
 
   function write(sub, name, buf, source) {
     const ext = extname(name);
@@ -59,6 +65,7 @@ export function createAssets({ root, dist }) {
     const parts = CSS_ORDER.filter((f) => existsSync(join(dir, f))).map(
       (f) => `/* ${f} */\n` + readFileSync(join(dir, f), 'utf8'),
     );
+    for (const [name, text] of extraCss) parts.push(`/* ${name} (generated) */\n${text}`);
     const url = write('', 'site.css', Buffer.from(parts.join('\n')), 'src/styles/*');
     done.set('css', url);
     return url;
@@ -66,5 +73,10 @@ export function createAssets({ root, dist }) {
 
   const js = (name) => publish(join(root, 'src/js', name), 'js');
 
-  return { publish, css, js, list: () => list.slice() };
+  const addCss = (name, text) => {
+    if (done.has('css')) throw new Error(`assets.addCss(${name}): the CSS bundle is already written; add CSS from a data module`);
+    extraCss.push([name, text]);
+  };
+
+  return { publish, css, js, addCss, list: () => list.slice() };
 }
