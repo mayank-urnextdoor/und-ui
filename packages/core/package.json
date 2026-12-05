@@ -252,6 +252,10 @@
       "types": "./dist/pagination.d.ts",
       "default": "./dist/pagination.js"
     },
+    "./power-search.js": {
+      "types": "./dist/power-search.d.ts",
+      "default": "./dist/power-search.js"
+    },
     "./table.js": {
       "types": "./dist/table.d.ts",
       "default": "./dist/table.js"
@@ -589,6 +593,7 @@
     "./dist/tree-list.js",
     "./dist/tree-item.js",
     "./dist/pagination.js",
+    "./dist/power-search.js",
     "./dist/table.js",
     "./dist/button-group.js",
     "./dist/checkbox-list.js",

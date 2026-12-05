@@ -2005,7 +2005,7 @@
               "name": "--und-blockquote-accent"
             },
             {
-              "description": "Width of the inline-start rule (default 2px).",
+              "description": "Width of the inline-start rule (default 4px).",
               "name": "--und-blockquote-accent-width"
             },
             {
@@ -3591,7 +3591,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A button with native `<button>` semantics. The real `<button>` lives in the\r\nshadow root (focus is delegated to it); the host is form-associated, so\r\n`type=\"submit\"` and `type=\"reset\"` act on the owning form through\r\n`ElementInternals`. With `href` it renders a native `<a>` instead and has\r\nlink semantics.",
+          "description": "A button with native `<button>` semantics. The real `<button>` lives in the\nshadow root (focus is delegated to it); the host is form-associated, so\n`type=\"submit\"` and `type=\"reset\"` act on the owning form through\n`ElementInternals`. With `href` it renders a native `<a>` instead and has\nlink semantics.",
           "name": "UndButton",
           "cssProperties": [
             {
@@ -3801,7 +3801,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
               "attribute": "disabled-focusable",
               "default": "false",
               "reflects": true
@@ -3813,7 +3813,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
               "attribute": "loading",
               "default": "false",
               "reflects": true
@@ -3835,7 +3835,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
               "attribute": "label"
             },
             {
@@ -3879,7 +3879,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
               "attribute": "toggle",
               "default": "false",
               "reflects": true
@@ -3903,7 +3903,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "attribute": "href"
             },
             {
@@ -3913,7 +3913,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "attribute": "target"
             },
             {
@@ -3943,7 +3943,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
               "attribute": "command"
             },
             {
@@ -3953,7 +3953,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
               "attribute": "commandfor"
             },
             {
@@ -4030,7 +4030,7 @@
                   "text": "void"
                 }
               },
-              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\r\nthe inner button gets its target element through `commandForElement`\r\n(native, or the fallback's own record where unsupported)."
+              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the fallback's own record where unsupported)."
             },
             {
               "kind": "field",
@@ -4143,7 +4143,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
               "fieldName": "disabledFocusable",
               "attribute": "disabled-focusable",
               "default": "false"
@@ -4153,7 +4153,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
               "fieldName": "loading",
               "attribute": "loading",
               "default": "false"
@@ -4172,7 +4172,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
               "fieldName": "label",
               "attribute": "label"
             },
@@ -4209,7 +4209,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
               "fieldName": "toggle",
               "attribute": "toggle",
               "default": "false"
@@ -4229,7 +4229,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "fieldName": "href",
               "attribute": "href"
             },
@@ -4238,7 +4238,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "fieldName": "target",
               "attribute": "target"
             },
@@ -4265,7 +4265,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
               "fieldName": "command",
               "attribute": "command"
             },
@@ -4274,7 +4274,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
               "fieldName": "commandFor",
               "attribute": "commandfor"
             }
@@ -23681,7 +23681,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
               "attribute": "disabled-focusable",
               "default": "false",
               "reflects": true,
@@ -23697,7 +23697,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
               "attribute": "loading",
               "default": "false",
               "reflects": true,
@@ -23727,7 +23727,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
               "attribute": "label",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -23787,7 +23787,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
               "attribute": "toggle",
               "default": "false",
               "reflects": true,
@@ -23819,7 +23819,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "attribute": "href",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -23833,7 +23833,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "attribute": "target",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -23875,7 +23875,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
               "attribute": "command",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -23889,7 +23889,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
               "attribute": "commandfor",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -23998,7 +23998,7 @@
                   "text": "void"
                 }
               },
-              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\r\nthe inner button gets its target element through `commandForElement`\r\n(native, or the fallback's own record where unsupported).",
+              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the fallback's own record where unsupported).",
               "inheritedFrom": {
                 "name": "UndButton",
                 "module": "src/components/button/button.ts"
@@ -24166,7 +24166,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
               "fieldName": "disabledFocusable",
               "attribute": "disabled-focusable",
               "default": "false",
@@ -24180,7 +24180,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
               "fieldName": "loading",
               "attribute": "loading",
               "default": "false",
@@ -24207,7 +24207,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
               "fieldName": "label",
               "attribute": "label",
               "inheritedFrom": {
@@ -24260,7 +24260,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
               "fieldName": "toggle",
               "attribute": "toggle",
               "default": "false",
@@ -24288,7 +24288,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "fieldName": "href",
               "attribute": "href",
               "inheritedFrom": {
@@ -24301,7 +24301,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "fieldName": "target",
               "attribute": "target",
               "inheritedFrom": {
@@ -24340,7 +24340,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
               "fieldName": "command",
               "attribute": "command",
               "inheritedFrom": {
@@ -24353,7 +24353,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
               "fieldName": "commandFor",
               "attribute": "commandfor",
               "inheritedFrom": {
@@ -35128,6 +35128,1301 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/power-search/power-search.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "setPowerSearchStrings",
+          "description": "Replaces some built-in English strings of `und-power-search` (for example with a Hindi bundle)."
+        },
+        {
+          "kind": "class",
+          "description": "A structured search bar: free text plus filter tokens such as\n\"Status is Open\" or \"Priority at least 2\". Typing suggests fields, then\noperators, then values; query text such as `status:open priority>=2` is\nparsed on Enter or paste. Each token can be edited (activate it) or\nremoved (its remove button, or Backspace in the empty input), and a clear\nbutton removes every editable filter.\n\nFields, operators and values come from the `fields` property; the applied\nfilters are the `filters` property. The form value is the query text (see\n`value`). Changes are announced in a polite live region.",
+          "name": "UndPowerSearch",
+          "cssProperties": [
+            {
+              "description": "Minimum block size (md).",
+              "name": "--und-input-height"
+            },
+            {
+              "description": "Border color.",
+              "name": "--und-input-border-color"
+            },
+            {
+              "description": "Background color.",
+              "name": "--und-input-bg"
+            },
+            {
+              "description": "Corner radius.",
+              "name": "--und-input-radius"
+            },
+            {
+              "description": "Token background.",
+              "name": "--und-power-search-token-bg"
+            },
+            {
+              "description": "Maximum block size of the popup.",
+              "name": "--und-listbox-max-height"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The field box.",
+              "name": "base"
+            },
+            {
+              "description": "The search icon.",
+              "name": "icon"
+            },
+            {
+              "description": "The list of filter tokens.",
+              "name": "tokens"
+            },
+            {
+              "description": "Each filter token.",
+              "name": "token"
+            },
+            {
+              "description": "The edit button of a token (its text).",
+              "name": "token-edit"
+            },
+            {
+              "description": "The remove button of a token.",
+              "name": "token-remove"
+            },
+            {
+              "description": "The field and operator chosen for the filter being built.",
+              "name": "pending"
+            },
+            {
+              "description": "The text input.",
+              "name": "input"
+            },
+            {
+              "description": "The clear-all button.",
+              "name": "clear"
+            },
+            {
+              "description": "The suggestions popup.",
+              "name": "popup"
+            },
+            {
+              "description": "The suggestions listbox.",
+              "name": "listbox"
+            },
+            {
+              "description": "Each suggestion.",
+              "name": "option"
+            },
+            {
+              "description": "A suggestion group.",
+              "name": "group"
+            },
+            {
+              "description": "The heading of a suggestion group.",
+              "name": "group-label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-power-search'"
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "referenceTarget",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'input'"
+            },
+            {
+              "kind": "field",
+              "name": "fields",
+              "privacy": "public",
+              "type": {
+                "text": "PowerSearchField[]"
+              },
+              "description": "The fields the user can filter by.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "filters",
+              "privacy": "public",
+              "type": {
+                "text": "PowerSearchFilter[]"
+              },
+              "description": "The applied filters. Set it to replace them.",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the search input. Default \"Search\".",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder shown while there are no filters.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name; the form receives the query text.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the control.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the filters without letting the user change them.",
+              "attribute": "readonly",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "strict",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Only structured filters: free text is not accepted.",
+              "attribute": "strict",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "noClear",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the clear-all button.",
+              "attribute": "no-clear",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "contentField",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Field key that free text is stored under (default `''`, a plain text search).",
+              "attribute": "content-field",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "maxResults",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum suggestions for typed text (the empty input lists every field).",
+              "attribute": "max-results",
+              "default": "10"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the suggestions are open.",
+              "attribute": "open",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "inputValue",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text currently in the input.",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#pendingField",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#pendingOp",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#editIndex",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "#invalid",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#initial",
+              "privacy": "private",
+              "type": {
+                "text": "PowerSearchFilter[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#suggestions",
+              "privacy": "private",
+              "type": {
+                "text": "Suggestion[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#layer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new DismissableLayerController(this, { onDismiss: () => { this.open = false; }, })"
+            },
+            {
+              "kind": "field",
+              "name": "#positioner",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new PositionerController(this, { getAnchor: () => this.renderRoot.querySelector('.field'), getFloating: () => this.renderRoot.querySelector<HTMLElement>('#popup'), placement: 'bottom-start', offset: 4, getDirection: () => this.#locale.dir, })"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The filters as query text (for example `status:open \"road repair\"`).\nSetting it parses the text with the current `fields`; invalid terms are dropped."
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The owning form, if any.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "protected"
+            },
+            {
+              "kind": "field",
+              "name": "#isDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#locked",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#parseOptions",
+              "privacy": "private",
+              "type": {
+                "text": "{ contentField: string | null }"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#input",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLInputElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#field",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "PowerSearchField"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#opLabel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "field",
+                  "type": {
+                    "text": "PowerSearchField"
+                  }
+                },
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#valueLabel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "field",
+                  "type": {
+                    "text": "PowerSearchField"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#describe",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "filter",
+                  "type": {
+                    "text": "PowerSearchFilter"
+                  }
+                }
+              ],
+              "description": "\"Status is Open\", or the text alone for free-text filters."
+            },
+            {
+              "kind": "method",
+              "name": "#isFreeText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "filter",
+                  "type": {
+                    "text": "PowerSearchFilter"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#matches",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "candidates",
+                  "type": {
+                    "text": "(string | undefined)[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#compute",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ options: ListboxOption[]; suggestions: Suggestion[] }"
+                }
+              },
+              "description": "Builds the suggestion list for the current stage and text."
+            },
+            {
+              "kind": "method",
+              "name": "#setFilters",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "filters",
+                  "type": {
+                    "text": "PowerSearchFilter[]"
+                  }
+                },
+                {
+                  "name": "action",
+                  "type": {
+                    "text": "PowerSearchChangeDetail['action']"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "filter",
+                  "type": {
+                    "text": "PowerSearchFilter"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#addMany",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "list",
+                  "type": {
+                    "text": "PowerSearchFilter[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#removeAt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "clear",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Removes every editable filter."
+            },
+            {
+              "kind": "method",
+              "name": "#cancelPending",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#choose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "suggestion",
+                  "type": {
+                    "text": "Suggestion | undefined"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#commitText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Enter without a highlighted suggestion."
+            },
+            {
+              "kind": "method",
+              "name": "#flagInvalid",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "field",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#edit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#stepBack",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Steps back one stage (Backspace in the empty input)."
+            },
+            {
+              "kind": "method",
+              "name": "#openIfUseful",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPaste",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#step",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "count",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFieldClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPopupMouseDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPopupPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPopupClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderToken",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "filter",
+                  "type": {
+                    "text": "PowerSearchFilter"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The filters changed by user action."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The filters changed by user action."
+            },
+            {
+              "type": {
+                "text": "CustomEvent<PowerSearchChangeDetail>"
+              },
+              "description": "The filters changed; says how.",
+              "name": "und-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              },
+              "description": "The suggestions opened or closed.",
+              "name": "und-open-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the search input. Default \"Search\".",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Placeholder shown while there are no filters.",
+              "fieldName": "placeholder",
+              "attribute": "placeholder"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name; the form receives the query text.",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Size of the control.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the filters without letting the user change them.",
+              "fieldName": "readOnly",
+              "attribute": "readonly",
+              "default": "false"
+            },
+            {
+              "name": "strict",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Only structured filters: free text is not accepted.",
+              "fieldName": "strict",
+              "attribute": "strict",
+              "default": "false"
+            },
+            {
+              "name": "no-clear",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the clear-all button.",
+              "fieldName": "noClear",
+              "attribute": "no-clear",
+              "default": "false"
+            },
+            {
+              "name": "content-field",
+              "type": {
+                "text": "string"
+              },
+              "description": "Field key that free text is stored under (default `''`, a plain text search).",
+              "fieldName": "contentField",
+              "attribute": "content-field",
+              "default": "''"
+            },
+            {
+              "name": "max-results",
+              "type": {
+                "text": "number"
+              },
+              "description": "Maximum suggestions for typed text (the empty input lists every field).",
+              "fieldName": "maxResults",
+              "attribute": "max-results",
+              "default": "10"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the suggestions are open.",
+              "fieldName": "open",
+              "attribute": "open",
+              "default": "false"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The suggestions are open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-power-search",
+          "customElement": true,
+          "summary": "Structured search with filter tokens, operators and suggestions."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/components/power-search/query.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "setPowerSearchStrings",
+          "declaration": {
+            "name": "setPowerSearchStrings",
+            "module": "src/components/power-search/power-search.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndPowerSearch",
+          "declaration": {
+            "name": "UndPowerSearch",
+            "module": "src/components/power-search/power-search.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/power-search/query.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "BUILTIN_SYMBOLS",
+          "type": {
+            "text": "Readonly<Record<string, string>>"
+          },
+          "default": "{ is: ':', 'is-not': '!:', contains: '~', gt: '>', gte: '>=', lt: '<', lte: '<=', }",
+          "description": "Built-in operator keys with their query symbols."
+        },
+        {
+          "kind": "function",
+          "name": "fieldOperators",
+          "return": {
+            "type": {
+              "text": "Required<PowerSearchOperator>[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "field",
+              "type": {
+                "text": "PowerSearchField"
+              }
+            }
+          ],
+          "description": "The operator definitions of a field, with symbols filled in."
+        },
+        {
+          "kind": "function",
+          "name": "normalizeValue",
+          "return": {
+            "type": {
+              "text": "string | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "field",
+              "type": {
+                "text": "PowerSearchField"
+              }
+            },
+            {
+              "name": "raw",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Normalises a typed value for a field, or returns `null` when it is not valid."
+        },
+        {
+          "kind": "function",
+          "name": "unquote",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Removes surrounding quotes and escapes."
+        },
+        {
+          "kind": "function",
+          "name": "quote",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Quotes a value when it has spaces, quotes or backslashes (or is empty)."
+        },
+        {
+          "kind": "function",
+          "name": "parseTerm",
+          "return": {
+            "type": {
+              "text": "ParsedTerm"
+            }
+          },
+          "parameters": [
+            {
+              "name": "term",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "fields",
+              "type": {
+                "text": "readonly PowerSearchField[]"
+              }
+            },
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "ParseOptions"
+              }
+            }
+          ],
+          "description": "Parses one term. `field<symbol>value` with a known field and a symbol it\nsupports becomes a structured filter; anything else is free text."
+        },
+        {
+          "kind": "function",
+          "name": "parsePowerSearchQuery",
+          "return": {
+            "type": {
+              "text": "ParsedTerm[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "fields",
+              "type": {
+                "text": "readonly PowerSearchField[]"
+              }
+            },
+            {
+              "name": "options",
+              "default": "{}",
+              "type": {
+                "text": "ParseOptions"
+              }
+            }
+          ],
+          "description": "Parses query text into terms (each with a filter or an error)."
+        },
+        {
+          "kind": "function",
+          "name": "formatPowerSearchQuery",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "filters",
+              "type": {
+                "text": "readonly PowerSearchFilter[]"
+              }
+            },
+            {
+              "name": "fields",
+              "type": {
+                "text": "readonly PowerSearchField[]"
+              }
+            }
+          ],
+          "description": "Formats filters as query text (the inverse of `parsePowerSearchQuery`)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "BUILTIN_SYMBOLS",
+          "declaration": {
+            "name": "BUILTIN_SYMBOLS",
+            "module": "src/components/power-search/query.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "fieldOperators",
+          "declaration": {
+            "name": "fieldOperators",
+            "module": "src/components/power-search/query.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "normalizeValue",
+          "declaration": {
+            "name": "normalizeValue",
+            "module": "src/components/power-search/query.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "unquote",
+          "declaration": {
+            "name": "unquote",
+            "module": "src/components/power-search/query.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "quote",
+          "declaration": {
+            "name": "quote",
+            "module": "src/components/power-search/query.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parseTerm",
+          "declaration": {
+            "name": "parseTerm",
+            "module": "src/components/power-search/query.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parsePowerSearchQuery",
+          "declaration": {
+            "name": "parsePowerSearchQuery",
+            "module": "src/components/power-search/query.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatPowerSearchQuery",
+          "declaration": {
+            "name": "formatPowerSearchQuery",
+            "module": "src/components/power-search/query.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/progress/progress.ts",
       "declarations": [
         {
@@ -37480,7 +38775,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A page section. A `<section>` is only a landmark (role `region`) when it\r\nhas an accessible name, so this element names itself from `label`, or from\r\nthe text of its `heading` slot. Without either it is a plain grouping\r\nelement and adds nothing to the landmark list.\r\n\r\nName only the sections that matter for navigation: too many regions make\r\nthe landmark list noisy.\r\n\r\nAs in the Astryx Section it paints a surface background (`variant`) with\r\n16 px of padding by default, takes the spacing scale per axis or side, and\r\ncan draw `dividers` on any side.",
+          "description": "A page section. A `<section>` is only a landmark (role `region`) when it\nhas an accessible name, so this element names itself from `label`, or from\nthe text of its `heading` slot. Without either it is a plain grouping\nelement and adds nothing to the landmark list.\n\nName only the sections that matter for navigation: too many regions make\nthe landmark list noisy.\n\nAs in the Astryx Section it paints a surface background (`variant`) with\n16 px of padding by default, takes the spacing scale per axis or side, and\ncan draw `dividers` on any side.",
           "name": "UndSection",
           "cssProperties": [
             {

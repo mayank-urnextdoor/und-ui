@@ -32,13 +32,17 @@ export function validateSpecs(options = {}) {
   /** @type {import('ajv').ValidateFunction<any>} */
   const validate = ajv.compile(schema);
 
-  const manifestPath = options.manifestPath ?? join(root, 'packages/core/custom-elements.json');
-  const manifest = existsSync(manifestPath)
-    ? JSON.parse(readFileSync(manifestPath, 'utf8'))
-    : undefined;
+  // Elements live in @und-ui/core plus the optional element packages.
+  const manifestPaths = options.manifestPath
+    ? [options.manifestPath]
+    : ['core', 'charts', 'richtext'].map((p) => join(root, `packages/${p}/custom-elements.json`));
+  const manifests = manifestPaths
+    .filter((path) => existsSync(path))
+    .map((path) => JSON.parse(readFileSync(path, 'utf8')));
+  const manifest = manifests[0];
   /** @type {Map<string, any>} */
   const declarations = new Map();
-  for (const mod of manifest?.modules ?? []) {
+  for (const mod of manifests.flatMap((m) => m.modules ?? [])) {
     for (const declaration of mod.declarations ?? []) {
       if (declaration.customElement) declarations.set(declaration.tagName, declaration);
     }

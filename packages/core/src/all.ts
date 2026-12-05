@@ -35,6 +35,7 @@ export * from './accordion.js';
 export * from './tabs.js';
 export * from './breadcrumb.js';
 export * from './pagination.js';
+export * from './power-search.js';
 export * from './table.js';
 export * from './button-group.js';
 export * from './checkbox-list.js';

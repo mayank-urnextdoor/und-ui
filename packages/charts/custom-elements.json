@@ -1,0 +1,617 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/components/chart/chart.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "setChartStrings",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "next",
+              "type": {
+                "text": "Partial<ChartStrings>"
+              }
+            }
+          ],
+          "description": "Replaces some built-in English strings of `und-chart`. Unknown keys and non-strings are ignored."
+        },
+        {
+          "kind": "class",
+          "description": "A lightweight SVG chart: line, area, bar (grouped or stacked), pie, donut\nor sparkline, with axes, grid lines, a legend that toggles series, a\ntooltip, keyboard focus on every data point and a data table for\nassistive technology (visually hidden unless `show-table` is set).\n\nSeries take the categorical `--und-dataviz-1` to `--und-dataviz-8`\ncolours in order (a ninth series and later use the neutral colour); the\ncolour follows the series, so hiding one never repaints the others.",
+          "name": "UndChart",
+          "cssProperties": [
+            {
+              "description": "Block size of the plot (default 15rem).",
+              "name": "--und-chart-height"
+            },
+            {
+              "description": "Block size of a sparkline (default 2rem).",
+              "name": "--und-sparkline-height"
+            },
+            {
+              "description": "Inline size of a sparkline (default 8rem).",
+              "name": "--und-sparkline-width"
+            },
+            {
+              "description": "First series colour (through `--und-dataviz-8`).",
+              "name": "--und-dataviz-1"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The figure.",
+              "name": "base"
+            },
+            {
+              "description": "The legend list.",
+              "name": "legend"
+            },
+            {
+              "description": "Each legend button.",
+              "name": "legend-item"
+            },
+            {
+              "description": "The box holding the SVG and the tooltip.",
+              "name": "plot"
+            },
+            {
+              "description": "The SVG.",
+              "name": "svg"
+            },
+            {
+              "description": "The tooltip.",
+              "name": "tooltip"
+            },
+            {
+              "description": "The data table.",
+              "name": "table"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-chart'"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'line' | 'area' | 'bar' | 'pie' | 'donut' | 'sparkline'"
+              },
+              "description": "Chart type.",
+              "attribute": "type",
+              "default": "'line'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "data",
+              "privacy": "public",
+              "type": {
+                "text": "ChartData"
+              },
+              "description": "The data. As an attribute, JSON: `{\"labels\": [...], \"series\": [{\"name\": \"...\", \"data\": [...]}]}`.",
+              "attribute": "data",
+              "default": "{ labels: [], series: [] }"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the chart (and caption of its data table).",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A longer description, announced with the chart.",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "stacked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stacks the series (bar and area).",
+              "attribute": "stacked",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "noLegend",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the legend.",
+              "attribute": "no-legend",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "noGrid",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the grid lines.",
+              "attribute": "no-grid",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "showTable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the data table under the chart (it is always available to assistive technology).",
+              "attribute": "show-table",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "valueFormat",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.NumberFormatOptions | undefined"
+              },
+              "description": "`Intl.NumberFormat` options for values (for example `{ style: 'currency', currency: 'INR' }`)."
+            },
+            {
+              "kind": "field",
+              "name": "#width",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "600"
+            },
+            {
+              "kind": "field",
+              "name": "#height",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "240"
+            },
+            {
+              "kind": "field",
+              "name": "#hidden",
+              "privacy": "private",
+              "default": "new Set<number>()"
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "type": {
+                "text": "{ s: number; i: number } | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#focus",
+              "privacy": "private",
+              "type": {
+                "text": "{ s: number; i: number }"
+              },
+              "default": "{ s: 0, i: 0 }"
+            },
+            {
+              "kind": "field",
+              "name": "#anchor",
+              "privacy": "private",
+              "type": {
+                "text": "{ x: number; y: number } | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#rendering",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#isPie",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#format",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number | null | undefined"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#seriesClass",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "s",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#visible",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#cartesian",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{\n    marks: SVGTemplateResult[];\n    axes: SVGTemplateResult[];\n    points: Point[];\n  }"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#pie",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ marks: SVGTemplateResult[]; points: Point[] }"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#pointLabel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "p",
+                  "type": {
+                    "text": "{ s: number; i: number }"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#share",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "i",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#setActive",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "{ s: number; i: number } | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#points",
+              "privacy": "private",
+              "type": {
+                "text": "Point[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerLeave",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusIn",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderTooltip",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "points",
+                  "type": {
+                    "text": "Point[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderTable",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#renderLegend",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#sparkSummary",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<{ series: number; index: number } | null>"
+              },
+              "description": "The highlighted data point changed.",
+              "name": "und-active-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ hidden: number[] }>"
+              },
+              "description": "A legend button showed or hid a series (or slice).",
+              "name": "und-legend-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "'line' | 'area' | 'bar' | 'pie' | 'donut' | 'sparkline'"
+              },
+              "description": "Chart type.",
+              "fieldName": "type",
+              "attribute": "type",
+              "default": "'line'"
+            },
+            {
+              "name": "data",
+              "type": {
+                "text": "ChartData"
+              },
+              "description": "The data. As an attribute, JSON: `{\"labels\": [...], \"series\": [{\"name\": \"...\", \"data\": [...]}]}`.",
+              "fieldName": "data",
+              "attribute": "data",
+              "default": "EMPTY"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the chart (and caption of its data table).",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A longer description, announced with the chart.",
+              "fieldName": "description",
+              "attribute": "description"
+            },
+            {
+              "name": "stacked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stacks the series (bar and area).",
+              "fieldName": "stacked",
+              "attribute": "stacked",
+              "default": "false"
+            },
+            {
+              "name": "no-legend",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the legend.",
+              "fieldName": "noLegend",
+              "attribute": "no-legend",
+              "default": "false"
+            },
+            {
+              "name": "no-grid",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the grid lines.",
+              "fieldName": "noGrid",
+              "attribute": "no-grid",
+              "default": "false"
+            },
+            {
+              "name": "show-table",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the data table under the chart (it is always available to assistive technology).",
+              "fieldName": "showTable",
+              "attribute": "show-table",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "package": "@und-ui/core/base/UndElement"
+          },
+          "tagName": "und-chart",
+          "customElement": true,
+          "summary": "An accessible SVG chart (line, area, bar, pie, donut, sparkline)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "setChartStrings",
+          "declaration": {
+            "name": "setChartStrings",
+            "module": "src/components/chart/chart.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndChart",
+          "declaration": {
+            "name": "UndChart",
+            "module": "src/components/chart/chart.ts"
+          }
+        }
+      ]
+    }
+  ]
+}

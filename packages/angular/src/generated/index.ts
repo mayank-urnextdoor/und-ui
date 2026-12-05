@@ -70,6 +70,7 @@ import { UndOutline } from './und-outline.js';
 import { UndOverflowList } from './und-overflow-list.js';
 import { UndPagination } from './und-pagination.js';
 import { UndPopover } from './und-popover.js';
+import { UndPowerSearch } from './und-power-search.js';
 import { UndProgress } from './und-progress.js';
 import { UndRadio } from './und-radio.js';
 import { UndRadioGroup } from './und-radio-group.js';
@@ -189,6 +190,7 @@ export { UndOutline } from './und-outline.js';
 export { UndOverflowList } from './und-overflow-list.js';
 export { UndPagination } from './und-pagination.js';
 export { UndPopover } from './und-popover.js';
+export { UndPowerSearch } from './und-power-search.js';
 export { UndProgress } from './und-progress.js';
 export { UndRadio } from './und-radio.js';
 export { UndRadioGroup } from './und-radio-group.js';
@@ -240,4 +242,4 @@ export { UndTypeahead } from './und-typeahead.js';
 export { UndVisuallyHidden } from './und-visually-hidden.js';
 
 /** Every UND UI component, for a standalone component's `imports`. */
-export const UND_UI_COMPONENTS = [UndAccordion, UndAlert, UndAppShell, UndAspectRatio, UndAvatar, UndAvatarGroup, UndBadge, UndBanner, UndBlockquote, UndBottomSheet, UndBreadcrumb, UndBreadcrumbItem, UndButton, UndButtonGroup, UndCalendar, UndCard, UndCarousel, UndCenter, UndChatComposer, UndChatLayout, UndChatMessage, UndCheckbox, UndCheckboxList, UndCitation, UndClickableCard, UndCode, UndCodeBlock, UndCollapsible, UndCombobox, UndCommandPalette, UndContextMenu, UndDateInput, UndDateRangeInput, UndDateTimeInput, UndDialog, UndDivider, UndDrawer, UndEmptyState, UndFileInput, UndFormField, UndFormLayout, UndGrid, UndGridItem, UndHeading, UndHoverCard, UndIcon, UndIconButton, UndInfoTip, UndInputGroup, UndKbd, UndLightbox, UndLink, UndList, UndListItem, UndMarkdown, UndMenu, UndMenuGroup, UndMenuItem, UndMenuSeparator, UndMetadataItem, UndMetadataList, UndMobileNav, UndMoreMenu, UndMultiSelect, UndNumberInput, UndOutline, UndOverflowList, UndPagination, UndPopover, UndProgress, UndRadio, UndRadioGroup, UndRadioList, UndResizeHandle, UndScrollArea, UndSection, UndSegmentedControl, UndSegmentedControlItem, UndSelect, UndSelectableCard, UndSideNav, UndSideNavHeading, UndSideNavItem, UndSideNavSection, UndSkeleton, UndSlider, UndSpinner, UndStack, UndStatusDot, UndStep, UndStepper, UndSwitch, UndTab, UndTabMenu, UndTabPanel, UndTable, UndTabs, UndText, UndTextField, UndTextarea, UndThumbnail, UndTimeInput, UndTimer, UndTimestamp, UndToast, UndToaster, UndToggleButtonGroup, UndToken, UndTokenizer, UndToolbar, UndTooltip, UndTopNav, UndTopNavItem, UndTopNavMenu, UndTreeItem, UndTreeList, UndTypeahead, UndVisuallyHidden] as const;
+export const UND_UI_COMPONENTS = [UndAccordion, UndAlert, UndAppShell, UndAspectRatio, UndAvatar, UndAvatarGroup, UndBadge, UndBanner, UndBlockquote, UndBottomSheet, UndBreadcrumb, UndBreadcrumbItem, UndButton, UndButtonGroup, UndCalendar, UndCard, UndCarousel, UndCenter, UndChatComposer, UndChatLayout, UndChatMessage, UndCheckbox, UndCheckboxList, UndCitation, UndClickableCard, UndCode, UndCodeBlock, UndCollapsible, UndCombobox, UndCommandPalette, UndContextMenu, UndDateInput, UndDateRangeInput, UndDateTimeInput, UndDialog, UndDivider, UndDrawer, UndEmptyState, UndFileInput, UndFormField, UndFormLayout, UndGrid, UndGridItem, UndHeading, UndHoverCard, UndIcon, UndIconButton, UndInfoTip, UndInputGroup, UndKbd, UndLightbox, UndLink, UndList, UndListItem, UndMarkdown, UndMenu, UndMenuGroup, UndMenuItem, UndMenuSeparator, UndMetadataItem, UndMetadataList, UndMobileNav, UndMoreMenu, UndMultiSelect, UndNumberInput, UndOutline, UndOverflowList, UndPagination, UndPopover, UndPowerSearch, UndProgress, UndRadio, UndRadioGroup, UndRadioList, UndResizeHandle, UndScrollArea, UndSection, UndSegmentedControl, UndSegmentedControlItem, UndSelect, UndSelectableCard, UndSideNav, UndSideNavHeading, UndSideNavItem, UndSideNavSection, UndSkeleton, UndSlider, UndSpinner, UndStack, UndStatusDot, UndStep, UndStepper, UndSwitch, UndTab, UndTabMenu, UndTabPanel, UndTable, UndTabs, UndText, UndTextField, UndTextarea, UndThumbnail, UndTimeInput, UndTimer, UndTimestamp, UndToast, UndToaster, UndToggleButtonGroup, UndToken, UndTokenizer, UndToolbar, UndTooltip, UndTopNav, UndTopNavItem, UndTopNavMenu, UndTreeItem, UndTreeList, UndTypeahead, UndVisuallyHidden] as const;

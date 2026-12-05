@@ -3,7 +3,7 @@
 /**
  * CEM drift check (run after `pnpm build`):
  *
- * 1. `packages/core/custom-elements.json` must match what the build just
+ * 1. Each element package's `custom-elements.json` must match what the build just
  *    produced (no uncommitted changes), so the committed API contract is real.
  * 2. Generated wrappers must match the manifest (`wrappers.mjs --check`).
  * 3. In a pull request (GITHUB_BASE_REF or UND_BASE_REF set), a change to the
@@ -16,7 +16,7 @@ import { run } from './codegen/wrappers.mjs';
 import { generators } from './codegen/targets.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const MANIFEST = 'packages/core/custom-elements.json';
+const MANIFESTS = ['core', 'charts', 'richtext'].map((p) => `packages/${p}/custom-elements.json`);
 
 /** @param {string[]} args */
 const git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
@@ -24,8 +24,8 @@ const git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' })
 /** @type {string[]} */
 const failures = [];
 
-const dirty = git(['status', '--porcelain', '--', MANIFEST]);
-if (dirty) {
+for (const MANIFEST of MANIFESTS) {
+  if (!git(['status', '--porcelain', '--', MANIFEST])) continue;
   failures.push(
     `${MANIFEST} differs from the committed version. The public API changed: commit the regenerated manifest (and add a changeset).`,
   );
@@ -43,13 +43,13 @@ if (base) {
   const range = `origin/${base}...HEAD`;
   const changed = git(['diff', '--name-only', range]).split('\n').filter(Boolean);
   const added = git(['diff', '--name-only', '--diff-filter=A', range]).split('\n').filter(Boolean);
-  const manifestChanged = changed.includes(MANIFEST);
+  const manifestChanged = MANIFESTS.find((m) => changed.includes(m));
   const hasChangeset = added.some(
     (file) => /^\.changeset\/[^/]+\.md$/.test(file) && !file.endsWith('README.md'),
   );
   if (manifestChanged && !hasChangeset) {
     failures.push(
-      `${MANIFEST} changed in this pull request without a changeset. Run \`pnpm changeset\`.`,
+      `${manifestChanged} changed in this pull request without a changeset. Run \`pnpm changeset\`.`,
     );
   }
 }
