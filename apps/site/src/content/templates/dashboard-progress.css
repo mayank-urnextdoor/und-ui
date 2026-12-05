@@ -4,7 +4,7 @@
 .tpl-dashboard-progress__filters { display: flex; flex-wrap: wrap; gap: var(--und-space-3); }
 .tpl-dashboard-progress__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--und-space-4); }
 .tpl-dashboard-progress__tile { position: relative; overflow: hidden; }
-.tpl-dashboard-progress__value { font-size: var(--und-text-heading-xl-size); line-height: var(--und-text-heading-xl-lh); font-weight: var(--und-font-weight-semibold); font-variant-numeric: tabular-nums; }
+.tpl-dashboard-progress__value { display: block; font-size: var(--und-text-heading-xl-size); line-height: var(--und-text-heading-xl-lh); font-weight: var(--und-font-weight-semibold); font-variant-numeric: tabular-nums; }
 .tpl-dashboard-progress__spark { display: block; inline-size: 100%; block-size: 2.5rem; margin-block-start: var(--und-space-3); }
 .tpl-dashboard-progress__spark-line { fill: none; stroke: var(--und-accent-solid); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .tpl-dashboard-progress__spark-area { fill: var(--und-accent-bg); stroke: none; }
