@@ -60,6 +60,18 @@ props:
     type: string
     attribute: locale
     description: 'BCP 47 language tag (default: the lang of the page or an ancestor).'
+  type:
+    type: enum
+    values: [supporting, body, inherit]
+    default: supporting
+    attribute: type
+    description: 'Text style: `supporting` (12px), `body` (14px) or `inherit` (the surrounding text).'
+  color:
+    type: enum
+    values: [secondary, primary, inherit]
+    default: secondary
+    attribute: color
+    description: 'Text colour: `secondary`, `primary` or `inherit`.'
 
 slots:
   default: 'Fallback text shown when datetime is missing or invalid.'

@@ -46,6 +46,21 @@ props:
     default: 'Dismiss'
     attribute: dismiss-label
     description: 'Accessible name of the dismiss button (localisable).'
+  heading:
+    type: string
+    attribute: heading
+    description: 'A short heading above the message (use the `heading` slot for rich content). With a heading, the message is set smaller, as its description.'
+  container:
+    type: enum
+    values: [section, card]
+    default: section
+    attribute: container
+    description: '`section` (default): square, for the top of a page or section. `card`: rounded, for a banner inside the page flow.'
+  elevation:
+    type: enum
+    values: [none, low, med, high]
+    attribute: elevation
+    description: 'Shadow depth (`none`, `low`, `med`, `high`), for a floating banner.'
 
 events:
   - name: und-dismiss

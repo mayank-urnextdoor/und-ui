@@ -70,6 +70,11 @@ props:
     attribute: name
     description: 'Name submitted with the form data.'
     platforms: [web, css]
+  hideIndicator:
+    type: boolean
+    default: false
+    attribute: hide-indicator
+    description: 'Hides the check circle or box: the selected ring alone shows the state. The native input stays for keyboard, forms and assistive technology.'
 
 events:
   - name: input

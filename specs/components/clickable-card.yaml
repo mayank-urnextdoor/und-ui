@@ -43,6 +43,11 @@ props:
     default: false
     attribute: disabled
     description: 'Disables the card: a button is disabled natively; a link is not rendered.'
+  elevation:
+    type: enum
+    values: [none, low, med, high]
+    attribute: elevation
+    description: 'Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`.'
 
 slots:
   default: 'Body content (text only; keep links and buttons in the footer).'

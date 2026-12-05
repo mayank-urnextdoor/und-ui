@@ -47,7 +47,7 @@ export const buttonStyles = css`
       --_fg: var(--_on);
       --_border: var(--_solid);
       --_border-hover: var(--_solid-hover);
-      --_height: var(--und-button-height, var(--und-size-element-md, 2rem));
+      --_height: var(--und-button-height, var(--und-button-element-md, 2rem));
 
       box-sizing: border-box;
       display: inline-flex;
@@ -61,7 +61,7 @@ export const buttonStyles = css`
       padding-block: 0;
       padding-inline: var(--und-button-padding-inline, 0.75rem);
       border: var(--und-border-width-thin, 1px) solid var(--_border);
-      border-radius: var(--und-button-radius, var(--und-radius-element, var(--und-shape-control, 0.5rem)));
+      border-radius: var(--und-button-radius, var(--und-button-element-radius, var(--und-shape-control, 0.5rem)));
       background-color: var(--_bg);
       color: var(--_fg);
       font: inherit;
@@ -221,14 +221,14 @@ export const buttonStyles = css`
 
     /* Sizes */
     :host([size='sm']) .button {
-      --_height: var(--und-button-height-sm, var(--und-size-element-sm, 1.75rem));
+      --_height: var(--und-button-height-sm, var(--und-button-element-sm, 1.75rem));
 
       padding-inline: var(--und-button-padding-inline-sm, 0.625rem);
       font-size: var(--und-button-font-size-sm, 0.8125rem);
     }
 
     :host([size='lg']) .button {
-      --_height: var(--und-button-height-lg, var(--und-size-element-lg, 2.25rem));
+      --_height: var(--und-button-height-lg, var(--und-button-element-lg, 2.25rem));
 
       padding-inline: var(--und-button-padding-inline-lg, 1rem);
       font-size: var(--und-button-font-size-lg, 0.9375rem);
