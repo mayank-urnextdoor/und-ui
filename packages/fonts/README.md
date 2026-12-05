@@ -39,6 +39,29 @@ apps can preload the Devanagari file too.
 <link rel="preload" href="/fonts/files/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 ```
 
+### Theme fonts
+
+Each UND UI theme that names its own typefaces has a file importing exactly those families, so a
+page loads only the faces of the theme it uses (Latin and Latin Extended subsets, weights 400-700):
+
+```css
+@import '@und-ui/tokens/css/themes/stone.css';
+@import '@und-ui/fonts/themes/stone.css'; /* Figtree, Montserrat, JetBrains Mono */
+```
+
+| Theme       | Families                                      |
+| ----------- | --------------------------------------------- |
+| `neutral`   | Figtree                                       |
+| `stone`     | Figtree, Montserrat, JetBrains Mono           |
+| `butter`    | Outfit, Sarina, JetBrains Mono                |
+| `chocolate` | Albert Sans, Fraunces, JetBrains Mono         |
+| `gothic`    | Fustat, Manufacturing Consent, JetBrains Mono |
+| `matcha`    | DM Sans, Playwrite US Trad, JetBrains Mono    |
+| `y2k`       | Poppins, Crimson Text, JetBrains Mono         |
+
+The default theme (`nabh`) uses system fonts and needs no file. Static families (Poppins, Crimson
+Text) ship one face per weight in one CSS file.
+
 ### Font stack
 
 The `@und-ui/tokens` stacks already start with `"Inter", "Noto Sans Devanagari", …`. Put the

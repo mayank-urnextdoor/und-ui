@@ -35,13 +35,14 @@ function fontFace(fam, file) {
   const lines = [
     `  font-family: ${family(fam.family)};`,
     '  font-style: normal;',
-    range(fam.axes.wght) && `  font-weight: ${range(fam.axes.wght)};`,
+    (range(fam.axes.wght) ?? fam.weight) && `  font-weight: ${range(fam.axes.wght) ?? fam.weight};`,
     `  font-display: ${fam.display};`,
     `  src: url('../${file.file}') format('woff2');`,
     fam.sizeAdjust && `  size-adjust: ${fam.sizeAdjust};`,
     `  unicode-range: ${file.unicodeRange};`,
   ].filter(Boolean);
-  return `/* ${fam.family}: ${file.subset} */\n@font-face {\n${lines.join('\n')}\n}\n`;
+  const label = fam.weight && !fam.axes.wght ? `${fam.family} ${fam.weight}` : fam.family;
+  return `/* ${label}: ${file.subset} */\n@font-face {\n${lines.join('\n')}\n}\n`;
 }
 
 /**
@@ -82,7 +83,15 @@ export async function generate() {
   const fallbacks = JSON.parse(readFileSync(join(PKG, 'scripts/fallback-metrics.json'), 'utf8'));
   const out = new Map();
 
+  // Static weights of one family (same "css" id) share one file.
+  const groups = new Map();
   for (const fam of manifest.families) {
+    const id = fam.css ?? fam.id;
+    groups.set(id, [...(groups.get(id) ?? []), fam]);
+  }
+  for (const [id, fams] of groups) {
+    const fam = fams[0];
+    const withFallback = fams.find((f) => f.fallback);
     const parts = [
       header(fam.family, [
         `${fam.role}. SIL Open Font License 1.1: licenses/${fam.id}/OFL.txt`,
@@ -90,23 +99,23 @@ export async function generate() {
         fam.sizeAdjust
           ? `size-adjust ${fam.sizeAdjust} balances the script against Inter at the same font-size.`
           : '',
-        fam.fallback
+        withFallback
           ? `Font stack: ${family(fam.family)}, ${family(`${fam.family} Fallback`)}, …`
           : '',
       ]),
-      ...fam.files.map((f) => fontFace(fam, f)),
-      fam.fallback ? fallbackFace(fam, fallbacks) : '',
+      ...fams.flatMap((f) => f.files.map((file) => fontFace(f, file))),
+      withFallback ? fallbackFace(withFallback, fallbacks) : '',
     ];
-    out.set(`${fam.id}.css`, parts.filter(Boolean).join('\n'));
+    out.set(`${id}.css`, parts.filter(Boolean).join('\n'));
   }
 
-  const importAll = (ids, title, body) =>
+  const importAll = (ids, title, body, dir = './') =>
     header(title, body) +
     '\n/* stylelint-disable import-notation -- string imports are inlined by Tailwind v4 and bundlers */\n' +
-    ids.map((id) => `@import './${id}.css';`).join('\n') +
+    ids.map((id) => `@import '${dir}${id}.css';`).join('\n') +
     '\n';
 
-  const ids = manifest.families.map((f) => f.id);
+  const ids = [...groups.keys()];
   out.set(
     'indic.css',
     importAll(
@@ -123,6 +132,25 @@ export async function generate() {
     ]),
   );
 
+  // Per theme: exactly the families a UND UI theme names in its font stacks.
+  const sources = JSON.parse(readFileSync(join(PKG, 'sources.json'), 'utf8'));
+  for (const [theme, list] of Object.entries(sources.themes ?? {})) {
+    if (theme.startsWith('$')) continue;
+    for (const id of list) if (!groups.has(id)) throw new Error(`themes.${theme}: no family ${id}`);
+    out.set(
+      `themes/${theme}.css`,
+      importAll(
+        list,
+        `fonts of the ${theme} theme`,
+        [
+          `Load with @und-ui/tokens/css/themes/${theme}.css. Each file downloads only when`,
+          'the page renders text in that family (and its unicode-range).',
+        ],
+        '../',
+      ),
+    );
+  }
+
   const config = await prettier.resolveConfig(join(CSS_DIR, 'index.css'));
   for (const [name, css] of out) {
     out.set(name, await prettier.format(css, { ...config, parser: 'css' }));
@@ -138,7 +166,11 @@ if (isCli) {
       ([name, css]) =>
         !existsSync(join(CSS_DIR, name)) || readFileSync(join(CSS_DIR, name), 'utf8') !== css,
     );
-    const extra = existsSync(CSS_DIR) ? readdirSync(CSS_DIR).filter((f) => !files.has(f)) : [];
+    const extra = existsSync(CSS_DIR)
+      ? readdirSync(CSS_DIR, { recursive: true })
+          .map((f) => String(f).replaceAll('\\', '/'))
+          .filter((f) => f.endsWith('.css') && !files.has(f))
+      : [];
     if (stale.length || extra.length) {
       console.error(`css/ is out of date: ${[...stale.map(([n]) => n), ...extra].join(', ')}`);
       process.exit(1);
@@ -146,7 +178,7 @@ if (isCli) {
     console.log('css/ is up to date');
   } else {
     rmSync(CSS_DIR, { recursive: true, force: true });
-    mkdirSync(CSS_DIR);
+    mkdirSync(join(CSS_DIR, 'themes'), { recursive: true });
     for (const [name, css] of files) writeFileSync(join(CSS_DIR, name), css);
     // subset.py writes manifest.json with Python's json module; normalise it for Prettier.
     const manifestPath = join(PKG, 'manifest.json');
