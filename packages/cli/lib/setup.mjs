@@ -194,14 +194,41 @@ export function readIfExists(cwd, path) {
   return existsSync(abs) ? readFileSync(abs, 'utf8') : undefined;
 }
 
+const MANAGERS = new Set(['npm', 'pnpm', 'yarn', 'bun', 'deno']);
+const VERBS = new Set(['add', 'install']);
+const SAFE_ARG = /^[@a-z0-9/._-]+$/;
+const SAFE_PACKAGE = /^(npm:)?@und-ui\/[a-z0-9._-]+$/;
+
 /**
- * Runs the package manager. Arguments are fixed package names, never user
- * input, so a shell is safe on Windows (where npm is npm.cmd).
+ * Checks an install command before anything is spawned: a known package
+ * manager, a known verb and only `@und-ui/*` package names made of safe
+ * characters. Nothing else ever reaches a shell.
+ * @param {string[]} argv
+ * @returns {string[]} the same argv
+ */
+export function assertSafeInstall(argv) {
+  const [cmd, verb, ...pkgs] = argv;
+  if (!cmd || !MANAGERS.has(cmd))
+    throw usageError(`Refusing to run unknown package manager "${cmd}".`);
+  if (!verb || !VERBS.has(verb)) throw usageError(`Refusing to run unknown command "${verb}".`);
+  if (!pkgs.length) throw usageError('Refusing to run an install with no packages.');
+  for (const p of pkgs) {
+    if (!SAFE_ARG.test(p.replace(/^npm:/, '')) || !SAFE_PACKAGE.test(p)) {
+      throw usageError(`Refusing to install unsafe package name "${p}".`);
+    }
+  }
+  return argv;
+}
+
+/**
+ * Runs the package manager. The command is validated first (see
+ * `assertSafeInstall`); the shell is only used on Windows, where npm is
+ * npm.cmd, and only for arguments that cannot contain shell metacharacters.
  * @param {string} cwd
  * @param {string[]} argv
  */
 export function runInstall(cwd, argv) {
-  const [cmd, ...rest] = argv;
+  const [cmd, ...rest] = assertSafeInstall(argv);
   const result = spawnSync(/** @type {string} */ (cmd), rest, {
     cwd,
     // The package manager's output goes to stderr so `--json` stdout stays clean.

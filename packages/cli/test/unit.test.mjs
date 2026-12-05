@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { listFlag, parseArgs } from '../lib/args.mjs';
 import { findComponent, loadCatalog, normaliseName, suggest, withFamily } from '../lib/catalog.mjs';
 import { componentImports, detectProject, installCommand } from '../lib/frameworks.mjs';
-import { AGENTS_END, AGENTS_START, upsertBlock } from '../lib/setup.mjs';
+import { AGENTS_END, AGENTS_START, assertSafeInstall, upsertBlock } from '../lib/setup.mjs';
 import { describeTemplate } from '../lib/templates.mjs';
 
 /** @param {Record<string, string>} files */
@@ -194,5 +194,34 @@ describe('describeTemplate', () => {
     );
     expect(t.title).toBe('Settings page');
     expect(t.description).toBe('A settings page.');
+  });
+});
+
+describe('assertSafeInstall', () => {
+  it('accepts the commands und builds', () => {
+    for (const pm of ['npm', 'pnpm', 'yarn', 'bun', 'deno']) {
+      const argv = installCommand(pm, ['@und-ui/core', '@und-ui/react']);
+      expect(assertSafeInstall(argv)).toBe(argv);
+    }
+  });
+  it('refuses shell metacharacters and foreign names', () => {
+    for (const bad of [
+      'foo&calc',
+      '@und-ui/core&calc',
+      '@und-ui/core;rm',
+      'lodash',
+      '@und-ui/a b',
+      '$(x)',
+      '@und-ui/..|x',
+    ]) {
+      expect(() => assertSafeInstall(['npm', 'install', bad])).toThrow(/unsafe package name/);
+    }
+  });
+  it('refuses unknown managers and verbs', () => {
+    expect(() => assertSafeInstall(['calc', 'install', '@und-ui/core'])).toThrow(/package manager/);
+    expect(() => assertSafeInstall(['npm', 'exec', '@und-ui/core'])).toThrow(/unknown command/);
+    expect(() => assertSafeInstall(['npm&calc', 'install', '@und-ui/core'])).toThrow(
+      /package manager/,
+    );
   });
 });
