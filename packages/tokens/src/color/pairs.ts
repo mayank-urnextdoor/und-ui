@@ -86,7 +86,8 @@ export const PAIRS: readonly Pair[] = [
   // Non-text UI (1.4.11 and focus, 3:1)
   ...on('border.control', [...SURFACES, 'bg.raised', 'bg.muted'], 'ui', 'input/checkbox boundary'),
   ...on('focus.ring', [...SURFACES, 'bg.raised', 'bg.muted'], 'ui', 'focus indicator'),
-  ...on('status.danger.solid', ['bg.canvas', 'bg.surface'], 'ui', 'invalid input border'),
+  // Invalid inputs draw their boundary with the danger text colour.
+  ...on('status.danger.fg', ['bg.canvas', 'bg.surface'], 'ui', 'invalid input border'),
   ...on('fg.on-accent', ['accent.solid'], 'ui', 'checkmark on checked box'),
 ];
 

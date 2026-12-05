@@ -4,6 +4,7 @@
  * extensions that produce dynamic Colors (light/dark x Increase Contrast),
  * Fonts (Dynamic Type relative) and spring Animations.
  */
+import { DEFAULT_THEME } from '../../themes/definitions.js';
 import type { MatColor, NativeModel } from '../native-model.js';
 import { VARIANTS, camel, stepName } from '../native-model.js';
 
@@ -407,7 +408,7 @@ ${Object.entries(IOS_WEIGHT)
 }
 
 private struct UndThemeKey: EnvironmentKey {
-    static let defaultValue: UndTheme = .ujala
+    static let defaultValue: UndTheme = .${DEFAULT_THEME}
 }
 
 extension EnvironmentValues {

@@ -1,0 +1,234 @@
+{
+  "$description": "Neutral: Restrained warm greys. Minimal and quiet, so the content stays the focus.",
+  "$extensions": {
+    "com.urnextdoor.und": {
+      "theme": {
+        "name": "neutral",
+        "label": "Neutral",
+        "modes": ["light", "dark"],
+        "radiusFactor": 1,
+        "tempo": 1,
+        "character": "standard",
+        "density": "comfortable",
+        "glass": "off"
+      }
+    }
+  },
+  "scale": {
+    "$type": "color",
+    "accent": {
+      "$description": "Theme accent scale. Semantic tokens read these, never hue names.",
+      "1": { "$value": "{color.gray.1}" },
+      "2": { "$value": "{color.gray.2}" },
+      "3": { "$value": "{color.gray.3}" },
+      "4": { "$value": "{color.gray.4}" },
+      "5": { "$value": "{color.gray.5}" },
+      "6": { "$value": "{color.gray.6}" },
+      "7": { "$value": "{color.gray.7}" },
+      "8": { "$value": "{color.gray.8}" },
+      "9": { "$value": "{color.gray.9}" },
+      "10": { "$value": "{color.gray.10}" },
+      "11": { "$value": "{color.gray.11}" },
+      "12": { "$value": "{color.gray.12}" },
+      "a1": { "$value": "{color.gray.a1}" },
+      "a2": { "$value": "{color.gray.a2}" },
+      "a3": { "$value": "{color.gray.a3}" },
+      "a4": { "$value": "{color.gray.a4}" },
+      "a5": { "$value": "{color.gray.a5}" },
+      "a6": { "$value": "{color.gray.a6}" },
+      "a7": { "$value": "{color.gray.a7}" },
+      "a8": { "$value": "{color.gray.a8}" },
+      "a9": { "$value": "{color.gray.a9}" },
+      "a10": { "$value": "{color.gray.a10}" },
+      "a11": { "$value": "{color.gray.a11}" },
+      "a12": { "$value": "{color.gray.a12}" },
+      "contrast": { "$value": "{color.gray.contrast}" }
+    },
+    "neutral": {
+      "$description": "Theme neutral scale.",
+      "1": { "$value": "{color.gray.1}" },
+      "2": { "$value": "{color.gray.2}" },
+      "3": { "$value": "{color.gray.3}" },
+      "4": { "$value": "{color.gray.4}" },
+      "5": { "$value": "{color.gray.5}" },
+      "6": { "$value": "{color.gray.6}" },
+      "7": { "$value": "{color.gray.7}" },
+      "8": { "$value": "{color.gray.8}" },
+      "9": { "$value": "{color.gray.9}" },
+      "10": { "$value": "{color.gray.10}" },
+      "11": { "$value": "{color.gray.11}" },
+      "12": { "$value": "{color.gray.12}" },
+      "a1": { "$value": "{color.gray.a1}" },
+      "a2": { "$value": "{color.gray.a2}" },
+      "a3": { "$value": "{color.gray.a3}" },
+      "a4": { "$value": "{color.gray.a4}" },
+      "a5": { "$value": "{color.gray.a5}" },
+      "a6": { "$value": "{color.gray.a6}" },
+      "a7": { "$value": "{color.gray.a7}" },
+      "a8": { "$value": "{color.gray.a8}" },
+      "a9": { "$value": "{color.gray.a9}" },
+      "a10": { "$value": "{color.gray.a10}" },
+      "a11": { "$value": "{color.gray.a11}" },
+      "a12": { "$value": "{color.gray.a12}" }
+    },
+    "accent-text": {
+      "$description": "Scale for accent text and links (Sutra uses blue).",
+      "11": { "$value": "{color.gray.11}" },
+      "12": { "$value": "{color.gray.12}" }
+    }
+  },
+  "radius": {
+    "factor": { "$type": "number", "$value": 1 },
+    "inner": {
+      "$type": "dimension",
+      "$value": { "value": 0.375, "unit": "rem" },
+      "$extensions": { "com.urnextdoor.und": { "radiusScale": true } }
+    },
+    "element": {
+      "$type": "dimension",
+      "$value": { "value": 0.625, "unit": "rem" },
+      "$extensions": { "com.urnextdoor.und": { "radiusScale": true } }
+    },
+    "container": {
+      "$type": "dimension",
+      "$value": { "value": 0.75, "unit": "rem" },
+      "$extensions": { "com.urnextdoor.und": { "radiusScale": true } }
+    },
+    "page": {
+      "$type": "dimension",
+      "$value": { "value": 1.75, "unit": "rem" },
+      "$extensions": { "com.urnextdoor.und": { "radiusScale": true } }
+    },
+    "chat": {
+      "$type": "dimension",
+      "$value": { "value": 28, "unit": "px" },
+      "$extensions": { "com.urnextdoor.und": { "radiusScale": true } }
+    }
+  },
+  "motion": {
+    "tempo": { "$type": "number", "$value": 1 },
+    "ease": {
+      "$type": "cubicBezier",
+      "enter": { "$value": "{ease.enter}" },
+      "move": { "$type": "cubicBezier", "$value": "{ease.standard}" }
+    }
+  },
+  "typeface": {
+    "$type": "fontFamily",
+    "$extensions": { "com.urnextdoor.und": { "webFonts": ["figtree"] } },
+    "body": {
+      "$value": [
+        "Figtree",
+        "Figtree Fallback",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica",
+        "Arial",
+        "Noto Sans Devanagari",
+        "Noto Sans",
+        "Nirmala UI",
+        "Kohinoor Devanagari",
+        "sans-serif"
+      ]
+    },
+    "heading": {
+      "$value": [
+        "Figtree",
+        "Figtree Fallback",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica",
+        "Arial",
+        "Noto Sans Devanagari",
+        "Noto Sans",
+        "Nirmala UI",
+        "Kohinoor Devanagari",
+        "sans-serif"
+      ]
+    },
+    "display": {
+      "$value": [
+        "Figtree",
+        "Figtree Fallback",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica",
+        "Arial",
+        "Noto Sans Devanagari",
+        "Noto Sans",
+        "Nirmala UI",
+        "Kohinoor Devanagari",
+        "sans-serif"
+      ]
+    },
+    "code": {
+      "$value": [
+        "ui-monospace",
+        "SF Mono",
+        "Monaco",
+        "Consolas",
+        "Liberation Mono",
+        "Courier New",
+        "monospace"
+      ]
+    }
+  },
+  "shape": {
+    "control": { "$type": "dimension", "$value": "{radius.element}" },
+    "card": { "$type": "dimension", "$value": "{radius.container}" },
+    "dialog": { "$type": "dimension", "$value": "{radius.container}" },
+    "popover": { "$type": "dimension", "$value": "{radius.container}" }
+  },
+  "type": {
+    "heading-3": { "weight": { "$type": "fontWeight", "$value": 700 } },
+    "heading-4": { "weight": { "$type": "fontWeight", "$value": 700 } },
+    "display-3": { "leading": { "$type": "number", "$value": 1.3793 } }
+  },
+  "duration": {
+    "fast-min": { "$type": "duration", "$value": { "value": 95, "unit": "ms" } },
+    "fast": { "$type": "duration", "$value": { "value": 125, "unit": "ms" } },
+    "fast-max": { "$type": "duration", "$value": { "value": 165, "unit": "ms" } },
+    "medium-min": { "$type": "duration", "$value": { "value": 225, "unit": "ms" } },
+    "medium": { "$type": "duration", "$value": { "value": 300, "unit": "ms" } },
+    "medium-max": { "$type": "duration", "$value": { "value": 400, "unit": "ms" } },
+    "slow-min": { "$type": "duration", "$value": { "value": 525, "unit": "ms" } },
+    "slow": { "$type": "duration", "$value": { "value": 700, "unit": "ms" } },
+    "slow-max": { "$type": "duration", "$value": { "value": 935, "unit": "ms" } }
+  },
+  "focus": {
+    "offset": { "$type": "dimension", "$value": { "value": 3, "unit": "px" } }
+  },
+  "material": {
+    "thin": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "regular": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "thick": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 }
+    },
+    "chrome": {
+      "bg": { "$type": "color", "$value": "{bg.surface}" },
+      "border": { "$type": "color", "$value": "{border.default}" },
+      "blur": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "saturate": { "$type": "number", "$value": 1 },
+      "highlight": { "$type": "color", "$value": "{color.transparent}" }
+    }
+  }
+}

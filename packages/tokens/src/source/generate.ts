@@ -17,8 +17,14 @@ import type { AlphaColor, GeneratedScale, Mode } from '../color/palette.js';
 import { ALL_SCALES } from '../color/scales.js';
 import { EXT } from '../dtcg/types.js';
 import { SPRINGS, springPhysics, springToCubicBezier, springToLinear } from '../motion/spring.js';
-import { THEMES } from '../themes/definitions.js';
+import { DEFAULT_THEME, THEMES } from '../themes/definitions.js';
 import type { ThemeDefinition } from '../themes/definitions.js';
+import {
+  newLiteralRoles,
+  paletteEntries,
+  portedThemeOverrides,
+  rolesFile,
+} from '../themes/ported-map.js';
 
 type Obj = Record<string, unknown>;
 
@@ -297,7 +303,7 @@ function modeFile(mode: Mode, scales: GeneratedScale[], decisions: GlassDecision
       $description: 'Inset 1px specular edge.',
     },
   };
-  return {
+  const doc: Obj = {
     $description: `${mode === 'light' ? 'Light' : 'Dark'} mode semantic values that are not plain scale references.`,
     bg: {
       $type: 'color',
@@ -324,6 +330,10 @@ function modeFile(mode: Mode, scales: GeneratedScale[], decisions: GlassDecision
     material,
     shadow: shadows(mode),
   };
+  // Roles added with the default theme whose value differs per mode (tones, data, hover tint, inset rings).
+  for (const [path, value, type] of newLiteralRoles().perMode[mode])
+    setPath(doc, path, { $type: type, $value: value });
+  return doc;
 }
 
 // ---------------------------------------------------------------- scale aliases and themes
@@ -411,11 +421,17 @@ function themeFile(theme: ThemeDefinition): Obj {
     heading: { $value: theme.typeface.heading },
     display: { $value: theme.typeface.display },
     code: { $value: theme.typeface.code },
+    ...(theme.fonts ? { $extensions: { [EXT]: { webFonts: theme.fonts } } } : {}),
   });
   if (theme.focus === 'neutral')
     setPath(doc, 'focus.ring', { $type: 'color', $value: '{scale.neutral.12}' });
   for (const [path, value] of Object.entries(theme.overrides ?? {}))
     setPath(doc, path, { $type: 'color', $value: value });
+  if (theme.palette) {
+    for (const [path, value] of portedThemeOverrides(theme.palette)) setPath(doc, path, value);
+    // The source's "move" curve is its standard decelerating curve.
+    setPath(doc, 'motion.ease.move', { $type: 'cubicBezier', $value: '{ease.standard}' });
+  }
   if (theme.glass === 'off') {
     for (const m of ['thin', 'regular', 'thick', 'chrome']) {
       setPath(doc, `material.${m}`, {
@@ -447,6 +463,7 @@ export const BASE_SOURCES = [
   'primitives/spring.tokens.json',
   'semantic/scale.tokens.json',
   'semantic/color.tokens.json',
+  'semantic/roles.tokens.json',
   'semantic/layout.tokens.json',
   'semantic/typography.tokens.json',
   'semantic/motion.tokens.json',
@@ -465,14 +482,30 @@ export function themeSources(theme: ThemeDefinition): string[] {
   return sources;
 }
 
+/** Palette files of a theme, one per mode it supports. */
+export function paletteSources(theme: ThemeDefinition): Record<string, string> {
+  if (!theme.palette) return {};
+  return Object.fromEntries(
+    theme.modes.map((m) => [`${theme.name}-${m}`, `palettes/${theme.name}.${m}.tokens.json`]),
+  );
+}
+
+function paletteFile(theme: ThemeDefinition, mode: Mode): Obj {
+  const doc: Obj = {
+    $description: `${theme.label}, ${mode} mode: literal colours and shadows (ported values; see src/themes/ported-map.ts).`,
+  };
+  for (const [path, type, value] of paletteEntries(theme.palette!, mode))
+    setPath(doc, path, { $type: type, $value: value });
+  return doc;
+}
+
 function resolverFile(): Obj {
   const ref = (p: string) => ({ $ref: p });
   return {
     $schema: 'https://www.designtokens.org/schemas/2025.10/resolver.json',
     name: 'UND UI tokens',
     version: '2025.10',
-    description:
-      'Resolution order: base, mode, theme, contrast, density, transparency, motion. Theme overrides are mode- and contrast-independent; Raat (dark-only) pulls in the dark mode sources itself; Sutra pulls in compact density as its default.',
+    description: `Resolution order: base, mode, theme, palette, contrast, density, transparency, motion. Theme overrides are mode- and contrast-independent; Raat and Gothic (dark-only) pull in the dark mode sources themselves; Sutra pulls in compact density as its default. The palette input is derived, not chosen: "<theme>-<mode>" when that context exists, else the theme's only palette context (dark-only themes), else "none".`,
     sets: {
       base: { description: 'Primitives and the semantic layer.', sources: BASE_SOURCES.map(ref) },
     },
@@ -483,9 +516,20 @@ function resolverFile(): Obj {
         default: 'light',
       },
       theme: {
-        description: 'The six UND UI themes.',
+        description: 'The UND UI themes.',
         contexts: Object.fromEntries(THEMES.map((t) => [t.name, themeSources(t).map(ref)])),
-        default: 'ujala',
+        default: DEFAULT_THEME,
+      },
+      palette: {
+        description:
+          'Literal per-mode values of palette themes. Derived from theme and mode (see the resolver description).',
+        contexts: {
+          none: [],
+          ...Object.fromEntries(
+            THEMES.flatMap((t) => Object.entries(paletteSources(t))).map(([k, f]) => [k, [ref(f)]]),
+          ),
+        },
+        default: 'none',
       },
       contrast: {
         description: 'prefers-contrast: more / Increase Contrast.',
@@ -513,9 +557,16 @@ function resolverFile(): Obj {
         default: 'full',
       },
     },
-    resolutionOrder: ['base', 'mode', 'theme', 'contrast', 'density', 'transparency', 'motion'].map(
-      (n, i) => ref(i === 0 ? '#/sets/base' : `#/modifiers/${n}`),
-    ),
+    resolutionOrder: [
+      'base',
+      'mode',
+      'theme',
+      'palette',
+      'contrast',
+      'density',
+      'transparency',
+      'motion',
+    ].map((n, i) => ref(i === 0 ? '#/sets/base' : `#/modifiers/${n}`)),
   };
 }
 
@@ -538,7 +589,13 @@ export function generateSource(): GeneratedSource {
     $description: 'Default (Ujala) scale aliases. Themes repoint these.',
     ...scaleAliases('indigo', 'neutral', 'indigo'),
   };
-  for (const theme of THEMES) files[`themes/${theme.name}.tokens.json`] = themeFile(theme);
+  files['semantic/roles.tokens.json'] = rolesFile(newLiteralRoles().constants);
+  for (const theme of THEMES) {
+    files[`themes/${theme.name}.tokens.json`] = themeFile(theme);
+    if (theme.palette)
+      for (const m of theme.modes)
+        files[`palettes/${theme.name}.${m}.tokens.json`] = paletteFile(theme, m);
+  }
   files[RESOLVER_PATH] = resolverFile();
   return { files, scales, glass };
 }

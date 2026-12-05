@@ -54,14 +54,20 @@ export type UndTokens = {
   };
   readonly bg: {
     readonly canvas: string;
+    readonly card: string;
+    readonly hover: string;
     readonly inverse: string;
+    readonly "inverse-danger": string;
     readonly muted: string;
     readonly "muted-active": string;
     readonly "muted-hover": string;
     readonly overlay: string;
+    readonly pressed: string;
     readonly raised: string;
+    readonly skeleton: string;
     readonly subtle: string;
     readonly surface: string;
+    readonly track: string;
   };
   readonly "border-width": {
     readonly $root: string;
@@ -522,6 +528,84 @@ export type UndTokens = {
     };
     readonly "padding-x": string;
   };
+  readonly data: {
+    readonly blue: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly categorical: {
+      readonly blue: string;
+      readonly brown: string;
+      readonly cyan: string;
+      readonly green: string;
+      readonly indigo: string;
+      readonly orange: string;
+      readonly pink: string;
+      readonly purple: string;
+      readonly red: string;
+      readonly teal: string;
+    };
+    readonly gray: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly neutral: string;
+    readonly orange: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly pink: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly purple: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly red: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly shamrock: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly teal: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly yellow: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+  };
   readonly dataviz: {
     readonly "1": string;
     readonly "2": string;
@@ -539,6 +623,7 @@ export type UndTokens = {
   };
   readonly "disabled-opacity": number;
   readonly duration: {
+    readonly exit: string;
     readonly fast: string;
     readonly "fast-max": string;
     readonly "fast-min": string;
@@ -558,9 +643,11 @@ export type UndTokens = {
     readonly exit: string;
     readonly linear: string;
     readonly move: string;
+    readonly standard: string;
   };
   readonly elevation: {
     readonly "outline-width": string;
+    readonly "shadow-color": string;
   };
   readonly fg: {
     readonly default: string;
@@ -568,6 +655,8 @@ export type UndTokens = {
     readonly inverse: string;
     readonly muted: string;
     readonly "on-accent": string;
+    readonly "on-dark": string;
+    readonly "on-light": string;
     readonly subtle: string;
   };
   readonly focus: {
@@ -578,10 +667,25 @@ export type UndTokens = {
     readonly "ring-width": string;
     readonly width: string;
   };
+  readonly "font-size": {
+    readonly "2xl": string;
+    readonly "2xs": string;
+    readonly "3xl": string;
+    readonly "3xs": string;
+    readonly "4xl": string;
+    readonly "4xs": string;
+    readonly "5xl": string;
+    readonly base: string;
+    readonly lg: string;
+    readonly sm: string;
+    readonly xl: string;
+    readonly xs: string;
+  };
   readonly "font-weight": {
     readonly bold: number;
     readonly display: number;
     readonly medium: number;
+    readonly normal: number;
     readonly regular: number;
     readonly semibold: number;
   };
@@ -611,6 +715,12 @@ export type UndTokens = {
     readonly md: string;
     readonly sm: string;
     readonly xl: string;
+  };
+  readonly icon: {
+    readonly accent: string;
+    readonly default: string;
+    readonly disabled: string;
+    readonly muted: string;
   };
   readonly inset: {
     readonly card: string;
@@ -692,12 +802,17 @@ export type UndTokens = {
   readonly radius: {
     readonly "2xl": string;
     readonly "3xl": string;
+    readonly chat: string;
+    readonly container: string;
     readonly control: string;
+    readonly element: string;
     readonly factor: number;
     readonly full: string;
+    readonly inner: string;
     readonly lg: string;
     readonly md: string;
     readonly none: string;
+    readonly page: string;
     readonly sm: string;
     readonly xl: string;
     readonly xs: string;
@@ -771,6 +886,14 @@ export type UndTokens = {
     readonly "3": string;
     readonly "4": string;
     readonly "5": string;
+    readonly high: string;
+    readonly "inset-error": string;
+    readonly "inset-hover": string;
+    readonly "inset-selected": string;
+    readonly "inset-success": string;
+    readonly "inset-warning": string;
+    readonly low: string;
+    readonly med: string;
   };
   readonly shape: {
     readonly card: string;
@@ -810,6 +933,11 @@ export type UndTokens = {
       readonly xl: string;
       readonly xs: string;
     };
+    readonly element: {
+      readonly lg: string;
+      readonly md: string;
+      readonly sm: string;
+    };
     readonly "icon-stroke": {
       readonly lg: number;
       readonly md: number;
@@ -838,8 +966,11 @@ export type UndTokens = {
     readonly "4": string;
     readonly "5": string;
     readonly "6": string;
+    readonly "7": string;
     readonly "8": string;
+    readonly "9": string;
     readonly "10": string;
+    readonly "11": string;
     readonly "12": string;
     readonly "16": string;
     readonly "20": string;
@@ -864,6 +995,7 @@ export type UndTokens = {
       readonly border: string;
       readonly fg: string;
       readonly "fg-strong": string;
+      readonly icon: string;
       readonly "on-solid": string;
       readonly solid: string;
       readonly "solid-hover": string;
@@ -874,6 +1006,7 @@ export type UndTokens = {
       readonly border: string;
       readonly fg: string;
       readonly "fg-strong": string;
+      readonly icon: string;
       readonly "on-solid": string;
       readonly solid: string;
       readonly "solid-hover": string;
@@ -884,6 +1017,7 @@ export type UndTokens = {
       readonly border: string;
       readonly fg: string;
       readonly "fg-strong": string;
+      readonly icon: string;
       readonly "on-solid": string;
       readonly solid: string;
       readonly "solid-hover": string;
@@ -894,10 +1028,30 @@ export type UndTokens = {
       readonly border: string;
       readonly fg: string;
       readonly "fg-strong": string;
+      readonly icon: string;
       readonly "on-solid": string;
       readonly solid: string;
       readonly "solid-hover": string;
     };
+  };
+  readonly syntax: {
+    readonly "added-marker": string;
+    readonly attribute: string;
+    readonly background: string;
+    readonly comment: string;
+    readonly constant: string;
+    readonly "diff-header": string;
+    readonly function: string;
+    readonly keyword: string;
+    readonly number: string;
+    readonly operator: string;
+    readonly property: string;
+    readonly punctuation: string;
+    readonly "removed-marker": string;
+    readonly string: string;
+    readonly tag: string;
+    readonly type: string;
+    readonly variable: string;
   };
   readonly target: {
     readonly min: string;
@@ -925,6 +1079,143 @@ export type UndTokens = {
     readonly "heading-xl": UndTypography;
     readonly "label-md": UndTypography;
     readonly "label-sm": UndTypography;
+  };
+  readonly tint: {
+    readonly hover: string;
+  };
+  readonly tone: {
+    readonly blue: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly cyan: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly gray: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly green: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly orange: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly pink: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly purple: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly red: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly teal: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly yellow: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+  };
+  readonly type: {
+    readonly body: {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly code: {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly "display-1": {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly "display-2": {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly "display-3": {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly "heading-1": {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly "heading-2": {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly "heading-3": {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly "heading-4": {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly "heading-5": {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly "heading-6": {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly label: {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly large: {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
+    readonly supporting: {
+      readonly leading: number;
+      readonly size: string;
+      readonly weight: number;
+    };
   };
   readonly typeface: {
     readonly body: string;
@@ -959,14 +1250,20 @@ export type UndVars = {
   };
   readonly bg: {
     readonly canvas: string;
+    readonly card: string;
+    readonly hover: string;
     readonly inverse: string;
+    readonly "inverse-danger": string;
     readonly muted: string;
     readonly "muted-active": string;
     readonly "muted-hover": string;
     readonly overlay: string;
+    readonly pressed: string;
     readonly raised: string;
+    readonly skeleton: string;
     readonly subtle: string;
     readonly surface: string;
+    readonly track: string;
   };
   readonly "border-width": {
     readonly $root: string;
@@ -1427,6 +1724,84 @@ export type UndVars = {
     };
     readonly "padding-x": string;
   };
+  readonly data: {
+    readonly blue: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly categorical: {
+      readonly blue: string;
+      readonly brown: string;
+      readonly cyan: string;
+      readonly green: string;
+      readonly indigo: string;
+      readonly orange: string;
+      readonly pink: string;
+      readonly purple: string;
+      readonly red: string;
+      readonly teal: string;
+    };
+    readonly gray: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly neutral: string;
+    readonly orange: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly pink: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly purple: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly red: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly shamrock: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly teal: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+    readonly yellow: {
+      readonly "1": string;
+      readonly "2": string;
+      readonly "3": string;
+      readonly "4": string;
+      readonly "5": string;
+    };
+  };
   readonly dataviz: {
     readonly "1": string;
     readonly "2": string;
@@ -1444,6 +1819,7 @@ export type UndVars = {
   };
   readonly "disabled-opacity": string;
   readonly duration: {
+    readonly exit: string;
     readonly fast: string;
     readonly "fast-max": string;
     readonly "fast-min": string;
@@ -1463,9 +1839,11 @@ export type UndVars = {
     readonly exit: string;
     readonly linear: string;
     readonly move: string;
+    readonly standard: string;
   };
   readonly elevation: {
     readonly "outline-width": string;
+    readonly "shadow-color": string;
   };
   readonly fg: {
     readonly default: string;
@@ -1473,6 +1851,8 @@ export type UndVars = {
     readonly inverse: string;
     readonly muted: string;
     readonly "on-accent": string;
+    readonly "on-dark": string;
+    readonly "on-light": string;
     readonly subtle: string;
   };
   readonly focus: {
@@ -1483,10 +1863,25 @@ export type UndVars = {
     readonly "ring-width": string;
     readonly width: string;
   };
+  readonly "font-size": {
+    readonly "2xl": string;
+    readonly "2xs": string;
+    readonly "3xl": string;
+    readonly "3xs": string;
+    readonly "4xl": string;
+    readonly "4xs": string;
+    readonly "5xl": string;
+    readonly base: string;
+    readonly lg: string;
+    readonly sm: string;
+    readonly xl: string;
+    readonly xs: string;
+  };
   readonly "font-weight": {
     readonly bold: string;
     readonly display: string;
     readonly medium: string;
+    readonly normal: string;
     readonly regular: string;
     readonly semibold: string;
   };
@@ -1516,6 +1911,12 @@ export type UndVars = {
     readonly md: string;
     readonly sm: string;
     readonly xl: string;
+  };
+  readonly icon: {
+    readonly accent: string;
+    readonly default: string;
+    readonly disabled: string;
+    readonly muted: string;
   };
   readonly inset: {
     readonly card: string;
@@ -1597,12 +1998,17 @@ export type UndVars = {
   readonly radius: {
     readonly "2xl": string;
     readonly "3xl": string;
+    readonly chat: string;
+    readonly container: string;
     readonly control: string;
+    readonly element: string;
     readonly factor: string;
     readonly full: string;
+    readonly inner: string;
     readonly lg: string;
     readonly md: string;
     readonly none: string;
+    readonly page: string;
     readonly sm: string;
     readonly xl: string;
     readonly xs: string;
@@ -1676,6 +2082,14 @@ export type UndVars = {
     readonly "3": string;
     readonly "4": string;
     readonly "5": string;
+    readonly high: string;
+    readonly "inset-error": string;
+    readonly "inset-hover": string;
+    readonly "inset-selected": string;
+    readonly "inset-success": string;
+    readonly "inset-warning": string;
+    readonly low: string;
+    readonly med: string;
   };
   readonly shape: {
     readonly card: string;
@@ -1715,6 +2129,11 @@ export type UndVars = {
       readonly xl: string;
       readonly xs: string;
     };
+    readonly element: {
+      readonly lg: string;
+      readonly md: string;
+      readonly sm: string;
+    };
     readonly "icon-stroke": {
       readonly lg: string;
       readonly md: string;
@@ -1743,8 +2162,11 @@ export type UndVars = {
     readonly "4": string;
     readonly "5": string;
     readonly "6": string;
+    readonly "7": string;
     readonly "8": string;
+    readonly "9": string;
     readonly "10": string;
+    readonly "11": string;
     readonly "12": string;
     readonly "16": string;
     readonly "20": string;
@@ -1769,6 +2191,7 @@ export type UndVars = {
       readonly border: string;
       readonly fg: string;
       readonly "fg-strong": string;
+      readonly icon: string;
       readonly "on-solid": string;
       readonly solid: string;
       readonly "solid-hover": string;
@@ -1779,6 +2202,7 @@ export type UndVars = {
       readonly border: string;
       readonly fg: string;
       readonly "fg-strong": string;
+      readonly icon: string;
       readonly "on-solid": string;
       readonly solid: string;
       readonly "solid-hover": string;
@@ -1789,6 +2213,7 @@ export type UndVars = {
       readonly border: string;
       readonly fg: string;
       readonly "fg-strong": string;
+      readonly icon: string;
       readonly "on-solid": string;
       readonly solid: string;
       readonly "solid-hover": string;
@@ -1799,10 +2224,30 @@ export type UndVars = {
       readonly border: string;
       readonly fg: string;
       readonly "fg-strong": string;
+      readonly icon: string;
       readonly "on-solid": string;
       readonly solid: string;
       readonly "solid-hover": string;
     };
+  };
+  readonly syntax: {
+    readonly "added-marker": string;
+    readonly attribute: string;
+    readonly background: string;
+    readonly comment: string;
+    readonly constant: string;
+    readonly "diff-header": string;
+    readonly function: string;
+    readonly keyword: string;
+    readonly number: string;
+    readonly operator: string;
+    readonly property: string;
+    readonly punctuation: string;
+    readonly "removed-marker": string;
+    readonly string: string;
+    readonly tag: string;
+    readonly type: string;
+    readonly variable: string;
   };
   readonly target: {
     readonly min: string;
@@ -1831,6 +2276,143 @@ export type UndVars = {
     readonly "label-md": UndTypographyVars;
     readonly "label-sm": UndTypographyVars;
   };
+  readonly tint: {
+    readonly hover: string;
+  };
+  readonly tone: {
+    readonly blue: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly cyan: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly gray: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly green: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly orange: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly pink: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly purple: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly red: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly teal: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+    readonly yellow: {
+      readonly bg: string;
+      readonly border: string;
+      readonly fg: string;
+      readonly icon: string;
+    };
+  };
+  readonly type: {
+    readonly body: {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly code: {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly "display-1": {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly "display-2": {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly "display-3": {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly "heading-1": {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly "heading-2": {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly "heading-3": {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly "heading-4": {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly "heading-5": {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly "heading-6": {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly label: {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly large: {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+    readonly supporting: {
+      readonly leading: string;
+      readonly size: string;
+      readonly weight: string;
+    };
+  };
   readonly typeface: {
     readonly body: string;
     readonly code: string;
@@ -1851,7 +2433,7 @@ export type UndVars = {
   };
 };
 
-export type UndThemeName = "ujala" | "kesar" | "neem" | "mitti" | "raat" | "sutra";
+export type UndThemeName = "nabh" | "ujala" | "kesar" | "neem" | "mitti" | "raat" | "sutra" | "neutral" | "stone" | "butter" | "chocolate" | "gothic" | "matcha" | "y2k";
 
 export interface UndThemeMeta {
   readonly name: UndThemeName;
