@@ -101,6 +101,7 @@ import { UndButton as NgButton } from '@und-ui/angular';
 import { UndCheckboxValueAccessor } from '@und-ui/angular/forms';
 import { undTagNames as svelteTags } from '@und-ui/svelte';
 import { undTagNames as solidTags } from '@und-ui/solid';
+import { loadCatalog } from '@und-ui/cli';
 import type { SvelteHTMLElements } from 'svelte/elements';
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
 
@@ -111,10 +112,11 @@ const dark: string = emailTable.raat.dark.color.canvas;
 const name: string = cssVar('color.text');
 const first: string = svelteTags[0];
 const second: string = solidTags[0];
+const cliTag: string = loadCatalog().components[0]!.tag;
 // The svelte and solid packages augment the frameworks' element typings.
 const svelteProps: SvelteHTMLElements['und-button'] = { variant: 'solid', 'loading-label': 'Saving' };
 const solidProps: SolidJSX.IntrinsicElements['und-button'] = { variant: 'solid', 'prop:loading': true };
-export const smoke = [svelteProps, solidProps, el, html, accent, dark, name, first, second, tokens, themes, ReactButton, VueButton, NgButton, UndCheckboxValueAccessor];
+export const smoke = [svelteProps, solidProps, el, html, accent, dark, name, first, second, cliTag, tokens, themes, ReactButton, VueButton, NgButton, UndCheckboxValueAccessor];
 `;
 
 const SMOKE_MJS = `// Imports the runtime entry points in Node and resolves the CSS ones.
@@ -130,6 +132,9 @@ assert.ok(emailTable.ujala.light.color.accent.startsWith('#'), 'email tokens');
 const core = await import('@und-ui/core');
 assert.equal(typeof core.UndButton, 'function', 'core exports UndButton');
 
+const cli = await import('@und-ui/cli');
+assert.ok(cli.loadCatalog().components.some((c) => c.tag === 'und-button'), 'cli catalog');
+
 for (const spec of [
   '@und-ui/core/custom-elements.json',
   '@und-ui/css',
@@ -139,6 +144,7 @@ for (const spec of [
   '@und-ui/tailwind/theme.css',
   '@und-ui/fonts',
   '@und-ui/email/ujala.css',
+  '@und-ui/cli/llms.txt',
 ]) {
   const url = import.meta.resolve(spec);
   assert.ok(url.startsWith('file:'), spec);

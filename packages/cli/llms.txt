@@ -1,0 +1,67 @@
+# UND UI
+
+> UND UI is an open-source (MIT), accessible UI library for every stack: about 120 `<und-*>` web components (Lit 3), a CSS-only layer for plain HTML, generated wrappers for React, Vue, Angular, Svelte and Solid, a Tailwind v4 preset, and native packages for Flutter, SwiftUI, Jetpack Compose and React Native. Everything is built from one set of design tokens (`--und-*`) and one spec per component. WCAG 2.2 AA is enforced in CI.
+
+This file ships in `@und-ui/cli`. `und docs` prints it; `und docs <component>` prints one component's API; `llms-full.txt` (next to it in the package) adds the API of every component.
+
+## How to work with UND UI (for coding agents)
+
+1. Set up once: `und init` detects the stack and writes the setup files plus an UND UI block in AGENTS.md. `und doctor` checks it.
+2. Start every page from a template: `und template list`, then `und template add <slug> <folder>`. Keep its layout (frame, gaps, padding); replace the content.
+3. Before you use a component, read its API: `und docs <component>`. `und list [query]` finds components.
+4. Import only what you use: `und add <component...>` prints the lines for this stack.
+5. Style with tokens, never raw values: colours, radii, spacing and type come from `--und-*` custom properties.
+6. Theme with `data-und-theme` on `<html>`; `und theme list`, `und theme create <name> --accent <#hex>`.
+7. Every command takes `--json` and prints one JSON document: `{ "ok": true, ... }` or `{ "ok": false, "error": { "code", "message", "hint" } }`.
+
+## Install
+
+- npm (any bundler): `npm install @und-ui/core @und-ui/css @und-ui/tokens`
+- React 19 / Next.js: `npm install @und-ui/react @und-ui/css @und-ui/tokens`; `import { UndButton } from '@und-ui/react/button'`
+- Vue 3: `@und-ui/vue`; Angular 21+: `@und-ui/angular` (add the component to `imports`)
+- Svelte 5 / Solid 2: `@und-ui/svelte` or `@und-ui/solid` (typings) plus `import '@und-ui/core/button.js'`
+- Plain HTML, PHP, Django, Rails: the CDN autoloader (loads only the `<und-*>` elements on the page):
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/tokens@VERSION/dist/css/base.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/css@VERSION/dist/undefined.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@und-ui/core@VERSION/dist/cdn/autoloader.js"></script>
+```
+
+- Without JavaScript: CSS classes on native elements, for example `<button class="und-button">Save</button>`, from `@und-ui/css/<component>.css`.
+
+## Load only what is used
+
+- One module per element: `import '@und-ui/core/dialog.js'` (registers `<und-dialog>`). Never `@und-ui/core/all.js` in an app.
+- Wrappers have one subpath per component: `@und-ui/react/dialog`, `@und-ui/vue/menu-item`.
+- Styles: `@und-ui/tokens/css/base.css` (tokens, default theme) + `@und-ui/tokens/css/themes/<theme>.css` for another theme + `@und-ui/css/undefined.css` (pre-upgrade styles).
+
+## Conventions
+
+- Elements are `und-<name>`. Form controls fire native `input` and `change`; other events are `und-*` (for example `und-open-change`, `und-select`), cancelable where the state change can be refused.
+- Attributes are kebab-case and reflect where useful (`variant`, `tone`, `size`, `disabled`, `label`). Icon-only controls need `label`.
+- Visual intent: `variant` (solid, soft, outline, ghost, link) and `tone` (neutral, primary, danger, success, warning).
+- Families: parent plus children, for example `<und-tabs>` with `<und-tab>` and `<und-tab-panel>`; `<und-menu>` with `<und-menu-item>`.
+- Dialogs and popovers open from plain buttons through invoker commands: `<button commandfor="d" command="--und-open">`.
+- Forms: inputs are form-associated (name, value, required, validity) and work inside a native `<form>`.
+
+## Tokens
+
+- Surfaces: `--und-bg-canvas`, `--und-bg-surface`, `--und-bg-raised`, `--und-bg-subtle`, `--und-bg-muted`
+- Text: `--und-fg-default`, `--und-fg-muted`, `--und-fg-subtle`, `--und-fg-on-accent`
+- Borders: `--und-border-subtle`, `--und-border-default`, `--und-border-strong`
+- Accent: `--und-accent-solid`, `--und-accent-bg`, `--und-accent-fg`, `--und-accent-border`
+- Status: `--und-status-{info,success,warning,danger}-{bg,fg,border,solid}`
+- Shape and space: `--und-shape-control`, `--und-shape-card`, `--und-radius-{xs..3xl}`, `--und-space-{0,1,2,3,4,5,6,8,10,12,16,20,24,32}`
+- Depth and motion: `--und-shadow-0..5`, `--und-motion-*`, `--und-ease-*`
+- Theme attributes on `<html>`: `data-und-theme` (ujala default, kesar, neem, mitti, raat, sutra, or your own), `data-und-mode` (light, dark, system), `data-und-contrast`, `data-und-density`.
+
+## Links
+
+- Repository: https://github.com/mayank-urnextdoor/und-ui
+- Website: https://ui.urnextdoor.com
+- Install guide: https://github.com/mayank-urnextdoor/und-ui/blob/main/docs/install.md
+- Theming: https://github.com/mayank-urnextdoor/und-ui/blob/main/docs/theming.md
+- Load only what you use: https://github.com/mayank-urnextdoor/und-ui/blob/main/docs/performance.md
+- Without JavaScript: https://github.com/mayank-urnextdoor/und-ui/blob/main/docs/no-js.md
+- CLI: https://github.com/mayank-urnextdoor/und-ui/blob/main/docs/cli.md

@@ -339,6 +339,30 @@ importers:
         specifier: ^4.1.12
         version: 4.1.12(@types/node@22.20.7)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
 
+  packages/cli:
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.7
+        version: 22.20.7
+      '@und-ui/core':
+        specifier: workspace:*
+        version: link:../core
+      '@und-ui/css':
+        specifier: workspace:*
+        version: link:../css
+      '@und-ui/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^4.1.12
+        version: 4.1.12(@types/node@22.20.7)(@vitest/browser-playwright@4.1.12)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
+
   packages/core:
     dependencies:
       '@floating-ui/dom':

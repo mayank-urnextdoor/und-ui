@@ -1,0 +1,17 @@
+{
+  "name": "und-ui",
+  "description": "UND UI agent skills for Claude Code: build UI with UND UI, pick components, theme it and start pages from templates.",
+  "owner": {
+    "name": "UND UI"
+  },
+  "plugins": [
+    {
+      "name": "und-ui",
+      "displayName": "UND UI",
+      "source": "./plugins/und-ui",
+      "description": "Teaches coding agents to build accessible UI with UND UI through the und command: setup, components, templates and themes.",
+      "category": "development",
+      "keywords": ["und-ui", "design-system", "web-components", "ui", "accessibility"]
+    }
+  ]
+}

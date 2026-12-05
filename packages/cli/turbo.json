@@ -1,0 +1,17 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../../specs/components/**",
+        "../../packages/css/src/components/**",
+        "../../packages/tokens/tokens/themes/**",
+        "../../apps/site/src/content/templates/**"
+      ],
+      "outputs": ["dist/**"]
+    }
+  }
+}
