@@ -1,0 +1,12 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+.tpl-course-detail { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--und-space-10); max-inline-size: 72rem; min-block-size: 100dvh; margin-inline: auto; padding: var(--und-space-8) var(--und-space-6); background: var(--und-bg-surface); }
+.tpl-course-detail__main { display: flex; flex-direction: column; gap: var(--und-space-6); min-inline-size: 0; }
+.tpl-course-detail__main section { display: flex; flex-direction: column; gap: var(--und-space-3); }
+.tpl-course-detail__poster { overflow: hidden; border-radius: var(--und-radius-2xl); }
+.tpl-course-detail__poster svg { display: block; inline-size: 100%; block-size: 100%; }
+.tpl-course-detail__sky { fill: var(--und-color-blue-4); } .tpl-course-detail__b1 { fill: var(--und-color-blue-6); } .tpl-course-detail__b2 { fill: var(--und-color-blue-7); } .tpl-course-detail__b3 { fill: var(--und-color-blue-8); } .tpl-course-detail__b4 { fill: var(--und-color-saffron-7); }
+.tpl-course-detail__skills { display: flex; flex-wrap: wrap; gap: var(--und-space-2); margin: 0; padding: 0; list-style: none; }
+.tpl-course-detail__rail { align-self: start; position: sticky; inset-block-start: var(--und-space-6); }
+.tpl-course-detail__price { font-size: var(--und-text-heading-xl-size); font-weight: var(--und-font-weight-semibold); }
+.tpl-course-detail__incl { display: flex; flex-direction: column; gap: var(--und-space-2); margin: 0; padding-inline-start: var(--und-space-5); color: var(--und-fg-muted); }
+@media (max-width: 56rem) { .tpl-course-detail { grid-template-columns: minmax(0, 1fr); } .tpl-course-detail__rail { position: static; order: -1; } }

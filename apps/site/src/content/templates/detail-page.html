@@ -1,0 +1,28 @@
+<!-- template: {"title":"Order Detail","category":"Dashboard","description":"A single-record detail page in two columns: summary header with status and actions, line items, totals and a chronological activity timeline."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-detail-page">
+  <header class="tpl-detail-page__head">
+    <und-stack gap="1"><und-breadcrumb label="Breadcrumb"><und-breadcrumb-item href="#">Orders</und-breadcrumb-item><und-breadcrumb-item current>#KT-20418</und-breadcrumb-item></und-breadcrumb>
+    <und-stack direction="row" gap="3" align-items="center"><und-heading level="1" size="xl">Order #KT-20418</und-heading><und-badge tone="warning" variant="soft">Packed</und-badge></und-stack></und-stack>
+    <und-stack direction="row" gap="2"><und-button variant="outline" tone="neutral">Print invoice</und-button><und-button variant="solid" tone="primary">Mark as shipped</und-button></und-stack>
+  </header>
+  <div class="tpl-detail-page__layout">
+    <div class="tpl-detail-page__main">
+      <und-card variant="outlined"><und-stack gap="3"><und-heading level="2" size="sm">Items</und-heading>
+        <ul class="tpl-detail-page__lines">
+          <li><span class="tpl-detail-page__thumb tpl-detail-page__thumb--a" aria-hidden="true"></span><und-stack gap="1"><und-text weight="semibold" block>Cotton kurta, indigo</und-text><und-text size="sm" tone="muted" block>Size M, quantity 1</und-text></und-stack><und-text>1,899</und-text></li>
+          <li><span class="tpl-detail-page__thumb tpl-detail-page__thumb--b" aria-hidden="true"></span><und-stack gap="1"><und-text weight="semibold" block>Handloom stole, saffron</und-text><und-text size="sm" tone="muted" block>One size, quantity 2</und-text></und-stack><und-text>2,400</und-text></li>
+        </ul>
+        <dl class="tpl-detail-page__totals"><div><dt>Subtotal</dt><dd>4,299</dd></div><div><dt>Shipping</dt><dd>Free</dd></div><div><dt>GST (5%)</dt><dd>215</dd></div><div class="tpl-detail-page__total"><dt>Total</dt><dd>4,514</dd></div></dl></und-stack></und-card>
+      <und-card variant="outlined"><und-metadata-list divided><und-metadata-item label="Customer">Asha Rao</und-metadata-item><und-metadata-item label="Ship to">14, 3rd Cross, Jayanagar, Bengaluru 560011</und-metadata-item><und-metadata-item label="Payment">UPI, paid</und-metadata-item></und-metadata-list></und-card>
+    </div>
+    <aside class="tpl-detail-page__rail" aria-label="Activity">
+      <und-heading level="2" size="sm">Activity</und-heading>
+      <ol class="tpl-detail-page__timeline">
+        <li><und-status-dot tone="success"></und-status-dot><und-stack gap="1"><und-text weight="medium" block>Packed</und-text><und-timestamp datetime="2026-12-06T09:10:00+05:30" format="datetime"></und-timestamp></und-stack></li>
+        <li><und-status-dot tone="success"></und-status-dot><und-stack gap="1"><und-text weight="medium" block>Payment received</und-text><und-timestamp datetime="2026-12-05T21:42:00+05:30" format="datetime"></und-timestamp></und-stack></li>
+        <li><und-status-dot tone="neutral"></und-status-dot><und-stack gap="1"><und-text weight="medium" block>Order placed</und-text><und-timestamp datetime="2026-12-05T21:40:00+05:30" format="datetime"></und-timestamp></und-stack></li>
+      </ol>
+    </aside>
+  </div>
+</main>

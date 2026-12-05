@@ -1,0 +1,33 @@
+<!-- template: {"title":"AI Chat Conversation","category":"AI Chat","description":"A transcript of alternating turns with markdown, code and collapsible tool output, beside a resizable artifact panel that holds generated output."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-ai-chat">
+  <div class="tpl-ai-chat__thread">
+    <und-chat-layout label="Conversation">
+      <header slot="header" class="tpl-ai-chat__bar"><und-heading level="1" size="md">Plan a Kochi launch</und-heading><und-badge tone="neutral" variant="soft" size="sm">Draft</und-badge></header>
+      <und-chat-message variant="user" author="Asha Rao" time="2026-12-06T09:30:00+05:30"><und-avatar slot="avatar" name="Asha Rao" size="sm"></und-avatar>Can you draft a launch checklist for our Kochi store and total the budget?</und-chat-message>
+      <und-chat-message variant="assistant" author="Assistant" time="2026-12-06T09:30:20+05:30">
+        <und-avatar slot="avatar" name="Assistant" size="sm" shape="square"></und-avatar>
+        <und-markdown value="Here is a first pass. I **checked the numbers** with the calculator tool first."></und-markdown>
+        <details class="tpl-ai-chat__tool"><summary>Tool call: calculator</summary><und-code-block language="json" code='{"expression": "450000 + 120000 + 85000", "result": 655000}'></und-code-block></details>
+        <und-markdown value="The total comes to **6,55,000 INR**. I put the full list in the panel on the right."></und-markdown>
+      </und-chat-message>
+      <und-chat-message variant="user" author="Asha Rao" time="2026-12-06T09:32:00+05:30"><und-avatar slot="avatar" name="Asha Rao" size="sm"></und-avatar>Great. Can you also give me a sketch of the budget as code so Ravi can import it?</und-chat-message>
+      <und-chat-message variant="assistant" author="Assistant" time="2026-12-06T09:32:25+05:30">
+        <und-avatar slot="avatar" name="Assistant" size="sm" shape="square"></und-avatar>
+        <und-markdown value="Sure. This is a plain object with the three line items."></und-markdown>
+        <und-code-block language="js" copyable code="const budget = { fitout: 450000, stock: 120000, marketing: 85000 };"></und-code-block>
+      </und-chat-message>
+      <und-chat-composer slot="composer" label="Message" placeholder="Reply to the assistant"></und-chat-composer>
+    </und-chat-layout>
+  </div>
+  <und-resize-handle orientation="horizontal" for="tpl-ai-chat-artifact" label="Resize artifact panel" value="40" min="25" max="60"></und-resize-handle>
+  <aside id="tpl-ai-chat-artifact" class="tpl-ai-chat__artifact" aria-label="Artifact">
+    <und-stack direction="row" justify-content="space-between" align-items="center"><und-heading level="2" size="sm">Launch checklist</und-heading><und-badge tone="success" variant="soft" size="sm">Generated</und-badge></und-stack>
+    <und-card variant="outlined"><und-stack gap="3">
+      <und-checkbox label="Sign shop lease in Marine Drive" checked></und-checkbox>
+      <und-checkbox label="Order opening stock, 1,20,000 INR"></und-checkbox>
+      <und-checkbox label="Hire two sales associates"></und-checkbox>
+      <und-checkbox label="Book local press, 85,000 INR"></und-checkbox>
+    </und-stack></und-card>
+  </aside>
+</main>

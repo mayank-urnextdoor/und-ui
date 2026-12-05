@@ -1,0 +1,16 @@
+<!-- template: {"title":"Documentation Design","category":"Docs","description":"A design-guideline article with a section outline, usage principles, do and do-not examples and token swatches."} -->
+<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
+<main class="tpl-documentation-design">
+  <article id="tpl-documentation-design-article" class="tpl-documentation-design__article">
+    <und-text size="sm" tone="muted" block>Foundations</und-text>
+    <und-heading level="1" size="2xl">Colour</und-heading>
+    <und-text size="lg" tone="muted" block>Colour carries meaning first and decoration second. Use it sparingly so that it stays loud when it matters.</und-text>
+    <section aria-labelledby="tpl-documentation-design-principles"><und-heading level="2" size="lg" id="tpl-documentation-design-principles">Principles</und-heading>
+      <und-grid min="md" gap="4"><und-card variant="outlined"><und-text weight="semibold" block>Meaning over mood</und-text><und-text size="sm" tone="muted" block>Reserve red for danger and green for success.</und-text></und-card><und-card variant="outlined"><und-text weight="semibold" block>Contrast always</und-text><und-text size="sm" tone="muted" block>Text must reach 4.5 to 1 against its background.</und-text></und-card><und-card variant="outlined"><und-text weight="semibold" block>One accent</und-text><und-text size="sm" tone="muted" block>A single accent colour guides the eye to the main action.</und-text></und-card></und-grid></section>
+    <section aria-labelledby="tpl-documentation-design-swatches"><und-heading level="2" size="lg" id="tpl-documentation-design-swatches">Palette</und-heading>
+      <ul class="tpl-documentation-design__swatches"><li><span class="tpl-documentation-design__sw tpl-documentation-design__sw--1"></span>Blue 7</li><li><span class="tpl-documentation-design__sw tpl-documentation-design__sw--2"></span>Saffron 6</li><li><span class="tpl-documentation-design__sw tpl-documentation-design__sw--3"></span>Sage 8</li><li><span class="tpl-documentation-design__sw tpl-documentation-design__sw--4"></span>Terracotta 8</li><li><span class="tpl-documentation-design__sw tpl-documentation-design__sw--5"></span>Sand 5</li></ul></section>
+    <section aria-labelledby="tpl-documentation-design-usage"><und-heading level="2" size="lg" id="tpl-documentation-design-usage">Usage</und-heading>
+      <und-grid min="md" gap="4"><div class="tpl-documentation-design__do"><und-badge tone="success" variant="soft" size="sm">Do</und-badge><und-button variant="solid" tone="primary">Save changes</und-button><und-text size="sm" tone="muted" block>One solid action per view.</und-text></div><div class="tpl-documentation-design__dont"><und-badge tone="danger" variant="soft" size="sm">Do not</und-badge><und-stack direction="row" gap="2"><und-button variant="solid" tone="danger">Save</und-button><und-button variant="solid" tone="success">Cancel</und-button></und-stack><und-text size="sm" tone="muted" block>Colours that contradict their meaning.</und-text></div></und-grid></section>
+  </article>
+  <und-outline class="tpl-documentation-design__outline" label="On this page" heading="On this page" target="tpl-documentation-design-article"></und-outline>
+</main>
