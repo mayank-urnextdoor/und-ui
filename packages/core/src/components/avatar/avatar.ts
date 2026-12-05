@@ -1,9 +1,10 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { safeImageSrc } from '../../utils/safe-url.js';
 
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-export type AvatarShape = 'circle' | 'square';
+export type AvatarShape = 'circle' | 'rounded' | 'square';
 export type AvatarStatus = 'online' | 'away' | 'busy' | 'offline';
 
 /** Splits text into user-perceived characters (grapheme clusters). */
@@ -50,9 +51,14 @@ export function initialsOf(name: string, locale?: string): string {
  * @csspart status - The status indicator.
  *
  * @cssprop [--und-avatar-size] - Diameter (overrides `size`).
+ * @cssprop [--und-avatar-size-xs] - Diameter at `xs` (20px).
+ * @cssprop [--und-avatar-size-sm] - Diameter at `sm` (24px).
+ * @cssprop [--und-avatar-size-md] - Diameter at `md` (36px).
+ * @cssprop [--und-avatar-size-lg] - Diameter at `lg` (48px).
+ * @cssprop [--und-avatar-size-xl] - Diameter at `xl` (128px).
  * @cssprop [--und-avatar-bg] - Fallback background.
  * @cssprop [--und-avatar-fg] - Fallback text color.
- * @cssprop [--und-avatar-ring] - Ring color (used in groups).
+ * @cssprop [--und-avatar-ring] - Ring color around the status dot (and around avatars in a group).
  */
 export class UndAvatar extends UndElement {
   static override tagName = 'und-avatar';
@@ -72,7 +78,12 @@ export class UndAvatar extends UndElement {
   static override styles = css`
     @layer und.components {
       :host {
-        --_size: var(--und-avatar-size, var(--und-size-avatar-md, 2rem));
+        --_size: var(--und-avatar-size, var(--und-avatar-size-md, 36px));
+        --_radius: var(--und-radius-full, 9999px);
+        --_dot: 10px;
+        --_dot-ring: 1px;
+        --_glyph: 1px;
+        --_dot-offset: calc(var(--_size) * 0.1464 - var(--_dot) / 2);
 
         display: inline-flex;
         vertical-align: middle;
@@ -83,19 +94,35 @@ export class UndAvatar extends UndElement {
       }
 
       :host([size='xs']) {
-        --_size: var(--und-avatar-size, var(--und-size-avatar-xs, 1.25rem));
+        --_size: var(--und-avatar-size, var(--und-avatar-size-xs, 20px));
       }
 
       :host([size='sm']) {
-        --_size: var(--und-avatar-size, var(--und-size-avatar-sm, 1.5rem));
+        --_size: var(--und-avatar-size, var(--und-avatar-size-sm, 24px));
       }
 
       :host([size='lg']) {
-        --_size: var(--und-avatar-size, var(--und-size-avatar-lg, 2.5rem));
+        --_size: var(--und-avatar-size, var(--und-avatar-size-lg, 48px));
+        --_dot: 20px;
+        --_dot-ring: 2px;
+        --_glyph: 1.5px;
       }
 
       :host([size='xl']) {
-        --_size: var(--und-avatar-size, var(--und-size-avatar-xl, 3.5rem));
+        --_size: var(--und-avatar-size, var(--und-avatar-size-xl, 128px));
+        --_dot: 32px;
+        --_dot-ring: 4px;
+        --_glyph: 2px;
+      }
+
+      :host([shape='rounded']) {
+        --_radius: var(--und-radius-lg, 8px);
+        --_dot-offset: calc(var(--_dot) * -0.25);
+      }
+
+      :host([shape='square']) {
+        --_radius: 0;
+        --_dot-offset: calc(var(--_dot) * -0.25);
       }
 
       .avatar {
@@ -107,17 +134,17 @@ export class UndAvatar extends UndElement {
         justify-content: center;
         inline-size: var(--_size);
         block-size: var(--_size);
-        border-radius: var(--und-shape-chip, 9999px);
-        background-color: var(--und-avatar-bg, var(--und-accent-bg, #eff2fe));
-        color: var(--und-avatar-fg, var(--und-accent-fg, #4b4dd5));
+        border-radius: var(--_radius);
+        background-color: var(
+          --und-avatar-bg,
+          color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, var(--und-bg-surface, #fff))
+        );
+        color: var(--und-avatar-fg, var(--und-fg-default, #0a1317));
         font-size: calc(var(--_size) * 0.4);
-        font-weight: var(--und-font-weight-semibold, 600);
+        font-weight: var(--und-font-weight-medium, 500);
         line-height: 1;
+        text-transform: uppercase;
         user-select: none;
-      }
-
-      :host([shape='square']) .avatar {
-        border-radius: var(--und-radius-md, 6px);
       }
 
       .clip {
@@ -143,26 +170,57 @@ export class UndAvatar extends UndElement {
 
       .status {
         position: absolute;
-        inset-block-end: 0;
-        inset-inline-end: 0;
+        inset-block-end: var(--_dot-offset);
+        inset-inline-end: var(--_dot-offset);
         box-sizing: border-box;
-        inline-size: max(0.5rem, calc(var(--_size) * 0.3));
-        block-size: max(0.5rem, calc(var(--_size) * 0.3));
-        border: 2px solid var(--und-avatar-ring, var(--und-bg-canvas, #fcfdfe));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: var(--_dot);
+        block-size: var(--_dot);
+        border: var(--_dot-ring) solid var(--und-avatar-ring, var(--und-bg-surface, #fff));
         border-radius: 50%;
-        background-color: var(--und-fg-subtle, #7d808a);
+        background-color: var(--und-bg-surface, #fff);
+        color: var(--und-fg-muted, #445564);
+      }
+
+      /* Offline (default): a hollow ring, so the status differs by shape, not colour alone. */
+      .status::after {
+        box-sizing: border-box;
+        inline-size: 100%;
+        block-size: 100%;
+        border: var(--_glyph) solid currentcolor;
+        border-radius: 50%;
+        content: '';
       }
 
       :host([status='online']) .status {
-        background-color: var(--und-status-success-solid, #018241);
+        background-color: var(--und-status-success-solid, #0d8626);
+        color: var(--und-status-success-on-solid, #fff);
       }
 
       :host([status='away']) .status {
-        background-color: var(--und-status-warning-solid, #f9b306);
+        background-color: var(--und-status-warning-solid, #e9af08);
+        color: var(--und-status-warning-on-solid, #0a1317);
       }
 
+      :host([status='online']) .status::after,
+      :host([status='away']) .status::after {
+        content: none;
+      }
+
+      /* Busy: a minus bar. */
       :host([status='busy']) .status {
-        background-color: var(--und-status-danger-solid, #dd1d2c);
+        background-color: var(--und-status-danger-solid, #e3193b);
+        color: var(--und-status-danger-on-solid, #fff);
+      }
+
+      :host([status='busy']) .status::after {
+        inline-size: 75%;
+        block-size: var(--_glyph);
+        border: 0;
+        border-radius: var(--und-radius-full, 9999px);
+        background-color: currentcolor;
       }
 
       @media (forced-colors: active) {
@@ -173,6 +231,7 @@ export class UndAvatar extends UndElement {
         .status {
           border-color: Canvas;
           background-color: CanvasText;
+          color: Canvas;
         }
       }
     }
@@ -194,19 +253,20 @@ export class UndAvatar extends UndElement {
   declare name: string | undefined;
 
   /**
-   * Size of the avatar.
+   * Size of the avatar: `xs` 20px, `sm` 24px, `md` 36px, `lg` 48px, `xl` 128px.
    * @attr size
    */
   declare size: AvatarSize;
 
   /**
-   * Corner style.
+   * Corner style: `circle`, `rounded` (8px corners) or `square`.
    * @attr shape
    */
   declare shape: AvatarShape;
 
   /**
-   * Presence indicator. It is part of the accessible name, not color only.
+   * Presence indicator. It is part of the accessible name, and each status
+   * has its own look besides colour (offline is a hollow ring, busy a minus bar).
    * @attr status
    */
   declare status: AvatarStatus | undefined;

@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-avatar: the CSS-only twin of <und-avatar> and <und-avatar-group>.
  *
@@ -9,14 +11,22 @@
  *   </span>
  *   <div class="und-avatar-group" role="group" aria-label="Project members">...</div>
  *
- * Modifiers: size (--xs, --sm, --lg, --xl), --square. Status:
- * __status--online | --away | --busy (offline is the default); put the status
- * in the accessible name too. Next to a visible name, use aria-hidden="true"
- * instead of role/aria-label.
+ * Modifiers: size (--xs 20px, --sm 24px, md 36px, --lg 48px, --xl 128px),
+ * shape (--rounded, --square; a circle is the default). Status:
+ * __status--online | --away | --busy (offline, a hollow ring, is the
+ * default); put the status in the accessible name too. Next to a visible
+ * name, use aria-hidden="true" instead of role/aria-label. A group takes
+ * --rounded / --square and the size modifiers too (for its overlap and its
+ * __overflow counter).
  */
 @layer und.components {
   .und-avatar {
-    --_size: var(--und-avatar-size, var(--und-size-avatar-md, 2rem));
+    --_size: var(--und-avatar-size, var(--und-avatar-size-md, 36px));
+    --_radius: var(--und-radius-full, 9999px);
+    --_dot: 10px;
+    --_dot-ring: 1px;
+    --_glyph: 1px;
+    --_dot-offset: calc(var(--_size) * 0.1464 - var(--_dot) / 2);
 
     position: relative;
     box-sizing: border-box;
@@ -26,34 +36,50 @@
     justify-content: center;
     inline-size: var(--_size);
     block-size: var(--_size);
-    border-radius: var(--und-shape-chip, 9999px);
-    background-color: var(--und-avatar-bg, var(--und-accent-bg, #eff2fe));
-    color: var(--und-avatar-fg, var(--und-accent-fg, #4b4dd5));
+    border-radius: var(--_radius);
+    background-color: var(
+      --und-avatar-bg,
+      color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, var(--und-bg-surface, #fff))
+    );
+    color: var(--und-avatar-fg, var(--und-fg-default, #0a1317));
     font-size: calc(var(--_size) * 0.4);
-    font-weight: var(--und-font-weight-semibold, 600);
+    font-weight: var(--und-font-weight-medium, 500);
     line-height: 1;
+    text-transform: uppercase;
     vertical-align: middle;
     user-select: none;
   }
 
   .und-avatar--xs {
-    --_size: var(--und-avatar-size, var(--und-size-avatar-xs, 1.25rem));
+    --_size: var(--und-avatar-size, var(--und-avatar-size-xs, 20px));
   }
 
   .und-avatar--sm {
-    --_size: var(--und-avatar-size, var(--und-size-avatar-sm, 1.5rem));
+    --_size: var(--und-avatar-size, var(--und-avatar-size-sm, 24px));
   }
 
   .und-avatar--lg {
-    --_size: var(--und-avatar-size, var(--und-size-avatar-lg, 2.5rem));
+    --_size: var(--und-avatar-size, var(--und-avatar-size-lg, 48px));
+    --_dot: 20px;
+    --_dot-ring: 2px;
+    --_glyph: 1.5px;
   }
 
   .und-avatar--xl {
-    --_size: var(--und-avatar-size, var(--und-size-avatar-xl, 3.5rem));
+    --_size: var(--und-avatar-size, var(--und-avatar-size-xl, 128px));
+    --_dot: 32px;
+    --_dot-ring: 4px;
+    --_glyph: 2px;
+  }
+
+  .und-avatar--rounded {
+    --_radius: var(--und-radius-lg, 8px);
+    --_dot-offset: calc(var(--_dot) * -0.25);
   }
 
   .und-avatar--square {
-    border-radius: var(--und-radius-md, 6px);
+    --_radius: 0;
+    --_dot-offset: calc(var(--_dot) * -0.25);
   }
 
   .und-avatar__image {
@@ -65,58 +91,118 @@
 
   .und-avatar__status {
     position: absolute;
-    inset-block-end: 0;
-    inset-inline-end: 0;
+    inset-block-end: var(--_dot-offset);
+    inset-inline-end: var(--_dot-offset);
     box-sizing: border-box;
-    inline-size: max(0.5rem, calc(var(--_size) * 0.3));
-    block-size: max(0.5rem, calc(var(--_size) * 0.3));
-    border: 2px solid var(--und-avatar-ring, var(--und-bg-canvas, #fcfdfe));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_dot);
+    block-size: var(--_dot);
+    border: var(--_dot-ring) solid var(--und-avatar-ring, var(--und-bg-surface, #fff));
     border-radius: 50%;
-    background-color: var(--und-fg-subtle, #7d808a);
+    background-color: var(--und-bg-surface, #fff);
+    color: var(--und-fg-muted, #445564);
+  }
+
+  /* Offline (default): a hollow ring, so the status differs by shape, not colour alone. */
+  .und-avatar__status::after {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    border: var(--_glyph) solid currentcolor;
+    border-radius: 50%;
+    content: '';
   }
 
   .und-avatar__status--online {
-    background-color: var(--und-status-success-solid, #018241);
+    background-color: var(--und-status-success-solid, #0d8626);
+    color: var(--und-status-success-on-solid, #fff);
   }
 
   .und-avatar__status--away {
-    background-color: var(--und-status-warning-solid, #f9b306);
+    background-color: var(--und-status-warning-solid, #e9af08);
+    color: var(--und-status-warning-on-solid, #0a1317);
   }
 
+  .und-avatar__status--online::after,
+  .und-avatar__status--away::after {
+    content: none;
+  }
+
+  /* Busy: a minus bar. */
   .und-avatar__status--busy {
-    background-color: var(--und-status-danger-solid, #dd1d2c);
+    background-color: var(--und-status-danger-solid, #e3193b);
+    color: var(--und-status-danger-on-solid, #fff);
+  }
+
+  .und-avatar__status--busy::after {
+    inline-size: 75%;
+    block-size: var(--_glyph);
+    border: 0;
+    border-radius: var(--und-radius-full, 9999px);
+    background-color: currentcolor;
   }
 
   .und-avatar-group {
+    --_size: var(--und-avatar-size-md, 36px);
+    --_radius: var(--und-radius-full, 9999px);
+
     display: inline-flex;
     align-items: center;
     vertical-align: middle;
   }
 
+  .und-avatar-group--xs {
+    --_size: var(--und-avatar-size-xs, 20px);
+  }
+
+  .und-avatar-group--sm {
+    --_size: var(--und-avatar-size-sm, 24px);
+  }
+
+  .und-avatar-group--lg {
+    --_size: var(--und-avatar-size-lg, 48px);
+  }
+
+  .und-avatar-group--xl {
+    --_size: var(--und-avatar-size-xl, 128px);
+  }
+
+  .und-avatar-group--rounded {
+    --_radius: var(--und-radius-lg, 8px);
+  }
+
+  .und-avatar-group--square {
+    --_radius: 0;
+  }
+
   .und-avatar-group > * {
-    border-radius: var(--und-shape-chip, 9999px);
-    box-shadow: 0 0 0 2px var(--und-avatar-ring, var(--und-bg-canvas, #fcfdfe));
+    border-radius: var(--_radius);
+    box-shadow: 0 0 0 2px var(--und-avatar-ring, var(--und-bg-surface, #fff));
   }
 
   .und-avatar-group > :not(:first-child) {
-    margin-inline-start: var(--und-avatar-group-overlap, -0.5rem);
+    margin-inline-start: var(--und-avatar-group-overlap, calc(4px - var(--_size) * 0.25));
   }
 
   .und-avatar-group__overflow {
-    --_size: var(--und-size-avatar-md, 2rem);
-
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-inline-size: var(--_size);
     block-size: var(--_size);
-    padding-inline: 0.25em;
-    background-color: var(--und-bg-muted, #f1f2f6);
-    color: var(--und-fg-default, #23252c);
-    font-size: calc(var(--_size) * 0.38);
-    font-weight: var(--und-font-weight-semibold, 600);
-    line-height: 1;
+    padding-inline: var(--und-space-2, 0.5rem);
+    background-color: color-mix(
+      in srgb,
+      var(--und-fg-default, #0a1317) 10%,
+      var(--und-bg-surface, #fff)
+    );
+    color: var(--und-fg-muted, #445564);
+    font-size: max(var(--und-text-caption-size, 0.75rem), calc(var(--_size) * 0.35));
+    font-weight: var(--und-font-weight-medium, 500);
+    line-height: 1.6667;
   }
 
   @media (forced-colors: active) {
@@ -128,6 +214,7 @@
     .und-avatar__status {
       border-color: Canvas;
       background-color: CanvasText;
+      color: Canvas;
     }
   }
 }

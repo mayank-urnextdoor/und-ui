@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import type { PropertyValues } from 'lit';
 import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import type { NativeControl } from '../form-field/field-base.js';
@@ -14,8 +15,9 @@ export type SelectableCardType = 'checkbox' | 'radio';
  * selection, keyboard (Space, or arrow keys across radio cards), form value,
  * `required` validation and form reset are native. The label stretches over
  * the whole card, so a click anywhere selects it; the input's circle or box
- * is the visible state, with a thicker border and tint on top (never colour
- * alone). Children become the label (the card title); put supporting text in
+ * is the visible state, with an accent border and inset ring on top (never
+ * colour alone). With `hide-indicator` the circle or box is not drawn and the
+ * ring alone shows the state. Children become the label (the card title); put supporting text in
  * `description`. Do not put links or buttons inside: a label must not
  * contain interactive content. Use `und-clickable-card` for navigation.
  *
@@ -30,6 +32,9 @@ export type SelectableCardType = 'checkbox' | 'radio';
  * @cssprop [--und-selectable-card-padding] - Inner padding.
  * @cssprop [--und-selectable-card-radius] - Corner radius.
  * @cssprop [--und-selectable-card-indicator-size] - Size of the check circle or box.
+ * @cssprop [--und-selectable-card-ring-color] - Colour of the selected border and inset ring.
+ * @cssprop [--und-selectable-card-overlay-hover] - Tint over the card on hover.
+ * @cssprop [--und-selectable-card-overlay-pressed] - Tint over the card while pressed.
  */
 export class UndSelectableCard extends UndCheckableElement {
   static override tagName = 'und-selectable-card';
@@ -37,6 +42,7 @@ export class UndSelectableCard extends UndCheckableElement {
 
   static override properties = {
     type: { reflect: true },
+    hideIndicator: { type: Boolean, reflect: true, attribute: 'hide-indicator' },
   };
 
   /**
@@ -45,11 +51,19 @@ export class UndSelectableCard extends UndCheckableElement {
    */
   declare type: SelectableCardType;
 
+  /**
+   * Hides the check circle or box: the selected ring alone shows the state.
+   * The native input stays for keyboard, forms and assistive technology.
+   * @attr hide-indicator
+   */
+  declare hideIndicator: boolean;
+
   protected readonly block = 'und-selectable-card';
 
   constructor() {
     super();
     this.type = 'checkbox';
+    this.hideIndicator = false;
     this.addEventListener('keydown', this.#onKeydown);
   }
 
