@@ -106,7 +106,9 @@ describe('und-alert', () => {
 
   it('mirrors the accent border in RTL', async () => {
     const wrapper = await fixture<HTMLDivElement>(
-      html`<div dir="rtl" style="--und-alert-accent-width: 4px"><und-alert tone="warning">تنبيه</und-alert></div>`,
+      html`<div dir="rtl" style="--und-alert-accent-width: 4px">
+        <und-alert tone="warning">تنبيه</und-alert>
+      </div>`,
     );
     const base = wrapper.querySelector('und-alert')!.shadowRoot!.querySelector('.alert')!;
     const style = getComputedStyle(base);

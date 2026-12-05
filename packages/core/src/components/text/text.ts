@@ -16,14 +16,7 @@ export type TextTone =
   | 'disabled'
   | 'inherit';
 export type TextType =
-  | 'body'
-  | 'large'
-  | 'label'
-  | 'supporting'
-  | 'code'
-  | 'display-1'
-  | 'display-2'
-  | 'display-3';
+  'body' | 'large' | 'label' | 'supporting' | 'code' | 'display-1' | 'display-2' | 'display-3';
 export type TextAlign = 'start' | 'center' | 'end';
 export type TextWrap = 'wrap' | 'nowrap' | 'balance' | 'pretty';
 

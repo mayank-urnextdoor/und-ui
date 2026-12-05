@@ -278,8 +278,10 @@ export class UndCitation extends UndElement {
     if (this.variant === 'label') {
       const src = safeImageSrc(this.src);
       return html`${
-        src ? html`<span class="icon" aria-hidden="true"><img src=${src} alt="" /></span>` : nothing
-      }<span class="title">${this.sourceTitle || number}</span>`;
+          src
+            ? html`<span class="icon" aria-hidden="true"><img src=${src} alt="" /></span>`
+            : nothing
+        }<span class="title">${this.sourceTitle || number}</span>`;
     }
     return html`${`[${number}]`}`;
   }

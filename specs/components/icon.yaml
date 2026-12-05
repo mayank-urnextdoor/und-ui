@@ -39,7 +39,30 @@ props:
     description: 'Mirrors the icon in right-to-left text.'
   tone:
     type: enum
-    values: [inherit, primary, secondary, tertiary, disabled, accent, info, success, warning, danger, error, blue, red, green, gray, cyan, teal, yellow, orange, pink, purple]
+    values:
+      [
+        inherit,
+        primary,
+        secondary,
+        tertiary,
+        disabled,
+        accent,
+        info,
+        success,
+        warning,
+        danger,
+        error,
+        blue,
+        red,
+        green,
+        gray,
+        cyan,
+        teal,
+        yellow,
+        orange,
+        pink,
+        purple,
+      ]
     attribute: tone
     description: 'Color from the theme; unset inherits the text color.'
 

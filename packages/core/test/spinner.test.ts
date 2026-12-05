@@ -54,7 +54,9 @@ describe('und-spinner', () => {
     const el = await fixture<UndSpinner>(html`<und-spinner></und-spinner>`);
     expect(getComputedStyle(ring(el), '::before').animationName).toBe('und-spinner-spin');
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
-    await vi.waitFor(() => expect(getComputedStyle(ring(el)).animationName).toBe('und-spinner-pulse'));
+    await vi.waitFor(() =>
+      expect(getComputedStyle(ring(el)).animationName).toBe('und-spinner-pulse'),
+    );
     expect(getComputedStyle(ring(el), '::before').animationName).toBe('none');
   });
 

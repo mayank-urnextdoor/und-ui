@@ -61,7 +61,10 @@ export const buttonStyles = css`
       padding-block: 0;
       padding-inline: var(--und-button-padding-inline, 0.75rem);
       border: var(--und-border-width-thin, 1px) solid var(--_border);
-      border-radius: var(--und-button-radius, var(--und-button-element-radius, var(--und-shape-control, 0.5rem)));
+      border-radius: var(
+        --und-button-radius,
+        var(--und-button-element-radius, var(--und-shape-control, 0.5rem))
+      );
       background-color: var(--_bg);
       color: var(--_fg);
       font: inherit;
@@ -291,7 +294,15 @@ export const buttonStyles = css`
 
       /* Solid fill: opt out of the forced-colors text backplate, which paints
          Canvas behind HighlightText and hides the label. */
-      :host(:not([variant='soft'], [variant='secondary'], [variant='outline'], [variant='ghost'], [variant='link']))
+      :host(
+          :not(
+            [variant='soft'],
+            [variant='secondary'],
+            [variant='outline'],
+            [variant='ghost'],
+            [variant='link']
+          )
+        )
         .button:not(
           :disabled,
           [aria-disabled='true']:not([aria-busy='true']),
