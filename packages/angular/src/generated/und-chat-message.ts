@@ -23,7 +23,7 @@ export class UndChatMessage {
     return this.#el.variant;
   }
 
-  /** Display name of the author. */
+  /** Display name of the author, shown above the bubble. */
   @Input()
   set author(value: UndChatMessageElement['author']) {
     this.#el.author = value;
@@ -41,7 +41,7 @@ export class UndChatMessage {
     return this.#el.time;
   }
 
-  /** Delivery state, shown next to the time. */
+  /** Delivery state, shown with an icon next to the time. */
   @Input()
   set status(value: UndChatMessageElement['status']) {
     this.#el.status = value;
@@ -68,7 +68,34 @@ export class UndChatMessage {
     return this.#el.format;
   }
 
-  /** The message is still arriving: shows a typing cursor. */
+  /** `filled` (default) draws the bubble; `ghost` keeps the padding without a background, for long answers that read better as page text. */
+  @Input()
+  set bubble(value: UndChatMessageElement['bubble']) {
+    this.#el.bubble = value;
+  }
+  get bubble(): UndChatMessageElement['bubble'] {
+    return this.#el.bubble;
+  }
+
+  /** Position in a run of consecutive messages from the same sender: tightens the sender-side corners so the bubbles read as one group. */
+  @Input()
+  set group(value: UndChatMessageElement['group']) {
+    this.#el.group = value;
+  }
+  get group(): UndChatMessageElement['group'] {
+    return this.#el.group;
+  }
+
+  /** System messages only: draws a rule on both sides (a date separator). */
+  @Input({ transform: booleanAttribute })
+  set divider(value: boolean) {
+    this.#el.divider = value;
+  }
+  get divider(): UndChatMessageElement['divider'] {
+    return this.#el.divider;
+  }
+
+  /** The message is still arriving: shows a typing indicator, then a cursor. */
   @Input({ transform: booleanAttribute })
   set streaming(value: boolean) {
     this.#el.streaming = value;
@@ -86,7 +113,7 @@ export class UndChatMessage {
     return this.#el.citations;
   }
 
-  /** Tool calls shown as disclosures under the message. */
+  /** Tool calls listed under the message; calls with input or output expand. */
   @Input()
   set toolCalls(value: UndChatMessageElement['toolCalls']) {
     this.#el.toolCalls = value;

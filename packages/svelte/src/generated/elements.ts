@@ -260,7 +260,7 @@ declare module 'svelte/elements' {
       rel?: UndCardElement['rel'];
       'heading-level'?: UndCardElement['headingLevel'];
     };
-    'und-carousel': Omit<SvelteHTMLAttributes<UndCarouselElement>, 'index' | 'label' | 'picker' | 'loop' | 'autoplay' | 'interval' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'pickerLabel' | 'picker-label' | 'pickLabel' | 'pick-label' | 'slideLabel' | 'slide-label' | 'playLabel' | 'play-label' | 'pauseLabel' | 'pause-label'> & {
+    'und-carousel': Omit<SvelteHTMLAttributes<UndCarouselElement>, 'index' | 'label' | 'picker' | 'loop' | 'layout' | 'slidesPerView' | 'slides-per-view' | 'peek' | 'snap' | 'autoplay' | 'interval' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'pickerLabel' | 'picker-label' | 'pickLabel' | 'pick-label' | 'slideLabel' | 'slide-label' | 'playLabel' | 'play-label' | 'pauseLabel' | 'pause-label'> & {
       /** Zero-based index of the current slide. */
       index?: UndCarouselElement['index'];
       /** Accessible name of the carousel. */
@@ -269,6 +269,14 @@ declare module 'svelte/elements' {
       picker?: UndCarouselElement['picker'];
       /** Wrap from the last slide to the first and back. */
       loop?: UndCarouselElement['loop'];
+      /** `slide` (default) shows one slide at a time; `scroll` shows a horizontal scroll strip of slides. */
+      layout?: UndCarouselElement['layout'];
+      /** With `layout="scroll"`: how many slides fill one view. Unset (0) keeps each slide at its own width. */
+      slidesPerView?: UndCarouselElement['slidesPerView'];
+      /** With `layout="scroll"` and `slides-per-view`: leave room so part of the next slide shows. */
+      peek?: UndCarouselElement['peek'];
+      /** With `layout="scroll"`: snap slides to the start edge. */
+      snap?: UndCarouselElement['snap'];
       /** Rotate automatically. Off by default; see the class description. */
       autoplay?: UndCarouselElement['autoplay'];
       /** Milliseconds each slide shows while rotating. */
@@ -282,6 +290,7 @@ declare module 'svelte/elements' {
       slideLabel?: UndCarouselElement['slideLabel'];
       playLabel?: UndCarouselElement['playLabel'];
       pauseLabel?: UndCarouselElement['pauseLabel'];
+      'slides-per-view'?: UndCarouselElement['slidesPerView'];
       'previous-label'?: UndCarouselElement['previousLabel'];
       'next-label'?: UndCarouselElement['nextLabel'];
       'picker-label'?: UndCarouselElement['pickerLabel'];
@@ -299,7 +308,7 @@ declare module 'svelte/elements' {
       /** Centers the text too. */
       text?: UndCenterElement['text'];
     };
-    'und-chat-composer': Omit<SvelteHTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'send-key' | 'sendLabel' | 'send-label' | 'stopLabel' | 'stop-label' | 'maxLength' | 'maxlength' | 'value'> & {
+    'und-chat-composer': Omit<SvelteHTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'send-key' | 'sendLabel' | 'send-label' | 'stopLabel' | 'stop-label' | 'maxLength' | 'maxlength' | 'elevation' | 'dictation' | 'listening' | 'dictationLabel' | 'dictation-label' | 'value'> & {
       /** Accessible name of the textarea (it has no visible label). */
       label?: UndChatComposerElement['label'];
       /** Placeholder hint. */
@@ -320,47 +329,66 @@ declare module 'svelte/elements' {
       stopLabel?: UndChatComposerElement['stopLabel'];
       /** Maximum length of the message (UTF-16 code units, native). */
       maxLength?: UndChatComposerElement['maxLength'];
+      /** `low` (default) floats the composer on a soft shadow; `none` flattens it and draws a text-field border. */
+      elevation?: UndChatComposerElement['elevation'];
+      /** Shows a microphone button that toggles dictation (`und-dictation`). */
+      dictation?: UndChatComposerElement['dictation'];
+      /** Dictation is on: the microphone button is pressed and pulses. */
+      listening?: UndChatComposerElement['listening'];
+      /** Accessible name of the dictation button. */
+      dictationLabel?: UndChatComposerElement['dictationLabel'];
       /** The current text. */
       value?: UndChatComposerElement['value'];
       'send-key'?: UndChatComposerElement['sendKey'];
       'send-label'?: UndChatComposerElement['sendLabel'];
       'stop-label'?: UndChatComposerElement['stopLabel'];
       maxlength?: UndChatComposerElement['maxLength'];
+      'dictation-label'?: UndChatComposerElement['dictationLabel'];
       'onund-send'?: (event: CustomEvent<{ value: string }>) => void;
       'onund-stop'?: (event: CustomEvent<unknown>) => void;
+      'onund-dictation'?: (event: CustomEvent<{ listening: boolean }>) => void;
     };
-    'und-chat-layout': Omit<SvelteHTMLAttributes<UndChatLayoutElement>, 'label' | 'jumpLabel' | 'jump-label' | 'announceMaxLength' | 'announce-max-length' | 'noAnnounce' | 'no-announce'> & {
+    'und-chat-layout': Omit<SvelteHTMLAttributes<UndChatLayoutElement>, 'label' | 'jumpLabel' | 'jump-label' | 'newLabel' | 'new-label' | 'announceMaxLength' | 'announce-max-length' | 'noAnnounce' | 'no-announce'> & {
       /** Accessible name of the message log. */
       label?: UndChatLayoutElement['label'];
       /** Text of the jump button. */
       jumpLabel?: UndChatLayoutElement['jumpLabel'];
+      /** Text the jump button widens to when new content arrives below the fold. */
+      newLabel?: UndChatLayoutElement['newLabel'];
       /** Longest text announced when a streamed message completes (characters). */
       announceMaxLength?: UndChatLayoutElement['announceMaxLength'];
       /** Turns off the completion announcement (for apps that announce themselves). */
       noAnnounce?: UndChatLayoutElement['noAnnounce'];
       'jump-label'?: UndChatLayoutElement['jumpLabel'];
+      'new-label'?: UndChatLayoutElement['newLabel'];
       'announce-max-length'?: UndChatLayoutElement['announceMaxLength'];
       'no-announce'?: boolean;
       'onund-scroll-state'?: (event: CustomEvent<{ pinned: boolean }>) => void;
     };
-    'und-chat-message': Omit<SvelteHTMLAttributes<UndChatMessageElement>, 'variant' | 'author' | 'time' | 'status' | 'text' | 'format' | 'streaming' | 'citations' | 'toolCalls' | 'strings'> & {
+    'und-chat-message': Omit<SvelteHTMLAttributes<UndChatMessageElement>, 'variant' | 'author' | 'time' | 'status' | 'text' | 'format' | 'bubble' | 'group' | 'divider' | 'streaming' | 'citations' | 'toolCalls' | 'strings'> & {
       /** Who the message is from. System messages are centred and muted. */
       variant?: UndChatMessageElement['variant'];
-      /** Display name of the author. */
+      /** Display name of the author, shown above the bubble. */
       author?: UndChatMessageElement['author'];
       /** When the message was sent: an ISO 8601 string or epoch milliseconds. Formatted with `Intl.DateTimeFormat` in the page language. */
       time?: UndChatMessageElement['time'];
-      /** Delivery state, shown next to the time. */
+      /** Delivery state, shown with an icon next to the time. */
       status?: UndChatMessageElement['status'];
       /** Message text. Use `appendText()` to add streamed chunks. */
       text?: UndChatMessageElement['text'];
       /** `markdown` renders safe Markdown, `plain` keeps the text as typed; `auto` (default) is `plain` for user messages and `markdown` for the rest. */
       format?: UndChatMessageElement['format'];
-      /** The message is still arriving: shows a typing cursor. */
+      /** `filled` (default) draws the bubble; `ghost` keeps the padding without a background, for long answers that read better as page text. */
+      bubble?: UndChatMessageElement['bubble'];
+      /** Position in a run of consecutive messages from the same sender: tightens the sender-side corners so the bubbles read as one group. */
+      group?: UndChatMessageElement['group'];
+      /** System messages only: draws a rule on both sides (a date separator). */
+      divider?: UndChatMessageElement['divider'];
+      /** The message is still arriving: shows a typing indicator, then a cursor. */
       streaming?: UndChatMessageElement['streaming'];
       /** Sources listed under the message (links go through the URL allowlist). */
       citations?: UndChatMessageElement['citations'];
-      /** Tool calls shown as disclosures under the message. */
+      /** Tool calls listed under the message; calls with input or output expand. */
       toolCalls?: UndChatMessageElement['toolCalls'];
       /** Overrides for the built-in English strings. */
       strings?: UndChatMessageElement['strings'];
@@ -1092,16 +1120,36 @@ declare module 'svelte/elements' {
       newTabLabel?: UndLinkElement['newTabLabel'];
       'new-tab-label'?: UndLinkElement['newTabLabel'];
     };
-    'und-list': Omit<SvelteHTMLAttributes<UndListElement>, 'type' | 'start'> & {
+    'und-list': Omit<SvelteHTMLAttributes<UndListElement>, 'type' | 'start' | 'marker' | 'density' | 'edge' | 'dividers'> & {
       /** Marker kind: bullets, numbers or none. */
       type?: UndListElement['type'];
       /** Number of the first item when `type` is `ordered`. */
       start?: UndListElement['start'];
+      /** Marker shape: `disc`, `circle` or `square` bullets for an unordered list; `decimal`, `lower-alpha` or `lower-roman` counters for an ordered one. Unset: `disc` and `decimal`. */
+      marker?: UndListElement['marker'];
+      /** Row height: `compact`, `balanced` (default) or `spacious`. */
+      density?: UndListElement['density'];
+      /** Where the row text sits: `padded` (default) inside the row padding, `flush` on the list's edge, `outset` on the edge with row fills reaching past it. */
+      edge?: UndListElement['edge'];
+      /** Draws a rule between rows. */
+      dividers?: UndListElement['dividers'];
     };
-    'und-list-item': Omit<SvelteHTMLAttributes<UndListItemElement>, 'context'> & {
+    'und-list-item': Omit<SvelteHTMLAttributes<UndListItemElement>, 'href' | 'target' | 'rel' | 'interactive' | 'selected' | 'disabled' | 'context'> & {
+      /** Makes the row a link to this URL (checked against the safe URL schemes). */
+      href?: UndListItemElement['href'];
+      /** Where to open the link (`_blank` adds `rel="noopener noreferrer"`). */
+      target?: UndListItemElement['target'];
+      /** Link relationship. */
+      rel?: UndListItemElement['rel'];
+      /** Makes the row a button (when it has no `href`); listen for `click`. */
+      interactive?: UndListItemElement['interactive'];
+      /** Highlights the row as the current or chosen one. */
+      selected?: UndListItemElement['selected'];
+      /** Dims the row and turns its link or button off. */
+      disabled?: UndListItemElement['disabled'];
       context?: UndListItemElement['context'];
     };
-    'und-markdown': Omit<SvelteHTMLAttributes<UndMarkdownElement>, 'value' | 'linkTarget' | 'link-target' | 'headingOffset' | 'heading-offset' | 'maxLength' | 'max-length' | 'streaming' | 'codeLabel' | 'code-label' | 'tableLabel' | 'table-label'> & {
+    'und-markdown': Omit<SvelteHTMLAttributes<UndMarkdownElement>, 'value' | 'linkTarget' | 'link-target' | 'headingOffset' | 'heading-offset' | 'maxLength' | 'max-length' | 'streaming' | 'density' | 'codeLabel' | 'code-label' | 'tableLabel' | 'table-label'> & {
       /** The Markdown source. */
       value?: UndMarkdownElement['value'];
       /** `target` for links. `_blank` (default) also adds `noopener noreferrer`. */
@@ -1112,6 +1160,8 @@ declare module 'svelte/elements' {
       maxLength?: UndMarkdownElement['maxLength'];
       /** Shows a typing cursor and batches re-renders to one per frame. */
       streaming?: UndMarkdownElement['streaming'];
+      /** Space between blocks: `default`, or `compact` for chat bubbles and other tight places. */
+      density?: UndMarkdownElement['density'];
       /** Accessible name of scrollable code blocks. */
       codeLabel?: UndMarkdownElement['codeLabel'];
       /** Accessible name of scrollable tables. */

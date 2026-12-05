@@ -83,10 +83,14 @@ describe('und-chat-layout', () => {
     await layout.updateComplete;
     expect(jump(layout).hidden).toBe(false);
     expect(jump(layout).textContent!.trim()).toBe('Jump to latest');
+    expect(jump(layout).classList.contains('expanded')).toBe(false);
     add(layout, 'Arrives while reading\n\nmore\n\nmore\n\nmore');
     await layout.updateComplete;
     await new Promise((resolve) => setTimeout(resolve, 150));
     expect(scroller(layout).scrollTop).toBe(0);
+    // New content below the fold widens the button to a labelled pill.
+    await vi.waitFor(() => expect(jump(layout).textContent!.trim()).toBe('New messages'));
+    expect(jump(layout).classList.contains('expanded')).toBe(true);
     expect(states).toEqual([false]);
   });
 
@@ -208,5 +212,35 @@ describe('und-chat-layout', () => {
     const expected = getComputedStyle(probe).color;
     probe.remove();
     expect(getComputedStyle(jump(layout)).color).toBe(expected);
+  });
+
+  it('shows the empty slot until the first message arrives', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div style="inline-size:480px;block-size:320px">
+        <und-chat-layout><p slot="empty">Ask anything</p></und-chat-layout>
+      </div>`,
+    );
+    const layout = wrapper.querySelector<UndChatLayout>('und-chat-layout')!;
+    const empty = layout.shadowRoot!.querySelector<HTMLElement>('.empty')!;
+    await vi.waitFor(() => expect(empty.classList.contains('has-content')).toBe(true));
+    expect(empty.getBoundingClientRect().height).toBeGreaterThan(100);
+    add(layout, 'First message');
+    await vi.waitFor(() => expect(empty.classList.contains('has-content')).toBe(false));
+  });
+
+  it('keeps short conversations next to the composer in a centred column', async () => {
+    const layout = await mount(1, '1200px');
+    const content = layout.shadowRoot!.querySelector<HTMLElement>('.content')!;
+    const dock = layout.shadowRoot!.querySelector<HTMLElement>('.dock')!;
+    await vi.waitFor(() =>
+      expect(
+        scroller(layout).getBoundingClientRect().bottom - content.getBoundingClientRect().bottom,
+      ).toBeLessThan(24),
+    );
+    expect(content.getBoundingClientRect().width).toBeLessThanOrEqual(800);
+    expect(dock.getBoundingClientRect().width).toBeLessThanOrEqual(800);
+    const box = layout.getBoundingClientRect();
+    const column = content.getBoundingClientRect();
+    expect(Math.abs(column.left - box.left - (box.right - column.right))).toBeLessThan(2);
   });
 });

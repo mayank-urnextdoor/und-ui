@@ -32,6 +32,15 @@ export class UndChatLayout {
     return this.#el.jumpLabel;
   }
 
+  /** Text the jump button widens to when new content arrives below the fold. */
+  @Input()
+  set newLabel(value: UndChatLayoutElement['newLabel']) {
+    this.#el.newLabel = value;
+  }
+  get newLabel(): UndChatLayoutElement['newLabel'] {
+    return this.#el.newLabel;
+  }
+
   /** Longest text announced when a streamed message completes (characters). */
   @Input()
   set announceMaxLength(value: UndChatLayoutElement['announceMaxLength']) {

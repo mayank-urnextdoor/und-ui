@@ -93,6 +93,8 @@ function renderBlocks(
       case 'heading': {
         const level = Math.min(6, block.level + (options.headingOffset ?? 2));
         const heading = el(doc, `h${String(level)}` as 'h3', 'heading');
+        // The type scale follows the Markdown level, not the rendered tag.
+        heading.setAttribute('data-level', String(block.level));
         renderInline(block.children, heading, doc, options);
         parent.appendChild(heading);
         break;

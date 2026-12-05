@@ -31,12 +31,21 @@ export const UndChatComposer = defineComponent({
     stopLabel: { type: String as PropType<UndChatComposerElement['stopLabel']>, default: undefined },
     /** Maximum length of the message (UTF-16 code units, native). */
     maxLength: { type: Number as PropType<UndChatComposerElement['maxLength']>, default: undefined },
+    /** `low` (default) floats the composer on a soft shadow; `none` flattens it and draws a text-field border. */
+    elevation: { type: String as PropType<UndChatComposerElement['elevation']>, default: undefined },
+    /** Shows a microphone button that toggles dictation (`und-dictation`). */
+    dictation: { type: Boolean as PropType<UndChatComposerElement['dictation']>, default: undefined },
+    /** Dictation is on: the microphone button is pressed and pulses. */
+    listening: { type: Boolean as PropType<UndChatComposerElement['listening']>, default: undefined },
+    /** Accessible name of the dictation button. */
+    dictationLabel: { type: String as PropType<UndChatComposerElement['dictationLabel']>, default: undefined },
     /** The current text. */
     value: { type: String as PropType<UndChatComposerElement['value']>, default: undefined },
   },
   emits: {
     'und-send': (_event: CustomEvent<{ value: string }>) => true,
     'und-stop': (_event: CustomEvent<unknown>) => true,
+    'und-dictation': (_event: CustomEvent<{ listening: boolean }>) => true,
   },
   setup(props, { slots, emit }) {
     return () => {
@@ -50,6 +59,7 @@ export const UndChatComposer = defineComponent({
           ...defined,
         onUndSend: (event: CustomEvent<{ value: string }>) => emit('und-send', event),
         onUndStop: (event: CustomEvent<unknown>) => emit('und-stop', event),
+        onUndDictation: (event: CustomEvent<{ listening: boolean }>) => emit('und-dictation', event),
         },
         slots.default?.(),
       );

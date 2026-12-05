@@ -262,4 +262,155 @@ describe('und-chat-message', () => {
     expect(wrapper.scrollWidth).toBeLessThanOrEqual(wrapper.clientWidth);
     expect(getComputedStyle(part(el, '.bubble')!).borderTopWidth).toBe('1px');
   });
+
+  it('shows a typing indicator until the first chunk arrives', async () => {
+    const el = await mount(html`<und-chat-message streaming></und-chat-message>`);
+    const typing = part(el, '.typing')!;
+    expect(typing.getAttribute('aria-hidden')).toBe('true');
+    expect(typing.children).toHaveLength(3);
+    expect(part(el, '.bubble')!.classList.contains('empty')).toBe(false);
+    expect(part(el, '.bubble')!.getAttribute('aria-busy')).toBe('true');
+    el.appendText('Hi');
+    await el.updateComplete;
+    expect(part(el, '.typing')).toBeNull();
+    el.finish();
+    await el.updateComplete;
+    expect(part(el, '.typing')).toBeNull();
+  });
+
+  it.runIf(server.browser !== 'webkit')(
+    'holds the typing dots still under reduced motion',
+    async () => {
+      await commands.undEmulateMedia({ reducedMotion: 'reduce' });
+      const el = await mount(html`<und-chat-message streaming></und-chat-message>`);
+      const dot = part(el, '.typing')!.firstElementChild!;
+      await vi.waitFor(() => expect(getComputedStyle(dot).animationName).toBe('none'));
+      expect(getComputedStyle(part(el, '.base')!).animationName).toBe('none');
+    },
+  );
+
+  it('fills user and assistant bubbles, and ghost keeps the padding only', async () => {
+    const el = await mount(html`<und-chat-message text="Hello"></und-chat-message>`);
+    const bubble = part(el, '.bubble')!;
+    const filled = getComputedStyle(bubble).backgroundColor;
+    expect(filled).not.toBe('rgba(0, 0, 0, 0)');
+    el.variant = 'user';
+    await el.updateComplete;
+    expect(getComputedStyle(bubble).backgroundColor).toBe(filled);
+    el.bubble = 'ghost';
+    await el.updateComplete;
+    expect(el.getAttribute('bubble')).toBe('ghost');
+    expect(getComputedStyle(bubble).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    expect(getComputedStyle(bubble).paddingInlineStart).toBe('16px');
+    await expectNoAxeViolations(el);
+  });
+
+  it('tightens the sender-side corners of grouped bubbles', async () => {
+    const el = await mount(html`<und-chat-message text="One" group="first"></und-chat-message>`);
+    const bubble = part(el, '.bubble')!;
+    const style = (): CSSStyleDeclaration => getComputedStyle(bubble);
+    expect(style().borderEndStartRadius).toBe('4px');
+    expect(style().borderStartStartRadius).toBe('20px');
+    el.group = 'middle';
+    await el.updateComplete;
+    expect(style().borderStartStartRadius).toBe('4px');
+    expect(style().borderEndStartRadius).toBe('4px');
+    el.variant = 'user';
+    el.group = 'last';
+    await el.updateComplete;
+    expect(style().borderStartEndRadius).toBe('4px');
+    expect(style().borderStartStartRadius).toBe('20px');
+    expect(style().borderEndEndRadius).toBe('20px');
+  });
+
+  it('puts the metadata under the bubble with status icons and extras', async () => {
+    const el = await mount(
+      html`<und-chat-message variant="user" time="2026-03-14T09:30:00Z" status="read" text="Hi"
+        ><span slot="metadata">Edited</span></und-chat-message
+      >`,
+    );
+    const meta = part(el, '.meta')!;
+    await vi.waitFor(() =>
+      expect(part(el, '.meta-extra')!.classList.contains('empty')).toBe(false),
+    );
+    expect(meta.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      part(el, '.bubble')!.getBoundingClientRect().bottom - 1,
+    );
+    // User metadata reads from the bubble edge: status, then time.
+    const children = [...meta.children];
+    expect(children[0]!.classList.contains('status')).toBe(true);
+    expect(children[1]!.tagName).toBe('TIME');
+    expect(part(el, '.status')!.textContent).toBe('Read');
+    expect(part(el, '.status svg')!.getAttribute('aria-hidden')).toBe('true');
+    expect(getComputedStyle(children[1]!, '::before').content).toBe('"·"');
+    for (const status of ['sending', 'sent', 'delivered', 'error'] as const) {
+      el.status = status;
+      await el.updateComplete;
+      expect(part(el, '.status svg')).not.toBeNull();
+    }
+    expect(part(el, '.status')!.textContent).toBe('Not sent');
+    await expectNoAxeViolations(el);
+  });
+
+  it('places the author above the bubble and the avatar beside it', async () => {
+    const el = await mount(
+      html`<und-chat-message author="Ravi Menon" text="Hello"
+        ><und-avatar slot="avatar" name="Ravi Menon" decorative></und-avatar
+      ></und-chat-message>`,
+    );
+    await vi.waitFor(() => expect(part(el, '.has-avatar')).not.toBeNull());
+    const author = part(el, '.author')!.getBoundingClientRect();
+    const bubble = part(el, '.bubble')!.getBoundingClientRect();
+    const avatar = part(el, '.avatar')!.getBoundingClientRect();
+    expect(author.bottom).toBeLessThanOrEqual(bubble.top + 2);
+    expect(avatar.right).toBeLessThanOrEqual(bubble.left);
+    expect(avatar.top).toBeGreaterThanOrEqual(author.top);
+  });
+
+  it('draws a divider system message', async () => {
+    const el = await mount(
+      html`<und-chat-message variant="system" divider text="Today"></und-chat-message>`,
+    );
+    const bubble = part(el, '.bubble')!;
+    expect(getComputedStyle(bubble, '::before').borderTopStyle).toBe('solid');
+    expect(getComputedStyle(bubble, '::after').borderTopStyle).toBe('solid');
+    expect(bubble.getBoundingClientRect().width).toBeGreaterThan(200);
+    await expectNoAxeViolations(el);
+  });
+
+  it('groups several tool calls and shows targets and durations', async () => {
+    const el = await mount();
+    el.toolCalls = [
+      { name: 'read', target: 'src/app.ts', duration: '45ms' },
+      { name: 'bash', status: 'running', target: 'pnpm test' },
+      { name: 'edit', status: 'error', target: 'src/app.ts', output: 'Permission denied' },
+    ];
+    await el.updateComplete;
+    const group = el.shadowRoot!.querySelector<HTMLDetailsElement>('details.tool-group')!;
+    expect(group.open).toBe(true);
+    expect(group.querySelector('.group-label')!.textContent).toBe('3 tool calls');
+    const rows = el.shadowRoot!.querySelectorAll('.tool');
+    expect(rows).toHaveLength(3);
+    // Calls without input or output are plain rows, not disclosures.
+    expect(rows[0]!.tagName).toBe('DIV');
+    expect(rows[2]!.tagName).toBe('DETAILS');
+    expect(rows[0]!.querySelector('.tool-target')!.textContent).toBe('src/app.ts');
+    expect(rows[0]!.querySelector('.tool-duration')!.textContent).toBe('45ms');
+    expect(rows[1]!.querySelector('.tool-spinner')).not.toBeNull();
+    expect(rows[0]!.querySelector('.tool-icon svg')).not.toBeNull();
+    el.strings = { toolCalls: '{count} उपकरण' };
+    await el.updateComplete;
+    expect(group.querySelector('.group-label')!.textContent).toBe('3 उपकरण');
+    await expectNoAxeViolations(el);
+  });
+
+  it('hides the actions row until something is slotted', async () => {
+    const el = await mount(html`<und-chat-message text="Hi"></und-chat-message>`);
+    expect(getComputedStyle(part(el, '.actions')!).display).toBe('none');
+    const copy = document.createElement('button');
+    copy.slot = 'actions';
+    copy.textContent = 'Copy';
+    el.append(copy);
+    await vi.waitFor(() => expect(getComputedStyle(part(el, '.actions')!).display).toBe('flex'));
+  });
 });

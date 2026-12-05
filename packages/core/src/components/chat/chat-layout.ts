@@ -1,7 +1,9 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
 import { isServer } from '../../utils/ssr-safe.js';
+import { CHAT_GLYPHS, chatIcon } from './chat-icons.js';
 import { chatLayoutStyles } from './chat-layout.styles.js';
 import type { ChatMessageCompleteDetail, ChatMessageStreamingDetail } from './chat-message.js';
 
@@ -12,7 +14,9 @@ const BOTTOM_THRESHOLD = 24;
  * The frame of a conversation: a scrolling message list and a composer
  * region. The list is a `role="log"` region. It follows new content while the
  * reader is at the bottom, stops following as soon as they scroll up, and then
- * shows a "Jump to latest" button.
+ * shows a round scroll-to-bottom button, which widens to "New messages" when
+ * content arrives below the fold. Short conversations sit at the bottom, next
+ * to the composer, and an `empty` slot fills the log while it has no messages.
  *
  * Streaming does not spam screen readers: while any `und-chat-message` inside
  * is `streaming`, the log is `aria-live="off"` and `aria-busy`. When the
@@ -29,18 +33,22 @@ const BOTTOM_THRESHOLD = 24;
  * @slot - `und-chat-message` elements, oldest first.
  * @slot header - Optional header above the list.
  * @slot composer - The composer (`und-chat-composer`) below the list.
+ * @slot empty - Shown in place of the messages while there are none (for example `und-empty-state`).
  *
  * @fires {CustomEvent<{ pinned: boolean }>} und-scroll-state - The reader scrolled away from or back to the bottom.
  *
  * @csspart scroller - The scrolling `role="log"` region.
  * @csspart content - The column of messages.
- * @csspart jump - The "Jump to latest" button.
+ * @csspart jump - The scroll-to-bottom button.
  * @csspart composer - The composer region.
+ * @csspart empty - The empty-state region.
  *
  * @cssprop [--und-chat-layout-height] - Block size (default 100%).
- * @cssprop [--und-chat-layout-max-width] - Widest the message column grows.
- * @cssprop [--und-chat-layout-gap] - Space between messages.
+ * @cssprop [--und-chat-layout-max-width] - Widest the message column and composer grow (default 50rem).
+ * @cssprop [--und-chat-layout-gap] - Space between messages (default `--und-space-4`).
  * @cssprop [--und-chat-layout-bg] - Background.
+ * @cssprop [--und-chat-layout-padding-block] - Block padding of the message list.
+ * @cssprop [--und-chat-layout-padding-inline] - Inline padding of the message list and composer.
  */
 export class UndChatLayout extends UndElement {
   static override tagName = 'und-chat-layout';
@@ -49,12 +57,16 @@ export class UndChatLayout extends UndElement {
   static override properties = {
     label: {},
     jumpLabel: { attribute: 'jump-label' },
+    newLabel: { attribute: 'new-label' },
     announceMaxLength: { type: Number, attribute: 'announce-max-length' },
     noAnnounce: { type: Boolean, attribute: 'no-announce' },
     pinned: { state: true, attribute: false },
     busy: { state: true, attribute: false },
     hasHeader: { state: true, attribute: false },
     hasComposer: { state: true, attribute: false },
+    hasMessages: { state: true, attribute: false },
+    hasEmpty: { state: true, attribute: false },
+    unseen: { state: true, attribute: false },
   };
 
   /**
@@ -68,6 +80,12 @@ export class UndChatLayout extends UndElement {
    * @attr jump-label
    */
   declare jumpLabel: string;
+
+  /**
+   * Text the jump button widens to when new content arrives below the fold.
+   * @attr new-label
+   */
+  declare newLabel: string;
 
   /**
    * Longest text announced when a streamed message completes (characters).
@@ -85,6 +103,9 @@ export class UndChatLayout extends UndElement {
   declare private busy: boolean;
   declare private hasHeader: boolean;
   declare private hasComposer: boolean;
+  declare private hasMessages: boolean;
+  declare private hasEmpty: boolean;
+  declare private unseen: boolean;
 
   readonly #streaming = new Set<Element>();
   #resize: ResizeObserver | undefined;
@@ -94,6 +115,10 @@ export class UndChatLayout extends UndElement {
     super();
     this.label = 'Conversation';
     this.jumpLabel = 'Jump to latest';
+    this.newLabel = 'New messages';
+    this.hasMessages = false;
+    this.hasEmpty = false;
+    this.unseen = false;
     this.announceMaxLength = 400;
     this.noAnnounce = false;
     this.pinned = true;
@@ -130,6 +155,7 @@ export class UndChatLayout extends UndElement {
   #setPinned(value: boolean): void {
     if (value === this.pinned) return;
     this.pinned = value;
+    if (value) this.unseen = false;
     this.emit('und-scroll-state', { pinned: value });
   }
 
@@ -180,6 +206,7 @@ export class UndChatLayout extends UndElement {
     if (isServer || typeof ResizeObserver === 'undefined') return;
     this.#resize = new ResizeObserver(() => {
       if (this.pinned) this.scrollToBottom();
+      else this.unseen = true;
     });
     const content = this.renderRoot.querySelector('.content');
     if (content) this.#resize.observe(content);
@@ -197,7 +224,12 @@ export class UndChatLayout extends UndElement {
     this.scrollToBottom();
   }
 
+  #onDefaultSlot = (event: Event): void => {
+    this.hasMessages = (event.target as HTMLSlotElement).assignedElements().length > 0;
+  };
+
   protected override render(): TemplateResult {
+    const showEmpty = this.hasEmpty && !this.hasMessages;
     return html`<div class="header ${this.hasHeader ? 'has-content' : ''}" part="header">
         <slot
           name="header"
@@ -217,24 +249,37 @@ export class UndChatLayout extends UndElement {
           aria-relevant="additions"
           @scroll=${this.#onScroll}
         >
-          <div class="content" part="content"><slot></slot></div>
+          <div class="empty ${showEmpty ? 'has-content' : ''}" part="empty">
+            <slot
+              name="empty"
+              @slotchange=${(event: Event) =>
+                (this.hasEmpty = (event.target as HTMLSlotElement).assignedNodes().length > 0)}
+            ></slot>
+          </div>
+          <div class="content" part="content">
+            <slot @slotchange=${this.#onDefaultSlot}></slot>
+          </div>
         </div>
         <button
-          class="jump"
+          class="jump ${this.unseen ? 'expanded' : ''}"
           part="jump"
           type="button"
           ?hidden=${this.pinned}
           @click=${this.#onJump}
         >
-          ${this.jumpLabel}
+          ${chatIcon(CHAT_GLYPHS.arrowDown)}<span class="jump-label"
+            >${this.unseen ? this.newLabel : this.jumpLabel}</span
+          >
         </button>
       </div>
       <div class="composer ${this.hasComposer ? 'has-content' : ''}" part="composer">
-        <slot
-          name="composer"
-          @slotchange=${(event: Event) =>
-            (this.hasComposer = (event.target as HTMLSlotElement).assignedNodes().length > 0)}
-        ></slot>
+        <div class="dock">
+          <slot
+            name="composer"
+            @slotchange=${(event: Event) =>
+              (this.hasComposer = (event.target as HTMLSlotElement).assignedNodes().length > 0)}
+          ></slot>
+        </div>
       </div>`;
   }
 }

@@ -1,12 +1,19 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
 import { linkRel, safeHref } from '../../utils/safe-url.js';
+import { formatString } from '../shared/strings.js';
+import { CHAT_GLYPHS, chatIcon } from './chat-icons.js';
 import { chatMessageStyles } from './chat-message.styles.js';
 
 export type ChatMessageVariant = 'user' | 'assistant' | 'system';
-export type ChatMessageStatus = 'sending' | 'sent' | 'error';
+export type ChatMessageStatus = 'sending' | 'sent' | 'delivered' | 'read' | 'error';
 export type ChatMessageFormat = 'auto' | 'markdown' | 'plain';
+/** `filled` draws the bubble; `ghost` keeps its padding but no background. */
+export type ChatMessageBubble = 'filled' | 'ghost';
+/** Position in a run of messages from the same sender (tightens the sender-side corners). */
+export type ChatMessageGroup = 'first' | 'middle' | 'last';
 
 export interface ChatCitation {
   title?: string;
@@ -16,6 +23,10 @@ export interface ChatCitation {
 export interface ChatToolCall {
   name: string;
   status?: 'running' | 'done' | 'error';
+  /** What the call acted on (a file path, a command, a query), shown after the name. */
+  target?: string;
+  /** How long the call took, already formatted (for example `120ms`). */
+  duration?: string;
   input?: string;
   output?: string;
 }
@@ -24,9 +35,13 @@ export interface ChatToolCall {
 export interface ChatMessageStrings {
   sending: string;
   sent: string;
+  delivered: string;
+  read: string;
   error: string;
   streaming: string;
   sources: string;
+  /** Summary of a group of tool calls; `{count}` is replaced. */
+  toolCalls: string;
   toolInput: string;
   toolOutput: string;
   toolRunning: string;
@@ -37,9 +52,12 @@ export interface ChatMessageStrings {
 const DEFAULT_STRINGS: ChatMessageStrings = {
   sending: 'Sending',
   sent: 'Sent',
+  delivered: 'Delivered',
+  read: 'Read',
   error: 'Not sent',
   streaming: 'Responding',
   sources: 'Sources',
+  toolCalls: '{count} tool calls',
   toolInput: 'Input',
   toolOutput: 'Output',
   toolRunning: 'Running',
@@ -57,37 +75,57 @@ export interface ChatMessageCompleteDetail {
 }
 
 /**
- * One message in a conversation: avatar, author, time, status, a bubble, an
- * optional list of tool calls and a list of sources. Content is the `text`
- * property (plain or safe Markdown) and/or the default slot.
+ * One message in a conversation: avatar, author name above a bubble, a
+ * metadata line (time and delivery status) below it, optional tool calls,
+ * sources and actions. Content is the `text` property (plain or safe
+ * Markdown) and/or the default slot.
+ *
+ * User and assistant bubbles share one neutral fill; user messages sit at
+ * the inline end with their avatar mirrored. `bubble="ghost"` drops the fill
+ * but keeps the padding (for long assistant answers), `group` tightens the
+ * sender-side corners of consecutive messages, and the system variant is a
+ * small centred notice (`divider` adds rules on both sides, for dates).
  *
  * For streaming, set `streaming`, call `appendText(chunk)` for every chunk and
- * `finish()` (or clear `streaming`) at the end. A typing cursor shows while
- * streaming (still under reduced motion). On completion the element fires
- * `und-message-complete`, which `und-chat-layout` turns into one screen reader
- * announcement instead of a stream of partial updates.
+ * `finish()` (or clear `streaming`) at the end. While nothing has arrived the
+ * bubble shows a typing indicator, then a cursor (both still under reduced
+ * motion). On completion the element fires `und-message-complete`, which
+ * `und-chat-layout` turns into one screen reader announcement instead of a
+ * stream of partial updates.
  *
  * @summary A chat message bubble with author, time, status, tool calls and sources.
  * @tag und-chat-message
  *
  * @slot - Extra message content, after `text`.
  * @slot avatar - The author's avatar (for example `und-avatar`).
+ * @slot metadata - Extra items on the metadata line (for example "Edited" or a model name).
  * @slot actions - Buttons below the message (copy, regenerate).
  *
  * @fires {CustomEvent<{ streaming: boolean }>} und-message-streaming - `streaming` changed.
  * @fires {CustomEvent<{ author: string, text: string }>} und-message-complete - Streaming finished.
  *
  * @csspart base - The message layout.
+ * @csspart avatar - The avatar column.
  * @csspart bubble - The bubble.
- * @csspart header - Author, time and status.
+ * @csspart header - The author row above the bubble.
  * @csspart author - The author name.
+ * @csspart metadata - The time and status line below the bubble.
+ * @csspart time - The time.
+ * @csspart status - The delivery or streaming status.
+ * @csspart typing - The typing indicator shown before the first streamed chunk.
+ * @csspart tools - The tool call list.
+ * @csspart sources - The source list.
+ * @csspart actions - The actions row.
  *
  * @cssprop [--und-chat-bubble-bg] - Bubble background.
  * @cssprop [--und-chat-bubble-fg] - Bubble text color.
  * @cssprop [--und-chat-user-bubble-bg] - Bubble background of user messages.
  * @cssprop [--und-chat-user-bubble-fg] - Bubble text color of user messages.
- * @cssprop [--und-chat-bubble-max-width] - Widest the bubble grows.
+ * @cssprop [--und-chat-bubble-max-width] - Widest the bubble grows (default `max(80%, 280px)`).
  * @cssprop [--und-chat-bubble-padding] - Bubble padding.
+ * @cssprop [--und-chat-bubble-radius] - Bubble corner radius (default 20px, scaled by `--und-radius-factor`).
+ * @cssprop [--und-chat-bubble-radius-inner] - Tightened corner of grouped bubbles.
+ * @cssprop [--und-chat-message-gap] - Space between the avatar and the message.
  */
 export class UndChatMessage extends UndElement {
   static override tagName = 'und-chat-message';
@@ -100,12 +138,17 @@ export class UndChatMessage extends UndElement {
     status: { reflect: true },
     text: {},
     format: {},
+    bubble: { reflect: true },
+    group: { reflect: true },
+    divider: { type: Boolean, reflect: true },
     streaming: { type: Boolean, reflect: true },
     citations: { attribute: false },
     toolCalls: { attribute: false },
     strings: { attribute: false },
     hasAvatar: { state: true, attribute: false },
     hasSlotted: { state: true, attribute: false },
+    hasMeta: { state: true, attribute: false },
+    hasActions: { state: true, attribute: false },
   };
 
   /**
@@ -115,7 +158,7 @@ export class UndChatMessage extends UndElement {
   declare variant: ChatMessageVariant;
 
   /**
-   * Display name of the author.
+   * Display name of the author, shown above the bubble.
    * @attr author
    */
   declare author: string;
@@ -128,7 +171,7 @@ export class UndChatMessage extends UndElement {
   declare time: string | number | Date | undefined;
 
   /**
-   * Delivery state, shown next to the time.
+   * Delivery state, shown with an icon next to the time.
    * @attr status
    */
   declare status: ChatMessageStatus | undefined;
@@ -147,7 +190,27 @@ export class UndChatMessage extends UndElement {
   declare format: ChatMessageFormat;
 
   /**
-   * The message is still arriving: shows a typing cursor.
+   * `filled` (default) draws the bubble; `ghost` keeps the padding without a
+   * background, for long answers that read better as page text.
+   * @attr bubble
+   */
+  declare bubble: ChatMessageBubble;
+
+  /**
+   * Position in a run of consecutive messages from the same sender: tightens
+   * the sender-side corners so the bubbles read as one group.
+   * @attr group
+   */
+  declare group: ChatMessageGroup | undefined;
+
+  /**
+   * System messages only: draws a rule on both sides (a date separator).
+   * @attr divider
+   */
+  declare divider: boolean;
+
+  /**
+   * The message is still arriving: shows a typing indicator, then a cursor.
    * @attr streaming
    */
   declare streaming: boolean;
@@ -155,7 +218,7 @@ export class UndChatMessage extends UndElement {
   /** Sources listed under the message (links go through the URL allowlist). */
   declare citations: ChatCitation[];
 
-  /** Tool calls shown as disclosures under the message. */
+  /** Tool calls listed under the message; calls with input or output expand. */
   declare toolCalls: ChatToolCall[];
 
   /** Overrides for the built-in English strings. */
@@ -163,6 +226,8 @@ export class UndChatMessage extends UndElement {
 
   declare private hasAvatar: boolean;
   declare private hasSlotted: boolean;
+  declare private hasMeta: boolean;
+  declare private hasActions: boolean;
 
   readonly #locale = new LocaleDirController(this);
 
@@ -172,12 +237,16 @@ export class UndChatMessage extends UndElement {
     this.author = '';
     this.text = '';
     this.format = 'auto';
+    this.bubble = 'filled';
+    this.divider = false;
     this.streaming = false;
     this.citations = [];
     this.toolCalls = [];
     this.strings = {};
     this.hasAvatar = false;
     this.hasSlotted = false;
+    this.hasMeta = false;
+    this.hasActions = false;
   }
 
   /** Appends a streamed chunk to `text`. */
@@ -232,9 +301,11 @@ export class UndChatMessage extends UndElement {
     }
   }
 
-  #onAvatarSlot = (event: Event): void => {
-    this.hasAvatar = (event.target as HTMLSlotElement).assignedNodes().length > 0;
-  };
+  #slotFlag =
+    (key: 'hasAvatar' | 'hasMeta' | 'hasActions') =>
+    (event: Event): void => {
+      this[key] = (event.target as HTMLSlotElement).assignedNodes().length > 0;
+    };
 
   #onDefaultSlot = (event: Event): void => {
     this.hasSlotted = (event.target as HTMLSlotElement)
@@ -243,18 +314,30 @@ export class UndChatMessage extends UndElement {
   };
 
   #renderStatus(strings: ChatMessageStrings): TemplateResult | typeof nothing {
-    if (!this.status) return nothing;
-    const label =
-      this.status === 'sending'
-        ? strings.sending
-        : this.status === 'error'
-          ? strings.error
-          : strings.sent;
-    return html`<span class="status" part="status" data-status=${this.status}>${label}</span>`;
+    const status = this.status;
+    if (!status) return nothing;
+    const glyph =
+      status === 'sending'
+        ? CHAT_GLYPHS.clock
+        : status === 'error'
+          ? CHAT_GLYPHS.alert
+          : status === 'sent'
+            ? CHAT_GLYPHS.check
+            : CHAT_GLYPHS.checkDouble;
+    const label = status === 'error' ? strings.error : strings[status];
+    return html`<span class="status" part="status" data-status=${status}
+      >${chatIcon(glyph)}${label}</span
+    >`;
   }
 
   #renderContent(): TemplateResult | typeof nothing {
     if (this.text === '' && !this.streaming) return nothing;
+    if (this.text === '' && !this.hasSlotted) {
+      // Nothing has arrived yet: a typing indicator stands in for the text.
+      return html`<span class="typing" part="typing" aria-hidden="true"
+        ><span></span><span></span><span></span
+      ></span>`;
+    }
     // The plain text sits in a pre-wrap box: no whitespace around the bindings.
     const cursor = this.streaming ? html`<span class="cursor" aria-hidden="true"></span>` : nothing;
     return this.#isMarkdown()
@@ -266,38 +349,63 @@ export class UndChatMessage extends UndElement {
       : html`<div class="plain" part="text">${this.text}${cursor}</div>`;
   }
 
-  #renderTools(strings: ChatMessageStrings): TemplateResult | typeof nothing {
-    if (this.toolCalls.length === 0) return nothing;
-    return html`<div class="tools" part="tools">
-      ${this.toolCalls.map((call) => {
-        const status = call.status ?? 'done';
-        const label =
+  #renderCall(call: ChatToolCall, strings: ChatMessageStrings): TemplateResult {
+    const status = call.status ?? 'done';
+    const label =
+      status === 'running'
+        ? strings.toolRunning
+        : status === 'error'
+          ? strings.toolError
+          : strings.toolDone;
+    const row = html`<span class="tool-icon" data-status=${status}
+        >${
           status === 'running'
-            ? strings.toolRunning
-            : status === 'error'
-              ? strings.toolError
-              : strings.toolDone;
-        return html`<details class="tool">
-          <summary>
-            <span class="tool-name" dir="auto">${call.name}</span>
-            <span class="tool-status" data-status=${status}>${label}</span>
-          </summary>
-          <div class="tool-body">
-            ${
-              call.input === undefined
-                ? nothing
-                : html`<h4>${strings.toolInput}</h4>
-                    <pre dir="auto">${call.input}</pre>`
-            }
-            ${
-              call.output === undefined
-                ? nothing
-                : html`<h4>${strings.toolOutput}</h4>
-                    <pre dir="auto">${call.output}</pre>`
-            }
-          </div>
-        </details>`;
-      })}
+            ? html`<span class="tool-spinner"></span>`
+            : chatIcon(status === 'error' ? CHAT_GLYPHS.failed : CHAT_GLYPHS.done)
+        }</span
+      ><span class="tool-name" dir="auto">${call.name}</span
+      ><span class="tool-status" data-status=${status}>${label}</span>${
+        call.target ? html`<span class="tool-target" dir="auto">${call.target}</span>` : nothing
+      }${call.duration ? html`<span class="tool-duration">${call.duration}</span>` : nothing}`;
+    if (call.input === undefined && call.output === undefined) {
+      return html`<div class="tool"><div class="tool-row">${row}</div></div>`;
+    }
+    return html`<details class="tool">
+      <summary class="tool-row">
+        ${row}<span class="chevron">${chatIcon(CHAT_GLYPHS.chevron)}</span>
+      </summary>
+      <div class="tool-body">
+        ${
+          call.input === undefined
+            ? nothing
+            : html`<h4>${strings.toolInput}</h4>
+                <pre dir="auto">${call.input}</pre>`
+        }
+        ${
+          call.output === undefined
+            ? nothing
+            : html`<h4>${strings.toolOutput}</h4>
+                <pre dir="auto">${call.output}</pre>`
+        }
+      </div>
+    </details>`;
+  }
+
+  #renderTools(strings: ChatMessageStrings): TemplateResult | typeof nothing {
+    const calls = this.toolCalls;
+    if (calls.length === 0) return nothing;
+    const list = calls.map((call) => this.#renderCall(call, strings));
+    if (calls.length === 1) return html`<div class="tools" part="tools">${list}</div>`;
+    return html`<div class="tools" part="tools">
+      <details class="tool-group" open>
+        <summary class="tool-row group-row">
+          <span class="tool-icon">${chatIcon(CHAT_GLYPHS.wrench)}</span
+          ><span class="group-label"
+            >${formatString(strings.toolCalls, { count: calls.length })}</span
+          ><span class="chevron">${chatIcon(CHAT_GLYPHS.chevron)}</span>
+        </summary>
+        <div class="tool-list">${list}</div>
+      </details>
     </div>`;
   }
 
@@ -327,48 +435,58 @@ export class UndChatMessage extends UndElement {
     </div>`;
   }
 
+  #renderMeta(strings: ChatMessageStrings): TemplateResult {
+    const date = this.#date();
+    const time = date
+      ? html`<time part="time" datetime=${date.toISOString()} title=${this.#formatTime(date, true)}
+          >${this.#formatTime(date, false)}</time
+        >`
+      : nothing;
+    const streaming = this.streaming
+      ? html`<span class="status" part="status" data-status="streaming">${strings.streaming}</span>`
+      : nothing;
+    const status = this.#renderStatus(strings);
+    // User metadata reads from the bubble edge inward: status first, then time.
+    const items = this.variant === 'user' ? [status, streaming, time] : [time, status, streaming];
+    const empty = !date && !this.status && !this.streaming && !this.hasMeta;
+    return html`<div class="meta ${empty ? 'empty' : ''}" part="metadata">
+      ${items}<span class="meta-extra ${this.hasMeta ? '' : 'empty'}"
+        ><slot name="metadata" @slotchange=${this.#slotFlag('hasMeta')}></slot
+      ></span>
+    </div>`;
+  }
+
   protected override render(): TemplateResult {
     const strings = this.#t();
-    const date = this.#date();
-    return html`<div class="base ${this.hasAvatar ? '' : 'no-avatar'}" part="base">
+    const empty = this.text === '' && !this.streaming && !this.hasSlotted;
+    const classes = [
+      'base',
+      this.hasAvatar ? '' : 'no-avatar',
+      this.author ? 'has-author' : '',
+    ].join(' ');
+    return html`<div class=${classes} part="base">
       <div class="avatar ${this.hasAvatar ? 'has-avatar' : ''}" part="avatar">
-        <slot name="avatar" @slotchange=${this.#onAvatarSlot}></slot>
+        <slot name="avatar" @slotchange=${this.#slotFlag('hasAvatar')}></slot>
       </div>
       <div class="main">
-        <div class="header" part="header">
+        <div class="header ${this.author ? '' : 'empty'}" part="header">
           ${
             this.author
               ? html`<span class="author" part="author" dir="auto">${this.author}</span>`
               : nothing
           }
-          ${
-            date
-              ? html`<time
-                  part="time"
-                  datetime=${date.toISOString()}
-                  title=${this.#formatTime(date, true)}
-                  >${this.#formatTime(date, false)}</time
-                >`
-              : nothing
-          }
-          ${this.#renderStatus(strings)}
-          ${
-            this.streaming
-              ? html`<span class="status" part="status" data-status="streaming"
-                  >${strings.streaming}</span
-                >`
-              : nothing
-          }
         </div>
         <div
-          class="bubble ${this.text === '' && !this.streaming && !this.hasSlotted ? 'empty' : ''}"
+          class="bubble ${empty ? 'empty' : ''}"
           part="bubble"
           aria-busy=${this.streaming ? 'true' : 'false'}
         >
           ${this.#renderContent()}<slot @slotchange=${this.#onDefaultSlot}></slot>
         </div>
-        ${this.#renderTools(strings)} ${this.#renderSources(strings)}
-        <div class="actions" part="actions"><slot name="actions"></slot></div>
+        ${this.#renderTools(strings)} ${this.#renderSources(strings)} ${this.#renderMeta(strings)}
+        <div class="actions ${this.hasActions ? '' : 'empty'}" part="actions">
+          <slot name="actions" @slotchange=${this.#slotFlag('hasActions')}></slot>
+        </div>
       </div>
     </div>`;
   }
