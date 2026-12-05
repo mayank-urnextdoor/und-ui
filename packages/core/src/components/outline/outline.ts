@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
@@ -67,10 +68,10 @@ function nest(items: readonly OutlineItem[]): OutlineNode[] {
  * @csspart list - A nested `<ol>`.
  * @csspart link - An entry link.
  *
- * @cssprop [--und-outline-font-size] - Font size.
- * @cssprop [--und-outline-indent] - Indent of each nested level.
- * @cssprop [--und-outline-indicator-width] - Width of the marker beside an entry.
- * @cssprop [--und-outline-indicator-color] - Color of the marker beside the current entry.
+ * @cssprop [--und-outline-font-size] - Font size (14 px).
+ * @cssprop [--und-outline-indent] - Extra indent of each nested level (1rem).
+ * @cssprop [--und-outline-indicator-width] - Width of the track and of the current entry's bar (2 px).
+ * @cssprop [--und-outline-indicator-color] - Color of the current entry's bar (the default text colour).
  *
  * @fires {CustomEvent<OutlineChangeDetail>} und-current-change - The current section changed while reading or after choosing an entry.
  */
@@ -85,6 +86,7 @@ export class UndOutline extends UndElement {
     minLevel: { type: Number, attribute: 'min-level' },
     maxLevel: { type: Number, attribute: 'max-level' },
     current: { reflect: true },
+    density: { reflect: true },
     items: { attribute: false },
     targetElement: { attribute: false },
   };
@@ -139,6 +141,12 @@ export class UndOutline extends UndElement {
   #visible = new Set<string>();
   #observed: Element[] = [];
   #scanQueued = false;
+
+  /**
+   * Row spacing: `default` or `compact` (half the block padding), as in Astryx.
+   * @attr density
+   */
+  declare density: 'default' | 'compact' | undefined;
 
   constructor() {
     super();

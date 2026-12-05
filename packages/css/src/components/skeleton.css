@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-skeleton: the CSS-only twin of <und-skeleton>. One element per shape
  * or text line; hide them from assistive technology and mark the loading
@@ -10,24 +12,25 @@
  *   </div>
  *
  * Modifiers: shape (--circle, --rect; a text line is the default), --short
- * (a shorter last line). The shimmer stops under reduced motion.
+ * (a shorter last line), radius (--radius-none, --radius-1 4px, --radius-2
+ * 8px, --rounded; 12px is the default), effect (--shimmer for a moving
+ * highlight, --still for none; a stepped fade is the default). Stagger
+ * several skeletons with --und-skeleton-delay (1000ms, then +100ms each).
+ * The animation stops under reduced motion.
  */
 @layer und.components {
   .und-skeleton {
-    --_base: var(--und-skeleton-color, var(--und-bg-muted, #f1f2f6));
-    --_shine: var(--und-skeleton-highlight, var(--und-bg-subtle, #f9f9fb));
+    --_base: var(--und-skeleton-color, var(--und-border-default, #ccd3db));
+    --_shine: var(--und-skeleton-highlight, var(--und-bg-surface, #fff));
 
     display: block;
     block-size: 1em;
     margin-block: calc((1lh - 1em) / 2);
-    border-radius: var(--und-skeleton-radius, var(--und-radius-sm, 4px));
-    background: linear-gradient(90deg, var(--_base) 30%, var(--_shine) 50%, var(--_base) 70%) 0 0 /
-      300% 100% var(--_base);
-    animation: und-skeleton-shimmer var(--und-motion-shimmer, 1600ms) linear infinite;
-  }
-
-  .und-skeleton:dir(rtl) {
-    animation-direction: reverse;
+    border-radius: var(--und-skeleton-radius, var(--und-radius-xl, 12px));
+    background-color: var(--_base);
+    opacity: 0.25;
+    animation: und-skeleton-fade var(--und-duration-medium-max, 550ms) steps(10, jump-end)
+      calc(var(--und-skeleton-delay, 1000ms) + 100ms * var(--_index, 0)) infinite alternate;
   }
 
   .und-skeleton--short {
@@ -49,6 +52,47 @@
     vertical-align: middle;
   }
 
+  .und-skeleton--radius-none {
+    border-radius: 0;
+  }
+
+  .und-skeleton--radius-1 {
+    border-radius: var(--und-radius-sm, 4px);
+  }
+
+  .und-skeleton--radius-2 {
+    border-radius: var(--und-radius-lg, 8px);
+  }
+
+  .und-skeleton--rounded {
+    border-radius: var(--und-radius-full, 9999px);
+  }
+
+  .und-skeleton--shimmer {
+    background: linear-gradient(90deg, var(--_base) 30%, var(--_shine) 50%, var(--_base) 70%) 0 0 /
+      300% 100% var(--_base);
+    opacity: 0.5;
+    animation: und-skeleton-shimmer 1.6s linear infinite;
+  }
+
+  .und-skeleton--shimmer:dir(rtl) {
+    animation-direction: reverse;
+  }
+
+  .und-skeleton--still {
+    animation: none;
+  }
+
+  @keyframes und-skeleton-fade {
+    from {
+      opacity: 0.25;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
   @keyframes und-skeleton-shimmer {
     from {
       background-position: 100% 0;
@@ -59,9 +103,22 @@
     }
   }
 
+  @media (prefers-contrast: more) {
+    .und-skeleton {
+      --_base: color-mix(
+        in srgb,
+        var(--und-skeleton-color, var(--und-border-default, #ccd3db)),
+        var(--und-fg-default, #0a1317) 30%
+      );
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .und-skeleton {
       animation: none;
+    }
+
+    .und-skeleton--shimmer {
       background: var(--_base);
     }
   }
@@ -69,6 +126,8 @@
   @media (forced-colors: active) {
     .und-skeleton {
       border: 1px solid GrayText;
+      background: GrayText;
+      opacity: 1;
     }
   }
 }

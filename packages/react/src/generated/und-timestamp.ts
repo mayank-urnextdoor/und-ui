@@ -7,7 +7,7 @@ import '@und-ui/core/timestamp.js';
 import type { UndTimestamp as UndTimestampElement } from '@und-ui/core';
 
 export interface UndTimestampProps
-  extends Omit<HTMLAttributes<UndTimestampElement>, 'datetime' | 'mode' | 'format' | 'dateStyle' | 'timeStyle' | 'relativeStyle' | 'numeric' | 'timeZone' | 'locale'> {
+  extends Omit<HTMLAttributes<UndTimestampElement>, 'datetime' | 'mode' | 'format' | 'dateStyle' | 'timeStyle' | 'relativeStyle' | 'numeric' | 'timeZone' | 'locale' | 'type' | 'color'> {
   /** The moment: an ISO 8601 string, a `Date` or epoch milliseconds. */
   datetime?: UndTimestampElement['datetime'];
   /** `absolute` writes the date and time, `relative` writes "3 hours ago" and keeps it current while the element is visible. */
@@ -26,6 +26,10 @@ export interface UndTimestampProps
   timeZone?: UndTimestampElement['timeZone'];
   /** BCP 47 language tag. Default: the `lang` of the page or an ancestor. */
   locale?: UndTimestampElement['locale'];
+  /** Text style: `supporting` (12px), `body` (14px) or `inherit` (the surrounding text). */
+  type?: UndTimestampElement['type'];
+  /** Text colour: `secondary`, `primary` or `inherit`. */
+  color?: UndTimestampElement['color'];
   ref?: Ref<UndTimestampElement>;
 }
 

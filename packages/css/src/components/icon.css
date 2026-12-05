@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-icon: the CSS-only twin of <und-icon>. Size and stroke for an inline
  * svg on the 24 grid (Lucide style).
@@ -6,22 +8,31 @@
  *   <svg class="und-icon und-icon--lg" role="img" aria-label="Saved" viewBox="0 0 24 24">...</svg>
  *
  * Decorative by default (aria-hidden); name it with role="img" and
- * aria-label when it carries meaning. Sizes: --sm, --md, --lg, --xl; the
- * default is 1em. --flip-rtl mirrors it in right-to-left text.
+ * aria-label when it carries meaning. Sizes: --xs, --sm, --md, --lg, --xl;
+ * the default is 1em. Tones: --primary, --secondary, --tertiary, --disabled,
+ * --accent, --info, --success, --warning, --danger (--error), and the hues
+ * --blue, --red, --green, --gray, --cyan, --teal, --yellow, --orange, --pink,
+ * --purple. --flip-rtl mirrors it in right-to-left text.
  */
 @layer und.components {
   .und-icon {
+    --_color: currentcolor;
+
     display: inline-flex;
     flex: none;
     inline-size: var(--und-icon-size, 1em);
     block-size: var(--und-icon-size, 1em);
-    color: var(--und-icon-color, inherit);
+    color: var(--und-icon-color, var(--_color));
     fill: none;
     stroke: currentcolor;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-width: var(--und-icon-stroke-width, 2);
+    stroke-width: var(--und-icon-stroke-width, 1.5);
     vertical-align: -0.125em;
+  }
+
+  .und-icon--xs {
+    --und-icon-size: 0.75rem;
   }
 
   .und-icon--sm {
@@ -38,6 +49,86 @@
 
   .und-icon--xl {
     --und-icon-size: 2rem;
+  }
+
+  .und-icon--primary {
+    --_color: var(--und-fg-default, #0a1317);
+  }
+
+  .und-icon--secondary {
+    --_color: var(--und-fg-subtle, #4e606f);
+  }
+
+  .und-icon--tertiary {
+    --_color: var(--und-fg-subtle, #4e606f);
+  }
+
+  .und-icon--disabled {
+    --_color: var(--und-fg-disabled, #a4b0bc);
+  }
+
+  .und-icon--accent {
+    --_color: var(--und-accent-solid, #0064e0);
+  }
+
+  .und-icon--info {
+    --_color: var(--und-status-info-fg, #042f97);
+  }
+
+  .und-icon--success {
+    --_color: var(--und-status-success-fg, #09441f);
+  }
+
+  .und-icon--warning {
+    --_color: var(--und-status-warning-fg, #753f07);
+  }
+
+  .und-icon--danger {
+    --_color: var(--und-status-danger-fg, #7b0210);
+  }
+
+  .und-icon--error {
+    --_color: var(--und-status-danger-fg, #7b0210);
+  }
+
+  .und-icon--blue {
+    --_color: var(--und-color-blue-9, #0064e0);
+  }
+
+  .und-icon--red {
+    --_color: var(--und-color-red-9, #d31130);
+  }
+
+  .und-icon--green {
+    --_color: var(--und-color-green-9, #0d8626);
+  }
+
+  .und-icon--gray {
+    --_color: var(--und-color-gray-11, #4e606f);
+  }
+
+  .und-icon--cyan {
+    --_color: var(--und-color-teal-9, #00acc1);
+  }
+
+  .und-icon--teal {
+    --_color: var(--und-color-teal-10, #009688);
+  }
+
+  .und-icon--yellow {
+    --_color: var(--und-color-amber-9, #fbc02d);
+  }
+
+  .und-icon--orange {
+    --_color: var(--und-color-saffron-9, #e9690b);
+  }
+
+  .und-icon--pink {
+    --_color: var(--und-color-pink-9, #c2185b);
+  }
+
+  .und-icon--purple {
+    --_color: var(--und-color-indigo-9, #5b08d8);
   }
 
   .und-icon--flip-rtl:dir(rtl) {

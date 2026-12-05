@@ -1,8 +1,10 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type CSSResultGroup, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { linkRel, safeHref } from '../../utils/safe-url.js';
 
-export type CardVariant = 'elevated' | 'outlined' | 'filled';
+export type CardVariant = 'default' | 'elevated' | 'outlined' | 'filled' | 'muted' | 'transparent';
+export type CardElevation = 'none' | 'low' | 'med' | 'high';
 
 /**
  * A surface that groups related content: media, a heading, body and actions.
@@ -29,15 +31,19 @@ export type CardVariant = 'elevated' | 'outlined' | 'filled';
  * @csspart body - The body wrapper.
  * @csspart footer - The footer wrapper.
  *
- * @cssprop [--und-card-padding] - Inner padding.
+ * @cssprop [--und-card-padding] - Inner padding (the border is drawn inside it).
  * @cssprop [--und-card-radius] - Corner radius.
  * @cssprop [--und-card-bg] - Background.
+ * @cssprop [--und-card-heading-size] - Font size of the heading (17px by default).
+ * @cssprop [--und-card-overlay-hover] - Tint over an interactive card on hover.
+ * @cssprop [--und-card-overlay-pressed] - Tint over an interactive card while pressed.
  */
 export class UndCard extends UndElement {
   static override tagName = 'und-card';
 
   static override properties = {
     variant: { reflect: true },
+    elevation: { reflect: true },
     headingLevel: { type: Number, attribute: 'heading-level' },
     href: {},
     target: {},
@@ -55,8 +61,12 @@ export class UndCard extends UndElement {
       }
 
       .card {
-        --_pad: var(--und-card-padding, var(--und-inset-card, 1rem));
-        --_gap: var(--und-gap-stack-sm, 0.5rem);
+        --_pad: var(--und-card-padding, var(--und-inset-card, var(--und-space-4, 1rem)));
+        --_bw: var(--und-border-width-thin, 1px);
+        /* The border is drawn inside the padding: border + padding = the padding token. */
+        --_inset: calc(var(--_pad) - var(--_bw));
+        --_gap: var(--und-gap-stack-sm, var(--und-space-2, 0.5rem));
+        --_border: var(--und-border-subtle, #05365919);
 
         position: relative;
         box-sizing: border-box;
@@ -64,32 +74,55 @@ export class UndCard extends UndElement {
         flex-direction: column;
         gap: var(--_gap);
         block-size: 100%;
-        padding: var(--_pad);
+        min-inline-size: 0;
+        padding: var(--_inset);
         overflow: hidden;
-        border: var(--und-border-width-thin, 1px) solid transparent;
-        border-radius: var(--und-card-radius, var(--und-shape-card, 0.75rem));
+        border: var(--_bw) solid var(--_border);
+        border-radius: var(--und-card-radius, var(--und-shape-card, 12px));
         background-color: var(--und-card-bg, var(--und-bg-surface, #fff));
-        box-shadow: var(
-          --und-shadow-1,
-          0 1px 2px 0 rgb(19 21 31 / 6%),
-          0 1px 3px 0 rgb(19 21 31 / 8%)
-        );
-        color: var(--und-fg-default, #23252c);
+        box-shadow: var(--_elevation, none);
+        color: var(--und-fg-default, #0a1317);
+        font-size: var(--und-text-body-sm-size, 0.875rem);
+        line-height: 1.4286;
       }
 
-      :host([variant='outlined']) .card {
-        border-color: var(--und-border-subtle, #d6d8dd);
-        box-shadow: none;
+      :host([variant='elevated']) .card {
+        --_elevation: var(--und-shadow-1, 0 1px 1px rgb(0 0 0 / 10%), 0 2px 8px rgb(0 0 0 / 10%));
       }
 
-      :host([variant='filled']) .card {
-        background-color: var(--und-card-bg, var(--und-bg-subtle, #f9f9fb));
-        box-shadow: none;
+      :host(:is([variant='filled'], [variant='muted'])) .card {
+        --_border: transparent;
+        --_border-hover: transparent;
+
+        background-color: var(--und-card-bg, var(--und-bg-muted, #0536590c));
+      }
+
+      :host([variant='transparent']) .card {
+        --_border: transparent;
+        --_border-hover: transparent;
+
+        background-color: var(--und-card-bg, transparent);
+      }
+
+      :host([elevation='none']) .card {
+        --_elevation: none;
+      }
+
+      :host([elevation='low']) .card {
+        --_elevation: var(--und-shadow-1, 0 1px 1px rgb(0 0 0 / 10%), 0 2px 8px rgb(0 0 0 / 10%));
+      }
+
+      :host([elevation='med']) .card {
+        --_elevation: var(--und-shadow-2, 0 1px 2px rgb(0 0 0 / 10%), 0 2px 12px rgb(0 0 0 / 10%));
+      }
+
+      :host([elevation='high']) .card {
+        --_elevation: var(--und-shadow-3, 0 2px 2px rgb(0 0 0 / 10%), 0 8px 24px rgb(0 0 0 / 10%));
       }
 
       .media {
-        margin-block: calc(-1 * var(--_pad)) calc(var(--_pad) - var(--_gap));
-        margin-inline: calc(-1 * var(--_pad));
+        margin-block: calc(-1 * var(--_inset)) calc(var(--_inset) - var(--_gap));
+        margin-inline: calc(-1 * var(--_inset));
       }
 
       .media ::slotted(*) {
@@ -99,7 +132,7 @@ export class UndCard extends UndElement {
 
       .body {
         flex: 1 1 auto;
-        color: var(--und-fg-muted, #62646e);
+        color: var(--und-fg-default, #0a1317);
       }
 
       .footer {
@@ -107,16 +140,16 @@ export class UndCard extends UndElement {
         z-index: 1;
         display: flex;
         flex-wrap: wrap;
-        gap: var(--und-gap-inline-sm, 0.5rem);
+        gap: var(--und-gap-inline-sm, var(--und-space-2, 0.5rem));
         align-items: center;
         margin-block-start: var(--_gap);
       }
 
       .heading {
         margin: 0;
-        font-size: var(--und-text-heading-sm-size, 1.125rem);
+        font-size: var(--und-card-heading-size, 1.0625rem);
         font-weight: var(--und-font-weight-semibold, 600);
-        line-height: 1.4;
+        line-height: 1.4118;
       }
 
       .link {
@@ -138,22 +171,50 @@ export class UndCard extends UndElement {
         border-radius: inherit;
       }
 
-      .link:hover {
-        text-decoration: underline;
+      /* Hover and press tint the whole card from a layer above its content. */
+      .interactive {
+        transition: border-color var(--und-duration-fast, 175ms)
+          var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
       }
 
-      .interactive:has(.link:hover) {
-        border-color: var(--und-border-strong, #b2b4bd);
+      .interactive::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        border-radius: inherit;
+        background-color: var(--_overlay, transparent);
+        pointer-events: none;
+        transition: background-color var(--und-duration-fast, 175ms)
+          var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+      }
+
+      @media (hover: hover) {
+        .interactive:has(.link:hover) {
+          --_overlay: var(
+            --und-card-overlay-hover,
+            color-mix(in srgb, var(--und-fg-default, #0a1317) 5%, transparent)
+          );
+
+          border-color: var(--_border-hover, var(--und-border-default, #ccd3db));
+        }
+      }
+
+      .interactive:has(.link:active) {
+        --_overlay: var(
+          --und-card-overlay-pressed,
+          color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, transparent)
+        );
       }
 
       .interactive:has(.link:focus-visible) {
-        outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
-        outline-offset: var(--und-focus-offset, 2px);
+        outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #0064e0);
+        outline-offset: var(--und-focus-offset, 3px);
       }
 
       @supports not selector(:has(*)) {
         .link:focus-visible {
-          outline-color: var(--und-focus-ring, #4b4dd5);
+          outline-color: var(--und-focus-ring, #0064e0);
         }
       }
 
@@ -161,9 +222,17 @@ export class UndCard extends UndElement {
         display: none;
       }
 
+      @media (prefers-reduced-motion: reduce) {
+        .interactive,
+        .interactive::after {
+          transition: none;
+        }
+      }
+
       @media (forced-colors: active) {
         .card {
           border-color: CanvasText;
+          transition: none;
         }
 
         .interactive:has(.link:focus-visible) {
@@ -174,10 +243,19 @@ export class UndCard extends UndElement {
   `;
 
   /**
-   * Surface style.
+   * Surface style. `default` (and its alias `outlined`) is a surface with a
+   * hairline border; `muted` (alias `filled`) is a tinted surface without a
+   * border; `transparent` has neither; `elevated` is `default` with a low shadow.
    * @attr variant
    */
   declare variant: CardVariant;
+
+  /**
+   * Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow
+   * of `variant="elevated"`.
+   * @attr elevation
+   */
+  declare elevation: CardElevation | undefined;
 
   /**
    * Level of the heading (1 to 6), so the card fits the page outline.
@@ -220,7 +298,7 @@ export class UndCard extends UndElement {
 
   constructor() {
     super();
-    this.variant = 'elevated';
+    this.variant = 'default';
     this.headingLevel = 3;
   }
 

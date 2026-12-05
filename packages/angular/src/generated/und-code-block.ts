@@ -32,6 +32,51 @@ export class UndCodeBlock {
     return this.#el.language;
   }
 
+  /** Title shown in the header (a file name, "Example"), before the language. */
+  @Input()
+  set heading(value: UndCodeBlockElement['heading']) {
+    this.#el.heading = value;
+  }
+  get heading(): UndCodeBlockElement['heading'] {
+    return this.#el.heading;
+  }
+
+  /** Code size: `md` (default, 14 px) or `sm` (12 px). */
+  @Input()
+  set size(value: UndCodeBlockElement['size']) {
+    this.#el.size = value;
+  }
+  get size(): UndCodeBlockElement['size'] {
+    return this.#el.size;
+  }
+
+  /** `card` (default) draws a border and a muted background; `section` blends into the surface around it. */
+  @Input()
+  set container(value: UndCodeBlockElement['container']) {
+    this.#el.container = value;
+  }
+  get container(): UndCodeBlockElement['container'] {
+    return this.#el.container;
+  }
+
+  /** Lines to highlight, by number as shown: "3", "2, 4-6". */
+  @Input()
+  set highlightLines(value: UndCodeBlockElement['highlightLines']) {
+    this.#el.highlightLines = value;
+  }
+  get highlightLines(): UndCodeBlockElement['highlightLines'] {
+    return this.#el.highlightLines;
+  }
+
+  /** Treats the code as a unified diff: lines starting with `+` and `-` are tinted, hunk headers are muted. The text is unchanged. */
+  @Input({ transform: booleanAttribute })
+  set diff(value: boolean) {
+    this.#el.diff = value;
+  }
+  get diff(): UndCodeBlockElement['diff'] {
+    return this.#el.diff;
+  }
+
   /** Shows line numbers (not part of the copied text). */
   @Input({ transform: booleanAttribute })
   set lineNumbers(value: boolean) {

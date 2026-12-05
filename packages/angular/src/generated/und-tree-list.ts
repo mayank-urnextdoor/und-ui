@@ -32,6 +32,15 @@ export class UndTreeList {
     return this.#el.selection;
   }
 
+  /** Row height: `compact` (4 px row padding), `balanced` (8 px, default) or `spacious` (12 px). */
+  @Input()
+  set density(value: UndTreeListElement['density']) {
+    this.#el.density = value;
+  }
+  get density(): UndTreeListElement['density'] {
+    return this.#el.density;
+  }
+
   /** The values of the selected items. Setting it selects the items with those values. */
   @Input()
   set value(value: UndTreeListElement['value']) {

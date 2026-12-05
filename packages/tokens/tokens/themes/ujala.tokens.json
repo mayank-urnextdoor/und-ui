@@ -1,5 +1,5 @@
 {
-  "$description": "Ujala: Default. Confident, friendly, modern civic. The UND brand.",
+  "$description": "Ujala: Confident, friendly, modern civic: the UND brand indigo (the default theme before 0.3).",
   "$extensions": {
     "com.urnextdoor.und": {
       "theme": {

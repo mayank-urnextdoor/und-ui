@@ -220,7 +220,7 @@ describe('und-chat-composer', () => {
     const el = await mount();
     const textarea = ta(el);
     const single = textarea.getBoundingClientRect().height;
-    expect(single).toBeGreaterThanOrEqual(36);
+    expect(single).toBeGreaterThanOrEqual(20);
     el.value = 'a\nb\nc';
     await el.updateComplete;
     const three = textarea.getBoundingClientRect().height;
@@ -269,16 +269,18 @@ describe('und-chat-composer', () => {
     expect(button(el, 'send')!.disabled).toBe(false);
   });
 
-  it('renders the attachment, leading and hint slots', async () => {
+  it('renders the attachment, leading, trailing, drawer and hint slots', async () => {
     const el = await mount(
       html`<und-chat-composer>
         <button slot="leading" type="button">Attach</button>
+        <button slot="trailing" type="button">Model</button>
         <span slot="attachments">report.pdf</span>
+        <span slot="drawer">Try: summarise this file</span>
         <span slot="hint">Enter to send</span>
       </und-chat-composer>`,
     );
     await vi.waitFor(() => {
-      for (const name of ['attachments', 'leading', 'hint']) {
+      for (const name of ['attachments', 'leading', 'trailing-slot', 'drawer', 'hint']) {
         expect(el.shadowRoot!.querySelector(`.${name}`)!.classList.contains('has-content')).toBe(
           true,
         );
@@ -310,10 +312,12 @@ describe('und-chat-composer', () => {
     expect(getComputedStyle(ta(el)).direction).toBe('rtl');
     const send = button(el, 'send')!.getBoundingClientRect();
     const field = ta(el).getBoundingClientRect();
-    // The send button follows the input at the inline end (left in RTL).
-    expect(send.right).toBeLessThanOrEqual(field.left + 1);
-    ta(el).focus();
+    // The send button sits below the input at the inline end (left in RTL).
     const base = el.shadowRoot!.querySelector('.base')!;
+    const box = base.getBoundingClientRect();
+    expect(send.top).toBeGreaterThanOrEqual(field.bottom - 1);
+    expect(send.left - box.left).toBeLessThan(box.right - send.right);
+    ta(el).focus();
     expect(getComputedStyle(base).outlineWidth).toBe('2px');
     expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth);
     await expectNoAxeViolations(el);
@@ -324,5 +328,62 @@ describe('und-chat-composer', () => {
     const el = await mount(html`<und-chat-composer loading></und-chat-composer>`);
     const spinner = el.shadowRoot!.querySelector('.spinner')!;
     expect(getComputedStyle(spinner).animationName).toBe('none');
+  });
+
+  it('draws a round send button below the input on a raised surface', async () => {
+    const el = await mount();
+    const send = button(el, 'send')!;
+    const base = el.shadowRoot!.querySelector<HTMLElement>('.base')!;
+    const rect = send.getBoundingClientRect();
+    expect(rect.width).toBe(rect.height);
+    expect(getComputedStyle(send).borderTopLeftRadius).toBe('9999px');
+    expect(rect.top).toBeGreaterThanOrEqual(ta(el).getBoundingClientRect().bottom - 1);
+    expect(getComputedStyle(base).boxShadow).not.toBe('none');
+    el.elevation = 'none';
+    await el.updateComplete;
+    expect(el.getAttribute('elevation')).toBe('none');
+    await vi.waitFor(() => expect(getComputedStyle(base).boxShadow).toBe('none'));
+    expect(getComputedStyle(base).borderTopStyle).toBe('solid');
+  });
+
+  it('puts the caret in the input when the bare surface is pressed', async () => {
+    const el = await mount(
+      html`<und-chat-composer
+        ><button slot="leading" type="button">Attach</button></und-chat-composer
+      >`,
+    );
+    const footer = el.shadowRoot!.querySelector<HTMLElement>('.footer')!;
+    footer.click();
+    expect(document.activeElement).toBe(ta(el));
+    ta(el).blur();
+    el.querySelector('button')!.click();
+    expect(document.activeElement).not.toBe(ta(el));
+  });
+
+  it('toggles dictation through a cancelable event', async () => {
+    const el = await mount(html`<und-chat-composer dictation></und-chat-composer>`);
+    const mic = el.shadowRoot!.querySelector<HTMLButtonElement>('[part="dictation"]')!;
+    expect(mic.getAttribute('aria-label')).toBe('Dictate');
+    expect(mic.getAttribute('aria-pressed')).toBe('false');
+    const requested: boolean[] = [];
+    el.addEventListener('und-dictation', (event) =>
+      requested.push((event as CustomEvent<{ listening: boolean }>).detail.listening),
+    );
+    await userEvent.click(mic);
+    await el.updateComplete;
+    expect(el.listening).toBe(true);
+    expect(mic.getAttribute('aria-pressed')).toBe('true');
+    const veto = (event: Event): void => event.preventDefault();
+    el.addEventListener('und-dictation', veto);
+    await userEvent.click(mic);
+    await el.updateComplete;
+    expect(el.listening).toBe(true);
+    el.removeEventListener('und-dictation', veto);
+    await userEvent.click(mic);
+    await el.updateComplete;
+    expect(el.listening).toBe(false);
+    expect(requested).toEqual([true, false, false]);
+    expect(await ariaSnapshot(el)).toContain('button "Dictate"');
+    await expectNoAxeViolations(el);
   });
 });

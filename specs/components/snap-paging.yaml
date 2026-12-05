@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: snap-paging
+name: Snap paging
+tag: und-snap-paging
+specVersion: 0.1.0
+summary: 'A scrolling row that moves one view or one item per flick.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [row, item]
+
+props:
+  pages:
+    type: enum
+    values: [view, item]
+    default: 'view'
+    attribute: pages
+    description: 'What one flick moves: one view or one item.'
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name of the scrolling row.'
+
+events:
+  - name: und-page-change
+    description: The settled page changed.
+    detail: '{ page: number; pages: number }'
+
+slots:
+  default: The items of the row.
+
+states: [enabled, focused]
+
+tokens:
+  gap: space.3
+
+a11y:
+  role: group
+  name: 'The label attribute (English default: Items).'
+  keyboard:
+    - key: Arrow Left / Right
+      action: Scrolls the focused row (native scrolling).
+  notes:
+    - 'Built on CSS scroll snapping (mandatory, stop always), so a flick cannot skip the next stop.'
+    - 'In view mode the element marks page starts with data-und-page-start; the last page is the end of the scroll range.'
+    - 'next(), previous() and goTo() move it from code; reduced motion turns smooth scrolling off.'
+
+platforms:
+  web:
+    element: und-snap-paging
+    cssClass: .und-snap-paging
+    notes: 'The CSS twin pages one item per flick; the one-view mode needs the element to find the page stops.'
+  flutter:
+    mapping: 'PageView.'
+  swiftui:
+    mapping: 'TabView with page style.'
+  compose:
+    mapping: 'HorizontalPager.'
+  react-native:
+    mapping: 'FlatList with pagingEnabled.'

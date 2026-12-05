@@ -12,7 +12,7 @@ export const valid = (
 );
 
 // @ts-expect-error: not a ButtonVariant
-export const invalidVariant = <UndButton variant="primary">Save</UndButton>;
+export const invalidVariant = <UndButton variant="bogus">Save</UndButton>;
 
 // @ts-expect-error: `disabled` is a boolean
 export const invalidDisabled = <UndButton disabled="yes">Save</UndButton>;
@@ -44,4 +44,4 @@ export const rawTags = (
 );
 
 // @ts-expect-error: not a ButtonVariant on the raw tag either
-export const rawInvalid = <und-button variant="primary">Save</und-button>;
+export const rawInvalid = <und-button variant="bogus">Save</und-button>;

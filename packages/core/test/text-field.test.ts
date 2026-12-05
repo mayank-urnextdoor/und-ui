@@ -12,6 +12,7 @@ import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import '../src/text-field.js';
+import '../src/info-tip.js';
 import type { UndTextField } from '../src/text-field.js';
 import { systemColor } from './helpers.js';
 
@@ -253,5 +254,79 @@ describe('und-text-field', () => {
     if (matchMedia('(forced-colors: active)').matches) {
       expect(getComputedStyle(box).borderTopColor).toBe(systemColor('CanvasText'));
     }
+  });
+  it('shows warning and success statuses without marking the input invalid', async () => {
+    const el = await fixture<UndTextField>(
+      html`<und-text-field
+        label="Username"
+        status="warning"
+        status-message="Already taken"
+      ></und-text-field>`,
+    );
+    const input = inputOf(el);
+    const box = el.querySelector<HTMLElement>('.und-text-field')!;
+    const message = el.querySelector<HTMLElement>('.und-field__error')!;
+    expect(box.classList.contains('und-text-field--warning')).toBe(true);
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+    expect(message.hidden).toBe(false);
+    expect(message.dataset['status']).toBe('warning');
+    expect(message.classList.contains('und-field__error--attached')).toBe(true);
+    expect(message.textContent).toBe('Warning: Already taken');
+    expect(input.getAttribute('aria-describedby')).toContain(message.id);
+    expect(box.querySelector('.und-text-field__status-icon svg')).not.toBeNull();
+    el.status = 'success';
+    el.statusMessage = 'Looks good';
+    await el.updateComplete;
+    expect(message.textContent).toBe('Success: Looks good');
+    el.error = 'Required';
+    await el.updateComplete;
+    expect(message.dataset['status']).toBe('error');
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    el.statusVariant = 'detached';
+    await el.updateComplete;
+    expect(message.classList.contains('und-field__error--attached')).toBe(false);
+  });
+
+  it('clears the value with the clear button and shows a spinner while loading', async () => {
+    const el = await fixture<UndTextField>(
+      html`<und-text-field label="Search" clearable loading value="tea"></und-text-field>`,
+    );
+    const clear = el.querySelector<HTMLButtonElement>('.und-text-field__clear')!;
+    expect(clear.hidden).toBe(false);
+    expect(clear.getAttribute('aria-label')).toBe('Clear');
+    expect(el.querySelector<HTMLElement>('.und-text-field__spinner')!.hidden).toBe(false);
+    expect(inputOf(el).getAttribute('aria-busy')).toBe('true');
+    const onInput = vi.fn();
+    el.addEventListener('input', onInput);
+    clear.click();
+    await el.updateComplete;
+    expect(el.value).toBe('');
+    expect(onInput).toHaveBeenCalled();
+    expect(document.activeElement).toBe(inputOf(el));
+    expect(clear.hidden).toBe(true);
+  });
+
+  it('hides the label visually with label-hidden', async () => {
+    const el = await fixture<UndTextField>(
+      html`<und-text-field label="Search" label-hidden></und-text-field>`,
+    );
+    const label = el.querySelector<HTMLLabelElement>('.und-field__label')!;
+    expect(label.getBoundingClientRect().width).toBeLessThanOrEqual(1);
+    expect(inputOf(el).labels?.[0]).toBe(label);
+  });
+  it('puts an info button after the label with label-tooltip', async () => {
+    const el = await fixture<UndTextField>(
+      html`<und-text-field label="API key" label-tooltip="Find it in settings."></und-text-field>`,
+    );
+    const row = el.querySelector<HTMLElement>('.und-field__label-row')!;
+    const tip = row.querySelector('und-info-tip')!;
+    expect(row.querySelector('label')).not.toBeNull();
+    expect(tip.getAttribute('label')).toBe('About API key');
+    expect(tip.textContent).toBe('Find it in settings.');
+    expect(inputOf(el).labels?.[0]?.textContent).toBe('API key');
+    el.labelTooltip = undefined;
+    await el.updateComplete;
+    expect(el.querySelector('.und-field__label-row')).toBeNull();
+    expect(el.querySelector('.und-field > .und-field__label')).not.toBeNull();
   });
 });

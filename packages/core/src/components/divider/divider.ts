@@ -1,7 +1,9 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 
 export type DividerOrientation = 'horizontal' | 'vertical';
+export type DividerVariant = 'subtle' | 'strong';
 
 /**
  * A thematic break between content. Semantic by default (`role="separator"`
@@ -17,16 +19,19 @@ export type DividerOrientation = 'horizontal' | 'vertical';
  * @csspart line - Each line segment.
  * @csspart label - The label wrapper.
  *
- * @cssprop [--und-divider-color] - Line color.
+ * @cssprop [--und-divider-color] - Line color (overrides `variant`).
  * @cssprop [--und-divider-thickness] - Line thickness.
  * @cssprop [--und-divider-spacing] - Space before and after the divider.
+ * @cssprop [--und-divider-bleed] - How far a `full-bleed` divider reaches past its box on each side (default 1rem, the container padding).
  */
 export class UndDivider extends UndElement {
   static override tagName = 'und-divider';
 
   static override properties = {
     orientation: { reflect: true },
+    variant: { reflect: true },
     decorative: { type: Boolean, reflect: true },
+    fullBleed: { type: Boolean, reflect: true, attribute: 'full-bleed' },
   };
 
   static override styles = css`
@@ -45,18 +50,32 @@ export class UndDivider extends UndElement {
         vertical-align: middle;
       }
 
+      :host([full-bleed]) {
+        margin-inline: calc(var(--und-divider-bleed, var(--und-space-4, 1rem)) * -1);
+      }
+
+      :host([full-bleed][orientation='vertical']) {
+        margin-block: calc(var(--und-divider-bleed, var(--und-space-4, 1rem)) * -1);
+      }
+
       :host([hidden]) {
         display: none;
       }
 
       .divider {
+        --_color: var(--und-border-subtle, #05365919);
+
         display: flex;
-        gap: var(--und-gap-inline-md, 0.75rem);
+        gap: var(--und-space-3, 0.75rem);
         align-items: center;
         block-size: 100%;
-        color: var(--und-fg-muted, #62646e);
-        font-size: var(--und-text-body-sm-size, 0.875rem);
-        line-height: 1.5;
+        color: var(--und-fg-muted, #445564);
+        font-size: var(--und-text-caption-size, 0.75rem);
+        line-height: 1.6667;
+      }
+
+      :host([variant='strong']) .divider {
+        --_color: var(--und-border-default, #ccd3db);
       }
 
       :host([orientation='vertical']) .divider {
@@ -66,13 +85,13 @@ export class UndDivider extends UndElement {
       .line {
         flex: 1 1 0;
         border-block-start: var(--und-divider-thickness, var(--und-border-width-thin, 1px)) solid
-          var(--und-divider-color, var(--und-border-subtle, #d6d8dd));
+          var(--und-divider-color, var(--_color));
       }
 
       :host([orientation='vertical']) .line {
         border-block-start: 0;
         border-inline-start: var(--und-divider-thickness, var(--und-border-width-thin, 1px)) solid
-          var(--und-divider-color, var(--und-border-subtle, #d6d8dd));
+          var(--und-divider-color, var(--_color));
       }
 
       .label:not(.has-label) {
@@ -98,6 +117,18 @@ export class UndDivider extends UndElement {
   declare orientation: DividerOrientation;
 
   /**
+   * Weight of the line: `subtle` (default) or `strong`.
+   * @attr variant
+   */
+  declare variant: DividerVariant;
+
+  /**
+   * Reaches past the container padding to its edges (`--und-divider-bleed`).
+   * @attr full-bleed
+   */
+  declare fullBleed: boolean;
+
+  /**
    * Purely visual: hides the divider from assistive technology.
    * @attr decorative
    */
@@ -108,7 +139,9 @@ export class UndDivider extends UndElement {
   constructor() {
     super();
     this.orientation = 'horizontal';
+    this.variant = 'subtle';
     this.decorative = false;
+    this.fullBleed = false;
   }
 
   override connectedCallback(): void {

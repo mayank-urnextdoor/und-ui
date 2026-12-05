@@ -67,7 +67,7 @@ describe('DTCG 2025.10 source files', () => {
     console.log(
       `DTCG: resolved ${inputs.length} resolver contexts x ${tokens} tokens with no errors`,
     );
-    expect(inputs.length).toBe(352);
+    expect(inputs.length).toBe(468);
   });
 
   it('every context has the same token paths (modifiers only override)', () => {

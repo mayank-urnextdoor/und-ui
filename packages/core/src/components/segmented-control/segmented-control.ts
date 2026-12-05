@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, type PropertyValues, type TemplateResult } from 'lit';
 import { isServer } from '../../utils/ssr-safe.js';
 import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
@@ -66,15 +67,16 @@ export class UndSegmentedControl extends UndRadioGroup {
 
     .items {
       --_radius: var(--und-segmented-control-radius, var(--und-shape-control, 0.375rem));
-      --_inset: var(--und-segmented-control-inset, 0.1875rem);
+      --_inset: var(--und-segmented-control-inset, 0.125rem);
 
       position: relative;
       box-sizing: border-box;
       display: inline-flex;
       align-self: flex-start;
       max-inline-size: 100%;
+      gap: var(--_inset);
       padding: var(--_inset);
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d6d8dd);
+      border: 0;
       border-radius: var(--_radius);
       background: var(--und-bg-muted, #f1f2f6);
       color: var(--und-fg-default, #23252c);
@@ -97,7 +99,7 @@ export class UndSegmentedControl extends UndRadioGroup {
       box-sizing: border-box;
       inline-size: var(--_w, 0);
       block-size: var(--_h, 0);
-      border-radius: calc(var(--_radius) - var(--_inset) / 2);
+      border-radius: max(0px, calc(var(--_radius) - var(--_inset)));
       background: var(--und-bg-surface, #fff);
       box-shadow: var(--und-shadow-1, 0 1px 2px rgb(19 21 31 / 12%));
       transform: translate(var(--_x, 0), var(--_y, 0));

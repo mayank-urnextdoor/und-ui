@@ -22,6 +22,13 @@ props:
     attribute: labels
     description: 'Label position: a label column (side) or always stacked (top).'
 
+  direction:
+    type: enum
+    values: [vertical, horizontal, horizontal-labels]
+    attribute: direction
+    description: 'Field arrangement: vertical (stacked, labels on top), horizontal (one equal column per field) or horizontal-labels (a label column, stacking when narrow; same as the default).'
+    platforms: [web, css]
+
 slots:
   default: 'Form rows: und-form-field elements or .und-form-layout__row wrappers.'
 

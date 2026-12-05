@@ -41,13 +41,22 @@ export class UndIcon {
     return this.#el.label;
   }
 
-  /** Fixed size; without it the icon is `1em` (or `--und-icon-size`). */
+  /** Fixed size: `xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32 px (`xsm` is an alias of `xs`). Without it the icon is `1em` (or `--und-icon-size`). */
   @Input()
   set size(value: UndIconElement['size']) {
     this.#el.size = value;
   }
   get size(): UndIconElement['size'] {
     return this.#el.size;
+  }
+
+  /** Color from the theme: primary, secondary, tertiary, disabled, accent, info, success, warning, danger (or error), or a hue (blue, red, green, gray, cyan, teal, yellow, orange, pink, purple). Unset inherits the text color. */
+  @Input()
+  set tone(value: UndIconElement['tone']) {
+    this.#el.tone = value;
+  }
+  get tone(): UndIconElement['tone'] {
+    return this.#el.tone;
   }
 
   /** Mirrors the icon in right-to-left text (arrows, chevrons, "back"). */

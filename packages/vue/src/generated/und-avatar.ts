@@ -15,11 +15,11 @@ export const UndAvatar = defineComponent({
     src: { type: String as PropType<UndAvatarElement['src']>, default: undefined },
     /** Name of the person or entity: the accessible name and the source of the initials. */
     name: { type: String as PropType<UndAvatarElement['name']>, default: undefined },
-    /** Size of the avatar. */
+    /** Size of the avatar: `xs` 20px, `sm` 24px, `md` 36px, `lg` 48px, `xl` 128px. */
     size: { type: String as PropType<UndAvatarElement['size']>, default: undefined },
-    /** Corner style. */
+    /** Corner style: `circle`, `rounded` (8px corners) or `square`. */
     shape: { type: String as PropType<UndAvatarElement['shape']>, default: undefined },
-    /** Presence indicator. It is part of the accessible name, not color only. */
+    /** Presence indicator. It is part of the accessible name, and each status has its own look besides colour (offline is a hollow ring, busy a minus bar). */
     status: { type: String as PropType<UndAvatarElement['status']>, default: undefined },
     /** Spoken text for `status` (defaults to the status value). Localize it. */
     statusLabel: { type: String as PropType<UndAvatarElement['statusLabel']>, default: undefined },

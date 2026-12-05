@@ -7,7 +7,7 @@ import '@und-ui/core/citation.js';
 import type { UndCitation as UndCitationElement } from '@und-ui/core';
 
 export interface UndCitationProps
-  extends Omit<HTMLAttributes<UndCitationElement>, 'index' | 'href' | 'target' | 'label' | 'sourceTitle'> {
+  extends Omit<HTMLAttributes<UndCitationElement>, 'index' | 'href' | 'target' | 'label' | 'sourceTitle' | 'variant' | 'src'> {
   /** The citation number (1-based). */
   index?: UndCitationElement['index'];
   /** Link to the source. Only http, https, mailto, tel and relative URLs render as a link. */
@@ -18,6 +18,10 @@ export interface UndCitationProps
   label?: UndCitationElement['label'];
   /** Title of the source, used in the accessible name. */
   sourceTitle?: UndCitationElement['sourceTitle'];
+  /** `number` (default) shows a small numbered badge; `label` shows a pill with the source title (or the number) and an optional `src` icon. */
+  variant?: UndCitationElement['variant'];
+  /** Image URL of a favicon or logo for the `label` variant. Only safe image URLs are used. */
+  src?: UndCitationElement['src'];
   ref?: Ref<UndCitationElement>;
 }
 

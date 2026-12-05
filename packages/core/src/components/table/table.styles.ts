@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -78,8 +79,8 @@ export const tableLightStyles = css`
       border-spacing: 0;
       background: var(--und-bg-surface, #fff);
       color: var(--und-fg-default, #1b1d21);
-      font-size: var(--und-table-font-size, 0.9375rem);
-      line-height: 1.5;
+      font-size: var(--und-table-font-size, var(--und-text-body-sm-size, 0.875rem));
+      line-height: var(--und-text-body-sm-lh, 1.45);
       font-variant-numeric: tabular-nums;
     }
 
@@ -92,7 +93,7 @@ export const tableLightStyles = css`
     }
 
     :where(und-table) > table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
-      padding-block: var(--und-table-cell-padding-block, 0.625rem);
+      padding-block: var(--und-table-cell-padding-block, var(--und-space-2, 0.5rem));
       padding-inline: var(--und-table-cell-padding-inline, 0.75rem);
       border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dce1);
       text-align: start;
@@ -101,13 +102,15 @@ export const tableLightStyles = css`
 
     :where(und-table) > table > thead > tr > th {
       border-block-end-color: var(--und-border-default, #b9bec6);
-      background: var(--und-table-header-bg, var(--und-bg-subtle, #f4f5f7));
-      font-weight: 600;
+      background: var(--und-table-header-bg, transparent);
+      color: var(--und-fg-muted, #4a5059);
+      font-size: var(--und-text-label-md-size, 0.875rem);
+      font-weight: var(--und-text-label-md-weight, 600);
       vertical-align: bottom;
     }
 
     :where(und-table[density='compact']) > table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
-      padding-block: var(--und-table-cell-padding-block-compact, 0.3125rem);
+      padding-block: var(--und-table-cell-padding-block-compact, var(--und-space-1, 0.25rem));
       padding-inline: var(--und-table-cell-padding-inline-compact, 0.5rem);
     }
 
@@ -125,17 +128,47 @@ export const tableLightStyles = css`
     }
 
     :where(und-table[striped]) > table > tbody > tr:nth-child(even) > :is(th, td) {
-      background: var(--und-table-stripe-bg, var(--und-bg-subtle, #f4f5f7));
+      background: var(--und-table-stripe-bg, var(--und-bg-muted, #f4f5f7));
     }
 
     :where(und-table) > table > tbody > tr[data-selected] > :is(th, td) {
       background: var(--und-table-selected-bg, var(--und-accent-bg, #edf2fe));
     }
 
+    :where(und-table[density='spacious']) > table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+      padding-block: var(--und-table-cell-padding-block-spacious, var(--und-space-3, 0.75rem));
+      padding-inline: var(--und-table-cell-padding-inline-spacious, var(--und-space-4, 1rem));
+    }
+
+    :where(und-table) > table > :is(tbody, tfoot):last-child > tr:last-child > :is(th, td) {
+      border-block-end-width: 0;
+    }
+
+    :where(und-table[column-dividers])
+      > table
+      > :is(thead, tbody, tfoot)
+      > tr
+      > :is(th, td):not(:last-child) {
+      border-inline-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dce1);
+    }
+
+    @media (hover: hover) {
+      :where(und-table[hoverable]) > table > tbody > tr:hover:not([data-selected]) > :is(th, td) {
+        background: var(--und-table-row-hover-bg, var(--und-bg-muted, #f4f5f7));
+      }
+    }
+
+    :where(und-table) > table > tbody > tr[data-group] > :is(th, td) {
+      background: var(--und-table-group-bg, var(--und-bg-muted, #f4f5f7));
+      color: var(--und-fg-default, #1b1d21);
+      font-weight: var(--und-font-weight-semibold, 600);
+    }
+
     :where(und-table[sticky-header]) > table > thead > tr > th {
       position: sticky;
       inset-block-start: 0;
       z-index: 1;
+      background: var(--und-table-header-bg, var(--und-bg-surface, #fff));
     }
 
     :where(und-table) > table > thead > tr > th[aria-sort] > button {

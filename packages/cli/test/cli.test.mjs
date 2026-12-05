@@ -261,8 +261,10 @@ describe('und theme', () => {
     expect(data.file).toBe('und-theme-forest.css');
     const css = readFileSync(join(cwd, 'und-theme-forest.css'), 'utf8');
     expect(css).toContain('[data-und-theme="forest"]');
-    expect(css).toMatch(/--und-scale-accent-9: #[0-9a-f]{6};/);
-    if (data.engine === 'cli-fallback') {
+    if (data.engine === 'tokens-generate') {
+      expect(css).toMatch(/--und-accent-solid: #[0-9a-f]{6};/);
+    } else {
+      expect(css).toMatch(/--und-scale-accent-9: #[0-9a-f]{6};/);
       expect(css).toContain('--und-scale-neutral-1: var(--und-color-sage-1);');
       expect(css).toContain('--und-radius-factor: 1.5;');
     }

@@ -26,6 +26,27 @@ props:
     default: false
     attribute: divided
     description: 'Draws a rule between rows.'
+  columns:
+    type: enum
+    values: [single, multi]
+    default: 'single'
+    attribute: columns
+    description: '`multi` fills the width with columns at least `--und-metadata-list-column-min` wide.'
+  maxItems:
+    type: number
+    default: 0
+    attribute: max-items
+    description: 'Shows only this many rows, plus a button to reveal the rest. 0 shows all.'
+  showMoreLabel:
+    type: string
+    default: 'Show more'
+    attribute: show-more-label
+    description: 'Text of the button that reveals the hidden rows (localise it).'
+  showLessLabel:
+    type: string
+    default: 'Show less'
+    attribute: show-less-label
+    description: 'Text of the button that hides the extra rows again (localise it).'
 
 slots:
   default: 'The und-metadata-item elements. The list gives them slot names (row-0, row-1 and so on); do not set slot yourself.'

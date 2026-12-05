@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -22,24 +23,19 @@ export const tokenStyles = css`
       gap: 0.25rem;
       align-items: center;
       max-inline-size: 100%;
-      min-block-size: 1.75rem;
+      min-block-size: var(--und-token-height, 1.25rem);
       padding-block: 0;
-      padding-inline: 0.625rem;
-      border: var(--und-border-width-thin, 1px) solid
-        var(--und-token-border, var(--und-border-default, #c8c9d1));
-      border-radius: var(--und-token-radius, var(--und-shape-chip, 9999px));
+      padding-inline: 0.5rem;
+      border: var(--und-border-width-thin, 1px) solid var(--und-token-border, transparent);
+      border-radius: var(--und-token-radius, 0.25rem);
       background-color: var(--und-token-bg, var(--und-bg-muted, #f1f2f6));
       color: var(--und-token-fg, var(--und-fg-default, #23252c));
       font: inherit;
-      font-size: 0.875rem;
-      line-height: 1.5;
+      font-size: var(--und-text-supporting-size, 0.75rem);
+      font-weight: var(--und-font-weight-medium, 500);
+      line-height: var(--und-text-supporting-leading, 1rem);
       unicode-bidi: plaintext;
     }
-
-    .token[data-removable] {
-      padding-inline-end: 0.125rem;
-    }
-
     .label {
       min-inline-size: 0;
       overflow: hidden;
@@ -57,17 +53,20 @@ export const tokenStyles = css`
       inline-size: var(--und-target-min, 24px);
       block-size: var(--und-target-min, 24px);
       margin: 0;
+      margin-block: -0.25rem;
+      margin-inline-end: -0.5rem;
       padding: 0;
-      border: 0;
+      border: 0.25rem solid transparent;
       border-radius: 50%;
       background: transparent;
+      background-clip: padding-box;
       color: inherit;
       font: inherit;
       cursor: pointer;
     }
 
     .remove:hover {
-      background: var(--und-bg-muted-hover, #e3e5e9);
+      background-color: color-mix(in srgb, currentcolor 12%, transparent);
     }
 
     .remove:focus-visible {
@@ -100,7 +99,8 @@ export const tokenStyles = css`
       .remove {
         inline-size: var(--und-target-min-coarse, 44px);
         block-size: var(--und-target-min-coarse, 44px);
-        margin-block: -0.5rem;
+        margin-block: -0.875rem;
+        border-width: 0.875rem;
       }
     }
 

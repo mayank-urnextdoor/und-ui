@@ -1,7 +1,7 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
 import '@und-ui/core/empty-state.js';
 import type { UndEmptyState as UndEmptyStateElement } from '@und-ui/core';
 
@@ -30,5 +30,14 @@ export class UndEmptyState {
   }
   get headingLevel(): UndEmptyStateElement['headingLevel'] {
     return this.#el.headingLevel;
+  }
+
+  /** Tighter spacing and smaller text for a panel, a table cell or a popover; the actions stack. */
+  @Input({ transform: booleanAttribute })
+  set compact(value: boolean) {
+    this.#el.compact = value;
+  }
+  get compact(): UndEmptyStateElement['compact'] {
+    return this.#el.compact;
   }
 }

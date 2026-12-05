@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-scroll-area: the CSS-only twin of <und-scroll-area>.
  *
@@ -35,6 +37,8 @@
     min-inline-size: 0;
     overflow: hidden auto;
     overscroll-behavior: contain;
+    scrollbar-color: var(--und-scroll-area-thumb, var(--und-bg-muted-hover, rgb(0 0 0 / 20%)))
+      transparent;
   }
 
   .und-scroll-area--horizontal {
@@ -89,6 +93,12 @@
 
     .und-scroll-area--horizontal {
       animation-timeline: scroll(self inline);
+    }
+  }
+
+  @media (pointer: coarse), (forced-colors: active) {
+    .und-scroll-area {
+      scrollbar-color: auto;
     }
   }
 

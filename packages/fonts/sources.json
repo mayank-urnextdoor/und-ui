@@ -330,6 +330,366 @@
         "metrics": "courier-new",
         "sample": "latin"
       }
+    },
+    {
+      "id": "figtree",
+      "family": "Figtree",
+      "role": "Neutral and Stone themes: UI sans",
+      "source": {
+        "path": "ofl/figtree/Figtree[wght].ttf",
+        "sha256": "26ad3db9b31ff7dde67a91ff515d022d2f495cd506590699cf264f0bfe6fb714"
+      },
+      "license": {
+        "path": "ofl/figtree/OFL.txt",
+        "sha256": "140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268"
+      },
+      "pin": {
+        "wght": [400, 700]
+      },
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "fallback": {
+        "local": ["Arial", "Helvetica Neue", "Helvetica"],
+        "metrics": "arial",
+        "sample": "latin"
+      }
+    },
+    {
+      "id": "montserrat",
+      "family": "Montserrat",
+      "role": "Stone theme: headings",
+      "source": {
+        "path": "ofl/montserrat/Montserrat[wght].ttf",
+        "sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+      },
+      "license": {
+        "path": "ofl/montserrat/OFL.txt",
+        "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e"
+      },
+      "pin": {
+        "wght": [400, 700]
+      },
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"]
+    },
+    {
+      "id": "jetbrains-mono",
+      "family": "JetBrains Mono",
+      "role": "Ported themes: code",
+      "source": {
+        "path": "ofl/jetbrainsmono/JetBrainsMono[wght].ttf",
+        "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+      },
+      "license": {
+        "path": "ofl/jetbrainsmono/OFL.txt",
+        "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+      },
+      "pin": {
+        "wght": [400, 700]
+      },
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "fallback": {
+        "local": ["Courier New"],
+        "metrics": "courier-new",
+        "sample": "latin"
+      }
+    },
+    {
+      "id": "outfit",
+      "family": "Outfit",
+      "role": "Butter theme: UI sans",
+      "source": {
+        "path": "ofl/outfit/Outfit[wght].ttf",
+        "sha256": "fc7287273e66929776e2ba54f144fe699080bec29f61bf649d70d871468aeade"
+      },
+      "license": {
+        "path": "ofl/outfit/OFL.txt",
+        "sha256": "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416"
+      },
+      "pin": {
+        "wght": [400, 700]
+      },
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "fallback": {
+        "local": ["Arial", "Helvetica Neue", "Helvetica"],
+        "metrics": "arial",
+        "sample": "latin"
+      }
+    },
+    {
+      "id": "sarina",
+      "family": "Sarina",
+      "role": "Butter theme: display script",
+      "source": {
+        "path": "ofl/sarina/Sarina-Regular.ttf",
+        "sha256": "89c6e14d7638e48463cc6c61b2e463e3dcc5780a26197bcf7f4412d70048a4a6"
+      },
+      "license": {
+        "path": "ofl/sarina/OFL.txt",
+        "sha256": "2cc926050c4c6ccd9a0288b7792e2fcf93e5629ee6269e35986f092275e5a1b9"
+      },
+      "pin": {},
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "weight": 400
+    },
+    {
+      "id": "albert-sans",
+      "family": "Albert Sans",
+      "role": "Chocolate theme: UI sans",
+      "source": {
+        "path": "ofl/albertsans/AlbertSans[wght].ttf",
+        "sha256": "8fe5d4cf5822d7096d4d17ad781c90f97c745ac13a22be619db74966fba45fda"
+      },
+      "license": {
+        "path": "ofl/albertsans/OFL.txt",
+        "sha256": "5c856c086e8743b84932aae46ced424729a703932b601e9eb8aaeac15a617ec6"
+      },
+      "pin": {
+        "wght": [400, 700]
+      },
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "fallback": {
+        "local": ["Arial", "Helvetica Neue", "Helvetica"],
+        "metrics": "arial",
+        "sample": "latin"
+      }
+    },
+    {
+      "id": "fraunces",
+      "family": "Fraunces",
+      "role": "Chocolate theme: serif headings",
+      "source": {
+        "path": "ofl/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf",
+        "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb"
+      },
+      "license": {
+        "path": "ofl/fraunces/OFL.txt",
+        "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b"
+      },
+      "pin": {
+        "SOFT": 0,
+        "WONK": 0,
+        "wght": [400, 700]
+      },
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"]
+    },
+    {
+      "id": "fustat",
+      "family": "Fustat",
+      "role": "Gothic theme: UI sans",
+      "source": {
+        "path": "ofl/fustat/Fustat[wght].ttf",
+        "sha256": "ba09d90e6180e79334aadd42ea1ed0e97a405fadcd34412c1d02a6b8f679d402"
+      },
+      "license": {
+        "path": "ofl/fustat/OFL.txt",
+        "sha256": "197945947b2b8a0b9fc5622d9136d5f83c423f7f2e900c10bfb8b8cde8a45c47"
+      },
+      "pin": {
+        "wght": [400, 700]
+      },
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "fallback": {
+        "local": ["Arial", "Helvetica Neue", "Helvetica"],
+        "metrics": "arial",
+        "sample": "latin"
+      }
+    },
+    {
+      "id": "manufacturing-consent",
+      "family": "Manufacturing Consent",
+      "role": "Gothic theme: blackletter display",
+      "source": {
+        "path": "ofl/manufacturingconsent/ManufacturingConsent-Regular.ttf",
+        "sha256": "5a965329cc99d7b8b22ddbdbf98ee3dfef111c68b5e7aba80128dbefb5427db3"
+      },
+      "license": {
+        "path": "ofl/manufacturingconsent/OFL.txt",
+        "sha256": "31393d59b62390cf4660fdeaff749e375d21e0135fd7ddfe55307de7d5d59ac1"
+      },
+      "pin": {},
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "weight": 400
+    },
+    {
+      "id": "dm-sans",
+      "family": "DM Sans",
+      "role": "Matcha theme: UI sans",
+      "source": {
+        "path": "ofl/dmsans/DMSans[opsz,wght].ttf",
+        "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d"
+      },
+      "license": {
+        "path": "ofl/dmsans/OFL.txt",
+        "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1"
+      },
+      "pin": {
+        "opsz": 14,
+        "wght": [400, 700]
+      },
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "fallback": {
+        "local": ["Arial", "Helvetica Neue", "Helvetica"],
+        "metrics": "arial",
+        "sample": "latin"
+      }
+    },
+    {
+      "id": "playwrite-us-trad",
+      "family": "Playwrite US Trad",
+      "role": "Matcha theme: handwritten headings",
+      "source": {
+        "path": "ofl/playwriteustrad/PlaywriteUSTrad[wght].ttf",
+        "sha256": "6f2b0ba3c262a4d23bc06ea78ff5eccd45ebf324635d81bac25165eb2a2f1960"
+      },
+      "license": {
+        "path": "ofl/playwriteustrad/OFL.txt",
+        "sha256": "0370f5946020846b0ca65e44950d11411ea3bd3c4c0d755916470f9f96cd8cb8"
+      },
+      "pin": {
+        "wght": 400
+      },
+      "display": "swap",
+      "subsets": ["latin"]
+    },
+    {
+      "id": "poppins-400",
+      "family": "Poppins",
+      "role": "Y2K theme: UI sans (400)",
+      "source": {
+        "path": "ofl/poppins/Poppins-Regular.ttf",
+        "sha256": "7e65201e9b79159e2300267cc885e16c8dcef2424cdfa09a29bfb0980a94a7ba"
+      },
+      "license": {
+        "path": "ofl/poppins/OFL.txt",
+        "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+      },
+      "pin": {},
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "weight": 400,
+      "css": "poppins",
+      "fallback": {
+        "local": ["Arial", "Helvetica Neue", "Helvetica"],
+        "metrics": "arial",
+        "sample": "latin"
+      }
+    },
+    {
+      "id": "poppins-500",
+      "family": "Poppins",
+      "role": "Y2K theme: UI sans (500)",
+      "source": {
+        "path": "ofl/poppins/Poppins-Medium.ttf",
+        "sha256": "90373e7d838d32468438fc3e152dca0bdb12edcab99ea639f158790b1ba1fd05"
+      },
+      "license": {
+        "path": "ofl/poppins/OFL.txt",
+        "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+      },
+      "pin": {},
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "weight": 500,
+      "css": "poppins"
+    },
+    {
+      "id": "poppins-600",
+      "family": "Poppins",
+      "role": "Y2K theme: UI sans (600)",
+      "source": {
+        "path": "ofl/poppins/Poppins-SemiBold.ttf",
+        "sha256": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286"
+      },
+      "license": {
+        "path": "ofl/poppins/OFL.txt",
+        "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+      },
+      "pin": {},
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "weight": 600,
+      "css": "poppins"
+    },
+    {
+      "id": "poppins-700",
+      "family": "Poppins",
+      "role": "Y2K theme: UI sans (700)",
+      "source": {
+        "path": "ofl/poppins/Poppins-Bold.ttf",
+        "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+      },
+      "license": {
+        "path": "ofl/poppins/OFL.txt",
+        "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+      },
+      "pin": {},
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "weight": 700,
+      "css": "poppins"
+    },
+    {
+      "id": "crimson-text-400",
+      "family": "Crimson Text",
+      "role": "Y2K theme: serif display (400)",
+      "source": {
+        "path": "ofl/crimsontext/CrimsonText-Regular.ttf",
+        "sha256": "48e6c5d5ad1d01599d374ecb817e15890d1feb3b8a3a88e527d44c90389e1f06"
+      },
+      "license": {
+        "path": "ofl/crimsontext/OFL.txt",
+        "sha256": "50fd67cddc097377a5c871e8452b778bc5aedfa3480a705cb27c5e3a078218df"
+      },
+      "pin": {},
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "weight": 400,
+      "css": "crimson-text"
+    },
+    {
+      "id": "crimson-text-600",
+      "family": "Crimson Text",
+      "role": "Y2K theme: serif display (600)",
+      "source": {
+        "path": "ofl/crimsontext/CrimsonText-SemiBold.ttf",
+        "sha256": "802e84000740fec2a9fbe0ae09b6b6811bd86a78a0173b15d44450a1530e9410"
+      },
+      "license": {
+        "path": "ofl/crimsontext/OFL.txt",
+        "sha256": "50fd67cddc097377a5c871e8452b778bc5aedfa3480a705cb27c5e3a078218df"
+      },
+      "pin": {},
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "weight": 600,
+      "css": "crimson-text"
+    },
+    {
+      "id": "crimson-text-700",
+      "family": "Crimson Text",
+      "role": "Y2K theme: serif display (700)",
+      "source": {
+        "path": "ofl/crimsontext/CrimsonText-Bold.ttf",
+        "sha256": "a3a0765fc5e8d0b49b540a23aefe0184887dd79f06a0bdf4db7035cea6befa93"
+      },
+      "license": {
+        "path": "ofl/crimsontext/OFL.txt",
+        "sha256": "50fd67cddc097377a5c871e8452b778bc5aedfa3480a705cb27c5e3a078218df"
+      },
+      "pin": {},
+      "display": "swap",
+      "subsets": ["latin", "latin-ext"],
+      "weight": 700,
+      "css": "crimson-text"
     }
   ],
   "budgets": {
@@ -338,5 +698,15 @@
     "indic": 225280,
     "other": 225280,
     "total": 4194304
+  },
+  "themes": {
+    "$comment": "Families each UND UI theme needs; css/themes/<theme>.css imports exactly these (by css file id).",
+    "neutral": ["figtree"],
+    "stone": ["figtree", "montserrat", "jetbrains-mono"],
+    "butter": ["outfit", "sarina", "jetbrains-mono"],
+    "chocolate": ["albert-sans", "fraunces", "jetbrains-mono"],
+    "gothic": ["fustat", "manufacturing-consent", "jetbrains-mono"],
+    "matcha": ["dm-sans", "playwrite-us-trad", "jetbrains-mono"],
+    "y2k": ["poppins", "crimson-text", "jetbrains-mono"]
   }
 }

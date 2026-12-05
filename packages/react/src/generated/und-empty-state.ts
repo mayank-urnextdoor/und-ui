@@ -7,11 +7,13 @@ import '@und-ui/core/empty-state.js';
 import type { UndEmptyState as UndEmptyStateElement } from '@und-ui/core';
 
 export interface UndEmptyStateProps
-  extends Omit<HTMLAttributes<UndEmptyStateElement>, 'heading' | 'headingLevel'> {
+  extends Omit<HTMLAttributes<UndEmptyStateElement>, 'heading' | 'headingLevel' | 'compact'> {
   /** Heading text (use the `heading` slot for rich content). */
   heading?: UndEmptyStateElement['heading'];
   /** Outline level of the heading, 1 to 6. */
   headingLevel?: UndEmptyStateElement['headingLevel'];
+  /** Tighter spacing and smaller text for a panel, a table cell or a popover; the actions stack. */
+  compact?: UndEmptyStateElement['compact'];
   ref?: Ref<UndEmptyStateElement>;
 }
 

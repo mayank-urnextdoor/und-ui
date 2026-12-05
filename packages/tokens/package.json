@@ -34,6 +34,10 @@
       "types": "./dist/lib/index.d.ts",
       "default": "./dist/lib/index.js"
     },
+    "./generate": {
+      "types": "./dist/lib/themes/generate.d.ts",
+      "default": "./dist/lib/themes/generate.js"
+    },
     "./tokens/*": "./tokens/*",
     "./package.json": "./package.json"
   },

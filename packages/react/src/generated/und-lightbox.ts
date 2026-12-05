@@ -8,7 +8,7 @@ import type { UndLightbox as UndLightboxElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndLightboxProps
-  extends Omit<HTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'nextLabel' | 'zoomLabel' | 'errorLabel' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'open' | 'modal' | 'variant' | 'closedBy' | 'initialFocus' | 'closeLabel' | 'returnValue' | 'onUndIndexChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'nextLabel' | 'zoomLabel' | 'errorLabel' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'open' | 'modal' | 'variant' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'returnValue' | 'onUndIndexChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** The images, instead of `<img>` children. */
   images?: UndLightboxElement['images'];
   /** Index of the shown image. */
@@ -27,7 +27,7 @@ export interface UndLightboxProps
   errorLabel?: UndLightboxElement['errorLabel'];
   /** Builds the position text ("2 of 5"), shown and announced on every change. */
   counterLabel?: UndLightboxElement['counterLabel'];
-  /** Preferred width. */
+  /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
   size?: UndLightboxElement['size'];
   /** The title, rendered as the heading that names the dialog. Use the `label` slot for rich content. */
   label?: UndLightboxElement['label'];
@@ -41,6 +41,8 @@ export interface UndLightboxProps
   variant?: UndLightboxElement['variant'];
   /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
   closedBy?: UndLightboxElement['closedBy'];
+  /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+  description?: UndLightboxElement['description'];
   /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
   initialFocus?: UndLightboxElement['initialFocus'];
   /** Accessible name of the close button. */

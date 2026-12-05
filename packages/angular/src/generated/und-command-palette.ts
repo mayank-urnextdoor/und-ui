@@ -131,7 +131,7 @@ export class UndCommandPalette {
     return this.#el.variant;
   }
 
-  /** Preferred width. */
+  /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
   @Input()
   set size(value: UndCommandPaletteElement['size']) {
     this.#el.size = value;
@@ -147,6 +147,15 @@ export class UndCommandPalette {
   }
   get closedBy(): UndCommandPaletteElement['closedBy'] {
     return this.#el.closedBy;
+  }
+
+  /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+  @Input()
+  set description(value: UndCommandPaletteElement['description']) {
+    this.#el.description = value;
+  }
+  get description(): UndCommandPaletteElement['description'] {
+    return this.#el.description;
   }
 
   /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */

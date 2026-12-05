@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-card: the CSS-only twin of <und-card>.
  *
@@ -8,59 +10,93 @@
  *     <div class="und-card__footer"><button class="und-button und-button--outline">RSVP</button></div>
  *   </article>
  *
- * Modifiers: --outlined, --filled (elevated is the default). With
- * .und-card__link the heading link's hit area covers the card (block-link
- * pattern); actions in .und-card__footer stay separately clickable. Pick the
- * heading level that fits your page outline.
+ * Variants: default (a hairline border), --outlined (same as default),
+ * --elevated (default with a low shadow), --muted or --filled (tinted, no
+ * border), --transparent. Shadow: --elevation-none, --elevation-low,
+ * --elevation-med, --elevation-high. With .und-card__link the heading link's
+ * hit area covers the card (block-link pattern) and the card tints on hover;
+ * actions in .und-card__footer stay separately clickable. Pick the heading
+ * level that fits your page outline.
  */
 @layer und.components {
   .und-card {
-    --_pad: var(--und-card-padding, var(--und-inset-card, 1rem));
-    --_gap: var(--und-gap-stack-sm, 0.5rem);
+    --_pad: var(--und-card-padding, var(--und-inset-card, var(--und-space-4, 1rem)));
+    --_bw: var(--und-border-width-thin, 1px);
+    --_inset: calc(var(--_pad) - var(--_bw));
+    --_gap: var(--und-gap-stack-sm, var(--und-space-2, 0.5rem));
+    --_border: var(--und-border-subtle, #05365919);
 
     position: relative;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: var(--_gap);
-    padding: var(--_pad);
+    min-inline-size: 0;
+    padding: var(--_inset);
     overflow: hidden;
-    border: var(--und-border-width-thin, 1px) solid transparent;
-    border-radius: var(--und-card-radius, var(--und-shape-card, 0.75rem));
+    border: var(--_bw) solid var(--_border);
+    border-radius: var(--und-card-radius, var(--und-shape-card, 12px));
     background-color: var(--und-card-bg, var(--und-bg-surface, #fff));
-    box-shadow: var(--und-shadow-1, 0 1px 2px 0 rgb(19 21 31 / 6%), 0 1px 3px 0 rgb(19 21 31 / 8%));
-    color: var(--und-fg-default, #23252c);
+    box-shadow: var(--_elevation, none);
+    color: var(--und-fg-default, #0a1317);
+    font-size: var(--und-text-body-sm-size, 0.875rem);
+    line-height: 1.4286;
   }
 
-  .und-card--outlined {
-    border-color: var(--und-border-subtle, #d6d8dd);
-    box-shadow: none;
+  .und-card--elevated {
+    --_elevation: var(--und-shadow-1, 0 1px 1px rgb(0 0 0 / 10%), 0 2px 8px rgb(0 0 0 / 10%));
   }
 
-  .und-card--filled {
-    background-color: var(--und-card-bg, var(--und-bg-subtle, #f9f9fb));
-    box-shadow: none;
+  .und-card--filled,
+  .und-card--muted {
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    background-color: var(--und-card-bg, var(--und-bg-muted, #0536590c));
+  }
+
+  .und-card--transparent {
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    background-color: var(--und-card-bg, transparent);
+  }
+
+  .und-card--elevation-none {
+    --_elevation: none;
+  }
+
+  .und-card--elevation-low {
+    --_elevation: var(--und-shadow-1, 0 1px 1px rgb(0 0 0 / 10%), 0 2px 8px rgb(0 0 0 / 10%));
+  }
+
+  .und-card--elevation-med {
+    --_elevation: var(--und-shadow-2, 0 1px 2px rgb(0 0 0 / 10%), 0 2px 12px rgb(0 0 0 / 10%));
+  }
+
+  .und-card--elevation-high {
+    --_elevation: var(--und-shadow-3, 0 2px 2px rgb(0 0 0 / 10%), 0 8px 24px rgb(0 0 0 / 10%));
   }
 
   .und-card__media {
     display: block;
-    inline-size: calc(100% + 2 * var(--_pad));
+    inline-size: calc(100% + 2 * var(--_inset));
     max-inline-size: none;
-    margin-block: calc(-1 * var(--_pad)) calc(var(--_pad) - var(--_gap));
-    margin-inline: calc(-1 * var(--_pad));
+    margin-block: calc(-1 * var(--_inset)) calc(var(--_inset) - var(--_gap));
+    margin-inline: calc(-1 * var(--_inset));
   }
 
   .und-card__heading {
     margin: 0;
-    font-size: var(--und-text-heading-sm-size, 1.125rem);
+    font-size: var(--und-card-heading-size, 1.0625rem);
     font-weight: var(--und-font-weight-semibold, 600);
-    line-height: 1.4;
+    line-height: 1.4118;
   }
 
   .und-card__body {
     flex: 1 1 auto;
     margin: 0;
-    color: var(--und-fg-muted, #62646e);
+    color: var(--und-fg-default, #0a1317);
   }
 
   .und-card__footer {
@@ -68,7 +104,7 @@
     z-index: 1;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--und-gap-inline-sm, 0.5rem);
+    gap: var(--und-gap-inline-sm, var(--und-space-2, 0.5rem));
     align-items: center;
     margin-block-start: var(--_gap);
   }
@@ -86,33 +122,69 @@
     border-radius: inherit;
   }
 
-  .und-card__link:hover {
-    text-decoration: underline;
-  }
-
   /* The ring is drawn around the whole card (transparent here, so forced-colors mode still paints one). */
   .und-card__link:focus-visible {
     outline: var(--und-focus-width, 2px) solid transparent;
   }
 
-  .und-card:has(.und-card__link:hover) {
-    border-color: var(--und-border-strong, #b2b4bd);
+  /* Hover and press tint the whole card from a layer above its content. */
+  .und-card:has(.und-card__link) {
+    transition: border-color var(--und-duration-fast, 175ms)
+      var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+  }
+
+  .und-card:has(.und-card__link)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background-color: var(--_overlay, transparent);
+    pointer-events: none;
+    transition: background-color var(--und-duration-fast, 175ms)
+      var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+  }
+
+  @media (hover: hover) {
+    .und-card:has(.und-card__link:hover) {
+      --_overlay: var(
+        --und-card-overlay-hover,
+        color-mix(in srgb, var(--und-fg-default, #0a1317) 5%, transparent)
+      );
+
+      border-color: var(--_border-hover, var(--und-border-default, #ccd3db));
+    }
+  }
+
+  .und-card:has(.und-card__link:active) {
+    --_overlay: var(
+      --und-card-overlay-pressed,
+      color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, transparent)
+    );
   }
 
   .und-card:has(.und-card__link:focus-visible) {
-    outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
-    outline-offset: var(--und-focus-offset, 2px);
+    outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #0064e0);
+    outline-offset: var(--und-focus-offset, 3px);
   }
 
   @supports not selector(:has(*)) {
     .und-card__link:focus-visible {
-      outline-color: var(--und-focus-ring, #4b4dd5);
+      outline-color: var(--und-focus-ring, #0064e0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .und-card:has(.und-card__link),
+    .und-card:has(.und-card__link)::after {
+      transition: none;
     }
   }
 
   @media (forced-colors: active) {
     .und-card {
       border-color: CanvasText;
+      transition: none;
     }
 
     .und-card:has(.und-card__link:focus-visible) {

@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-grid: the CSS-only twin of <und-grid>. Responsive by default: each
  * column is at least 16rem (--und-grid-min) wide.
@@ -8,19 +10,29 @@
  *   </div>
  *
  * .und-grid--cols-1 to --cols-12 give a fixed column count. Gap modifiers take a
- * space token step. Items span columns with .und-grid__item--span-1 to --span-12
- * or --span-full, and rows with .und-grid__item--row-span-1 to --row-span-6.
+ * space step (--gap-0, --gap-0-5, --gap-1, --gap-1-5, --gap-2 ... --gap-32);
+ * --row-gap-N and --column-gap-N set one axis. Astryx options: --max-1 to
+ * --max-12 cap the responsive column count, --repeat-fill keeps empty tracks,
+ * --justify-* aligns items inline, and --und-grid-row-height sizes implicit
+ * rows. Items span columns with .und-grid__item--span-1 to --span-12 or
+ * --span-full, and rows with .und-grid__item--row-span-1 to --row-span-6.
  */
 @layer und.components {
   .und-grid {
     --_min: 16rem;
+    --_repeat: auto-fit;
+    --_gap: var(--und-grid-gap, var(--und-space-4, 1rem));
+    --_cgap: var(--_gap);
+    --_row-height: auto;
 
     display: grid;
     grid-template-columns: repeat(
-      auto-fit,
+      var(--_repeat),
       minmax(min(100%, var(--und-grid-min, var(--_min))), 1fr)
     );
-    gap: var(--und-grid-gap, var(--und-space-4, 1rem));
+    grid-auto-rows: var(--und-grid-row-height, var(--_row-height));
+    gap: var(--_gap);
+    column-gap: var(--_cgap);
     min-inline-size: 0;
   }
 
@@ -44,6 +56,28 @@
     --_min: 32rem;
   }
 
+  .und-grid--repeat-fill {
+    --_repeat: auto-fill;
+  }
+
+  /* Astryx capped template: each track is at least one max-th of the row,
+     so no more than max columns fit, and still grows to fill it. */
+  .und-grid[class*='und-grid--max-'] {
+    grid-template-columns: repeat(
+      var(--_repeat),
+      minmax(
+        min(
+          100%,
+          max(
+            var(--und-grid-min, var(--_min)),
+            calc((100% - (var(--_max, 1) - 1) * var(--_cgap)) / var(--_max, 1))
+          )
+        ),
+        1fr
+      )
+    );
+  }
+
   .und-grid--dense {
     grid-auto-flow: dense;
   }
@@ -64,111 +98,314 @@
     align-items: stretch;
   }
 
-  .und-grid--cols-1 {
+  .und-grid--justify-start {
+    justify-items: start;
+  }
+
+  .und-grid--justify-center {
+    justify-items: center;
+  }
+
+  .und-grid--justify-end {
+    justify-items: end;
+  }
+
+  .und-grid--justify-stretch {
+    justify-items: stretch;
+  }
+
+  .und-grid--max-1 {
+    --_max: 1;
+  }
+
+  .und-grid--max-2 {
+    --_max: 2;
+  }
+
+  .und-grid--max-3 {
+    --_max: 3;
+  }
+
+  .und-grid--max-4 {
+    --_max: 4;
+  }
+
+  .und-grid--max-5 {
+    --_max: 5;
+  }
+
+  .und-grid--max-6 {
+    --_max: 6;
+  }
+
+  .und-grid--max-7 {
+    --_max: 7;
+  }
+
+  .und-grid--max-8 {
+    --_max: 8;
+  }
+
+  .und-grid--max-9 {
+    --_max: 9;
+  }
+
+  .und-grid--max-10 {
+    --_max: 10;
+  }
+
+  .und-grid--max-11 {
+    --_max: 11;
+  }
+
+  .und-grid--max-12 {
+    --_max: 12;
+  }
+
+  .und-grid.und-grid--cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
 
-  .und-grid--cols-2 {
+  .und-grid.und-grid--cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .und-grid--cols-3 {
+  .und-grid.und-grid--cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .und-grid--cols-4 {
+  .und-grid.und-grid--cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .und-grid--cols-5 {
+  .und-grid.und-grid--cols-5 {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
-  .und-grid--cols-6 {
+  .und-grid.und-grid--cols-6 {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .und-grid--cols-7 {
+  .und-grid.und-grid--cols-7 {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 
-  .und-grid--cols-8 {
+  .und-grid.und-grid--cols-8 {
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }
 
-  .und-grid--cols-9 {
+  .und-grid.und-grid--cols-9 {
     grid-template-columns: repeat(9, minmax(0, 1fr));
   }
 
-  .und-grid--cols-10 {
+  .und-grid.und-grid--cols-10 {
     grid-template-columns: repeat(10, minmax(0, 1fr));
   }
 
-  .und-grid--cols-11 {
+  .und-grid.und-grid--cols-11 {
     grid-template-columns: repeat(11, minmax(0, 1fr));
   }
 
-  .und-grid--cols-12 {
+  .und-grid.und-grid--cols-12 {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
   .und-grid--gap-0 {
-    gap: var(--und-grid-gap, var(--und-space-0, 0));
+    --_gap: var(--und-grid-gap, var(--und-space-0, 0));
+  }
+
+  .und-grid--gap-0-5 {
+    --_gap: var(--und-grid-gap, 0.125rem);
   }
 
   .und-grid--gap-1 {
-    gap: var(--und-grid-gap, var(--und-space-1, 0.25rem));
+    --_gap: var(--und-grid-gap, var(--und-space-1, 0.25rem));
+  }
+
+  .und-grid--gap-1-5 {
+    --_gap: var(--und-grid-gap, 0.375rem);
   }
 
   .und-grid--gap-2 {
-    gap: var(--und-grid-gap, var(--und-space-2, 0.5rem));
+    --_gap: var(--und-grid-gap, var(--und-space-2, 0.5rem));
   }
 
   .und-grid--gap-3 {
-    gap: var(--und-grid-gap, var(--und-space-3, 0.75rem));
+    --_gap: var(--und-grid-gap, var(--und-space-3, 0.75rem));
   }
 
   .und-grid--gap-4 {
-    gap: var(--und-grid-gap, var(--und-space-4, 1rem));
+    --_gap: var(--und-grid-gap, var(--und-space-4, 1rem));
   }
 
   .und-grid--gap-5 {
-    gap: var(--und-grid-gap, var(--und-space-5, 1.25rem));
+    --_gap: var(--und-grid-gap, var(--und-space-5, 1.25rem));
   }
 
   .und-grid--gap-6 {
-    gap: var(--und-grid-gap, var(--und-space-6, 1.5rem));
+    --_gap: var(--und-grid-gap, var(--und-space-6, 1.5rem));
   }
 
   .und-grid--gap-8 {
-    gap: var(--und-grid-gap, var(--und-space-8, 2rem));
+    --_gap: var(--und-grid-gap, var(--und-space-8, 2rem));
   }
 
   .und-grid--gap-10 {
-    gap: var(--und-grid-gap, var(--und-space-10, 2.5rem));
+    --_gap: var(--und-grid-gap, var(--und-space-10, 2.5rem));
   }
 
   .und-grid--gap-12 {
-    gap: var(--und-grid-gap, var(--und-space-12, 3rem));
+    --_gap: var(--und-grid-gap, var(--und-space-12, 3rem));
   }
 
   .und-grid--gap-16 {
-    gap: var(--und-grid-gap, var(--und-space-16, 4rem));
+    --_gap: var(--und-grid-gap, var(--und-space-16, 4rem));
   }
 
   .und-grid--gap-20 {
-    gap: var(--und-grid-gap, var(--und-space-20, 5rem));
+    --_gap: var(--und-grid-gap, var(--und-space-20, 5rem));
   }
 
   .und-grid--gap-24 {
-    gap: var(--und-grid-gap, var(--und-space-24, 6rem));
+    --_gap: var(--und-grid-gap, var(--und-space-24, 6rem));
   }
 
   .und-grid--gap-32 {
-    gap: var(--und-grid-gap, var(--und-space-32, 8rem));
+    --_gap: var(--und-grid-gap, var(--und-space-32, 8rem));
   }
 
+  .und-grid--row-gap-0 {
+    row-gap: var(--und-space-0, 0);
+  }
+
+  .und-grid--row-gap-0-5 {
+    row-gap: 0.125rem;
+  }
+
+  .und-grid--row-gap-1 {
+    row-gap: var(--und-space-1, 0.25rem);
+  }
+
+  .und-grid--row-gap-1-5 {
+    row-gap: 0.375rem;
+  }
+
+  .und-grid--row-gap-2 {
+    row-gap: var(--und-space-2, 0.5rem);
+  }
+
+  .und-grid--row-gap-3 {
+    row-gap: var(--und-space-3, 0.75rem);
+  }
+
+  .und-grid--row-gap-4 {
+    row-gap: var(--und-space-4, 1rem);
+  }
+
+  .und-grid--row-gap-5 {
+    row-gap: var(--und-space-5, 1.25rem);
+  }
+
+  .und-grid--row-gap-6 {
+    row-gap: var(--und-space-6, 1.5rem);
+  }
+
+  .und-grid--row-gap-8 {
+    row-gap: var(--und-space-8, 2rem);
+  }
+
+  .und-grid--row-gap-10 {
+    row-gap: var(--und-space-10, 2.5rem);
+  }
+
+  .und-grid--row-gap-12 {
+    row-gap: var(--und-space-12, 3rem);
+  }
+
+  .und-grid--row-gap-16 {
+    row-gap: var(--und-space-16, 4rem);
+  }
+
+  .und-grid--row-gap-20 {
+    row-gap: var(--und-space-20, 5rem);
+  }
+
+  .und-grid--row-gap-24 {
+    row-gap: var(--und-space-24, 6rem);
+  }
+
+  .und-grid--row-gap-32 {
+    row-gap: var(--und-space-32, 8rem);
+  }
+
+  .und-grid--column-gap-0 {
+    --_cgap: var(--und-space-0, 0);
+  }
+
+  .und-grid--column-gap-0-5 {
+    --_cgap: 0.125rem;
+  }
+
+  .und-grid--column-gap-1 {
+    --_cgap: var(--und-space-1, 0.25rem);
+  }
+
+  .und-grid--column-gap-1-5 {
+    --_cgap: 0.375rem;
+  }
+
+  .und-grid--column-gap-2 {
+    --_cgap: var(--und-space-2, 0.5rem);
+  }
+
+  .und-grid--column-gap-3 {
+    --_cgap: var(--und-space-3, 0.75rem);
+  }
+
+  .und-grid--column-gap-4 {
+    --_cgap: var(--und-space-4, 1rem);
+  }
+
+  .und-grid--column-gap-5 {
+    --_cgap: var(--und-space-5, 1.25rem);
+  }
+
+  .und-grid--column-gap-6 {
+    --_cgap: var(--und-space-6, 1.5rem);
+  }
+
+  .und-grid--column-gap-8 {
+    --_cgap: var(--und-space-8, 2rem);
+  }
+
+  .und-grid--column-gap-10 {
+    --_cgap: var(--und-space-10, 2.5rem);
+  }
+
+  .und-grid--column-gap-12 {
+    --_cgap: var(--und-space-12, 3rem);
+  }
+
+  .und-grid--column-gap-16 {
+    --_cgap: var(--und-space-16, 4rem);
+  }
+
+  .und-grid--column-gap-20 {
+    --_cgap: var(--und-space-20, 5rem);
+  }
+
+  .und-grid--column-gap-24 {
+    --_cgap: var(--und-space-24, 6rem);
+  }
+
+  .und-grid--column-gap-32 {
+    --_cgap: var(--und-space-32, 8rem);
+  }
+
+  /* Astryx GridSpan: the cell fills its track and stretches its content. */
   .und-grid__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     min-inline-size: 0;
   }
 
@@ -258,6 +495,7 @@
   }
 
   und-grid-item:not(:defined) {
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

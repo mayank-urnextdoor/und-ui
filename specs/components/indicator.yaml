@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: indicator
+name: Indicator
+tag: und-indicator
+specVersion: 0.1.0
+summary: 'A decorative checkbox box, radio circle or check mark for custom controls.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [base, mark]
+
+props:
+  type:
+    type: enum
+    values: [checkbox, radio, check]
+    default: 'checkbox'
+    attribute: type
+    description: 'The picture: a box with a check or bar, a circle with a dot, or a bare check mark that draws nothing when unchecked.'
+  state:
+    type: enum
+    values: [unchecked, checked, indeterminate]
+    default: 'unchecked'
+    attribute: state
+    description: 'The state to draw. indeterminate is a checkbox state; radio and check treat it as checked.'
+  size:
+    type: enum
+    values: [sm, md]
+    default: 'md'
+    attribute: size
+    description: 'sm is 20px, md is 24px (the check glyph stays 16px).'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Draws the disabled look only; the owning control keeps the disabled semantics.'
+
+slots:
+  default: 'Optional content drawn inside the chrome instead of the mark, such as a small spinner.'
+
+states: [enabled, hovered, disabled, checked, indeterminate]
+
+tokens:
+  checked.background: accent.solid
+  checked.mark: fg.on-accent
+  unchecked.border: border.control
+  unchecked.background: bg.surface
+  disabled.background: bg.muted
+  radius: radius.sm
+
+a11y:
+  role: 'none (aria-hidden)'
+  name: 'Not named: the owning control has the name.'
+  keyboard: []
+  notes:
+    - 'Always aria-hidden and never focusable, so it is not announced next to the control that owns the name and state.'
+    - 'The owning control exposes the state (aria-checked, aria-selected or a native input).'
+    - 'Hover tint is driven by the owner through --und-indicator-hover (the CSS layer ships .und-indicator-scope).'
+    - 'Forced colors: the mark, bar and dot are painted CanvasText so they stay visible.'
+
+platforms:
+  web:
+    element: und-indicator
+    cssClass: .und-indicator
+    notes: 'The CSS twin uses .und-indicator with --radio, --check, --checked, --indeterminate, --disabled and --sm modifiers and __check, __dash, __dot children.'
+  flutter:
+    mapping: 'Checkbox or Radio visuals inside ExcludeSemantics.'
+  swiftui:
+    mapping: 'Image(systemName:) inside accessibilityHidden(true).'
+  compose:
+    mapping: 'Box with a check, bar or dot inside clearAndSetSemantics {}.'
+  react-native:
+    mapping: 'View with accessibilityElementsHidden and importantForAccessibility="no-hide-descendants".'

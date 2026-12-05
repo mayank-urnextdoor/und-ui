@@ -37,10 +37,12 @@ export const UndCommandPalette = defineComponent({
     modal: { type: Boolean as PropType<UndCommandPaletteElement['modal']>, default: undefined },
     /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
     variant: { type: String as PropType<UndCommandPaletteElement['variant']>, default: undefined },
-    /** Preferred width. */
+    /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
     size: { type: String as PropType<UndCommandPaletteElement['size']>, default: undefined },
     /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
     closedBy: { type: String as PropType<UndCommandPaletteElement['closedBy']>, default: undefined },
+    /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+    description: { type: String as PropType<UndCommandPaletteElement['description']>, default: undefined },
     /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
     initialFocus: { type: String as PropType<UndCommandPaletteElement['initialFocus']>, default: undefined },
     /** Accessible name of the close button. */

@@ -21,6 +21,10 @@ export const UndCitation = defineComponent({
     label: { type: String as PropType<UndCitationElement['label']>, default: undefined },
     /** Title of the source, used in the accessible name. */
     sourceTitle: { type: String as PropType<UndCitationElement['sourceTitle']>, default: undefined },
+    /** `number` (default) shows a small numbered badge; `label` shows a pill with the source title (or the number) and an optional `src` icon. */
+    variant: { type: String as PropType<UndCitationElement['variant']>, default: undefined },
+    /** Image URL of a favicon or logo for the `label` variant. Only safe image URLs are used. */
+    src: { type: String as PropType<UndCitationElement['src']>, default: undefined },
   },
   emits: {
   },

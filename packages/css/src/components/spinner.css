@@ -1,34 +1,88 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-spinner: the CSS-only twin of <und-spinner>.
  *
  *   <span class="und-spinner" role="status" aria-label="Loading"></span>
  *   <span class="und-spinner und-spinner--sm" aria-hidden="true"></span>  (decorative)
  *
- * Modifiers: size (--sm, --lg). Under reduced motion it stops turning and
- * pulses its opacity instead.
+ * Modifiers: size (--sm 12px, md 17px, --lg 21px, --xl 32px), shade
+ * (--subtle, --on-media for dark or photo backgrounds, --inherit for the
+ * current text colour). A 135 degree arc with round caps turns on a track;
+ * under reduced motion it turns slowly (one turn in three seconds).
  */
 @layer und.components {
   .und-spinner {
-    --_size: var(--und-spinner-size, var(--und-size-icon-md, 1.25rem));
+    --_size: var(--und-spinner-size, 17px);
+    --_stroke: 3px;
+    --_arc: var(--und-spinner-color, var(--und-accent-solid, #0064e0));
+    --_track: var(--und-spinner-track, var(--und-border-default, #ccd3db));
+    --_cap: calc(50% + (var(--_size) - var(--_stroke)) * 0.3536);
 
+    position: relative;
     box-sizing: border-box;
     display: inline-block;
     flex: none;
     inline-size: var(--_size);
     block-size: var(--_size);
-    border: calc(var(--_size) / 8) solid var(--und-spinner-track, var(--und-bg-muted, #f1f2f6));
-    border-block-start-color: var(--und-spinner-color, var(--und-accent-solid, #504bf2));
+    border: var(--_stroke) solid var(--_track);
     border-radius: 50%;
     vertical-align: middle;
-    animation: und-spinner-spin var(--und-motion-spinner, 800ms) linear infinite;
+  }
+
+  .und-spinner::before {
+    position: absolute;
+    inset: calc(var(--_stroke) * -1);
+    border-radius: 50%;
+    background:
+      radial-gradient(
+          circle calc(var(--_stroke) / 2) at 50% calc(var(--_stroke) / 2),
+          var(--_arc) 98%,
+          transparent
+        )
+        no-repeat,
+      radial-gradient(
+          circle calc(var(--_stroke) / 2) at var(--_cap) var(--_cap),
+          var(--_arc) 98%,
+          transparent
+        )
+        no-repeat,
+      conic-gradient(var(--_arc) 0 135deg, transparent 0);
+    content: '';
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--_stroke)),
+      #000 calc(100% - var(--_stroke))
+    );
+    animation: und-spinner-spin var(--und-duration-slow-min, 730ms) linear infinite;
   }
 
   .und-spinner--sm {
-    --_size: var(--und-spinner-size-sm, var(--und-size-icon-sm, 1rem));
+    --_size: var(--und-spinner-size-sm, 12px);
+    --_stroke: 2px;
   }
 
   .und-spinner--lg {
-    --_size: var(--und-spinner-size-lg, var(--und-size-icon-lg, 1.5rem));
+    --_size: var(--und-spinner-size-lg, 21px);
+  }
+
+  .und-spinner--xl {
+    --_size: var(--und-spinner-size-xl, 32px);
+    --_stroke: 4px;
+  }
+
+  .und-spinner--subtle {
+    --_arc: var(--und-spinner-color, var(--und-fg-muted, #445564));
+  }
+
+  .und-spinner--on-media {
+    --_arc: var(--und-spinner-color, #fff);
+    --_track: var(--und-spinner-track, rgb(255 255 255 / 30%));
+  }
+
+  .und-spinner--inherit {
+    --_arc: currentcolor;
+    --_track: color-mix(in srgb, currentcolor 30%, transparent);
   }
 
   @keyframes und-spinner-spin {
@@ -44,16 +98,25 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    /* No rotation: a slow opacity pulse still shows that work is going on. */
+    /* No turning: the ring stays still and pulses its opacity. */
     .und-spinner {
-      animation: und-spinner-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
+      animation: und-spinner-pulse var(--und-duration-slow-max, 1600ms) ease-in-out infinite;
+    }
+
+    .und-spinner::before {
+      animation: none;
     }
   }
 
   @media (forced-colors: active) {
     .und-spinner {
+      --_arc: CanvasText;
+
       border-color: GrayText;
-      border-block-start-color: CanvasText;
+    }
+
+    .und-spinner::before {
+      forced-color-adjust: none;
     }
   }
 }

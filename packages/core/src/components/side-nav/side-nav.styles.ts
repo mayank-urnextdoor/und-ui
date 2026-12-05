@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -11,12 +12,12 @@ export const sideNavStyles = css`
     :host {
       display: block;
       box-sizing: border-box;
-      inline-size: var(--und-side-nav-width, 16rem);
+      inline-size: var(--und-side-nav-width, 16.25rem);
       transition: inline-size var(--und-duration-fast, 120ms) ease;
     }
 
     :host([collapsed]) {
-      inline-size: var(--und-side-nav-rail-width, 3.5rem);
+      inline-size: var(--und-side-nav-rail-width, 3rem);
     }
 
     :host([hidden]) {
@@ -26,7 +27,7 @@ export const sideNavStyles = css`
     .nav {
       display: flex;
       flex-direction: column;
-      gap: var(--und-side-nav-gap, 0.25rem);
+      gap: var(--und-side-nav-gap, 0.125rem);
       box-sizing: border-box;
       block-size: 100%;
       padding: var(--und-side-nav-padding, 0.5rem);
@@ -36,7 +37,7 @@ export const sideNavStyles = css`
       display: flex;
       flex: 1 1 auto;
       flex-direction: column;
-      gap: var(--und-side-nav-gap, 0.25rem);
+      gap: var(--und-side-nav-gap, 0.125rem);
       min-block-size: 0;
       overflow-y: auto;
     }
@@ -133,21 +134,21 @@ export const sideNavItemStyles = css`
     .link {
       box-sizing: border-box;
       display: flex;
-      gap: 0.75em;
+      gap: var(--und-space-2, 0.5rem);
       align-items: center;
       inline-size: 100%;
-      min-block-size: var(--und-side-nav-item-height, 2.5rem);
+      min-block-size: var(--und-side-nav-item-height, 2.25rem);
       min-inline-size: var(--und-target-min, 24px);
       margin: 0;
       padding-block: 0;
-      padding-inline: var(--und-side-nav-item-padding-inline, 0.75rem);
+      padding-inline: var(--und-side-nav-item-padding-inline, var(--und-space-2, 0.5rem));
       border: 0;
-      border-inline-start: var(--und-side-nav-indicator-width, 3px) solid transparent;
-      border-radius: var(--und-radius-control, 6px);
+      border-radius: var(--und-side-nav-item-radius, var(--und-radius-md, 0.5rem));
       background: transparent;
-      color: var(--und-fg-muted, #4a5059);
+      color: var(--und-fg-default, #1a1d21);
       font: inherit;
-      font-weight: var(--und-side-nav-font-weight, 500);
+      font-size: var(--und-text-label-md-size, 0.875rem);
+      font-weight: var(--und-side-nav-font-weight, 400);
       line-height: 1.5;
       text-align: start;
       text-decoration: none;
@@ -159,17 +160,14 @@ export const sideNavItemStyles = css`
     }
 
     .link:hover {
-      background: var(--und-bg-subtle, #f1f2f5);
+      background: var(--und-side-nav-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1a1d21);
     }
 
     :host([current]) .link {
-      border-inline-start-color: var(
-        --und-side-nav-indicator-color,
-        var(--und-accent-solid, #504bf2)
-      );
-      background: var(--und-bg-subtle, #f1f2f5);
+      background: var(--und-side-nav-selected-bg, var(--und-bg-muted, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1a1d21);
+      font-weight: var(--und-side-nav-selected-font-weight, 500);
     }
 
     .link:focus-visible {
@@ -269,10 +267,8 @@ export const sideNavItemStyles = css`
       }
 
       :host([current]) .link {
-        border-inline-start-color: Highlight;
-        border-inline-start-width: calc(var(--und-side-nav-indicator-width, 3px) * 2);
-        background: Canvas;
-        color: LinkText;
+        background: Highlight;
+        color: HighlightText;
       }
 
       .link:focus-visible {
@@ -306,28 +302,28 @@ export const sideNavSectionStyles = css`
     .toggle {
       box-sizing: border-box;
       display: flex;
-      gap: 0.75em;
+      gap: var(--und-space-2, 0.5rem);
       align-items: center;
       inline-size: 100%;
-      min-block-size: var(--und-side-nav-item-height, 2.5rem);
+      min-block-size: var(--und-side-nav-item-height, 2.25rem);
       min-inline-size: var(--und-target-min, 24px);
       margin: 0;
       padding-block: 0;
-      padding-inline: var(--und-side-nav-item-padding-inline, 0.75rem);
+      padding-inline: var(--und-side-nav-item-padding-inline, var(--und-space-2, 0.5rem));
       border: 0;
-      border-inline-start: var(--und-side-nav-indicator-width, 3px) solid transparent;
-      border-radius: var(--und-radius-control, 6px);
+      border-radius: var(--und-side-nav-item-radius, var(--und-radius-md, 0.5rem));
       background: transparent;
-      color: var(--und-fg-muted, #4a5059);
+      color: var(--und-fg-default, #1a1d21);
       font: inherit;
-      font-weight: var(--und-side-nav-font-weight, 500);
+      font-size: var(--und-text-label-md-size, 0.875rem);
+      font-weight: var(--und-side-nav-font-weight, 400);
       line-height: 1.5;
       text-align: start;
       cursor: pointer;
     }
 
     .toggle:hover {
-      background: var(--und-bg-subtle, #f1f2f5);
+      background: var(--und-side-nav-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1a1d21);
     }
 
@@ -368,7 +364,7 @@ export const sideNavSectionStyles = css`
       display: flex;
       flex-direction: column;
       gap: var(--und-side-nav-gap, 0.25rem);
-      margin-block-start: var(--und-side-nav-gap, 0.25rem);
+      margin-block-start: var(--und-side-nav-gap, 0.125rem);
       padding-inline-start: var(--und-side-nav-nested-indent, 1.5rem);
     }
 
@@ -422,14 +418,12 @@ export const sideNavHeadingStyles = css`
   @layer und.components {
     :host {
       display: block;
-      padding-block: 0.75rem 0.25rem;
-      padding-inline: var(--und-side-nav-item-padding-inline, 0.75rem);
+      padding-block: var(--und-space-1, 0.25rem);
+      padding-inline: var(--und-side-nav-item-padding-inline, var(--und-space-2, 0.5rem));
       color: var(--und-fg-muted, #4a5059);
-      font-size: 0.75rem;
+      font-size: var(--und-text-body-sm-size, 0.875rem);
       font-weight: 600;
-      letter-spacing: 0.04em;
       line-height: 1.5;
-      text-transform: uppercase;
     }
 
     :host([hidden]),

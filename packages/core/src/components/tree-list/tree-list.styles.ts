@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /** Shadow styles for `und-tree-list` (the host only; items are light DOM children). */
@@ -10,6 +11,14 @@ export const treeListStyles = css`
     :host([hidden]) {
       display: none;
     }
+
+    :host([density='compact']) {
+      --_row-pad: var(--und-space-1, 0.25rem);
+    }
+
+    :host([density='spacious']) {
+      --_row-pad: var(--und-space-3, 0.75rem);
+    }
   }
 `;
 
@@ -21,8 +30,11 @@ export const treeItemStyles = css`
   @layer und.components {
     :host {
       display: block;
+      padding-block: calc(var(--und-tree-list-row-gap, 2px) / 2);
       outline: none;
       color: var(--und-fg-default, #1a1d21);
+      font-size: var(--und-text-body-sm-size, 0.875rem);
+      line-height: var(--und-text-body-sm-lh, 1.45);
     }
 
     :host([hidden]) {
@@ -32,15 +44,19 @@ export const treeItemStyles = css`
     .row {
       box-sizing: border-box;
       display: flex;
-      gap: 0.375rem;
+      gap: var(--und-space-2, 0.5rem);
       align-items: center;
       min-block-size: var(--und-tree-list-row-height, var(--und-target-min, 24px));
-      padding-block: 0.125rem;
-      padding-inline-end: 0.5rem;
-      padding-inline-start: calc(
-        0.5rem + (var(--_level, 1) - 1) * var(--und-tree-list-indent, 1rem)
+      padding-block: var(
+        --und-tree-list-row-padding-block,
+        var(--_row-pad, var(--und-space-2, 0.5rem))
       );
-      border-radius: var(--und-tree-list-radius, 4px);
+      padding-inline-end: var(--und-space-2, 0.5rem);
+      padding-inline-start: calc(
+        var(--und-space-2, 0.5rem) + (var(--_level, 1) - 1) * var(--und-tree-list-indent, 1rem)
+      );
+      border-radius: var(--und-tree-list-radius, var(--und-radius-control, 0.375rem));
+      transition: background-color var(--und-duration-fast, 120ms) ease;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -115,7 +131,7 @@ export const treeItemStyles = css`
     .label {
       flex: 1 1 auto;
       min-inline-size: 0;
-      line-height: 1.5;
+      line-height: inherit;
     }
 
     ::slotted([slot='icon']) {
@@ -140,6 +156,10 @@ export const treeItemStyles = css`
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .row {
+        transition: none;
+      }
+
       .toggle svg {
         transition: none;
       }

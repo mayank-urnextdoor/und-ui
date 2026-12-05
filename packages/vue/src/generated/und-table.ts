@@ -13,10 +13,14 @@ export const UndTable = defineComponent({
     ...nativeListenerProps,
     /** Accessible name of the scroll region. Defaults to the caption text. */
     label: { type: String as PropType<UndTableElement['label']>, default: undefined },
-    /** Cell spacing. */
+    /** Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the default) and `spacious` (12/16 px). */
     density: { type: String as PropType<UndTableElement['density']>, default: undefined },
     /** Shades every other body row. */
     striped: { type: Boolean as PropType<UndTableElement['striped']>, default: undefined },
+    /** Tints the body row under the pointer. */
+    hoverable: { type: Boolean as PropType<UndTableElement['hoverable']>, default: undefined },
+    /** Draws a divider between columns. */
+    columnDividers: { type: Boolean as PropType<UndTableElement['columnDividers']>, default: undefined },
     /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
     stickyHeader: { type: Boolean as PropType<UndTableElement['stickyHeader']>, default: undefined },
     /** Keeps the first column visible while the region scrolls horizontally. */

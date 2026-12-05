@@ -13,21 +13,27 @@ export const UndChatMessage = defineComponent({
     ...nativeListenerProps,
     /** Who the message is from. System messages are centred and muted. */
     variant: { type: String as PropType<UndChatMessageElement['variant']>, default: undefined },
-    /** Display name of the author. */
+    /** Display name of the author, shown above the bubble. */
     author: { type: String as PropType<UndChatMessageElement['author']>, default: undefined },
     /** When the message was sent: an ISO 8601 string or epoch milliseconds. Formatted with `Intl.DateTimeFormat` in the page language. */
     time: { type: null as unknown as PropType<UndChatMessageElement['time']>, default: undefined },
-    /** Delivery state, shown next to the time. */
+    /** Delivery state, shown with an icon next to the time. */
     status: { type: String as PropType<UndChatMessageElement['status']>, default: undefined },
     /** Message text. Use `appendText()` to add streamed chunks. */
     text: { type: String as PropType<UndChatMessageElement['text']>, default: undefined },
     /** `markdown` renders safe Markdown, `plain` keeps the text as typed; `auto` (default) is `plain` for user messages and `markdown` for the rest. */
     format: { type: String as PropType<UndChatMessageElement['format']>, default: undefined },
-    /** The message is still arriving: shows a typing cursor. */
+    /** `filled` (default) draws the bubble; `ghost` keeps the padding without a background, for long answers that read better as page text. */
+    bubble: { type: String as PropType<UndChatMessageElement['bubble']>, default: undefined },
+    /** Position in a run of consecutive messages from the same sender: tightens the sender-side corners so the bubbles read as one group. */
+    group: { type: String as PropType<UndChatMessageElement['group']>, default: undefined },
+    /** System messages only: draws a rule on both sides (a date separator). */
+    divider: { type: Boolean as PropType<UndChatMessageElement['divider']>, default: undefined },
+    /** The message is still arriving: shows a typing indicator, then a cursor. */
     streaming: { type: Boolean as PropType<UndChatMessageElement['streaming']>, default: undefined },
     /** Sources listed under the message (links go through the URL allowlist). */
     citations: { type: null as unknown as PropType<UndChatMessageElement['citations']>, default: undefined },
-    /** Tool calls shown as disclosures under the message. */
+    /** Tool calls listed under the message; calls with input or output expand. */
     toolCalls: { type: null as unknown as PropType<UndChatMessageElement['toolCalls']>, default: undefined },
     /** Overrides for the built-in English strings. */
     strings: { type: null as unknown as PropType<UndChatMessageElement['strings']>, default: undefined },

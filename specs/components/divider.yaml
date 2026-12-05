@@ -26,6 +26,17 @@ props:
     default: false
     attribute: decorative
     description: Purely visual; hides the divider from assistive technology.
+  variant:
+    type: enum
+    values: [subtle, strong]
+    default: subtle
+    attribute: variant
+    description: Weight of the line (border.subtle or border.default).
+  fullBleed:
+    type: boolean
+    default: false
+    attribute: full-bleed
+    description: Reaches past the container padding to its edges (--und-divider-bleed).
 
 slots:
   default: Optional label shown in the middle ("or"); it becomes the separator's name.

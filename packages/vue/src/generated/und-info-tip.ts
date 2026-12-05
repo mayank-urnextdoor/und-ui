@@ -15,6 +15,8 @@ export const UndInfoTip = defineComponent({
     label: { type: String as PropType<UndInfoTipElement['label']>, default: undefined },
     /** Preferred side of the popover relative to the button. */
     placement: { type: String as PropType<UndInfoTipElement['placement']>, default: undefined },
+    /** Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px). The hit area stays at least 24px. */
+    size: { type: String as PropType<UndInfoTipElement['size']>, default: undefined },
     /** Whether the popover is open. */
     open: { type: Boolean as PropType<UndInfoTipElement['open']>, default: undefined },
   },

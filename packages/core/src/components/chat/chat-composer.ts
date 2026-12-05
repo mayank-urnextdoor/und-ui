@@ -1,14 +1,23 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, nothing, svg, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { isServer, supportsCss } from '../../utils/ssr-safe.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
 import { chatComposerLightStyles, chatComposerStyles } from './chat-composer.styles.js';
+import { CHAT_GLYPHS, chatIcon } from './chat-icons.js';
 
 /** Which key sends: `enter` (Shift+Enter is a newline), `mod-enter` (Ctrl or Cmd+Enter), `none` (button only). */
 export type ChatSendKey = 'enter' | 'mod-enter' | 'none';
 
+/** `low` floats the composer on a soft shadow; `none` draws a text-field border instead. */
+export type ChatComposerElevation = 'low' | 'none';
+
 export interface ChatSendDetail {
   value: string;
+}
+
+export interface ChatDictationDetail {
+  listening: boolean;
 }
 
 /**
@@ -25,25 +34,44 @@ export interface ChatSendDetail {
  * `und-send` is cancelable: the composer clears itself after it unless the
  * handler calls `preventDefault()`.
  *
+ * The input sits on top and a toolbar below it: `leading` controls at the
+ * start (attach, a model picker), `trailing` controls and the round send
+ * button at the end. `dictation` adds a microphone toggle that fires
+ * `und-dictation`; the app runs the speech recognition and the composer only
+ * reflects `listening`. The `drawer` slot is a panel tucked behind the top
+ * edge (attachments, suggestions).
+ *
  * @summary Auto-growing message input with send and stop-generation buttons.
  * @tag und-chat-composer
  *
  * @slot input - The `<textarea>`. Created for you; provide your own `<textarea slot="input">` to take control.
- * @slot attachments - Attachment chips shown above the input.
- * @slot leading - Controls before the input (an attach button).
- * @slot hint - Helper text below the input.
+ * @slot attachments - Attachment chips or tokens shown above the input.
+ * @slot leading - Controls at the start of the toolbar (attach, a model picker).
+ * @slot trailing - Controls at the end of the toolbar, before the send button.
+ * @slot drawer - A panel tucked behind the top edge (attachments, suggestions).
+ * @slot hint - Helper text below the composer.
  *
  * @fires {CustomEvent<{ value: string }>} und-send - The user sent a message (cancelable).
  * @fires {CustomEvent} und-stop - The user pressed the stop-generation button.
+ * @fires {CustomEvent<{ listening: boolean }>} und-dictation - The user toggled dictation; `listening` is the requested state (cancelable).
  *
- * @csspart base - The bordered box.
+ * @csspart base - The composer surface.
+ * @csspart drawer - The drawer panel.
+ * @csspart attachments - The attachment row.
+ * @csspart footer - The toolbar below the input.
+ * @csspart leading - The start of the toolbar.
+ * @csspart trailing - The end of the toolbar.
+ * @csspart dictation - The dictation button.
  * @csspart send - The send button.
  * @csspart stop - The stop button.
+ * @csspart hint - The helper text.
  *
  * @cssprop [--und-chat-composer-min-height] - Minimum block size of the textarea.
  * @cssprop [--und-chat-composer-max-height] - Block size at which the textarea scrolls.
- * @cssprop [--und-chat-composer-radius] - Corner radius.
- * @cssprop [--und-chat-composer-button-size] - Size of the send and stop buttons.
+ * @cssprop [--und-chat-composer-radius] - Corner radius (default `--und-radius-3xl`).
+ * @cssprop [--und-chat-composer-padding] - Inner padding (default `--und-space-3`).
+ * @cssprop [--und-chat-composer-button-size] - Size of the round send, stop and dictation buttons (default 2rem).
+ * @cssprop [--und-chat-composer-border] - Border color with `elevation="low"` (default transparent).
  */
 export class UndChatComposer extends UndElement {
   static override tagName = 'und-chat-composer';
@@ -60,10 +88,16 @@ export class UndChatComposer extends UndElement {
     sendLabel: { attribute: 'send-label' },
     stopLabel: { attribute: 'stop-label' },
     maxLength: { type: Number, attribute: 'maxlength' },
+    elevation: { reflect: true },
+    dictation: { type: Boolean, reflect: true },
+    listening: { type: Boolean, reflect: true },
+    dictationLabel: { attribute: 'dictation-label' },
     hasText: { state: true, attribute: false },
     hasAttachments: { state: true, attribute: false },
     hasLeading: { state: true, attribute: false },
     hasHint: { state: true, attribute: false },
+    hasTrailing: { state: true, attribute: false },
+    hasDrawer: { state: true, attribute: false },
   };
 
   /**
@@ -128,10 +162,37 @@ export class UndChatComposer extends UndElement {
    */
   declare maxLength: number | undefined;
 
+  /**
+   * `low` (default) floats the composer on a soft shadow; `none` flattens it
+   * and draws a text-field border.
+   * @attr elevation
+   */
+  declare elevation: ChatComposerElevation;
+
+  /**
+   * Shows a microphone button that toggles dictation (`und-dictation`).
+   * @attr dictation
+   */
+  declare dictation: boolean;
+
+  /**
+   * Dictation is on: the microphone button is pressed and pulses.
+   * @attr listening
+   */
+  declare listening: boolean;
+
+  /**
+   * Accessible name of the dictation button.
+   * @attr dictation-label
+   */
+  declare dictationLabel: string;
+
   declare private hasText: boolean;
   declare private hasAttachments: boolean;
   declare private hasLeading: boolean;
   declare private hasHint: boolean;
+  declare private hasTrailing: boolean;
+  declare private hasDrawer: boolean;
 
   #textarea: HTMLTextAreaElement | undefined;
   #composing = false;
@@ -145,6 +206,12 @@ export class UndChatComposer extends UndElement {
     this.sendKey = 'enter';
     this.sendLabel = 'Send';
     this.stopLabel = 'Stop generating';
+    this.elevation = 'low';
+    this.dictation = false;
+    this.listening = false;
+    this.dictationLabel = 'Dictate';
+    this.hasTrailing = false;
+    this.hasDrawer = false;
     this.hasText = false;
     this.hasAttachments = false;
     this.hasLeading = false;
@@ -260,6 +327,24 @@ export class UndChatComposer extends UndElement {
     this.emit('und-stop');
   };
 
+  #onDictation = (): void => {
+    const listening = !this.listening;
+    if (this.emit<ChatDictationDetail>('und-dictation', { listening }, { cancelable: true })) {
+      this.listening = listening;
+    }
+  };
+
+  /** A press on the bare surface (not on a control) puts the caret in the input. */
+  #onSurface = (event: MouseEvent): void => {
+    if (this.disabled || event.defaultPrevented) return;
+    for (const node of event.composedPath()) {
+      if (node === this) break;
+      if (node instanceof Element && node.matches('button, a, input, select, textarea, [tabindex]'))
+        return;
+    }
+    this.#textarea?.focus();
+  };
+
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('sendKey') && !['enter', 'mod-enter', 'none'].includes(this.sendKey)) {
       this.sendKey = 'enter';
@@ -286,56 +371,78 @@ export class UndChatComposer extends UndElement {
   }
 
   #slotFlag =
-    (key: 'hasAttachments' | 'hasLeading' | 'hasHint') =>
+    (key: 'hasAttachments' | 'hasLeading' | 'hasHint' | 'hasTrailing' | 'hasDrawer') =>
     (event: Event): void => {
       this[key] = (event.target as HTMLSlotElement).assignedNodes().length > 0;
     };
 
   protected override render(): TemplateResult {
     const sendDisabled = this.disabled || !this.hasText;
-    return html`<div class="base" part="base">
-      <div class="attachments ${this.hasAttachments ? 'has-content' : ''}" part="attachments">
-        <slot name="attachments" @slotchange=${this.#slotFlag('hasAttachments')}></slot>
+    const action = this.generating
+      ? html`<button
+          class="action stop"
+          part="stop"
+          type="button"
+          aria-label=${this.stopLabel}
+          ?disabled=${this.disabled}
+          @click=${this.#onStop}
+        >
+          ${svg`<svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"></rect></svg>`}
+        </button>`
+      : html`<button
+          class="action send"
+          part="send"
+          type="button"
+          aria-label=${this.sendLabel}
+          ?disabled=${sendDisabled && !this.loading}
+          aria-disabled=${this.loading ? 'true' : nothing}
+          aria-busy=${this.loading ? 'true' : nothing}
+          @click=${this.#onSend}
+        >
+          ${
+            this.loading
+              ? html`<span class="spinner" aria-hidden="true"></span>`
+              : chatIcon(CHAT_GLYPHS.arrowUp)
+          }
+        </button>`;
+    return html`<div class="drawer ${this.hasDrawer ? 'has-content' : ''}" part="drawer">
+        <slot name="drawer" @slotchange=${this.#slotFlag('hasDrawer')}></slot>
       </div>
-      <div class="row">
-        <div class="leading ${this.hasLeading ? 'has-content' : ''}" part="leading">
-          <slot name="leading" @slotchange=${this.#slotFlag('hasLeading')}></slot>
+      <div class="base" part="base" @click=${this.#onSurface}>
+        <div class="attachments ${this.hasAttachments ? 'has-content' : ''}" part="attachments">
+          <slot name="attachments" @slotchange=${this.#slotFlag('hasAttachments')}></slot>
         </div>
         <div class="field"><slot name="input"></slot></div>
-        ${
-          this.generating
-            ? html`<button
-                class="action stop"
-                part="stop"
-                type="button"
-                aria-label=${this.stopLabel}
-                ?disabled=${this.disabled}
-                @click=${this.#onStop}
-              >
-                ${svg`<svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>`}
-              </button>`
-            : html`<button
-                class="action send"
-                part="send"
-                type="button"
-                aria-label=${this.sendLabel}
-                ?disabled=${sendDisabled && !this.loading}
-                aria-disabled=${this.loading ? 'true' : nothing}
-                aria-busy=${this.loading ? 'true' : nothing}
-                @click=${this.#onSend}
-              >
-                ${
-                  this.loading
-                    ? html`<span class="spinner" aria-hidden="true"></span>`
-                    : svg`<svg class="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>`
-                }
-              </button>`
-        }
+        <div class="footer" part="footer">
+          <div class="leading ${this.hasLeading ? 'has-content' : ''}" part="leading">
+            <slot name="leading" @slotchange=${this.#slotFlag('hasLeading')}></slot>
+          </div>
+          <div class="trailing" part="trailing">
+            <span class="trailing-slot ${this.hasTrailing ? 'has-content' : ''}"
+              ><slot name="trailing" @slotchange=${this.#slotFlag('hasTrailing')}></slot
+            ></span>
+            ${
+              this.dictation
+                ? html`<button
+                    class="action dictation"
+                    part="dictation"
+                    type="button"
+                    aria-label=${this.dictationLabel}
+                    aria-pressed=${this.listening ? 'true' : 'false'}
+                    ?disabled=${this.disabled}
+                    @click=${this.#onDictation}
+                  >
+                    ${chatIcon(CHAT_GLYPHS.mic)}
+                  </button>`
+                : nothing
+            }
+            ${action}
+          </div>
+        </div>
       </div>
       <div class="hint ${this.hasHint ? 'has-content' : ''}" part="hint">
         <slot name="hint" @slotchange=${this.#slotFlag('hasHint')}></slot>
-      </div>
-    </div>`;
+      </div>`;
   }
 }
 

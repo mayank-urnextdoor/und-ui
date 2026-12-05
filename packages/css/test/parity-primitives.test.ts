@@ -223,7 +223,7 @@ const cases: Case[] = [
   ...(['elevated', 'outlined', 'filled'] as const).map((variant): Case => ({
     name: `card ${variant}`,
     component: html`<und-card variant=${variant}><span slot="heading">T</span>Body</und-card>`,
-    plain: html`<div class="und-card ${variant === 'elevated' ? '' : `und-card--${variant}`}">
+    plain: html`<div class="und-card und-card--${variant}">
       <div class="und-card__heading">T</div>
       <p class="und-card__body">Body</p>
     </div>`,

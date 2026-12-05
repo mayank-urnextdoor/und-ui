@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 import { indicLineHeight } from '../shared/indic.js';
 
@@ -24,14 +25,16 @@ export const textStyles = css`
       --_size: var(--und-text-body-md-size, 1rem);
       --_lh: var(--und-text-body-md-lh, 1.5);
       --_lh-indic: var(--und-text-body-md-lh-indic, 1.75);
-      --_color: var(--und-fg-default, #23252c);
+      --_color: var(--und-fg-default, #0a1317);
       --_weight: var(--und-font-weight-regular, 400);
+      --_family: inherit;
 
       color: var(--_color);
+      font-family: var(--_family);
       font-size: var(--_size);
       font-weight: var(--_weight);
       line-height: var(--_lh);
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     .size-inherit {
@@ -58,6 +61,67 @@ export const textStyles = css`
       --_lh-indic: var(--und-text-body-lg-lh-indic, 1.8);
     }
 
+    .type-body {
+      --_size: var(--und-text-body-sm-size, 0.875rem);
+      --_lh: 1.4286;
+      --_lh-indic: var(--und-text-body-sm-lh-indic, 1.7);
+      --_weight: var(--und-font-weight-regular, 400);
+    }
+
+    .type-large {
+      --_size: var(--und-text-body-lg-size, 1.0625rem);
+      --_lh: 1.4118;
+      --_lh-indic: var(--und-text-body-lg-lh-indic, 1.8);
+      --_weight: var(--und-font-weight-semibold, 600);
+    }
+
+    .type-label {
+      --_size: var(--und-text-label-md-size, 0.875rem);
+      --_lh: 1.4286;
+      --_lh-indic: var(--und-text-label-md-lh-indic, 1.7);
+      --_weight: var(--und-text-label-md-weight, 500);
+    }
+
+    .type-supporting {
+      --_size: var(--und-text-caption-size, 0.75rem);
+      --_lh: 1.6667;
+      --_lh-indic: var(--und-text-caption-lh-indic, 1.8);
+      --_weight: var(--und-font-weight-regular, 400);
+    }
+
+    .type-code {
+      --_size: var(--und-text-body-sm-size, 0.875rem);
+      --_lh: 1.4286;
+      --_lh-indic: var(--und-text-code-lh-indic, 1.7);
+      --_weight: var(--und-font-weight-regular, 400);
+      --_family: var(--und-typeface-code, 'SF Mono', Monaco, Consolas, monospace);
+    }
+
+    .type-display-1 {
+      --_size: var(--und-text-display-2xl-size, 2.625rem);
+      --_lh: 1.2381;
+      --_lh-indic: var(--und-text-display-2xl-lh-indic, 1.35);
+      --_weight: var(--und-font-weight-regular, 400);
+    }
+
+    .type-display-2 {
+      --_size: var(--und-text-display-xl-size, 2.1875rem);
+      --_lh: 1.2571;
+      --_lh-indic: var(--und-text-display-xl-lh-indic, 1.35);
+      --_weight: var(--und-font-weight-regular, 400);
+    }
+
+    .type-display-3 {
+      --_size: var(--und-text-display-lg-size, 1.8125rem);
+      --_lh: 1.2414;
+      --_lh-indic: var(--und-text-display-lg-lh-indic, 1.35);
+      --_weight: var(--und-font-weight-regular, 400);
+    }
+
+    .weight-regular {
+      --_weight: var(--und-font-weight-regular, 400);
+    }
+
     .weight-medium {
       --_weight: var(--und-font-weight-medium, 500);
     }
@@ -71,27 +135,63 @@ export const textStyles = css`
     }
 
     .tone-muted {
-      --_color: var(--und-fg-muted, #62646e);
+      --_color: var(--und-fg-muted, #445564);
     }
 
     .tone-subtle {
-      --_color: var(--und-fg-subtle, #62646e);
+      --_color: var(--und-fg-subtle, #4e606f);
     }
 
     .tone-accent {
-      --_color: var(--und-accent-fg, #4b4dd5);
+      --_color: var(--und-accent-fg, #0064e0);
     }
 
     .tone-success {
-      --_color: var(--und-status-success-fg, #03793c);
+      --_color: var(--und-status-success-fg, #09441f);
     }
 
     .tone-warning {
-      --_color: var(--und-status-warning-fg, #835d02);
+      --_color: var(--und-status-warning-fg, #753f07);
     }
 
     .tone-danger {
-      --_color: var(--und-status-danger-fg, #b81e27);
+      --_color: var(--und-status-danger-fg, #7b0210);
+    }
+
+    :host([tone='disabled']) .text {
+      --_color: var(--und-fg-disabled, #a4b0bc);
+    }
+
+    :host([tone='inherit']) .text {
+      --_color: currentcolor;
+    }
+
+    :host([align='center']) .text {
+      text-align: center;
+    }
+
+    :host([align='end']) .text {
+      text-align: end;
+    }
+
+    :host([text-wrap='nowrap']) .text {
+      text-wrap: nowrap;
+    }
+
+    :host([text-wrap='balance']) .text {
+      text-wrap: balance;
+    }
+
+    :host([text-wrap='pretty']) .text {
+      text-wrap: pretty;
+    }
+
+    :host([strikethrough]) .text {
+      text-decoration-line: line-through;
+    }
+
+    :host([tabular]) .text {
+      font-variant-numeric: tabular-nums;
     }
 
     .clamp {

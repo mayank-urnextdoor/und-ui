@@ -8,7 +8,7 @@ import type { UndChatComposer as UndChatComposerElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndChatComposerProps
-  extends Omit<HTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'sendLabel' | 'stopLabel' | 'maxLength' | 'value' | 'onUndSend' | 'onUndStop'> {
+  extends Omit<HTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'sendLabel' | 'stopLabel' | 'maxLength' | 'elevation' | 'dictation' | 'listening' | 'dictationLabel' | 'value' | 'onUndSend' | 'onUndStop' | 'onUndDictation'> {
   /** Accessible name of the textarea (it has no visible label). */
   label?: UndChatComposerElement['label'];
   /** Placeholder hint. */
@@ -29,21 +29,32 @@ export interface UndChatComposerProps
   stopLabel?: UndChatComposerElement['stopLabel'];
   /** Maximum length of the message (UTF-16 code units, native). */
   maxLength?: UndChatComposerElement['maxLength'];
+  /** `low` (default) floats the composer on a soft shadow; `none` flattens it and draws a text-field border. */
+  elevation?: UndChatComposerElement['elevation'];
+  /** Shows a microphone button that toggles dictation (`und-dictation`). */
+  dictation?: UndChatComposerElement['dictation'];
+  /** Dictation is on: the microphone button is pressed and pulses. */
+  listening?: UndChatComposerElement['listening'];
+  /** Accessible name of the dictation button. */
+  dictationLabel?: UndChatComposerElement['dictationLabel'];
   /** The current text. */
   value?: UndChatComposerElement['value'];
   /** The user sent a message (cancelable). */
   onUndSend?: (event: UndEvent<CustomEvent<{ value: string }>, UndChatComposerElement>) => void;
   /** The user pressed the stop-generation button. */
   onUndStop?: (event: UndEvent<CustomEvent<unknown>, UndChatComposerElement>) => void;
+  /** The user toggled dictation; `listening` is the requested state (cancelable). */
+  onUndDictation?: (event: UndEvent<CustomEvent<{ listening: boolean }>, UndChatComposerElement>) => void;
   ref?: Ref<UndChatComposerElement>;
 }
 
 /** Auto-growing message input with send and stop-generation buttons. */
 export function UndChatComposer(props: UndChatComposerProps): ReactElement {
-  const { onUndSend, onUndStop, ...rest } = props;
+  const { onUndSend, onUndStop, onUndDictation, ...rest } = props;
   return createElement('und-chat-composer', {
     ...rest,
     'onund-send': onUndSend,
     'onund-stop': onUndStop,
+    'onund-dictation': onUndDictation,
   });
 }

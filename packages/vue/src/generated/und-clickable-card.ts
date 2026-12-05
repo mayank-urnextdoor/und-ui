@@ -13,8 +13,10 @@ export const UndClickableCard = defineComponent({
     ...nativeListenerProps,
     /** Disables the card. A button is disabled natively; a link is not rendered. */
     disabled: { type: Boolean as PropType<UndClickableCardElement['disabled']>, default: undefined },
-    /** Surface style. */
+    /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
     variant: { type: String as PropType<UndClickableCardElement['variant']>, default: undefined },
+    /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
+    elevation: { type: String as PropType<UndClickableCardElement['elevation']>, default: undefined },
     /** Level of the heading (1 to 6), so the card fits the page outline. */
     headingLevel: { type: Number as PropType<UndClickableCardElement['headingLevel']>, default: undefined },
     /** Makes the card interactive: the heading becomes a link whose hit area covers the card. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */

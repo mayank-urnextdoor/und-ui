@@ -32,6 +32,15 @@ export class UndInfoTip {
     return this.#el.placement;
   }
 
+  /** Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px). The hit area stays at least 24px. */
+  @Input()
+  set size(value: UndInfoTipElement['size']) {
+    this.#el.size = value;
+  }
+  get size(): UndInfoTipElement['size'] {
+    return this.#el.size;
+  }
+
   /** Whether the popover is open. */
   @Input({ transform: booleanAttribute })
   set open(value: boolean) {

@@ -28,7 +28,7 @@ export class UndIconButton extends UndButton {
     css`
       @layer und.components {
         .button {
-          --_height: var(--und-icon-button-size, var(--und-control-height-md, 2.5rem));
+          --_height: var(--und-icon-button-size, var(--und-button-element-md, 2rem));
 
           inline-size: var(--_height);
           padding-inline: 0;
@@ -37,14 +37,14 @@ export class UndIconButton extends UndButton {
         }
 
         :host([size='sm']) .button {
-          --_height: var(--und-icon-button-size-sm, var(--und-control-height-sm, 2rem));
+          --_height: var(--und-icon-button-size-sm, var(--und-button-element-sm, 1.75rem));
 
           padding-inline: 0;
           font-size: var(--und-icon-button-icon-size-sm, var(--und-size-icon-sm, 1rem));
         }
 
         :host([size='lg']) .button {
-          --_height: var(--und-icon-button-size-lg, var(--und-control-height-lg, 3rem));
+          --_height: var(--und-icon-button-size-lg, var(--und-button-element-lg, 2.25rem));
 
           padding-inline: 0;
           font-size: var(--und-icon-button-icon-size-lg, var(--und-size-icon-lg, 1.5rem));

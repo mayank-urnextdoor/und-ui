@@ -10,4 +10,4 @@ export const valid = (
 export const hidden = <und-visually-hidden focusable>Only for screen readers</und-visually-hidden>;
 
 // @ts-expect-error: not a ButtonVariant
-export const invalid = <und-button variant="primary">Save</und-button>;
+export const invalid = <und-button variant="bogus">Save</und-button>;

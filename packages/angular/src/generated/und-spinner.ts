@@ -23,6 +23,15 @@ export class UndSpinner {
     return this.#el.size;
   }
 
+  /** Colour: `default` (accent), `subtle` (secondary text colour), `on-media` (white, for dark or photo backgrounds) or `inherit` (the current text colour, such as inside a button). */
+  @Input()
+  set shade(value: UndSpinnerElement['shade']) {
+    this.#el.shade = value;
+  }
+  get shade(): UndSpinnerElement['shade'] {
+    return this.#el.shade;
+  }
+
   /** Accessible name. Localize it. */
   @Input()
   set label(value: UndSpinnerElement['label']) {

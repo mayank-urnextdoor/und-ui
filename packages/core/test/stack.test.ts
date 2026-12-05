@@ -31,6 +31,57 @@ describe('und-stack', () => {
     expect(style.flexWrap).toBe('wrap');
   });
 
+  it('maps h-align and v-align to the axes of the direction (Astryx)', async () => {
+    const row = await fixture<UndStack>(
+      html`<und-stack direction="horizontal" h-align="between" v-align="center"
+        >${items}</und-stack
+      >`,
+    );
+    let style = getComputedStyle(row);
+    expect(style.flexDirection).toBe('row');
+    expect(style.justifyContent).toBe('space-between');
+    expect(style.alignItems).toBe('center');
+    const column = await fixture<UndStack>(
+      html`<und-stack h-align="end" v-align="center" align-items="start">${items}</und-stack>`,
+    );
+    style = getComputedStyle(column);
+    expect(style.alignItems).toMatch(/^(flex|flow)-end$/);
+    expect(style.justifyContent).toBe('center');
+    const vertical = await fixture<UndStack>(
+      html`<und-stack direction="vertical">${items}</und-stack>`,
+    );
+    expect(getComputedStyle(vertical).flexDirection).toBe('column');
+  });
+
+  it('takes the half steps, wrap values and scrollable', async () => {
+    const el = await fixture<UndStack>(
+      html`<und-stack direction="row" gap="1.5" wrap="wrap-reverse" scrollable
+        >${items}</und-stack
+      >`,
+    );
+    const style = getComputedStyle(el);
+    expect(style.columnGap).toBe('6px');
+    expect(style.flexWrap).toBe('wrap-reverse');
+    expect(style.overflowY).toBe('auto');
+    expect(el.wrap).toBe('wrap-reverse');
+    el.setAttribute('wrap', 'nowrap');
+    expect(getComputedStyle(el).flexWrap).toBe('nowrap');
+    el.wrap = true;
+    await el.updateComplete;
+    expect(el.getAttribute('wrap')).toBe('');
+  });
+
+  it('resolves padding per edge, then axis, then all sides', async () => {
+    const el = await fixture<UndStack>(
+      html`<und-stack padding="4" padding-inline="2" padding-block-end="0.5">${items}</und-stack>`,
+    );
+    const style = getComputedStyle(el);
+    expect(style.paddingTop).toBe('16px');
+    expect(style.paddingBottom).toBe('2px');
+    expect(style.paddingLeft).toBe('8px');
+    expect(style.paddingRight).toBe('8px');
+  });
+
   it('lets --und-stack-gap override the gap attribute', async () => {
     const el = await fixture<UndStack>(
       html`<und-stack gap="2" style="--und-stack-gap: 3px">${items}</und-stack>`,

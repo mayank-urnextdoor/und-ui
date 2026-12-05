@@ -14,4 +14,21 @@ import type { UndCode as UndCodeElement } from '@und-ui/core';
 export class UndCode {
   readonly #el: UndCodeElement = inject<ElementRef<UndCodeElement>>(ElementRef).nativeElement;
 
+  /** Text color: `default`, `muted` or `inherit` (the surrounding color). */
+  @Input()
+  set tone(value: UndCodeElement['tone']) {
+    this.#el.tone = value;
+  }
+  get tone(): UndCodeElement['tone'] {
+    return this.#el.tone;
+  }
+
+  /** `inherit` adopts the surrounding font size instead of the code size. */
+  @Input()
+  set size(value: UndCodeElement['size']) {
+    this.#el.size = value;
+  }
+  get size(): UndCodeElement['size'] {
+    return this.#el.size;
+  }
 }

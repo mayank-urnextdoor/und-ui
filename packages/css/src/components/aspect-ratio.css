@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-aspect-ratio: the CSS-only twin of <und-aspect-ratio>. Media and
  * other children fill the box.
@@ -6,13 +8,23 @@
  *
  * Presets: --1x1, --4x3, --3x2, --16x9, --21x9, --9x16, --3x4, --2x3. Any
  * other ratio: set the --und-aspect-ratio custom property (for example 5 / 2).
- * --contain and --fill change how media fits.
+ * --contain and --fill change how media fits; --center keeps the child at its
+ * natural size, centered. --ellipse clips the box to an ellipse (a circle
+ * with --1x1), as in the Astryx AspectRatio.
  */
 @layer und.components {
   .und-aspect-ratio {
+    position: relative;
+    flex-shrink: 0;
+    box-sizing: border-box;
     aspect-ratio: var(--und-aspect-ratio, var(--_ratio, 1 / 1));
     min-inline-size: 0;
-    overflow: hidden;
+    min-block-size: 0;
+    overflow: clip;
+  }
+
+  .und-aspect-ratio--ellipse {
+    border-radius: 50%;
   }
 
   .und-aspect-ratio--1x1 {
@@ -62,6 +74,18 @@
     block-size: 100%;
     object-fit: var(--und-aspect-ratio-fit, cover);
   }
+
+  .und-aspect-ratio--center {
+    display: grid;
+    place-items: center;
+  }
+
+  .und-aspect-ratio--center > * {
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+  }
 }
 
 /* Before upgrade: reserve the box for the common presets, so nothing shifts. */
@@ -69,7 +93,7 @@
   und-aspect-ratio:not(:defined) {
     display: block;
     aspect-ratio: var(--und-aspect-ratio, 1 / 1);
-    overflow: hidden;
+    overflow: clip;
   }
 
   und-aspect-ratio:not(:defined)[ratio='16/9'] {

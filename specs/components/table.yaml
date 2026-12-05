@@ -86,6 +86,16 @@ props:
     default: descending
     attribute: descending-label
     description: Word used for {direction} when sorting descending.
+  hoverable:
+    type: boolean
+    default: false
+    attribute: hoverable
+    description: 'Tints the body row under the pointer.'
+  columnDividers:
+    type: boolean
+    default: false
+    attribute: column-dividers
+    description: 'Draws a divider between columns.'
 
 events:
   - name: und-sort

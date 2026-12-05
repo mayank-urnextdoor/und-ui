@@ -1,0 +1,175 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
+/*
+ * .und-indicator: the CSS-only twin of <und-indicator>, a decorative control
+ * visual. Always aria-hidden; the owning control keeps role, name and state.
+ *
+ *   <span class="und-indicator und-indicator--checked" aria-hidden="true">
+ *     <svg class="und-indicator__check" viewBox="0 0 10 10">
+ *       <path d="M8.5 2.5 4 7.5 1.5 5" fill="none" stroke="currentColor"
+ *         stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+ *     </svg>
+ *   </span>
+ *
+ * Types: checkbox (default), --radio (put <span class="und-indicator__dot">
+ * inside when checked), --check (a bare glyph). States: --checked,
+ * --indeterminate (checkbox; put <span class="und-indicator__dash">
+ * inside), --disabled. Sizes: md (default), --sm.
+ *
+ * Hover tint: put .und-indicator-scope on the row whose hover should tint
+ * the indicator (it sets --und-indicator-hover to 1 while hovered).
+ */
+@layer und.components {
+  @media (hover: hover) {
+    .und-indicator-scope:not(:disabled, [aria-disabled='true']):hover {
+      --und-indicator-hover: 1;
+    }
+  }
+
+  .und-indicator {
+    --_size: var(--und-indicator-size, 24px);
+    --_accent: var(--und-indicator-color, var(--und-accent-solid, #504bf2));
+    --_on: var(--und-indicator-on-color, var(--und-fg-on-accent, #fff));
+    --_border: var(--und-indicator-border-color, var(--und-border-control, #8b8d98));
+    --_bw: var(--und-border-width-thin, 1px);
+    --_hover: var(--und-indicator-hover, 0);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border: var(--_bw) solid
+      color-mix(in srgb, var(--_border), currentcolor calc(var(--_hover) * 20%));
+    border-radius: var(--und-indicator-radius, var(--und-radius-sm, 4px));
+    background-color: color-mix(
+      in srgb,
+      var(--und-bg-surface, #fff),
+      currentcolor calc(var(--_hover) * 5%)
+    );
+    color: var(--und-fg-default, #1c2024);
+    vertical-align: middle;
+    transition-property: background-color, border-color;
+    transition-duration: var(--und-duration-fast, 175ms);
+    transition-timing-function: var(--und-ease-move, ease);
+  }
+
+  .und-indicator--sm {
+    --_size: var(--und-indicator-size, 20px);
+  }
+
+  .und-indicator--radio {
+    border-radius: 50%;
+  }
+
+  .und-indicator--checked,
+  .und-indicator--indeterminate {
+    border-color: color-mix(
+      in srgb,
+      var(--_accent),
+      var(--und-fg-default, #1c2024) calc(var(--_hover) * 15%)
+    );
+    background-color: color-mix(
+      in srgb,
+      var(--_accent),
+      var(--und-fg-default, #1c2024) calc(var(--_hover) * 15%)
+    );
+    color: var(--_on);
+  }
+
+  .und-indicator--disabled {
+    --_hover: 0;
+
+    border-color: var(--und-border-subtle, #d9d9e0);
+    opacity: var(--und-disabled-opacity, 0.5);
+  }
+
+  .und-indicator--disabled:not(.und-indicator--checked, .und-indicator--indeterminate) {
+    background-color: var(--und-bg-muted, #f0f0f3);
+  }
+
+  .und-indicator--check {
+    inline-size: var(--und-size-icon-sm, 1rem);
+    block-size: var(--und-size-icon-sm, 1rem);
+    border: 0;
+    background: none;
+    color: var(--und-indicator-color, var(--und-accent-fg, #4b4dd5));
+  }
+
+  .und-indicator--check.und-indicator--disabled {
+    color: var(--und-fg-disabled, #b9bbc6);
+    opacity: 1;
+  }
+
+  .und-indicator--check:not(.und-indicator--checked, .und-indicator--indeterminate) {
+    display: none;
+  }
+
+  .und-indicator__check {
+    display: block;
+    inline-size: calc((100% + 2 * var(--_bw)) * 14 / 24);
+    block-size: calc((100% + 2 * var(--_bw)) * 14 / 24);
+  }
+
+  .und-indicator--sm .und-indicator__check {
+    inline-size: calc((100% + 2 * var(--_bw)) * 12 / 20);
+    block-size: calc((100% + 2 * var(--_bw)) * 12 / 20);
+  }
+
+  .und-indicator--check .und-indicator__check {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .und-indicator__dash {
+    display: block;
+    inline-size: calc((100% + 2 * var(--_bw)) / 2);
+    block-size: 2px;
+    border-radius: var(--und-radius-full, 9999px);
+    background-color: currentcolor;
+  }
+
+  .und-indicator__dot {
+    --_dot: calc((100% + 2 * var(--_bw)) * 10 / 24);
+
+    display: block;
+    inline-size: var(--_dot);
+    block-size: var(--_dot);
+    border-radius: 50%;
+    background-color: currentcolor;
+  }
+
+  .und-indicator--sm .und-indicator__dot {
+    --_dot: calc((100% + 2 * var(--_bw)) * 8 / 20);
+  }
+
+  @supports (width: round(1px, 1px)) {
+    .und-indicator__dot {
+      inline-size: round(var(--_dot), 1px);
+      block-size: round(var(--_dot), 1px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .und-indicator {
+      transition-duration: 0s;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-indicator {
+      border-color: CanvasText;
+    }
+
+    .und-indicator__dash,
+    .und-indicator__dot {
+      background-color: CanvasText;
+    }
+
+    .und-indicator__check {
+      color: CanvasText;
+    }
+  }
+}

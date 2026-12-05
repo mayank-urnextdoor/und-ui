@@ -14,7 +14,11 @@ status:
   react-native: planned
 anatomy: [key]
 
-props: {}
+props:
+  keys:
+    type: string
+    attribute: keys
+    description: 'A whole shortcut, keys joined by + (mod+k). Each key becomes its own badge; modifiers show as symbols on Apple platforms and as text elsewhere; the group is named in words (Control + K).'
 
 slots:
   default: 'The key text.'

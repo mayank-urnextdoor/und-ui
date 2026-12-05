@@ -8,11 +8,13 @@ import type { UndChatLayout as UndChatLayoutElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndChatLayoutProps
-  extends Omit<HTMLAttributes<UndChatLayoutElement>, 'label' | 'jumpLabel' | 'announceMaxLength' | 'noAnnounce' | 'onUndScrollState'> {
+  extends Omit<HTMLAttributes<UndChatLayoutElement>, 'label' | 'jumpLabel' | 'newLabel' | 'announceMaxLength' | 'noAnnounce' | 'onUndScrollState'> {
   /** Accessible name of the message log. */
   label?: UndChatLayoutElement['label'];
   /** Text of the jump button. */
   jumpLabel?: UndChatLayoutElement['jumpLabel'];
+  /** Text the jump button widens to when new content arrives below the fold. */
+  newLabel?: UndChatLayoutElement['newLabel'];
   /** Longest text announced when a streamed message completes (characters). */
   announceMaxLength?: UndChatLayoutElement['announceMaxLength'];
   /** Turns off the completion announcement (for apps that announce themselves). */

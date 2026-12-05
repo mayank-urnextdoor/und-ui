@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-tooltip: the CSS-only twin of <und-tooltip>, a [popover] bubble.
  *
@@ -7,42 +9,71 @@
  * Without script it opens through interest invokers (interestfor), which only
  * Chromium supports: elsewhere the trigger still has its name and the
  * description, but no visible hint. Use <und-tooltip> for hover and focus in
- * every browser. Same --und-* custom properties as the component.
+ * every browser. Add .und-tooltip--bottom/--left/--right when it sits on that
+ * side of the trigger, so the entrance slides from it. Same --und-* custom
+ * properties as the component.
  */
 @layer und.components {
   .und-tooltip {
+    --_spatial: var(--und-motion-spatial, 1);
+    --_step: calc(var(--und-space-1, 0.25rem) * var(--_spatial));
+    --_dx: 0px;
+    --_dy: var(--_step);
+
     box-sizing: border-box;
     inset: auto;
     inline-size: max-content;
-    max-inline-size: min(var(--und-tooltip-max-width, 16rem), calc(100vw - 1rem));
+    max-inline-size: min(var(--und-tooltip-max-width, 18.75rem), calc(100vw - 1rem));
     margin: 0;
     padding-block: var(--und-space-1, 0.25rem);
     padding-inline: var(--und-space-2, 0.5rem);
     overflow: visible;
     border: 0;
-    border-radius: var(--und-tooltip-radius, var(--und-radius-sm, 0.25rem));
-    background: var(--und-bg-inverse, #1b1d26);
-    color: var(--und-fg-inverse, #f8f9fe);
-    box-shadow: var(--und-shadow-2, 0 2px 4px #13151f0f, 0 4px 12px #13151f1a);
+    border-radius: var(--und-tooltip-radius, var(--und-radius-xl, 0.75rem));
+    background: var(--und-bg-inverse, #0a1317);
+    color: var(--und-fg-inverse, #fff);
+    box-shadow: none;
     font: inherit;
-    font-size: 0.875rem;
-    line-height: 1.4;
+    font-size: var(--und-text-body-sm-size, 0.875rem);
+    line-height: 1.4286;
     overflow-wrap: break-word;
     pointer-events: auto;
   }
 
+  .und-tooltip:not([popover]) {
+    display: none;
+  }
+
+  .und-tooltip--bottom {
+    --_dy: calc(-1 * var(--_step));
+  }
+
+  .und-tooltip--left {
+    --_dx: var(--_step);
+    --_dy: 0px;
+  }
+
+  .und-tooltip--right {
+    --_dx: calc(-1 * var(--_step));
+    --_dy: 0px;
+  }
+
   .und-tooltip:popover-open {
-    animation: und-tooltip-in var(--und-motion-tooltip-enter, 175ms) linear;
+    animation: und-tooltip-in var(--und-motion-tooltip-enter, 175ms)
+      var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
   }
 
   @keyframes und-tooltip-in {
     from {
       opacity: 0;
+      transform: translate(var(--_dx), var(--_dy)) scale(calc(1 - 0.05 * var(--_spatial)));
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .und-tooltip:popover-open {
+      --_spatial: 0;
+
       animation-duration: var(--und-motion-crossfade, 0ms);
     }
   }

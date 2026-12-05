@@ -54,7 +54,7 @@ describe('@und-ui/css .und-alert', () => {
       expect(pending.matches(':not(:defined)')).toBe(true);
       const style = getComputedStyle(pending);
       expect(style.display).toBe('block');
-      expect(style.borderLeftWidth).toBe('4px');
+      expect(style.borderTopLeftRadius).toBe('12px');
     } finally {
       pending.remove();
     }

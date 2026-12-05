@@ -22,13 +22,14 @@ export const inputGroupStyles = css`
       flex: none;
       align-items: center;
       max-inline-size: 50%;
-      padding-inline: var(--und-control-padding-x, 0.75rem);
+      padding-inline: var(--und-space-2, 0.5rem);
       border: var(--und-border-width, 1px) solid var(--und-border-control, #898c96);
       background: var(--und-bg-muted, #f1f2f6);
       color: var(--und-fg-muted, #62646e);
       font-size: var(--und-text-body-md-size, 1rem);
       line-height: var(--und-text-body-md-lh, 1.5);
       overflow-wrap: anywhere;
+      unicode-bidi: isolate;
     }
 
     .und-input-group__addon--action {
@@ -51,6 +52,10 @@ export const inputGroupStyles = css`
     .und-input-group > :not(:last-child) {
       border-start-end-radius: 0;
       border-end-end-radius: 0;
+    }
+
+    .und-input-group:has(:disabled) > .und-input-group__addon {
+      opacity: var(--und-disabled-opacity, 0.5);
     }
 
     .und-input-group > .und-text-field:focus-within {

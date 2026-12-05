@@ -3,6 +3,20 @@ import { UndElement } from '../../base/UndElement.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { tokenStyles } from './token.styles.js';
 
+export type TokenSize = 'sm' | 'md' | 'lg';
+export type TokenColor =
+  | 'default'
+  | 'blue'
+  | 'cyan'
+  | 'gray'
+  | 'green'
+  | 'orange'
+  | 'pink'
+  | 'purple'
+  | 'red'
+  | 'teal'
+  | 'yellow';
+
 export interface TokenRemoveDetail {
   /** The token value (its text when no value is set). */
   value: string;
@@ -19,6 +33,7 @@ export interface TokenRemoveDetail {
  * @tag und-token
  *
  * @slot - The token text.
+ * @slot icon - Optional decorative icon before the text.
  *
  * @csspart base - The token box.
  * @csspart label - The text.
@@ -27,7 +42,10 @@ export interface TokenRemoveDetail {
  * @cssprop [--und-token-bg] - Background color.
  * @cssprop [--und-token-fg] - Text color.
  * @cssprop [--und-token-border] - Border color.
- * @cssprop [--und-token-radius] - Corner radius.
+ * @cssprop [--und-token-radius] - Corner radius (4px).
+ * @cssprop [--und-token-height] - Minimum height (20px sm, 24px md, 28px lg).
+ * @cssprop [--und-token-remove-hover] - Remove button fill on hover (5% of the text color).
+ * @cssprop [--und-token-remove-pressed] - Remove button fill while pressed (10% of the text color).
  *
  * @fires {CustomEvent<TokenRemoveDetail>} und-remove - The remove button was activated.
  */
@@ -40,6 +58,8 @@ export class UndToken extends UndElement {
     removable: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
     removeLabel: { attribute: 'remove-label' },
+    size: { reflect: true },
+    color: { reflect: true },
   };
 
   /**
@@ -66,6 +86,19 @@ export class UndToken extends UndElement {
    */
   declare removeLabel: string;
 
+  /**
+   * Height: `sm` 20px, `md` 24px, `lg` 28px.
+   * @attr size
+   */
+  declare size: TokenSize;
+
+  /**
+   * Colour: `default` (a neutral tint) or a categorical colour (a tinted fill
+   * with dark text).
+   * @attr color
+   */
+  declare color: TokenColor;
+
   #text = '';
 
   constructor() {
@@ -73,6 +106,8 @@ export class UndToken extends UndElement {
     this.removable = false;
     this.disabled = false;
     this.removeLabel = 'Remove {label}';
+    this.size = 'md';
+    this.color = 'default';
   }
 
   /** The token text. */
@@ -108,6 +143,7 @@ export class UndToken extends UndElement {
 
   protected override render(): TemplateResult {
     return html`<span part="base" class="token" ?data-removable=${this.removable}
+      ><slot name="icon"></slot
       ><span part="label" class="label"><slot @slotchange=${this.#onSlotChange}></slot></span>${
         this.removable
           ? html`<button

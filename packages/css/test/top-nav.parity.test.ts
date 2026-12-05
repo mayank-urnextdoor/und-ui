@@ -93,20 +93,20 @@ describe('@und-ui/css .und-top-nav', () => {
       'color',
       'font-weight',
       'border-bottom-width',
-      'border-bottom-color',
+      'border-radius',
+      'background-color',
     ];
     compare(
       item.shadowRoot!.querySelector('.control')!,
       css.querySelector('.und-top-nav__link')!,
       props,
     );
-    // The open menu button reads like the current link: current colour and indicator.
-    compare(menu.shadowRoot!.querySelector('.control')!, css.querySelector('.und-top-nav__link')!, [
-      'min-height',
-      'padding-left',
-      'font-weight',
-      'border-bottom-width',
-    ]);
+    // The open menu button reads like the current link: current colour and fill.
+    compare(
+      menu.shadowRoot!.querySelector('.control')!,
+      css.querySelector('.und-top-nav__button')!,
+      ['min-height', 'padding-left', 'font-weight', 'border-bottom-width', 'border-radius'],
+    );
   });
 
   it('keeps the CSS-only markup accessible', async () => {

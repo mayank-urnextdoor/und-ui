@@ -60,6 +60,34 @@ describe('und-section', () => {
     expect(getComputedStyle(section).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
   });
 
+  it('paints the surface with 16 px of padding by default (Astryx variant section)', async () => {
+    const el = await fixture<UndSection>(html`<und-section>Body</und-section>`);
+    const style = getComputedStyle(base(el));
+    expect(style.paddingTop).toBe('16px');
+    expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    el.setAttribute('variant', 'transparent');
+    expect(getComputedStyle(base(el)).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    el.setAttribute('variant', 'muted');
+    expect(getComputedStyle(base(el)).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    el.setAttribute('tone', 'default');
+    expect(getComputedStyle(base(el)).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  });
+
+  it('draws dividers and resolves per-side padding', async () => {
+    const el = await fixture<UndSection>(
+      html`<und-section dividers="top end" padding="6" padding-block="2" padding-inline-end="0"
+        >Body</und-section
+      >`,
+    );
+    const style = getComputedStyle(base(el));
+    expect(style.borderTopWidth).toBe('1px');
+    expect(style.borderRightWidth).toBe('1px');
+    expect(style.borderBottomWidth).toBe('0px');
+    expect(style.paddingTop).toBe('8px');
+    expect(style.paddingLeft).toBe('24px');
+    expect(style.paddingRight).toBe('0px');
+  });
+
   it('uses logical padding (RTL-safe)', async () => {
     const el = await fixture<UndSection>(
       html`<und-section dir="rtl" padding="4">Body</und-section>`,

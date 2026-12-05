@@ -53,12 +53,20 @@ public struct UndDynamicColor: Sendable, Equatable, Hashable {
 }
 
 public enum UndThemeName: String, CaseIterable, Sendable {
+    case nabh
     case ujala
     case kesar
     case neem
     case mitti
     case raat
     case sutra
+    case neutral
+    case stone
+    case butter
+    case chocolate
+    case gothic
+    case matcha
+    case y2k
 }
 
 public enum UndCharacter: String, Sendable { case crisp, standard, expressive }
@@ -76,19 +84,81 @@ public struct UndColorRoles: Sendable, Equatable {
     public let accentSolid: UndDynamicColor
     public let accentSolidHover: UndDynamicColor
     public let bgCanvas: UndDynamicColor
+    public let bgCard: UndDynamicColor
+    public let bgHover: UndDynamicColor
     public let bgInverse: UndDynamicColor
+    public let bgInverseDanger: UndDynamicColor
     public let bgMuted: UndDynamicColor
     public let bgMutedActive: UndDynamicColor
     public let bgMutedHover: UndDynamicColor
     public let bgOverlay: UndDynamicColor
+    public let bgPressed: UndDynamicColor
     public let bgRaised: UndDynamicColor
+    public let bgSkeleton: UndDynamicColor
     public let bgSubtle: UndDynamicColor
     public let bgSurface: UndDynamicColor
+    public let bgTrack: UndDynamicColor
     public let borderControl: UndDynamicColor
     public let borderControlHover: UndDynamicColor
     public let borderDefault: UndDynamicColor
     public let borderStrong: UndDynamicColor
     public let borderSubtle: UndDynamicColor
+    public let dataBlue1: UndDynamicColor
+    public let dataBlue2: UndDynamicColor
+    public let dataBlue3: UndDynamicColor
+    public let dataBlue4: UndDynamicColor
+    public let dataBlue5: UndDynamicColor
+    public let dataCategoricalBlue: UndDynamicColor
+    public let dataCategoricalBrown: UndDynamicColor
+    public let dataCategoricalCyan: UndDynamicColor
+    public let dataCategoricalGreen: UndDynamicColor
+    public let dataCategoricalIndigo: UndDynamicColor
+    public let dataCategoricalOrange: UndDynamicColor
+    public let dataCategoricalPink: UndDynamicColor
+    public let dataCategoricalPurple: UndDynamicColor
+    public let dataCategoricalRed: UndDynamicColor
+    public let dataCategoricalTeal: UndDynamicColor
+    public let dataGray1: UndDynamicColor
+    public let dataGray2: UndDynamicColor
+    public let dataGray3: UndDynamicColor
+    public let dataGray4: UndDynamicColor
+    public let dataGray5: UndDynamicColor
+    public let dataNeutral: UndDynamicColor
+    public let dataOrange1: UndDynamicColor
+    public let dataOrange2: UndDynamicColor
+    public let dataOrange3: UndDynamicColor
+    public let dataOrange4: UndDynamicColor
+    public let dataOrange5: UndDynamicColor
+    public let dataPink1: UndDynamicColor
+    public let dataPink2: UndDynamicColor
+    public let dataPink3: UndDynamicColor
+    public let dataPink4: UndDynamicColor
+    public let dataPink5: UndDynamicColor
+    public let dataPurple1: UndDynamicColor
+    public let dataPurple2: UndDynamicColor
+    public let dataPurple3: UndDynamicColor
+    public let dataPurple4: UndDynamicColor
+    public let dataPurple5: UndDynamicColor
+    public let dataRed1: UndDynamicColor
+    public let dataRed2: UndDynamicColor
+    public let dataRed3: UndDynamicColor
+    public let dataRed4: UndDynamicColor
+    public let dataRed5: UndDynamicColor
+    public let dataShamrock1: UndDynamicColor
+    public let dataShamrock2: UndDynamicColor
+    public let dataShamrock3: UndDynamicColor
+    public let dataShamrock4: UndDynamicColor
+    public let dataShamrock5: UndDynamicColor
+    public let dataTeal1: UndDynamicColor
+    public let dataTeal2: UndDynamicColor
+    public let dataTeal3: UndDynamicColor
+    public let dataTeal4: UndDynamicColor
+    public let dataTeal5: UndDynamicColor
+    public let dataYellow1: UndDynamicColor
+    public let dataYellow2: UndDynamicColor
+    public let dataYellow3: UndDynamicColor
+    public let dataYellow4: UndDynamicColor
+    public let dataYellow5: UndDynamicColor
     public let dataviz1: UndDynamicColor
     public let dataviz2: UndDynamicColor
     public let dataviz3: UndDynamicColor
@@ -99,13 +169,20 @@ public struct UndColorRoles: Sendable, Equatable {
     public let dataviz8: UndDynamicColor
     public let datavizAxis: UndDynamicColor
     public let datavizGridline: UndDynamicColor
+    public let elevationShadowColor: UndDynamicColor
     public let fgDefault: UndDynamicColor
     public let fgDisabled: UndDynamicColor
     public let fgInverse: UndDynamicColor
     public let fgMuted: UndDynamicColor
     public let fgOnAccent: UndDynamicColor
+    public let fgOnDark: UndDynamicColor
+    public let fgOnLight: UndDynamicColor
     public let fgSubtle: UndDynamicColor
     public let focusRing: UndDynamicColor
+    public let iconAccent: UndDynamicColor
+    public let iconDefault: UndDynamicColor
+    public let iconDisabled: UndDynamicColor
+    public let iconMuted: UndDynamicColor
     public let linkDefault: UndDynamicColor
     public let linkVisited: UndDynamicColor
     public let materialChromeBg: UndDynamicColor
@@ -123,6 +200,7 @@ public struct UndColorRoles: Sendable, Equatable {
     public let statusDangerBorder: UndDynamicColor
     public let statusDangerFg: UndDynamicColor
     public let statusDangerFgStrong: UndDynamicColor
+    public let statusDangerIcon: UndDynamicColor
     public let statusDangerOnSolid: UndDynamicColor
     public let statusDangerSolid: UndDynamicColor
     public let statusDangerSolidHover: UndDynamicColor
@@ -131,6 +209,7 @@ public struct UndColorRoles: Sendable, Equatable {
     public let statusInfoBorder: UndDynamicColor
     public let statusInfoFg: UndDynamicColor
     public let statusInfoFgStrong: UndDynamicColor
+    public let statusInfoIcon: UndDynamicColor
     public let statusInfoOnSolid: UndDynamicColor
     public let statusInfoSolid: UndDynamicColor
     public let statusInfoSolidHover: UndDynamicColor
@@ -139,6 +218,7 @@ public struct UndColorRoles: Sendable, Equatable {
     public let statusSuccessBorder: UndDynamicColor
     public let statusSuccessFg: UndDynamicColor
     public let statusSuccessFgStrong: UndDynamicColor
+    public let statusSuccessIcon: UndDynamicColor
     public let statusSuccessOnSolid: UndDynamicColor
     public let statusSuccessSolid: UndDynamicColor
     public let statusSuccessSolidHover: UndDynamicColor
@@ -147,12 +227,1357 @@ public struct UndColorRoles: Sendable, Equatable {
     public let statusWarningBorder: UndDynamicColor
     public let statusWarningFg: UndDynamicColor
     public let statusWarningFgStrong: UndDynamicColor
+    public let statusWarningIcon: UndDynamicColor
     public let statusWarningOnSolid: UndDynamicColor
     public let statusWarningSolid: UndDynamicColor
     public let statusWarningSolidHover: UndDynamicColor
+    public let syntaxAddedMarker: UndDynamicColor
+    public let syntaxAttribute: UndDynamicColor
+    public let syntaxBackground: UndDynamicColor
+    public let syntaxComment: UndDynamicColor
+    public let syntaxConstant: UndDynamicColor
+    public let syntaxDiffHeader: UndDynamicColor
+    public let syntaxFunction: UndDynamicColor
+    public let syntaxKeyword: UndDynamicColor
+    public let syntaxNumber: UndDynamicColor
+    public let syntaxOperator: UndDynamicColor
+    public let syntaxProperty: UndDynamicColor
+    public let syntaxPunctuation: UndDynamicColor
+    public let syntaxRemovedMarker: UndDynamicColor
+    public let syntaxString: UndDynamicColor
+    public let syntaxTag: UndDynamicColor
+    public let syntaxType: UndDynamicColor
+    public let syntaxVariable: UndDynamicColor
+    public let tintHover: UndDynamicColor
+    public let toneBlueBg: UndDynamicColor
+    public let toneBlueBorder: UndDynamicColor
+    public let toneBlueFg: UndDynamicColor
+    public let toneBlueIcon: UndDynamicColor
+    public let toneCyanBg: UndDynamicColor
+    public let toneCyanBorder: UndDynamicColor
+    public let toneCyanFg: UndDynamicColor
+    public let toneCyanIcon: UndDynamicColor
+    public let toneGrayBg: UndDynamicColor
+    public let toneGrayBorder: UndDynamicColor
+    public let toneGrayFg: UndDynamicColor
+    public let toneGrayIcon: UndDynamicColor
+    public let toneGreenBg: UndDynamicColor
+    public let toneGreenBorder: UndDynamicColor
+    public let toneGreenFg: UndDynamicColor
+    public let toneGreenIcon: UndDynamicColor
+    public let toneOrangeBg: UndDynamicColor
+    public let toneOrangeBorder: UndDynamicColor
+    public let toneOrangeFg: UndDynamicColor
+    public let toneOrangeIcon: UndDynamicColor
+    public let tonePinkBg: UndDynamicColor
+    public let tonePinkBorder: UndDynamicColor
+    public let tonePinkFg: UndDynamicColor
+    public let tonePinkIcon: UndDynamicColor
+    public let tonePurpleBg: UndDynamicColor
+    public let tonePurpleBorder: UndDynamicColor
+    public let tonePurpleFg: UndDynamicColor
+    public let tonePurpleIcon: UndDynamicColor
+    public let toneRedBg: UndDynamicColor
+    public let toneRedBorder: UndDynamicColor
+    public let toneRedFg: UndDynamicColor
+    public let toneRedIcon: UndDynamicColor
+    public let toneTealBg: UndDynamicColor
+    public let toneTealBorder: UndDynamicColor
+    public let toneTealFg: UndDynamicColor
+    public let toneTealIcon: UndDynamicColor
+    public let toneYellowBg: UndDynamicColor
+    public let toneYellowBorder: UndDynamicColor
+    public let toneYellowFg: UndDynamicColor
+    public let toneYellowIcon: UndDynamicColor
 }
 
 extension UndColorRoles {
+    public static let nabh = UndColorRoles(
+        accentBg: UndDynamicColor(
+            light: UndRGBA(0, 0.5098, 0.9843, 0.2),
+            dark: UndRGBA(0, 0.5098, 0.9843, 0.247),
+            lightMore: UndRGBA(0, 0.5098, 0.9843, 0.2),
+            darkMore: UndRGBA(0, 0.5098, 0.9843, 0.247)
+        ),
+        accentBgActive: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.4039, 0.7608, 0.278),
+            dark: UndRGBA(0.3059, 0.6588, 0.9882, 0.321),
+            lightMore: UndRGBA(0.0078, 0.4039, 0.7608, 0.278),
+            darkMore: UndRGBA(0.3059, 0.6588, 0.9882, 0.321)
+        ),
+        accentBgHover: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.451, 0.8588, 0.238),
+            dark: UndRGBA(0.1647, 0.5922, 0.9882, 0.282),
+            lightMore: UndRGBA(0.0039, 0.451, 0.8588, 0.238),
+            darkMore: UndRGBA(0.1647, 0.5922, 0.9882, 0.282)
+        ),
+        accentBorder: UndDynamicColor(
+            light: UndRGBA(0.6902, 0.8039, 0.9373, 1),
+            dark: UndRGBA(0.0706, 0.2784, 0.4784, 1),
+            lightMore: UndRGBA(0.6902, 0.8039, 0.9373, 1),
+            darkMore: UndRGBA(0.0706, 0.2784, 0.4784, 1)
+        ),
+        accentFg: UndDynamicColor(
+            light: UndRGBA(0, 0.3412, 0.8235, 1),
+            dark: UndRGBA(0.2431, 0.6196, 0.9843, 1),
+            lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        accentFgStrong: UndDynamicColor(
+            light: UndRGBA(0, 0.2902, 0.7686, 1),
+            dark: UndRGBA(0.3294, 0.702, 1, 1),
+            lightMore: UndRGBA(0, 0.2902, 0.7686, 1),
+            darkMore: UndRGBA(0.3294, 0.702, 1, 1)
+        ),
+        accentSolid: UndDynamicColor(
+            light: UndRGBA(0, 0.3922, 0.8784, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0, 0.3922, 0.8784, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        accentSolidHover: UndDynamicColor(
+            light: UndRGBA(0, 0.3333, 0.7451, 1),
+            dark: UndRGBA(0.0039, 0.3765, 0.7569, 1),
+            lightMore: UndRGBA(0, 0.3333, 0.7451, 1),
+            darkMore: UndRGBA(0.0039, 0.3765, 0.7569, 1)
+        ),
+        bgCanvas: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.0667, 0.0667, 0.0706, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.0667, 0.0667, 0.0706, 1)
+        ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1216, 0.1216, 0.1333, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1216, 0.1216, 0.1333, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.047),
+            dark: UndRGBA(1, 1, 1, 0.047),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.047),
+            darkMore: UndRGBA(1, 1, 1, 0.047)
+        ),
+        bgInverse: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.6667, 0.0275, 0.1176, 1),
+            dark: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            lightMore: UndRGBA(0.6667, 0.0275, 0.1176, 1),
+            darkMore: UndRGBA(0.8902, 0.098, 0.2314, 1)
+        ),
+        bgMuted: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            dark: UndRGBA(0.8745, 0.8863, 0.898, 0.2),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            darkMore: UndRGBA(0.8745, 0.8863, 0.898, 0.2)
+        ),
+        bgMutedActive: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.188),
+            dark: UndRGBA(0.9176, 0.9255, 0.9333, 0.278),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.188),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9333, 0.278)
+        ),
+        bgMutedHover: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.142),
+            dark: UndRGBA(0.898, 0.9098, 0.9176, 0.238),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.142),
+            darkMore: UndRGBA(0.898, 0.9098, 0.9176, 0.238)
+        ),
+        bgOverlay: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.0706, 0.1569, 0.4),
+            dark: UndRGBA(0.0667, 0.0667, 0.0706, 0.6),
+            lightMore: UndRGBA(0.0039, 0.0706, 0.1569, 0.4),
+            darkMore: UndRGBA(0.0667, 0.0667, 0.0706, 0.6)
+        ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.098),
+            dark: UndRGBA(1, 1, 1, 0.098),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.098),
+            darkMore: UndRGBA(1, 1, 1, 0.098)
+        ),
+        bgRaised: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1569, 0.1608, 0.1725, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1569, 0.1608, 0.1725, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.3529, 0.3686, 0.4, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.3529, 0.3686, 0.4, 1)
+        ),
+        bgSubtle: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.047),
+            dark: UndRGBA(0.0667, 0.0667, 0.0706, 0.498),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.047),
+            darkMore: UndRGBA(0.0667, 0.0667, 0.0706, 0.498)
+        ),
+        bgSurface: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1216, 0.1216, 0.1333, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1216, 0.1216, 0.1333, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.3529, 0.3686, 0.4, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.3529, 0.3686, 0.4, 1)
+        ),
+        borderControl: UndDynamicColor(
+            light: UndRGBA(0.4745, 0.498, 0.5255, 1),
+            dark: UndRGBA(0.5098, 0.5255, 0.5529, 1),
+            lightMore: UndRGBA(0.3843, 0.3922, 0.4314, 1),
+            darkMore: UndRGBA(0.7294, 0.7412, 0.7843, 1)
+        ),
+        borderControlHover: UndDynamicColor(
+            light: UndRGBA(0.4902, 0.502, 0.5412, 1),
+            dark: UndRGBA(0.451, 0.4627, 0.502, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        borderDefault: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.2863, 0.302, 0.3255, 1),
+            lightMore: UndRGBA(0.5373, 0.549, 0.5882, 1),
+            darkMore: UndRGBA(0.4, 0.4118, 0.451, 1)
+        ),
+        borderStrong: UndDynamicColor(
+            light: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            dark: UndRGBA(0.3451, 0.3529, 0.3843, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        borderSubtle: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.098),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 0.098),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
+        ),
+        dataviz1: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataviz2: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataviz3: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataviz4: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataviz5: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataviz6: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataviz7: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataviz8: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        datavizAxis: UndDynamicColor(
+            light: UndRGBA(0, 0.0196, 0.1647, 0.216),
+            dark: UndRGBA(0.9059, 0.9176, 0.9961, 0.295),
+            lightMore: UndRGBA(0, 0.0196, 0.1647, 0.216),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9961, 0.295)
+        ),
+        datavizGridline: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0549, 0.2784, 0.087),
+            dark: UndRGBA(0.902, 0.9255, 1, 0.161),
+            lightMore: UndRGBA(0.0078, 0.0549, 0.2784, 0.087),
+            darkMore: UndRGBA(0.902, 0.9255, 1, 0.161)
+        ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            dark: UndRGBA(0, 0, 0, 0.3),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            darkMore: UndRGBA(0, 0, 0, 0.3)
+        ),
+        fgDefault: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.8745, 0.8863, 0.898, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.8745, 0.8863, 0.898, 1)
+        ),
+        fgDisabled: UndDynamicColor(
+            light: UndRGBA(0.6431, 0.6902, 0.7373, 1),
+            dark: UndRGBA(0.4353, 0.4549, 0.4863, 1),
+            lightMore: UndRGBA(0.6431, 0.6902, 0.7373, 1),
+            darkMore: UndRGBA(0.4353, 0.4549, 0.4863, 1)
+        ),
+        fgInverse: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1216, 0.1216, 0.1333, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1216, 0.1216, 0.1333, 1)
+        ),
+        fgMuted: UndDynamicColor(
+            light: UndRGBA(0.2667, 0.3333, 0.3922, 1),
+            dark: UndRGBA(0.6902, 0.7098, 0.7333, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        fgOnAccent: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(0, 0, 0, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(0, 0, 0, 1)
+        ),
+        fgSubtle: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.5216, 0.5647, 1),
+            dark: UndRGBA(0.502, 0.5176, 0.5333, 1),
+            lightMore: UndRGBA(0.3843, 0.3922, 0.4314, 1),
+            darkMore: UndRGBA(0.7294, 0.7412, 0.7843, 1)
+        ),
+        focusRing: UndDynamicColor(
+            light: UndRGBA(0, 0.3922, 0.8784, 1),
+            dark: UndRGBA(0.1412, 0.5176, 0.9725, 1),
+            lightMore: UndRGBA(0, 0.3922, 0.8784, 1),
+            darkMore: UndRGBA(0.1412, 0.5176, 0.9725, 1)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0, 0.3922, 0.8784, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0, 0.3922, 0.8784, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.8745, 0.8863, 0.898, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.8745, 0.8863, 0.898, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.6431, 0.6902, 0.7373, 1),
+            dark: UndRGBA(0.4353, 0.4549, 0.4863, 1),
+            lightMore: UndRGBA(0.6431, 0.6902, 0.7373, 1),
+            darkMore: UndRGBA(0.4353, 0.4549, 0.4863, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.3059, 0.3765, 0.4353, 1),
+            dark: UndRGBA(0.6667, 0.6863, 0.7098, 1),
+            lightMore: UndRGBA(0.3059, 0.3765, 0.4353, 1),
+            darkMore: UndRGBA(0.6667, 0.6863, 0.7098, 1)
+        ),
+        linkDefault: UndDynamicColor(
+            light: UndRGBA(0, 0.3412, 0.8235, 1),
+            dark: UndRGBA(0.2431, 0.6196, 0.9843, 1),
+            lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        linkVisited: UndDynamicColor(
+            light: UndRGBA(0, 0.3412, 0.8235, 1),
+            dark: UndRGBA(0.2431, 0.6196, 0.9843, 1),
+            lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        materialChromeBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1216, 0.1216, 0.1333, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1216, 0.1216, 0.1333, 1)
+        ),
+        materialChromeBorder: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.2863, 0.302, 0.3255, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        materialChromeHighlight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0),
+            dark: UndRGBA(0, 0, 0, 0),
+            lightMore: UndRGBA(0, 0, 0, 0),
+            darkMore: UndRGBA(0, 0, 0, 0)
+        ),
+        materialRegularBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1216, 0.1216, 0.1333, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1216, 0.1216, 0.1333, 1)
+        ),
+        materialRegularBorder: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.2863, 0.302, 0.3255, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        materialThickBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1216, 0.1216, 0.1333, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1216, 0.1216, 0.1333, 1)
+        ),
+        materialThickBorder: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.2863, 0.302, 0.3255, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        materialThinBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1216, 0.1216, 0.1333, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1216, 0.1216, 0.1333, 1)
+        ),
+        materialThinBorder: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.2863, 0.302, 0.3255, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        selectionBg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.3725, 0.7922, 0.169),
+            dark: UndRGBA(0.1333, 0.5686, 1, 0.385),
+            lightMore: UndRGBA(0.0039, 0.3725, 0.7922, 0.169),
+            darkMore: UndRGBA(0.1333, 0.5686, 1, 0.385)
+        ),
+        statusDangerBg: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 0.247),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 0.247)
+        ),
+        statusDangerBgHover: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.7569, 0.8, 1),
+            dark: UndRGBA(0.3216, 0.149, 0.1725, 1),
+            lightMore: UndRGBA(0.8902, 0.7569, 0.8, 1),
+            darkMore: UndRGBA(0.3216, 0.149, 0.1725, 1)
+        ),
+        statusDangerBorder: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        statusDangerFg: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        statusDangerFgStrong: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        statusDangerOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0392, 0.0745, 0.0902, 1)
+        ),
+        statusDangerSolid: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        statusDangerSolidHover: UndDynamicColor(
+            light: UndRGBA(0.7569, 0.0824, 0.1961, 1),
+            dark: UndRGBA(0.9686, 0.3412, 0.4118, 1),
+            lightMore: UndRGBA(0.7569, 0.0824, 0.1961, 1),
+            darkMore: UndRGBA(0.9686, 0.3412, 0.4118, 1)
+        ),
+        statusInfoBg: UndDynamicColor(
+            light: UndRGBA(0, 0.5098, 0.9843, 0.2),
+            dark: UndRGBA(0, 0.5098, 0.9843, 0.247),
+            lightMore: UndRGBA(0, 0.5098, 0.9843, 0.2),
+            darkMore: UndRGBA(0, 0.5098, 0.9843, 0.247)
+        ),
+        statusInfoBgHover: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.8353, 0.9412, 1),
+            dark: UndRGBA(0.0941, 0.2157, 0.3294, 1),
+            lightMore: UndRGBA(0.7216, 0.8353, 0.9412, 1),
+            darkMore: UndRGBA(0.0941, 0.2157, 0.3294, 1)
+        ),
+        statusInfoBorder: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        statusInfoFg: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        statusInfoFgStrong: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        statusInfoOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        statusInfoSolid: UndDynamicColor(
+            light: UndRGBA(0, 0.3922, 0.8784, 1),
+            dark: UndRGBA(0, 0.3922, 0.8784, 1),
+            lightMore: UndRGBA(0, 0.3922, 0.8784, 1),
+            darkMore: UndRGBA(0, 0.3922, 0.8784, 1)
+        ),
+        statusInfoSolidHover: UndDynamicColor(
+            light: UndRGBA(0, 0.3333, 0.7451, 1),
+            dark: UndRGBA(0, 0.3333, 0.7451, 1),
+            lightMore: UndRGBA(0, 0.3333, 0.7451, 1),
+            darkMore: UndRGBA(0, 0.3333, 0.7451, 1)
+        ),
+        statusSuccessBg: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 0.2),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 0.247),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 0.2),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 0.247)
+        ),
+        statusSuccessBgHover: UndDynamicColor(
+            light: UndRGBA(0.7294, 0.8549, 0.7765, 1),
+            dark: UndRGBA(0.1059, 0.2353, 0.1255, 1),
+            lightMore: UndRGBA(0.7294, 0.8549, 0.7765, 1),
+            darkMore: UndRGBA(0.1059, 0.2353, 0.1255, 1)
+        ),
+        statusSuccessBorder: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        statusSuccessFg: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        statusSuccessFgStrong: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        statusSuccessOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        statusSuccessSolid: UndDynamicColor(
+            light: UndRGBA(0.051, 0.5255, 0.149, 1),
+            dark: UndRGBA(0.051, 0.5255, 0.149, 1),
+            lightMore: UndRGBA(0.051, 0.5255, 0.149, 1),
+            darkMore: UndRGBA(0.051, 0.5255, 0.149, 1)
+        ),
+        statusSuccessSolidHover: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.4471, 0.1255, 1),
+            dark: UndRGBA(0.0431, 0.4471, 0.1255, 1),
+            lightMore: UndRGBA(0.0431, 0.4471, 0.1255, 1),
+            darkMore: UndRGBA(0.0431, 0.4471, 0.1255, 1)
+        ),
+        statusWarningBg: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            dark: UndRGBA(0.8863, 0.6431, 0, 0.247),
+            lightMore: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            darkMore: UndRGBA(0.8863, 0.6431, 0, 0.247)
+        ),
+        statusWarningBgHover: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.8627, 0.7529, 1),
+            dark: UndRGBA(0.302, 0.2471, 0.098, 1),
+            lightMore: UndRGBA(0.8902, 0.8627, 0.7529, 1),
+            darkMore: UndRGBA(0.302, 0.2471, 0.098, 1)
+        ),
+        statusWarningBorder: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        statusWarningFg: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        statusWarningFgStrong: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        statusWarningOnSolid: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.0392, 0.0745, 0.0902, 1)
+        ),
+        statusWarningSolid: UndDynamicColor(
+            light: UndRGBA(0.9137, 0.6863, 0.0314, 1),
+            dark: UndRGBA(0.949, 0.7529, 0.0431, 1),
+            lightMore: UndRGBA(0.9137, 0.6863, 0.0314, 1),
+            darkMore: UndRGBA(0.949, 0.7529, 0.0431, 1)
+        ),
+        statusWarningSolidHover: UndDynamicColor(
+            light: UndRGBA(0.7765, 0.5843, 0.0275, 1),
+            dark: UndRGBA(0.9569, 0.7882, 0.1882, 1),
+            lightMore: UndRGBA(0.7765, 0.5843, 0.0275, 1),
+            darkMore: UndRGBA(0.9569, 0.7882, 0.1882, 1)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.047),
+            dark: UndRGBA(0.0667, 0.0667, 0.0706, 0.498),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.047),
+            darkMore: UndRGBA(0.0667, 0.0667, 0.0706, 0.498)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.2667, 0.3333, 0.3922, 1),
+            dark: UndRGBA(0.6902, 0.7098, 0.7333, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.047),
+            dark: UndRGBA(0.0667, 0.0667, 0.0706, 0.498),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.047),
+            darkMore: UndRGBA(0.0667, 0.0667, 0.0706, 0.498)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0, 0.3412, 0.8235, 1),
+            dark: UndRGBA(0.2431, 0.6196, 0.9843, 1),
+            lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.2667, 0.3333, 0.3922, 1),
+            dark: UndRGBA(0.6902, 0.7098, 0.7333, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.8745, 0.8863, 0.898, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.8745, 0.8863, 0.898, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0, 0.3922, 0.8784, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0, 0.3922, 0.8784, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            dark: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            lightMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            darkMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6157, 0.8157, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0314, 0.6157, 0.8157, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 0.2),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 0.298),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 0.2),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 0.298)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.3922, 0.4627, 0.5216, 1),
+            dark: UndRGBA(0.4549, 0.5255, 0.5843, 1),
+            lightMore: UndRGBA(0.3922, 0.4627, 0.5216, 1),
+            darkMore: UndRGBA(0.4549, 0.5255, 0.5843, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.051, 0.5255, 0.149, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.051, 0.5255, 0.149, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            dark: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            lightMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            darkMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.702, 0.2902, 0.0039, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.702, 0.2902, 0.0039, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            dark: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            lightMore: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            darkMore: UndRGBA(0.902, 0.2196, 0.702, 0.2)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.7529, 0.1333, 0.5804, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.7529, 0.1333, 0.5804, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.3961, 0, 0.3255, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.3961, 0, 0.3255, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.3961, 0, 0.3255, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.3961, 0, 0.3255, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            dark: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            lightMore: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            darkMore: UndRGBA(0.4745, 0.3216, 1, 0.2)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.451, 0.251, 0.9961, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.451, 0.251, 0.9961, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            dark: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            darkMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            dark: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            lightMore: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            darkMore: UndRGBA(0.8863, 0.6431, 0, 0.2)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.7725, 0.5255, 0, 1),
+            dark: UndRGBA(0.7059, 0.4667, 0, 1),
+            lightMore: UndRGBA(0.7725, 0.5255, 0, 1),
+            darkMore: UndRGBA(0.7059, 0.4667, 0, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        )
+    )
     public static let ujala = UndColorRoles(
         accentBg: UndDynamicColor(
             light: UndRGBA(0.9373, 0.949, 0.9961, 1),
@@ -208,11 +1633,29 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.9882, 0.9922, 0.9961, 1),
             darkMore: UndRGBA(0.0549, 0.0549, 0.0588, 1)
         ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0824, 0.0824, 0.0902, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0824, 0.0824, 0.0902, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0, 0.0745, 0.3569, 0.055),
+            dark: UndRGBA(0.9059, 0.9333, 0.9961, 0.13),
+            lightMore: UndRGBA(0, 0.0745, 0.3569, 0.055),
+            darkMore: UndRGBA(0.9059, 0.9333, 0.9961, 0.13)
+        ),
         bgInverse: UndDynamicColor(
             light: UndRGBA(0.1373, 0.1451, 0.1725, 1),
             dark: UndRGBA(0.9176, 0.9255, 0.9686, 1),
             lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
             darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            dark: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            lightMore: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            darkMore: UndRGBA(0.8667, 0.1137, 0.1725, 1)
         ),
         bgMuted: UndDynamicColor(
             light: UndRGBA(0.9451, 0.949, 0.9647, 1),
@@ -238,11 +1681,23 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.0431, 0.051, 0.0863, 0.45),
             darkMore: UndRGBA(0, 0, 0, 0.6)
         ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0549, 0.2784, 0.087),
+            dark: UndRGBA(0.902, 0.9255, 1, 0.161),
+            lightMore: UndRGBA(0.0078, 0.0549, 0.2784, 0.087),
+            darkMore: UndRGBA(0.902, 0.9255, 1, 0.161)
+        ),
         bgRaised: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(0.1176, 0.1216, 0.1294, 1),
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(0.1176, 0.1216, 0.1294, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.8784, 0.8863, 0.9059, 1),
+            dark: UndRGBA(0.1725, 0.1765, 0.1922, 1),
+            lightMore: UndRGBA(0.8784, 0.8863, 0.9059, 1),
+            darkMore: UndRGBA(0.1725, 0.1765, 0.1922, 1)
         ),
         bgSubtle: UndDynamicColor(
             light: UndRGBA(0.9765, 0.9765, 0.9843, 1),
@@ -255,6 +1710,12 @@ extension UndColorRoles {
             dark: UndRGBA(0.0824, 0.0824, 0.0902, 1),
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(0.0824, 0.0824, 0.0902, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.8471, 0.8667, 1),
+            dark: UndRGBA(0.2118, 0.2157, 0.2314, 1),
+            lightMore: UndRGBA(0.8392, 0.8471, 0.8667, 1),
+            darkMore: UndRGBA(0.2118, 0.2157, 0.2314, 1)
         ),
         borderControl: UndDynamicColor(
             light: UndRGBA(0.5373, 0.549, 0.5882, 1),
@@ -285,6 +1746,342 @@ extension UndColorRoles {
             dark: UndRGBA(0.2118, 0.2157, 0.2314, 1),
             lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
             darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
         ),
         dataviz1: UndDynamicColor(
             light: UndRGBA(0.3137, 0.2941, 0.949, 1),
@@ -346,6 +2143,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.0078, 0.0549, 0.2784, 0.087),
             darkMore: UndRGBA(0.902, 0.9255, 1, 0.161)
         ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            dark: UndRGBA(0, 0, 0, 0.3),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            darkMore: UndRGBA(0, 0, 0, 0.3)
+        ),
         fgDefault: UndDynamicColor(
             light: UndRGBA(0.1373, 0.1451, 0.1725, 1),
             dark: UndRGBA(0.9176, 0.9255, 0.9686, 1),
@@ -376,6 +2179,18 @@ extension UndColorRoles {
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(1, 1, 1, 1)
         ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(0, 0, 0, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(0, 0, 0, 1)
+        ),
         fgSubtle: UndDynamicColor(
             light: UndRGBA(0.4902, 0.502, 0.5412, 1),
             dark: UndRGBA(0.451, 0.4627, 0.502, 1),
@@ -387,6 +2202,30 @@ extension UndColorRoles {
             dark: UndRGBA(0.6758, 0.7192, 0.999, 1, space: .displayP3),
             lightMore: UndRGBA(0.2941, 0.302, 0.8353, 1),
             darkMore: UndRGBA(0.6758, 0.7192, 0.999, 1, space: .displayP3)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.2941, 0.302, 0.8353, 1),
+            dark: UndRGBA(0.6758, 0.7192, 0.999, 1, space: .displayP3),
+            lightMore: UndRGBA(0.102, 0.102, 0.3451, 1),
+            darkMore: UndRGBA(0.9096, 0.9241, 0.9977, 1, space: .displayP3)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            dark: UndRGBA(0.9176, 0.9255, 0.9686, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            dark: UndRGBA(0.3451, 0.3529, 0.3843, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.3843, 0.3922, 0.4314, 1),
+            dark: UndRGBA(0.7294, 0.7412, 0.7843, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
         ),
         linkDefault: UndDynamicColor(
             light: UndRGBA(0.2941, 0.302, 0.8353, 1),
@@ -490,6 +2329,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.2941, 0.0235, 0.0353, 1),
             darkMore: UndRGBA(0.9985, 0.9003, 0.8863, 1, space: .displayP3)
         ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.1176, 0.1529, 1),
+            dark: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3),
+            lightMore: UndRGBA(0.7216, 0.1176, 0.1529, 1),
+            darkMore: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3)
+        ),
         statusDangerOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(1, 1, 1, 1),
@@ -537,6 +2382,12 @@ extension UndColorRoles {
             dark: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3),
             lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
             darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0.1385, 0.3875, 0.7163, 1, space: .displayP3),
+            dark: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3),
+            lightMore: UndRGBA(0.1385, 0.3875, 0.7163, 1, space: .displayP3),
+            darkMore: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3)
         ),
         statusInfoOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
@@ -586,6 +2437,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.056, 0.1794, 0.0832, 1, space: .displayP3),
             darkMore: UndRGBA(0.8549, 0.9608, 0.8784, 1)
         ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
+            dark: UndRGBA(0.498, 0.8314, 0.5922, 1),
+            lightMore: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
+            darkMore: UndRGBA(0.498, 0.8314, 0.5922, 1)
+        ),
         statusSuccessOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(1, 1, 1, 1),
@@ -634,6 +2491,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
             darkMore: UndRGBA(0.9882, 0.9176, 0.8039, 1)
         ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.5069, 0.3634, 0.0036, 1, space: .displayP3),
+            dark: UndRGBA(0.9137, 0.7059, 0.3294, 1),
+            lightMore: UndRGBA(0.5069, 0.3634, 0.0036, 1, space: .displayP3),
+            darkMore: UndRGBA(0.9137, 0.7059, 0.3294, 1)
+        ),
         statusWarningOnSolid: UndDynamicColor(
             light: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
             dark: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
@@ -651,6 +2514,354 @@ extension UndColorRoles {
             dark: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3),
             lightMore: UndRGBA(0.8842, 0.6598, 0.1637, 1, space: .displayP3),
             darkMore: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.9765, 0.9843, 1),
+            dark: UndRGBA(0.0824, 0.0824, 0.0902, 1),
+            lightMore: UndRGBA(0.9765, 0.9765, 0.9843, 1),
+            darkMore: UndRGBA(0.0824, 0.0824, 0.0902, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.3843, 0.3922, 0.4314, 1),
+            dark: UndRGBA(0.7294, 0.7412, 0.7843, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.9765, 0.9843, 1),
+            dark: UndRGBA(0.0824, 0.0824, 0.0902, 1),
+            lightMore: UndRGBA(0.9765, 0.9765, 0.9843, 1),
+            darkMore: UndRGBA(0.0824, 0.0824, 0.0902, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.2941, 0.302, 0.8353, 1),
+            dark: UndRGBA(0.6758, 0.7192, 0.999, 1, space: .displayP3),
+            lightMore: UndRGBA(0.102, 0.102, 0.3451, 1),
+            darkMore: UndRGBA(0.9096, 0.9241, 0.9977, 1, space: .displayP3)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.3843, 0.3922, 0.4314, 1),
+            dark: UndRGBA(0.7294, 0.7412, 0.7843, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            dark: UndRGBA(0.9176, 0.9255, 0.9686, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0, 0.3922, 0.8784, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0, 0.3922, 0.8784, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            dark: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            lightMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            darkMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6157, 0.8157, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0314, 0.6157, 0.8157, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 0.2),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 0.298),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 0.2),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 0.298)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.3922, 0.4627, 0.5216, 1),
+            dark: UndRGBA(0.4549, 0.5255, 0.5843, 1),
+            lightMore: UndRGBA(0.3922, 0.4627, 0.5216, 1),
+            darkMore: UndRGBA(0.4549, 0.5255, 0.5843, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.051, 0.5255, 0.149, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.051, 0.5255, 0.149, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            dark: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            lightMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            darkMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.702, 0.2902, 0.0039, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.702, 0.2902, 0.0039, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            dark: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            lightMore: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            darkMore: UndRGBA(0.902, 0.2196, 0.702, 0.2)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.7529, 0.1333, 0.5804, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.7529, 0.1333, 0.5804, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.3961, 0, 0.3255, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.3961, 0, 0.3255, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.3961, 0, 0.3255, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.3961, 0, 0.3255, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            dark: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            lightMore: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            darkMore: UndRGBA(0.4745, 0.3216, 1, 0.2)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.451, 0.251, 0.9961, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.451, 0.251, 0.9961, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            dark: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            darkMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            dark: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            lightMore: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            darkMore: UndRGBA(0.8863, 0.6431, 0, 0.2)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.7725, 0.5255, 0, 1),
+            dark: UndRGBA(0.7059, 0.4667, 0, 1),
+            lightMore: UndRGBA(0.7725, 0.5255, 0, 1),
+            darkMore: UndRGBA(0.7059, 0.4667, 0, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
         )
     )
     public static let kesar = UndColorRoles(
@@ -708,11 +2919,29 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.9922, 0.9922, 0.9882, 1),
             darkMore: UndRGBA(0.0588, 0.0549, 0.0549, 1)
         ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0863, 0.0824, 0.0824, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0863, 0.0824, 0.0824, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0.2706, 0.1373, 0.0039, 0.059),
+            dark: UndRGBA(0.9961, 0.9333, 0.902, 0.126),
+            lightMore: UndRGBA(0.2706, 0.1373, 0.0039, 0.059),
+            darkMore: UndRGBA(0.9961, 0.9333, 0.902, 0.126)
+        ),
         bgInverse: UndDynamicColor(
             light: UndRGBA(0.1608, 0.1412, 0.1294, 1),
             dark: UndRGBA(0.949, 0.9216, 0.9059, 1),
             lightMore: UndRGBA(0.1608, 0.1412, 0.1294, 1),
             darkMore: UndRGBA(0.949, 0.9216, 0.9059, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            dark: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            lightMore: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            darkMore: UndRGBA(0.8667, 0.1137, 0.1725, 1)
         ),
         bgMuted: UndDynamicColor(
             light: UndRGBA(0.9569, 0.949, 0.9412, 1),
@@ -738,11 +2967,23 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.0431, 0.051, 0.0863, 0.45),
             darkMore: UndRGBA(0, 0, 0, 0.6)
         ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.2235, 0.0941, 0.0078, 0.091),
+            dark: UndRGBA(1, 0.949, 0.9216, 0.153),
+            lightMore: UndRGBA(0.2235, 0.0941, 0.0078, 0.091),
+            darkMore: UndRGBA(1, 0.949, 0.9216, 0.153)
+        ),
         bgRaised: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(0.1255, 0.1176, 0.1137, 1),
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(0.1255, 0.1176, 0.1137, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.8941, 0.8824, 0.8745, 1),
+            dark: UndRGBA(0.1843, 0.1765, 0.1686, 1),
+            lightMore: UndRGBA(0.8941, 0.8824, 0.8745, 1),
+            darkMore: UndRGBA(0.1843, 0.1765, 0.1686, 1)
         ),
         bgSubtle: UndDynamicColor(
             light: UndRGBA(0.9804, 0.9765, 0.9725, 1),
@@ -755,6 +2996,12 @@ extension UndColorRoles {
             dark: UndRGBA(0.0863, 0.0824, 0.0824, 1),
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(0.0863, 0.0824, 0.0824, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.8431, 0.8353, 1),
+            dark: UndRGBA(0.2235, 0.2118, 0.2039, 1),
+            lightMore: UndRGBA(0.8588, 0.8431, 0.8353, 1),
+            darkMore: UndRGBA(0.2235, 0.2118, 0.2039, 1)
         ),
         borderControl: UndDynamicColor(
             light: UndRGBA(0.5686, 0.5451, 0.5294, 1),
@@ -785,6 +3032,342 @@ extension UndColorRoles {
             dark: UndRGBA(0.2235, 0.2118, 0.2039, 1),
             lightMore: UndRGBA(0.7255, 0.7059, 0.6902, 1),
             darkMore: UndRGBA(0.3686, 0.3529, 0.3373, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
         ),
         dataviz1: UndDynamicColor(
             light: UndRGBA(0.3137, 0.2941, 0.949, 1),
@@ -846,6 +3429,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.2235, 0.0941, 0.0078, 0.091),
             darkMore: UndRGBA(1, 0.949, 0.9216, 0.153)
         ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            dark: UndRGBA(0, 0, 0, 0.3),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            darkMore: UndRGBA(0, 0, 0, 0.3)
+        ),
         fgDefault: UndDynamicColor(
             light: UndRGBA(0.1608, 0.1412, 0.1294, 1),
             dark: UndRGBA(0.949, 0.9216, 0.9059, 1),
@@ -876,6 +3465,18 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.229, 0.1052, 0.0017, 1, space: .displayP3),
             darkMore: UndRGBA(0.229, 0.1052, 0.0017, 1, space: .displayP3)
         ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(0, 0, 0, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(0, 0, 0, 1)
+        ),
         fgSubtle: UndDynamicColor(
             light: UndRGBA(0.5216, 0.498, 0.4824, 1),
             dark: UndRGBA(0.4824, 0.4588, 0.4392, 1),
@@ -885,6 +3486,30 @@ extension UndColorRoles {
         focusRing: UndDynamicColor(
             light: UndRGBA(0.1608, 0.1412, 0.1294, 1),
             dark: UndRGBA(0.949, 0.9216, 0.9059, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1294, 1),
+            darkMore: UndRGBA(0.949, 0.9216, 0.9059, 1)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.5819, 0.3027, 0.0044, 1, space: .displayP3),
+            dark: UndRGBA(0.9645, 0.6566, 0.415, 1, space: .displayP3),
+            lightMore: UndRGBA(0.229, 0.1052, 0.0017, 1, space: .displayP3),
+            darkMore: UndRGBA(0.9991, 0.9075, 0.8384, 1, space: .displayP3)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.1608, 0.1412, 0.1294, 1),
+            dark: UndRGBA(0.949, 0.9216, 0.9059, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1294, 1),
+            darkMore: UndRGBA(0.949, 0.9216, 0.9059, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.7255, 0.7059, 0.6902, 1),
+            dark: UndRGBA(0.3686, 0.3529, 0.3373, 1),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6902, 1),
+            darkMore: UndRGBA(0.3686, 0.3529, 0.3373, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.4118, 0.3882, 0.3725, 1),
+            dark: UndRGBA(0.7647, 0.7373, 0.7176, 1),
             lightMore: UndRGBA(0.1608, 0.1412, 0.1294, 1),
             darkMore: UndRGBA(0.949, 0.9216, 0.9059, 1)
         ),
@@ -990,6 +3615,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.2941, 0.0235, 0.0353, 1),
             darkMore: UndRGBA(0.9985, 0.9003, 0.8863, 1, space: .displayP3)
         ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.1176, 0.1529, 1),
+            dark: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3),
+            lightMore: UndRGBA(0.7216, 0.1176, 0.1529, 1),
+            darkMore: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3)
+        ),
         statusDangerOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(1, 1, 1, 1),
@@ -1037,6 +3668,12 @@ extension UndColorRoles {
             dark: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3),
             lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
             darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0.1385, 0.3875, 0.7163, 1, space: .displayP3),
+            dark: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3),
+            lightMore: UndRGBA(0.1385, 0.3875, 0.7163, 1, space: .displayP3),
+            darkMore: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3)
         ),
         statusInfoOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
@@ -1086,6 +3723,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.056, 0.1794, 0.0832, 1, space: .displayP3),
             darkMore: UndRGBA(0.8549, 0.9608, 0.8784, 1)
         ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
+            dark: UndRGBA(0.498, 0.8314, 0.5922, 1),
+            lightMore: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
+            darkMore: UndRGBA(0.498, 0.8314, 0.5922, 1)
+        ),
         statusSuccessOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(1, 1, 1, 1),
@@ -1134,6 +3777,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
             darkMore: UndRGBA(0.9882, 0.9176, 0.8039, 1)
         ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.5069, 0.3634, 0.0036, 1, space: .displayP3),
+            dark: UndRGBA(0.9137, 0.7059, 0.3294, 1),
+            lightMore: UndRGBA(0.5069, 0.3634, 0.0036, 1, space: .displayP3),
+            darkMore: UndRGBA(0.9137, 0.7059, 0.3294, 1)
+        ),
         statusWarningOnSolid: UndDynamicColor(
             light: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
             dark: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
@@ -1151,6 +3800,354 @@ extension UndColorRoles {
             dark: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3),
             lightMore: UndRGBA(0.8842, 0.6598, 0.1637, 1, space: .displayP3),
             darkMore: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(0.9804, 0.9765, 0.9725, 1),
+            dark: UndRGBA(0.0863, 0.0824, 0.0824, 1),
+            lightMore: UndRGBA(0.9804, 0.9765, 0.9725, 1),
+            darkMore: UndRGBA(0.0863, 0.0824, 0.0824, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.4118, 0.3882, 0.3725, 1),
+            dark: UndRGBA(0.7647, 0.7373, 0.7176, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1294, 1),
+            darkMore: UndRGBA(0.949, 0.9216, 0.9059, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.9804, 0.9765, 0.9725, 1),
+            dark: UndRGBA(0.0863, 0.0824, 0.0824, 1),
+            lightMore: UndRGBA(0.9804, 0.9765, 0.9725, 1),
+            darkMore: UndRGBA(0.0863, 0.0824, 0.0824, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.5819, 0.3027, 0.0044, 1, space: .displayP3),
+            dark: UndRGBA(0.9645, 0.6566, 0.415, 1, space: .displayP3),
+            lightMore: UndRGBA(0.229, 0.1052, 0.0017, 1, space: .displayP3),
+            darkMore: UndRGBA(0.9991, 0.9075, 0.8384, 1, space: .displayP3)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.4118, 0.3882, 0.3725, 1),
+            dark: UndRGBA(0.7647, 0.7373, 0.7176, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1294, 1),
+            darkMore: UndRGBA(0.949, 0.9216, 0.9059, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.1608, 0.1412, 0.1294, 1),
+            dark: UndRGBA(0.949, 0.9216, 0.9059, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1294, 1),
+            darkMore: UndRGBA(0.949, 0.9216, 0.9059, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0, 0.3922, 0.8784, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0, 0.3922, 0.8784, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            dark: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            lightMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            darkMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6157, 0.8157, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0314, 0.6157, 0.8157, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 0.2),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 0.298),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 0.2),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 0.298)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.3922, 0.4627, 0.5216, 1),
+            dark: UndRGBA(0.4549, 0.5255, 0.5843, 1),
+            lightMore: UndRGBA(0.3922, 0.4627, 0.5216, 1),
+            darkMore: UndRGBA(0.4549, 0.5255, 0.5843, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.051, 0.5255, 0.149, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.051, 0.5255, 0.149, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            dark: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            lightMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            darkMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.702, 0.2902, 0.0039, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.702, 0.2902, 0.0039, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            dark: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            lightMore: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            darkMore: UndRGBA(0.902, 0.2196, 0.702, 0.2)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.7529, 0.1333, 0.5804, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.7529, 0.1333, 0.5804, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.3961, 0, 0.3255, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.3961, 0, 0.3255, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.3961, 0, 0.3255, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.3961, 0, 0.3255, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            dark: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            lightMore: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            darkMore: UndRGBA(0.4745, 0.3216, 1, 0.2)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.451, 0.251, 0.9961, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.451, 0.251, 0.9961, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            dark: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            darkMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            dark: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            lightMore: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            darkMore: UndRGBA(0.8863, 0.6431, 0, 0.2)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.7725, 0.5255, 0, 1),
+            dark: UndRGBA(0.7059, 0.4667, 0, 1),
+            lightMore: UndRGBA(0.7725, 0.5255, 0, 1),
+            darkMore: UndRGBA(0.7059, 0.4667, 0, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
         )
     )
     public static let neem = UndColorRoles(
@@ -1208,11 +4205,29 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.9882, 0.9922, 0.9882, 1),
             darkMore: UndRGBA(0.0549, 0.0549, 0.0549, 1)
         ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0824, 0.0863, 0.0824, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0824, 0.0863, 0.0824, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0, 0.1451, 0, 0.055),
+            dark: UndRGBA(0.9647, 0.9961, 0.9647, 0.122),
+            lightMore: UndRGBA(0, 0.1451, 0, 0.055),
+            darkMore: UndRGBA(0.9647, 0.9961, 0.9647, 0.122)
+        ),
         bgInverse: UndDynamicColor(
             light: UndRGBA(0.1333, 0.149, 0.1373, 1),
             dark: UndRGBA(0.9137, 0.9373, 0.9176, 1),
             lightMore: UndRGBA(0.1333, 0.149, 0.1373, 1),
             darkMore: UndRGBA(0.9137, 0.9373, 0.9176, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            dark: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            lightMore: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            darkMore: UndRGBA(0.8667, 0.1137, 0.1725, 1)
         ),
         bgMuted: UndDynamicColor(
             light: UndRGBA(0.9451, 0.9529, 0.9451, 1),
@@ -1238,11 +4253,23 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.0431, 0.051, 0.0863, 0.45),
             darkMore: UndRGBA(0, 0, 0, 0.6)
         ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.098, 0.0078, 0.087),
+            dark: UndRGBA(0.9686, 0.9922, 0.9686, 0.15),
+            lightMore: UndRGBA(0.0078, 0.098, 0.0078, 0.087),
+            darkMore: UndRGBA(0.9686, 0.9922, 0.9686, 0.15)
+        ),
         bgRaised: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(0.1176, 0.1216, 0.1176, 1),
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(0.1176, 0.1216, 0.1176, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.8784, 0.8902, 0.8784, 1),
+            dark: UndRGBA(0.1725, 0.1804, 0.1725, 1),
+            lightMore: UndRGBA(0.8784, 0.8902, 0.8784, 1),
+            darkMore: UndRGBA(0.1725, 0.1804, 0.1725, 1)
         ),
         bgSubtle: UndDynamicColor(
             light: UndRGBA(0.9725, 0.9804, 0.9765, 1),
@@ -1255,6 +4282,12 @@ extension UndColorRoles {
             dark: UndRGBA(0.0824, 0.0863, 0.0824, 1),
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(0.0824, 0.0863, 0.0824, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.851, 0.8392, 1),
+            dark: UndRGBA(0.2078, 0.2196, 0.2078, 1),
+            lightMore: UndRGBA(0.8392, 0.851, 0.8392, 1),
+            darkMore: UndRGBA(0.2078, 0.2196, 0.2078, 1)
         ),
         borderControl: UndDynamicColor(
             light: UndRGBA(0.5294, 0.5529, 0.5333, 1),
@@ -1285,6 +4318,342 @@ extension UndColorRoles {
             dark: UndRGBA(0.2078, 0.2196, 0.2078, 1),
             lightMore: UndRGBA(0.6941, 0.7137, 0.698, 1),
             darkMore: UndRGBA(0.3451, 0.3608, 0.3451, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
         ),
         dataviz1: UndDynamicColor(
             light: UndRGBA(0.3137, 0.2941, 0.949, 1),
@@ -1346,6 +4715,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.0078, 0.098, 0.0078, 0.087),
             darkMore: UndRGBA(0.9686, 0.9922, 0.9686, 0.15)
         ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            dark: UndRGBA(0, 0, 0, 0.3),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            darkMore: UndRGBA(0, 0, 0, 0.3)
+        ),
         fgDefault: UndDynamicColor(
             light: UndRGBA(0.1333, 0.149, 0.1373, 1),
             dark: UndRGBA(0.9137, 0.9373, 0.9176, 1),
@@ -1376,6 +4751,18 @@ extension UndColorRoles {
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(1, 1, 1, 1)
         ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(0, 0, 0, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(0, 0, 0, 1)
+        ),
         fgSubtle: UndDynamicColor(
             light: UndRGBA(0.4863, 0.5059, 0.4863, 1),
             dark: UndRGBA(0.4471, 0.4706, 0.451, 1),
@@ -1387,6 +4774,30 @@ extension UndColorRoles {
             dark: UndRGBA(0.498, 0.8314, 0.5922, 1),
             lightMore: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
             darkMore: UndRGBA(0.498, 0.8314, 0.5922, 1)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
+            dark: UndRGBA(0.498, 0.8314, 0.5922, 1),
+            lightMore: UndRGBA(0.056, 0.1794, 0.0832, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8549, 0.9608, 0.8784, 1)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.1333, 0.149, 0.1373, 1),
+            dark: UndRGBA(0.9137, 0.9373, 0.9176, 1),
+            lightMore: UndRGBA(0.1333, 0.149, 0.1373, 1),
+            darkMore: UndRGBA(0.9137, 0.9373, 0.9176, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.6941, 0.7137, 0.698, 1),
+            dark: UndRGBA(0.3451, 0.3608, 0.3451, 1),
+            lightMore: UndRGBA(0.6941, 0.7137, 0.698, 1),
+            darkMore: UndRGBA(0.3451, 0.3608, 0.3451, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.3804, 0.4, 0.3843, 1),
+            dark: UndRGBA(0.7255, 0.7529, 0.7294, 1),
+            lightMore: UndRGBA(0.1333, 0.149, 0.1373, 1),
+            darkMore: UndRGBA(0.9137, 0.9373, 0.9176, 1)
         ),
         linkDefault: UndDynamicColor(
             light: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
@@ -1490,6 +4901,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.2941, 0.0235, 0.0353, 1),
             darkMore: UndRGBA(0.9985, 0.9003, 0.8863, 1, space: .displayP3)
         ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.1176, 0.1529, 1),
+            dark: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3),
+            lightMore: UndRGBA(0.7216, 0.1176, 0.1529, 1),
+            darkMore: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3)
+        ),
         statusDangerOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(1, 1, 1, 1),
@@ -1537,6 +4954,12 @@ extension UndColorRoles {
             dark: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3),
             lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
             darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0.1385, 0.3875, 0.7163, 1, space: .displayP3),
+            dark: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3),
+            lightMore: UndRGBA(0.1385, 0.3875, 0.7163, 1, space: .displayP3),
+            darkMore: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3)
         ),
         statusInfoOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
@@ -1586,6 +5009,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.056, 0.1794, 0.0832, 1, space: .displayP3),
             darkMore: UndRGBA(0.8549, 0.9608, 0.8784, 1)
         ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
+            dark: UndRGBA(0.498, 0.8314, 0.5922, 1),
+            lightMore: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
+            darkMore: UndRGBA(0.498, 0.8314, 0.5922, 1)
+        ),
         statusSuccessOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(1, 1, 1, 1),
@@ -1634,6 +5063,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
             darkMore: UndRGBA(0.9882, 0.9176, 0.8039, 1)
         ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.5069, 0.3634, 0.0036, 1, space: .displayP3),
+            dark: UndRGBA(0.9137, 0.7059, 0.3294, 1),
+            lightMore: UndRGBA(0.5069, 0.3634, 0.0036, 1, space: .displayP3),
+            darkMore: UndRGBA(0.9137, 0.7059, 0.3294, 1)
+        ),
         statusWarningOnSolid: UndDynamicColor(
             light: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
             dark: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
@@ -1651,6 +5086,354 @@ extension UndColorRoles {
             dark: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3),
             lightMore: UndRGBA(0.8842, 0.6598, 0.1637, 1, space: .displayP3),
             darkMore: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(0.9725, 0.9804, 0.9765, 1),
+            dark: UndRGBA(0.0824, 0.0863, 0.0824, 1),
+            lightMore: UndRGBA(0.9725, 0.9804, 0.9765, 1),
+            darkMore: UndRGBA(0.0824, 0.0863, 0.0824, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.3804, 0.4, 0.3843, 1),
+            dark: UndRGBA(0.7255, 0.7529, 0.7294, 1),
+            lightMore: UndRGBA(0.1333, 0.149, 0.1373, 1),
+            darkMore: UndRGBA(0.9137, 0.9373, 0.9176, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.9725, 0.9804, 0.9765, 1),
+            dark: UndRGBA(0.0824, 0.0863, 0.0824, 1),
+            lightMore: UndRGBA(0.9725, 0.9804, 0.9765, 1),
+            darkMore: UndRGBA(0.0824, 0.0863, 0.0824, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
+            dark: UndRGBA(0.498, 0.8314, 0.5922, 1),
+            lightMore: UndRGBA(0.056, 0.1794, 0.0832, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8549, 0.9608, 0.8784, 1)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.3804, 0.4, 0.3843, 1),
+            dark: UndRGBA(0.7255, 0.7529, 0.7294, 1),
+            lightMore: UndRGBA(0.1333, 0.149, 0.1373, 1),
+            darkMore: UndRGBA(0.9137, 0.9373, 0.9176, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.1333, 0.149, 0.1373, 1),
+            dark: UndRGBA(0.9137, 0.9373, 0.9176, 1),
+            lightMore: UndRGBA(0.1333, 0.149, 0.1373, 1),
+            darkMore: UndRGBA(0.9137, 0.9373, 0.9176, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0, 0.3922, 0.8784, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0, 0.3922, 0.8784, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            dark: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            lightMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            darkMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6157, 0.8157, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0314, 0.6157, 0.8157, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 0.2),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 0.298),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 0.2),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 0.298)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.3922, 0.4627, 0.5216, 1),
+            dark: UndRGBA(0.4549, 0.5255, 0.5843, 1),
+            lightMore: UndRGBA(0.3922, 0.4627, 0.5216, 1),
+            darkMore: UndRGBA(0.4549, 0.5255, 0.5843, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.051, 0.5255, 0.149, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.051, 0.5255, 0.149, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            dark: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            lightMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            darkMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.702, 0.2902, 0.0039, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.702, 0.2902, 0.0039, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            dark: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            lightMore: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            darkMore: UndRGBA(0.902, 0.2196, 0.702, 0.2)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.7529, 0.1333, 0.5804, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.7529, 0.1333, 0.5804, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.3961, 0, 0.3255, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.3961, 0, 0.3255, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.3961, 0, 0.3255, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.3961, 0, 0.3255, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            dark: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            lightMore: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            darkMore: UndRGBA(0.4745, 0.3216, 1, 0.2)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.451, 0.251, 0.9961, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.451, 0.251, 0.9961, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            dark: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            darkMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            dark: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            lightMore: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            darkMore: UndRGBA(0.8863, 0.6431, 0, 0.2)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.7725, 0.5255, 0, 1),
+            dark: UndRGBA(0.7059, 0.4667, 0, 1),
+            lightMore: UndRGBA(0.7725, 0.5255, 0, 1),
+            darkMore: UndRGBA(0.7059, 0.4667, 0, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
         )
     )
     public static let mitti = UndColorRoles(
@@ -1708,11 +5491,29 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.9922, 0.9804, 0.9569, 1),
             darkMore: UndRGBA(0.0588, 0.0549, 0.051, 1)
         ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0863, 0.0824, 0.0784, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0863, 0.0824, 0.0784, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0.2706, 0.1373, 0.0039, 0.059),
+            dark: UndRGBA(0.9961, 0.9333, 0.902, 0.126),
+            lightMore: UndRGBA(0.2706, 0.1373, 0.0039, 0.059),
+            darkMore: UndRGBA(0.9961, 0.9333, 0.902, 0.126)
+        ),
         bgInverse: UndDynamicColor(
             light: UndRGBA(0.1608, 0.1412, 0.1216, 1),
             dark: UndRGBA(0.949, 0.9255, 0.8941, 1),
             lightMore: UndRGBA(0.1608, 0.1412, 0.1216, 1),
             darkMore: UndRGBA(0.949, 0.9255, 0.8941, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            dark: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            lightMore: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            darkMore: UndRGBA(0.8667, 0.1137, 0.1725, 1)
         ),
         bgMuted: UndDynamicColor(
             light: UndRGBA(0.9569, 0.949, 0.9412, 1),
@@ -1738,11 +5539,23 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.0431, 0.051, 0.0863, 0.45),
             darkMore: UndRGBA(0, 0, 0, 0.6)
         ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.2588, 0.1333, 0.0078, 0.095),
+            dark: UndRGBA(1, 0.949, 0.8745, 0.157),
+            lightMore: UndRGBA(0.2588, 0.1333, 0.0078, 0.095),
+            darkMore: UndRGBA(1, 0.949, 0.8745, 0.157)
+        ),
         bgRaised: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(0.1255, 0.1176, 0.1137, 1),
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(0.1255, 0.1176, 0.1137, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.898, 0.8824, 0.8706, 1),
+            dark: UndRGBA(0.1843, 0.1765, 0.1647, 1),
+            lightMore: UndRGBA(0.898, 0.8824, 0.8706, 1),
+            darkMore: UndRGBA(0.1843, 0.1765, 0.1647, 1)
         ),
         bgSubtle: UndDynamicColor(
             light: UndRGBA(0.9843, 0.9765, 0.9686, 1),
@@ -1755,6 +5568,12 @@ extension UndColorRoles {
             dark: UndRGBA(0.0863, 0.0824, 0.0784, 1),
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(0.0863, 0.0824, 0.0784, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.8431, 0.8275, 1),
+            dark: UndRGBA(0.2235, 0.2118, 0.2, 1),
+            lightMore: UndRGBA(0.8588, 0.8431, 0.8275, 1),
+            darkMore: UndRGBA(0.2235, 0.2118, 0.2, 1)
         ),
         borderControl: UndDynamicColor(
             light: UndRGBA(0.5725, 0.5451, 0.5176, 1),
@@ -1785,6 +5604,342 @@ extension UndColorRoles {
             dark: UndRGBA(0.2235, 0.2118, 0.2, 1),
             lightMore: UndRGBA(0.7255, 0.7059, 0.6784, 1),
             darkMore: UndRGBA(0.3725, 0.3529, 0.3294, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
         ),
         dataviz1: UndDynamicColor(
             light: UndRGBA(0.3137, 0.2941, 0.949, 1),
@@ -1846,6 +6001,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.2588, 0.1333, 0.0078, 0.095),
             darkMore: UndRGBA(1, 0.949, 0.8745, 0.157)
         ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            dark: UndRGBA(0, 0, 0, 0.3),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            darkMore: UndRGBA(0, 0, 0, 0.3)
+        ),
         fgDefault: UndDynamicColor(
             light: UndRGBA(0.1608, 0.1412, 0.1216, 1),
             dark: UndRGBA(0.949, 0.9255, 0.8941, 1),
@@ -1876,6 +6037,18 @@ extension UndColorRoles {
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(1, 1, 1, 1)
         ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(0, 0, 0, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(0, 0, 0, 1)
+        ),
         fgSubtle: UndDynamicColor(
             light: UndRGBA(0.5255, 0.502, 0.4706, 1),
             dark: UndRGBA(0.4824, 0.4588, 0.4275, 1),
@@ -1887,6 +6060,30 @@ extension UndColorRoles {
             dark: UndRGBA(0.9882, 0.6431, 0.5373, 1),
             lightMore: UndRGBA(0.6275, 0.2706, 0.1569, 1),
             darkMore: UndRGBA(0.9882, 0.6431, 0.5373, 1)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.6275, 0.2706, 0.1569, 1),
+            dark: UndRGBA(0.9882, 0.6431, 0.5373, 1),
+            lightMore: UndRGBA(0.251, 0.0902, 0.0392, 1),
+            darkMore: UndRGBA(0.9985, 0.9033, 0.8676, 1, space: .displayP3)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.1608, 0.1412, 0.1216, 1),
+            dark: UndRGBA(0.949, 0.9255, 0.8941, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1216, 1),
+            darkMore: UndRGBA(0.949, 0.9255, 0.8941, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.7255, 0.7059, 0.6784, 1),
+            dark: UndRGBA(0.3725, 0.3529, 0.3294, 1),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6784, 1),
+            darkMore: UndRGBA(0.3725, 0.3529, 0.3294, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.4157, 0.3882, 0.3608, 1),
+            dark: UndRGBA(0.7686, 0.7373, 0.7059, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1216, 1),
+            darkMore: UndRGBA(0.949, 0.9255, 0.8941, 1)
         ),
         linkDefault: UndDynamicColor(
             light: UndRGBA(0.6275, 0.2706, 0.1569, 1),
@@ -1990,6 +6187,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.2941, 0.0235, 0.0353, 1),
             darkMore: UndRGBA(0.9985, 0.9003, 0.8863, 1, space: .displayP3)
         ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.1176, 0.1529, 1),
+            dark: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3),
+            lightMore: UndRGBA(0.7216, 0.1176, 0.1529, 1),
+            darkMore: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3)
+        ),
         statusDangerOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(1, 1, 1, 1),
@@ -2037,6 +6240,12 @@ extension UndColorRoles {
             dark: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3),
             lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
             darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0.1385, 0.3875, 0.7163, 1, space: .displayP3),
+            dark: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3),
+            lightMore: UndRGBA(0.1385, 0.3875, 0.7163, 1, space: .displayP3),
+            darkMore: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3)
         ),
         statusInfoOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
@@ -2086,6 +6295,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.056, 0.1794, 0.0832, 1, space: .displayP3),
             darkMore: UndRGBA(0.8549, 0.9608, 0.8784, 1)
         ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
+            dark: UndRGBA(0.498, 0.8314, 0.5922, 1),
+            lightMore: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
+            darkMore: UndRGBA(0.498, 0.8314, 0.5922, 1)
+        ),
         statusSuccessOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(1, 1, 1, 1),
@@ -2134,6 +6349,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
             darkMore: UndRGBA(0.9882, 0.9176, 0.8039, 1)
         ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.5069, 0.3634, 0.0036, 1, space: .displayP3),
+            dark: UndRGBA(0.9137, 0.7059, 0.3294, 1),
+            lightMore: UndRGBA(0.5069, 0.3634, 0.0036, 1, space: .displayP3),
+            darkMore: UndRGBA(0.9137, 0.7059, 0.3294, 1)
+        ),
         statusWarningOnSolid: UndDynamicColor(
             light: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
             dark: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
@@ -2151,6 +6372,354 @@ extension UndColorRoles {
             dark: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3),
             lightMore: UndRGBA(0.8842, 0.6598, 0.1637, 1, space: .displayP3),
             darkMore: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.9765, 0.9686, 1),
+            dark: UndRGBA(0.0863, 0.0824, 0.0784, 1),
+            lightMore: UndRGBA(0.9843, 0.9765, 0.9686, 1),
+            darkMore: UndRGBA(0.0863, 0.0824, 0.0784, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.4157, 0.3882, 0.3608, 1),
+            dark: UndRGBA(0.7686, 0.7373, 0.7059, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1216, 1),
+            darkMore: UndRGBA(0.949, 0.9255, 0.8941, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.9765, 0.9686, 1),
+            dark: UndRGBA(0.0863, 0.0824, 0.0784, 1),
+            lightMore: UndRGBA(0.9843, 0.9765, 0.9686, 1),
+            darkMore: UndRGBA(0.0863, 0.0824, 0.0784, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.6275, 0.2706, 0.1569, 1),
+            dark: UndRGBA(0.9882, 0.6431, 0.5373, 1),
+            lightMore: UndRGBA(0.251, 0.0902, 0.0392, 1),
+            darkMore: UndRGBA(0.9985, 0.9033, 0.8676, 1, space: .displayP3)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.4157, 0.3882, 0.3608, 1),
+            dark: UndRGBA(0.7686, 0.7373, 0.7059, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1216, 1),
+            darkMore: UndRGBA(0.949, 0.9255, 0.8941, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.1608, 0.1412, 0.1216, 1),
+            dark: UndRGBA(0.949, 0.9255, 0.8941, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1216, 1),
+            darkMore: UndRGBA(0.949, 0.9255, 0.8941, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0, 0.3922, 0.8784, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0, 0.3922, 0.8784, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            dark: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            lightMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            darkMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6157, 0.8157, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0314, 0.6157, 0.8157, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 0.2),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 0.298),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 0.2),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 0.298)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.3922, 0.4627, 0.5216, 1),
+            dark: UndRGBA(0.4549, 0.5255, 0.5843, 1),
+            lightMore: UndRGBA(0.3922, 0.4627, 0.5216, 1),
+            darkMore: UndRGBA(0.4549, 0.5255, 0.5843, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.051, 0.5255, 0.149, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.051, 0.5255, 0.149, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            dark: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            lightMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            darkMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.702, 0.2902, 0.0039, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.702, 0.2902, 0.0039, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            dark: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            lightMore: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            darkMore: UndRGBA(0.902, 0.2196, 0.702, 0.2)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.7529, 0.1333, 0.5804, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.7529, 0.1333, 0.5804, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.3961, 0, 0.3255, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.3961, 0, 0.3255, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.3961, 0, 0.3255, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.3961, 0, 0.3255, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            dark: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            lightMore: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            darkMore: UndRGBA(0.4745, 0.3216, 1, 0.2)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.451, 0.251, 0.9961, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.451, 0.251, 0.9961, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            dark: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            darkMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            dark: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            lightMore: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            darkMore: UndRGBA(0.8863, 0.6431, 0, 0.2)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.7725, 0.5255, 0, 1),
+            dark: UndRGBA(0.7059, 0.4667, 0, 1),
+            lightMore: UndRGBA(0.7725, 0.5255, 0, 1),
+            darkMore: UndRGBA(0.7059, 0.4667, 0, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
         )
     )
     public static let raat = UndColorRoles(
@@ -2208,11 +6777,29 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.0196, 0.0275, 0.0588, 1),
             darkMore: UndRGBA(0.0196, 0.0275, 0.0588, 1)
         ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.0549, 0.0902, 1),
+            dark: UndRGBA(0.0431, 0.0549, 0.0902, 1),
+            lightMore: UndRGBA(0.0431, 0.0549, 0.0902, 1),
+            darkMore: UndRGBA(0.0431, 0.0549, 0.0902, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0.6235, 0.7176, 0.9961, 0.126),
+            dark: UndRGBA(0.6235, 0.7176, 0.9961, 0.126),
+            lightMore: UndRGBA(0.6235, 0.7176, 0.9961, 0.126),
+            darkMore: UndRGBA(0.6235, 0.7176, 0.9961, 0.126)
+        ),
         bgInverse: UndDynamicColor(
             light: UndRGBA(0.9137, 0.9294, 0.9608, 1),
             dark: UndRGBA(0.9137, 0.9294, 0.9608, 1),
             lightMore: UndRGBA(0.9137, 0.9294, 0.9608, 1),
             darkMore: UndRGBA(0.9137, 0.9294, 0.9608, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            dark: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            lightMore: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            darkMore: UndRGBA(0.8667, 0.1137, 0.1725, 1)
         ),
         bgMuted: UndDynamicColor(
             light: UndRGBA(0.0784, 0.0902, 0.1255, 1),
@@ -2238,11 +6825,23 @@ extension UndColorRoles {
             lightMore: UndRGBA(0, 0, 0, 0.6),
             darkMore: UndRGBA(0, 0, 0, 0.6)
         ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.651, 0.749, 1, 0.157),
+            dark: UndRGBA(0.651, 0.749, 1, 0.157),
+            lightMore: UndRGBA(0.651, 0.749, 1, 0.157),
+            darkMore: UndRGBA(0.651, 0.749, 1, 0.157)
+        ),
         bgRaised: UndDynamicColor(
             light: UndRGBA(0.0784, 0.0902, 0.1255, 1),
             dark: UndRGBA(0.0784, 0.0902, 0.1255, 1),
             lightMore: UndRGBA(0.0784, 0.0902, 0.1255, 1),
             darkMore: UndRGBA(0.0784, 0.0902, 0.1255, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.1294, 0.1451, 0.1843, 1),
+            dark: UndRGBA(0.1294, 0.1451, 0.1843, 1),
+            lightMore: UndRGBA(0.1294, 0.1451, 0.1843, 1),
+            darkMore: UndRGBA(0.1294, 0.1451, 0.1843, 1)
         ),
         bgSubtle: UndDynamicColor(
             light: UndRGBA(0.0431, 0.0549, 0.0902, 1),
@@ -2255,6 +6854,12 @@ extension UndColorRoles {
             dark: UndRGBA(0.0431, 0.0549, 0.0902, 1),
             lightMore: UndRGBA(0.0431, 0.0549, 0.0902, 1),
             darkMore: UndRGBA(0.0431, 0.0549, 0.0902, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.1647, 0.1804, 0.2235, 1),
+            dark: UndRGBA(0.1647, 0.1804, 0.2235, 1),
+            lightMore: UndRGBA(0.1647, 0.1804, 0.2235, 1),
+            darkMore: UndRGBA(0.1647, 0.1804, 0.2235, 1)
         ),
         borderControl: UndDynamicColor(
             light: UndRGBA(0.3725, 0.3922, 0.4392, 1),
@@ -2285,6 +6890,342 @@ extension UndColorRoles {
             dark: UndRGBA(0.1647, 0.1804, 0.2235, 1),
             lightMore: UndRGBA(0.3059, 0.3216, 0.3686, 1),
             darkMore: UndRGBA(0.3059, 0.3216, 0.3686, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.2, 0.2, 0.2196, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.2, 0.2, 0.2196, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
         ),
         dataviz1: UndDynamicColor(
             light: UndRGBA(0.3137, 0.2941, 0.949, 1),
@@ -2346,6 +7287,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.651, 0.749, 1, 0.157),
             darkMore: UndRGBA(0.651, 0.749, 1, 0.157)
         ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0.3),
+            dark: UndRGBA(0, 0, 0, 0.3),
+            lightMore: UndRGBA(0, 0, 0, 0.3),
+            darkMore: UndRGBA(0, 0, 0, 0.3)
+        ),
         fgDefault: UndDynamicColor(
             light: UndRGBA(0.9137, 0.9294, 0.9608, 1),
             dark: UndRGBA(0.9137, 0.9294, 0.9608, 1),
@@ -2376,6 +7323,18 @@ extension UndColorRoles {
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(1, 1, 1, 1)
         ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(0, 0, 0, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(0, 0, 0, 1)
+        ),
         fgSubtle: UndDynamicColor(
             light: UndRGBA(0.4235, 0.4392, 0.4902, 1),
             dark: UndRGBA(0.4235, 0.4392, 0.4902, 1),
@@ -2387,6 +7346,30 @@ extension UndColorRoles {
             dark: UndRGBA(0.6758, 0.7192, 0.999, 1, space: .displayP3),
             lightMore: UndRGBA(0.6758, 0.7192, 0.999, 1, space: .displayP3),
             darkMore: UndRGBA(0.6758, 0.7192, 0.999, 1, space: .displayP3)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.6758, 0.7192, 0.999, 1, space: .displayP3),
+            dark: UndRGBA(0.6758, 0.7192, 0.999, 1, space: .displayP3),
+            lightMore: UndRGBA(0.9096, 0.9241, 0.9977, 1, space: .displayP3),
+            darkMore: UndRGBA(0.9096, 0.9241, 0.9977, 1, space: .displayP3)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.9137, 0.9294, 0.9608, 1),
+            dark: UndRGBA(0.9137, 0.9294, 0.9608, 1),
+            lightMore: UndRGBA(0.9137, 0.9294, 0.9608, 1),
+            darkMore: UndRGBA(0.9137, 0.9294, 0.9608, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.3059, 0.3216, 0.3686, 1),
+            dark: UndRGBA(0.3059, 0.3216, 0.3686, 1),
+            lightMore: UndRGBA(0.3059, 0.3216, 0.3686, 1),
+            darkMore: UndRGBA(0.3059, 0.3216, 0.3686, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.7255, 0.7412, 0.7843, 1),
+            dark: UndRGBA(0.7255, 0.7412, 0.7843, 1),
+            lightMore: UndRGBA(0.9137, 0.9294, 0.9608, 1),
+            darkMore: UndRGBA(0.9137, 0.9294, 0.9608, 1)
         ),
         linkDefault: UndDynamicColor(
             light: UndRGBA(0.6758, 0.7192, 0.999, 1, space: .displayP3),
@@ -2490,6 +7473,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.9985, 0.9003, 0.8863, 1, space: .displayP3),
             darkMore: UndRGBA(0.9985, 0.9003, 0.8863, 1, space: .displayP3)
         ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3),
+            dark: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3),
+            lightMore: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3),
+            darkMore: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3)
+        ),
         statusDangerOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(1, 1, 1, 1),
@@ -2537,6 +7526,12 @@ extension UndColorRoles {
             dark: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3),
             lightMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3),
             darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3),
+            dark: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3),
+            lightMore: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3),
+            darkMore: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3)
         ),
         statusInfoOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
@@ -2586,6 +7581,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.8549, 0.9608, 0.8784, 1),
             darkMore: UndRGBA(0.8549, 0.9608, 0.8784, 1)
         ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.498, 0.8314, 0.5922, 1),
+            dark: UndRGBA(0.498, 0.8314, 0.5922, 1),
+            lightMore: UndRGBA(0.498, 0.8314, 0.5922, 1),
+            darkMore: UndRGBA(0.498, 0.8314, 0.5922, 1)
+        ),
         statusSuccessOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(1, 1, 1, 1),
@@ -2634,6 +7635,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.9882, 0.9176, 0.8039, 1),
             darkMore: UndRGBA(0.9882, 0.9176, 0.8039, 1)
         ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.9137, 0.7059, 0.3294, 1),
+            dark: UndRGBA(0.9137, 0.7059, 0.3294, 1),
+            lightMore: UndRGBA(0.9137, 0.7059, 0.3294, 1),
+            darkMore: UndRGBA(0.9137, 0.7059, 0.3294, 1)
+        ),
         statusWarningOnSolid: UndDynamicColor(
             light: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
             dark: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
@@ -2651,6 +7658,354 @@ extension UndColorRoles {
             dark: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3),
             lightMore: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3),
             darkMore: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.0549, 0.0902, 1),
+            dark: UndRGBA(0.0431, 0.0549, 0.0902, 1),
+            lightMore: UndRGBA(0.0431, 0.0549, 0.0902, 1),
+            darkMore: UndRGBA(0.0431, 0.0549, 0.0902, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.7255, 0.7412, 0.7843, 1),
+            dark: UndRGBA(0.7255, 0.7412, 0.7843, 1),
+            lightMore: UndRGBA(0.9137, 0.9294, 0.9608, 1),
+            darkMore: UndRGBA(0.9137, 0.9294, 0.9608, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.0549, 0.0902, 1),
+            dark: UndRGBA(0.0431, 0.0549, 0.0902, 1),
+            lightMore: UndRGBA(0.0431, 0.0549, 0.0902, 1),
+            darkMore: UndRGBA(0.0431, 0.0549, 0.0902, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.8431, 1, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.6863, 0.8431, 1, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.6758, 0.7192, 0.999, 1, space: .displayP3),
+            dark: UndRGBA(0.6758, 0.7192, 0.999, 1, space: .displayP3),
+            lightMore: UndRGBA(0.9096, 0.9241, 0.9977, 1, space: .displayP3),
+            darkMore: UndRGBA(0.9096, 0.9241, 0.9977, 1, space: .displayP3)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.7255, 0.7412, 0.7843, 1),
+            dark: UndRGBA(0.7255, 0.7412, 0.7843, 1),
+            lightMore: UndRGBA(0.9137, 0.9294, 0.9608, 1),
+            darkMore: UndRGBA(0.9137, 0.9294, 0.9608, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.9137, 0.9294, 0.9608, 1),
+            dark: UndRGBA(0.9137, 0.9294, 0.9608, 1),
+            lightMore: UndRGBA(0.9137, 0.9294, 0.9608, 1),
+            darkMore: UndRGBA(0.9137, 0.9294, 0.9608, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.8431, 1, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.6863, 0.8431, 1, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.8431, 1, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.6863, 0.8431, 1, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            dark: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            lightMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            darkMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.4, 0.4157, 0.4471, 0.298),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 0.298),
+            lightMore: UndRGBA(0.4, 0.4157, 0.4471, 0.298),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 0.298)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.4549, 0.5255, 0.5843, 1),
+            dark: UndRGBA(0.4549, 0.5255, 0.5843, 1),
+            lightMore: UndRGBA(0.4549, 0.5255, 0.5843, 1),
+            darkMore: UndRGBA(0.4549, 0.5255, 0.5843, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            dark: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            lightMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            darkMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(0.702, 0.2902, 0.0039, 1),
+            dark: UndRGBA(0.702, 0.2902, 0.0039, 1),
+            lightMore: UndRGBA(0.702, 0.2902, 0.0039, 1),
+            darkMore: UndRGBA(0.702, 0.2902, 0.0039, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            dark: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            lightMore: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            darkMore: UndRGBA(0.902, 0.2196, 0.702, 0.2)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(0.7529, 0.1333, 0.5804, 1),
+            dark: UndRGBA(0.7529, 0.1333, 0.5804, 1),
+            lightMore: UndRGBA(0.7529, 0.1333, 0.5804, 1),
+            darkMore: UndRGBA(0.7529, 0.1333, 0.5804, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            dark: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            lightMore: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            darkMore: UndRGBA(0.4745, 0.3216, 1, 0.2)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.451, 0.251, 0.9961, 1),
+            dark: UndRGBA(0.451, 0.251, 0.9961, 1),
+            lightMore: UndRGBA(0.451, 0.251, 0.9961, 1),
+            darkMore: UndRGBA(0.451, 0.251, 0.9961, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            dark: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            darkMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            dark: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            lightMore: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            darkMore: UndRGBA(0.8863, 0.6431, 0, 0.2)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.7059, 0.4667, 0, 1),
+            dark: UndRGBA(0.7059, 0.4667, 0, 1),
+            lightMore: UndRGBA(0.7059, 0.4667, 0, 1),
+            darkMore: UndRGBA(0.7059, 0.4667, 0, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
         )
     )
     public static let sutra = UndColorRoles(
@@ -2708,11 +8063,29 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.9882, 0.9922, 0.9961, 1),
             darkMore: UndRGBA(0.0549, 0.0549, 0.0588, 1)
         ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0824, 0.0824, 0.0863, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0824, 0.0824, 0.0863, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0.1529, 0.051),
+            dark: UndRGBA(0.9333, 0.9647, 0.9961, 0.126),
+            lightMore: UndRGBA(0, 0, 0.1529, 0.051),
+            darkMore: UndRGBA(0.9333, 0.9647, 0.9961, 0.126)
+        ),
         bgInverse: UndDynamicColor(
             light: UndRGBA(0.1451, 0.1451, 0.149, 1),
             dark: UndRGBA(0.9255, 0.9294, 0.9333, 1),
             lightMore: UndRGBA(0.1451, 0.1451, 0.149, 1),
             darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            dark: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            lightMore: UndRGBA(0.8667, 0.1137, 0.1725, 1),
+            darkMore: UndRGBA(0.8667, 0.1137, 0.1725, 1)
         ),
         bgMuted: UndDynamicColor(
             light: UndRGBA(0.949, 0.949, 0.9569, 1),
@@ -2738,11 +8111,23 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.0431, 0.051, 0.0863, 0.45),
             darkMore: UndRGBA(0, 0, 0, 0.6)
         ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0078, 0.102, 0.083),
+            dark: UndRGBA(0.9725, 0.9725, 1, 0.153),
+            lightMore: UndRGBA(0.0078, 0.0078, 0.102, 0.083),
+            darkMore: UndRGBA(0.9725, 0.9725, 1, 0.153)
+        ),
         bgRaised: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(0.1176, 0.1216, 0.1255, 1),
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(0.1176, 0.1216, 0.1255, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.8824, 0.8863, 0.8902, 1),
+            dark: UndRGBA(0.1765, 0.1765, 0.1804, 1),
+            lightMore: UndRGBA(0.8824, 0.8863, 0.8902, 1),
+            darkMore: UndRGBA(0.1765, 0.1765, 0.1804, 1)
         ),
         bgSubtle: UndDynamicColor(
             light: UndRGBA(0.9765, 0.9765, 0.9843, 1),
@@ -2755,6 +8140,12 @@ extension UndColorRoles {
             dark: UndRGBA(0.0824, 0.0824, 0.0863, 1),
             lightMore: UndRGBA(1, 1, 1, 1),
             darkMore: UndRGBA(0.0824, 0.0824, 0.0863, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.8471, 0.8471, 0.851, 1),
+            dark: UndRGBA(0.2118, 0.2157, 0.2196, 1),
+            lightMore: UndRGBA(0.8471, 0.8471, 0.851, 1),
+            darkMore: UndRGBA(0.2118, 0.2157, 0.2196, 1)
         ),
         borderControl: UndDynamicColor(
             light: UndRGBA(0.549, 0.549, 0.5569, 1),
@@ -2785,6 +8176,342 @@ extension UndColorRoles {
             dark: UndRGBA(0.2118, 0.2157, 0.2196, 1),
             lightMore: UndRGBA(0.7059, 0.7098, 0.7137, 1),
             darkMore: UndRGBA(0.3529, 0.3569, 0.3608, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
         ),
         dataviz1: UndDynamicColor(
             light: UndRGBA(0.3137, 0.2941, 0.949, 1),
@@ -2846,6 +8573,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.0078, 0.0078, 0.102, 0.083),
             darkMore: UndRGBA(0.9725, 0.9725, 1, 0.153)
         ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            dark: UndRGBA(0, 0, 0, 0.3),
+            lightMore: UndRGBA(0.0196, 0.2118, 0.349, 0.1),
+            darkMore: UndRGBA(0, 0, 0, 0.3)
+        ),
         fgDefault: UndDynamicColor(
             light: UndRGBA(0.1451, 0.1451, 0.149, 1),
             dark: UndRGBA(0.9255, 0.9294, 0.9333, 1),
@@ -2876,6 +8609,18 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.9882, 0.9922, 0.9961, 1),
             darkMore: UndRGBA(0.0549, 0.0549, 0.0588, 1)
         ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(0, 0, 0, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(0, 0, 0, 1)
+        ),
         fgSubtle: UndDynamicColor(
             light: UndRGBA(0.502, 0.502, 0.5098, 1),
             dark: UndRGBA(0.4588, 0.4627, 0.4667, 1),
@@ -2885,6 +8630,30 @@ extension UndColorRoles {
         focusRing: UndDynamicColor(
             light: UndRGBA(0.1451, 0.1451, 0.149, 1),
             dark: UndRGBA(0.9255, 0.9294, 0.9333, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.149, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.1385, 0.3875, 0.7163, 1, space: .displayP3),
+            dark: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3),
+            lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.149, 1),
+            dark: UndRGBA(0.9255, 0.9294, 0.9333, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.149, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.7059, 0.7098, 0.7137, 1),
+            dark: UndRGBA(0.3529, 0.3569, 0.3608, 1),
+            lightMore: UndRGBA(0.7059, 0.7098, 0.7137, 1),
+            darkMore: UndRGBA(0.3529, 0.3569, 0.3608, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.3922, 0.3922, 0.4, 1),
+            dark: UndRGBA(0.7412, 0.7412, 0.749, 1),
             lightMore: UndRGBA(0.1451, 0.1451, 0.149, 1),
             darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
         ),
@@ -2990,6 +8759,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.2941, 0.0235, 0.0353, 1),
             darkMore: UndRGBA(0.9985, 0.9003, 0.8863, 1, space: .displayP3)
         ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.1176, 0.1529, 1),
+            dark: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3),
+            lightMore: UndRGBA(0.7216, 0.1176, 0.1529, 1),
+            darkMore: UndRGBA(0.9998, 0.6102, 0.5696, 1, space: .displayP3)
+        ),
         statusDangerOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(1, 1, 1, 1),
@@ -3037,6 +8812,12 @@ extension UndColorRoles {
             dark: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3),
             lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
             darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0.1385, 0.3875, 0.7163, 1, space: .displayP3),
+            dark: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3),
+            lightMore: UndRGBA(0.1385, 0.3875, 0.7163, 1, space: .displayP3),
+            darkMore: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3)
         ),
         statusInfoOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
@@ -3086,6 +8867,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.056, 0.1794, 0.0832, 1, space: .displayP3),
             darkMore: UndRGBA(0.8549, 0.9608, 0.8784, 1)
         ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
+            dark: UndRGBA(0.498, 0.8314, 0.5922, 1),
+            lightMore: UndRGBA(0.1962, 0.4692, 0.2558, 1, space: .displayP3),
+            darkMore: UndRGBA(0.498, 0.8314, 0.5922, 1)
+        ),
         statusSuccessOnSolid: UndDynamicColor(
             light: UndRGBA(1, 1, 1, 1),
             dark: UndRGBA(1, 1, 1, 1),
@@ -3134,6 +8921,12 @@ extension UndColorRoles {
             lightMore: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
             darkMore: UndRGBA(0.9882, 0.9176, 0.8039, 1)
         ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.5069, 0.3634, 0.0036, 1, space: .displayP3),
+            dark: UndRGBA(0.9137, 0.7059, 0.3294, 1),
+            lightMore: UndRGBA(0.5069, 0.3634, 0.0036, 1, space: .displayP3),
+            darkMore: UndRGBA(0.9137, 0.7059, 0.3294, 1)
+        ),
         statusWarningOnSolid: UndDynamicColor(
             light: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
             dark: UndRGBA(0.196, 0.1319, 0.0004, 1, space: .displayP3),
@@ -3151,6 +8944,9356 @@ extension UndColorRoles {
             dark: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3),
             lightMore: UndRGBA(0.8842, 0.6598, 0.1637, 1, space: .displayP3),
             darkMore: UndRGBA(0.9963, 0.7678, 0.3003, 1, space: .displayP3)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.9765, 0.9843, 1),
+            dark: UndRGBA(0.0824, 0.0824, 0.0863, 1),
+            lightMore: UndRGBA(0.9765, 0.9765, 0.9843, 1),
+            darkMore: UndRGBA(0.0824, 0.0824, 0.0863, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.3922, 0.3922, 0.4, 1),
+            dark: UndRGBA(0.7412, 0.7412, 0.749, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.149, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.9765, 0.9843, 1),
+            dark: UndRGBA(0.0824, 0.0824, 0.0863, 1),
+            lightMore: UndRGBA(0.9765, 0.9765, 0.9843, 1),
+            darkMore: UndRGBA(0.0824, 0.0824, 0.0863, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.1385, 0.3875, 0.7163, 1, space: .displayP3),
+            dark: UndRGBA(0.5796, 0.7556, 1, 1, space: .displayP3),
+            lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.3922, 0.3922, 0.4, 1),
+            dark: UndRGBA(0.7412, 0.7412, 0.749, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.149, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.149, 1),
+            dark: UndRGBA(0.9255, 0.9294, 0.9333, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.149, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 0.2)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0, 0.3922, 0.8784, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0, 0.3922, 0.8784, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            dark: UndRGBA(0.6863, 0.8431, 1, 1),
+            lightMore: UndRGBA(0.0157, 0.1843, 0.5922, 1),
+            darkMore: UndRGBA(0.6863, 0.8431, 1, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            dark: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            lightMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2),
+            darkMore: UndRGBA(0.0118, 0.6549, 0.8431, 0.2)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6157, 0.8157, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0314, 0.6157, 0.8157, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            dark: UndRGBA(0.6314, 0.9333, 0.9765, 1),
+            lightMore: UndRGBA(0.0039, 0.2863, 0.4588, 1),
+            darkMore: UndRGBA(0.6314, 0.9333, 0.9765, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 0.2),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 0.298),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 0.2),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 0.298)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.3922, 0.4627, 0.5216, 1),
+            dark: UndRGBA(0.4549, 0.5255, 0.5843, 1),
+            lightMore: UndRGBA(0.3922, 0.4627, 0.5216, 1),
+            darkMore: UndRGBA(0.4549, 0.5255, 0.5843, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(0.9059, 0.9176, 0.9294, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9294, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 0.2)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.051, 0.5255, 0.149, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.051, 0.5255, 0.149, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            dark: UndRGBA(0.6471, 0.9647, 0.5647, 1),
+            lightMore: UndRGBA(0.0353, 0.2667, 0.1216, 1),
+            darkMore: UndRGBA(0.6471, 0.9647, 0.5647, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            dark: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            lightMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2),
+            darkMore: UndRGBA(0.949, 0.4745, 0.0078, 0.2)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.702, 0.2902, 0.0039, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.702, 0.2902, 0.0039, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.4196, 0.1333, 0.0118, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            dark: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            lightMore: UndRGBA(0.902, 0.2196, 0.702, 0.2),
+            darkMore: UndRGBA(0.902, 0.2196, 0.702, 0.2)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.7529, 0.1333, 0.5804, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.7529, 0.1333, 0.5804, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.3961, 0, 0.3255, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.3961, 0, 0.3255, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.3961, 0, 0.3255, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.3961, 0, 0.3255, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            dark: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            lightMore: UndRGBA(0.4745, 0.3216, 1, 0.2),
+            darkMore: UndRGBA(0.4745, 0.3216, 1, 0.2)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.451, 0.251, 0.9961, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.451, 0.251, 0.9961, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            dark: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2),
+            darkMore: UndRGBA(0.8902, 0.098, 0.2314, 0.2)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.8902, 0.098, 0.2314, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(0.4824, 0.0078, 0.0627, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 0.2)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            dark: UndRGBA(0.251, 0.8627, 0.8039, 1),
+            lightMore: UndRGBA(0.0314, 0.2235, 0.2627, 1),
+            darkMore: UndRGBA(0.251, 0.8627, 0.8039, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            dark: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            lightMore: UndRGBA(0.8863, 0.6431, 0, 0.2),
+            darkMore: UndRGBA(0.8863, 0.6431, 0, 0.2)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.7725, 0.5255, 0, 1),
+            dark: UndRGBA(0.7059, 0.4667, 0, 1),
+            lightMore: UndRGBA(0.7725, 0.5255, 0, 1),
+            darkMore: UndRGBA(0.7059, 0.4667, 0, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.4588, 0.2471, 0.0275, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        )
+    )
+    public static let neutral = UndColorRoles(
+        accentBg: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8314, 0.8314, 1),
+            dark: UndRGBA(0.2784, 0.2784, 0.2784, 1),
+            lightMore: UndRGBA(0.8314, 0.8314, 0.8314, 1),
+            darkMore: UndRGBA(0.2784, 0.2784, 0.2784, 1)
+        ),
+        accentBgActive: UndDynamicColor(
+            light: UndRGBA(0.7451, 0.7451, 0.7451, 1),
+            dark: UndRGBA(0.3529, 0.3529, 0.3529, 1),
+            lightMore: UndRGBA(0.7451, 0.7451, 0.7451, 1),
+            darkMore: UndRGBA(0.3529, 0.3529, 0.3529, 1)
+        ),
+        accentBgHover: UndDynamicColor(
+            light: UndRGBA(0.7882, 0.7882, 0.7882, 1),
+            dark: UndRGBA(0.3137, 0.3137, 0.3137, 1),
+            lightMore: UndRGBA(0.7882, 0.7882, 0.7882, 1),
+            darkMore: UndRGBA(0.3137, 0.3137, 0.3137, 1)
+        ),
+        accentBorder: UndDynamicColor(
+            light: UndRGBA(0.7882, 0.7922, 0.7961, 1),
+            dark: UndRGBA(0.2706, 0.2706, 0.2784, 1),
+            lightMore: UndRGBA(0.7882, 0.7922, 0.7961, 1),
+            darkMore: UndRGBA(0.2706, 0.2706, 0.2784, 1)
+        ),
+        accentFg: UndDynamicColor(
+            light: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            dark: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.149, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        accentFgStrong: UndDynamicColor(
+            light: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            dark: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            lightMore: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            darkMore: UndRGBA(0.9451, 0.9451, 0.9451, 1)
+        ),
+        accentSolid: UndDynamicColor(
+            light: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            dark: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            lightMore: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            darkMore: UndRGBA(0.9451, 0.9451, 0.9451, 1)
+        ),
+        accentSolidHover: UndDynamicColor(
+            light: UndRGBA(0.0902, 0.0902, 0.0902, 1),
+            dark: UndRGBA(0.9529, 0.9529, 0.9529, 1),
+            lightMore: UndRGBA(0.0902, 0.0902, 0.0902, 1),
+            darkMore: UndRGBA(0.9529, 0.9529, 0.9529, 1)
+        ),
+        bgCanvas: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            lightMore: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1059, 1)
+        ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1059, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0.051),
+            dark: UndRGBA(1, 1, 1, 0.051),
+            lightMore: UndRGBA(0, 0, 0, 0.051),
+            darkMore: UndRGBA(1, 1, 1, 0.051)
+        ),
+        bgInverse: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0.0392, 0.0745, 0.0902, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.7882, 0.1882, 0.2275, 1),
+            dark: UndRGBA(1, 0.4392, 0.3647, 1),
+            lightMore: UndRGBA(0.7882, 0.1882, 0.2275, 1),
+            darkMore: UndRGBA(1, 0.4392, 0.3647, 1)
+        ),
+        bgMuted: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0.059),
+            dark: UndRGBA(1, 1, 1, 0.102),
+            lightMore: UndRGBA(0, 0, 0, 0.059),
+            darkMore: UndRGBA(1, 1, 1, 0.102)
+        ),
+        bgMutedActive: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0.155),
+            dark: UndRGBA(1, 1, 1, 0.194),
+            lightMore: UndRGBA(0, 0, 0, 0.155),
+            darkMore: UndRGBA(1, 1, 1, 0.194)
+        ),
+        bgMutedHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0.107),
+            dark: UndRGBA(1, 1, 1, 0.148),
+            lightMore: UndRGBA(0, 0, 0, 0.107),
+            darkMore: UndRGBA(1, 1, 1, 0.148)
+        ),
+        bgOverlay: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0.502),
+            dark: UndRGBA(0, 0, 0, 0.8),
+            lightMore: UndRGBA(0, 0, 0, 0.502),
+            darkMore: UndRGBA(0, 0, 0, 0.8)
+        ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0.102),
+            dark: UndRGBA(1, 1, 1, 0.102),
+            lightMore: UndRGBA(0, 0, 0, 0.102),
+            darkMore: UndRGBA(1, 1, 1, 0.102)
+        ),
+        bgRaised: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1059, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8314, 0.8314, 1),
+            dark: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            lightMore: UndRGBA(0.8314, 0.8314, 0.8314, 1),
+            darkMore: UndRGBA(0.3216, 0.3216, 0.3216, 1)
+        ),
+        bgSubtle: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            lightMore: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1059, 1)
+        ),
+        bgSurface: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.149, 0.149, 0.149, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.149, 0.149, 0.149, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.8471, 0.8471, 0.851, 1),
+            dark: UndRGBA(0.2118, 0.2157, 0.2196, 1),
+            lightMore: UndRGBA(0.8471, 0.8471, 0.851, 1),
+            darkMore: UndRGBA(0.2118, 0.2157, 0.2196, 1)
+        ),
+        borderControl: UndDynamicColor(
+            light: UndRGBA(0.502, 0.502, 0.502, 1),
+            dark: UndRGBA(0.4824, 0.4824, 0.4824, 1),
+            lightMore: UndRGBA(0.3922, 0.3922, 0.4, 1),
+            darkMore: UndRGBA(0.7412, 0.7412, 0.749, 1)
+        ),
+        borderControlHover: UndDynamicColor(
+            light: UndRGBA(0.502, 0.502, 0.5098, 1),
+            dark: UndRGBA(0.4588, 0.4627, 0.4667, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.149, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        borderDefault: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8314, 0.8314, 1),
+            dark: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            lightMore: UndRGBA(0.549, 0.549, 0.5569, 1),
+            darkMore: UndRGBA(0.4078, 0.4118, 0.4157, 1)
+        ),
+        borderStrong: UndDynamicColor(
+            light: UndRGBA(0.7059, 0.7098, 0.7137, 1),
+            dark: UndRGBA(0.3529, 0.3569, 0.3608, 1),
+            lightMore: UndRGBA(0.7059, 0.7098, 0.7137, 1),
+            darkMore: UndRGBA(0.3529, 0.3569, 0.3608, 1)
+        ),
+        borderSubtle: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0.078),
+            dark: UndRGBA(1, 1, 1, 0.102),
+            lightMore: UndRGBA(0.7059, 0.7098, 0.7137, 1),
+            darkMore: UndRGBA(0.3529, 0.3569, 0.3608, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
+        ),
+        dataviz1: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataviz2: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataviz3: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataviz4: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataviz5: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataviz6: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataviz7: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataviz8: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        datavizAxis: UndDynamicColor(
+            light: UndRGBA(0, 0.0196, 0.0392, 0.212),
+            dark: UndRGBA(0.9686, 0.9686, 0.9961, 0.279),
+            lightMore: UndRGBA(0, 0.0196, 0.0392, 0.212),
+            darkMore: UndRGBA(0.9686, 0.9686, 0.9961, 0.279)
+        ),
+        datavizGridline: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0078, 0.102, 0.083),
+            dark: UndRGBA(0.9725, 0.9725, 1, 0.153),
+            lightMore: UndRGBA(0.0078, 0.0078, 0.102, 0.083),
+            darkMore: UndRGBA(0.9725, 0.9725, 1, 0.153)
+        ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0.102),
+            dark: UndRGBA(0, 0, 0, 0.302),
+            lightMore: UndRGBA(0, 0, 0, 0.102),
+            darkMore: UndRGBA(0, 0, 0, 0.302)
+        ),
+        fgDefault: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgDisabled: UndDynamicColor(
+            light: UndRGBA(0.5686, 0.5686, 0.5686, 1),
+            dark: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            lightMore: UndRGBA(0.5686, 0.5686, 0.5686, 1),
+            darkMore: UndRGBA(0.3216, 0.3216, 0.3216, 1)
+        ),
+        fgInverse: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.149, 0.149, 0.149, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.149, 0.149, 0.149, 1)
+        ),
+        fgMuted: UndDynamicColor(
+            light: UndRGBA(0.2784, 0.2784, 0.2784, 1),
+            dark: UndRGBA(0.6196, 0.6196, 0.6196, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.149, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        fgOnAccent: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0667, 0.0667, 0.0667, 1)
+        ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            dark: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            lightMore: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            darkMore: UndRGBA(0.0667, 0.0667, 0.0667, 1)
+        ),
+        fgSubtle: UndDynamicColor(
+            light: UndRGBA(0.4784, 0.4784, 0.4784, 1),
+            dark: UndRGBA(0.4667, 0.4667, 0.4667, 1),
+            lightMore: UndRGBA(0.3922, 0.3922, 0.4, 1),
+            darkMore: UndRGBA(0.7412, 0.7412, 0.749, 1)
+        ),
+        focusRing: UndDynamicColor(
+            light: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            dark: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            lightMore: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            darkMore: UndRGBA(0.9451, 0.9451, 0.9451, 1)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            dark: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            lightMore: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            darkMore: UndRGBA(0.9451, 0.9451, 0.9451, 1)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.5686, 0.5686, 0.5686, 1),
+            dark: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            lightMore: UndRGBA(0.5686, 0.5686, 0.5686, 1),
+            darkMore: UndRGBA(0.3216, 0.3216, 0.3216, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.4157, 0.4157, 0.4157, 1),
+            dark: UndRGBA(0.6196, 0.6196, 0.6196, 1),
+            lightMore: UndRGBA(0.4157, 0.4157, 0.4157, 1),
+            darkMore: UndRGBA(0.6196, 0.6196, 0.6196, 1)
+        ),
+        linkDefault: UndDynamicColor(
+            light: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            dark: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.149, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        linkVisited: UndDynamicColor(
+            light: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            dark: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.149, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        materialChromeBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.149, 0.149, 0.149, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.149, 0.149, 0.149, 1)
+        ),
+        materialChromeBorder: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8314, 0.8314, 1),
+            dark: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            lightMore: UndRGBA(0.7059, 0.7098, 0.7137, 1),
+            darkMore: UndRGBA(0.3529, 0.3569, 0.3608, 1)
+        ),
+        materialChromeHighlight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0),
+            dark: UndRGBA(0, 0, 0, 0),
+            lightMore: UndRGBA(0, 0, 0, 0),
+            darkMore: UndRGBA(0, 0, 0, 0)
+        ),
+        materialRegularBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.149, 0.149, 0.149, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.149, 0.149, 0.149, 1)
+        ),
+        materialRegularBorder: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8314, 0.8314, 1),
+            dark: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            lightMore: UndRGBA(0.7059, 0.7098, 0.7137, 1),
+            darkMore: UndRGBA(0.3529, 0.3569, 0.3608, 1)
+        ),
+        materialThickBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.149, 0.149, 0.149, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.149, 0.149, 0.149, 1)
+        ),
+        materialThickBorder: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8314, 0.8314, 1),
+            dark: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            lightMore: UndRGBA(0.7059, 0.7098, 0.7137, 1),
+            darkMore: UndRGBA(0.3529, 0.3569, 0.3608, 1)
+        ),
+        materialThinBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.149, 0.149, 0.149, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.149, 0.149, 0.149, 1)
+        ),
+        materialThinBorder: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8314, 0.8314, 1),
+            dark: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            lightMore: UndRGBA(0.7059, 0.7098, 0.7137, 1),
+            darkMore: UndRGBA(0.3529, 0.3569, 0.3608, 1)
+        ),
+        selectionBg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.0353, 0.0706, 0.118),
+            dark: UndRGBA(0.9608, 0.9804, 1, 0.22),
+            lightMore: UndRGBA(0.0039, 0.0353, 0.0706, 0.118),
+            darkMore: UndRGBA(0.9608, 0.9804, 1, 0.22)
+        ),
+        statusDangerBg: UndDynamicColor(
+            light: UndRGBA(1, 0.7686, 0.7451, 1),
+            dark: UndRGBA(1, 0.5961, 0.5647, 0.239),
+            lightMore: UndRGBA(1, 0.7686, 0.7451, 1),
+            darkMore: UndRGBA(1, 0.5961, 0.5647, 0.239)
+        ),
+        statusDangerBgHover: UndDynamicColor(
+            light: UndRGBA(0.949, 0.7294, 0.7059, 1),
+            dark: UndRGBA(0.3529, 0.2627, 0.2549, 1),
+            lightMore: UndRGBA(0.949, 0.7294, 0.7059, 1),
+            darkMore: UndRGBA(0.3529, 0.2627, 0.2549, 1)
+        ),
+        statusDangerBorder: UndDynamicColor(
+            light: UndRGBA(0.7529, 0.149, 0.1725, 1),
+            dark: UndRGBA(1, 0.6824, 0.6549, 1),
+            lightMore: UndRGBA(0.7529, 0.149, 0.1725, 1),
+            darkMore: UndRGBA(1, 0.6824, 0.6549, 1)
+        ),
+        statusDangerFg: UndDynamicColor(
+            light: UndRGBA(0.7059, 0.0784, 0.1294, 1),
+            dark: UndRGBA(1, 0.6824, 0.6549, 1),
+            lightMore: UndRGBA(0.7059, 0.0784, 0.1294, 1),
+            darkMore: UndRGBA(1, 0.6824, 0.6549, 1)
+        ),
+        statusDangerFgStrong: UndDynamicColor(
+            light: UndRGBA(0.4627, 0, 0.0471, 1),
+            dark: UndRGBA(1, 0.6824, 0.6549, 1),
+            lightMore: UndRGBA(0.4627, 0, 0.0471, 1),
+            darkMore: UndRGBA(1, 0.6824, 0.6549, 1)
+        ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.7529, 0.149, 0.1725, 1),
+            dark: UndRGBA(1, 0.6824, 0.6549, 1),
+            lightMore: UndRGBA(0.7529, 0.149, 0.1725, 1),
+            darkMore: UndRGBA(1, 0.6824, 0.6549, 1)
+        ),
+        statusDangerOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0667, 0.0667, 0.0667, 1)
+        ),
+        statusDangerSolid: UndDynamicColor(
+            light: UndRGBA(0.7882, 0.1882, 0.2275, 1),
+            dark: UndRGBA(1, 0.4392, 0.3647, 1),
+            lightMore: UndRGBA(0.7882, 0.1882, 0.2275, 1),
+            darkMore: UndRGBA(1, 0.4392, 0.3647, 1)
+        ),
+        statusDangerSolidHover: UndDynamicColor(
+            light: UndRGBA(0.6706, 0.1608, 0.1922, 1),
+            dark: UndRGBA(1, 0.5216, 0.4588, 1),
+            lightMore: UndRGBA(0.6706, 0.1608, 0.1922, 1),
+            darkMore: UndRGBA(1, 0.5216, 0.4588, 1)
+        ),
+        statusInfoBg: UndDynamicColor(
+            light: UndRGBA(0.7255, 0.8431, 1, 1),
+            dark: UndRGBA(0.5333, 0.7373, 1, 0.239),
+            lightMore: UndRGBA(0.7255, 0.8431, 1, 1),
+            darkMore: UndRGBA(0.5333, 0.7373, 1, 0.239)
+        ),
+        statusInfoBgHover: UndDynamicColor(
+            light: UndRGBA(0.6902, 0.8, 0.949, 1),
+            dark: UndRGBA(0.2471, 0.2941, 0.3529, 1),
+            lightMore: UndRGBA(0.6902, 0.8, 0.949, 1),
+            darkMore: UndRGBA(0.2471, 0.2941, 0.3529, 1)
+        ),
+        statusInfoBorder: UndDynamicColor(
+            light: UndRGBA(0, 0.4039, 0.8078, 1),
+            dark: UndRGBA(0.6314, 0.7922, 1, 1),
+            lightMore: UndRGBA(0, 0.4039, 0.8078, 1),
+            darkMore: UndRGBA(0.6314, 0.7922, 1, 1)
+        ),
+        statusInfoFg: UndDynamicColor(
+            light: UndRGBA(0, 0.3412, 0.7412, 1),
+            dark: UndRGBA(0.6314, 0.7922, 1, 1),
+            lightMore: UndRGBA(0, 0.3412, 0.7412, 1),
+            darkMore: UndRGBA(0.6314, 0.7922, 1, 1)
+        ),
+        statusInfoFgStrong: UndDynamicColor(
+            light: UndRGBA(0, 0.2235, 0.4706, 1),
+            dark: UndRGBA(0.6314, 0.7922, 1, 1),
+            lightMore: UndRGBA(0, 0.2235, 0.4706, 1),
+            darkMore: UndRGBA(0.6314, 0.7922, 1, 1)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.4039, 0.8078, 1),
+            dark: UndRGBA(0.6314, 0.7922, 1, 1),
+            lightMore: UndRGBA(0, 0.4039, 0.8078, 1),
+            darkMore: UndRGBA(0.6314, 0.7922, 1, 1)
+        ),
+        statusInfoOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0667, 0.0667, 0.0667, 1)
+        ),
+        statusInfoSolid: UndDynamicColor(
+            light: UndRGBA(0, 0.4549, 0.8863, 1),
+            dark: UndRGBA(0.4275, 0.6118, 0.9961, 1),
+            lightMore: UndRGBA(0, 0.4549, 0.8863, 1),
+            darkMore: UndRGBA(0.4275, 0.6118, 0.9961, 1)
+        ),
+        statusInfoSolidHover: UndDynamicColor(
+            light: UndRGBA(0, 0.3882, 0.7529, 1),
+            dark: UndRGBA(0.5137, 0.6706, 0.9961, 1),
+            lightMore: UndRGBA(0, 0.3882, 0.7529, 1),
+            darkMore: UndRGBA(0.5137, 0.6706, 0.9961, 1)
+        ),
+        statusSuccessBg: UndDynamicColor(
+            light: UndRGBA(0.7373, 0.8784, 0.7333, 1),
+            dark: UndRGBA(0.5647, 0.7922, 0.5647, 0.239),
+            lightMore: UndRGBA(0.7373, 0.8784, 0.7333, 1),
+            darkMore: UndRGBA(0.5647, 0.7922, 0.5647, 0.239)
+        ),
+        statusSuccessBgHover: UndDynamicColor(
+            light: UndRGBA(0.698, 0.8353, 0.6941, 1),
+            dark: UndRGBA(0.2549, 0.3059, 0.2549, 1),
+            lightMore: UndRGBA(0.698, 0.8353, 0.6941, 1),
+            darkMore: UndRGBA(0.2549, 0.3059, 0.2549, 1)
+        ),
+        statusSuccessBorder: UndDynamicColor(
+            light: UndRGBA(0.1843, 0.4902, 0.2, 1),
+            dark: UndRGBA(0.5647, 0.7922, 0.5647, 1),
+            lightMore: UndRGBA(0.1843, 0.4902, 0.2, 1),
+            darkMore: UndRGBA(0.5647, 0.7922, 0.5647, 1)
+        ),
+        statusSuccessFg: UndDynamicColor(
+            light: UndRGBA(0.102, 0.4196, 0.1294, 1),
+            dark: UndRGBA(0.5647, 0.7922, 0.5647, 1),
+            lightMore: UndRGBA(0.102, 0.4196, 0.1294, 1),
+            darkMore: UndRGBA(0.5647, 0.7922, 0.5647, 1)
+        ),
+        statusSuccessFgStrong: UndDynamicColor(
+            light: UndRGBA(0, 0.2863, 0.0431, 1),
+            dark: UndRGBA(0.5647, 0.7922, 0.5647, 1),
+            lightMore: UndRGBA(0, 0.2863, 0.0431, 1),
+            darkMore: UndRGBA(0.5647, 0.7922, 0.5647, 1)
+        ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.1843, 0.4902, 0.2, 1),
+            dark: UndRGBA(0.5647, 0.7922, 0.5647, 1),
+            lightMore: UndRGBA(0.1843, 0.4902, 0.2, 1),
+            darkMore: UndRGBA(0.5647, 0.7922, 0.5647, 1)
+        ),
+        statusSuccessOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0667, 0.0667, 0.0667, 1)
+        ),
+        statusSuccessSolid: UndDynamicColor(
+            light: UndRGBA(0.098, 0.5059, 0, 1),
+            dark: UndRGBA(0.3922, 0.6863, 0.298, 1),
+            lightMore: UndRGBA(0.098, 0.5059, 0, 1),
+            darkMore: UndRGBA(0.3922, 0.6863, 0.298, 1)
+        ),
+        statusSuccessSolidHover: UndDynamicColor(
+            light: UndRGBA(0.0824, 0.4314, 0, 1),
+            dark: UndRGBA(0.4824, 0.7333, 0.4039, 1),
+            lightMore: UndRGBA(0.0824, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.4824, 0.7333, 0.4039, 1)
+        ),
+        statusWarningBg: UndDynamicColor(
+            light: UndRGBA(0.9804, 0.8824, 0.6196, 1),
+            dark: UndRGBA(0.8863, 0.7137, 0.1373, 0.239),
+            lightMore: UndRGBA(0.9804, 0.8824, 0.6196, 1),
+            darkMore: UndRGBA(0.8863, 0.7137, 0.1373, 0.239)
+        ),
+        statusWarningBgHover: UndDynamicColor(
+            light: UndRGBA(0.9294, 0.8392, 0.5882, 1),
+            dark: UndRGBA(0.3294, 0.2902, 0.1569, 1),
+            lightMore: UndRGBA(0.9294, 0.8392, 0.5882, 1),
+            darkMore: UndRGBA(0.3294, 0.2902, 0.1569, 1)
+        ),
+        statusWarningBorder: UndDynamicColor(
+            light: UndRGBA(0.5137, 0.4039, 0, 1),
+            dark: UndRGBA(0.9333, 0.7686, 0.2824, 1),
+            lightMore: UndRGBA(0.5137, 0.4039, 0, 1),
+            darkMore: UndRGBA(0.9333, 0.7686, 0.2824, 1)
+        ),
+        statusWarningFg: UndDynamicColor(
+            light: UndRGBA(0.4902, 0.3804, 0, 1),
+            dark: UndRGBA(0.9333, 0.7686, 0.2824, 1),
+            lightMore: UndRGBA(0.4902, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.9333, 0.7686, 0.2824, 1)
+        ),
+        statusWarningFgStrong: UndDynamicColor(
+            light: UndRGBA(0.2941, 0.2235, 0, 1),
+            dark: UndRGBA(0.9333, 0.7686, 0.2824, 1),
+            lightMore: UndRGBA(0.2941, 0.2235, 0, 1),
+            darkMore: UndRGBA(0.9333, 0.7686, 0.2824, 1)
+        ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.5137, 0.4039, 0, 1),
+            dark: UndRGBA(0.9333, 0.7686, 0.2824, 1),
+            lightMore: UndRGBA(0.5137, 0.4039, 0, 1),
+            darkMore: UndRGBA(0.9333, 0.7686, 0.2824, 1)
+        ),
+        statusWarningOnSolid: UndDynamicColor(
+            light: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            dark: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            lightMore: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            darkMore: UndRGBA(0.0667, 0.0667, 0.0667, 1)
+        ),
+        statusWarningSolid: UndDynamicColor(
+            light: UndRGBA(1, 0.8078, 0.1843, 1),
+            dark: UndRGBA(1, 0.8078, 0.1843, 1),
+            lightMore: UndRGBA(1, 0.8078, 0.1843, 1),
+            darkMore: UndRGBA(1, 0.8078, 0.1843, 1)
+        ),
+        statusWarningSolidHover: UndDynamicColor(
+            light: UndRGBA(0.851, 0.6863, 0.1569, 1),
+            dark: UndRGBA(1, 0.8353, 0.3059, 1),
+            lightMore: UndRGBA(0.851, 0.6863, 0.1569, 1),
+            darkMore: UndRGBA(1, 0.8353, 0.3059, 1)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0, 0.2863, 0.0431, 1),
+            dark: UndRGBA(0.5647, 0.7922, 0.5647, 1),
+            lightMore: UndRGBA(0, 0.2863, 0.0431, 1),
+            darkMore: UndRGBA(0.5647, 0.7922, 0.5647, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.3451, 0.2667, 0, 1),
+            dark: UndRGBA(0.9333, 0.7686, 0.2824, 1),
+            lightMore: UndRGBA(0.3451, 0.2667, 0, 1),
+            darkMore: UndRGBA(0.9333, 0.7686, 0.2824, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0667, 0.0667, 0.0667, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            dark: UndRGBA(0.7255, 0.7255, 0.7255, 1),
+            lightMore: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            darkMore: UndRGBA(0.7255, 0.7255, 0.7255, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.451, 0.1922, 0, 1),
+            dark: UndRGBA(1, 0.702, 0.4941, 1),
+            lightMore: UndRGBA(0.451, 0.1922, 0, 1),
+            darkMore: UndRGBA(1, 0.702, 0.4941, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            lightMore: UndRGBA(0.9451, 0.9451, 0.9451, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1059, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0, 0.2706, 0.549, 1),
+            dark: UndRGBA(0.6314, 0.7922, 1, 1),
+            lightMore: UndRGBA(0, 0.2706, 0.549, 1),
+            darkMore: UndRGBA(0.6314, 0.7922, 1, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.0941, 0.4863, 1),
+            dark: UndRGBA(0.9373, 0.6588, 1, 1),
+            lightMore: UndRGBA(0.4196, 0.0941, 0.4863, 1),
+            darkMore: UndRGBA(0.9373, 0.6588, 1, 1)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.451, 0.1922, 0, 1),
+            dark: UndRGBA(1, 0.702, 0.4941, 1),
+            lightMore: UndRGBA(0.451, 0.1922, 0, 1),
+            darkMore: UndRGBA(1, 0.702, 0.4941, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            dark: UndRGBA(0.7255, 0.7255, 0.7255, 1),
+            lightMore: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            darkMore: UndRGBA(0.7255, 0.7255, 0.7255, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0, 0.3255, 0.2824, 1),
+            dark: UndRGBA(0.5647, 0.8431, 0.7843, 1),
+            lightMore: UndRGBA(0, 0.3255, 0.2824, 1),
+            darkMore: UndRGBA(0.5647, 0.8431, 0.7843, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            dark: UndRGBA(0.7255, 0.7255, 0.7255, 1),
+            lightMore: UndRGBA(0.3216, 0.3216, 0.3216, 1),
+            darkMore: UndRGBA(0.7255, 0.7255, 0.7255, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.4627, 0, 0.0471, 1),
+            dark: UndRGBA(1, 0.6824, 0.6549, 1),
+            lightMore: UndRGBA(0.4627, 0, 0.0471, 1),
+            darkMore: UndRGBA(1, 0.6824, 0.6549, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3373, 0.0824, 1),
+            dark: UndRGBA(0.6431, 0.8392, 0.6392, 1),
+            lightMore: UndRGBA(0.0431, 0.3373, 0.0824, 1),
+            darkMore: UndRGBA(0.6431, 0.8392, 0.6392, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.5412, 0, 0.0667, 1),
+            dark: UndRGBA(1, 0.6824, 0.6549, 1),
+            lightMore: UndRGBA(0.5412, 0, 0.0667, 1),
+            darkMore: UndRGBA(1, 0.6824, 0.6549, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.0941, 0.4863, 1),
+            dark: UndRGBA(0.9373, 0.6588, 1, 1),
+            lightMore: UndRGBA(0.4196, 0.0941, 0.4863, 1),
+            darkMore: UndRGBA(0.9373, 0.6588, 1, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            dark: UndRGBA(0.8863, 0.8863, 0.8863, 1),
+            lightMore: UndRGBA(0.0667, 0.0667, 0.0667, 1),
+            darkMore: UndRGBA(0.8863, 0.8863, 0.8863, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.7255, 0.8431, 1, 1),
+            dark: UndRGBA(0.1451, 0.2353, 0.3529, 1),
+            lightMore: UndRGBA(0.7255, 0.8431, 1, 1),
+            darkMore: UndRGBA(0.1451, 0.2353, 0.3529, 1)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.7922, 1, 1),
+            dark: UndRGBA(0.3529, 0.6275, 0.9725, 1),
+            lightMore: UndRGBA(0.6314, 0.7922, 1, 1),
+            darkMore: UndRGBA(0.3529, 0.6275, 0.9725, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0, 0.2235, 0.4706, 1),
+            dark: UndRGBA(0.6314, 0.7922, 1, 1),
+            lightMore: UndRGBA(0, 0.2235, 0.4706, 1),
+            darkMore: UndRGBA(0.6314, 0.7922, 1, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.2235, 0.4706, 1),
+            dark: UndRGBA(0.5333, 0.7373, 1, 1),
+            lightMore: UndRGBA(0, 0.2235, 0.4706, 1),
+            darkMore: UndRGBA(0.5333, 0.7373, 1, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.6039, 0.8863, 0.9569, 1),
+            dark: UndRGBA(0.1529, 0.251, 0.2745, 1),
+            lightMore: UndRGBA(0.6039, 0.8863, 0.9569, 1),
+            darkMore: UndRGBA(0.1529, 0.251, 0.2745, 1)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.5216, 0.8353, 0.9137, 1),
+            dark: UndRGBA(0.2863, 0.6784, 0.7686, 1),
+            lightMore: UndRGBA(0.5216, 0.8353, 0.9137, 1),
+            darkMore: UndRGBA(0.2863, 0.6784, 0.7686, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0, 0.2627, 0.3176, 1),
+            dark: UndRGBA(0.5216, 0.8353, 0.9137, 1),
+            lightMore: UndRGBA(0, 0.2627, 0.3176, 1),
+            darkMore: UndRGBA(0.5216, 0.8353, 0.9137, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.2627, 0.3176, 1),
+            dark: UndRGBA(0.4431, 0.7804, 0.8667, 1),
+            lightMore: UndRGBA(0, 0.2627, 0.3176, 1),
+            darkMore: UndRGBA(0.4431, 0.7804, 0.8667, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.8863, 0.8863, 1),
+            dark: UndRGBA(0.1882, 0.1882, 0.1882, 1),
+            lightMore: UndRGBA(0.8863, 0.8863, 0.8863, 1),
+            darkMore: UndRGBA(0.1882, 0.1882, 0.1882, 1)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8314, 0.8314, 1),
+            dark: UndRGBA(0.149, 0.149, 0.149, 1),
+            lightMore: UndRGBA(0.8314, 0.8314, 0.8314, 1),
+            darkMore: UndRGBA(0.149, 0.149, 0.149, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            dark: UndRGBA(0.8314, 0.8314, 0.8314, 1),
+            lightMore: UndRGBA(0.1059, 0.1059, 0.1059, 1),
+            darkMore: UndRGBA(0.8314, 0.8314, 0.8314, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.2784, 0.2784, 0.2784, 1),
+            dark: UndRGBA(0.6196, 0.6196, 0.6196, 1),
+            lightMore: UndRGBA(0.2784, 0.2784, 0.2784, 1),
+            darkMore: UndRGBA(0.6196, 0.6196, 0.6196, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.7373, 0.8784, 0.7333, 1),
+            dark: UndRGBA(0.1686, 0.2588, 0.1686, 1),
+            lightMore: UndRGBA(0.7373, 0.8784, 0.7333, 1),
+            darkMore: UndRGBA(0.1686, 0.2588, 0.1686, 1)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.6667, 0.8314, 0.6627, 1),
+            dark: UndRGBA(0.4157, 0.698, 0.4196, 1),
+            lightMore: UndRGBA(0.6667, 0.8314, 0.6627, 1),
+            darkMore: UndRGBA(0.4157, 0.698, 0.4196, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0, 0.2863, 0.0431, 1),
+            dark: UndRGBA(0.5647, 0.7922, 0.5647, 1),
+            lightMore: UndRGBA(0, 0.2863, 0.0431, 1),
+            darkMore: UndRGBA(0.5647, 0.7922, 0.5647, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.2863, 0.0431, 1),
+            dark: UndRGBA(0.5647, 0.7922, 0.5647, 1),
+            lightMore: UndRGBA(0, 0.2863, 0.0431, 1),
+            darkMore: UndRGBA(0.5647, 0.7922, 0.5647, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(1, 0.7804, 0.6314, 1),
+            dark: UndRGBA(0.3137, 0.2039, 0.1412, 1),
+            lightMore: UndRGBA(1, 0.7804, 0.6314, 1),
+            darkMore: UndRGBA(0.3137, 0.2039, 0.1412, 1)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(1, 0.7804, 0.6314, 1),
+            dark: UndRGBA(0.8745, 0.5176, 0.2471, 1),
+            lightMore: UndRGBA(1, 0.7804, 0.6314, 1),
+            darkMore: UndRGBA(0.8745, 0.5176, 0.2471, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.3843, 0.1529, 0, 1),
+            dark: UndRGBA(1, 0.702, 0.4941, 1),
+            lightMore: UndRGBA(0.3843, 0.1529, 0, 1),
+            darkMore: UndRGBA(1, 0.702, 0.4941, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.3843, 0.1529, 0, 1),
+            dark: UndRGBA(1, 0.6196, 0.3333, 1),
+            lightMore: UndRGBA(0.3843, 0.1529, 0, 1),
+            darkMore: UndRGBA(1, 0.6196, 0.3333, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(1, 0.7529, 0.8431, 1),
+            dark: UndRGBA(0.3412, 0.1686, 0.2392, 1),
+            lightMore: UndRGBA(1, 0.7529, 0.8431, 1),
+            darkMore: UndRGBA(0.3412, 0.1686, 0.2392, 1)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(1, 0.7529, 0.8431, 1),
+            dark: UndRGBA(0.9882, 0.4706, 0.6941, 1),
+            lightMore: UndRGBA(1, 0.7529, 0.8431, 1),
+            darkMore: UndRGBA(0.9882, 0.4706, 0.6941, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.4392, 0, 0.2471, 1),
+            dark: UndRGBA(1, 0.6627, 0.7922, 1),
+            lightMore: UndRGBA(0.4392, 0, 0.2471, 1),
+            darkMore: UndRGBA(1, 0.6627, 0.7922, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.4392, 0, 0.2471, 1),
+            dark: UndRGBA(0.9922, 0.5725, 0.7412, 1),
+            lightMore: UndRGBA(0.4392, 0, 0.2471, 1),
+            darkMore: UndRGBA(0.9922, 0.5725, 0.7412, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.9686, 0.8353, 1, 1),
+            dark: UndRGBA(0.2902, 0.1843, 0.3176, 1),
+            lightMore: UndRGBA(0.9686, 0.8353, 1, 1),
+            darkMore: UndRGBA(0.2902, 0.1843, 0.3176, 1)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.749, 1, 1),
+            dark: UndRGBA(0.8471, 0.5216, 0.9216, 1),
+            lightMore: UndRGBA(0.9529, 0.749, 1, 1),
+            darkMore: UndRGBA(0.8471, 0.5216, 0.9216, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.3608, 0.0549, 0.4235, 1),
+            dark: UndRGBA(0.9176, 0.6745, 0.9725, 1),
+            lightMore: UndRGBA(0.3608, 0.0549, 0.4235, 1),
+            darkMore: UndRGBA(0.9176, 0.6745, 0.9725, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.3608, 0.0549, 0.4235, 1),
+            dark: UndRGBA(0.8941, 0.5882, 0.9647, 1),
+            lightMore: UndRGBA(0.3608, 0.0549, 0.4235, 1),
+            darkMore: UndRGBA(0.8941, 0.5882, 0.9647, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(1, 0.7686, 0.7451, 1),
+            dark: UndRGBA(0.3569, 0.1686, 0.1569, 1),
+            lightMore: UndRGBA(1, 0.7686, 0.7451, 1),
+            darkMore: UndRGBA(0.3569, 0.1686, 0.1569, 1)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(1, 0.6824, 0.6549, 1),
+            dark: UndRGBA(0.9804, 0.4039, 0.3843, 1),
+            lightMore: UndRGBA(1, 0.6824, 0.6549, 1),
+            darkMore: UndRGBA(0.9804, 0.4039, 0.3843, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.4627, 0, 0.0471, 1),
+            dark: UndRGBA(1, 0.6824, 0.6549, 1),
+            lightMore: UndRGBA(0.4627, 0, 0.0471, 1),
+            darkMore: UndRGBA(1, 0.6824, 0.6549, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.4627, 0, 0.0471, 1),
+            dark: UndRGBA(1, 0.5961, 0.5647, 1),
+            lightMore: UndRGBA(0.4627, 0, 0.0471, 1),
+            darkMore: UndRGBA(1, 0.5961, 0.5647, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.6627, 0.8863, 0.8392, 1),
+            dark: UndRGBA(0.1569, 0.2549, 0.2353, 1),
+            lightMore: UndRGBA(0.6627, 0.8863, 0.8392, 1),
+            darkMore: UndRGBA(0.1569, 0.2549, 0.2353, 1)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.8431, 0.7843, 1),
+            dark: UndRGBA(0.3098, 0.6941, 0.6275, 1),
+            lightMore: UndRGBA(0.5647, 0.8431, 0.7843, 1),
+            darkMore: UndRGBA(0.3098, 0.6941, 0.6275, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0, 0.2745, 0.2392, 1),
+            dark: UndRGBA(0.5647, 0.8431, 0.7843, 1),
+            lightMore: UndRGBA(0, 0.2745, 0.2392, 1),
+            darkMore: UndRGBA(0.5647, 0.8431, 0.7843, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.2745, 0.2392, 1),
+            dark: UndRGBA(0.5059, 0.7882, 0.7333, 1),
+            lightMore: UndRGBA(0, 0.2745, 0.2392, 1),
+            darkMore: UndRGBA(0.5059, 0.7882, 0.7333, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(0.9804, 0.8824, 0.6196, 1),
+            dark: UndRGBA(0.2706, 0.2275, 0.1098, 1),
+            lightMore: UndRGBA(0.9804, 0.8824, 0.6196, 1),
+            darkMore: UndRGBA(0.2706, 0.2275, 0.1098, 1)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.8902, 0.7647, 0.4235, 1),
+            dark: UndRGBA(0.7608, 0.6, 0, 1),
+            lightMore: UndRGBA(0.8902, 0.7647, 0.4235, 1),
+            darkMore: UndRGBA(0.7608, 0.6, 0, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.2941, 0.2235, 0, 1),
+            dark: UndRGBA(0.9333, 0.7686, 0.2824, 1),
+            lightMore: UndRGBA(0.2941, 0.2235, 0, 1),
+            darkMore: UndRGBA(0.9333, 0.7686, 0.2824, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.2941, 0.2235, 0, 1),
+            dark: UndRGBA(0.8863, 0.7137, 0.1373, 1),
+            lightMore: UndRGBA(0.2941, 0.2235, 0, 1),
+            darkMore: UndRGBA(0.8863, 0.7137, 0.1373, 1)
+        )
+    )
+    public static let stone = UndColorRoles(
+        accentBg: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 0.078),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 0.125),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 0.078),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 0.125)
+        ),
+        accentBgActive: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 0.172),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 0.215),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 0.172),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 0.215)
+        ),
+        accentBgHover: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 0.125),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 0.17),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 0.125),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 0.17)
+        ),
+        accentBorder: UndDynamicColor(
+            light: UndRGBA(0.7843, 0.7882, 0.8196, 1),
+            dark: UndRGBA(0.2667, 0.2706, 0.2941, 1),
+            lightMore: UndRGBA(0.7843, 0.7882, 0.8196, 1),
+            darkMore: UndRGBA(0.2667, 0.2706, 0.2941, 1)
+        ),
+        accentFg: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        accentFgStrong: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 1)
+        ),
+        accentSolid: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 1)
+        ),
+        accentSolidHover: UndDynamicColor(
+            light: UndRGBA(0.1216, 0.1216, 0.1412, 1),
+            dark: UndRGBA(0.949, 0.949, 0.9804, 1),
+            lightMore: UndRGBA(0.1216, 0.1216, 0.1412, 1),
+            darkMore: UndRGBA(0.949, 0.949, 0.9804, 1)
+        ),
+        bgCanvas: UndDynamicColor(
+            light: UndRGBA(0.9412, 0.9412, 0.9686, 1),
+            dark: UndRGBA(0.0627, 0.0627, 0.0941, 1),
+            lightMore: UndRGBA(0.9412, 0.9412, 0.9686, 1),
+            darkMore: UndRGBA(0.0627, 0.0627, 0.0941, 1)
+        ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1451, 0.1451, 0.1647, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 0.051),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 0.051),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 0.051),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 0.051)
+        ),
+        bgInverse: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            dark: UndRGBA(0.8784, 0.7412, 0.7216, 1),
+            lightMore: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            darkMore: UndRGBA(0.8784, 0.7412, 0.7216, 1)
+        ),
+        bgMuted: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 0.059),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 0.102),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 0.059),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 0.102)
+        ),
+        bgMutedActive: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 0.155),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 0.194),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 0.155),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 0.194)
+        ),
+        bgMutedHover: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 0.107),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 0.148),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 0.107),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 0.148)
+        ),
+        bgOverlay: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 0.502),
+            dark: UndRGBA(0.1451, 0.1451, 0.1647, 0.8),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 0.502),
+            darkMore: UndRGBA(0.1451, 0.1451, 0.1647, 0.8)
+        ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 0.102),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 0.102),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 0.102),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 0.102)
+        ),
+        bgRaised: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1882, 0.1843, 0.2118, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1882, 0.1843, 0.2118, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8275, 0.8667, 1),
+            dark: UndRGBA(0.3686, 0.3686, 0.3922, 1),
+            lightMore: UndRGBA(0.8314, 0.8275, 0.8667, 1),
+            darkMore: UndRGBA(0.3686, 0.3686, 0.3922, 1)
+        ),
+        bgSubtle: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.8863, 0.9098, 1),
+            dark: UndRGBA(0.2275, 0.2275, 0.2588, 1),
+            lightMore: UndRGBA(0.8863, 0.8863, 0.9098, 1),
+            darkMore: UndRGBA(0.2275, 0.2275, 0.2588, 1)
+        ),
+        bgSurface: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1294, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1294, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.8471, 0.8667, 1),
+            dark: UndRGBA(0.2118, 0.2157, 0.2314, 1),
+            lightMore: UndRGBA(0.8392, 0.8471, 0.8667, 1),
+            darkMore: UndRGBA(0.2118, 0.2157, 0.2314, 1)
+        ),
+        borderControl: UndDynamicColor(
+            light: UndRGBA(0.502, 0.502, 0.5216, 1),
+            dark: UndRGBA(0.5176, 0.5176, 0.5412, 1),
+            lightMore: UndRGBA(0.3843, 0.3922, 0.4314, 1),
+            darkMore: UndRGBA(0.7294, 0.7412, 0.7843, 1)
+        ),
+        borderControlHover: UndDynamicColor(
+            light: UndRGBA(0.4902, 0.502, 0.5412, 1),
+            dark: UndRGBA(0.451, 0.4627, 0.502, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        borderDefault: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5176, 0.5373, 1),
+            dark: UndRGBA(0.3686, 0.3686, 0.3922, 1),
+            lightMore: UndRGBA(0.5373, 0.549, 0.5882, 1),
+            darkMore: UndRGBA(0.4, 0.4118, 0.451, 1)
+        ),
+        borderStrong: UndDynamicColor(
+            light: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            dark: UndRGBA(0.3451, 0.3529, 0.3843, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        borderSubtle: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.8863, 0.9098, 1),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 0.102),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
+        ),
+        dataviz1: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataviz2: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataviz3: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataviz4: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataviz5: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataviz6: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataviz7: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataviz8: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        datavizAxis: UndDynamicColor(
+            light: UndRGBA(0, 0.0196, 0.1647, 0.216),
+            dark: UndRGBA(0.9059, 0.9176, 0.9961, 0.295),
+            lightMore: UndRGBA(0, 0.0196, 0.1647, 0.216),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9961, 0.295)
+        ),
+        datavizGridline: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0549, 0.2784, 0.087),
+            dark: UndRGBA(0.902, 0.9255, 1, 0.161),
+            lightMore: UndRGBA(0.0078, 0.0549, 0.2784, 0.087),
+            darkMore: UndRGBA(0.902, 0.9255, 1, 0.161)
+        ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 0.102),
+            dark: UndRGBA(0, 0, 0, 0.302),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 0.102),
+            darkMore: UndRGBA(0, 0, 0, 0.302)
+        ),
+        fgDefault: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 1)
+        ),
+        fgDisabled: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8275, 0.8667, 1),
+            dark: UndRGBA(0.3686, 0.3686, 0.3922, 1),
+            lightMore: UndRGBA(0.8314, 0.8275, 0.8667, 1),
+            darkMore: UndRGBA(0.3686, 0.3686, 0.3922, 1)
+        ),
+        fgInverse: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1294, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1294, 1)
+        ),
+        fgMuted: UndDynamicColor(
+            light: UndRGBA(0.3725, 0.3725, 0.3922, 1),
+            dark: UndRGBA(0.6706, 0.6706, 0.702, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        fgOnAccent: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1451, 0.1451, 0.1647, 1)
+        ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            dark: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            darkMore: UndRGBA(0.1451, 0.1451, 0.1647, 1)
+        ),
+        fgSubtle: UndDynamicColor(
+            light: UndRGBA(0.5373, 0.5373, 0.5569, 1),
+            dark: UndRGBA(0.4863, 0.4863, 0.5176, 1),
+            lightMore: UndRGBA(0.3843, 0.3922, 0.4314, 1),
+            darkMore: UndRGBA(0.7294, 0.7412, 0.7843, 1)
+        ),
+        focusRing: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 1)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 1)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 1),
+            lightMore: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            darkMore: UndRGBA(0.9412, 0.9412, 0.9765, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8275, 0.8667, 1),
+            dark: UndRGBA(0.3686, 0.3686, 0.3922, 1),
+            lightMore: UndRGBA(0.8314, 0.8275, 0.8667, 1),
+            darkMore: UndRGBA(0.3686, 0.3686, 0.3922, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5176, 0.5373, 1),
+            dark: UndRGBA(0.6157, 0.6196, 0.6471, 1),
+            lightMore: UndRGBA(0.5176, 0.5176, 0.5373, 1),
+            darkMore: UndRGBA(0.6157, 0.6196, 0.6471, 1)
+        ),
+        linkDefault: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        linkVisited: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            dark: UndRGBA(0.9412, 0.9412, 0.9765, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        materialChromeBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1294, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1294, 1)
+        ),
+        materialChromeBorder: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5176, 0.5373, 1),
+            dark: UndRGBA(0.3686, 0.3686, 0.3922, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        materialChromeHighlight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0),
+            dark: UndRGBA(0, 0, 0, 0),
+            lightMore: UndRGBA(0, 0, 0, 0),
+            darkMore: UndRGBA(0, 0, 0, 0)
+        ),
+        materialRegularBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1294, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1294, 1)
+        ),
+        materialRegularBorder: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5176, 0.5373, 1),
+            dark: UndRGBA(0.3686, 0.3686, 0.3922, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        materialThickBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1294, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1294, 1)
+        ),
+        materialThickBorder: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5176, 0.5373, 1),
+            dark: UndRGBA(0.3686, 0.3686, 0.3922, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        materialThinBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1294, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1294, 1)
+        ),
+        materialThinBorder: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5176, 0.5373, 1),
+            dark: UndRGBA(0.3686, 0.3686, 0.3922, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        selectionBg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.0667, 0.2275, 0.122),
+            dark: UndRGBA(0.9137, 0.9294, 0.9961, 0.232),
+            lightMore: UndRGBA(0.0039, 0.0667, 0.2275, 0.122),
+            darkMore: UndRGBA(0.9137, 0.9294, 0.9961, 0.232)
+        ),
+        statusDangerBg: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8549, 0.8314, 1),
+            dark: UndRGBA(0.4314, 0.3686, 0.3765, 1),
+            lightMore: UndRGBA(0.9843, 0.8549, 0.8314, 1),
+            darkMore: UndRGBA(0.4314, 0.3686, 0.3765, 1)
+        ),
+        statusDangerBgHover: UndDynamicColor(
+            light: UndRGBA(0.9412, 0.8196, 0.7961, 1),
+            dark: UndRGBA(0.4549, 0.3961, 0.4078, 1),
+            lightMore: UndRGBA(0.9412, 0.8196, 0.7961, 1),
+            darkMore: UndRGBA(0.4549, 0.3961, 0.4078, 1)
+        ),
+        statusDangerBorder: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            dark: UndRGBA(0.9686, 0.8588, 0.8431, 1),
+            lightMore: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            darkMore: UndRGBA(0.9686, 0.8588, 0.8431, 1)
+        ),
+        statusDangerFg: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            dark: UndRGBA(0.9686, 0.8588, 0.8431, 1),
+            lightMore: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            darkMore: UndRGBA(0.9686, 0.8588, 0.8431, 1)
+        ),
+        statusDangerFgStrong: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            dark: UndRGBA(1, 0.8902, 0.8627, 1),
+            lightMore: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            darkMore: UndRGBA(1, 0.8902, 0.8627, 1)
+        ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            dark: UndRGBA(0.9686, 0.8588, 0.8431, 1),
+            lightMore: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            darkMore: UndRGBA(0.9686, 0.8588, 0.8431, 1)
+        ),
+        statusDangerOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1294, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1294, 1)
+        ),
+        statusDangerSolid: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            dark: UndRGBA(0.8784, 0.7412, 0.7216, 1),
+            lightMore: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            darkMore: UndRGBA(0.8784, 0.7412, 0.7216, 1)
+        ),
+        statusDangerSolidHover: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.2, 0.1843, 1),
+            dark: UndRGBA(0.898, 0.7804, 0.7647, 1),
+            lightMore: UndRGBA(0.3216, 0.2, 0.1843, 1),
+            darkMore: UndRGBA(0.898, 0.7804, 0.7647, 1)
+        ),
+        statusInfoBg: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.8941, 0.9882, 1),
+            dark: UndRGBA(0.1725, 0.2353, 0.3216, 1),
+            lightMore: UndRGBA(0.8275, 0.8941, 0.9882, 1),
+            darkMore: UndRGBA(0.1725, 0.2353, 0.3216, 1)
+        ),
+        statusInfoBgHover: UndDynamicColor(
+            light: UndRGBA(0.7922, 0.8549, 0.9451, 1),
+            dark: UndRGBA(0.2118, 0.2706, 0.3569, 1),
+            lightMore: UndRGBA(0.7922, 0.8549, 0.9451, 1),
+            darkMore: UndRGBA(0.2118, 0.2706, 0.3569, 1)
+        ),
+        statusInfoBorder: UndDynamicColor(
+            light: UndRGBA(0.2039, 0.2824, 0.3804, 1),
+            dark: UndRGBA(0.8353, 0.8941, 0.9725, 1),
+            lightMore: UndRGBA(0.2039, 0.2824, 0.3804, 1),
+            darkMore: UndRGBA(0.8353, 0.8941, 0.9725, 1)
+        ),
+        statusInfoFg: UndDynamicColor(
+            light: UndRGBA(0.2039, 0.2824, 0.3804, 1),
+            dark: UndRGBA(0.8353, 0.8941, 0.9725, 1),
+            lightMore: UndRGBA(0.2039, 0.2824, 0.3804, 1),
+            darkMore: UndRGBA(0.8353, 0.8941, 0.9725, 1)
+        ),
+        statusInfoFgStrong: UndDynamicColor(
+            light: UndRGBA(0.2039, 0.2824, 0.3804, 1),
+            dark: UndRGBA(0.8353, 0.8941, 0.9725, 1),
+            lightMore: UndRGBA(0.2039, 0.2824, 0.3804, 1),
+            darkMore: UndRGBA(0.8353, 0.8941, 0.9725, 1)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0.2039, 0.2824, 0.3804, 1),
+            dark: UndRGBA(0.8353, 0.8941, 0.9725, 1),
+            lightMore: UndRGBA(0.2039, 0.2824, 0.3804, 1),
+            darkMore: UndRGBA(0.8353, 0.8941, 0.9725, 1)
+        ),
+        statusInfoOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1451, 0.1451, 0.1647, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1451, 0.1451, 0.1647, 1)
+        ),
+        statusInfoSolid: UndDynamicColor(
+            light: UndRGBA(0.3176, 0.3765, 0.4549, 1),
+            dark: UndRGBA(0.6039, 0.6784, 0.7804, 1),
+            lightMore: UndRGBA(0.3176, 0.3765, 0.4549, 1),
+            darkMore: UndRGBA(0.6039, 0.6784, 0.7804, 1)
+        ),
+        statusInfoSolidHover: UndDynamicColor(
+            light: UndRGBA(0.2706, 0.3216, 0.3882, 1),
+            dark: UndRGBA(0.6627, 0.7255, 0.8118, 1),
+            lightMore: UndRGBA(0.2706, 0.3216, 0.3882, 1),
+            darkMore: UndRGBA(0.6627, 0.7255, 0.8118, 1)
+        ),
+        statusSuccessBg: UndDynamicColor(
+            light: UndRGBA(0.8235, 0.9255, 0.8118, 1),
+            dark: UndRGBA(0.349, 0.4, 0.3608, 1),
+            lightMore: UndRGBA(0.8235, 0.9255, 0.8118, 1),
+            darkMore: UndRGBA(0.349, 0.4, 0.3608, 1)
+        ),
+        statusSuccessBgHover: UndDynamicColor(
+            light: UndRGBA(0.7882, 0.8863, 0.7804, 1),
+            dark: UndRGBA(0.3804, 0.4275, 0.3922, 1),
+            lightMore: UndRGBA(0.7882, 0.8863, 0.7804, 1),
+            darkMore: UndRGBA(0.3804, 0.4275, 0.3922, 1)
+        ),
+        statusSuccessBorder: UndDynamicColor(
+            light: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            dark: UndRGBA(0.8353, 0.9137, 0.8235, 1),
+            lightMore: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            darkMore: UndRGBA(0.8353, 0.9137, 0.8235, 1)
+        ),
+        statusSuccessFg: UndDynamicColor(
+            light: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            dark: UndRGBA(0.8353, 0.9137, 0.8235, 1),
+            lightMore: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            darkMore: UndRGBA(0.8353, 0.9137, 0.8235, 1)
+        ),
+        statusSuccessFgStrong: UndDynamicColor(
+            light: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            dark: UndRGBA(0.8627, 0.949, 0.8471, 1),
+            lightMore: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            darkMore: UndRGBA(0.8627, 0.949, 0.8471, 1)
+        ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            dark: UndRGBA(0.8353, 0.9137, 0.8235, 1),
+            lightMore: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            darkMore: UndRGBA(0.8353, 0.9137, 0.8235, 1)
+        ),
+        statusSuccessOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1294, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1294, 1)
+        ),
+        statusSuccessSolid: UndDynamicColor(
+            light: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            dark: UndRGBA(0.702, 0.8157, 0.6863, 1),
+            lightMore: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            darkMore: UndRGBA(0.702, 0.8157, 0.6863, 1)
+        ),
+        statusSuccessSolidHover: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.2627, 0.1647, 1),
+            dark: UndRGBA(0.7451, 0.8431, 0.7333, 1),
+            lightMore: UndRGBA(0.1765, 0.2627, 0.1647, 1),
+            darkMore: UndRGBA(0.7451, 0.8431, 0.7333, 1)
+        ),
+        statusWarningBg: UndDynamicColor(
+            light: UndRGBA(0.9569, 0.8824, 0.7176, 1),
+            dark: UndRGBA(0.4157, 0.3843, 0.3137, 1),
+            lightMore: UndRGBA(0.9569, 0.8824, 0.7176, 1),
+            darkMore: UndRGBA(0.4157, 0.3843, 0.3137, 1)
+        ),
+        statusWarningBgHover: UndDynamicColor(
+            light: UndRGBA(0.9137, 0.8431, 0.6902, 1),
+            dark: UndRGBA(0.4431, 0.4157, 0.3451, 1),
+            lightMore: UndRGBA(0.9137, 0.8431, 0.6902, 1),
+            darkMore: UndRGBA(0.4431, 0.4157, 0.3451, 1)
+        ),
+        statusWarningBorder: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            dark: UndRGBA(0.9451, 0.8824, 0.7255, 1),
+            lightMore: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            darkMore: UndRGBA(0.9451, 0.8824, 0.7255, 1)
+        ),
+        statusWarningFg: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            dark: UndRGBA(0.9451, 0.8824, 0.7255, 1),
+            lightMore: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            darkMore: UndRGBA(0.9451, 0.8824, 0.7255, 1)
+        ),
+        statusWarningFgStrong: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            dark: UndRGBA(0.9647, 0.9294, 0.7804, 1),
+            lightMore: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            darkMore: UndRGBA(0.9647, 0.9294, 0.7804, 1)
+        ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            dark: UndRGBA(0.9451, 0.8824, 0.7255, 1),
+            lightMore: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            darkMore: UndRGBA(0.9451, 0.8824, 0.7255, 1)
+        ),
+        statusWarningOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1059, 0.1059, 0.1294, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1059, 0.1059, 0.1294, 1)
+        ),
+        statusWarningSolid: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            dark: UndRGBA(0.851, 0.7804, 0.5804, 1),
+            lightMore: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            darkMore: UndRGBA(0.851, 0.7804, 0.5804, 1)
+        ),
+        statusWarningSolidHover: UndDynamicColor(
+            light: UndRGBA(0.2745, 0.2392, 0.0784, 1),
+            dark: UndRGBA(0.8745, 0.8118, 0.6431, 1),
+            lightMore: UndRGBA(0.2745, 0.2392, 0.0784, 1),
+            darkMore: UndRGBA(0.8745, 0.8118, 0.6431, 1)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            dark: UndRGBA(0.8353, 0.9137, 0.8235, 1),
+            lightMore: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            darkMore: UndRGBA(0.8353, 0.9137, 0.8235, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.451, 0.3922, 0.098, 1),
+            dark: UndRGBA(0.7608, 0.6863, 0.4314, 1),
+            lightMore: UndRGBA(0.451, 0.3922, 0.098, 1),
+            darkMore: UndRGBA(0.7608, 0.6863, 0.4314, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(0.9412, 0.9412, 0.9686, 1),
+            dark: UndRGBA(0.0627, 0.0627, 0.0941, 1),
+            lightMore: UndRGBA(0.9412, 0.9412, 0.9686, 1),
+            darkMore: UndRGBA(0.0627, 0.0627, 0.0941, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.3725, 0.3725, 0.3922, 1),
+            dark: UndRGBA(0.6706, 0.6706, 0.702, 1),
+            lightMore: UndRGBA(0.3725, 0.3725, 0.3922, 1),
+            darkMore: UndRGBA(0.6706, 0.6706, 0.702, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.4549, 0.3412, 0.3216, 1),
+            dark: UndRGBA(0.7882, 0.6392, 0.5098, 1),
+            lightMore: UndRGBA(0.4549, 0.3412, 0.3216, 1),
+            darkMore: UndRGBA(0.7882, 0.6392, 0.5098, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.8863, 0.9098, 1),
+            dark: UndRGBA(0.2275, 0.2275, 0.2588, 1),
+            lightMore: UndRGBA(0.8863, 0.8863, 0.9098, 1),
+            darkMore: UndRGBA(0.2275, 0.2275, 0.2588, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0.3176, 0.3765, 0.4549, 1),
+            dark: UndRGBA(0.6039, 0.6784, 0.7804, 1),
+            lightMore: UndRGBA(0.3176, 0.3765, 0.4549, 1),
+            darkMore: UndRGBA(0.6039, 0.6784, 0.7804, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.3882, 0.3529, 0.4392, 1),
+            dark: UndRGBA(0.6902, 0.6471, 0.7529, 1),
+            lightMore: UndRGBA(0.3882, 0.3529, 0.4392, 1),
+            darkMore: UndRGBA(0.6902, 0.6471, 0.7529, 1)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.4549, 0.3412, 0.3216, 1),
+            dark: UndRGBA(0.7882, 0.6392, 0.5098, 1),
+            lightMore: UndRGBA(0.4549, 0.3412, 0.3216, 1),
+            darkMore: UndRGBA(0.7882, 0.6392, 0.5098, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.3725, 0.3725, 0.3922, 1),
+            dark: UndRGBA(0.6706, 0.6706, 0.702, 1),
+            lightMore: UndRGBA(0.3725, 0.3725, 0.3922, 1),
+            darkMore: UndRGBA(0.6706, 0.6706, 0.702, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0.251, 0.4039, 0.3608, 1),
+            dark: UndRGBA(0.5804, 0.702, 0.6627, 1),
+            lightMore: UndRGBA(0.251, 0.4039, 0.3608, 1),
+            darkMore: UndRGBA(0.5804, 0.702, 0.6627, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.3725, 0.3725, 0.3922, 1),
+            dark: UndRGBA(0.6706, 0.6706, 0.702, 1),
+            lightMore: UndRGBA(0.3725, 0.3725, 0.3922, 1),
+            darkMore: UndRGBA(0.6706, 0.6706, 0.702, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            dark: UndRGBA(0.9686, 0.8588, 0.8431, 1),
+            lightMore: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            darkMore: UndRGBA(0.9686, 0.8588, 0.8431, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.251, 0.4039, 0.3608, 1),
+            dark: UndRGBA(0.5647, 0.7294, 0.5412, 1),
+            lightMore: UndRGBA(0.251, 0.4039, 0.3608, 1),
+            darkMore: UndRGBA(0.5647, 0.7294, 0.5412, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.4549, 0.3412, 0.3216, 1),
+            dark: UndRGBA(0.7765, 0.6353, 0.6118, 1),
+            lightMore: UndRGBA(0.4549, 0.3412, 0.3216, 1),
+            darkMore: UndRGBA(0.7765, 0.6353, 0.6118, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.3882, 0.3529, 0.4392, 1),
+            dark: UndRGBA(0.6902, 0.6471, 0.7529, 1),
+            lightMore: UndRGBA(0.3882, 0.3529, 0.4392, 1),
+            darkMore: UndRGBA(0.6902, 0.6471, 0.7529, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.3725, 0.3725, 0.3922, 1),
+            dark: UndRGBA(0.6706, 0.6706, 0.702, 1),
+            lightMore: UndRGBA(0.3725, 0.3725, 0.3922, 1),
+            darkMore: UndRGBA(0.6706, 0.6706, 0.702, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.8941, 0.9882, 1),
+            dark: UndRGBA(0.2667, 0.3294, 0.4118, 1),
+            lightMore: UndRGBA(0.8275, 0.8941, 0.9882, 1),
+            darkMore: UndRGBA(0.2667, 0.3294, 0.4118, 1)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0.7608, 0.8392, 0.9451, 1),
+            dark: UndRGBA(0.1725, 0.2353, 0.3216, 1),
+            lightMore: UndRGBA(0.7608, 0.8392, 0.9451, 1),
+            darkMore: UndRGBA(0.1725, 0.2353, 0.3216, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0.2039, 0.2824, 0.3804, 1),
+            dark: UndRGBA(0.8353, 0.8941, 0.9725, 1),
+            lightMore: UndRGBA(0.2039, 0.2824, 0.3804, 1),
+            darkMore: UndRGBA(0.8353, 0.8941, 0.9725, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0.2039, 0.2824, 0.3804, 1),
+            dark: UndRGBA(0.8353, 0.8941, 0.9725, 1),
+            lightMore: UndRGBA(0.2039, 0.2824, 0.3804, 1),
+            darkMore: UndRGBA(0.8353, 0.8941, 0.9725, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.7961, 0.9137, 0.9412, 1),
+            dark: UndRGBA(0.2039, 0.3412, 0.3804, 1),
+            lightMore: UndRGBA(0.7961, 0.9137, 0.9412, 1),
+            darkMore: UndRGBA(0.2039, 0.3412, 0.3804, 1)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.7294, 0.8588, 0.8941, 1),
+            dark: UndRGBA(0.1373, 0.251, 0.2824, 1),
+            lightMore: UndRGBA(0.7294, 0.8588, 0.8941, 1),
+            darkMore: UndRGBA(0.1373, 0.251, 0.2824, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0.149, 0.302, 0.3412, 1),
+            dark: UndRGBA(0.8118, 0.9098, 0.9333, 1),
+            lightMore: UndRGBA(0.149, 0.302, 0.3412, 1),
+            darkMore: UndRGBA(0.8118, 0.9098, 0.9333, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0.149, 0.302, 0.3412, 1),
+            dark: UndRGBA(0.8118, 0.9098, 0.9333, 1),
+            lightMore: UndRGBA(0.149, 0.302, 0.3412, 1),
+            darkMore: UndRGBA(0.8118, 0.9098, 0.9333, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.8863, 0.8863, 0.9098, 1),
+            dark: UndRGBA(0.3216, 0.3176, 0.349, 1),
+            lightMore: UndRGBA(0.8863, 0.8863, 0.9098, 1),
+            darkMore: UndRGBA(0.3216, 0.3176, 0.349, 1)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8275, 0.8667, 1),
+            dark: UndRGBA(0.2275, 0.2275, 0.2588, 1),
+            lightMore: UndRGBA(0.8314, 0.8275, 0.8667, 1),
+            darkMore: UndRGBA(0.2275, 0.2275, 0.2588, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.2745, 0.2745, 0.3059, 1),
+            dark: UndRGBA(0.8863, 0.8863, 0.9098, 1),
+            lightMore: UndRGBA(0.2745, 0.2745, 0.3059, 1),
+            darkMore: UndRGBA(0.8863, 0.8863, 0.9098, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.2745, 0.2745, 0.3059, 1),
+            dark: UndRGBA(0.8863, 0.8863, 0.9098, 1),
+            lightMore: UndRGBA(0.2745, 0.2745, 0.3059, 1),
+            darkMore: UndRGBA(0.8863, 0.8863, 0.9098, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.8235, 0.9255, 0.8118, 1),
+            dark: UndRGBA(0.2431, 0.3647, 0.2196, 1),
+            lightMore: UndRGBA(0.8235, 0.9255, 0.8118, 1),
+            darkMore: UndRGBA(0.2431, 0.3647, 0.2196, 1)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.749, 0.8745, 0.7333, 1),
+            dark: UndRGBA(0.1843, 0.2549, 0.1725, 1),
+            lightMore: UndRGBA(0.749, 0.8745, 0.7333, 1),
+            darkMore: UndRGBA(0.1843, 0.2549, 0.1725, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            dark: UndRGBA(0.8353, 0.9137, 0.8235, 1),
+            lightMore: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            darkMore: UndRGBA(0.8353, 0.9137, 0.8235, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            dark: UndRGBA(0.8353, 0.9137, 0.8235, 1),
+            lightMore: UndRGBA(0.2078, 0.3098, 0.1922, 1),
+            darkMore: UndRGBA(0.8353, 0.9137, 0.8235, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(1, 0.8627, 0.7333, 1),
+            dark: UndRGBA(0.4078, 0.298, 0.2039, 1),
+            lightMore: UndRGBA(1, 0.8627, 0.7333, 1),
+            darkMore: UndRGBA(0.4078, 0.298, 0.2039, 1)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(0.949, 0.8039, 0.6667, 1),
+            dark: UndRGBA(0.3059, 0.2078, 0.1333, 1),
+            lightMore: UndRGBA(0.949, 0.8039, 0.6667, 1),
+            darkMore: UndRGBA(0.3059, 0.2078, 0.1333, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.3686, 0.2471, 0.1529, 1),
+            dark: UndRGBA(1, 0.8627, 0.7333, 1),
+            lightMore: UndRGBA(0.3686, 0.2471, 0.1529, 1),
+            darkMore: UndRGBA(1, 0.8627, 0.7333, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.3686, 0.2471, 0.1529, 1),
+            dark: UndRGBA(1, 0.8627, 0.7333, 1),
+            lightMore: UndRGBA(0.3686, 0.2471, 0.1529, 1),
+            darkMore: UndRGBA(1, 0.8627, 0.7333, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.851, 0.9176, 1),
+            dark: UndRGBA(0.3843, 0.2902, 0.349, 1),
+            lightMore: UndRGBA(0.9608, 0.851, 0.9176, 1),
+            darkMore: UndRGBA(0.3843, 0.2902, 0.349, 1)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(0.9137, 0.7922, 0.8627, 1),
+            dark: UndRGBA(0.2941, 0.1961, 0.2588, 1),
+            lightMore: UndRGBA(0.9137, 0.7922, 0.8627, 1),
+            darkMore: UndRGBA(0.2941, 0.1961, 0.2588, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.2353, 0.3098, 1),
+            dark: UndRGBA(0.949, 0.8588, 0.9098, 1),
+            lightMore: UndRGBA(0.3529, 0.2353, 0.3098, 1),
+            darkMore: UndRGBA(0.949, 0.8588, 0.9098, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.2353, 0.3098, 1),
+            dark: UndRGBA(0.949, 0.8588, 0.9098, 1),
+            lightMore: UndRGBA(0.3529, 0.2353, 0.3098, 1),
+            darkMore: UndRGBA(0.949, 0.8588, 0.9098, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.9059, 0.8706, 0.9608, 1),
+            dark: UndRGBA(0.3412, 0.3059, 0.3922, 1),
+            lightMore: UndRGBA(0.9059, 0.8706, 0.9608, 1),
+            darkMore: UndRGBA(0.3412, 0.3059, 0.3922, 1)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.851, 0.8118, 0.9176, 1),
+            dark: UndRGBA(0.2471, 0.2157, 0.298, 1),
+            lightMore: UndRGBA(0.851, 0.8118, 0.9176, 1),
+            darkMore: UndRGBA(0.2471, 0.2157, 0.298, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.298, 0.251, 0.3569, 1),
+            dark: UndRGBA(0.902, 0.8706, 0.9529, 1),
+            lightMore: UndRGBA(0.298, 0.251, 0.3569, 1),
+            darkMore: UndRGBA(0.902, 0.8706, 0.9529, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.298, 0.251, 0.3569, 1),
+            dark: UndRGBA(0.902, 0.8706, 0.9529, 1),
+            lightMore: UndRGBA(0.298, 0.251, 0.3569, 1),
+            darkMore: UndRGBA(0.902, 0.8706, 0.9529, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8549, 0.8314, 1),
+            dark: UndRGBA(0.4078, 0.2902, 0.2706, 1),
+            lightMore: UndRGBA(0.9843, 0.8549, 0.8314, 1),
+            darkMore: UndRGBA(0.4078, 0.2902, 0.2706, 1)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(0.9412, 0.7922, 0.7686, 1),
+            dark: UndRGBA(0.3137, 0.2, 0.1804, 1),
+            lightMore: UndRGBA(0.9412, 0.7922, 0.7686, 1),
+            darkMore: UndRGBA(0.3137, 0.2, 0.1804, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            dark: UndRGBA(0.9686, 0.8588, 0.8431, 1),
+            lightMore: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            darkMore: UndRGBA(0.9686, 0.8588, 0.8431, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            dark: UndRGBA(0.9686, 0.8588, 0.8431, 1),
+            lightMore: UndRGBA(0.3765, 0.2353, 0.2157, 1),
+            darkMore: UndRGBA(0.9686, 0.8588, 0.8431, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.9098, 0.8824, 1),
+            dark: UndRGBA(0.2275, 0.3569, 0.3137, 1),
+            lightMore: UndRGBA(0.8314, 0.9098, 0.8824, 1),
+            darkMore: UndRGBA(0.2275, 0.3569, 0.3137, 1)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.7647, 0.8588, 0.8235, 1),
+            dark: UndRGBA(0.1529, 0.2588, 0.2235, 1),
+            lightMore: UndRGBA(0.7647, 0.8588, 0.8235, 1),
+            darkMore: UndRGBA(0.1529, 0.2588, 0.2235, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0.1725, 0.3098, 0.2667, 1),
+            dark: UndRGBA(0.8392, 0.9059, 0.8824, 1),
+            lightMore: UndRGBA(0.1725, 0.3098, 0.2667, 1),
+            darkMore: UndRGBA(0.8392, 0.9059, 0.8824, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0.1725, 0.3098, 0.2667, 1),
+            dark: UndRGBA(0.8392, 0.9059, 0.8824, 1),
+            lightMore: UndRGBA(0.1725, 0.3098, 0.2667, 1),
+            darkMore: UndRGBA(0.8392, 0.9059, 0.8824, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(0.9569, 0.8824, 0.7176, 1),
+            dark: UndRGBA(0.3804, 0.3373, 0.1255, 1),
+            lightMore: UndRGBA(0.9569, 0.8824, 0.7176, 1),
+            darkMore: UndRGBA(0.3804, 0.3373, 0.1255, 1)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.9059, 0.8275, 0.6431, 1),
+            dark: UndRGBA(0.2627, 0.2314, 0.1059, 1),
+            lightMore: UndRGBA(0.9059, 0.8275, 0.6431, 1),
+            darkMore: UndRGBA(0.2627, 0.2314, 0.1059, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            dark: UndRGBA(0.9451, 0.8824, 0.7255, 1),
+            lightMore: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            darkMore: UndRGBA(0.9451, 0.8824, 0.7255, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            dark: UndRGBA(0.9451, 0.8824, 0.7255, 1),
+            lightMore: UndRGBA(0.3216, 0.2824, 0.0941, 1),
+            darkMore: UndRGBA(0.9451, 0.8824, 0.7255, 1)
+        )
+    )
+    public static let butter = UndColorRoles(
+        accentBg: UndDynamicColor(
+            light: UndRGBA(0.1333, 0.3569, 1, 0.2),
+            dark: UndRGBA(0.9922, 0.9333, 0.549, 0.251),
+            lightMore: UndRGBA(0.1333, 0.3569, 1, 0.2),
+            darkMore: UndRGBA(0.9922, 0.9333, 0.549, 0.251)
+        ),
+        accentBgActive: UndDynamicColor(
+            light: UndRGBA(0.1255, 0.2667, 0.6627, 0.282),
+            dark: UndRGBA(0.9804, 0.9373, 0.6549, 0.327),
+            lightMore: UndRGBA(0.1255, 0.2667, 0.6627, 0.282),
+            darkMore: UndRGBA(0.9804, 0.9373, 0.6549, 0.327)
+        ),
+        accentBgHover: UndDynamicColor(
+            light: UndRGBA(0.1294, 0.3059, 0.8039, 0.241),
+            dark: UndRGBA(0.9843, 0.9373, 0.6078, 0.289),
+            lightMore: UndRGBA(0.1294, 0.3059, 0.8039, 0.241),
+            darkMore: UndRGBA(0.9843, 0.9373, 0.6078, 0.289)
+        ),
+        accentBorder: UndDynamicColor(
+            light: UndRGBA(0.6902, 0.8039, 0.9373, 1),
+            dark: UndRGBA(0.0706, 0.2784, 0.4784, 1),
+            lightMore: UndRGBA(0.6902, 0.8039, 0.9373, 1),
+            darkMore: UndRGBA(0.0706, 0.2784, 0.4784, 1)
+        ),
+        accentFg: UndDynamicColor(
+            light: UndRGBA(0.0863, 0.2941, 0.9373, 1),
+            dark: UndRGBA(0.9922, 0.9333, 0.549, 1),
+            lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        accentFgStrong: UndDynamicColor(
+            light: UndRGBA(0.0392, 0.2275, 0.8745, 1),
+            dark: UndRGBA(0.9922, 0.9333, 0.549, 1),
+            lightMore: UndRGBA(0.0392, 0.2275, 0.8745, 1),
+            darkMore: UndRGBA(0.9922, 0.9333, 0.549, 1)
+        ),
+        accentSolid: UndDynamicColor(
+            light: UndRGBA(0.1333, 0.3569, 1, 1),
+            dark: UndRGBA(0.9922, 0.9333, 0.549, 1),
+            lightMore: UndRGBA(0.1333, 0.3569, 1, 1),
+            darkMore: UndRGBA(0.9922, 0.9333, 0.549, 1)
+        ),
+        accentSolidHover: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.302, 0.851, 1),
+            dark: UndRGBA(0.9922, 0.9451, 0.6157, 1),
+            lightMore: UndRGBA(0.1137, 0.302, 0.851, 1),
+            darkMore: UndRGBA(0.9922, 0.9451, 0.6157, 1)
+        ),
+        bgCanvas: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9843, 0.8941, 1),
+            dark: UndRGBA(0.149, 0.102, 0.0745, 1),
+            lightMore: UndRGBA(0.9922, 0.9843, 0.8941, 1),
+            darkMore: UndRGBA(0.149, 0.102, 0.0745, 1)
+        ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.2275, 0.1647, 0.1216, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.2275, 0.1647, 0.1216, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.1098, 0.0667, 0.051),
+            dark: UndRGBA(0.9529, 0.949, 0.8863, 0.051),
+            lightMore: UndRGBA(0.1137, 0.1098, 0.0667, 0.051),
+            darkMore: UndRGBA(0.9529, 0.949, 0.8863, 0.051)
+        ),
+        bgInverse: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.1098, 0.0667, 1),
+            dark: UndRGBA(0.9922, 0.9843, 0.8941, 1),
+            lightMore: UndRGBA(0.1137, 0.1098, 0.0667, 1),
+            darkMore: UndRGBA(0.9922, 0.9843, 0.8941, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.5098, 0.1059, 0, 1),
+            dark: UndRGBA(1, 0.7725, 0.7098, 1),
+            lightMore: UndRGBA(0.5098, 0.1059, 0, 1),
+            darkMore: UndRGBA(1, 0.7725, 0.7098, 1)
+        ),
+        bgMuted: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.1098, 0.0667, 0.059),
+            dark: UndRGBA(0.9529, 0.949, 0.8863, 0.102),
+            lightMore: UndRGBA(0.1137, 0.1098, 0.0667, 0.059),
+            darkMore: UndRGBA(0.9529, 0.949, 0.8863, 0.102)
+        ),
+        bgMutedActive: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.1098, 0.0667, 0.155),
+            dark: UndRGBA(0.9529, 0.949, 0.8863, 0.194),
+            lightMore: UndRGBA(0.1137, 0.1098, 0.0667, 0.155),
+            darkMore: UndRGBA(0.9529, 0.949, 0.8863, 0.194)
+        ),
+        bgMutedHover: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.1098, 0.0667, 0.107),
+            dark: UndRGBA(0.9529, 0.949, 0.8863, 0.148),
+            lightMore: UndRGBA(0.1137, 0.1098, 0.0667, 0.107),
+            darkMore: UndRGBA(0.9529, 0.949, 0.8863, 0.148)
+        ),
+        bgOverlay: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.1098, 0.0667, 0.502),
+            dark: UndRGBA(0.149, 0.102, 0.0745, 0.8),
+            lightMore: UndRGBA(0.1137, 0.1098, 0.0667, 0.502),
+            darkMore: UndRGBA(0.149, 0.102, 0.0745, 0.8)
+        ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.1098, 0.0667, 0.102),
+            dark: UndRGBA(0.9529, 0.949, 0.8863, 0.102),
+            lightMore: UndRGBA(0.1137, 0.1098, 0.0667, 0.102),
+            darkMore: UndRGBA(0.9529, 0.949, 0.8863, 0.102)
+        ),
+        bgRaised: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.2275, 0.1647, 0.1216, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.2275, 0.1647, 0.1216, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.898, 0.8902, 0.8314, 1),
+            dark: UndRGBA(0.2863, 0.2784, 0.2314, 1),
+            lightMore: UndRGBA(0.898, 0.8902, 0.8314, 1),
+            darkMore: UndRGBA(0.2863, 0.2784, 0.2314, 1)
+        ),
+        bgSubtle: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.949, 0.8863, 1),
+            dark: UndRGBA(0.2275, 0.1647, 0.1216, 1),
+            lightMore: UndRGBA(0.9529, 0.949, 0.8863, 1),
+            darkMore: UndRGBA(0.2275, 0.1647, 0.1216, 1)
+        ),
+        bgSurface: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1804, 0.1294, 0.0902, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1804, 0.1294, 0.0902, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.8431, 0.8353, 1),
+            dark: UndRGBA(0.2235, 0.2118, 0.2039, 1),
+            lightMore: UndRGBA(0.8588, 0.8431, 0.8353, 1),
+            darkMore: UndRGBA(0.2235, 0.2118, 0.2039, 1)
+        ),
+        borderControl: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.5333, 0.4667, 1),
+            dark: UndRGBA(0.5765, 0.5686, 0.5176, 1),
+            lightMore: UndRGBA(0.4118, 0.3882, 0.3725, 1),
+            darkMore: UndRGBA(0.7647, 0.7373, 0.7176, 1)
+        ),
+        borderControlHover: UndDynamicColor(
+            light: UndRGBA(0.5216, 0.498, 0.4824, 1),
+            dark: UndRGBA(0.4824, 0.4588, 0.4392, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1294, 1),
+            darkMore: UndRGBA(0.949, 0.9216, 0.9059, 1)
+        ),
+        borderDefault: UndDynamicColor(
+            light: UndRGBA(0.7804, 0.7686, 0.698, 1),
+            dark: UndRGBA(0.5765, 0.5686, 0.5176, 1),
+            lightMore: UndRGBA(0.5686, 0.5451, 0.5294, 1),
+            darkMore: UndRGBA(0.4275, 0.4078, 0.3882, 1)
+        ),
+        borderStrong: UndDynamicColor(
+            light: UndRGBA(0.7255, 0.7059, 0.6902, 1),
+            dark: UndRGBA(0.3686, 0.3529, 0.3373, 1),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6902, 1),
+            darkMore: UndRGBA(0.3686, 0.3529, 0.3373, 1)
+        ),
+        borderSubtle: UndDynamicColor(
+            light: UndRGBA(0.898, 0.8902, 0.8314, 1),
+            dark: UndRGBA(0.9529, 0.949, 0.8863, 0.102),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6902, 1),
+            darkMore: UndRGBA(0.3686, 0.3529, 0.3373, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
+        ),
+        dataviz1: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataviz2: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataviz3: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataviz4: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataviz5: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataviz6: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataviz7: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataviz8: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        datavizAxis: UndDynamicColor(
+            light: UndRGBA(0.1255, 0.0549, 0.0039, 0.224),
+            dark: UndRGBA(0.9961, 0.9569, 0.9137, 0.283),
+            lightMore: UndRGBA(0.1255, 0.0549, 0.0039, 0.224),
+            darkMore: UndRGBA(0.9961, 0.9569, 0.9137, 0.283)
+        ),
+        datavizGridline: UndDynamicColor(
+            light: UndRGBA(0.2235, 0.0941, 0.0078, 0.091),
+            dark: UndRGBA(1, 0.949, 0.9216, 0.153),
+            lightMore: UndRGBA(0.2235, 0.0941, 0.0078, 0.091),
+            darkMore: UndRGBA(1, 0.949, 0.9216, 0.153)
+        ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.1098, 0.0667, 0.102),
+            dark: UndRGBA(0, 0, 0, 0.302),
+            lightMore: UndRGBA(0.1137, 0.1098, 0.0667, 0.102),
+            darkMore: UndRGBA(0, 0, 0, 0.302)
+        ),
+        fgDefault: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.1098, 0.0667, 1),
+            dark: UndRGBA(0.9529, 0.949, 0.8863, 1),
+            lightMore: UndRGBA(0.1137, 0.1098, 0.0667, 1),
+            darkMore: UndRGBA(0.9529, 0.949, 0.8863, 1)
+        ),
+        fgDisabled: UndDynamicColor(
+            light: UndRGBA(0.6784, 0.6745, 0.6196, 1),
+            dark: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            lightMore: UndRGBA(0.6784, 0.6745, 0.6196, 1),
+            darkMore: UndRGBA(0.3765, 0.3725, 0.3216, 1)
+        ),
+        fgInverse: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1804, 0.1294, 0.0902, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1804, 0.1294, 0.0902, 1)
+        ),
+        fgMuted: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            dark: UndRGBA(0.6784, 0.6745, 0.6196, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1294, 1),
+            darkMore: UndRGBA(0.949, 0.9216, 0.9059, 1)
+        ),
+        fgOnAccent: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1137, 0.1098, 0.0667, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1137, 0.1098, 0.0667, 1)
+        ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.1098, 0.0667, 1),
+            dark: UndRGBA(0.1137, 0.1098, 0.0667, 1),
+            lightMore: UndRGBA(0.1137, 0.1098, 0.0667, 1),
+            darkMore: UndRGBA(0.1137, 0.1098, 0.0667, 1)
+        ),
+        fgSubtle: UndDynamicColor(
+            light: UndRGBA(0.5608, 0.5569, 0.4941, 1),
+            dark: UndRGBA(0.5216, 0.502, 0.4549, 1),
+            lightMore: UndRGBA(0.4118, 0.3882, 0.3725, 1),
+            darkMore: UndRGBA(0.7647, 0.7373, 0.7176, 1)
+        ),
+        focusRing: UndDynamicColor(
+            light: UndRGBA(0.1333, 0.3569, 1, 1),
+            dark: UndRGBA(0.9922, 0.9333, 0.549, 1),
+            lightMore: UndRGBA(0.1333, 0.3569, 1, 1),
+            darkMore: UndRGBA(0.9922, 0.9333, 0.549, 1)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.1333, 0.3569, 1, 1),
+            dark: UndRGBA(0.9922, 0.9333, 0.549, 1),
+            lightMore: UndRGBA(0.1333, 0.3569, 1, 1),
+            darkMore: UndRGBA(0.9922, 0.9333, 0.549, 1)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.1098, 0.0667, 1),
+            dark: UndRGBA(0.9529, 0.949, 0.8863, 1),
+            lightMore: UndRGBA(0.1137, 0.1098, 0.0667, 1),
+            darkMore: UndRGBA(0.9529, 0.949, 0.8863, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.6784, 0.6745, 0.6196, 1),
+            dark: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            lightMore: UndRGBA(0.6784, 0.6745, 0.6196, 1),
+            darkMore: UndRGBA(0.3765, 0.3725, 0.3216, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            dark: UndRGBA(0.6784, 0.6745, 0.6196, 1),
+            lightMore: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            darkMore: UndRGBA(0.6784, 0.6745, 0.6196, 1)
+        ),
+        linkDefault: UndDynamicColor(
+            light: UndRGBA(0.0863, 0.2941, 0.9373, 1),
+            dark: UndRGBA(0.9922, 0.9333, 0.549, 1),
+            lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        linkVisited: UndDynamicColor(
+            light: UndRGBA(0.0863, 0.2941, 0.9373, 1),
+            dark: UndRGBA(0.9922, 0.9333, 0.549, 1),
+            lightMore: UndRGBA(0.0299, 0.1424, 0.2911, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8869, 0.934, 0.9984, 1, space: .displayP3)
+        ),
+        materialChromeBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1804, 0.1294, 0.0902, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1804, 0.1294, 0.0902, 1)
+        ),
+        materialChromeBorder: UndDynamicColor(
+            light: UndRGBA(0.7804, 0.7686, 0.698, 1),
+            dark: UndRGBA(0.5765, 0.5686, 0.5176, 1),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6902, 1),
+            darkMore: UndRGBA(0.3686, 0.3529, 0.3373, 1)
+        ),
+        materialChromeHighlight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0),
+            dark: UndRGBA(0, 0, 0, 0),
+            lightMore: UndRGBA(0, 0, 0, 0),
+            darkMore: UndRGBA(0, 0, 0, 0)
+        ),
+        materialRegularBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1804, 0.1294, 0.0902, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1804, 0.1294, 0.0902, 1)
+        ),
+        materialRegularBorder: UndDynamicColor(
+            light: UndRGBA(0.7804, 0.7686, 0.698, 1),
+            dark: UndRGBA(0.5765, 0.5686, 0.5176, 1),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6902, 1),
+            darkMore: UndRGBA(0.3686, 0.3529, 0.3373, 1)
+        ),
+        materialThickBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1804, 0.1294, 0.0902, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1804, 0.1294, 0.0902, 1)
+        ),
+        materialThickBorder: UndDynamicColor(
+            light: UndRGBA(0.7804, 0.7686, 0.698, 1),
+            dark: UndRGBA(0.5765, 0.5686, 0.5176, 1),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6902, 1),
+            darkMore: UndRGBA(0.3686, 0.3529, 0.3373, 1)
+        ),
+        materialThinBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1804, 0.1294, 0.0902, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1804, 0.1294, 0.0902, 1)
+        ),
+        materialThinBorder: UndDynamicColor(
+            light: UndRGBA(0.7804, 0.7686, 0.698, 1),
+            dark: UndRGBA(0.5765, 0.5686, 0.5176, 1),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6902, 1),
+            darkMore: UndRGBA(0.3686, 0.3529, 0.3373, 1)
+        ),
+        selectionBg: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.3725, 0.7922, 0.169),
+            dark: UndRGBA(0.1333, 0.5686, 1, 0.385),
+            lightMore: UndRGBA(0.0039, 0.3725, 0.7922, 0.169),
+            darkMore: UndRGBA(0.1333, 0.5686, 1, 0.385)
+        ),
+        statusDangerBg: UndDynamicColor(
+            light: UndRGBA(0.5098, 0.1059, 0, 0.2),
+            dark: UndRGBA(1, 0.7725, 0.7098, 0.251),
+            lightMore: UndRGBA(0.5098, 0.1059, 0, 0.2),
+            darkMore: UndRGBA(1, 0.7725, 0.7098, 0.251)
+        ),
+        statusDangerBgHover: UndDynamicColor(
+            light: UndRGBA(0.8549, 0.7725, 0.6824, 1),
+            dark: UndRGBA(0.3922, 0.3059, 0.2667, 1),
+            lightMore: UndRGBA(0.8549, 0.7725, 0.6824, 1),
+            darkMore: UndRGBA(0.3922, 0.3059, 0.2667, 1)
+        ),
+        statusDangerBorder: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.0784, 0, 1),
+            dark: UndRGBA(1, 0.6902, 0.6078, 1),
+            lightMore: UndRGBA(0.4353, 0.0784, 0, 1),
+            darkMore: UndRGBA(1, 0.6902, 0.6078, 1)
+        ),
+        statusDangerFg: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.0784, 0, 1),
+            dark: UndRGBA(1, 0.6902, 0.6078, 1),
+            lightMore: UndRGBA(0.4353, 0.0784, 0, 1),
+            darkMore: UndRGBA(1, 0.6902, 0.6078, 1)
+        ),
+        statusDangerFgStrong: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.0784, 0, 1),
+            dark: UndRGBA(1, 0.851, 0.8118, 1),
+            lightMore: UndRGBA(0.4353, 0.0784, 0, 1),
+            darkMore: UndRGBA(1, 0.851, 0.8118, 1)
+        ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.0784, 0, 1),
+            dark: UndRGBA(1, 0.6902, 0.6078, 1),
+            lightMore: UndRGBA(0.4353, 0.0784, 0, 1),
+            darkMore: UndRGBA(1, 0.6902, 0.6078, 1)
+        ),
+        statusDangerOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 0.9255, 0.9059, 1),
+            dark: UndRGBA(0.298, 0.0275, 0, 1),
+            lightMore: UndRGBA(1, 0.9255, 0.9059, 1),
+            darkMore: UndRGBA(0.298, 0.0275, 0, 1)
+        ),
+        statusDangerSolid: UndDynamicColor(
+            light: UndRGBA(0.5098, 0.1059, 0, 1),
+            dark: UndRGBA(1, 0.7725, 0.7098, 1),
+            lightMore: UndRGBA(0.5098, 0.1059, 0, 1),
+            darkMore: UndRGBA(1, 0.7725, 0.7098, 1)
+        ),
+        statusDangerSolidHover: UndDynamicColor(
+            light: UndRGBA(0.4314, 0.0902, 0, 1),
+            dark: UndRGBA(1, 0.8078, 0.7529, 1),
+            lightMore: UndRGBA(0.4314, 0.0902, 0, 1),
+            darkMore: UndRGBA(1, 0.8078, 0.7529, 1)
+        ),
+        statusInfoBg: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.8824, 1, 1),
+            dark: UndRGBA(0.2549, 0.2196, 0.2118, 1),
+            lightMore: UndRGBA(0.8588, 0.8824, 1, 1),
+            darkMore: UndRGBA(0.2549, 0.2196, 0.2118, 1)
+        ),
+        statusInfoBgHover: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.8431, 0.9529, 1),
+            dark: UndRGBA(0.2902, 0.2549, 0.2471, 1),
+            lightMore: UndRGBA(0.8196, 0.8431, 0.9529, 1),
+            darkMore: UndRGBA(0.2902, 0.2549, 0.2471, 1)
+        ),
+        statusInfoBorder: UndDynamicColor(
+            light: UndRGBA(0.1333, 0.3569, 1, 1),
+            dark: UndRGBA(0.5059, 0.6627, 1, 1),
+            lightMore: UndRGBA(0.1333, 0.3569, 1, 1),
+            darkMore: UndRGBA(0.5059, 0.6627, 1, 1)
+        ),
+        statusInfoFg: UndDynamicColor(
+            light: UndRGBA(0.1059, 0.3216, 0.9647, 1),
+            dark: UndRGBA(0.5059, 0.6627, 1, 1),
+            lightMore: UndRGBA(0.1059, 0.3216, 0.9647, 1),
+            darkMore: UndRGBA(0.5059, 0.6627, 1, 1)
+        ),
+        statusInfoFgStrong: UndDynamicColor(
+            light: UndRGBA(0.1255, 0.2275, 0.4235, 1),
+            dark: UndRGBA(0.5647, 0.6902, 0.9216, 1),
+            lightMore: UndRGBA(0.1255, 0.2275, 0.4235, 1),
+            darkMore: UndRGBA(0.5647, 0.6902, 0.9216, 1)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0.1333, 0.3569, 1, 1),
+            dark: UndRGBA(0.5059, 0.6627, 1, 1),
+            lightMore: UndRGBA(0.1333, 0.3569, 1, 1),
+            darkMore: UndRGBA(0.5059, 0.6627, 1, 1)
+        ),
+        statusInfoOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1137, 0.1098, 0.0667, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1137, 0.1098, 0.0667, 1)
+        ),
+        statusInfoSolid: UndDynamicColor(
+            light: UndRGBA(0.1333, 0.3569, 1, 1),
+            dark: UndRGBA(0.5059, 0.6627, 1, 1),
+            lightMore: UndRGBA(0.1333, 0.3569, 1, 1),
+            darkMore: UndRGBA(0.5059, 0.6627, 1, 1)
+        ),
+        statusInfoSolidHover: UndDynamicColor(
+            light: UndRGBA(0.1137, 0.302, 0.851, 1),
+            dark: UndRGBA(0.5804, 0.7137, 1, 1),
+            lightMore: UndRGBA(0.1137, 0.302, 0.851, 1),
+            darkMore: UndRGBA(0.5804, 0.7137, 1, 1)
+        ),
+        statusSuccessBg: UndDynamicColor(
+            light: UndRGBA(0, 0.2902, 0.0196, 0.2),
+            dark: UndRGBA(0.5137, 0.7373, 0.5098, 0.251),
+            lightMore: UndRGBA(0, 0.2902, 0.0196, 0.2),
+            darkMore: UndRGBA(0.5137, 0.7373, 0.5098, 0.251)
+        ),
+        statusSuccessBgHover: UndDynamicColor(
+            light: UndRGBA(0.7608, 0.8078, 0.6863, 1),
+            dark: UndRGBA(0.2784, 0.298, 0.2196, 1),
+            lightMore: UndRGBA(0.7608, 0.8078, 0.6863, 1),
+            darkMore: UndRGBA(0.2784, 0.298, 0.2196, 1)
+        ),
+        statusSuccessBorder: UndDynamicColor(
+            light: UndRGBA(0, 0.2902, 0.0196, 1),
+            dark: UndRGBA(0.6588, 0.8314, 0.651, 1),
+            lightMore: UndRGBA(0, 0.2902, 0.0196, 1),
+            darkMore: UndRGBA(0.6588, 0.8314, 0.651, 1)
+        ),
+        statusSuccessFg: UndDynamicColor(
+            light: UndRGBA(0, 0.2902, 0.0196, 1),
+            dark: UndRGBA(0.6588, 0.8314, 0.651, 1),
+            lightMore: UndRGBA(0, 0.2902, 0.0196, 1),
+            darkMore: UndRGBA(0.6588, 0.8314, 0.651, 1)
+        ),
+        statusSuccessFgStrong: UndDynamicColor(
+            light: UndRGBA(0, 0.2902, 0.0196, 1),
+            dark: UndRGBA(0.6588, 0.8314, 0.651, 1),
+            lightMore: UndRGBA(0, 0.2902, 0.0196, 1),
+            darkMore: UndRGBA(0.6588, 0.8314, 0.651, 1)
+        ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.2902, 0.0196, 1),
+            dark: UndRGBA(0.6588, 0.8314, 0.651, 1),
+            lightMore: UndRGBA(0, 0.2902, 0.0196, 1),
+            darkMore: UndRGBA(0.6588, 0.8314, 0.651, 1)
+        ),
+        statusSuccessOnSolid: UndDynamicColor(
+            light: UndRGBA(0.7137, 0.8902, 0.7059, 1),
+            dark: UndRGBA(0.0039, 0.1882, 0.0157, 1),
+            lightMore: UndRGBA(0.7137, 0.8902, 0.7059, 1),
+            darkMore: UndRGBA(0.0039, 0.1882, 0.0157, 1)
+        ),
+        statusSuccessSolid: UndDynamicColor(
+            light: UndRGBA(0, 0.2902, 0.0196, 1),
+            dark: UndRGBA(0.5137, 0.7373, 0.5098, 1),
+            lightMore: UndRGBA(0, 0.2902, 0.0196, 1),
+            darkMore: UndRGBA(0.5137, 0.7373, 0.5098, 1)
+        ),
+        statusSuccessSolidHover: UndDynamicColor(
+            light: UndRGBA(0, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.5882, 0.7765, 0.5843, 1),
+            lightMore: UndRGBA(0, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.5882, 0.7765, 0.5843, 1)
+        ),
+        statusWarningBg: UndDynamicColor(
+            light: UndRGBA(0.3176, 0.2784, 0, 0.2),
+            dark: UndRGBA(0.8039, 0.7451, 0.349, 0.251),
+            lightMore: UndRGBA(0.3176, 0.2784, 0, 0.2),
+            darkMore: UndRGBA(0.8039, 0.7451, 0.349, 0.251)
+        ),
+        statusWarningBgHover: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.8039, 0.6824, 1),
+            dark: UndRGBA(0.3451, 0.298, 0.1804, 1),
+            lightMore: UndRGBA(0.8196, 0.8039, 0.6824, 1),
+            darkMore: UndRGBA(0.3451, 0.298, 0.1804, 1)
+        ),
+        statusWarningBorder: UndDynamicColor(
+            light: UndRGBA(0.2667, 0.2353, 0, 1),
+            dark: UndRGBA(0.9333, 0.8745, 0.4588, 1),
+            lightMore: UndRGBA(0.2667, 0.2353, 0, 1),
+            darkMore: UndRGBA(0.9333, 0.8745, 0.4588, 1)
+        ),
+        statusWarningFg: UndDynamicColor(
+            light: UndRGBA(0.2667, 0.2353, 0, 1),
+            dark: UndRGBA(0.9333, 0.8745, 0.4588, 1),
+            lightMore: UndRGBA(0.2667, 0.2353, 0, 1),
+            darkMore: UndRGBA(0.9333, 0.8745, 0.4588, 1)
+        ),
+        statusWarningFgStrong: UndDynamicColor(
+            light: UndRGBA(0.2667, 0.2353, 0, 1),
+            dark: UndRGBA(0.9333, 0.8745, 0.4588, 1),
+            lightMore: UndRGBA(0.2667, 0.2353, 0, 1),
+            darkMore: UndRGBA(0.9333, 0.8745, 0.4588, 1)
+        ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.2667, 0.2353, 0, 1),
+            dark: UndRGBA(0.9333, 0.8745, 0.4588, 1),
+            lightMore: UndRGBA(0.2667, 0.2353, 0, 1),
+            darkMore: UndRGBA(0.9333, 0.8745, 0.4588, 1)
+        ),
+        statusWarningOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 0.9686, 0.7529, 1),
+            dark: UndRGBA(0.1725, 0.149, 0, 1),
+            lightMore: UndRGBA(1, 0.9686, 0.7529, 1),
+            darkMore: UndRGBA(0.1725, 0.149, 0, 1)
+        ),
+        statusWarningSolid: UndDynamicColor(
+            light: UndRGBA(0.3176, 0.2784, 0, 1),
+            dark: UndRGBA(0.8039, 0.7451, 0.349, 1),
+            lightMore: UndRGBA(0.3176, 0.2784, 0, 1),
+            darkMore: UndRGBA(0.8039, 0.7451, 0.349, 1)
+        ),
+        statusWarningSolidHover: UndDynamicColor(
+            light: UndRGBA(0.2706, 0.2353, 0, 1),
+            dark: UndRGBA(0.8353, 0.7843, 0.4471, 1),
+            lightMore: UndRGBA(0.2706, 0.2353, 0, 1),
+            darkMore: UndRGBA(0.8353, 0.7843, 0.4471, 1)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0, 0.2902, 0.0196, 1),
+            dark: UndRGBA(0.0235, 0.2353, 0.0392, 1),
+            lightMore: UndRGBA(0, 0.2902, 0.0196, 1),
+            darkMore: UndRGBA(0.0235, 0.2353, 0.0392, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.2667, 0.2353, 0, 1),
+            dark: UndRGBA(0.7373, 0.6824, 0.3059, 1),
+            lightMore: UndRGBA(0.2667, 0.2353, 0, 1),
+            darkMore: UndRGBA(0.7373, 0.6824, 0.3059, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9843, 0.8941, 1),
+            dark: UndRGBA(0.0745, 0.0667, 0.0275, 1),
+            lightMore: UndRGBA(0.9922, 0.9843, 0.8941, 1),
+            darkMore: UndRGBA(0.0745, 0.0667, 0.0275, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            dark: UndRGBA(0.6784, 0.6745, 0.6196, 1),
+            lightMore: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            darkMore: UndRGBA(0.6784, 0.6745, 0.6196, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.3843, 0.1804, 0, 1),
+            dark: UndRGBA(0.949, 0.7412, 0.5059, 1),
+            lightMore: UndRGBA(0.3843, 0.1804, 0, 1),
+            darkMore: UndRGBA(0.949, 0.7412, 0.5059, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.949, 0.8863, 1),
+            dark: UndRGBA(0.2275, 0.1647, 0.1216, 1),
+            lightMore: UndRGBA(0.9529, 0.949, 0.8863, 1),
+            darkMore: UndRGBA(0.2275, 0.1647, 0.1216, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0.1255, 0.2275, 0.4235, 1),
+            dark: UndRGBA(0.7412, 0.7725, 0.9216, 1),
+            lightMore: UndRGBA(0.1255, 0.2275, 0.4235, 1),
+            darkMore: UndRGBA(0.7412, 0.7725, 0.9216, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.1373, 0.4824, 1),
+            dark: UndRGBA(0.8667, 0.7255, 0.9647, 1),
+            lightMore: UndRGBA(0.3216, 0.1373, 0.4824, 1),
+            darkMore: UndRGBA(0.8667, 0.7255, 0.9647, 1)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.3843, 0.1804, 0, 1),
+            dark: UndRGBA(0.949, 0.7412, 0.5059, 1),
+            lightMore: UndRGBA(0.3843, 0.1804, 0, 1),
+            darkMore: UndRGBA(0.949, 0.7412, 0.5059, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            dark: UndRGBA(0.6784, 0.6745, 0.6196, 1),
+            lightMore: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            darkMore: UndRGBA(0.6784, 0.6745, 0.6196, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0, 0.2824, 0.1765, 1),
+            dark: UndRGBA(0.5804, 0.8275, 0.7333, 1),
+            lightMore: UndRGBA(0, 0.2824, 0.1765, 1),
+            darkMore: UndRGBA(0.5804, 0.8275, 0.7333, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            dark: UndRGBA(0.6784, 0.6745, 0.6196, 1),
+            lightMore: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            darkMore: UndRGBA(0.6784, 0.6745, 0.6196, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.0784, 0, 1),
+            dark: UndRGBA(0.4353, 0.0784, 0, 1),
+            lightMore: UndRGBA(0.4353, 0.0784, 0, 1),
+            darkMore: UndRGBA(0.4353, 0.0784, 0, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0, 0.2902, 0.0196, 1),
+            dark: UndRGBA(0.6588, 0.8314, 0.651, 1),
+            lightMore: UndRGBA(0, 0.2902, 0.0196, 1),
+            darkMore: UndRGBA(0.6588, 0.8314, 0.651, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.0784, 0, 1),
+            dark: UndRGBA(1, 0.6902, 0.6078, 1),
+            lightMore: UndRGBA(0.4353, 0.0784, 0, 1),
+            darkMore: UndRGBA(1, 0.6902, 0.6078, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.1373, 0.4824, 1),
+            dark: UndRGBA(0.8667, 0.7255, 0.9647, 1),
+            lightMore: UndRGBA(0.3216, 0.1373, 0.4824, 1),
+            darkMore: UndRGBA(0.8667, 0.7255, 0.9647, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            dark: UndRGBA(0.6784, 0.6745, 0.6196, 1),
+            lightMore: UndRGBA(0.3765, 0.3725, 0.3216, 1),
+            darkMore: UndRGBA(0.6784, 0.6745, 0.6196, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.8824, 1, 1),
+            dark: UndRGBA(0.8588, 0.8824, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.8824, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.8824, 1, 1)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0.7412, 0.7725, 0.9216, 1),
+            dark: UndRGBA(0.7412, 0.7725, 0.9216, 1),
+            lightMore: UndRGBA(0.7412, 0.7725, 0.9216, 1),
+            darkMore: UndRGBA(0.7412, 0.7725, 0.9216, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0.1255, 0.2275, 0.4235, 1),
+            dark: UndRGBA(0.1255, 0.2275, 0.4235, 1),
+            lightMore: UndRGBA(0.1255, 0.2275, 0.4235, 1),
+            darkMore: UndRGBA(0.1255, 0.2275, 0.4235, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0.1255, 0.2275, 0.4235, 1),
+            dark: UndRGBA(0.1255, 0.2275, 0.4235, 1),
+            lightMore: UndRGBA(0.1255, 0.2275, 0.4235, 1),
+            darkMore: UndRGBA(0.1255, 0.2275, 0.4235, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.6627, 0.9373, 0.9412, 1),
+            dark: UndRGBA(0.6627, 0.9373, 0.9412, 1),
+            lightMore: UndRGBA(0.6627, 0.9373, 0.9412, 1),
+            darkMore: UndRGBA(0.6627, 0.9373, 0.9412, 1)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.5529, 0.8235, 0.8275, 1),
+            dark: UndRGBA(0.5529, 0.8235, 0.8275, 1),
+            lightMore: UndRGBA(0.5529, 0.8235, 0.8275, 1),
+            darkMore: UndRGBA(0.5529, 0.8235, 0.8275, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0, 0.2745, 0.2863, 1),
+            dark: UndRGBA(0, 0.2745, 0.2863, 1),
+            lightMore: UndRGBA(0, 0.2745, 0.2863, 1),
+            darkMore: UndRGBA(0, 0.2745, 0.2863, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.2745, 0.2863, 1),
+            dark: UndRGBA(0, 0.2745, 0.2863, 1),
+            lightMore: UndRGBA(0, 0.2745, 0.2863, 1),
+            darkMore: UndRGBA(0, 0.2745, 0.2863, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.9412, 0.9294, 0.8314, 1),
+            dark: UndRGBA(0.9412, 0.9294, 0.8314, 1),
+            lightMore: UndRGBA(0.9412, 0.9294, 0.8314, 1),
+            darkMore: UndRGBA(0.9412, 0.9294, 0.8314, 1)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.8275, 0.7216, 1),
+            dark: UndRGBA(0.8392, 0.8275, 0.7216, 1),
+            lightMore: UndRGBA(0.8392, 0.8275, 0.7216, 1),
+            darkMore: UndRGBA(0.8392, 0.8275, 0.7216, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2784, 0.1961, 1),
+            dark: UndRGBA(0.2902, 0.2784, 0.1961, 1),
+            lightMore: UndRGBA(0.2902, 0.2784, 0.1961, 1),
+            darkMore: UndRGBA(0.2902, 0.2784, 0.1961, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2784, 0.1961, 1),
+            dark: UndRGBA(0.2902, 0.2784, 0.1961, 1),
+            lightMore: UndRGBA(0.2902, 0.2784, 0.1961, 1),
+            darkMore: UndRGBA(0.2902, 0.2784, 0.1961, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.7922, 0.9333, 0.7843, 1),
+            dark: UndRGBA(0.8039, 0.9294, 0.8, 1),
+            lightMore: UndRGBA(0.7922, 0.9333, 0.7843, 1),
+            darkMore: UndRGBA(0.8039, 0.9294, 0.8, 1)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.6353, 0.8431, 0.6275, 1),
+            dark: UndRGBA(0.6588, 0.8314, 0.651, 1),
+            lightMore: UndRGBA(0.6353, 0.8431, 0.6275, 1),
+            darkMore: UndRGBA(0.6588, 0.8314, 0.651, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0, 0.2902, 0.0196, 1),
+            dark: UndRGBA(0.0235, 0.2353, 0.0392, 1),
+            lightMore: UndRGBA(0, 0.2902, 0.0196, 1),
+            darkMore: UndRGBA(0.0235, 0.2353, 0.0392, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.2902, 0.0196, 1),
+            dark: UndRGBA(0.0235, 0.2353, 0.0392, 1),
+            lightMore: UndRGBA(0, 0.2902, 0.0196, 1),
+            darkMore: UndRGBA(0.0235, 0.2353, 0.0392, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(1, 0.8627, 0.7137, 1),
+            dark: UndRGBA(1, 0.8627, 0.7137, 1),
+            lightMore: UndRGBA(1, 0.8627, 0.7137, 1),
+            darkMore: UndRGBA(1, 0.8627, 0.7137, 1)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(0.949, 0.7412, 0.5059, 1),
+            dark: UndRGBA(0.949, 0.7412, 0.5059, 1),
+            lightMore: UndRGBA(0.949, 0.7412, 0.5059, 1),
+            darkMore: UndRGBA(0.949, 0.7412, 0.5059, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.3843, 0.1804, 0, 1),
+            dark: UndRGBA(0.3843, 0.1804, 0, 1),
+            lightMore: UndRGBA(0.3843, 0.1804, 0, 1),
+            darkMore: UndRGBA(0.3843, 0.1804, 0, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.3843, 0.1804, 0, 1),
+            dark: UndRGBA(0.3843, 0.1804, 0, 1),
+            lightMore: UndRGBA(0.3843, 0.1804, 0, 1),
+            darkMore: UndRGBA(0.3843, 0.1804, 0, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(1, 0.8353, 0.9843, 1),
+            dark: UndRGBA(1, 0.8353, 0.9843, 1),
+            lightMore: UndRGBA(1, 0.8353, 0.9843, 1),
+            darkMore: UndRGBA(1, 0.8353, 0.9843, 1)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(0.9412, 0.702, 0.9098, 1),
+            dark: UndRGBA(0.9412, 0.702, 0.9098, 1),
+            lightMore: UndRGBA(0.9412, 0.702, 0.9098, 1),
+            darkMore: UndRGBA(0.9412, 0.702, 0.9098, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.0392, 0.4078, 1),
+            dark: UndRGBA(0.4235, 0.0392, 0.4078, 1),
+            lightMore: UndRGBA(0.4235, 0.0392, 0.4078, 1),
+            darkMore: UndRGBA(0.4235, 0.0392, 0.4078, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.0392, 0.4078, 1),
+            dark: UndRGBA(0.4235, 0.0392, 0.4078, 1),
+            lightMore: UndRGBA(0.4235, 0.0392, 0.4078, 1),
+            darkMore: UndRGBA(0.4235, 0.0392, 0.4078, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.949, 0.8549, 1, 1),
+            dark: UndRGBA(0.949, 0.8549, 1, 1),
+            lightMore: UndRGBA(0.949, 0.8549, 1, 1),
+            darkMore: UndRGBA(0.949, 0.8549, 1, 1)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.8667, 0.7255, 0.9647, 1),
+            dark: UndRGBA(0.8667, 0.7255, 0.9647, 1),
+            lightMore: UndRGBA(0.8667, 0.7255, 0.9647, 1),
+            darkMore: UndRGBA(0.8667, 0.7255, 0.9647, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.1373, 0.4824, 1),
+            dark: UndRGBA(0.3216, 0.1373, 0.4824, 1),
+            lightMore: UndRGBA(0.3216, 0.1373, 0.4824, 1),
+            darkMore: UndRGBA(0.3216, 0.1373, 0.4824, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.1373, 0.4824, 1),
+            dark: UndRGBA(0.3216, 0.1373, 0.4824, 1),
+            lightMore: UndRGBA(0.3216, 0.1373, 0.4824, 1),
+            darkMore: UndRGBA(0.3216, 0.1373, 0.4824, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(1, 0.851, 0.8118, 1),
+            dark: UndRGBA(1, 0.851, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.851, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.851, 0.8118, 1)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(1, 0.6902, 0.6078, 1),
+            dark: UndRGBA(1, 0.6902, 0.6078, 1),
+            lightMore: UndRGBA(1, 0.6902, 0.6078, 1),
+            darkMore: UndRGBA(1, 0.6902, 0.6078, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.0784, 0, 1),
+            dark: UndRGBA(0.4353, 0.0784, 0, 1),
+            lightMore: UndRGBA(0.4353, 0.0784, 0, 1),
+            darkMore: UndRGBA(0.4353, 0.0784, 0, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.0784, 0, 1),
+            dark: UndRGBA(0.4353, 0.0784, 0, 1),
+            lightMore: UndRGBA(0.4353, 0.0784, 0, 1),
+            darkMore: UndRGBA(0.4353, 0.0784, 0, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.6902, 0.9412, 0.8431, 1),
+            dark: UndRGBA(0.6902, 0.9412, 0.8431, 1),
+            lightMore: UndRGBA(0.6902, 0.9412, 0.8431, 1),
+            darkMore: UndRGBA(0.6902, 0.9412, 0.8431, 1)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.5804, 0.8275, 0.7333, 1),
+            dark: UndRGBA(0.5804, 0.8275, 0.7333, 1),
+            lightMore: UndRGBA(0.5804, 0.8275, 0.7333, 1),
+            darkMore: UndRGBA(0.5804, 0.8275, 0.7333, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0, 0.2824, 0.1765, 1),
+            dark: UndRGBA(0, 0.2824, 0.1765, 1),
+            lightMore: UndRGBA(0, 0.2824, 0.1765, 1),
+            darkMore: UndRGBA(0, 0.2824, 0.1765, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.2824, 0.1765, 1),
+            dark: UndRGBA(0, 0.2824, 0.1765, 1),
+            lightMore: UndRGBA(0, 0.2824, 0.1765, 1),
+            darkMore: UndRGBA(0, 0.2824, 0.1765, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(0.9412, 0.8745, 0.4471, 1),
+            dark: UndRGBA(0.9333, 0.8745, 0.4588, 1),
+            lightMore: UndRGBA(0.9412, 0.8745, 0.4471, 1),
+            darkMore: UndRGBA(0.9333, 0.8745, 0.4588, 1)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.749, 0.6824, 0.2078, 1),
+            dark: UndRGBA(0.7373, 0.6824, 0.3059, 1),
+            lightMore: UndRGBA(0.749, 0.6824, 0.2078, 1),
+            darkMore: UndRGBA(0.7373, 0.6824, 0.3059, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.2667, 0.2353, 0, 1),
+            dark: UndRGBA(0.2667, 0.2353, 0, 1),
+            lightMore: UndRGBA(0.2667, 0.2353, 0, 1),
+            darkMore: UndRGBA(0.2667, 0.2353, 0, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.2667, 0.2353, 0, 1),
+            dark: UndRGBA(0.2667, 0.2353, 0, 1),
+            lightMore: UndRGBA(0.2667, 0.2353, 0, 1),
+            darkMore: UndRGBA(0.2667, 0.2353, 0, 1)
+        )
+    )
+    public static let chocolate = UndColorRoles(
+        accentBg: UndDynamicColor(
+            light: UndRGBA(0.549, 0.349, 0.1529, 0.078),
+            dark: UndRGBA(0.8314, 0.6275, 0.4157, 0.125),
+            lightMore: UndRGBA(0.549, 0.349, 0.1529, 0.078),
+            darkMore: UndRGBA(0.8314, 0.6275, 0.4157, 0.125)
+        ),
+        accentBgActive: UndDynamicColor(
+            light: UndRGBA(0.3961, 0.2667, 0.1373, 0.172),
+            dark: UndRGBA(0.8784, 0.7529, 0.6118, 0.215),
+            lightMore: UndRGBA(0.3961, 0.2667, 0.1373, 0.172),
+            darkMore: UndRGBA(0.8784, 0.7529, 0.6118, 0.215)
+        ),
+        accentBgHover: UndDynamicColor(
+            light: UndRGBA(0.4431, 0.2902, 0.1412, 0.125),
+            dark: UndRGBA(0.8588, 0.7059, 0.5412, 0.17),
+            lightMore: UndRGBA(0.4431, 0.2902, 0.1412, 0.125),
+            darkMore: UndRGBA(0.8588, 0.7059, 0.5412, 0.17)
+        ),
+        accentBorder: UndDynamicColor(
+            light: UndRGBA(0.898, 0.7569, 0.7098, 1),
+            dark: UndRGBA(0.4157, 0.2039, 0.1412, 1),
+            lightMore: UndRGBA(0.898, 0.7569, 0.7098, 1),
+            darkMore: UndRGBA(0.4157, 0.2039, 0.1412, 1)
+        ),
+        accentFg: UndDynamicColor(
+            light: UndRGBA(0.549, 0.349, 0.1529, 1),
+            dark: UndRGBA(0.8314, 0.6275, 0.4157, 1),
+            lightMore: UndRGBA(0.251, 0.0902, 0.0392, 1),
+            darkMore: UndRGBA(0.9985, 0.9033, 0.8676, 1, space: .displayP3)
+        ),
+        accentFgStrong: UndDynamicColor(
+            light: UndRGBA(0.5373, 0.3373, 0.1412, 1),
+            dark: UndRGBA(0.8314, 0.6275, 0.4157, 1),
+            lightMore: UndRGBA(0.5373, 0.3373, 0.1412, 1),
+            darkMore: UndRGBA(0.8314, 0.6275, 0.4157, 1)
+        ),
+        accentSolid: UndDynamicColor(
+            light: UndRGBA(0.549, 0.349, 0.1529, 1),
+            dark: UndRGBA(0.8314, 0.6275, 0.4157, 1),
+            lightMore: UndRGBA(0.549, 0.349, 0.1529, 1),
+            darkMore: UndRGBA(0.8314, 0.6275, 0.4157, 1)
+        ),
+        accentSolidHover: UndDynamicColor(
+            light: UndRGBA(0.4667, 0.298, 0.1294, 1),
+            dark: UndRGBA(0.8549, 0.6824, 0.502, 1),
+            lightMore: UndRGBA(0.4667, 0.298, 0.1294, 1),
+            darkMore: UndRGBA(0.8549, 0.6824, 0.502, 1)
+        ),
+        bgCanvas: UndDynamicColor(
+            light: UndRGBA(1, 0.9882, 0.9686, 1),
+            dark: UndRGBA(0.0784, 0.0627, 0.0627, 1),
+            lightMore: UndRGBA(1, 0.9882, 0.9686, 1),
+            darkMore: UndRGBA(0.0784, 0.0627, 0.0627, 1)
+        ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(0.9294, 0.8941, 0.8314, 1),
+            dark: UndRGBA(0.1647, 0.1255, 0.0941, 1),
+            lightMore: UndRGBA(0.9294, 0.8941, 0.8314, 1),
+            darkMore: UndRGBA(0.1647, 0.1255, 0.0941, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2078, 0.1255, 0.051),
+            dark: UndRGBA(0.9294, 0.8941, 0.8314, 0.051),
+            lightMore: UndRGBA(0.2902, 0.2078, 0.1255, 0.051),
+            darkMore: UndRGBA(0.9294, 0.8941, 0.8314, 0.051)
+        ),
+        bgInverse: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            dark: UndRGBA(0.9294, 0.8941, 0.8314, 1),
+            lightMore: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            darkMore: UndRGBA(0.9294, 0.8941, 0.8314, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.9922, 0, 0, 1),
+            dark: UndRGBA(1, 0.3608, 0.3608, 1),
+            lightMore: UndRGBA(0.9922, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.3608, 0.3608, 1)
+        ),
+        bgMuted: UndDynamicColor(
+            light: UndRGBA(0.549, 0.349, 0.1529, 0.059),
+            dark: UndRGBA(0.9294, 0.8941, 0.8314, 0.102),
+            lightMore: UndRGBA(0.549, 0.349, 0.1529, 0.059),
+            darkMore: UndRGBA(0.9294, 0.8941, 0.8314, 0.102)
+        ),
+        bgMutedActive: UndDynamicColor(
+            light: UndRGBA(0.3804, 0.2549, 0.1333, 0.155),
+            dark: UndRGBA(0.9294, 0.8941, 0.8314, 0.194),
+            lightMore: UndRGBA(0.3804, 0.2549, 0.1333, 0.155),
+            darkMore: UndRGBA(0.9294, 0.8941, 0.8314, 0.194)
+        ),
+        bgMutedHover: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.2824, 0.1412, 0.107),
+            dark: UndRGBA(0.9294, 0.8941, 0.8314, 0.148),
+            lightMore: UndRGBA(0.4235, 0.2824, 0.1412, 0.107),
+            darkMore: UndRGBA(0.9294, 0.8941, 0.8314, 0.148)
+        ),
+        bgOverlay: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2078, 0.1255, 0.502),
+            dark: UndRGBA(0.0784, 0.0549, 0.0392, 0.8),
+            lightMore: UndRGBA(0.2902, 0.2078, 0.1255, 0.502),
+            darkMore: UndRGBA(0.0784, 0.0549, 0.0392, 0.8)
+        ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2078, 0.1255, 0.102),
+            dark: UndRGBA(0.9294, 0.8941, 0.8314, 0.102),
+            lightMore: UndRGBA(0.2902, 0.2078, 0.1255, 0.102),
+            darkMore: UndRGBA(0.9294, 0.8941, 0.8314, 0.102)
+        ),
+        bgRaised: UndDynamicColor(
+            light: UndRGBA(1, 0.9882, 0.9686, 1),
+            dark: UndRGBA(0.1647, 0.1255, 0.0941, 1),
+            lightMore: UndRGBA(1, 0.9882, 0.9686, 1),
+            darkMore: UndRGBA(0.1647, 0.1255, 0.0941, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.6745, 0.5843, 1),
+            dark: UndRGBA(0.4196, 0.3333, 0.251, 1),
+            lightMore: UndRGBA(0.7686, 0.6745, 0.5843, 1),
+            darkMore: UndRGBA(0.4196, 0.3333, 0.251, 1)
+        ),
+        bgSubtle: UndDynamicColor(
+            light: UndRGBA(0.9294, 0.8941, 0.8314, 1),
+            dark: UndRGBA(0.1647, 0.1255, 0.0941, 1),
+            lightMore: UndRGBA(0.9294, 0.8941, 0.8314, 1),
+            darkMore: UndRGBA(0.1647, 0.1255, 0.0941, 1)
+        ),
+        bgSurface: UndDynamicColor(
+            light: UndRGBA(1, 0.9882, 0.9686, 1),
+            dark: UndRGBA(0.1098, 0.0863, 0.0627, 1),
+            lightMore: UndRGBA(1, 0.9882, 0.9686, 1),
+            darkMore: UndRGBA(0.1098, 0.0863, 0.0627, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.8431, 0.8275, 1),
+            dark: UndRGBA(0.2235, 0.2118, 0.2, 1),
+            lightMore: UndRGBA(0.8588, 0.8431, 0.8275, 1),
+            darkMore: UndRGBA(0.2235, 0.2118, 0.2, 1)
+        ),
+        borderControl: UndDynamicColor(
+            light: UndRGBA(0.6588, 0.4745, 0.2902, 1),
+            dark: UndRGBA(0.5137, 0.4235, 0.3373, 1),
+            lightMore: UndRGBA(0.4157, 0.3882, 0.3608, 1),
+            darkMore: UndRGBA(0.7686, 0.7373, 0.7059, 1)
+        ),
+        borderControlHover: UndDynamicColor(
+            light: UndRGBA(0.5255, 0.502, 0.4706, 1),
+            dark: UndRGBA(0.4824, 0.4588, 0.4275, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1216, 1),
+            darkMore: UndRGBA(0.949, 0.9255, 0.8941, 1)
+        ),
+        borderDefault: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.5333, 0.349, 1),
+            dark: UndRGBA(0.4196, 0.3333, 0.251, 1),
+            lightMore: UndRGBA(0.5725, 0.5451, 0.5176, 1),
+            darkMore: UndRGBA(0.4314, 0.4078, 0.3765, 1)
+        ),
+        borderStrong: UndDynamicColor(
+            light: UndRGBA(0.7255, 0.7059, 0.6784, 1),
+            dark: UndRGBA(0.3725, 0.3529, 0.3294, 1),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6784, 1),
+            darkMore: UndRGBA(0.3725, 0.3529, 0.3294, 1)
+        ),
+        borderSubtle: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.6745, 0.5843, 1),
+            dark: UndRGBA(0.9294, 0.8941, 0.8314, 0.102),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6784, 1),
+            darkMore: UndRGBA(0.3725, 0.3529, 0.3294, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
+        ),
+        dataviz1: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataviz2: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataviz3: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataviz4: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataviz5: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataviz6: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataviz7: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataviz8: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        datavizAxis: UndDynamicColor(
+            light: UndRGBA(0.1725, 0.0863, 0.0039, 0.232),
+            dark: UndRGBA(0.9961, 0.9412, 0.8745, 0.287),
+            lightMore: UndRGBA(0.1725, 0.0863, 0.0039, 0.232),
+            darkMore: UndRGBA(0.9961, 0.9412, 0.8745, 0.287)
+        ),
+        datavizGridline: UndDynamicColor(
+            light: UndRGBA(0.2588, 0.1333, 0.0078, 0.095),
+            dark: UndRGBA(1, 0.949, 0.8745, 0.157),
+            lightMore: UndRGBA(0.2588, 0.1333, 0.0078, 0.095),
+            darkMore: UndRGBA(1, 0.949, 0.8745, 0.157)
+        ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2078, 0.1255, 0.102),
+            dark: UndRGBA(0, 0, 0, 0.302),
+            lightMore: UndRGBA(0.2902, 0.2078, 0.1255, 0.102),
+            darkMore: UndRGBA(0, 0, 0, 0.302)
+        ),
+        fgDefault: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            dark: UndRGBA(0.9294, 0.8941, 0.8314, 1),
+            lightMore: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            darkMore: UndRGBA(0.9294, 0.8941, 0.8314, 1)
+        ),
+        fgDisabled: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.6745, 0.5843, 1),
+            dark: UndRGBA(0.4196, 0.3333, 0.251, 1),
+            lightMore: UndRGBA(0.7686, 0.6745, 0.5843, 1),
+            darkMore: UndRGBA(0.4196, 0.3333, 0.251, 1)
+        ),
+        fgInverse: UndDynamicColor(
+            light: UndRGBA(1, 0.9882, 0.9686, 1),
+            dark: UndRGBA(0.1098, 0.0863, 0.0627, 1),
+            lightMore: UndRGBA(1, 0.9882, 0.9686, 1),
+            darkMore: UndRGBA(0.1098, 0.0863, 0.0627, 1)
+        ),
+        fgMuted: UndDynamicColor(
+            light: UndRGBA(0.5373, 0.302, 0.0549, 1),
+            dark: UndRGBA(0.7686, 0.6588, 0.5098, 1),
+            lightMore: UndRGBA(0.1608, 0.1412, 0.1216, 1),
+            darkMore: UndRGBA(0.949, 0.9255, 0.8941, 1)
+        ),
+        fgOnAccent: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.2902, 0.2078, 0.1255, 1)
+        ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 0.9882, 0.9686, 1),
+            dark: UndRGBA(1, 0.9882, 0.9686, 1),
+            lightMore: UndRGBA(1, 0.9882, 0.9686, 1),
+            darkMore: UndRGBA(1, 0.9882, 0.9686, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            dark: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            lightMore: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            darkMore: UndRGBA(0.2902, 0.2078, 0.1255, 1)
+        ),
+        fgSubtle: UndDynamicColor(
+            light: UndRGBA(0.6745, 0.5098, 0.3294, 1),
+            dark: UndRGBA(0.5608, 0.4784, 0.3765, 1),
+            lightMore: UndRGBA(0.4157, 0.3882, 0.3608, 1),
+            darkMore: UndRGBA(0.7686, 0.7373, 0.7059, 1)
+        ),
+        focusRing: UndDynamicColor(
+            light: UndRGBA(0.549, 0.349, 0.1529, 1),
+            dark: UndRGBA(0.8314, 0.6275, 0.4157, 1),
+            lightMore: UndRGBA(0.549, 0.349, 0.1529, 1),
+            darkMore: UndRGBA(0.8314, 0.6275, 0.4157, 1)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.549, 0.349, 0.1529, 1),
+            dark: UndRGBA(0.8314, 0.6275, 0.4157, 1),
+            lightMore: UndRGBA(0.549, 0.349, 0.1529, 1),
+            darkMore: UndRGBA(0.8314, 0.6275, 0.4157, 1)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            dark: UndRGBA(0.9294, 0.8941, 0.8314, 1),
+            lightMore: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            darkMore: UndRGBA(0.9294, 0.8941, 0.8314, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.6745, 0.5843, 1),
+            dark: UndRGBA(0.4196, 0.3333, 0.251, 1),
+            lightMore: UndRGBA(0.7686, 0.6745, 0.5843, 1),
+            darkMore: UndRGBA(0.4196, 0.3333, 0.251, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.5373, 0.302, 0.0549, 1),
+            dark: UndRGBA(0.7686, 0.6588, 0.5098, 1),
+            lightMore: UndRGBA(0.5373, 0.302, 0.0549, 1),
+            darkMore: UndRGBA(0.7686, 0.6588, 0.5098, 1)
+        ),
+        linkDefault: UndDynamicColor(
+            light: UndRGBA(0.549, 0.349, 0.1529, 1),
+            dark: UndRGBA(0.8314, 0.6275, 0.4157, 1),
+            lightMore: UndRGBA(0.251, 0.0902, 0.0392, 1),
+            darkMore: UndRGBA(0.9985, 0.9033, 0.8676, 1, space: .displayP3)
+        ),
+        linkVisited: UndDynamicColor(
+            light: UndRGBA(0.549, 0.349, 0.1529, 1),
+            dark: UndRGBA(0.8314, 0.6275, 0.4157, 1),
+            lightMore: UndRGBA(0.251, 0.0902, 0.0392, 1),
+            darkMore: UndRGBA(0.9985, 0.9033, 0.8676, 1, space: .displayP3)
+        ),
+        materialChromeBg: UndDynamicColor(
+            light: UndRGBA(1, 0.9882, 0.9686, 1),
+            dark: UndRGBA(0.1098, 0.0863, 0.0627, 1),
+            lightMore: UndRGBA(1, 0.9882, 0.9686, 1),
+            darkMore: UndRGBA(0.1098, 0.0863, 0.0627, 1)
+        ),
+        materialChromeBorder: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.5333, 0.349, 1),
+            dark: UndRGBA(0.4196, 0.3333, 0.251, 1),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6784, 1),
+            darkMore: UndRGBA(0.3725, 0.3529, 0.3294, 1)
+        ),
+        materialChromeHighlight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0),
+            dark: UndRGBA(0, 0, 0, 0),
+            lightMore: UndRGBA(0, 0, 0, 0),
+            darkMore: UndRGBA(0, 0, 0, 0)
+        ),
+        materialRegularBg: UndDynamicColor(
+            light: UndRGBA(1, 0.9882, 0.9686, 1),
+            dark: UndRGBA(0.1098, 0.0863, 0.0627, 1),
+            lightMore: UndRGBA(1, 0.9882, 0.9686, 1),
+            darkMore: UndRGBA(0.1098, 0.0863, 0.0627, 1)
+        ),
+        materialRegularBorder: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.5333, 0.349, 1),
+            dark: UndRGBA(0.4196, 0.3333, 0.251, 1),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6784, 1),
+            darkMore: UndRGBA(0.3725, 0.3529, 0.3294, 1)
+        ),
+        materialThickBg: UndDynamicColor(
+            light: UndRGBA(1, 0.9882, 0.9686, 1),
+            dark: UndRGBA(0.1098, 0.0863, 0.0627, 1),
+            lightMore: UndRGBA(1, 0.9882, 0.9686, 1),
+            darkMore: UndRGBA(0.1098, 0.0863, 0.0627, 1)
+        ),
+        materialThickBorder: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.5333, 0.349, 1),
+            dark: UndRGBA(0.4196, 0.3333, 0.251, 1),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6784, 1),
+            darkMore: UndRGBA(0.3725, 0.3529, 0.3294, 1)
+        ),
+        materialThinBg: UndDynamicColor(
+            light: UndRGBA(1, 0.9882, 0.9686, 1),
+            dark: UndRGBA(0.1098, 0.0863, 0.0627, 1),
+            lightMore: UndRGBA(1, 0.9882, 0.9686, 1),
+            darkMore: UndRGBA(0.1098, 0.0863, 0.0627, 1)
+        ),
+        materialThinBorder: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.5333, 0.349, 1),
+            dark: UndRGBA(0.4196, 0.3333, 0.251, 1),
+            lightMore: UndRGBA(0.7255, 0.7059, 0.6784, 1),
+            darkMore: UndRGBA(0.3725, 0.3529, 0.3294, 1)
+        ),
+        selectionBg: UndDynamicColor(
+            light: UndRGBA(0.651, 0.149, 0, 0.157),
+            dark: UndRGBA(1, 0.4863, 0.3216, 0.33),
+            lightMore: UndRGBA(0.651, 0.149, 0, 0.157),
+            darkMore: UndRGBA(1, 0.4863, 0.3216, 0.33)
+        ),
+        statusDangerBg: UndDynamicColor(
+            light: UndRGBA(0.9922, 0, 0, 0.125),
+            dark: UndRGBA(1, 0.3608, 0.3608, 0.125),
+            lightMore: UndRGBA(0.9922, 0, 0, 0.125),
+            darkMore: UndRGBA(1, 0.3608, 0.3608, 0.125)
+        ),
+        statusDangerBgHover: UndDynamicColor(
+            light: UndRGBA(0.9647, 0.8314, 0.8118, 1),
+            dark: UndRGBA(0.2314, 0.1412, 0.1373, 1),
+            lightMore: UndRGBA(0.9647, 0.8314, 0.8118, 1),
+            darkMore: UndRGBA(0.2314, 0.1412, 0.1373, 1)
+        ),
+        statusDangerBorder: UndDynamicColor(
+            light: UndRGBA(0.8, 0, 0, 1),
+            dark: UndRGBA(1, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.8, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.4784, 0.4784, 1)
+        ),
+        statusDangerFg: UndDynamicColor(
+            light: UndRGBA(0.8, 0, 0, 1),
+            dark: UndRGBA(1, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.8, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.4784, 0.4784, 1)
+        ),
+        statusDangerFgStrong: UndDynamicColor(
+            light: UndRGBA(0.7059, 0, 0, 1),
+            dark: UndRGBA(1, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.7059, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.4784, 0.4784, 1)
+        ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.8, 0, 0, 1),
+            dark: UndRGBA(1, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.8, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.4784, 0.4784, 1)
+        ),
+        statusDangerOnSolid: UndDynamicColor(
+            light: UndRGBA(0.0784, 0.0627, 0.0627, 1),
+            dark: UndRGBA(0.0784, 0.0627, 0.0627, 1),
+            lightMore: UndRGBA(0.0784, 0.0627, 0.0627, 1),
+            darkMore: UndRGBA(0.0784, 0.0627, 0.0627, 1)
+        ),
+        statusDangerSolid: UndDynamicColor(
+            light: UndRGBA(0.9922, 0, 0, 1),
+            dark: UndRGBA(1, 0.3608, 0.3608, 1),
+            lightMore: UndRGBA(0.9922, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.3608, 0.3608, 1)
+        ),
+        statusDangerSolidHover: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.149, 0.149, 1),
+            dark: UndRGBA(1, 0.4549, 0.4549, 1),
+            lightMore: UndRGBA(0.9922, 0.149, 0.149, 1),
+            darkMore: UndRGBA(1, 0.4549, 0.4549, 1)
+        ),
+        statusInfoBg: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.549, 0.2),
+            dark: UndRGBA(0.2275, 0.3686, 0.549, 0.2),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.549, 0.2),
+            darkMore: UndRGBA(0.2275, 0.3686, 0.549, 0.2)
+        ),
+        statusInfoBgHover: UndDynamicColor(
+            light: UndRGBA(0.8157, 0.8314, 0.8471, 1),
+            dark: UndRGBA(0.149, 0.1647, 0.1961, 1),
+            lightMore: UndRGBA(0.8157, 0.8314, 0.8471, 1),
+            darkMore: UndRGBA(0.149, 0.1647, 0.1961, 1)
+        ),
+        statusInfoBorder: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            dark: UndRGBA(0.5529, 0.7373, 0.8784, 1),
+            lightMore: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            darkMore: UndRGBA(0.5529, 0.7373, 0.8784, 1)
+        ),
+        statusInfoFg: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            dark: UndRGBA(0.5529, 0.7373, 0.8784, 1),
+            lightMore: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            darkMore: UndRGBA(0.5529, 0.7373, 0.8784, 1)
+        ),
+        statusInfoFgStrong: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            dark: UndRGBA(0.5529, 0.7373, 0.8784, 1),
+            lightMore: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            darkMore: UndRGBA(0.5529, 0.7373, 0.8784, 1)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            dark: UndRGBA(0.5529, 0.7373, 0.8784, 1),
+            lightMore: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            darkMore: UndRGBA(0.5529, 0.7373, 0.8784, 1)
+        ),
+        statusInfoOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 0.9882, 0.9686, 1),
+            dark: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            lightMore: UndRGBA(1, 0.9882, 0.9686, 1),
+            darkMore: UndRGBA(0.2902, 0.2078, 0.1255, 1)
+        ),
+        statusInfoSolid: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            dark: UndRGBA(0.4824, 0.6588, 0.8314, 1),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            darkMore: UndRGBA(0.4824, 0.6588, 0.8314, 1)
+        ),
+        statusInfoSolidHover: UndDynamicColor(
+            light: UndRGBA(0.1922, 0.3137, 0.4667, 1),
+            dark: UndRGBA(0.5608, 0.7098, 0.8549, 1),
+            lightMore: UndRGBA(0.1922, 0.3137, 0.4667, 1),
+            darkMore: UndRGBA(0.5608, 0.7098, 0.8549, 1)
+        ),
+        statusSuccessBg: UndDynamicColor(
+            light: UndRGBA(0.4392, 0.6, 0, 0.125),
+            dark: UndRGBA(0.5882, 0.749, 0.1647, 0.125),
+            lightMore: UndRGBA(0.4392, 0.6, 0, 0.125),
+            darkMore: UndRGBA(0.5882, 0.749, 0.1647, 0.125)
+        ),
+        statusSuccessBgHover: UndDynamicColor(
+            light: UndRGBA(0.898, 0.902, 0.8118, 1),
+            dark: UndRGBA(0.1843, 0.1882, 0.1137, 1),
+            lightMore: UndRGBA(0.898, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(0.1843, 0.1882, 0.1137, 1)
+        ),
+        statusSuccessBorder: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.4353, 0, 1),
+            dark: UndRGBA(0.6588, 0.8314, 0.2275, 1),
+            lightMore: UndRGBA(0.3216, 0.4353, 0, 1),
+            darkMore: UndRGBA(0.6588, 0.8314, 0.2275, 1)
+        ),
+        statusSuccessFg: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.4353, 0, 1),
+            dark: UndRGBA(0.6588, 0.8314, 0.2275, 1),
+            lightMore: UndRGBA(0.3216, 0.4353, 0, 1),
+            darkMore: UndRGBA(0.6588, 0.8314, 0.2275, 1)
+        ),
+        statusSuccessFgStrong: UndDynamicColor(
+            light: UndRGBA(0.302, 0.4078, 0, 1),
+            dark: UndRGBA(0.6588, 0.8314, 0.2275, 1),
+            lightMore: UndRGBA(0.302, 0.4078, 0, 1),
+            darkMore: UndRGBA(0.6588, 0.8314, 0.2275, 1)
+        ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.3216, 0.4353, 0, 1),
+            dark: UndRGBA(0.6588, 0.8314, 0.2275, 1),
+            lightMore: UndRGBA(0.3216, 0.4353, 0, 1),
+            darkMore: UndRGBA(0.6588, 0.8314, 0.2275, 1)
+        ),
+        statusSuccessOnSolid: UndDynamicColor(
+            light: UndRGBA(0.0784, 0.0627, 0.0627, 1),
+            dark: UndRGBA(0.0784, 0.0627, 0.0627, 1),
+            lightMore: UndRGBA(0.0784, 0.0627, 0.0627, 1),
+            darkMore: UndRGBA(0.0784, 0.0627, 0.0627, 1)
+        ),
+        statusSuccessSolid: UndDynamicColor(
+            light: UndRGBA(0.4392, 0.6, 0, 1),
+            dark: UndRGBA(0.5882, 0.749, 0.1647, 1),
+            lightMore: UndRGBA(0.4392, 0.6, 0, 1),
+            darkMore: UndRGBA(0.5882, 0.749, 0.1647, 1)
+        ),
+        statusSuccessSolidHover: UndDynamicColor(
+            light: UndRGBA(0.5216, 0.6588, 0.149, 1),
+            dark: UndRGBA(0.651, 0.7882, 0.2902, 1),
+            lightMore: UndRGBA(0.5216, 0.6588, 0.149, 1),
+            darkMore: UndRGBA(0.651, 0.7882, 0.2902, 1)
+        ),
+        statusWarningBg: UndDynamicColor(
+            light: UndRGBA(1, 0.7137, 0, 0.125),
+            dark: UndRGBA(1, 0.7882, 0.251, 0.125),
+            lightMore: UndRGBA(1, 0.7137, 0, 0.125),
+            darkMore: UndRGBA(1, 0.7882, 0.251, 0.125)
+        ),
+        statusWarningBgHover: UndDynamicColor(
+            light: UndRGBA(0.9647, 0.9176, 0.8118, 1),
+            dark: UndRGBA(0.2314, 0.1922, 0.1255, 1),
+            lightMore: UndRGBA(0.9647, 0.9176, 0.8118, 1),
+            darkMore: UndRGBA(0.2314, 0.1922, 0.1255, 1)
+        ),
+        statusWarningBorder: UndDynamicColor(
+            light: UndRGBA(0.4784, 0.3333, 0, 1),
+            dark: UndRGBA(1, 0.851, 0.3765, 1),
+            lightMore: UndRGBA(0.4784, 0.3333, 0, 1),
+            darkMore: UndRGBA(1, 0.851, 0.3765, 1)
+        ),
+        statusWarningFg: UndDynamicColor(
+            light: UndRGBA(0.4784, 0.3333, 0, 1),
+            dark: UndRGBA(1, 0.851, 0.3765, 1),
+            lightMore: UndRGBA(0.4784, 0.3333, 0, 1),
+            darkMore: UndRGBA(1, 0.851, 0.3765, 1)
+        ),
+        statusWarningFgStrong: UndDynamicColor(
+            light: UndRGBA(0.4784, 0.3333, 0, 1),
+            dark: UndRGBA(1, 0.851, 0.3765, 1),
+            lightMore: UndRGBA(0.4784, 0.3333, 0, 1),
+            darkMore: UndRGBA(1, 0.851, 0.3765, 1)
+        ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.4784, 0.3333, 0, 1),
+            dark: UndRGBA(1, 0.851, 0.3765, 1),
+            lightMore: UndRGBA(0.4784, 0.3333, 0, 1),
+            darkMore: UndRGBA(1, 0.851, 0.3765, 1)
+        ),
+        statusWarningOnSolid: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            dark: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            lightMore: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            darkMore: UndRGBA(0.2902, 0.2078, 0.1255, 1)
+        ),
+        statusWarningSolid: UndDynamicColor(
+            light: UndRGBA(1, 0.7137, 0, 1),
+            dark: UndRGBA(1, 0.7882, 0.251, 1),
+            lightMore: UndRGBA(1, 0.7137, 0, 1),
+            darkMore: UndRGBA(1, 0.7882, 0.251, 1)
+        ),
+        statusWarningSolidHover: UndDynamicColor(
+            light: UndRGBA(0.851, 0.6078, 0, 1),
+            dark: UndRGBA(1, 0.8196, 0.3647, 1),
+            lightMore: UndRGBA(0.851, 0.6078, 0, 1),
+            darkMore: UndRGBA(1, 0.8196, 0.3647, 1)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0.2784, 0.3882, 0, 1),
+            dark: UndRGBA(0.6588, 0.8314, 0.2275, 1),
+            lightMore: UndRGBA(0.2784, 0.3882, 0, 1),
+            darkMore: UndRGBA(0.6588, 0.8314, 0.2275, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.549, 0.349, 0.1529, 1),
+            dark: UndRGBA(0.8314, 0.6275, 0.4157, 1),
+            lightMore: UndRGBA(0.549, 0.349, 0.1529, 1),
+            darkMore: UndRGBA(0.8314, 0.6275, 0.4157, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(1, 0.9882, 0.9686, 1),
+            dark: UndRGBA(0.1098, 0.0863, 0.0627, 1),
+            lightMore: UndRGBA(1, 0.9882, 0.9686, 1),
+            darkMore: UndRGBA(0.1098, 0.0863, 0.0627, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.5843, 0.3608, 0.149, 1),
+            dark: UndRGBA(0.7216, 0.5333, 0.349, 1),
+            lightMore: UndRGBA(0.5843, 0.3608, 0.149, 1),
+            darkMore: UndRGBA(0.7216, 0.5333, 0.349, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.6275, 0.3765, 0.0941, 1),
+            dark: UndRGBA(0.8314, 0.7216, 0.4392, 1),
+            lightMore: UndRGBA(0.6275, 0.3765, 0.0941, 1),
+            darkMore: UndRGBA(0.8314, 0.7216, 0.4392, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.9294, 0.8941, 0.8314, 1),
+            dark: UndRGBA(0.1647, 0.1255, 0.0941, 1),
+            lightMore: UndRGBA(0.9294, 0.8941, 0.8314, 1),
+            darkMore: UndRGBA(0.1647, 0.1255, 0.0941, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            dark: UndRGBA(0.4824, 0.6588, 0.8314, 1),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            darkMore: UndRGBA(0.4824, 0.6588, 0.8314, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.549, 0.349, 0.1529, 1),
+            dark: UndRGBA(0.8314, 0.6275, 0.4157, 1),
+            lightMore: UndRGBA(0.549, 0.349, 0.1529, 1),
+            darkMore: UndRGBA(0.8314, 0.6275, 0.4157, 1)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.6275, 0.3765, 0.0941, 1),
+            dark: UndRGBA(0.8314, 0.7216, 0.4392, 1),
+            lightMore: UndRGBA(0.6275, 0.3765, 0.0941, 1),
+            darkMore: UndRGBA(0.8314, 0.7216, 0.4392, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.5843, 0.3608, 0.149, 1),
+            dark: UndRGBA(0.7686, 0.6588, 0.5098, 1),
+            lightMore: UndRGBA(0.5843, 0.3608, 0.149, 1),
+            darkMore: UndRGBA(0.7686, 0.6588, 0.5098, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.4863, 0.4196, 1),
+            dark: UndRGBA(0.4392, 0.7686, 0.6902, 1),
+            lightMore: UndRGBA(0.2275, 0.4863, 0.4196, 1),
+            darkMore: UndRGBA(0.4392, 0.7686, 0.6902, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.6196, 0.3843, 0.1804, 1),
+            dark: UndRGBA(0.7961, 0.5333, 0.302, 1),
+            lightMore: UndRGBA(0.6196, 0.3843, 0.1804, 1),
+            darkMore: UndRGBA(0.7961, 0.5333, 0.302, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.6588, 0, 0, 1),
+            dark: UndRGBA(1, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.6588, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.4784, 0.4784, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.4196, 0.2902, 1),
+            dark: UndRGBA(0.4824, 0.7686, 0.6196, 1),
+            lightMore: UndRGBA(0.1804, 0.4196, 0.2902, 1),
+            darkMore: UndRGBA(0.4824, 0.7686, 0.6196, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.549, 0.2275, 0.2275, 1),
+            dark: UndRGBA(0.8314, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.549, 0.2275, 0.2275, 1),
+            darkMore: UndRGBA(0.8314, 0.4784, 0.4784, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.2902, 0.549, 1),
+            dark: UndRGBA(0.6902, 0.5569, 0.8314, 1),
+            lightMore: UndRGBA(0.4196, 0.2902, 0.549, 1),
+            darkMore: UndRGBA(0.6902, 0.5569, 0.8314, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            dark: UndRGBA(0.9294, 0.8941, 0.8314, 1),
+            lightMore: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            darkMore: UndRGBA(0.9294, 0.8941, 0.8314, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.549, 0.2),
+            dark: UndRGBA(0.2275, 0.3686, 0.549, 0.2),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.549, 0.2),
+            darkMore: UndRGBA(0.2275, 0.3686, 0.549, 0.2)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            dark: UndRGBA(0.4824, 0.6588, 0.8314, 1),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            darkMore: UndRGBA(0.4824, 0.6588, 0.8314, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            dark: UndRGBA(0.5529, 0.7373, 0.8784, 1),
+            lightMore: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            darkMore: UndRGBA(0.5529, 0.7373, 0.8784, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            dark: UndRGBA(0.4824, 0.6588, 0.8314, 1),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            darkMore: UndRGBA(0.4824, 0.6588, 0.8314, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.4863, 0.4863, 0.2),
+            dark: UndRGBA(0.2275, 0.4863, 0.4863, 0.2),
+            lightMore: UndRGBA(0.2275, 0.4863, 0.4863, 0.2),
+            darkMore: UndRGBA(0.2275, 0.4863, 0.4863, 0.2)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.4863, 0.4863, 1),
+            dark: UndRGBA(0.4392, 0.7686, 0.7686, 1),
+            lightMore: UndRGBA(0.2275, 0.4863, 0.4863, 1),
+            darkMore: UndRGBA(0.4392, 0.7686, 0.7686, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.3725, 0.3725, 1),
+            dark: UndRGBA(0.5098, 0.8314, 0.8314, 1),
+            lightMore: UndRGBA(0.1765, 0.3725, 0.3725, 1),
+            darkMore: UndRGBA(0.5098, 0.8314, 0.8314, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.4863, 0.4863, 1),
+            dark: UndRGBA(0.4392, 0.7686, 0.7686, 1),
+            lightMore: UndRGBA(0.2275, 0.4863, 0.4863, 1),
+            darkMore: UndRGBA(0.4392, 0.7686, 0.7686, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.5333, 0.349, 0.2),
+            dark: UndRGBA(0.4196, 0.3333, 0.251, 0.2),
+            lightMore: UndRGBA(0.7216, 0.5333, 0.349, 0.2),
+            darkMore: UndRGBA(0.4196, 0.3333, 0.251, 0.2)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.5333, 0.349, 1),
+            dark: UndRGBA(0.7216, 0.5333, 0.349, 1),
+            lightMore: UndRGBA(0.7216, 0.5333, 0.349, 1),
+            darkMore: UndRGBA(0.7216, 0.5333, 0.349, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            dark: UndRGBA(0.9294, 0.8941, 0.8314, 1),
+            lightMore: UndRGBA(0.2902, 0.2078, 0.1255, 1),
+            darkMore: UndRGBA(0.9294, 0.8941, 0.8314, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.7216, 0.5333, 0.349, 1),
+            dark: UndRGBA(0.7686, 0.6588, 0.5098, 1),
+            lightMore: UndRGBA(0.7216, 0.5333, 0.349, 1),
+            darkMore: UndRGBA(0.7686, 0.6588, 0.5098, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.4392, 0.6, 0, 0.2),
+            dark: UndRGBA(0.5882, 0.749, 0.1647, 0.2),
+            lightMore: UndRGBA(0.4392, 0.6, 0, 0.2),
+            darkMore: UndRGBA(0.5882, 0.749, 0.1647, 0.2)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.4392, 0.6, 0, 1),
+            dark: UndRGBA(0.5882, 0.749, 0.1647, 1),
+            lightMore: UndRGBA(0.4392, 0.6, 0, 1),
+            darkMore: UndRGBA(0.5882, 0.749, 0.1647, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0.2784, 0.3882, 0, 1),
+            dark: UndRGBA(0.6588, 0.8314, 0.2275, 1),
+            lightMore: UndRGBA(0.2784, 0.3882, 0, 1),
+            darkMore: UndRGBA(0.6588, 0.8314, 0.2275, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0.4392, 0.6, 0, 1),
+            dark: UndRGBA(0.5882, 0.749, 0.1647, 1),
+            lightMore: UndRGBA(0.4392, 0.6, 0, 1),
+            darkMore: UndRGBA(0.5882, 0.749, 0.1647, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.4627, 0.1255, 0.2),
+            dark: UndRGBA(0.8314, 0.5647, 0.2275, 0.2),
+            lightMore: UndRGBA(0.7686, 0.4627, 0.1255, 0.2),
+            darkMore: UndRGBA(0.8314, 0.5647, 0.2275, 0.2)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.4627, 0.1255, 1),
+            dark: UndRGBA(0.8314, 0.5647, 0.2275, 1),
+            lightMore: UndRGBA(0.7686, 0.4627, 0.1255, 1),
+            darkMore: UndRGBA(0.8314, 0.5647, 0.2275, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.5373, 0.2902, 0.0157, 1),
+            dark: UndRGBA(0.8784, 0.6275, 0.2902, 1),
+            lightMore: UndRGBA(0.5373, 0.2902, 0.0157, 1),
+            darkMore: UndRGBA(0.8784, 0.6275, 0.2902, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.4627, 0.1255, 1),
+            dark: UndRGBA(0.8314, 0.5647, 0.2275, 1),
+            lightMore: UndRGBA(0.7686, 0.4627, 0.1255, 1),
+            darkMore: UndRGBA(0.8314, 0.5647, 0.2275, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.2902, 0.4392, 0.2),
+            dark: UndRGBA(0.8784, 0.4784, 0.6039, 0.2),
+            lightMore: UndRGBA(0.7686, 0.2902, 0.4392, 0.2),
+            darkMore: UndRGBA(0.8784, 0.4784, 0.6039, 0.2)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.2902, 0.4392, 1),
+            dark: UndRGBA(0.8784, 0.4784, 0.6039, 1),
+            lightMore: UndRGBA(0.7686, 0.2902, 0.4392, 1),
+            darkMore: UndRGBA(0.8784, 0.4784, 0.6039, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.1922, 0.3216, 1),
+            dark: UndRGBA(0.9412, 0.5412, 0.6667, 1),
+            lightMore: UndRGBA(0.5882, 0.1922, 0.3216, 1),
+            darkMore: UndRGBA(0.9412, 0.5412, 0.6667, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.2902, 0.4392, 1),
+            dark: UndRGBA(0.8784, 0.4784, 0.6039, 1),
+            lightMore: UndRGBA(0.7686, 0.2902, 0.4392, 1),
+            darkMore: UndRGBA(0.8784, 0.4784, 0.6039, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.2902, 0.549, 0.2),
+            dark: UndRGBA(0.6902, 0.5569, 0.8314, 0.2),
+            lightMore: UndRGBA(0.4196, 0.2902, 0.549, 0.2),
+            darkMore: UndRGBA(0.6902, 0.5569, 0.8314, 0.2)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.2902, 0.549, 1),
+            dark: UndRGBA(0.6902, 0.5569, 0.8314, 1),
+            lightMore: UndRGBA(0.4196, 0.2902, 0.549, 1),
+            darkMore: UndRGBA(0.6902, 0.5569, 0.8314, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.3333, 0.2275, 0.4392, 1),
+            dark: UndRGBA(0.7529, 0.6275, 0.8784, 1),
+            lightMore: UndRGBA(0.3333, 0.2275, 0.4392, 1),
+            darkMore: UndRGBA(0.7529, 0.6275, 0.8784, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.2902, 0.549, 1),
+            dark: UndRGBA(0.6902, 0.5569, 0.8314, 1),
+            lightMore: UndRGBA(0.4196, 0.2902, 0.549, 1),
+            darkMore: UndRGBA(0.6902, 0.5569, 0.8314, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(0.9922, 0, 0, 0.2),
+            dark: UndRGBA(1, 0.3608, 0.3608, 0.2),
+            lightMore: UndRGBA(0.9922, 0, 0, 0.2),
+            darkMore: UndRGBA(1, 0.3608, 0.3608, 0.2)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(0.9922, 0, 0, 1),
+            dark: UndRGBA(1, 0.3608, 0.3608, 1),
+            lightMore: UndRGBA(0.9922, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.3608, 0.3608, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.6588, 0, 0, 1),
+            dark: UndRGBA(1, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.6588, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.4784, 0.4784, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.9922, 0, 0, 1),
+            dark: UndRGBA(1, 0.3608, 0.3608, 1),
+            lightMore: UndRGBA(0.9922, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.3608, 0.3608, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.4196, 0.3529, 0.2),
+            dark: UndRGBA(0.3529, 0.7216, 0.5961, 0.2),
+            lightMore: UndRGBA(0.1804, 0.4196, 0.3529, 0.2),
+            darkMore: UndRGBA(0.3529, 0.7216, 0.5961, 0.2)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.4196, 0.3529, 1),
+            dark: UndRGBA(0.3529, 0.7216, 0.5961, 1),
+            lightMore: UndRGBA(0.1804, 0.4196, 0.3529, 1),
+            darkMore: UndRGBA(0.3529, 0.7216, 0.5961, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.3333, 0.2745, 1),
+            dark: UndRGBA(0.4235, 0.7922, 0.6667, 1),
+            lightMore: UndRGBA(0.1412, 0.3333, 0.2745, 1),
+            darkMore: UndRGBA(0.4235, 0.7922, 0.6667, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.4196, 0.3529, 1),
+            dark: UndRGBA(0.3529, 0.7216, 0.5961, 1),
+            lightMore: UndRGBA(0.1804, 0.4196, 0.3529, 1),
+            darkMore: UndRGBA(0.3529, 0.7216, 0.5961, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(1, 0.7137, 0, 0.2),
+            dark: UndRGBA(1, 0.7882, 0.251, 0.2),
+            lightMore: UndRGBA(1, 0.7137, 0, 0.2),
+            darkMore: UndRGBA(1, 0.7882, 0.251, 0.2)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(1, 0.7137, 0, 1),
+            dark: UndRGBA(1, 0.7882, 0.251, 1),
+            lightMore: UndRGBA(1, 0.7137, 0, 1),
+            darkMore: UndRGBA(1, 0.7882, 0.251, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.502, 0.3529, 0, 1),
+            dark: UndRGBA(1, 0.851, 0.3765, 1),
+            lightMore: UndRGBA(0.502, 0.3529, 0, 1),
+            darkMore: UndRGBA(1, 0.851, 0.3765, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(1, 0.7137, 0, 1),
+            dark: UndRGBA(1, 0.7882, 0.251, 1),
+            lightMore: UndRGBA(1, 0.7137, 0, 1),
+            darkMore: UndRGBA(1, 0.7882, 0.251, 1)
+        )
+    )
+    public static let gothic = UndColorRoles(
+        accentBg: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 0.125),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 0.125),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.125),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.125)
+        ),
+        accentBgActive: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 0.215),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 0.215),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.215),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.215)
+        ),
+        accentBgHover: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 0.17),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 0.17),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.17),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.17)
+        ),
+        accentBorder: UndDynamicColor(
+            light: UndRGBA(0.2706, 0.2706, 0.2784, 1),
+            dark: UndRGBA(0.2706, 0.2706, 0.2784, 1),
+            lightMore: UndRGBA(0.2706, 0.2706, 0.2784, 1),
+            darkMore: UndRGBA(0.2706, 0.2706, 0.2784, 1)
+        ),
+        accentFg: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9255, 0.9294, 0.9333, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        accentFgStrong: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 1)
+        ),
+        accentSolid: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 1)
+        ),
+        accentSolidHover: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.9529, 0.9686, 1),
+            dark: UndRGBA(0.9216, 0.9529, 0.9686, 1),
+            lightMore: UndRGBA(0.9216, 0.9529, 0.9686, 1),
+            darkMore: UndRGBA(0.9216, 0.9529, 0.9686, 1)
+        ),
+        bgCanvas: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(0.098, 0.1137, 0.1255, 1),
+            dark: UndRGBA(0.098, 0.1137, 0.1255, 1),
+            lightMore: UndRGBA(0.098, 0.1137, 0.1255, 1),
+            darkMore: UndRGBA(0.098, 0.1137, 0.1255, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 0.051),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 0.051),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.051),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.051)
+        ),
+        bgInverse: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.5098, 0.3686, 0.349, 1),
+            dark: UndRGBA(0.5098, 0.3686, 0.349, 1),
+            lightMore: UndRGBA(0.5098, 0.3686, 0.349, 1),
+            darkMore: UndRGBA(0.5098, 0.3686, 0.349, 1)
+        ),
+        bgMuted: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 0.102),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 0.102),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.102),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.102)
+        ),
+        bgMutedActive: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 0.194),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 0.194),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.194),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.194)
+        ),
+        bgMutedHover: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 0.148),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 0.148),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.148),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.148)
+        ),
+        bgOverlay: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 0.8),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 0.8),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 0.8),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 0.8)
+        ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 0.102),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 0.102),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.102),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 0.102)
+        ),
+        bgRaised: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.1608, 0.1765, 1),
+            dark: UndRGBA(0.1412, 0.1608, 0.1765, 1),
+            lightMore: UndRGBA(0.1412, 0.1608, 0.1765, 1),
+            darkMore: UndRGBA(0.1412, 0.1608, 0.1765, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            dark: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            lightMore: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            darkMore: UndRGBA(0.2863, 0.3137, 0.3373, 1)
+        ),
+        bgSubtle: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.1608, 0.1765, 1),
+            dark: UndRGBA(0.1412, 0.1608, 0.1765, 1),
+            lightMore: UndRGBA(0.1412, 0.1608, 0.1765, 1),
+            darkMore: UndRGBA(0.1412, 0.1608, 0.1765, 1)
+        ),
+        bgSurface: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.1647, 0.1804, 0.2235, 1),
+            dark: UndRGBA(0.1647, 0.1804, 0.2235, 1),
+            lightMore: UndRGBA(0.1647, 0.1804, 0.2235, 1),
+            darkMore: UndRGBA(0.1647, 0.1804, 0.2235, 1)
+        ),
+        borderControl: UndDynamicColor(
+            light: UndRGBA(0.4275, 0.4588, 0.4824, 1),
+            dark: UndRGBA(0.4275, 0.4588, 0.4824, 1),
+            lightMore: UndRGBA(0.7255, 0.7412, 0.7843, 1),
+            darkMore: UndRGBA(0.7255, 0.7412, 0.7843, 1)
+        ),
+        borderControlHover: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.4392, 0.4902, 1),
+            dark: UndRGBA(0.4235, 0.4392, 0.4902, 1),
+            lightMore: UndRGBA(0.9137, 0.9294, 0.9608, 1),
+            darkMore: UndRGBA(0.9137, 0.9294, 0.9608, 1)
+        ),
+        borderDefault: UndDynamicColor(
+            light: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            dark: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            lightMore: UndRGBA(0.3725, 0.3922, 0.4392, 1),
+            darkMore: UndRGBA(0.3725, 0.3922, 0.4392, 1)
+        ),
+        borderStrong: UndDynamicColor(
+            light: UndRGBA(0.3059, 0.3216, 0.3686, 1),
+            dark: UndRGBA(0.3059, 0.3216, 0.3686, 1),
+            lightMore: UndRGBA(0.3059, 0.3216, 0.3686, 1),
+            darkMore: UndRGBA(0.3059, 0.3216, 0.3686, 1)
+        ),
+        borderSubtle: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 0.102),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 0.102),
+            lightMore: UndRGBA(0.3059, 0.3216, 0.3686, 1),
+            darkMore: UndRGBA(0.3059, 0.3216, 0.3686, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.2, 0.2, 0.2196, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.2, 0.2, 0.2196, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
+        ),
+        dataviz1: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataviz2: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataviz3: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataviz4: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataviz5: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataviz6: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataviz7: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataviz8: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        datavizAxis: UndDynamicColor(
+            light: UndRGBA(0.7882, 0.8471, 0.9961, 0.283),
+            dark: UndRGBA(0.7882, 0.8471, 0.9961, 0.283),
+            lightMore: UndRGBA(0.7882, 0.8471, 0.9961, 0.283),
+            darkMore: UndRGBA(0.7882, 0.8471, 0.9961, 0.283)
+        ),
+        datavizGridline: UndDynamicColor(
+            light: UndRGBA(0.651, 0.749, 1, 0.157),
+            dark: UndRGBA(0.651, 0.749, 1, 0.157),
+            lightMore: UndRGBA(0.651, 0.749, 1, 0.157),
+            darkMore: UndRGBA(0.651, 0.749, 1, 0.157)
+        ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0.302),
+            dark: UndRGBA(0, 0, 0, 0.302),
+            lightMore: UndRGBA(0, 0, 0, 0.302),
+            darkMore: UndRGBA(0, 0, 0, 0.302)
+        ),
+        fgDefault: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 1)
+        ),
+        fgDisabled: UndDynamicColor(
+            light: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            dark: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            lightMore: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            darkMore: UndRGBA(0.2863, 0.3137, 0.3373, 1)
+        ),
+        fgInverse: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        fgMuted: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.6275, 0.6706, 1),
+            dark: UndRGBA(0.5882, 0.6275, 0.6706, 1),
+            lightMore: UndRGBA(0.9137, 0.9294, 0.9608, 1),
+            darkMore: UndRGBA(0.9137, 0.9294, 0.9608, 1)
+        ),
+        fgOnAccent: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        fgSubtle: UndDynamicColor(
+            light: UndRGBA(0.4314, 0.4627, 0.4941, 1),
+            dark: UndRGBA(0.4314, 0.4627, 0.4941, 1),
+            lightMore: UndRGBA(0.7255, 0.7412, 0.7843, 1),
+            darkMore: UndRGBA(0.7255, 0.7412, 0.7843, 1)
+        ),
+        focusRing: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 1)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 1)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            dark: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            lightMore: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            darkMore: UndRGBA(0.2863, 0.3137, 0.3373, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.6275, 0.6706, 1),
+            dark: UndRGBA(0.5882, 0.6275, 0.6706, 1),
+            lightMore: UndRGBA(0.5882, 0.6275, 0.6706, 1),
+            darkMore: UndRGBA(0.5882, 0.6275, 0.6706, 1)
+        ),
+        linkDefault: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9255, 0.9294, 0.9333, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        linkVisited: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9255, 0.9294, 0.9333, 1),
+            darkMore: UndRGBA(0.9255, 0.9294, 0.9333, 1)
+        ),
+        materialChromeBg: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        materialChromeBorder: UndDynamicColor(
+            light: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            dark: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            lightMore: UndRGBA(0.3059, 0.3216, 0.3686, 1),
+            darkMore: UndRGBA(0.3059, 0.3216, 0.3686, 1)
+        ),
+        materialChromeHighlight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0),
+            dark: UndRGBA(0, 0, 0, 0),
+            lightMore: UndRGBA(0, 0, 0, 0),
+            darkMore: UndRGBA(0, 0, 0, 0)
+        ),
+        materialRegularBg: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        materialRegularBorder: UndDynamicColor(
+            light: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            dark: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            lightMore: UndRGBA(0.3059, 0.3216, 0.3686, 1),
+            darkMore: UndRGBA(0.3059, 0.3216, 0.3686, 1)
+        ),
+        materialThickBg: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        materialThickBorder: UndDynamicColor(
+            light: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            dark: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            lightMore: UndRGBA(0.3059, 0.3216, 0.3686, 1),
+            darkMore: UndRGBA(0.3059, 0.3216, 0.3686, 1)
+        ),
+        materialThinBg: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        materialThinBorder: UndDynamicColor(
+            light: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            dark: UndRGBA(0.2863, 0.3137, 0.3373, 1),
+            lightMore: UndRGBA(0.3059, 0.3216, 0.3686, 1),
+            darkMore: UndRGBA(0.3059, 0.3216, 0.3686, 1)
+        ),
+        selectionBg: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.9804, 1, 0.22),
+            dark: UndRGBA(0.9608, 0.9804, 1, 0.22),
+            lightMore: UndRGBA(0.9608, 0.9804, 1, 0.22),
+            darkMore: UndRGBA(0.9608, 0.9804, 1, 0.22)
+        ),
+        statusDangerBg: UndDynamicColor(
+            light: UndRGBA(0.2784, 0.2471, 0.2471, 1),
+            dark: UndRGBA(0.2784, 0.2471, 0.2471, 1),
+            lightMore: UndRGBA(0.2784, 0.2471, 0.2471, 1),
+            darkMore: UndRGBA(0.2784, 0.2471, 0.2471, 1)
+        ),
+        statusDangerBgHover: UndDynamicColor(
+            light: UndRGBA(0.3098, 0.2824, 0.2824, 1),
+            dark: UndRGBA(0.3098, 0.2824, 0.2824, 1),
+            lightMore: UndRGBA(0.3098, 0.2824, 0.2824, 1),
+            darkMore: UndRGBA(0.3098, 0.2824, 0.2824, 1)
+        ),
+        statusDangerBorder: UndDynamicColor(
+            light: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            dark: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            lightMore: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            darkMore: UndRGBA(0.7765, 0.651, 0.6353, 1)
+        ),
+        statusDangerFg: UndDynamicColor(
+            light: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            dark: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            lightMore: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            darkMore: UndRGBA(0.7765, 0.651, 0.6353, 1)
+        ),
+        statusDangerFgStrong: UndDynamicColor(
+            light: UndRGBA(0.8706, 0.6824, 0.6549, 1),
+            dark: UndRGBA(0.8706, 0.6824, 0.6549, 1),
+            lightMore: UndRGBA(0.8706, 0.6824, 0.6549, 1),
+            darkMore: UndRGBA(0.8706, 0.6824, 0.6549, 1)
+        ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            dark: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            lightMore: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            darkMore: UndRGBA(0.7765, 0.651, 0.6353, 1)
+        ),
+        statusDangerOnSolid: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        statusDangerSolid: UndDynamicColor(
+            light: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            dark: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            lightMore: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            darkMore: UndRGBA(0.7765, 0.651, 0.6353, 1)
+        ),
+        statusDangerSolidHover: UndDynamicColor(
+            light: UndRGBA(0.8118, 0.702, 0.6902, 1),
+            dark: UndRGBA(0.8118, 0.702, 0.6902, 1),
+            lightMore: UndRGBA(0.8118, 0.702, 0.6902, 1),
+            darkMore: UndRGBA(0.8118, 0.702, 0.6902, 1)
+        ),
+        statusInfoBg: UndDynamicColor(
+            light: UndRGBA(0.2353, 0.2667, 0.3059, 1),
+            dark: UndRGBA(0.2353, 0.2667, 0.3059, 1),
+            lightMore: UndRGBA(0.2353, 0.2667, 0.3059, 1),
+            darkMore: UndRGBA(0.2353, 0.2667, 0.3059, 1)
+        ),
+        statusInfoBgHover: UndDynamicColor(
+            light: UndRGBA(0.2706, 0.298, 0.3412, 1),
+            dark: UndRGBA(0.2706, 0.298, 0.3412, 1),
+            lightMore: UndRGBA(0.2706, 0.298, 0.3412, 1),
+            darkMore: UndRGBA(0.2706, 0.298, 0.3412, 1)
+        ),
+        statusInfoBorder: UndDynamicColor(
+            light: UndRGBA(0.6392, 0.7098, 0.8392, 1),
+            dark: UndRGBA(0.6392, 0.7098, 0.8392, 1),
+            lightMore: UndRGBA(0.6392, 0.7098, 0.8392, 1),
+            darkMore: UndRGBA(0.6392, 0.7098, 0.8392, 1)
+        ),
+        statusInfoFg: UndDynamicColor(
+            light: UndRGBA(0.6392, 0.7098, 0.8392, 1),
+            dark: UndRGBA(0.6392, 0.7098, 0.8392, 1),
+            lightMore: UndRGBA(0.6392, 0.7098, 0.8392, 1),
+            darkMore: UndRGBA(0.6392, 0.7098, 0.8392, 1)
+        ),
+        statusInfoFgStrong: UndDynamicColor(
+            light: UndRGBA(0.6588, 0.7333, 0.9294, 1),
+            dark: UndRGBA(0.6588, 0.7333, 0.9294, 1),
+            lightMore: UndRGBA(0.6588, 0.7333, 0.9294, 1),
+            darkMore: UndRGBA(0.6588, 0.7333, 0.9294, 1)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0.6392, 0.7098, 0.8392, 1),
+            dark: UndRGBA(0.6392, 0.7098, 0.8392, 1),
+            lightMore: UndRGBA(0.6392, 0.7098, 0.8392, 1),
+            darkMore: UndRGBA(0.6392, 0.7098, 0.8392, 1)
+        ),
+        statusInfoOnSolid: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        statusInfoSolid: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.6314, 0.8471, 1),
+            dark: UndRGBA(0.5412, 0.6314, 0.8471, 1),
+            lightMore: UndRGBA(0.5412, 0.6314, 0.8471, 1),
+            darkMore: UndRGBA(0.5412, 0.6314, 0.8471, 1)
+        ),
+        statusInfoSolidHover: UndDynamicColor(
+            light: UndRGBA(0.6118, 0.6863, 0.8706, 1),
+            dark: UndRGBA(0.6118, 0.6863, 0.8706, 1),
+            lightMore: UndRGBA(0.6118, 0.6863, 0.8706, 1),
+            darkMore: UndRGBA(0.6118, 0.6863, 0.8706, 1)
+        ),
+        statusSuccessBg: UndDynamicColor(
+            light: UndRGBA(0.2549, 0.2863, 0.2353, 1),
+            dark: UndRGBA(0.2549, 0.2863, 0.2353, 1),
+            lightMore: UndRGBA(0.2549, 0.2863, 0.2353, 1),
+            darkMore: UndRGBA(0.2549, 0.2863, 0.2353, 1)
+        ),
+        statusSuccessBgHover: UndDynamicColor(
+            light: UndRGBA(0.2863, 0.3216, 0.2745, 1),
+            dark: UndRGBA(0.2863, 0.3216, 0.2745, 1),
+            lightMore: UndRGBA(0.2863, 0.3216, 0.2745, 1),
+            darkMore: UndRGBA(0.2863, 0.3216, 0.2745, 1)
+        ),
+        statusSuccessBorder: UndDynamicColor(
+            light: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            dark: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            lightMore: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            darkMore: UndRGBA(0.702, 0.7804, 0.6039, 1)
+        ),
+        statusSuccessFg: UndDynamicColor(
+            light: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            dark: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            lightMore: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            darkMore: UndRGBA(0.702, 0.7804, 0.6039, 1)
+        ),
+        statusSuccessFgStrong: UndDynamicColor(
+            light: UndRGBA(0.6627, 0.7922, 0.6549, 1),
+            dark: UndRGBA(0.6627, 0.7922, 0.6549, 1),
+            lightMore: UndRGBA(0.6627, 0.7922, 0.6549, 1),
+            darkMore: UndRGBA(0.6627, 0.7922, 0.6549, 1)
+        ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            dark: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            lightMore: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            darkMore: UndRGBA(0.702, 0.7804, 0.6039, 1)
+        ),
+        statusSuccessOnSolid: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        statusSuccessSolid: UndDynamicColor(
+            light: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            dark: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            lightMore: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            darkMore: UndRGBA(0.702, 0.7804, 0.6039, 1)
+        ),
+        statusSuccessSolidHover: UndDynamicColor(
+            light: UndRGBA(0.7451, 0.8118, 0.6627, 1),
+            dark: UndRGBA(0.7451, 0.8118, 0.6627, 1),
+            lightMore: UndRGBA(0.7451, 0.8118, 0.6627, 1),
+            darkMore: UndRGBA(0.7451, 0.8118, 0.6627, 1)
+        ),
+        statusWarningBg: UndDynamicColor(
+            light: UndRGBA(0.3294, 0.3176, 0.2471, 1),
+            dark: UndRGBA(0.3294, 0.3176, 0.2471, 1),
+            lightMore: UndRGBA(0.3294, 0.3176, 0.2471, 1),
+            darkMore: UndRGBA(0.3294, 0.3176, 0.2471, 1)
+        ),
+        statusWarningBgHover: UndDynamicColor(
+            light: UndRGBA(0.3608, 0.349, 0.2863, 1),
+            dark: UndRGBA(0.3608, 0.349, 0.2863, 1),
+            lightMore: UndRGBA(0.3608, 0.349, 0.2863, 1),
+            darkMore: UndRGBA(0.3608, 0.349, 0.2863, 1)
+        ),
+        statusWarningBorder: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            dark: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            lightMore: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            darkMore: UndRGBA(0.8275, 0.7686, 0.5647, 1)
+        ),
+        statusWarningFg: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            dark: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            lightMore: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            darkMore: UndRGBA(0.8275, 0.7686, 0.5647, 1)
+        ),
+        statusWarningFgStrong: UndDynamicColor(
+            light: UndRGBA(0.9137, 0.8039, 0.6039, 1),
+            dark: UndRGBA(0.9137, 0.8039, 0.6039, 1),
+            lightMore: UndRGBA(0.9137, 0.8039, 0.6039, 1),
+            darkMore: UndRGBA(0.9137, 0.8039, 0.6039, 1)
+        ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            dark: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            lightMore: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            darkMore: UndRGBA(0.8275, 0.7686, 0.5647, 1)
+        ),
+        statusWarningOnSolid: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        statusWarningSolid: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            dark: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            lightMore: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            darkMore: UndRGBA(0.8275, 0.7686, 0.5647, 1)
+        ),
+        statusWarningSolidHover: UndDynamicColor(
+            light: UndRGBA(0.8549, 0.8039, 0.6314, 1),
+            dark: UndRGBA(0.8549, 0.8039, 0.6314, 1),
+            lightMore: UndRGBA(0.8549, 0.8039, 0.6314, 1),
+            darkMore: UndRGBA(0.8549, 0.8039, 0.6314, 1)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.251, 0.1373, 1),
+            dark: UndRGBA(0.1412, 0.251, 0.1373, 1),
+            lightMore: UndRGBA(0.1412, 0.251, 0.1373, 1),
+            darkMore: UndRGBA(0.1412, 0.251, 0.1373, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.8706, 0.7529, 0.4549, 1),
+            dark: UndRGBA(0.8706, 0.7529, 0.4549, 1),
+            lightMore: UndRGBA(0.8706, 0.7529, 0.4549, 1),
+            darkMore: UndRGBA(0.8706, 0.7529, 0.4549, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            dark: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            lightMore: UndRGBA(0.0627, 0.0745, 0.0784, 1),
+            darkMore: UndRGBA(0.0627, 0.0745, 0.0784, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.4941, 0.5294, 0.5686, 1),
+            dark: UndRGBA(0.4941, 0.5294, 0.5686, 1),
+            lightMore: UndRGBA(0.4941, 0.5294, 0.5686, 1),
+            darkMore: UndRGBA(0.4941, 0.5294, 0.5686, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.902, 0.7216, 0.3686, 1),
+            dark: UndRGBA(0.902, 0.7216, 0.3686, 1),
+            lightMore: UndRGBA(0.902, 0.7216, 0.3686, 1),
+            darkMore: UndRGBA(0.902, 0.7216, 0.3686, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.1608, 0.1765, 1),
+            dark: UndRGBA(0.1412, 0.1608, 0.1765, 1),
+            lightMore: UndRGBA(0.1412, 0.1608, 0.1765, 1),
+            darkMore: UndRGBA(0.1412, 0.1608, 0.1765, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.6314, 0.8471, 1),
+            dark: UndRGBA(0.5412, 0.6314, 0.8471, 1),
+            lightMore: UndRGBA(0.5412, 0.6314, 0.8471, 1),
+            darkMore: UndRGBA(0.5412, 0.6314, 0.8471, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.7647, 0.6039, 0.8588, 1),
+            dark: UndRGBA(0.7647, 0.6039, 0.8588, 1),
+            lightMore: UndRGBA(0.7647, 0.6039, 0.8588, 1),
+            darkMore: UndRGBA(0.7647, 0.6039, 0.8588, 1)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.8706, 0.7529, 0.4549, 1),
+            dark: UndRGBA(0.8706, 0.7529, 0.4549, 1),
+            lightMore: UndRGBA(0.8706, 0.7529, 0.4549, 1),
+            darkMore: UndRGBA(0.8706, 0.7529, 0.4549, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.6275, 0.6706, 1),
+            dark: UndRGBA(0.5882, 0.6275, 0.6706, 1),
+            lightMore: UndRGBA(0.5882, 0.6275, 0.6706, 1),
+            darkMore: UndRGBA(0.5882, 0.6275, 0.6706, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0.4863, 0.7725, 0.702, 1),
+            dark: UndRGBA(0.4863, 0.7725, 0.702, 1),
+            lightMore: UndRGBA(0.4863, 0.7725, 0.702, 1),
+            darkMore: UndRGBA(0.4863, 0.7725, 0.702, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.4941, 0.5294, 0.5686, 1),
+            dark: UndRGBA(0.4941, 0.5294, 0.5686, 1),
+            lightMore: UndRGBA(0.4941, 0.5294, 0.5686, 1),
+            darkMore: UndRGBA(0.4941, 0.5294, 0.5686, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.1451, 0.1255, 1),
+            dark: UndRGBA(0.2902, 0.1451, 0.1255, 1),
+            lightMore: UndRGBA(0.2902, 0.1451, 0.1255, 1),
+            darkMore: UndRGBA(0.2902, 0.1451, 0.1255, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.6392, 0.7882, 0.5294, 1),
+            dark: UndRGBA(0.6392, 0.7882, 0.5294, 1),
+            lightMore: UndRGBA(0.6392, 0.7882, 0.5294, 1),
+            darkMore: UndRGBA(0.6392, 0.7882, 0.5294, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.851, 0.4588, 0.502, 1),
+            dark: UndRGBA(0.851, 0.4588, 0.502, 1),
+            lightMore: UndRGBA(0.851, 0.4588, 0.502, 1),
+            darkMore: UndRGBA(0.851, 0.4588, 0.502, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.7647, 0.6039, 0.8588, 1),
+            dark: UndRGBA(0.7647, 0.6039, 0.8588, 1),
+            lightMore: UndRGBA(0.7647, 0.6039, 0.8588, 1),
+            darkMore: UndRGBA(0.7647, 0.6039, 0.8588, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.6392, 0.7098, 0.8392, 1),
+            dark: UndRGBA(0.6392, 0.7098, 0.8392, 1),
+            lightMore: UndRGBA(0.6392, 0.7098, 0.8392, 1),
+            darkMore: UndRGBA(0.6392, 0.7098, 0.8392, 1)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0.5255, 0.5882, 0.7216, 1),
+            dark: UndRGBA(0.5255, 0.5882, 0.7216, 1),
+            lightMore: UndRGBA(0.5255, 0.5882, 0.7216, 1),
+            darkMore: UndRGBA(0.5255, 0.5882, 0.7216, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0.1216, 0.1725, 0.3294, 1),
+            dark: UndRGBA(0.1216, 0.1725, 0.3294, 1),
+            lightMore: UndRGBA(0.1216, 0.1725, 0.3294, 1),
+            darkMore: UndRGBA(0.1216, 0.1725, 0.3294, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0.1647, 0.2314, 0.4314, 1),
+            dark: UndRGBA(0.1647, 0.2314, 0.4314, 1),
+            lightMore: UndRGBA(0.1647, 0.2314, 0.4314, 1),
+            darkMore: UndRGBA(0.1647, 0.2314, 0.4314, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.6392, 0.7608, 0.8118, 1),
+            dark: UndRGBA(0.6392, 0.7608, 0.8118, 1),
+            lightMore: UndRGBA(0.6392, 0.7608, 0.8118, 1),
+            darkMore: UndRGBA(0.6392, 0.7608, 0.8118, 1)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.5255, 0.6431, 0.6941, 1),
+            dark: UndRGBA(0.5255, 0.6431, 0.6941, 1),
+            lightMore: UndRGBA(0.5255, 0.6431, 0.6941, 1),
+            darkMore: UndRGBA(0.5255, 0.6431, 0.6941, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0.1255, 0.2824, 0.3451, 1),
+            dark: UndRGBA(0.1255, 0.2824, 0.3451, 1),
+            lightMore: UndRGBA(0.1255, 0.2824, 0.3451, 1),
+            darkMore: UndRGBA(0.1255, 0.2824, 0.3451, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0.1647, 0.3686, 0.4588, 1),
+            dark: UndRGBA(0.1647, 0.3686, 0.4588, 1),
+            lightMore: UndRGBA(0.1647, 0.3686, 0.4588, 1),
+            darkMore: UndRGBA(0.1647, 0.3686, 0.4588, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2706, 0.2941, 1),
+            dark: UndRGBA(0.2431, 0.2706, 0.2941, 1),
+            lightMore: UndRGBA(0.2431, 0.2706, 0.2941, 1),
+            darkMore: UndRGBA(0.2431, 0.2706, 0.2941, 1)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.3686, 0.4039, 0.4314, 1),
+            dark: UndRGBA(0.3686, 0.4039, 0.4314, 1),
+            lightMore: UndRGBA(0.3686, 0.4039, 0.4314, 1),
+            darkMore: UndRGBA(0.3686, 0.4039, 0.4314, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            dark: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            lightMore: UndRGBA(0.9098, 0.9451, 0.9647, 1),
+            darkMore: UndRGBA(0.9098, 0.9451, 0.9647, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            dark: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            lightMore: UndRGBA(0.702, 0.7804, 0.6039, 1),
+            darkMore: UndRGBA(0.702, 0.7804, 0.6039, 1)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.6588, 0.502, 1),
+            dark: UndRGBA(0.5882, 0.6588, 0.502, 1),
+            lightMore: UndRGBA(0.5882, 0.6588, 0.502, 1),
+            darkMore: UndRGBA(0.5882, 0.6588, 0.502, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.251, 0.1373, 1),
+            dark: UndRGBA(0.1412, 0.251, 0.1373, 1),
+            lightMore: UndRGBA(0.1412, 0.251, 0.1373, 1),
+            darkMore: UndRGBA(0.1412, 0.251, 0.1373, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.1725, 1),
+            dark: UndRGBA(0.2275, 0.3686, 0.1725, 1),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.1725, 1),
+            darkMore: UndRGBA(0.2275, 0.3686, 0.1725, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.7216, 0.6039, 1),
+            dark: UndRGBA(0.8275, 0.7216, 0.6039, 1),
+            lightMore: UndRGBA(0.8275, 0.7216, 0.6039, 1),
+            darkMore: UndRGBA(0.8275, 0.7216, 0.6039, 1)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(0.7137, 0.5961, 0.4902, 1),
+            dark: UndRGBA(0.7137, 0.5961, 0.4902, 1),
+            lightMore: UndRGBA(0.7137, 0.5961, 0.4902, 1),
+            darkMore: UndRGBA(0.7137, 0.5961, 0.4902, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.4314, 0.2196, 0.0706, 1),
+            dark: UndRGBA(0.4314, 0.2196, 0.0706, 1),
+            lightMore: UndRGBA(0.4314, 0.2196, 0.0706, 1),
+            darkMore: UndRGBA(0.4314, 0.2196, 0.0706, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.2824, 0.0941, 1),
+            dark: UndRGBA(0.5412, 0.2824, 0.0941, 1),
+            lightMore: UndRGBA(0.5412, 0.2824, 0.0941, 1),
+            darkMore: UndRGBA(0.5412, 0.2824, 0.0941, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(0.7843, 0.6039, 0.6706, 1),
+            dark: UndRGBA(0.7843, 0.6039, 0.6706, 1),
+            lightMore: UndRGBA(0.7843, 0.6039, 0.6706, 1),
+            darkMore: UndRGBA(0.7843, 0.6039, 0.6706, 1)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(0.6667, 0.4902, 0.5569, 1),
+            dark: UndRGBA(0.6667, 0.4902, 0.5569, 1),
+            lightMore: UndRGBA(0.6667, 0.4902, 0.5569, 1),
+            darkMore: UndRGBA(0.6667, 0.4902, 0.5569, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.3608, 0.0941, 0.1843, 1),
+            dark: UndRGBA(0.3608, 0.0941, 0.1843, 1),
+            lightMore: UndRGBA(0.3608, 0.0941, 0.1843, 1),
+            darkMore: UndRGBA(0.3608, 0.0941, 0.1843, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.5529, 0.1765, 0.298, 1),
+            dark: UndRGBA(0.5529, 0.1765, 0.298, 1),
+            lightMore: UndRGBA(0.5529, 0.1765, 0.298, 1),
+            darkMore: UndRGBA(0.5529, 0.1765, 0.298, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.698, 0.6078, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.6078, 0.7686, 1),
+            lightMore: UndRGBA(0.698, 0.6078, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.6078, 0.7686, 1)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.5804, 0.4902, 0.651, 1),
+            dark: UndRGBA(0.5804, 0.4902, 0.651, 1),
+            lightMore: UndRGBA(0.5804, 0.4902, 0.651, 1),
+            darkMore: UndRGBA(0.5804, 0.4902, 0.651, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.2824, 0.1059, 0.3451, 1),
+            dark: UndRGBA(0.2824, 0.1059, 0.3451, 1),
+            lightMore: UndRGBA(0.2824, 0.1059, 0.3451, 1),
+            darkMore: UndRGBA(0.2824, 0.1059, 0.3451, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.1373, 0.4392, 1),
+            dark: UndRGBA(0.3529, 0.1373, 0.4392, 1),
+            lightMore: UndRGBA(0.3529, 0.1373, 0.4392, 1),
+            darkMore: UndRGBA(0.3529, 0.1373, 0.4392, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            dark: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            lightMore: UndRGBA(0.7765, 0.651, 0.6353, 1),
+            darkMore: UndRGBA(0.7765, 0.651, 0.6353, 1)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(0.6431, 0.5216, 0.5059, 1),
+            dark: UndRGBA(0.6431, 0.5216, 0.5059, 1),
+            lightMore: UndRGBA(0.6431, 0.5216, 0.5059, 1),
+            darkMore: UndRGBA(0.6431, 0.5216, 0.5059, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.2902, 0.1451, 0.1255, 1),
+            dark: UndRGBA(0.2902, 0.1451, 0.1255, 1),
+            lightMore: UndRGBA(0.2902, 0.1451, 0.1255, 1),
+            darkMore: UndRGBA(0.2902, 0.1451, 0.1255, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.3686, 0.2275, 0.2078, 1),
+            dark: UndRGBA(0.3686, 0.2275, 0.2078, 1),
+            lightMore: UndRGBA(0.3686, 0.2275, 0.2078, 1),
+            darkMore: UndRGBA(0.3686, 0.2275, 0.2078, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.6392, 0.7608, 0.7137, 1),
+            dark: UndRGBA(0.6392, 0.7608, 0.7137, 1),
+            lightMore: UndRGBA(0.6392, 0.7608, 0.7137, 1),
+            darkMore: UndRGBA(0.6392, 0.7608, 0.7137, 1)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.5255, 0.6431, 0.6, 1),
+            dark: UndRGBA(0.5255, 0.6431, 0.6, 1),
+            lightMore: UndRGBA(0.5255, 0.6431, 0.6, 1),
+            darkMore: UndRGBA(0.5255, 0.6431, 0.6, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0.0902, 0.2902, 0.251, 1),
+            dark: UndRGBA(0.0902, 0.2902, 0.251, 1),
+            lightMore: UndRGBA(0.0902, 0.2902, 0.251, 1),
+            darkMore: UndRGBA(0.0902, 0.2902, 0.251, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0.1216, 0.3686, 0.3216, 1),
+            dark: UndRGBA(0.1216, 0.3686, 0.3216, 1),
+            lightMore: UndRGBA(0.1216, 0.3686, 0.3216, 1),
+            darkMore: UndRGBA(0.1216, 0.3686, 0.3216, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            dark: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            lightMore: UndRGBA(0.8275, 0.7686, 0.5647, 1),
+            darkMore: UndRGBA(0.8275, 0.7686, 0.5647, 1)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.7137, 0.6549, 0.4588, 1),
+            dark: UndRGBA(0.7137, 0.6549, 0.4588, 1),
+            lightMore: UndRGBA(0.7137, 0.6549, 0.4588, 1),
+            darkMore: UndRGBA(0.7137, 0.6549, 0.4588, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.3412, 0.2471, 0.0431, 1),
+            dark: UndRGBA(0.3412, 0.2471, 0.0431, 1),
+            lightMore: UndRGBA(0.3412, 0.2471, 0.0431, 1),
+            darkMore: UndRGBA(0.3412, 0.2471, 0.0431, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.5294, 0.3961, 0.0824, 1),
+            dark: UndRGBA(0.5294, 0.3961, 0.0824, 1),
+            lightMore: UndRGBA(0.5294, 0.3961, 0.0824, 1),
+            darkMore: UndRGBA(0.5294, 0.3961, 0.0824, 1)
+        )
+    )
+    public static let matcha = UndColorRoles(
+        accentBg: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 0.078),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 0.125),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 0.078),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 0.125)
+        ),
+        accentBgActive: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 0.172),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 0.215),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 0.172),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 0.215)
+        ),
+        accentBgHover: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 0.125),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 0.17),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 0.125),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 0.17)
+        ),
+        accentBorder: UndDynamicColor(
+            light: UndRGBA(0.7059, 0.8275, 0.7333, 1),
+            dark: UndRGBA(0.098, 0.3216, 0.1765, 1),
+            lightMore: UndRGBA(0.7059, 0.8275, 0.7333, 1),
+            darkMore: UndRGBA(0.098, 0.3216, 0.1765, 1)
+        ),
+        accentFg: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            lightMore: UndRGBA(0.056, 0.1794, 0.0832, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8549, 0.9608, 0.8784, 1)
+        ),
+        accentFgStrong: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 1)
+        ),
+        accentSolid: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 1)
+        ),
+        accentSolidHover: UndDynamicColor(
+            light: UndRGBA(0.2078, 0.2392, 0.098, 1),
+            dark: UndRGBA(0.7882, 0.8275, 0.7137, 1),
+            lightMore: UndRGBA(0.2078, 0.2392, 0.098, 1),
+            darkMore: UndRGBA(0.7882, 0.8275, 0.7137, 1)
+        ),
+        bgCanvas: UndDynamicColor(
+            light: UndRGBA(0.9412, 0.9412, 0.8784, 1),
+            dark: UndRGBA(0.0706, 0.0784, 0.0549, 1),
+            lightMore: UndRGBA(0.9412, 0.9412, 0.8784, 1),
+            darkMore: UndRGBA(0.0706, 0.0784, 0.0549, 1)
+        ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1176, 0.1255, 0.0863, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1176, 0.1255, 0.0863, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 0.051),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 0.051),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 0.051),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 0.051)
+        ),
+        bgInverse: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(0.9922, 0, 0, 1),
+            dark: UndRGBA(1, 0.3608, 0.3608, 1),
+            lightMore: UndRGBA(0.9922, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.3608, 0.3608, 1)
+        ),
+        bgMuted: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 0.059),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 0.102),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 0.059),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 0.102)
+        ),
+        bgMutedActive: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 0.155),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 0.194),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 0.155),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 0.194)
+        ),
+        bgMutedHover: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 0.107),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 0.148),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 0.107),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 0.148)
+        ),
+        bgOverlay: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 0.502),
+            dark: UndRGBA(0.2431, 0.2824, 0.1137, 0.8),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 0.502),
+            darkMore: UndRGBA(0.2431, 0.2824, 0.1137, 0.8)
+        ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 0.102),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 0.102),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 0.102),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 0.102)
+        ),
+        bgRaised: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1176, 0.1255, 0.0863, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1176, 0.1255, 0.0863, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            dark: UndRGBA(0.3529, 0.3922, 0.251, 1),
+            lightMore: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            darkMore: UndRGBA(0.3529, 0.3922, 0.251, 1)
+        ),
+        bgSubtle: UndDynamicColor(
+            light: UndRGBA(0.9412, 0.9412, 0.8784, 1),
+            dark: UndRGBA(0.0706, 0.0784, 0.0549, 1),
+            lightMore: UndRGBA(0.9412, 0.9412, 0.8784, 1),
+            darkMore: UndRGBA(0.0706, 0.0784, 0.0549, 1)
+        ),
+        bgSurface: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.102, 0.1098, 0.0784, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.102, 0.1098, 0.0784, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.851, 0.8392, 1),
+            dark: UndRGBA(0.2078, 0.2196, 0.2078, 1),
+            lightMore: UndRGBA(0.8392, 0.851, 0.8392, 1),
+            darkMore: UndRGBA(0.2078, 0.2196, 0.2078, 1)
+        ),
+        borderControl: UndDynamicColor(
+            light: UndRGBA(0.4824, 0.5255, 0.3922, 1),
+            dark: UndRGBA(0.4118, 0.4549, 0.3098, 1),
+            lightMore: UndRGBA(0.3804, 0.4, 0.3843, 1),
+            darkMore: UndRGBA(0.7255, 0.7529, 0.7294, 1)
+        ),
+        borderControlHover: UndDynamicColor(
+            light: UndRGBA(0.4863, 0.5059, 0.4863, 1),
+            dark: UndRGBA(0.4471, 0.4706, 0.451, 1),
+            lightMore: UndRGBA(0.1333, 0.149, 0.1373, 1),
+            darkMore: UndRGBA(0.9137, 0.9373, 0.9176, 1)
+        ),
+        borderDefault: UndDynamicColor(
+            light: UndRGBA(0.7176, 0.7608, 0.6196, 1),
+            dark: UndRGBA(0.3529, 0.3922, 0.251, 1),
+            lightMore: UndRGBA(0.5294, 0.5529, 0.5333, 1),
+            darkMore: UndRGBA(0.3961, 0.4196, 0.4, 1)
+        ),
+        borderStrong: UndDynamicColor(
+            light: UndRGBA(0.6941, 0.7137, 0.698, 1),
+            dark: UndRGBA(0.3451, 0.3608, 0.3451, 1),
+            lightMore: UndRGBA(0.6941, 0.7137, 0.698, 1),
+            darkMore: UndRGBA(0.3451, 0.3608, 0.3451, 1)
+        ),
+        borderSubtle: UndDynamicColor(
+            light: UndRGBA(0.8627, 0.8902, 0.8078, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 0.102),
+            lightMore: UndRGBA(0.6941, 0.7137, 0.698, 1),
+            darkMore: UndRGBA(0.3451, 0.3608, 0.3451, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
+        ),
+        dataviz1: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataviz2: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataviz3: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataviz4: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataviz5: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataviz6: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataviz7: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataviz8: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        datavizAxis: UndDynamicColor(
+            light: UndRGBA(0, 0.0745, 0.0196, 0.22),
+            dark: UndRGBA(0.9569, 1, 0.9686, 0.275),
+            lightMore: UndRGBA(0, 0.0745, 0.0196, 0.22),
+            darkMore: UndRGBA(0.9569, 1, 0.9686, 0.275)
+        ),
+        datavizGridline: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.098, 0.0078, 0.087),
+            dark: UndRGBA(0.9686, 0.9922, 0.9686, 0.15),
+            lightMore: UndRGBA(0.0078, 0.098, 0.0078, 0.087),
+            darkMore: UndRGBA(0.9686, 0.9922, 0.9686, 0.15)
+        ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 0.102),
+            dark: UndRGBA(0, 0, 0, 0.302),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 0.102),
+            darkMore: UndRGBA(0, 0, 0, 0.302)
+        ),
+        fgDefault: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 1)
+        ),
+        fgDisabled: UndDynamicColor(
+            light: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            dark: UndRGBA(0.3529, 0.3922, 0.251, 1),
+            lightMore: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            darkMore: UndRGBA(0.3529, 0.3922, 0.251, 1)
+        ),
+        fgInverse: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.102, 0.1098, 0.0784, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.102, 0.1098, 0.0784, 1)
+        ),
+        fgMuted: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.4196, 0.1647, 1),
+            dark: UndRGBA(0.6588, 0.749, 0.4157, 1),
+            lightMore: UndRGBA(0.1333, 0.149, 0.1373, 1),
+            darkMore: UndRGBA(0.9137, 0.9373, 0.9176, 1)
+        ),
+        fgOnAccent: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.2431, 0.2824, 0.1137, 1)
+        ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            darkMore: UndRGBA(0.2431, 0.2824, 0.1137, 1)
+        ),
+        fgSubtle: UndDynamicColor(
+            light: UndRGBA(0.5137, 0.5569, 0.3647, 1),
+            dark: UndRGBA(0.4824, 0.549, 0.3059, 1),
+            lightMore: UndRGBA(0.3804, 0.4, 0.3843, 1),
+            darkMore: UndRGBA(0.7255, 0.7529, 0.7294, 1)
+        ),
+        focusRing: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 1)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 1)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            dark: UndRGBA(0.3529, 0.3922, 0.251, 1),
+            lightMore: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            darkMore: UndRGBA(0.3529, 0.3922, 0.251, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.4392, 0.4941, 0.2745, 1),
+            dark: UndRGBA(0.5804, 0.6431, 0.4078, 1),
+            lightMore: UndRGBA(0.4392, 0.4941, 0.2745, 1),
+            darkMore: UndRGBA(0.5804, 0.6431, 0.4078, 1)
+        ),
+        linkDefault: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            lightMore: UndRGBA(0.056, 0.1794, 0.0832, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8549, 0.9608, 0.8784, 1)
+        ),
+        linkVisited: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            lightMore: UndRGBA(0.056, 0.1794, 0.0832, 1, space: .displayP3),
+            darkMore: UndRGBA(0.8549, 0.9608, 0.8784, 1)
+        ),
+        materialChromeBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.102, 0.1098, 0.0784, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.102, 0.1098, 0.0784, 1)
+        ),
+        materialChromeBorder: UndDynamicColor(
+            light: UndRGBA(0.7176, 0.7608, 0.6196, 1),
+            dark: UndRGBA(0.3529, 0.3922, 0.251, 1),
+            lightMore: UndRGBA(0.6941, 0.7137, 0.698, 1),
+            darkMore: UndRGBA(0.3451, 0.3608, 0.3451, 1)
+        ),
+        materialChromeHighlight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0),
+            dark: UndRGBA(0, 0, 0, 0),
+            lightMore: UndRGBA(0, 0, 0, 0),
+            darkMore: UndRGBA(0, 0, 0, 0)
+        ),
+        materialRegularBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.102, 0.1098, 0.0784, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.102, 0.1098, 0.0784, 1)
+        ),
+        materialRegularBorder: UndDynamicColor(
+            light: UndRGBA(0.7176, 0.7608, 0.6196, 1),
+            dark: UndRGBA(0.3529, 0.3922, 0.251, 1),
+            lightMore: UndRGBA(0.6941, 0.7137, 0.698, 1),
+            darkMore: UndRGBA(0.3451, 0.3608, 0.3451, 1)
+        ),
+        materialThickBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.102, 0.1098, 0.0784, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.102, 0.1098, 0.0784, 1)
+        ),
+        materialThickBorder: UndDynamicColor(
+            light: UndRGBA(0.7176, 0.7608, 0.6196, 1),
+            dark: UndRGBA(0.3529, 0.3922, 0.251, 1),
+            lightMore: UndRGBA(0.6941, 0.7137, 0.698, 1),
+            darkMore: UndRGBA(0.3451, 0.3608, 0.3451, 1)
+        ),
+        materialThinBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.102, 0.1098, 0.0784, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.102, 0.1098, 0.0784, 1)
+        ),
+        materialThinBorder: UndDynamicColor(
+            light: UndRGBA(0.7176, 0.7608, 0.6196, 1),
+            dark: UndRGBA(0.3529, 0.3922, 0.251, 1),
+            lightMore: UndRGBA(0.6941, 0.7137, 0.698, 1),
+            darkMore: UndRGBA(0.3451, 0.3608, 0.3451, 1)
+        ),
+        selectionBg: UndDynamicColor(
+            light: UndRGBA(0, 0.4157, 0.098, 0.161),
+            dark: UndRGBA(0.2784, 1, 0.5373, 0.255),
+            lightMore: UndRGBA(0, 0.4157, 0.098, 0.161),
+            darkMore: UndRGBA(0.2784, 1, 0.5373, 0.255)
+        ),
+        statusDangerBg: UndDynamicColor(
+            light: UndRGBA(0.9922, 0, 0, 0.125),
+            dark: UndRGBA(1, 0.3608, 0.3608, 0.125),
+            lightMore: UndRGBA(0.9922, 0, 0, 0.125),
+            darkMore: UndRGBA(1, 0.3608, 0.3608, 0.125)
+        ),
+        statusDangerBgHover: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.7961, 0.7333, 1),
+            dark: UndRGBA(0.2157, 0.149, 0.1216, 1),
+            lightMore: UndRGBA(0.9098, 0.7961, 0.7333, 1),
+            darkMore: UndRGBA(0.2157, 0.149, 0.1216, 1)
+        ),
+        statusDangerBorder: UndDynamicColor(
+            light: UndRGBA(0.8, 0, 0, 1),
+            dark: UndRGBA(1, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.8, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.4784, 0.4784, 1)
+        ),
+        statusDangerFg: UndDynamicColor(
+            light: UndRGBA(0.7569, 0, 0, 1),
+            dark: UndRGBA(1, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.7569, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.4784, 0.4784, 1)
+        ),
+        statusDangerFgStrong: UndDynamicColor(
+            light: UndRGBA(0.6941, 0, 0, 1),
+            dark: UndRGBA(1, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.6941, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.4784, 0.4784, 1)
+        ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.8, 0, 0, 1),
+            dark: UndRGBA(1, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.8, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.4784, 0.4784, 1)
+        ),
+        statusDangerOnSolid: UndDynamicColor(
+            light: UndRGBA(0.0706, 0.0784, 0.0549, 1),
+            dark: UndRGBA(0.0706, 0.0784, 0.0549, 1),
+            lightMore: UndRGBA(0.0706, 0.0784, 0.0549, 1),
+            darkMore: UndRGBA(0.0706, 0.0784, 0.0549, 1)
+        ),
+        statusDangerSolid: UndDynamicColor(
+            light: UndRGBA(0.9922, 0, 0, 1),
+            dark: UndRGBA(1, 0.3608, 0.3608, 1),
+            lightMore: UndRGBA(0.9922, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.3608, 0.3608, 1)
+        ),
+        statusDangerSolidHover: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.149, 0.149, 1),
+            dark: UndRGBA(1, 0.4549, 0.4549, 1),
+            lightMore: UndRGBA(0.9922, 0.149, 0.149, 1),
+            darkMore: UndRGBA(1, 0.4549, 0.4549, 1)
+        ),
+        statusInfoBg: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.549, 0.2),
+            dark: UndRGBA(0.2275, 0.3686, 0.549, 0.2),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.549, 0.2),
+            darkMore: UndRGBA(0.2275, 0.3686, 0.549, 0.2)
+        ),
+        statusInfoBgHover: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.8, 0.7765, 1),
+            dark: UndRGBA(0.1333, 0.1686, 0.1804, 1),
+            lightMore: UndRGBA(0.7686, 0.8, 0.7765, 1),
+            darkMore: UndRGBA(0.1333, 0.1686, 0.1804, 1)
+        ),
+        statusInfoBorder: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            dark: UndRGBA(0.5529, 0.7373, 0.8784, 1),
+            lightMore: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            darkMore: UndRGBA(0.5529, 0.7373, 0.8784, 1)
+        ),
+        statusInfoFg: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            dark: UndRGBA(0.5529, 0.7373, 0.8784, 1),
+            lightMore: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            darkMore: UndRGBA(0.5529, 0.7373, 0.8784, 1)
+        ),
+        statusInfoFgStrong: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            dark: UndRGBA(0.5529, 0.7373, 0.8784, 1),
+            lightMore: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            darkMore: UndRGBA(0.5529, 0.7373, 0.8784, 1)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            dark: UndRGBA(0.5529, 0.7373, 0.8784, 1),
+            lightMore: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            darkMore: UndRGBA(0.5529, 0.7373, 0.8784, 1)
+        ),
+        statusInfoOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.2431, 0.2824, 0.1137, 1)
+        ),
+        statusInfoSolid: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            dark: UndRGBA(0.6549, 0.7882, 0.8902, 1),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            darkMore: UndRGBA(0.6549, 0.7882, 0.8902, 1)
+        ),
+        statusInfoSolidHover: UndDynamicColor(
+            light: UndRGBA(0.1922, 0.3137, 0.4667, 1),
+            dark: UndRGBA(0.7059, 0.8196, 0.9059, 1),
+            lightMore: UndRGBA(0.1922, 0.3137, 0.4667, 1),
+            darkMore: UndRGBA(0.7059, 0.8196, 0.9059, 1)
+        ),
+        statusSuccessBg: UndDynamicColor(
+            light: UndRGBA(0.302, 0.6, 0, 0.125),
+            dark: UndRGBA(0.4275, 0.749, 0.1647, 0.125),
+            lightMore: UndRGBA(0.302, 0.6, 0, 0.125),
+            darkMore: UndRGBA(0.4275, 0.749, 0.1647, 0.125)
+        ),
+        statusSuccessBgHover: UndDynamicColor(
+            light: UndRGBA(0.8314, 0.8667, 0.7333, 1),
+            dark: UndRGBA(0.149, 0.1961, 0.098, 1),
+            lightMore: UndRGBA(0.8314, 0.8667, 0.7333, 1),
+            darkMore: UndRGBA(0.149, 0.1961, 0.098, 1)
+        ),
+        statusSuccessBorder: UndDynamicColor(
+            light: UndRGBA(0.2392, 0.4784, 0, 1),
+            dark: UndRGBA(0.502, 0.8314, 0.2275, 1),
+            lightMore: UndRGBA(0.2392, 0.4784, 0, 1),
+            darkMore: UndRGBA(0.502, 0.8314, 0.2275, 1)
+        ),
+        statusSuccessFg: UndDynamicColor(
+            light: UndRGBA(0.2039, 0.4431, 0, 1),
+            dark: UndRGBA(0.502, 0.8314, 0.2275, 1),
+            lightMore: UndRGBA(0.2039, 0.4431, 0, 1),
+            darkMore: UndRGBA(0.502, 0.8314, 0.2275, 1)
+        ),
+        statusSuccessFgStrong: UndDynamicColor(
+            light: UndRGBA(0.2039, 0.4157, 0, 1),
+            dark: UndRGBA(0.502, 0.8314, 0.2275, 1),
+            lightMore: UndRGBA(0.2039, 0.4157, 0, 1),
+            darkMore: UndRGBA(0.502, 0.8314, 0.2275, 1)
+        ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.2392, 0.4784, 0, 1),
+            dark: UndRGBA(0.502, 0.8314, 0.2275, 1),
+            lightMore: UndRGBA(0.2392, 0.4784, 0, 1),
+            darkMore: UndRGBA(0.502, 0.8314, 0.2275, 1)
+        ),
+        statusSuccessOnSolid: UndDynamicColor(
+            light: UndRGBA(0.0706, 0.0784, 0.0549, 1),
+            dark: UndRGBA(0.0706, 0.0784, 0.0549, 1),
+            lightMore: UndRGBA(0.0706, 0.0784, 0.0549, 1),
+            darkMore: UndRGBA(0.0706, 0.0784, 0.0549, 1)
+        ),
+        statusSuccessSolid: UndDynamicColor(
+            light: UndRGBA(0.302, 0.6, 0, 1),
+            dark: UndRGBA(0.4275, 0.749, 0.1647, 1),
+            lightMore: UndRGBA(0.302, 0.6, 0, 1),
+            darkMore: UndRGBA(0.4275, 0.749, 0.1647, 1)
+        ),
+        statusSuccessSolidHover: UndDynamicColor(
+            light: UndRGBA(0.4078, 0.6588, 0.149, 1),
+            dark: UndRGBA(0.5137, 0.7882, 0.2902, 1),
+            lightMore: UndRGBA(0.4078, 0.6588, 0.149, 1),
+            darkMore: UndRGBA(0.5137, 0.7882, 0.2902, 1)
+        ),
+        statusWarningBg: UndDynamicColor(
+            light: UndRGBA(0.949, 0.7529, 0, 0.125),
+            dark: UndRGBA(0.9647, 0.8157, 0.4, 0.125),
+            lightMore: UndRGBA(0.949, 0.7529, 0, 0.125),
+            darkMore: UndRGBA(0.9647, 0.8157, 0.4, 0.125)
+        ),
+        statusWarningBgHover: UndDynamicColor(
+            light: UndRGBA(0.9059, 0.8863, 0.7333, 1),
+            dark: UndRGBA(0.2118, 0.2039, 0.1255, 1),
+            lightMore: UndRGBA(0.9059, 0.8863, 0.7333, 1),
+            darkMore: UndRGBA(0.2118, 0.2039, 0.1255, 1)
+        ),
+        statusWarningBorder: UndDynamicColor(
+            light: UndRGBA(0.5137, 0.4039, 0, 1),
+            dark: UndRGBA(1, 0.8784, 0.5451, 1),
+            lightMore: UndRGBA(0.5137, 0.4039, 0, 1),
+            darkMore: UndRGBA(1, 0.8784, 0.5451, 1)
+        ),
+        statusWarningFg: UndDynamicColor(
+            light: UndRGBA(0.502, 0.3922, 0, 1),
+            dark: UndRGBA(1, 0.8784, 0.5451, 1),
+            lightMore: UndRGBA(0.502, 0.3922, 0, 1),
+            darkMore: UndRGBA(1, 0.8784, 0.5451, 1)
+        ),
+        statusWarningFgStrong: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.3569, 0, 1),
+            dark: UndRGBA(1, 0.8784, 0.5451, 1),
+            lightMore: UndRGBA(0.4588, 0.3569, 0, 1),
+            darkMore: UndRGBA(1, 0.8784, 0.5451, 1)
+        ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.5137, 0.4039, 0, 1),
+            dark: UndRGBA(1, 0.8784, 0.5451, 1),
+            lightMore: UndRGBA(0.5137, 0.4039, 0, 1),
+            darkMore: UndRGBA(1, 0.8784, 0.5451, 1)
+        ),
+        statusWarningOnSolid: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            darkMore: UndRGBA(0.2431, 0.2824, 0.1137, 1)
+        ),
+        statusWarningSolid: UndDynamicColor(
+            light: UndRGBA(0.949, 0.7529, 0, 1),
+            dark: UndRGBA(0.9647, 0.8157, 0.4, 1),
+            lightMore: UndRGBA(0.949, 0.7529, 0, 1),
+            darkMore: UndRGBA(0.9647, 0.8157, 0.4, 1)
+        ),
+        statusWarningSolidHover: UndDynamicColor(
+            light: UndRGBA(0.9569, 0.7882, 0.149, 1),
+            dark: UndRGBA(0.9686, 0.8431, 0.4902, 1),
+            lightMore: UndRGBA(0.9569, 0.7882, 0.149, 1),
+            darkMore: UndRGBA(0.9686, 0.8431, 0.4902, 1)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0.2039, 0.4157, 0, 1),
+            dark: UndRGBA(0.502, 0.8314, 0.2275, 1),
+            lightMore: UndRGBA(0.2039, 0.4157, 0, 1),
+            darkMore: UndRGBA(0.502, 0.8314, 0.2275, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.4863, 0.3686, 0.2275, 1),
+            dark: UndRGBA(0.8196, 0.6471, 0, 1),
+            lightMore: UndRGBA(0.4863, 0.3686, 0.2275, 1),
+            darkMore: UndRGBA(0.8196, 0.6471, 0, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(0.9412, 0.9412, 0.8784, 1),
+            dark: UndRGBA(0.102, 0.1098, 0.0784, 1),
+            lightMore: UndRGBA(0.9412, 0.9412, 0.8784, 1),
+            darkMore: UndRGBA(0.102, 0.1098, 0.0784, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.4196, 0.1647, 1),
+            dark: UndRGBA(0.4784, 0.5373, 0.3098, 1),
+            lightMore: UndRGBA(0.3529, 0.4196, 0.1647, 1),
+            darkMore: UndRGBA(0.4784, 0.5373, 0.3098, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.5137, 0.4039, 0, 1),
+            dark: UndRGBA(0.8784, 0.702, 0.0941, 1),
+            lightMore: UndRGBA(0.5137, 0.4039, 0, 1),
+            darkMore: UndRGBA(0.8784, 0.702, 0.0941, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.9412, 0.9412, 0.8784, 1),
+            dark: UndRGBA(0.0706, 0.0784, 0.0549, 1),
+            lightMore: UndRGBA(0.9412, 0.9412, 0.8784, 1),
+            darkMore: UndRGBA(0.0706, 0.0784, 0.0549, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            dark: UndRGBA(0.4824, 0.6588, 0.8314, 1),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            darkMore: UndRGBA(0.4824, 0.6588, 0.8314, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.4196, 0.1647, 1),
+            dark: UndRGBA(0.6588, 0.749, 0.4157, 1),
+            lightMore: UndRGBA(0.3529, 0.4196, 0.1647, 1),
+            darkMore: UndRGBA(0.6588, 0.749, 0.4157, 1)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.5137, 0.4039, 0, 1),
+            dark: UndRGBA(0.8784, 0.702, 0.0941, 1),
+            lightMore: UndRGBA(0.5137, 0.4039, 0, 1),
+            darkMore: UndRGBA(0.8784, 0.702, 0.0941, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.4196, 0.1647, 1),
+            dark: UndRGBA(0.5804, 0.6431, 0.4078, 1),
+            lightMore: UndRGBA(0.3529, 0.4196, 0.1647, 1),
+            darkMore: UndRGBA(0.5804, 0.6431, 0.4078, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.4196, 0.3529, 1),
+            dark: UndRGBA(0.4235, 0.7922, 0.6667, 1),
+            lightMore: UndRGBA(0.1804, 0.4196, 0.3529, 1),
+            darkMore: UndRGBA(0.4235, 0.7922, 0.6667, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.4196, 0.1647, 1),
+            dark: UndRGBA(0.5725, 0.6863, 0.4157, 1),
+            lightMore: UndRGBA(0.3529, 0.4196, 0.1647, 1),
+            darkMore: UndRGBA(0.5725, 0.6863, 0.4157, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.6941, 0, 0, 1),
+            dark: UndRGBA(1, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.6941, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.4784, 0.4784, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.4196, 0.3529, 1),
+            dark: UndRGBA(0.4235, 0.7922, 0.6667, 1),
+            lightMore: UndRGBA(0.1804, 0.4196, 0.3529, 1),
+            darkMore: UndRGBA(0.4235, 0.7922, 0.6667, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.549, 0.2275, 0.2275, 1),
+            dark: UndRGBA(0.8314, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.549, 0.2275, 0.2275, 1),
+            darkMore: UndRGBA(0.8314, 0.4784, 0.4784, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.2902, 0.549, 1),
+            dark: UndRGBA(0.6902, 0.5569, 0.8314, 1),
+            lightMore: UndRGBA(0.4196, 0.2902, 0.549, 1),
+            darkMore: UndRGBA(0.6902, 0.5569, 0.8314, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(0, 0, 0, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.549, 0.2),
+            dark: UndRGBA(0.2275, 0.3686, 0.549, 0.2),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.549, 0.2),
+            darkMore: UndRGBA(0.2275, 0.3686, 0.549, 0.2)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            dark: UndRGBA(0.4824, 0.6588, 0.8314, 1),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            darkMore: UndRGBA(0.4824, 0.6588, 0.8314, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            dark: UndRGBA(0.5529, 0.7373, 0.8784, 1),
+            lightMore: UndRGBA(0.1804, 0.2902, 0.4314, 1),
+            darkMore: UndRGBA(0.5529, 0.7373, 0.8784, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            dark: UndRGBA(0.4824, 0.6588, 0.8314, 1),
+            lightMore: UndRGBA(0.2275, 0.3686, 0.549, 1),
+            darkMore: UndRGBA(0.4824, 0.6588, 0.8314, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.4863, 0.4863, 0.2),
+            dark: UndRGBA(0.2275, 0.4863, 0.4863, 0.2),
+            lightMore: UndRGBA(0.2275, 0.4863, 0.4863, 0.2),
+            darkMore: UndRGBA(0.2275, 0.4863, 0.4863, 0.2)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.4863, 0.4863, 1),
+            dark: UndRGBA(0.4392, 0.7686, 0.7686, 1),
+            lightMore: UndRGBA(0.2275, 0.4863, 0.4863, 1),
+            darkMore: UndRGBA(0.4392, 0.7686, 0.7686, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.3765, 0.3765, 1),
+            dark: UndRGBA(0.5098, 0.8314, 0.8314, 1),
+            lightMore: UndRGBA(0.1804, 0.3765, 0.3765, 1),
+            darkMore: UndRGBA(0.5098, 0.8314, 0.8314, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0.2275, 0.4863, 0.4863, 1),
+            dark: UndRGBA(0.4392, 0.7686, 0.7686, 1),
+            lightMore: UndRGBA(0.2275, 0.4863, 0.4863, 1),
+            darkMore: UndRGBA(0.4392, 0.7686, 0.7686, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.4392, 0.4941, 0.2745, 0.2),
+            dark: UndRGBA(0.3529, 0.3922, 0.251, 0.2),
+            lightMore: UndRGBA(0.4392, 0.4941, 0.2745, 0.2),
+            darkMore: UndRGBA(0.3529, 0.3922, 0.251, 0.2)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.4392, 0.4941, 0.2745, 1),
+            dark: UndRGBA(0.4392, 0.4941, 0.2745, 1),
+            lightMore: UndRGBA(0.4392, 0.4941, 0.2745, 1),
+            darkMore: UndRGBA(0.4392, 0.4941, 0.2745, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            dark: UndRGBA(0.7529, 0.7961, 0.6627, 1),
+            lightMore: UndRGBA(0.2431, 0.2824, 0.1137, 1),
+            darkMore: UndRGBA(0.7529, 0.7961, 0.6627, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.4392, 0.4941, 0.2745, 1),
+            dark: UndRGBA(0.5804, 0.6431, 0.4078, 1),
+            lightMore: UndRGBA(0.4392, 0.4941, 0.2745, 1),
+            darkMore: UndRGBA(0.5804, 0.6431, 0.4078, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.302, 0.6, 0, 0.2),
+            dark: UndRGBA(0.4275, 0.749, 0.1647, 0.2),
+            lightMore: UndRGBA(0.302, 0.6, 0, 0.2),
+            darkMore: UndRGBA(0.4275, 0.749, 0.1647, 0.2)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.302, 0.6, 0, 1),
+            dark: UndRGBA(0.4275, 0.749, 0.1647, 1),
+            lightMore: UndRGBA(0.302, 0.6, 0, 1),
+            darkMore: UndRGBA(0.4275, 0.749, 0.1647, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0.2039, 0.4157, 0, 1),
+            dark: UndRGBA(0.502, 0.8314, 0.2275, 1),
+            lightMore: UndRGBA(0.2039, 0.4157, 0, 1),
+            darkMore: UndRGBA(0.502, 0.8314, 0.2275, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0.302, 0.6, 0, 1),
+            dark: UndRGBA(0.4275, 0.749, 0.1647, 1),
+            lightMore: UndRGBA(0.302, 0.6, 0, 1),
+            darkMore: UndRGBA(0.4275, 0.749, 0.1647, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.4627, 0.1255, 0.2),
+            dark: UndRGBA(0.8314, 0.5647, 0.2275, 0.2),
+            lightMore: UndRGBA(0.7686, 0.4627, 0.1255, 0.2),
+            darkMore: UndRGBA(0.8314, 0.5647, 0.2275, 0.2)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.4627, 0.1255, 1),
+            dark: UndRGBA(0.8314, 0.5647, 0.2275, 1),
+            lightMore: UndRGBA(0.7686, 0.4627, 0.1255, 1),
+            darkMore: UndRGBA(0.8314, 0.5647, 0.2275, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.4157, 0.3137, 0.1922, 1),
+            dark: UndRGBA(0.8784, 0.6275, 0.2902, 1),
+            lightMore: UndRGBA(0.4157, 0.3137, 0.1922, 1),
+            darkMore: UndRGBA(0.8784, 0.6275, 0.2902, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.4627, 0.1255, 1),
+            dark: UndRGBA(0.8314, 0.5647, 0.2275, 1),
+            lightMore: UndRGBA(0.7686, 0.4627, 0.1255, 1),
+            darkMore: UndRGBA(0.8314, 0.5647, 0.2275, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.2902, 0.4392, 0.2),
+            dark: UndRGBA(0.8784, 0.4784, 0.6039, 0.2),
+            lightMore: UndRGBA(0.7686, 0.2902, 0.4392, 0.2),
+            darkMore: UndRGBA(0.8784, 0.4784, 0.6039, 0.2)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.2902, 0.4392, 1),
+            dark: UndRGBA(0.8784, 0.4784, 0.6039, 1),
+            lightMore: UndRGBA(0.7686, 0.2902, 0.4392, 1),
+            darkMore: UndRGBA(0.8784, 0.4784, 0.6039, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.549, 0.2275, 0.2275, 1),
+            dark: UndRGBA(0.9412, 0.5412, 0.6667, 1),
+            lightMore: UndRGBA(0.549, 0.2275, 0.2275, 1),
+            darkMore: UndRGBA(0.9412, 0.5412, 0.6667, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.2902, 0.4392, 1),
+            dark: UndRGBA(0.8784, 0.4784, 0.6039, 1),
+            lightMore: UndRGBA(0.7686, 0.2902, 0.4392, 1),
+            darkMore: UndRGBA(0.8784, 0.4784, 0.6039, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.2902, 0.549, 0.2),
+            dark: UndRGBA(0.6902, 0.5569, 0.8314, 0.2),
+            lightMore: UndRGBA(0.4196, 0.2902, 0.549, 0.2),
+            darkMore: UndRGBA(0.6902, 0.5569, 0.8314, 0.2)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.2902, 0.549, 1),
+            dark: UndRGBA(0.6902, 0.5569, 0.8314, 1),
+            lightMore: UndRGBA(0.4196, 0.2902, 0.549, 1),
+            darkMore: UndRGBA(0.6902, 0.5569, 0.8314, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.3333, 0.2275, 0.4392, 1),
+            dark: UndRGBA(0.7529, 0.6275, 0.8784, 1),
+            lightMore: UndRGBA(0.3333, 0.2275, 0.4392, 1),
+            darkMore: UndRGBA(0.7529, 0.6275, 0.8784, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.2902, 0.549, 1),
+            dark: UndRGBA(0.6902, 0.5569, 0.8314, 1),
+            lightMore: UndRGBA(0.4196, 0.2902, 0.549, 1),
+            darkMore: UndRGBA(0.6902, 0.5569, 0.8314, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(0.9922, 0, 0, 0.2),
+            dark: UndRGBA(1, 0.3608, 0.3608, 0.2),
+            lightMore: UndRGBA(0.9922, 0, 0, 0.2),
+            darkMore: UndRGBA(1, 0.3608, 0.3608, 0.2)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(0.9922, 0, 0, 1),
+            dark: UndRGBA(1, 0.3608, 0.3608, 1),
+            lightMore: UndRGBA(0.9922, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.3608, 0.3608, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.6941, 0, 0, 1),
+            dark: UndRGBA(1, 0.4784, 0.4784, 1),
+            lightMore: UndRGBA(0.6941, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.4784, 0.4784, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.9922, 0, 0, 1),
+            dark: UndRGBA(1, 0.3608, 0.3608, 1),
+            lightMore: UndRGBA(0.9922, 0, 0, 1),
+            darkMore: UndRGBA(1, 0.3608, 0.3608, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.4196, 0.3529, 0.2),
+            dark: UndRGBA(0.3529, 0.7216, 0.5961, 0.2),
+            lightMore: UndRGBA(0.1804, 0.4196, 0.3529, 0.2),
+            darkMore: UndRGBA(0.3529, 0.7216, 0.5961, 0.2)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.4196, 0.3529, 1),
+            dark: UndRGBA(0.3529, 0.7216, 0.5961, 1),
+            lightMore: UndRGBA(0.1804, 0.4196, 0.3529, 1),
+            darkMore: UndRGBA(0.3529, 0.7216, 0.5961, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.3333, 0.2745, 1),
+            dark: UndRGBA(0.4235, 0.7922, 0.6667, 1),
+            lightMore: UndRGBA(0.1412, 0.3333, 0.2745, 1),
+            darkMore: UndRGBA(0.4235, 0.7922, 0.6667, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0.1804, 0.4196, 0.3529, 1),
+            dark: UndRGBA(0.3529, 0.7216, 0.5961, 1),
+            lightMore: UndRGBA(0.1804, 0.4196, 0.3529, 1),
+            darkMore: UndRGBA(0.3529, 0.7216, 0.5961, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(0.949, 0.7529, 0, 0.2),
+            dark: UndRGBA(0.9647, 0.8157, 0.4, 0.2),
+            lightMore: UndRGBA(0.949, 0.7529, 0, 0.2),
+            darkMore: UndRGBA(0.9647, 0.8157, 0.4, 0.2)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.949, 0.7529, 0, 1),
+            dark: UndRGBA(0.9647, 0.8157, 0.4, 1),
+            lightMore: UndRGBA(0.949, 0.7529, 0, 1),
+            darkMore: UndRGBA(0.9647, 0.8157, 0.4, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.4588, 0.3569, 0, 1),
+            dark: UndRGBA(1, 0.8784, 0.5451, 1),
+            lightMore: UndRGBA(0.4588, 0.3569, 0, 1),
+            darkMore: UndRGBA(1, 0.8784, 0.5451, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.949, 0.7529, 0, 1),
+            dark: UndRGBA(0.9647, 0.8157, 0.4, 1),
+            lightMore: UndRGBA(0.949, 0.7529, 0, 1),
+            darkMore: UndRGBA(0.9647, 0.8157, 0.4, 1)
+        )
+    )
+    public static let y2k = UndColorRoles(
+        accentBg: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 0.078),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 0.125),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 0.078),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 0.125)
+        ),
+        accentBgActive: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 0.172),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 0.215),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 0.172),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 0.215)
+        ),
+        accentBgHover: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 0.125),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 0.17),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 0.125),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 0.17)
+        ),
+        accentBorder: UndDynamicColor(
+            light: UndRGBA(0.9137, 0.7333, 0.8118, 1),
+            dark: UndRGBA(0.4314, 0.1569, 0.3059, 1),
+            lightMore: UndRGBA(0.9137, 0.7333, 0.8118, 1),
+            darkMore: UndRGBA(0.4314, 0.1569, 0.3059, 1)
+        ),
+        accentFg: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 1),
+            lightMore: UndRGBA(0.2627, 0.0471, 0.1686, 1),
+            darkMore: UndRGBA(0.9996, 0.8901, 0.9417, 1, space: .displayP3)
+        ),
+        accentFgStrong: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 1),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 1)
+        ),
+        accentSolid: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 1),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 1)
+        ),
+        accentSolidHover: UndDynamicColor(
+            light: UndRGBA(0.149, 0.1216, 0.0902, 1),
+            dark: UndRGBA(0.9412, 0.9451, 0.9882, 1),
+            lightMore: UndRGBA(0.149, 0.1216, 0.0902, 1),
+            darkMore: UndRGBA(0.9412, 0.9451, 0.9882, 1)
+        ),
+        bgCanvas: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8118, 0.9804, 1),
+            dark: UndRGBA(0.0549, 0.0588, 0.102, 1),
+            lightMore: UndRGBA(0.8, 0.8118, 0.9804, 1),
+            darkMore: UndRGBA(0.0549, 0.0588, 0.102, 1)
+        ),
+        bgCard: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0863, 0.0941, 0.1686, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0863, 0.0941, 0.1686, 1)
+        ),
+        bgHover: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 0.051),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 0.051),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 0.051),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 0.051)
+        ),
+        bgInverse: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 1),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 1)
+        ),
+        bgInverseDanger: UndDynamicColor(
+            light: UndRGBA(1, 0.7647, 0.7647, 1),
+            dark: UndRGBA(1, 0.7647, 0.7647, 1),
+            lightMore: UndRGBA(1, 0.7647, 0.7647, 1),
+            darkMore: UndRGBA(1, 0.7647, 0.7647, 1)
+        ),
+        bgMuted: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 0.063),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 0.102),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 0.063),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 0.102)
+        ),
+        bgMutedActive: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 0.158),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 0.194),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 0.158),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 0.194)
+        ),
+        bgMutedHover: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 0.111),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 0.148),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 0.111),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 0.148)
+        ),
+        bgOverlay: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 0.502),
+            dark: UndRGBA(0.0549, 0.0588, 0.102, 0.8),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 0.502),
+            darkMore: UndRGBA(0.0549, 0.0588, 0.102, 0.8)
+        ),
+        bgPressed: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 0.102),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 0.102),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 0.102),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 0.102)
+        ),
+        bgRaised: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1216, 0.1333, 0.2196, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1216, 0.1333, 0.2196, 1)
+        ),
+        bgSkeleton: UndDynamicColor(
+            light: UndRGBA(0.7686, 0.7216, 0.6627, 1),
+            dark: UndRGBA(0.1725, 0.1882, 0.2824, 1),
+            lightMore: UndRGBA(0.7686, 0.7216, 0.6627, 1),
+            darkMore: UndRGBA(0.1725, 0.1882, 0.2824, 1)
+        ),
+        bgSubtle: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.902, 0.8588, 1),
+            dark: UndRGBA(0.1216, 0.1333, 0.2196, 1),
+            lightMore: UndRGBA(0.9451, 0.902, 0.8588, 1),
+            darkMore: UndRGBA(0.1216, 0.1333, 0.2196, 1)
+        ),
+        bgSurface: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0863, 0.0941, 0.1686, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0863, 0.0941, 0.1686, 1)
+        ),
+        bgTrack: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.8471, 0.8667, 1),
+            dark: UndRGBA(0.2118, 0.2157, 0.2314, 1),
+            lightMore: UndRGBA(0.8392, 0.8471, 0.8667, 1),
+            darkMore: UndRGBA(0.2118, 0.2157, 0.2314, 1)
+        ),
+        borderControl: UndDynamicColor(
+            light: UndRGBA(0.2196, 0.1804, 0.1412, 1),
+            dark: UndRGBA(0.4157, 0.4353, 0.5686, 1),
+            lightMore: UndRGBA(0.3843, 0.3922, 0.4314, 1),
+            darkMore: UndRGBA(0.7294, 0.7412, 0.7843, 1)
+        ),
+        borderControlHover: UndDynamicColor(
+            light: UndRGBA(0.4902, 0.502, 0.5412, 1),
+            dark: UndRGBA(0.451, 0.4627, 0.502, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        borderDefault: UndDynamicColor(
+            light: UndRGBA(0.2196, 0.1804, 0.1412, 1),
+            dark: UndRGBA(0.3882, 0.4078, 0.5373, 1),
+            lightMore: UndRGBA(0.5373, 0.549, 0.5882, 1),
+            darkMore: UndRGBA(0.4, 0.4118, 0.451, 1)
+        ),
+        borderStrong: UndDynamicColor(
+            light: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            dark: UndRGBA(0.3451, 0.3529, 0.3843, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        borderSubtle: UndDynamicColor(
+            light: UndRGBA(0.2196, 0.1804, 0.1412, 1),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 0.102),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        dataBlue1: UndDynamicColor(
+            light: UndRGBA(0.8588, 0.9255, 1, 1),
+            dark: UndRGBA(0.8588, 0.9255, 1, 1),
+            lightMore: UndRGBA(0.8588, 0.9255, 1, 1),
+            darkMore: UndRGBA(0.8588, 0.9255, 1, 1)
+        ),
+        dataBlue2: UndDynamicColor(
+            light: UndRGBA(0.4706, 0.7451, 1, 1),
+            dark: UndRGBA(0.4706, 0.7451, 1, 1),
+            lightMore: UndRGBA(0.4706, 0.7451, 1, 1),
+            darkMore: UndRGBA(0.4706, 0.7451, 1, 1)
+        ),
+        dataBlue3: UndDynamicColor(
+            light: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            dark: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            lightMore: UndRGBA(0.149, 0.5804, 0.9961, 1),
+            darkMore: UndRGBA(0.149, 0.5804, 0.9961, 1)
+        ),
+        dataBlue4: UndDynamicColor(
+            light: UndRGBA(0, 0.298, 0.7373, 1),
+            dark: UndRGBA(0, 0.298, 0.7373, 1),
+            lightMore: UndRGBA(0, 0.298, 0.7373, 1),
+            darkMore: UndRGBA(0, 0.298, 0.7373, 1)
+        ),
+        dataBlue5: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            dark: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            lightMore: UndRGBA(0.0078, 0.0863, 0.3686, 1),
+            darkMore: UndRGBA(0.0078, 0.0863, 0.3686, 1)
+        ),
+        dataCategoricalBlue: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataCategoricalBrown: UndDynamicColor(
+            light: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            dark: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            lightMore: UndRGBA(0.5882, 0.3686, 0.0118, 1),
+            darkMore: UndRGBA(0.5882, 0.3686, 0.0118, 1)
+        ),
+        dataCategoricalCyan: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataCategoricalGreen: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataCategoricalIndigo: UndDynamicColor(
+            light: UndRGBA(0.4353, 0.5412, 1, 1),
+            dark: UndRGBA(0.4353, 0.5412, 1, 1),
+            lightMore: UndRGBA(0.4353, 0.5412, 1, 1),
+            darkMore: UndRGBA(0.4353, 0.5412, 1, 1)
+        ),
+        dataCategoricalOrange: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataCategoricalPink: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataCategoricalPurple: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataCategoricalRed: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataCategoricalTeal: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        dataGray1: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            dark: UndRGBA(0.949, 0.9569, 0.9647, 1),
+            lightMore: UndRGBA(0.9451, 0.9569, 0.9686, 1),
+            darkMore: UndRGBA(0.949, 0.9569, 0.9647, 1)
+        ),
+        dataGray2: UndDynamicColor(
+            light: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            dark: UndRGBA(0.8157, 0.8275, 0.8392, 1),
+            lightMore: UndRGBA(0.8, 0.8275, 0.8588, 1),
+            darkMore: UndRGBA(0.8157, 0.8275, 0.8392, 1)
+        ),
+        dataGray3: UndDynamicColor(
+            light: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            dark: UndRGBA(0.698, 0.7216, 0.7451, 1),
+            lightMore: UndRGBA(0.6863, 0.7255, 0.7686, 1),
+            darkMore: UndRGBA(0.698, 0.7216, 0.7451, 1)
+        ),
+        dataGray4: UndDynamicColor(
+            light: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            dark: UndRGBA(0.4, 0.4157, 0.4471, 1),
+            lightMore: UndRGBA(0.3647, 0.4235, 0.4824, 1),
+            darkMore: UndRGBA(0.4, 0.4157, 0.4471, 1)
+        ),
+        dataGray5: UndDynamicColor(
+            light: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            dark: UndRGBA(0.2, 0.2, 0.2196, 1),
+            lightMore: UndRGBA(0.1451, 0.2118, 0.2471, 1),
+            darkMore: UndRGBA(0.2, 0.2, 0.2196, 1)
+        ),
+        dataNeutral: UndDynamicColor(
+            light: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            dark: UndRGBA(0.549, 0.5765, 0.6078, 1),
+            lightMore: UndRGBA(0.5176, 0.5804, 0.6392, 1),
+            darkMore: UndRGBA(0.549, 0.5765, 0.6078, 1)
+        ),
+        dataOrange1: UndDynamicColor(
+            light: UndRGBA(1, 0.902, 0.8118, 1),
+            dark: UndRGBA(1, 0.902, 0.8118, 1),
+            lightMore: UndRGBA(1, 0.902, 0.8118, 1),
+            darkMore: UndRGBA(1, 0.902, 0.8118, 1)
+        ),
+        dataOrange2: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            dark: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            lightMore: UndRGBA(0.9922, 0.7216, 0.4627, 1),
+            darkMore: UndRGBA(0.9922, 0.7216, 0.4627, 1)
+        ),
+        dataOrange3: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            dark: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            lightMore: UndRGBA(0.9922, 0.5843, 0.2157, 1),
+            darkMore: UndRGBA(0.9922, 0.5843, 0.2157, 1)
+        ),
+        dataOrange4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.3804, 0, 1),
+            dark: UndRGBA(0.8392, 0.3804, 0, 1),
+            lightMore: UndRGBA(0.8392, 0.3804, 0, 1),
+            darkMore: UndRGBA(0.8392, 0.3804, 0, 1)
+        ),
+        dataOrange5: UndDynamicColor(
+            light: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            dark: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            lightMore: UndRGBA(0.6314, 0.2471, 0.0157, 1),
+            darkMore: UndRGBA(0.6314, 0.2471, 0.0157, 1)
+        ),
+        dataPink1: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            dark: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            lightMore: UndRGBA(0.9882, 0.8902, 0.9569, 1),
+            darkMore: UndRGBA(0.9882, 0.8902, 0.9569, 1)
+        ),
+        dataPink2: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            dark: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            lightMore: UndRGBA(0.9961, 0.6784, 0.8902, 1),
+            darkMore: UndRGBA(0.9961, 0.6784, 0.8902, 1)
+        ),
+        dataPink3: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            dark: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            lightMore: UndRGBA(0.9765, 0.5373, 0.8275, 1),
+            darkMore: UndRGBA(0.9765, 0.5373, 0.8275, 1)
+        ),
+        dataPink4: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            dark: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            lightMore: UndRGBA(0.8196, 0.1373, 0.6314, 1),
+            darkMore: UndRGBA(0.8196, 0.1373, 0.6314, 1)
+        ),
+        dataPink5: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            dark: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            lightMore: UndRGBA(0.5569, 0.0627, 0.451, 1),
+            darkMore: UndRGBA(0.5569, 0.0627, 0.451, 1)
+        ),
+        dataPurple1: UndDynamicColor(
+            light: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            dark: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            lightMore: UndRGBA(0.9098, 0.9098, 0.9843, 1),
+            darkMore: UndRGBA(0.9098, 0.9098, 0.9843, 1)
+        ),
+        dataPurple2: UndDynamicColor(
+            light: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            dark: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            lightMore: UndRGBA(0.702, 0.6902, 0.9961, 1),
+            darkMore: UndRGBA(0.702, 0.6902, 0.9961, 1)
+        ),
+        dataPurple3: UndDynamicColor(
+            light: UndRGBA(0.5647, 0.5059, 1, 1),
+            dark: UndRGBA(0.5647, 0.5059, 1, 1),
+            lightMore: UndRGBA(0.5647, 0.5059, 1, 1),
+            darkMore: UndRGBA(0.5647, 0.5059, 1, 1)
+        ),
+        dataPurple4: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataPurple5: UndDynamicColor(
+            light: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            dark: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            lightMore: UndRGBA(0.2431, 0.0235, 0.5922, 1),
+            darkMore: UndRGBA(0.2431, 0.0235, 0.5922, 1)
+        ),
+        dataRed1: UndDynamicColor(
+            light: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            dark: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            lightMore: UndRGBA(0.9961, 0.8941, 0.902, 1),
+            darkMore: UndRGBA(0.9961, 0.8941, 0.902, 1)
+        ),
+        dataRed2: UndDynamicColor(
+            light: UndRGBA(1, 0.698, 0.7216, 1),
+            dark: UndRGBA(1, 0.698, 0.7216, 1),
+            lightMore: UndRGBA(1, 0.698, 0.7216, 1),
+            darkMore: UndRGBA(1, 0.698, 0.7216, 1)
+        ),
+        dataRed3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            dark: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            lightMore: UndRGBA(0.9843, 0.4902, 0.5294, 1),
+            darkMore: UndRGBA(0.9843, 0.4902, 0.5294, 1)
+        ),
+        dataRed4: UndDynamicColor(
+            light: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            dark: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            lightMore: UndRGBA(0.8275, 0.0667, 0.1882, 1),
+            darkMore: UndRGBA(0.8275, 0.0667, 0.1882, 1)
+        ),
+        dataRed5: UndDynamicColor(
+            light: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            dark: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            lightMore: UndRGBA(0.6157, 0.0196, 0.098, 1),
+            darkMore: UndRGBA(0.6157, 0.0196, 0.098, 1)
+        ),
+        dataShamrock1: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            dark: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            lightMore: UndRGBA(0.8392, 0.9961, 0.8941, 1),
+            darkMore: UndRGBA(0.8392, 0.9961, 0.8941, 1)
+        ),
+        dataShamrock2: UndDynamicColor(
+            light: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            dark: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            lightMore: UndRGBA(0.5569, 0.9686, 0.6667, 1),
+            darkMore: UndRGBA(0.5569, 0.9686, 0.6667, 1)
+        ),
+        dataShamrock3: UndDynamicColor(
+            light: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            dark: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            lightMore: UndRGBA(0.1412, 0.7333, 0.3686, 1),
+            darkMore: UndRGBA(0.1412, 0.7333, 0.3686, 1)
+        ),
+        dataShamrock4: UndDynamicColor(
+            light: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            dark: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            lightMore: UndRGBA(0.0745, 0.5216, 0.2745, 1),
+            darkMore: UndRGBA(0.0745, 0.5216, 0.2745, 1)
+        ),
+        dataShamrock5: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            dark: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            lightMore: UndRGBA(0.0431, 0.3765, 0.2392, 1),
+            darkMore: UndRGBA(0.0431, 0.3765, 0.2392, 1)
+        ),
+        dataTeal1: UndDynamicColor(
+            light: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            dark: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            lightMore: UndRGBA(0.8431, 0.9882, 0.9725, 1),
+            darkMore: UndRGBA(0.8431, 0.9882, 0.9725, 1)
+        ),
+        dataTeal2: UndDynamicColor(
+            light: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            dark: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            lightMore: UndRGBA(0.4235, 0.902, 0.8471, 1),
+            darkMore: UndRGBA(0.4235, 0.902, 0.8471, 1)
+        ),
+        dataTeal3: UndDynamicColor(
+            light: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            dark: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            lightMore: UndRGBA(0.051, 0.7176, 0.6863, 1),
+            darkMore: UndRGBA(0.051, 0.7176, 0.6863, 1)
+        ),
+        dataTeal4: UndDynamicColor(
+            light: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            dark: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            lightMore: UndRGBA(0.0471, 0.5725, 0.5765, 1),
+            darkMore: UndRGBA(0.0471, 0.5725, 0.5765, 1)
+        ),
+        dataTeal5: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            dark: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            lightMore: UndRGBA(0.0314, 0.4627, 0.4902, 1),
+            darkMore: UndRGBA(0.0314, 0.4627, 0.4902, 1)
+        ),
+        dataYellow1: UndDynamicColor(
+            light: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            dark: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            lightMore: UndRGBA(0.9922, 0.9647, 0.7294, 1),
+            darkMore: UndRGBA(0.9922, 0.9647, 0.7294, 1)
+        ),
+        dataYellow2: UndDynamicColor(
+            light: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            dark: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            lightMore: UndRGBA(0.9882, 0.9255, 0.5216, 1),
+            darkMore: UndRGBA(0.9882, 0.9255, 0.5216, 1)
+        ),
+        dataYellow3: UndDynamicColor(
+            light: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            dark: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            lightMore: UndRGBA(0.9843, 0.8078, 0.0118, 1),
+            darkMore: UndRGBA(0.9843, 0.8078, 0.0118, 1)
+        ),
+        dataYellow4: UndDynamicColor(
+            light: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            dark: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            lightMore: UndRGBA(0.8392, 0.5961, 0.0157, 1),
+            darkMore: UndRGBA(0.8392, 0.5961, 0.0157, 1)
+        ),
+        dataYellow5: UndDynamicColor(
+            light: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            dark: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            lightMore: UndRGBA(0.5412, 0.3137, 0.0039, 1),
+            darkMore: UndRGBA(0.5412, 0.3137, 0.0039, 1)
+        ),
+        dataviz1: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.8902, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.8902, 1)
+        ),
+        dataviz2: UndDynamicColor(
+            light: UndRGBA(0.9216, 0.4314, 0, 1),
+            dark: UndRGBA(0.9216, 0.4314, 0, 1),
+            lightMore: UndRGBA(0.9216, 0.4314, 0, 1),
+            darkMore: UndRGBA(0.9216, 0.4314, 0, 1)
+        ),
+        dataviz3: UndDynamicColor(
+            light: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            dark: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            lightMore: UndRGBA(0.4196, 0.1176, 0.9922, 1),
+            darkMore: UndRGBA(0.4196, 0.1176, 0.9922, 1)
+        ),
+        dataviz4: UndDynamicColor(
+            light: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            dark: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            lightMore: UndRGBA(0.0431, 0.6, 0.1216, 1),
+            darkMore: UndRGBA(0.0431, 0.6, 0.1216, 1)
+        ),
+        dataviz5: UndDynamicColor(
+            light: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            dark: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            lightMore: UndRGBA(0.9529, 0.3176, 0.7529, 1),
+            darkMore: UndRGBA(0.9529, 0.3176, 0.7529, 1)
+        ),
+        dataviz6: UndDynamicColor(
+            light: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            dark: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            lightMore: UndRGBA(0.0039, 0.4431, 0.6431, 1),
+            darkMore: UndRGBA(0.0039, 0.4431, 0.6431, 1)
+        ),
+        dataviz7: UndDynamicColor(
+            light: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            dark: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            lightMore: UndRGBA(0.9608, 0.2235, 0.3098, 1),
+            darkMore: UndRGBA(0.9608, 0.2235, 0.3098, 1)
+        ),
+        dataviz8: UndDynamicColor(
+            light: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            dark: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            lightMore: UndRGBA(0.0314, 0.6392, 0.6392, 1),
+            darkMore: UndRGBA(0.0314, 0.6392, 0.6392, 1)
+        ),
+        datavizAxis: UndDynamicColor(
+            light: UndRGBA(0, 0.0196, 0.1647, 0.216),
+            dark: UndRGBA(0.9059, 0.9176, 0.9961, 0.295),
+            lightMore: UndRGBA(0, 0.0196, 0.1647, 0.216),
+            darkMore: UndRGBA(0.9059, 0.9176, 0.9961, 0.295)
+        ),
+        datavizGridline: UndDynamicColor(
+            light: UndRGBA(0.0078, 0.0549, 0.2784, 0.087),
+            dark: UndRGBA(0.902, 0.9255, 1, 0.161),
+            lightMore: UndRGBA(0.0078, 0.0549, 0.2784, 0.087),
+            darkMore: UndRGBA(0.902, 0.9255, 1, 0.161)
+        ),
+        elevationShadowColor: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 0.102),
+            dark: UndRGBA(0, 0, 0, 0.302),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 0.102),
+            darkMore: UndRGBA(0, 0, 0, 0.302)
+        ),
+        fgDefault: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 1),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 1)
+        ),
+        fgDisabled: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.7725, 0.7216, 1),
+            dark: UndRGBA(0.2902, 0.3098, 0.4196, 1),
+            lightMore: UndRGBA(0.8196, 0.7725, 0.7216, 1),
+            darkMore: UndRGBA(0.2902, 0.3098, 0.4196, 1)
+        ),
+        fgInverse: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0863, 0.0941, 0.1686, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0863, 0.0941, 0.1686, 1)
+        ),
+        fgMuted: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.3176, 0.2745, 1),
+            dark: UndRGBA(0.651, 0.6745, 0.8392, 1),
+            lightMore: UndRGBA(0.1373, 0.1451, 0.1725, 1),
+            darkMore: UndRGBA(0.9176, 0.9255, 0.9686, 1)
+        ),
+        fgOnAccent: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0863, 0.0941, 0.1686, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0863, 0.0941, 0.1686, 1)
+        ),
+        fgOnDark: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(1, 1, 1, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(1, 1, 1, 1)
+        ),
+        fgOnLight: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            dark: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            darkMore: UndRGBA(0.1765, 0.1412, 0.1059, 1)
+        ),
+        fgSubtle: UndDynamicColor(
+            light: UndRGBA(0.4745, 0.4549, 0.4745, 1),
+            dark: UndRGBA(0.4706, 0.4902, 0.6196, 1),
+            lightMore: UndRGBA(0.3843, 0.3922, 0.4314, 1),
+            darkMore: UndRGBA(0.7294, 0.7412, 0.7843, 1)
+        ),
+        focusRing: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 1),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 1)
+        ),
+        iconAccent: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 1),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 1)
+        ),
+        iconDefault: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 1),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 1)
+        ),
+        iconDisabled: UndDynamicColor(
+            light: UndRGBA(0.8196, 0.7725, 0.7216, 1),
+            dark: UndRGBA(0.2902, 0.3098, 0.4196, 1),
+            lightMore: UndRGBA(0.8196, 0.7725, 0.7216, 1),
+            darkMore: UndRGBA(0.2902, 0.3098, 0.4196, 1)
+        ),
+        iconMuted: UndDynamicColor(
+            light: UndRGBA(0.4039, 0.3647, 0.3216, 1),
+            dark: UndRGBA(0.651, 0.6745, 0.8392, 1),
+            lightMore: UndRGBA(0.4039, 0.3647, 0.3216, 1),
+            darkMore: UndRGBA(0.651, 0.6745, 0.8392, 1)
+        ),
+        linkDefault: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 1),
+            lightMore: UndRGBA(0.2627, 0.0471, 0.1686, 1),
+            darkMore: UndRGBA(0.9996, 0.8901, 0.9417, 1, space: .displayP3)
+        ),
+        linkVisited: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 1),
+            lightMore: UndRGBA(0.2627, 0.0471, 0.1686, 1),
+            darkMore: UndRGBA(0.9996, 0.8901, 0.9417, 1, space: .displayP3)
+        ),
+        materialChromeBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0863, 0.0941, 0.1686, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0863, 0.0941, 0.1686, 1)
+        ),
+        materialChromeBorder: UndDynamicColor(
+            light: UndRGBA(0.2196, 0.1804, 0.1412, 1),
+            dark: UndRGBA(0.3882, 0.4078, 0.5373, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        materialChromeHighlight: UndDynamicColor(
+            light: UndRGBA(0, 0, 0, 0),
+            dark: UndRGBA(0, 0, 0, 0),
+            lightMore: UndRGBA(0, 0, 0, 0),
+            darkMore: UndRGBA(0, 0, 0, 0)
+        ),
+        materialRegularBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0863, 0.0941, 0.1686, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0863, 0.0941, 0.1686, 1)
+        ),
+        materialRegularBorder: UndDynamicColor(
+            light: UndRGBA(0.2196, 0.1804, 0.1412, 1),
+            dark: UndRGBA(0.3882, 0.4078, 0.5373, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        materialThickBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0863, 0.0941, 0.1686, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0863, 0.0941, 0.1686, 1)
+        ),
+        materialThickBorder: UndDynamicColor(
+            light: UndRGBA(0.2196, 0.1804, 0.1412, 1),
+            dark: UndRGBA(0.3882, 0.4078, 0.5373, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        materialThinBg: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.0863, 0.0941, 0.1686, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.0863, 0.0941, 0.1686, 1)
+        ),
+        materialThinBorder: UndDynamicColor(
+            light: UndRGBA(0.2196, 0.1804, 0.1412, 1),
+            dark: UndRGBA(0.3882, 0.4078, 0.5373, 1),
+            lightMore: UndRGBA(0.698, 0.7059, 0.7412, 1),
+            darkMore: UndRGBA(0.3451, 0.3529, 0.3843, 1)
+        ),
+        selectionBg: UndDynamicColor(
+            light: UndRGBA(0.7059, 0.0078, 0.302, 0.146),
+            dark: UndRGBA(0.9961, 0.3529, 0.6902, 0.346),
+            lightMore: UndRGBA(0.7059, 0.0078, 0.302, 0.146),
+            darkMore: UndRGBA(0.9961, 0.3529, 0.6902, 0.346)
+        ),
+        statusDangerBg: UndDynamicColor(
+            light: UndRGBA(1, 0.7647, 0.7647, 1),
+            dark: UndRGBA(0.2902, 0.2353, 0.2667, 1),
+            lightMore: UndRGBA(1, 0.7647, 0.7647, 1),
+            darkMore: UndRGBA(0.2902, 0.2353, 0.2667, 1)
+        ),
+        statusDangerBgHover: UndDynamicColor(
+            light: UndRGBA(0.9569, 0.7333, 0.7294, 1),
+            dark: UndRGBA(0.3255, 0.2706, 0.3059, 1),
+            lightMore: UndRGBA(0.9569, 0.7333, 0.7294, 1),
+            darkMore: UndRGBA(0.3255, 0.2706, 0.3059, 1)
+        ),
+        statusDangerBorder: UndDynamicColor(
+            light: UndRGBA(0.5333, 0, 0.1373, 1),
+            dark: UndRGBA(1, 0.5882, 0.6039, 1),
+            lightMore: UndRGBA(0.5333, 0, 0.1373, 1),
+            darkMore: UndRGBA(1, 0.5882, 0.6039, 1)
+        ),
+        statusDangerFg: UndDynamicColor(
+            light: UndRGBA(0.5333, 0, 0.1373, 1),
+            dark: UndRGBA(1, 0.5882, 0.6039, 1),
+            lightMore: UndRGBA(0.5333, 0, 0.1373, 1),
+            darkMore: UndRGBA(1, 0.5882, 0.6039, 1)
+        ),
+        statusDangerFgStrong: UndDynamicColor(
+            light: UndRGBA(0.5333, 0, 0.1373, 1),
+            dark: UndRGBA(1, 0.6196, 0.6275, 1),
+            lightMore: UndRGBA(0.5333, 0, 0.1373, 1),
+            darkMore: UndRGBA(1, 0.6196, 0.6275, 1)
+        ),
+        statusDangerIcon: UndDynamicColor(
+            light: UndRGBA(0.5333, 0, 0.1373, 1),
+            dark: UndRGBA(1, 0.5882, 0.6039, 1),
+            lightMore: UndRGBA(0.5333, 0, 0.1373, 1),
+            darkMore: UndRGBA(1, 0.5882, 0.6039, 1)
+        ),
+        statusDangerOnSolid: UndDynamicColor(
+            light: UndRGBA(0.5333, 0, 0.1373, 1),
+            dark: UndRGBA(0.3804, 0, 0.0863, 1),
+            lightMore: UndRGBA(0.5333, 0, 0.1373, 1),
+            darkMore: UndRGBA(0.3804, 0, 0.0863, 1)
+        ),
+        statusDangerSolid: UndDynamicColor(
+            light: UndRGBA(1, 0.7647, 0.7647, 1),
+            dark: UndRGBA(1, 0.7647, 0.7647, 1),
+            lightMore: UndRGBA(1, 0.7647, 0.7647, 1),
+            darkMore: UndRGBA(1, 0.7647, 0.7647, 1)
+        ),
+        statusDangerSolidHover: UndDynamicColor(
+            light: UndRGBA(0.851, 0.651, 0.651, 1),
+            dark: UndRGBA(1, 0.8, 0.8, 1),
+            lightMore: UndRGBA(0.851, 0.651, 0.651, 1),
+            darkMore: UndRGBA(1, 0.8, 0.8, 1)
+        ),
+        statusInfoBg: UndDynamicColor(
+            light: UndRGBA(0.6784, 0.8588, 1, 1),
+            dark: UndRGBA(0.2118, 0.2588, 0.3255, 1),
+            lightMore: UndRGBA(0.6784, 0.8588, 1, 1),
+            darkMore: UndRGBA(0.2118, 0.2588, 0.3255, 1)
+        ),
+        statusInfoBgHover: UndDynamicColor(
+            light: UndRGBA(0.651, 0.8235, 0.9529, 1),
+            dark: UndRGBA(0.2471, 0.2941, 0.3608, 1),
+            lightMore: UndRGBA(0.651, 0.8235, 0.9529, 1),
+            darkMore: UndRGBA(0.2471, 0.2941, 0.3608, 1)
+        ),
+        statusInfoBorder: UndDynamicColor(
+            light: UndRGBA(0, 0.2039, 0.3294, 1),
+            dark: UndRGBA(0.4392, 0.7569, 1, 1),
+            lightMore: UndRGBA(0, 0.2039, 0.3294, 1),
+            darkMore: UndRGBA(0.4392, 0.7569, 1, 1)
+        ),
+        statusInfoFg: UndDynamicColor(
+            light: UndRGBA(0, 0.2039, 0.3294, 1),
+            dark: UndRGBA(0.4392, 0.7569, 1, 1),
+            lightMore: UndRGBA(0, 0.2039, 0.3294, 1),
+            darkMore: UndRGBA(0.4392, 0.7569, 1, 1)
+        ),
+        statusInfoFgStrong: UndDynamicColor(
+            light: UndRGBA(0, 0.2039, 0.3294, 1),
+            dark: UndRGBA(0.5608, 0.7529, 0.9059, 1),
+            lightMore: UndRGBA(0, 0.2039, 0.3294, 1),
+            darkMore: UndRGBA(0.5608, 0.7529, 0.9059, 1)
+        ),
+        statusInfoIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.2039, 0.3294, 1),
+            dark: UndRGBA(0.4392, 0.7569, 1, 1),
+            lightMore: UndRGBA(0, 0.2039, 0.3294, 1),
+            darkMore: UndRGBA(0.4392, 0.7569, 1, 1)
+        ),
+        statusInfoOnSolid: UndDynamicColor(
+            light: UndRGBA(1, 1, 1, 1),
+            dark: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            lightMore: UndRGBA(1, 1, 1, 1),
+            darkMore: UndRGBA(0.1765, 0.1412, 0.1059, 1)
+        ),
+        statusInfoSolid: UndDynamicColor(
+            light: UndRGBA(0, 0.3922, 0.6078, 1),
+            dark: UndRGBA(0.4392, 0.7569, 1, 1),
+            lightMore: UndRGBA(0, 0.3922, 0.6078, 1),
+            darkMore: UndRGBA(0.4392, 0.7569, 1, 1)
+        ),
+        statusInfoSolidHover: UndDynamicColor(
+            light: UndRGBA(0, 0.3333, 0.5176, 1),
+            dark: UndRGBA(0.5216, 0.7922, 1, 1),
+            lightMore: UndRGBA(0, 0.3333, 0.5176, 1),
+            darkMore: UndRGBA(0.5216, 0.7922, 1, 1)
+        ),
+        statusSuccessBg: UndDynamicColor(
+            light: UndRGBA(0.7725, 0.8824, 0.4784, 1),
+            dark: UndRGBA(0.2706, 0.3059, 0.2157, 1),
+            lightMore: UndRGBA(0.7725, 0.8824, 0.4784, 1),
+            darkMore: UndRGBA(0.2706, 0.3059, 0.2157, 1)
+        ),
+        statusSuccessBgHover: UndDynamicColor(
+            light: UndRGBA(0.7412, 0.8431, 0.4588, 1),
+            dark: UndRGBA(0.302, 0.3373, 0.2549, 1),
+            lightMore: UndRGBA(0.7412, 0.8431, 0.4588, 1),
+            darkMore: UndRGBA(0.302, 0.3373, 0.2549, 1)
+        ),
+        statusSuccessBorder: UndDynamicColor(
+            light: UndRGBA(0.2471, 0.3059, 0, 1),
+            dark: UndRGBA(0.7098, 0.8235, 0.3882, 1),
+            lightMore: UndRGBA(0.2471, 0.3059, 0, 1),
+            darkMore: UndRGBA(0.7098, 0.8235, 0.3882, 1)
+        ),
+        statusSuccessFg: UndDynamicColor(
+            light: UndRGBA(0.2471, 0.3059, 0, 1),
+            dark: UndRGBA(0.7098, 0.8235, 0.3882, 1),
+            lightMore: UndRGBA(0.2471, 0.3059, 0, 1),
+            darkMore: UndRGBA(0.7098, 0.8235, 0.3882, 1)
+        ),
+        statusSuccessFgStrong: UndDynamicColor(
+            light: UndRGBA(0.2471, 0.3059, 0, 1),
+            dark: UndRGBA(0.7412, 0.8078, 0.5961, 1),
+            lightMore: UndRGBA(0.2471, 0.3059, 0, 1),
+            darkMore: UndRGBA(0.7412, 0.8078, 0.5961, 1)
+        ),
+        statusSuccessIcon: UndDynamicColor(
+            light: UndRGBA(0.2471, 0.3059, 0, 1),
+            dark: UndRGBA(0.7098, 0.8235, 0.3882, 1),
+            lightMore: UndRGBA(0.2471, 0.3059, 0, 1),
+            darkMore: UndRGBA(0.7098, 0.8235, 0.3882, 1)
+        ),
+        statusSuccessOnSolid: UndDynamicColor(
+            light: UndRGBA(0.2471, 0.3059, 0, 1),
+            dark: UndRGBA(0.1647, 0.2118, 0, 1),
+            lightMore: UndRGBA(0.2471, 0.3059, 0, 1),
+            darkMore: UndRGBA(0.1647, 0.2118, 0, 1)
+        ),
+        statusSuccessSolid: UndDynamicColor(
+            light: UndRGBA(0.7725, 0.8824, 0.4784, 1),
+            dark: UndRGBA(0.7725, 0.8824, 0.4784, 1),
+            lightMore: UndRGBA(0.7725, 0.8824, 0.4784, 1),
+            darkMore: UndRGBA(0.7725, 0.8824, 0.4784, 1)
+        ),
+        statusSuccessSolidHover: UndDynamicColor(
+            light: UndRGBA(0.8078, 0.902, 0.5569, 1),
+            dark: UndRGBA(0.8078, 0.902, 0.5569, 1),
+            lightMore: UndRGBA(0.8078, 0.902, 0.5569, 1),
+            darkMore: UndRGBA(0.8078, 0.902, 0.5569, 1)
+        ),
+        statusWarningBg: UndDynamicColor(
+            light: UndRGBA(1, 0.8784, 0.5412, 1),
+            dark: UndRGBA(0.3843, 0.3451, 0.2627, 1),
+            lightMore: UndRGBA(1, 0.8784, 0.5412, 1),
+            darkMore: UndRGBA(0.3843, 0.3451, 0.2627, 1)
+        ),
+        statusWarningBgHover: UndDynamicColor(
+            light: UndRGBA(0.9569, 0.8392, 0.5176, 1),
+            dark: UndRGBA(0.4118, 0.3765, 0.298, 1),
+            lightMore: UndRGBA(0.9569, 0.8392, 0.5176, 1),
+            darkMore: UndRGBA(0.4118, 0.3765, 0.298, 1)
+        ),
+        statusWarningBorder: UndDynamicColor(
+            light: UndRGBA(0.3451, 0.2667, 0, 1),
+            dark: UndRGBA(0.9529, 0.8196, 0.4471, 1),
+            lightMore: UndRGBA(0.3451, 0.2667, 0, 1),
+            darkMore: UndRGBA(0.9529, 0.8196, 0.4471, 1)
+        ),
+        statusWarningFg: UndDynamicColor(
+            light: UndRGBA(0.3451, 0.2667, 0, 1),
+            dark: UndRGBA(0.9529, 0.8196, 0.4471, 1),
+            lightMore: UndRGBA(0.3451, 0.2667, 0, 1),
+            darkMore: UndRGBA(0.9529, 0.8196, 0.4471, 1)
+        ),
+        statusWarningFgStrong: UndDynamicColor(
+            light: UndRGBA(0.3451, 0.2667, 0, 1),
+            dark: UndRGBA(0.9294, 0.8588, 0.6784, 1),
+            lightMore: UndRGBA(0.3451, 0.2667, 0, 1),
+            darkMore: UndRGBA(0.9294, 0.8588, 0.6784, 1)
+        ),
+        statusWarningIcon: UndDynamicColor(
+            light: UndRGBA(0.3451, 0.2667, 0, 1),
+            dark: UndRGBA(0.9529, 0.8196, 0.4471, 1),
+            lightMore: UndRGBA(0.3451, 0.2667, 0, 1),
+            darkMore: UndRGBA(0.9529, 0.8196, 0.4471, 1)
+        ),
+        statusWarningOnSolid: UndDynamicColor(
+            light: UndRGBA(0.3451, 0.2667, 0, 1),
+            dark: UndRGBA(0.2392, 0.1804, 0, 1),
+            lightMore: UndRGBA(0.3451, 0.2667, 0, 1),
+            darkMore: UndRGBA(0.2392, 0.1804, 0, 1)
+        ),
+        statusWarningSolid: UndDynamicColor(
+            light: UndRGBA(1, 0.8784, 0.5412, 1),
+            dark: UndRGBA(0.9922, 0.8784, 0.5608, 1),
+            lightMore: UndRGBA(1, 0.8784, 0.5412, 1),
+            darkMore: UndRGBA(0.9922, 0.8784, 0.5608, 1)
+        ),
+        statusWarningSolidHover: UndDynamicColor(
+            light: UndRGBA(0.851, 0.7451, 0.4588, 1),
+            dark: UndRGBA(0.9922, 0.898, 0.6275, 1),
+            lightMore: UndRGBA(0.851, 0.7451, 0.4588, 1),
+            darkMore: UndRGBA(0.9922, 0.898, 0.6275, 1)
+        ),
+        syntaxAddedMarker: UndDynamicColor(
+            light: UndRGBA(0.2471, 0.3059, 0, 1),
+            dark: UndRGBA(0.1647, 0.2118, 0, 1),
+            lightMore: UndRGBA(0.2471, 0.3059, 0, 1),
+            darkMore: UndRGBA(0.1647, 0.2118, 0, 1)
+        ),
+        syntaxAttribute: UndDynamicColor(
+            light: UndRGBA(0.4, 0.3098, 0, 1),
+            dark: UndRGBA(0.8157, 0.651, 0.0039, 1),
+            lightMore: UndRGBA(0.4, 0.3098, 0, 1),
+            darkMore: UndRGBA(0.8157, 0.651, 0.0039, 1)
+        ),
+        syntaxBackground: UndDynamicColor(
+            light: UndRGBA(1, 0.9647, 0.9294, 1),
+            dark: UndRGBA(0.0549, 0.0588, 0.102, 1),
+            lightMore: UndRGBA(1, 0.9647, 0.9294, 1),
+            darkMore: UndRGBA(0.0549, 0.0588, 0.102, 1)
+        ),
+        syntaxComment: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.3176, 0.2745, 1),
+            dark: UndRGBA(0.651, 0.6745, 0.8392, 1),
+            lightMore: UndRGBA(0.3529, 0.3176, 0.2745, 1),
+            darkMore: UndRGBA(0.651, 0.6745, 0.8392, 1)
+        ),
+        syntaxConstant: UndDynamicColor(
+            light: UndRGBA(0.502, 0.2431, 0, 1),
+            dark: UndRGBA(1, 0.7059, 0.4667, 1),
+            lightMore: UndRGBA(0.502, 0.2431, 0, 1),
+            darkMore: UndRGBA(1, 0.7059, 0.4667, 1)
+        ),
+        syntaxDiffHeader: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.902, 0.8588, 1),
+            dark: UndRGBA(0.1216, 0.1333, 0.2196, 1),
+            lightMore: UndRGBA(0.9451, 0.902, 0.8588, 1),
+            darkMore: UndRGBA(0.1216, 0.1333, 0.2196, 1)
+        ),
+        syntaxFunction: UndDynamicColor(
+            light: UndRGBA(0, 0.3412, 0.5333, 1),
+            dark: UndRGBA(0.4392, 0.7569, 1, 1),
+            lightMore: UndRGBA(0, 0.3412, 0.5333, 1),
+            darkMore: UndRGBA(0.4392, 0.7569, 1, 1)
+        ),
+        syntaxKeyword: UndDynamicColor(
+            light: UndRGBA(0.4, 0.2431, 0.7412, 1),
+            dark: UndRGBA(0.7333, 0.6667, 1, 1),
+            lightMore: UndRGBA(0.4, 0.2431, 0.7412, 1),
+            darkMore: UndRGBA(0.7333, 0.6667, 1, 1)
+        ),
+        syntaxNumber: UndDynamicColor(
+            light: UndRGBA(0.502, 0.2431, 0, 1),
+            dark: UndRGBA(1, 0.7059, 0.4667, 1),
+            lightMore: UndRGBA(0.502, 0.2431, 0, 1),
+            darkMore: UndRGBA(1, 0.7059, 0.4667, 1)
+        ),
+        syntaxOperator: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.3176, 0.2745, 1),
+            dark: UndRGBA(0.651, 0.6745, 0.8392, 1),
+            lightMore: UndRGBA(0.3529, 0.3176, 0.2745, 1),
+            darkMore: UndRGBA(0.651, 0.6745, 0.8392, 1)
+        ),
+        syntaxProperty: UndDynamicColor(
+            light: UndRGBA(0, 0.3843, 0.2745, 1),
+            dark: UndRGBA(0.3569, 0.7608, 0.6039, 1),
+            lightMore: UndRGBA(0, 0.3843, 0.2745, 1),
+            darkMore: UndRGBA(0.3569, 0.7608, 0.6039, 1)
+        ),
+        syntaxPunctuation: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.3176, 0.2745, 1),
+            dark: UndRGBA(0.651, 0.6745, 0.8392, 1),
+            lightMore: UndRGBA(0.3529, 0.3176, 0.2745, 1),
+            darkMore: UndRGBA(0.651, 0.6745, 0.8392, 1)
+        ),
+        syntaxRemovedMarker: UndDynamicColor(
+            light: UndRGBA(0.5333, 0, 0.1373, 1),
+            dark: UndRGBA(0.3804, 0, 0.0863, 1),
+            lightMore: UndRGBA(0.5333, 0, 0.1373, 1),
+            darkMore: UndRGBA(0.3804, 0, 0.0863, 1)
+        ),
+        syntaxString: UndDynamicColor(
+            light: UndRGBA(0.2863, 0.3569, 0, 1),
+            dark: UndRGBA(0.5843, 0.6902, 0.2549, 1),
+            lightMore: UndRGBA(0.2863, 0.3569, 0, 1),
+            darkMore: UndRGBA(0.5843, 0.6902, 0.2549, 1)
+        ),
+        syntaxTag: UndDynamicColor(
+            light: UndRGBA(0.6157, 0, 0.1647, 1),
+            dark: UndRGBA(1, 0.5882, 0.6039, 1),
+            lightMore: UndRGBA(0.6157, 0, 0.1647, 1),
+            darkMore: UndRGBA(1, 0.5882, 0.6039, 1)
+        ),
+        syntaxType: UndDynamicColor(
+            light: UndRGBA(0.4, 0.2431, 0.7412, 1),
+            dark: UndRGBA(0.7333, 0.6667, 1, 1),
+            lightMore: UndRGBA(0.4, 0.2431, 0.7412, 1),
+            darkMore: UndRGBA(0.7333, 0.6667, 1, 1)
+        ),
+        syntaxVariable: UndDynamicColor(
+            light: UndRGBA(0.3529, 0.3176, 0.2745, 1),
+            dark: UndRGBA(0.651, 0.6745, 0.8392, 1),
+            lightMore: UndRGBA(0.3529, 0.3176, 0.2745, 1),
+            darkMore: UndRGBA(0.651, 0.6745, 0.8392, 1)
+        ),
+        tintHover: UndDynamicColor(
+            light: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            dark: UndRGBA(0.9294, 0.9373, 0.9882, 1),
+            lightMore: UndRGBA(0.1765, 0.1412, 0.1059, 1),
+            darkMore: UndRGBA(0.9294, 0.9373, 0.9882, 1)
+        ),
+        toneBlueBg: UndDynamicColor(
+            light: UndRGBA(0.6784, 0.8588, 1, 1),
+            dark: UndRGBA(0.6784, 0.8588, 1, 1),
+            lightMore: UndRGBA(0.6784, 0.8588, 1, 1),
+            darkMore: UndRGBA(0.6784, 0.8588, 1, 1)
+        ),
+        toneBlueBorder: UndDynamicColor(
+            light: UndRGBA(0.4392, 0.7569, 1, 1),
+            dark: UndRGBA(0.4392, 0.7569, 1, 1),
+            lightMore: UndRGBA(0.4392, 0.7569, 1, 1),
+            darkMore: UndRGBA(0.4392, 0.7569, 1, 1)
+        ),
+        toneBlueFg: UndDynamicColor(
+            light: UndRGBA(0, 0.2039, 0.3294, 1),
+            dark: UndRGBA(0, 0.2039, 0.3294, 1),
+            lightMore: UndRGBA(0, 0.2039, 0.3294, 1),
+            darkMore: UndRGBA(0, 0.2039, 0.3294, 1)
+        ),
+        toneBlueIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.2039, 0.3294, 1),
+            dark: UndRGBA(0, 0.2039, 0.3294, 1),
+            lightMore: UndRGBA(0, 0.2039, 0.3294, 1),
+            darkMore: UndRGBA(0, 0.2039, 0.3294, 1)
+        ),
+        toneCyanBg: UndDynamicColor(
+            light: UndRGBA(0.698, 0.9412, 0.9294, 1),
+            dark: UndRGBA(0.7294, 0.9333, 0.9255, 1),
+            lightMore: UndRGBA(0.698, 0.9412, 0.9294, 1),
+            darkMore: UndRGBA(0.7294, 0.9333, 0.9255, 1)
+        ),
+        toneCyanBorder: UndDynamicColor(
+            light: UndRGBA(0.451, 0.8588, 0.8431, 1),
+            dark: UndRGBA(0.5176, 0.8471, 0.8314, 1),
+            lightMore: UndRGBA(0.451, 0.8588, 0.8431, 1),
+            darkMore: UndRGBA(0.5176, 0.8471, 0.8314, 1)
+        ),
+        toneCyanFg: UndDynamicColor(
+            light: UndRGBA(0, 0.3216, 0.3137, 1),
+            dark: UndRGBA(0, 0.1765, 0.1725, 1),
+            lightMore: UndRGBA(0, 0.3216, 0.3137, 1),
+            darkMore: UndRGBA(0, 0.1765, 0.1725, 1)
+        ),
+        toneCyanIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.3216, 0.3137, 1),
+            dark: UndRGBA(0, 0.1765, 0.1725, 1),
+            lightMore: UndRGBA(0, 0.3216, 0.3137, 1),
+            darkMore: UndRGBA(0, 0.1765, 0.1725, 1)
+        ),
+        toneGrayBg: UndDynamicColor(
+            light: UndRGBA(0.9451, 0.902, 0.8588, 1),
+            dark: UndRGBA(0.8745, 0.8863, 0.9529, 1),
+            lightMore: UndRGBA(0.9451, 0.902, 0.8588, 1),
+            darkMore: UndRGBA(0.8745, 0.8863, 0.9529, 1)
+        ),
+        toneGrayBorder: UndDynamicColor(
+            light: UndRGBA(0.8745, 0.8353, 0.7882, 1),
+            dark: UndRGBA(0.8157, 0.8314, 0.9216, 1),
+            lightMore: UndRGBA(0.8745, 0.8353, 0.7882, 1),
+            darkMore: UndRGBA(0.8157, 0.8314, 0.9216, 1)
+        ),
+        toneGrayFg: UndDynamicColor(
+            light: UndRGBA(0.3098, 0.2706, 0.2314, 1),
+            dark: UndRGBA(0.0863, 0.0941, 0.1686, 1),
+            lightMore: UndRGBA(0.3098, 0.2706, 0.2314, 1),
+            darkMore: UndRGBA(0.0863, 0.0941, 0.1686, 1)
+        ),
+        toneGrayIcon: UndDynamicColor(
+            light: UndRGBA(0.3098, 0.2706, 0.2314, 1),
+            dark: UndRGBA(0.0863, 0.0941, 0.1686, 1),
+            lightMore: UndRGBA(0.3098, 0.2706, 0.2314, 1),
+            darkMore: UndRGBA(0.0863, 0.0941, 0.1686, 1)
+        ),
+        toneGreenBg: UndDynamicColor(
+            light: UndRGBA(0.7725, 0.8824, 0.4784, 1),
+            dark: UndRGBA(0.7725, 0.8824, 0.4784, 1),
+            lightMore: UndRGBA(0.7725, 0.8824, 0.4784, 1),
+            darkMore: UndRGBA(0.7725, 0.8824, 0.4784, 1)
+        ),
+        toneGreenBorder: UndDynamicColor(
+            light: UndRGBA(0.7098, 0.8275, 0.3765, 1),
+            dark: UndRGBA(0.7098, 0.8235, 0.3882, 1),
+            lightMore: UndRGBA(0.7098, 0.8275, 0.3765, 1),
+            darkMore: UndRGBA(0.7098, 0.8235, 0.3882, 1)
+        ),
+        toneGreenFg: UndDynamicColor(
+            light: UndRGBA(0.2471, 0.3059, 0, 1),
+            dark: UndRGBA(0.1647, 0.2118, 0, 1),
+            lightMore: UndRGBA(0.2471, 0.3059, 0, 1),
+            darkMore: UndRGBA(0.1647, 0.2118, 0, 1)
+        ),
+        toneGreenIcon: UndDynamicColor(
+            light: UndRGBA(0.2471, 0.3059, 0, 1),
+            dark: UndRGBA(0.1647, 0.2118, 0, 1),
+            lightMore: UndRGBA(0.2471, 0.3059, 0, 1),
+            darkMore: UndRGBA(0.1647, 0.2118, 0, 1)
+        ),
+        toneOrangeBg: UndDynamicColor(
+            light: UndRGBA(1, 0.7843, 0.6157, 1),
+            dark: UndRGBA(1, 0.7843, 0.6157, 1),
+            lightMore: UndRGBA(1, 0.7843, 0.6157, 1),
+            darkMore: UndRGBA(1, 0.7843, 0.6157, 1)
+        ),
+        toneOrangeBorder: UndDynamicColor(
+            light: UndRGBA(1, 0.7059, 0.4667, 1),
+            dark: UndRGBA(1, 0.7059, 0.4667, 1),
+            lightMore: UndRGBA(1, 0.7059, 0.4667, 1),
+            darkMore: UndRGBA(1, 0.7059, 0.4667, 1)
+        ),
+        toneOrangeFg: UndDynamicColor(
+            light: UndRGBA(0.4392, 0.2039, 0, 1),
+            dark: UndRGBA(0.2549, 0.0941, 0, 1),
+            lightMore: UndRGBA(0.4392, 0.2039, 0, 1),
+            darkMore: UndRGBA(0.2549, 0.0941, 0, 1)
+        ),
+        toneOrangeIcon: UndDynamicColor(
+            light: UndRGBA(0.4392, 0.2039, 0, 1),
+            dark: UndRGBA(0.2549, 0.0941, 0, 1),
+            lightMore: UndRGBA(0.4392, 0.2039, 0, 1),
+            darkMore: UndRGBA(0.2549, 0.0941, 0, 1)
+        ),
+        tonePinkBg: UndDynamicColor(
+            light: UndRGBA(1, 0.749, 0.851, 1),
+            dark: UndRGBA(1, 0.749, 0.851, 1),
+            lightMore: UndRGBA(1, 0.749, 0.851, 1),
+            darkMore: UndRGBA(1, 0.749, 0.851, 1)
+        ),
+        tonePinkBorder: UndDynamicColor(
+            light: UndRGBA(1, 0.6588, 0.8039, 1),
+            dark: UndRGBA(1, 0.6588, 0.8039, 1),
+            lightMore: UndRGBA(1, 0.6588, 0.8039, 1),
+            darkMore: UndRGBA(1, 0.6588, 0.8039, 1)
+        ),
+        tonePinkFg: UndDynamicColor(
+            light: UndRGBA(0.5098, 0, 0.3098, 1),
+            dark: UndRGBA(0.3647, 0, 0.2157, 1),
+            lightMore: UndRGBA(0.5098, 0, 0.3098, 1),
+            darkMore: UndRGBA(0.3647, 0, 0.2157, 1)
+        ),
+        tonePinkIcon: UndDynamicColor(
+            light: UndRGBA(0.5098, 0, 0.3098, 1),
+            dark: UndRGBA(0.3647, 0, 0.2157, 1),
+            lightMore: UndRGBA(0.5098, 0, 0.3098, 1),
+            darkMore: UndRGBA(0.3647, 0, 0.2157, 1)
+        ),
+        tonePurpleBg: UndDynamicColor(
+            light: UndRGBA(0.8353, 0.8039, 1, 1),
+            dark: UndRGBA(0.8353, 0.8039, 1, 1),
+            lightMore: UndRGBA(0.8353, 0.8039, 1, 1),
+            darkMore: UndRGBA(0.8353, 0.8039, 1, 1)
+        ),
+        tonePurpleBorder: UndDynamicColor(
+            light: UndRGBA(0.7333, 0.6667, 1, 1),
+            dark: UndRGBA(0.7333, 0.6667, 1, 1),
+            lightMore: UndRGBA(0.7333, 0.6667, 1, 1),
+            darkMore: UndRGBA(0.7333, 0.6667, 1, 1)
+        ),
+        tonePurpleFg: UndDynamicColor(
+            light: UndRGBA(0.2627, 0.102, 0.5333, 1),
+            dark: UndRGBA(0.1647, 0.0667, 0.349, 1),
+            lightMore: UndRGBA(0.2627, 0.102, 0.5333, 1),
+            darkMore: UndRGBA(0.1647, 0.0667, 0.349, 1)
+        ),
+        tonePurpleIcon: UndDynamicColor(
+            light: UndRGBA(0.2627, 0.102, 0.5333, 1),
+            dark: UndRGBA(0.1647, 0.0667, 0.349, 1),
+            lightMore: UndRGBA(0.2627, 0.102, 0.5333, 1),
+            darkMore: UndRGBA(0.1647, 0.0667, 0.349, 1)
+        ),
+        toneRedBg: UndDynamicColor(
+            light: UndRGBA(1, 0.7647, 0.7647, 1),
+            dark: UndRGBA(1, 0.7647, 0.7647, 1),
+            lightMore: UndRGBA(1, 0.7647, 0.7647, 1),
+            darkMore: UndRGBA(1, 0.7647, 0.7647, 1)
+        ),
+        toneRedBorder: UndDynamicColor(
+            light: UndRGBA(1, 0.5882, 0.6039, 1),
+            dark: UndRGBA(1, 0.5882, 0.6039, 1),
+            lightMore: UndRGBA(1, 0.5882, 0.6039, 1),
+            darkMore: UndRGBA(1, 0.5882, 0.6039, 1)
+        ),
+        toneRedFg: UndDynamicColor(
+            light: UndRGBA(0.5333, 0, 0.1373, 1),
+            dark: UndRGBA(0.3804, 0, 0.0863, 1),
+            lightMore: UndRGBA(0.5333, 0, 0.1373, 1),
+            darkMore: UndRGBA(0.3804, 0, 0.0863, 1)
+        ),
+        toneRedIcon: UndDynamicColor(
+            light: UndRGBA(0.5333, 0, 0.1373, 1),
+            dark: UndRGBA(0.3804, 0, 0.0863, 1),
+            lightMore: UndRGBA(0.5333, 0, 0.1373, 1),
+            darkMore: UndRGBA(0.3804, 0, 0.0863, 1)
+        ),
+        toneTealBg: UndDynamicColor(
+            light: UndRGBA(0.7137, 0.949, 0.8431, 1),
+            dark: UndRGBA(0.651, 0.898, 0.7882, 1),
+            lightMore: UndRGBA(0.7137, 0.949, 0.8431, 1),
+            darkMore: UndRGBA(0.651, 0.898, 0.7882, 1)
+        ),
+        toneTealBorder: UndDynamicColor(
+            light: UndRGBA(0.5059, 0.8627, 0.7137, 1),
+            dark: UndRGBA(0.5569, 0.851, 0.7255, 1),
+            lightMore: UndRGBA(0.5059, 0.8627, 0.7137, 1),
+            darkMore: UndRGBA(0.5569, 0.851, 0.7255, 1)
+        ),
+        toneTealFg: UndDynamicColor(
+            light: UndRGBA(0, 0.3333, 0.2314, 1),
+            dark: UndRGBA(0, 0.1843, 0.1176, 1),
+            lightMore: UndRGBA(0, 0.3333, 0.2314, 1),
+            darkMore: UndRGBA(0, 0.1843, 0.1176, 1)
+        ),
+        toneTealIcon: UndDynamicColor(
+            light: UndRGBA(0, 0.3333, 0.2314, 1),
+            dark: UndRGBA(0, 0.1843, 0.1176, 1),
+            lightMore: UndRGBA(0, 0.3333, 0.2314, 1),
+            darkMore: UndRGBA(0, 0.1843, 0.1176, 1)
+        ),
+        toneYellowBg: UndDynamicColor(
+            light: UndRGBA(1, 0.8784, 0.5412, 1),
+            dark: UndRGBA(0.9922, 0.8784, 0.5608, 1),
+            lightMore: UndRGBA(1, 0.8784, 0.5412, 1),
+            darkMore: UndRGBA(0.9922, 0.8784, 0.5608, 1)
+        ),
+        toneYellowBorder: UndDynamicColor(
+            light: UndRGBA(0.9765, 0.8157, 0.349, 1),
+            dark: UndRGBA(0.9529, 0.8196, 0.4471, 1),
+            lightMore: UndRGBA(0.9765, 0.8157, 0.349, 1),
+            darkMore: UndRGBA(0.9529, 0.8196, 0.4471, 1)
+        ),
+        toneYellowFg: UndDynamicColor(
+            light: UndRGBA(0.3451, 0.2667, 0, 1),
+            dark: UndRGBA(0.2392, 0.1804, 0, 1),
+            lightMore: UndRGBA(0.3451, 0.2667, 0, 1),
+            darkMore: UndRGBA(0.2392, 0.1804, 0, 1)
+        ),
+        toneYellowIcon: UndDynamicColor(
+            light: UndRGBA(0.3451, 0.2667, 0, 1),
+            dark: UndRGBA(0.2392, 0.1804, 0, 1),
+            lightMore: UndRGBA(0.3451, 0.2667, 0, 1),
+            darkMore: UndRGBA(0.2392, 0.1804, 0, 1)
         )
     )
 }
@@ -3174,6 +18317,9 @@ public enum UndSpacing {
     public static let s0p5: CGFloat = 2
     public static let s1p5: CGFloat = 6
     public static let px: CGFloat = 1
+    public static let s7: CGFloat = 28
+    public static let s9: CGFloat = 36
+    public static let s11: CGFloat = 44
 }
 
 /// Icon sizes.
@@ -3207,7 +18353,7 @@ public enum UndBreakpoint {
 public enum UndFocus {
     public static let width: CGFloat = 2
     public static let widthIncreasedContrast: CGFloat = 3
-    public static let offset: CGFloat = 2
+    public static let offset: CGFloat = 3
     /// Minimum hit area on iOS (HIG).
     public static let minimumTarget: CGFloat = 44
 }
@@ -3248,6 +18394,11 @@ public struct UndRadius: Sendable, Equatable {
     public let xxl: CGFloat
     public let xxxl: CGFloat
     public let full: CGFloat
+    public let inner: CGFloat
+    public let element: CGFloat
+    public let container: CGFloat
+    public let page: CGFloat
+    public let chat: CGFloat
 
     /// Concentric inner radius: outer - padding, at least 2.
     public func inner(outer: CGFloat, padding: CGFloat) -> CGFloat { max(2, outer - padding) }
@@ -3291,6 +18442,7 @@ public struct UndMotion: Sendable, Equatable {
     public let durationSlowMin: TimeInterval
     public let durationSlow: TimeInterval
     public let durationSlowMax: TimeInterval
+    public let durationExit: TimeInterval
     public let motionFocus: TimeInterval
     public let motionPress: TimeInterval
     public let motionHover: TimeInterval
@@ -3322,6 +18474,7 @@ public struct UndMotion: Sendable, Equatable {
     public let easeMove: UndEasing
     public let easeEmphasized: UndEasing
     public let easeLinear: UndEasing
+    public let easeStandard: UndEasing
     public let motionEaseEnter: UndEasing
     public let motionEaseExit: UndEasing
     public let motionEaseMove: UndEasing
@@ -3416,12 +18569,12 @@ public struct UndTheme: Sendable, Equatable {
     public let density: UndDensity
     public let glass: UndGlass
 
-    public static let ujala = UndTheme(
-        name: .ujala,
-        label: "Ujala",
+    public static let nabh = UndTheme(
+        name: .nabh,
+        label: "Nabh",
         darkOnly: false,
-        colors: .ujala,
-        radius: UndRadius(factor: 1, none: 0, xs: 2, sm: 4, md: 6, lg: 8, xl: 12, xxl: 16, xxxl: 24, full: 9999),
+        colors: .nabh,
+        radius: UndRadius(factor: 1, none: 0, xs: 2, sm: 4, md: 6, lg: 8, xl: 12, xxl: 16, xxxl: 24, full: 9999, inner: 4, element: 8, container: 12, page: 28, chat: 12),
         motion: UndMotion(
             tempo: 1,
             character: .standard,
@@ -3436,6 +18589,7 @@ public struct UndTheme: Sendable, Equatable {
             durationSlowMin: 0.73,
             durationSlow: 0.975,
             durationSlowMax: 1.3,
+            durationExit: 0.175,
             motionFocus: 0,
             motionPress: 0.09,
             motionHover: 0.13,
@@ -3467,6 +18621,76 @@ public struct UndTheme: Sendable, Equatable {
             easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
             easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
             easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            motionEaseMove: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            springSnap: UndSpring(response: 0.25, dampingFraction: 1, stiffness: 631.7, damping: 50.27, mass: 1, bounce: 0, settle: 0.368),
+            springSmooth: UndSpring(response: 0.4, dampingFraction: 1, stiffness: 246.7, damping: 31.42, mass: 1, bounce: 0, settle: 0.588),
+            springSnappy: UndSpring(response: 0.35, dampingFraction: 0.85, stiffness: 322.3, damping: 30.52, mass: 1, bounce: 0.15, settle: 0.488),
+            springGentle: UndSpring(response: 0.6, dampingFraction: 1, stiffness: 109.7, damping: 20.94, mass: 1, bounce: 0, settle: 0.882),
+            springBouncy: UndSpring(response: 0.5, dampingFraction: 0.7, stiffness: 157.9, damping: 17.59, mass: 1, bounce: 0.3, settle: 0.819),
+            springExpressive: UndSpring(response: 0.55, dampingFraction: 0.6, stiffness: 130.5, damping: 13.71, mass: 1, bounce: 0.4, settle: 0.89)
+        ),
+        typeface: UndTypeface(body: ["-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], heading: ["-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], display: ["-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], code: ["SF Mono","Monaco","Consolas","monospace"]),
+        density: .comfortable,
+        glass: .off
+    )
+
+    public static let ujala = UndTheme(
+        name: .ujala,
+        label: "Ujala",
+        darkOnly: false,
+        colors: .ujala,
+        radius: UndRadius(factor: 1, none: 0, xs: 2, sm: 4, md: 6, lg: 8, xl: 12, xxl: 16, xxxl: 24, full: 9999, inner: 4, element: 8, container: 12, page: 28, chat: 12),
+        motion: UndMotion(
+            tempo: 1,
+            character: .standard,
+            durationInstant: 0,
+            durationMicro: 0.09,
+            durationFastMin: 0.13,
+            durationFast: 0.175,
+            durationFastMax: 0.23,
+            durationMediumMin: 0.31,
+            durationMedium: 0.41,
+            durationMediumMax: 0.55,
+            durationSlowMin: 0.73,
+            durationSlow: 0.975,
+            durationSlowMax: 1.3,
+            durationExit: 0.175,
+            motionFocus: 0,
+            motionPress: 0.09,
+            motionHover: 0.13,
+            motionHoverOut: 0.175,
+            motionTooltipEnter: 0.175,
+            motionTooltipExit: 0,
+            motionMenuEnter: 0.23,
+            motionMenuExit: 0.09,
+            motionDialogEnter: 0.31,
+            motionDialogExit: 0.217,
+            motionSheetEnter: 0.41,
+            motionSheetExit: 0.287,
+            motionToastEnter: 0.31,
+            motionToastExit: 0.217,
+            motionScrim: 0.175,
+            motionPage: 0.55,
+            motionPageExit: 0.385,
+            motionReveal: 0.73,
+            motionCelebrate: 0.975,
+            motionCrossfade: 0.175,
+            motionCrossfadeTouch: 0.2,
+            motionSpinner: 0.8,
+            motionShimmer: 1.6,
+            motionTooltipDelay: 0.5,
+            motionTooltipDelayToolbar: 0.7,
+            motionTooltipSkip: 0.3,
+            easeEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            easeExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
+            easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
             motionEaseEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
             motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
             motionEaseMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
@@ -3488,7 +18712,7 @@ public struct UndTheme: Sendable, Equatable {
         label: "Kesar",
         darkOnly: false,
         colors: .kesar,
-        radius: UndRadius(factor: 1.25, none: 0, xs: 2.5, sm: 5, md: 7.5, lg: 10, xl: 15, xxl: 20, xxxl: 30, full: 9999),
+        radius: UndRadius(factor: 1.25, none: 0, xs: 2.5, sm: 5, md: 7.5, lg: 10, xl: 15, xxl: 20, xxxl: 30, full: 9999, inner: 5, element: 10, container: 15, page: 35, chat: 15),
         motion: UndMotion(
             tempo: 1,
             character: .expressive,
@@ -3503,6 +18727,7 @@ public struct UndTheme: Sendable, Equatable {
             durationSlowMin: 0.73,
             durationSlow: 0.975,
             durationSlowMax: 1.3,
+            durationExit: 0.175,
             motionFocus: 0,
             motionPress: 0.09,
             motionHover: 0.13,
@@ -3534,6 +18759,7 @@ public struct UndTheme: Sendable, Equatable {
             easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
             easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
             easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
             motionEaseEnter: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1.28, spring: "bouncy"),
             motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
             motionEaseMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1.04, spring: "snappy"),
@@ -3555,7 +18781,7 @@ public struct UndTheme: Sendable, Equatable {
         label: "Neem",
         darkOnly: false,
         colors: .neem,
-        radius: UndRadius(factor: 1, none: 0, xs: 2, sm: 4, md: 6, lg: 8, xl: 12, xxl: 16, xxxl: 24, full: 9999),
+        radius: UndRadius(factor: 1, none: 0, xs: 2, sm: 4, md: 6, lg: 8, xl: 12, xxl: 16, xxxl: 24, full: 9999, inner: 4, element: 8, container: 12, page: 28, chat: 12),
         motion: UndMotion(
             tempo: 1,
             character: .crisp,
@@ -3570,6 +18796,7 @@ public struct UndTheme: Sendable, Equatable {
             durationSlowMin: 0.73,
             durationSlow: 0.975,
             durationSlowMax: 1.3,
+            durationExit: 0.175,
             motionFocus: 0,
             motionPress: 0.09,
             motionHover: 0.13,
@@ -3601,6 +18828,7 @@ public struct UndTheme: Sendable, Equatable {
             easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
             easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
             easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
             motionEaseEnter: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
             motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
             motionEaseMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
@@ -3622,7 +18850,7 @@ public struct UndTheme: Sendable, Equatable {
         label: "Mitti",
         darkOnly: false,
         colors: .mitti,
-        radius: UndRadius(factor: 1.5, none: 0, xs: 3, sm: 6, md: 9, lg: 12, xl: 18, xxl: 24, xxxl: 36, full: 9999),
+        radius: UndRadius(factor: 1.5, none: 0, xs: 3, sm: 6, md: 9, lg: 12, xl: 18, xxl: 24, xxxl: 36, full: 9999, inner: 6, element: 12, container: 18, page: 42, chat: 18),
         motion: UndMotion(
             tempo: 1.15,
             character: .standard,
@@ -3637,6 +18865,7 @@ public struct UndTheme: Sendable, Equatable {
             durationSlowMin: 0.839,
             durationSlow: 1.121,
             durationSlowMax: 1.495,
+            durationExit: 0.201,
             motionFocus: 0,
             motionPress: 0.103,
             motionHover: 0.15,
@@ -3668,6 +18897,7 @@ public struct UndTheme: Sendable, Equatable {
             easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
             easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
             easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
             motionEaseEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
             motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
             motionEaseMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
@@ -3689,7 +18919,7 @@ public struct UndTheme: Sendable, Equatable {
         label: "Raat",
         darkOnly: true,
         colors: .raat,
-        radius: UndRadius(factor: 1.25, none: 0, xs: 2.5, sm: 5, md: 7.5, lg: 10, xl: 15, xxl: 20, xxxl: 30, full: 9999),
+        radius: UndRadius(factor: 1.25, none: 0, xs: 2.5, sm: 5, md: 7.5, lg: 10, xl: 15, xxl: 20, xxxl: 30, full: 9999, inner: 5, element: 10, container: 15, page: 35, chat: 15),
         motion: UndMotion(
             tempo: 1,
             character: .expressive,
@@ -3704,6 +18934,7 @@ public struct UndTheme: Sendable, Equatable {
             durationSlowMin: 0.73,
             durationSlow: 0.975,
             durationSlowMax: 1.3,
+            durationExit: 0.175,
             motionFocus: 0,
             motionPress: 0.09,
             motionHover: 0.13,
@@ -3735,6 +18966,7 @@ public struct UndTheme: Sendable, Equatable {
             easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
             easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
             easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
             motionEaseEnter: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1.28, spring: "bouncy"),
             motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
             motionEaseMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1.04, spring: "snappy"),
@@ -3756,7 +18988,7 @@ public struct UndTheme: Sendable, Equatable {
         label: "Sutra",
         darkOnly: false,
         colors: .sutra,
-        radius: UndRadius(factor: 0.5, none: 0, xs: 1, sm: 2, md: 3, lg: 4, xl: 6, xxl: 8, xxxl: 12, full: 9999),
+        radius: UndRadius(factor: 0.5, none: 0, xs: 1, sm: 2, md: 3, lg: 4, xl: 6, xxl: 8, xxxl: 12, full: 9999, inner: 2, element: 4, container: 6, page: 14, chat: 6),
         motion: UndMotion(
             tempo: 0.85,
             character: .crisp,
@@ -3771,6 +19003,7 @@ public struct UndTheme: Sendable, Equatable {
             durationSlowMin: 0.621,
             durationSlow: 0.829,
             durationSlowMax: 1.105,
+            durationExit: 0.149,
             motionFocus: 0,
             motionPress: 0.077,
             motionHover: 0.111,
@@ -3802,6 +19035,7 @@ public struct UndTheme: Sendable, Equatable {
             easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
             easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
             easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
             motionEaseEnter: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
             motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
             motionEaseMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
@@ -3818,14 +19052,505 @@ public struct UndTheme: Sendable, Equatable {
         glass: .off
     )
 
+    public static let neutral = UndTheme(
+        name: .neutral,
+        label: "Neutral",
+        darkOnly: false,
+        colors: .neutral,
+        radius: UndRadius(factor: 1, none: 0, xs: 2, sm: 4, md: 6, lg: 8, xl: 12, xxl: 16, xxxl: 24, full: 9999, inner: 6, element: 10, container: 12, page: 28, chat: 28),
+        motion: UndMotion(
+            tempo: 1,
+            character: .standard,
+            durationInstant: 0,
+            durationMicro: 0.09,
+            durationFastMin: 0.095,
+            durationFast: 0.125,
+            durationFastMax: 0.165,
+            durationMediumMin: 0.225,
+            durationMedium: 0.3,
+            durationMediumMax: 0.4,
+            durationSlowMin: 0.525,
+            durationSlow: 0.7,
+            durationSlowMax: 0.935,
+            durationExit: 0.125,
+            motionFocus: 0,
+            motionPress: 0.09,
+            motionHover: 0.095,
+            motionHoverOut: 0.125,
+            motionTooltipEnter: 0.125,
+            motionTooltipExit: 0,
+            motionMenuEnter: 0.165,
+            motionMenuExit: 0.09,
+            motionDialogEnter: 0.225,
+            motionDialogExit: 0.217,
+            motionSheetEnter: 0.3,
+            motionSheetExit: 0.287,
+            motionToastEnter: 0.225,
+            motionToastExit: 0.217,
+            motionScrim: 0.125,
+            motionPage: 0.4,
+            motionPageExit: 0.385,
+            motionReveal: 0.525,
+            motionCelebrate: 0.7,
+            motionCrossfade: 0.125,
+            motionCrossfadeTouch: 0.2,
+            motionSpinner: 0.8,
+            motionShimmer: 1.6,
+            motionTooltipDelay: 0.5,
+            motionTooltipDelayToolbar: 0.7,
+            motionTooltipSkip: 0.3,
+            easeEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            easeExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
+            easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            motionEaseMove: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            springSnap: UndSpring(response: 0.25, dampingFraction: 1, stiffness: 631.7, damping: 50.27, mass: 1, bounce: 0, settle: 0.368),
+            springSmooth: UndSpring(response: 0.4, dampingFraction: 1, stiffness: 246.7, damping: 31.42, mass: 1, bounce: 0, settle: 0.588),
+            springSnappy: UndSpring(response: 0.35, dampingFraction: 0.85, stiffness: 322.3, damping: 30.52, mass: 1, bounce: 0.15, settle: 0.488),
+            springGentle: UndSpring(response: 0.6, dampingFraction: 1, stiffness: 109.7, damping: 20.94, mass: 1, bounce: 0, settle: 0.882),
+            springBouncy: UndSpring(response: 0.5, dampingFraction: 0.7, stiffness: 157.9, damping: 17.59, mass: 1, bounce: 0.3, settle: 0.819),
+            springExpressive: UndSpring(response: 0.55, dampingFraction: 0.6, stiffness: 130.5, damping: 13.71, mass: 1, bounce: 0.4, settle: 0.89)
+        ),
+        typeface: UndTypeface(body: ["Figtree","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], heading: ["Figtree","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], display: ["Figtree","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], code: ["ui-monospace","SF Mono","Monaco","Consolas","Liberation Mono","Courier New","monospace"]),
+        density: .comfortable,
+        glass: .off
+    )
+
+    public static let stone = UndTheme(
+        name: .stone,
+        label: "Stone",
+        darkOnly: false,
+        colors: .stone,
+        radius: UndRadius(factor: 1, none: 0, xs: 2, sm: 4, md: 6, lg: 8, xl: 12, xxl: 16, xxxl: 24, full: 9999, inner: 4, element: 8, container: 12, page: 24, chat: 28),
+        motion: UndMotion(
+            tempo: 1,
+            character: .standard,
+            durationInstant: 0,
+            durationMicro: 0.09,
+            durationFastMin: 0.095,
+            durationFast: 0.125,
+            durationFastMax: 0.165,
+            durationMediumMin: 0.225,
+            durationMedium: 0.3,
+            durationMediumMax: 0.4,
+            durationSlowMin: 0.525,
+            durationSlow: 0.7,
+            durationSlowMax: 0.935,
+            durationExit: 0.125,
+            motionFocus: 0,
+            motionPress: 0.09,
+            motionHover: 0.095,
+            motionHoverOut: 0.125,
+            motionTooltipEnter: 0.125,
+            motionTooltipExit: 0,
+            motionMenuEnter: 0.165,
+            motionMenuExit: 0.09,
+            motionDialogEnter: 0.225,
+            motionDialogExit: 0.217,
+            motionSheetEnter: 0.3,
+            motionSheetExit: 0.287,
+            motionToastEnter: 0.225,
+            motionToastExit: 0.217,
+            motionScrim: 0.125,
+            motionPage: 0.4,
+            motionPageExit: 0.385,
+            motionReveal: 0.525,
+            motionCelebrate: 0.7,
+            motionCrossfade: 0.125,
+            motionCrossfadeTouch: 0.2,
+            motionSpinner: 0.8,
+            motionShimmer: 1.6,
+            motionTooltipDelay: 0.5,
+            motionTooltipDelayToolbar: 0.7,
+            motionTooltipSkip: 0.3,
+            easeEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            easeExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
+            easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            motionEaseMove: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            springSnap: UndSpring(response: 0.25, dampingFraction: 1, stiffness: 631.7, damping: 50.27, mass: 1, bounce: 0, settle: 0.368),
+            springSmooth: UndSpring(response: 0.4, dampingFraction: 1, stiffness: 246.7, damping: 31.42, mass: 1, bounce: 0, settle: 0.588),
+            springSnappy: UndSpring(response: 0.35, dampingFraction: 0.85, stiffness: 322.3, damping: 30.52, mass: 1, bounce: 0.15, settle: 0.488),
+            springGentle: UndSpring(response: 0.6, dampingFraction: 1, stiffness: 109.7, damping: 20.94, mass: 1, bounce: 0, settle: 0.882),
+            springBouncy: UndSpring(response: 0.5, dampingFraction: 0.7, stiffness: 157.9, damping: 17.59, mass: 1, bounce: 0.3, settle: 0.819),
+            springExpressive: UndSpring(response: 0.55, dampingFraction: 0.6, stiffness: 130.5, damping: 13.71, mass: 1, bounce: 0.4, settle: 0.89)
+        ),
+        typeface: UndTypeface(body: ["Figtree","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], heading: ["Montserrat","Figtree","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], display: ["Montserrat","Figtree","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], code: ["JetBrains Mono","SF Mono","Monaco","Consolas","monospace"]),
+        density: .comfortable,
+        glass: .off
+    )
+
+    public static let butter = UndTheme(
+        name: .butter,
+        label: "Butter",
+        darkOnly: false,
+        colors: .butter,
+        radius: UndRadius(factor: 1, none: 0, xs: 2, sm: 4, md: 6, lg: 8, xl: 12, xxl: 16, xxxl: 24, full: 9999, inner: 6, element: 8, container: 12, page: 24, chat: 28),
+        motion: UndMotion(
+            tempo: 1,
+            character: .standard,
+            durationInstant: 0,
+            durationMicro: 0.09,
+            durationFastMin: 0.095,
+            durationFast: 0.125,
+            durationFastMax: 0.165,
+            durationMediumMin: 0.225,
+            durationMedium: 0.3,
+            durationMediumMax: 0.4,
+            durationSlowMin: 0.525,
+            durationSlow: 0.7,
+            durationSlowMax: 0.935,
+            durationExit: 0.125,
+            motionFocus: 0,
+            motionPress: 0.09,
+            motionHover: 0.095,
+            motionHoverOut: 0.125,
+            motionTooltipEnter: 0.125,
+            motionTooltipExit: 0,
+            motionMenuEnter: 0.165,
+            motionMenuExit: 0.09,
+            motionDialogEnter: 0.225,
+            motionDialogExit: 0.217,
+            motionSheetEnter: 0.3,
+            motionSheetExit: 0.287,
+            motionToastEnter: 0.225,
+            motionToastExit: 0.217,
+            motionScrim: 0.125,
+            motionPage: 0.4,
+            motionPageExit: 0.385,
+            motionReveal: 0.525,
+            motionCelebrate: 0.7,
+            motionCrossfade: 0.125,
+            motionCrossfadeTouch: 0.2,
+            motionSpinner: 0.8,
+            motionShimmer: 1.6,
+            motionTooltipDelay: 0.5,
+            motionTooltipDelayToolbar: 0.7,
+            motionTooltipSkip: 0.3,
+            easeEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            easeExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
+            easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            motionEaseMove: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            springSnap: UndSpring(response: 0.25, dampingFraction: 1, stiffness: 631.7, damping: 50.27, mass: 1, bounce: 0, settle: 0.368),
+            springSmooth: UndSpring(response: 0.4, dampingFraction: 1, stiffness: 246.7, damping: 31.42, mass: 1, bounce: 0, settle: 0.588),
+            springSnappy: UndSpring(response: 0.35, dampingFraction: 0.85, stiffness: 322.3, damping: 30.52, mass: 1, bounce: 0.15, settle: 0.488),
+            springGentle: UndSpring(response: 0.6, dampingFraction: 1, stiffness: 109.7, damping: 20.94, mass: 1, bounce: 0, settle: 0.882),
+            springBouncy: UndSpring(response: 0.5, dampingFraction: 0.7, stiffness: 157.9, damping: 17.59, mass: 1, bounce: 0.3, settle: 0.819),
+            springExpressive: UndSpring(response: 0.55, dampingFraction: 0.6, stiffness: 130.5, damping: 13.71, mass: 1, bounce: 0.4, settle: 0.89)
+        ),
+        typeface: UndTypeface(body: ["Outfit","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], heading: ["Outfit","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], display: ["Sarina","Brush Script MT","Snell Roundhand","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","cursive"], code: ["JetBrains Mono","SF Mono","Monaco","Consolas","monospace"]),
+        density: .comfortable,
+        glass: .off
+    )
+
+    public static let chocolate = UndTheme(
+        name: .chocolate,
+        label: "Chocolate",
+        darkOnly: false,
+        colors: .chocolate,
+        radius: UndRadius(factor: 1, none: 0, xs: 2, sm: 4, md: 6, lg: 8, xl: 12, xxl: 16, xxxl: 24, full: 9999, inner: 6, element: 10, container: 12, page: 24, chat: 28),
+        motion: UndMotion(
+            tempo: 1,
+            character: .standard,
+            durationInstant: 0,
+            durationMicro: 0.09,
+            durationFastMin: 0.095,
+            durationFast: 0.125,
+            durationFastMax: 0.165,
+            durationMediumMin: 0.225,
+            durationMedium: 0.3,
+            durationMediumMax: 0.4,
+            durationSlowMin: 0.525,
+            durationSlow: 0.7,
+            durationSlowMax: 0.935,
+            durationExit: 0.125,
+            motionFocus: 0,
+            motionPress: 0.09,
+            motionHover: 0.095,
+            motionHoverOut: 0.125,
+            motionTooltipEnter: 0.125,
+            motionTooltipExit: 0,
+            motionMenuEnter: 0.165,
+            motionMenuExit: 0.09,
+            motionDialogEnter: 0.225,
+            motionDialogExit: 0.217,
+            motionSheetEnter: 0.3,
+            motionSheetExit: 0.287,
+            motionToastEnter: 0.225,
+            motionToastExit: 0.217,
+            motionScrim: 0.125,
+            motionPage: 0.4,
+            motionPageExit: 0.385,
+            motionReveal: 0.525,
+            motionCelebrate: 0.7,
+            motionCrossfade: 0.125,
+            motionCrossfadeTouch: 0.2,
+            motionSpinner: 0.8,
+            motionShimmer: 1.6,
+            motionTooltipDelay: 0.5,
+            motionTooltipDelayToolbar: 0.7,
+            motionTooltipSkip: 0.3,
+            easeEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            easeExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
+            easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            motionEaseMove: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            springSnap: UndSpring(response: 0.25, dampingFraction: 1, stiffness: 631.7, damping: 50.27, mass: 1, bounce: 0, settle: 0.368),
+            springSmooth: UndSpring(response: 0.4, dampingFraction: 1, stiffness: 246.7, damping: 31.42, mass: 1, bounce: 0, settle: 0.588),
+            springSnappy: UndSpring(response: 0.35, dampingFraction: 0.85, stiffness: 322.3, damping: 30.52, mass: 1, bounce: 0.15, settle: 0.488),
+            springGentle: UndSpring(response: 0.6, dampingFraction: 1, stiffness: 109.7, damping: 20.94, mass: 1, bounce: 0, settle: 0.882),
+            springBouncy: UndSpring(response: 0.5, dampingFraction: 0.7, stiffness: 157.9, damping: 17.59, mass: 1, bounce: 0.3, settle: 0.819),
+            springExpressive: UndSpring(response: 0.55, dampingFraction: 0.6, stiffness: 130.5, damping: 13.71, mass: 1, bounce: 0.4, settle: 0.89)
+        ),
+        typeface: UndTypeface(body: ["Albert Sans","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], heading: ["Fraunces","Georgia","Times New Roman","Times","Noto Serif Devanagari","Nirmala UI","serif"], display: ["Fraunces","Georgia","Times New Roman","Times","Noto Serif Devanagari","Nirmala UI","serif"], code: ["JetBrains Mono","SF Mono","Monaco","Consolas","monospace"]),
+        density: .comfortable,
+        glass: .off
+    )
+
+    public static let gothic = UndTheme(
+        name: .gothic,
+        label: "Gothic",
+        darkOnly: true,
+        colors: .gothic,
+        radius: UndRadius(factor: 1, none: 0, xs: 2, sm: 4, md: 6, lg: 8, xl: 12, xxl: 16, xxxl: 24, full: 9999, inner: 4, element: 8, container: 12, page: 24, chat: 28),
+        motion: UndMotion(
+            tempo: 1,
+            character: .standard,
+            durationInstant: 0,
+            durationMicro: 0.09,
+            durationFastMin: 0.115,
+            durationFast: 0.15,
+            durationFastMax: 0.2,
+            durationMediumMin: 0.265,
+            durationMedium: 0.35,
+            durationMediumMax: 0.465,
+            durationSlowMin: 0.6,
+            durationSlow: 0.8,
+            durationSlowMax: 1.065,
+            durationExit: 0.15,
+            motionFocus: 0,
+            motionPress: 0.09,
+            motionHover: 0.115,
+            motionHoverOut: 0.15,
+            motionTooltipEnter: 0.15,
+            motionTooltipExit: 0,
+            motionMenuEnter: 0.2,
+            motionMenuExit: 0.09,
+            motionDialogEnter: 0.265,
+            motionDialogExit: 0.217,
+            motionSheetEnter: 0.35,
+            motionSheetExit: 0.287,
+            motionToastEnter: 0.265,
+            motionToastExit: 0.217,
+            motionScrim: 0.15,
+            motionPage: 0.465,
+            motionPageExit: 0.385,
+            motionReveal: 0.6,
+            motionCelebrate: 0.8,
+            motionCrossfade: 0.15,
+            motionCrossfadeTouch: 0.2,
+            motionSpinner: 0.8,
+            motionShimmer: 1.6,
+            motionTooltipDelay: 0.5,
+            motionTooltipDelayToolbar: 0.7,
+            motionTooltipSkip: 0.3,
+            easeEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            easeExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
+            easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            motionEaseMove: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            springSnap: UndSpring(response: 0.25, dampingFraction: 1, stiffness: 631.7, damping: 50.27, mass: 1, bounce: 0, settle: 0.368),
+            springSmooth: UndSpring(response: 0.4, dampingFraction: 1, stiffness: 246.7, damping: 31.42, mass: 1, bounce: 0, settle: 0.588),
+            springSnappy: UndSpring(response: 0.35, dampingFraction: 0.85, stiffness: 322.3, damping: 30.52, mass: 1, bounce: 0.15, settle: 0.488),
+            springGentle: UndSpring(response: 0.6, dampingFraction: 1, stiffness: 109.7, damping: 20.94, mass: 1, bounce: 0, settle: 0.882),
+            springBouncy: UndSpring(response: 0.5, dampingFraction: 0.7, stiffness: 157.9, damping: 17.59, mass: 1, bounce: 0.3, settle: 0.819),
+            springExpressive: UndSpring(response: 0.55, dampingFraction: 0.6, stiffness: 130.5, damping: 13.71, mass: 1, bounce: 0.4, settle: 0.89)
+        ),
+        typeface: UndTypeface(body: ["Fustat","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], heading: ["Fustat","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], display: ["Manufacturing Consent","UnifrakturMaguntia","Old English Text MT","Georgia","Times New Roman","Times","Noto Serif Devanagari","Nirmala UI","serif"], code: ["JetBrains Mono","SF Mono","Monaco","Consolas","monospace"]),
+        density: .comfortable,
+        glass: .off
+    )
+
+    public static let matcha = UndTheme(
+        name: .matcha,
+        label: "Matcha",
+        darkOnly: false,
+        colors: .matcha,
+        radius: UndRadius(factor: 1, none: 0, xs: 2, sm: 4, md: 6, lg: 8, xl: 12, xxl: 16, xxxl: 24, full: 9999, inner: 6, element: 12, container: 18, page: 42, chat: 28),
+        motion: UndMotion(
+            tempo: 1,
+            character: .standard,
+            durationInstant: 0,
+            durationMicro: 0.09,
+            durationFastMin: 0.095,
+            durationFast: 0.125,
+            durationFastMax: 0.165,
+            durationMediumMin: 0.225,
+            durationMedium: 0.3,
+            durationMediumMax: 0.4,
+            durationSlowMin: 0.525,
+            durationSlow: 0.7,
+            durationSlowMax: 0.935,
+            durationExit: 0.125,
+            motionFocus: 0,
+            motionPress: 0.09,
+            motionHover: 0.095,
+            motionHoverOut: 0.125,
+            motionTooltipEnter: 0.125,
+            motionTooltipExit: 0,
+            motionMenuEnter: 0.165,
+            motionMenuExit: 0.09,
+            motionDialogEnter: 0.225,
+            motionDialogExit: 0.217,
+            motionSheetEnter: 0.3,
+            motionSheetExit: 0.287,
+            motionToastEnter: 0.225,
+            motionToastExit: 0.217,
+            motionScrim: 0.125,
+            motionPage: 0.4,
+            motionPageExit: 0.385,
+            motionReveal: 0.525,
+            motionCelebrate: 0.7,
+            motionCrossfade: 0.125,
+            motionCrossfadeTouch: 0.2,
+            motionSpinner: 0.8,
+            motionShimmer: 1.6,
+            motionTooltipDelay: 0.5,
+            motionTooltipDelayToolbar: 0.7,
+            motionTooltipSkip: 0.3,
+            easeEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            easeExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
+            easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            motionEaseMove: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            springSnap: UndSpring(response: 0.25, dampingFraction: 1, stiffness: 631.7, damping: 50.27, mass: 1, bounce: 0, settle: 0.368),
+            springSmooth: UndSpring(response: 0.4, dampingFraction: 1, stiffness: 246.7, damping: 31.42, mass: 1, bounce: 0, settle: 0.588),
+            springSnappy: UndSpring(response: 0.35, dampingFraction: 0.85, stiffness: 322.3, damping: 30.52, mass: 1, bounce: 0.15, settle: 0.488),
+            springGentle: UndSpring(response: 0.6, dampingFraction: 1, stiffness: 109.7, damping: 20.94, mass: 1, bounce: 0, settle: 0.882),
+            springBouncy: UndSpring(response: 0.5, dampingFraction: 0.7, stiffness: 157.9, damping: 17.59, mass: 1, bounce: 0.3, settle: 0.819),
+            springExpressive: UndSpring(response: 0.55, dampingFraction: 0.6, stiffness: 130.5, damping: 13.71, mass: 1, bounce: 0.4, settle: 0.89)
+        ),
+        typeface: UndTypeface(body: ["DM Sans","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], heading: ["Playwrite US Trad","Georgia","Times New Roman","Times","Noto Serif Devanagari","Nirmala UI","serif"], display: ["Playwrite US Trad","Georgia","Times New Roman","Times","Noto Serif Devanagari","Nirmala UI","serif"], code: ["JetBrains Mono","SF Mono","Monaco","Consolas","monospace"]),
+        density: .comfortable,
+        glass: .off
+    )
+
+    public static let y2k = UndTheme(
+        name: .y2k,
+        label: "Y2K",
+        darkOnly: false,
+        colors: .y2k,
+        radius: UndRadius(factor: 1, none: 0, xs: 2, sm: 4, md: 6, lg: 8, xl: 12, xxl: 16, xxxl: 24, full: 0, inner: 0, element: 0, container: 0, page: 0, chat: 0),
+        motion: UndMotion(
+            tempo: 1,
+            character: .standard,
+            durationInstant: 0,
+            durationMicro: 0.09,
+            durationFastMin: 0.08,
+            durationFast: 0.1,
+            durationFastMax: 0.125,
+            durationMediumMin: 0.2,
+            durationMedium: 0.25,
+            durationMediumMax: 0.315,
+            durationSlowMin: 0.48,
+            durationSlow: 0.6,
+            durationSlowMax: 0.75,
+            durationExit: 0.1,
+            motionFocus: 0,
+            motionPress: 0.09,
+            motionHover: 0.08,
+            motionHoverOut: 0.1,
+            motionTooltipEnter: 0.1,
+            motionTooltipExit: 0,
+            motionMenuEnter: 0.125,
+            motionMenuExit: 0.09,
+            motionDialogEnter: 0.2,
+            motionDialogExit: 0.217,
+            motionSheetEnter: 0.25,
+            motionSheetExit: 0.287,
+            motionToastEnter: 0.2,
+            motionToastExit: 0.217,
+            motionScrim: 0.1,
+            motionPage: 0.315,
+            motionPageExit: 0.385,
+            motionReveal: 0.48,
+            motionCelebrate: 0.6,
+            motionCrossfade: 0.1,
+            motionCrossfadeTouch: 0.2,
+            motionSpinner: 0.8,
+            motionShimmer: 1.6,
+            motionTooltipDelay: 0.5,
+            motionTooltipDelayToolbar: 0.7,
+            motionTooltipSkip: 0.3,
+            easeEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            easeExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            easeMove: UndEasing(x1: 0.2, y1: 0, x2: 0, y2: 1, spring: nil),
+            easeEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            easeLinear: UndEasing(x1: 0, y1: 0, x2: 1, y2: 1, spring: nil),
+            easeStandard: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEnter: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseExit: UndEasing(x1: 0.3, y1: 0, x2: 0.6, y2: 0.6, spring: nil),
+            motionEaseMove: UndEasing(x1: 0.24, y1: 1, x2: 0.4, y2: 1, spring: nil),
+            motionEaseEmphasized: UndEasing(x1: 0.05, y1: 0.7, x2: 0.1, y2: 1, spring: nil),
+            springSnap: UndSpring(response: 0.25, dampingFraction: 1, stiffness: 631.7, damping: 50.27, mass: 1, bounce: 0, settle: 0.368),
+            springSmooth: UndSpring(response: 0.4, dampingFraction: 1, stiffness: 246.7, damping: 31.42, mass: 1, bounce: 0, settle: 0.588),
+            springSnappy: UndSpring(response: 0.35, dampingFraction: 0.85, stiffness: 322.3, damping: 30.52, mass: 1, bounce: 0.15, settle: 0.488),
+            springGentle: UndSpring(response: 0.6, dampingFraction: 1, stiffness: 109.7, damping: 20.94, mass: 1, bounce: 0, settle: 0.882),
+            springBouncy: UndSpring(response: 0.5, dampingFraction: 0.7, stiffness: 157.9, damping: 17.59, mass: 1, bounce: 0.3, settle: 0.819),
+            springExpressive: UndSpring(response: 0.55, dampingFraction: 0.6, stiffness: 130.5, damping: 13.71, mass: 1, bounce: 0.4, settle: 0.89)
+        ),
+        typeface: UndTypeface(body: ["Poppins","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], heading: ["Poppins","-apple-system","BlinkMacSystemFont","Segoe UI","Roboto","Helvetica","Arial","Noto Sans Devanagari","Noto Sans","Nirmala UI","Kohinoor Devanagari","sans-serif"], display: ["Crimson Text","Georgia","Times New Roman","Times","Noto Serif Devanagari","Nirmala UI","serif"], code: ["JetBrains Mono","SF Mono","Monaco","Consolas","monospace"]),
+        density: .comfortable,
+        glass: .off
+    )
+
     public static func named(_ name: UndThemeName) -> UndTheme {
         switch name {
+        case .nabh: return .nabh
         case .ujala: return .ujala
         case .kesar: return .kesar
         case .neem: return .neem
         case .mitti: return .mitti
         case .raat: return .raat
         case .sutra: return .sutra
+        case .neutral: return .neutral
+        case .stone: return .stone
+        case .butter: return .butter
+        case .chocolate: return .chocolate
+        case .gothic: return .gothic
+        case .matcha: return .matcha
+        case .y2k: return .y2k
         }
     }
 }
@@ -3881,19 +19606,81 @@ public struct UndColors {
     public let accentSolid: Color
     public let accentSolidHover: Color
     public let bgCanvas: Color
+    public let bgCard: Color
+    public let bgHover: Color
     public let bgInverse: Color
+    public let bgInverseDanger: Color
     public let bgMuted: Color
     public let bgMutedActive: Color
     public let bgMutedHover: Color
     public let bgOverlay: Color
+    public let bgPressed: Color
     public let bgRaised: Color
+    public let bgSkeleton: Color
     public let bgSubtle: Color
     public let bgSurface: Color
+    public let bgTrack: Color
     public let borderControl: Color
     public let borderControlHover: Color
     public let borderDefault: Color
     public let borderStrong: Color
     public let borderSubtle: Color
+    public let dataBlue1: Color
+    public let dataBlue2: Color
+    public let dataBlue3: Color
+    public let dataBlue4: Color
+    public let dataBlue5: Color
+    public let dataCategoricalBlue: Color
+    public let dataCategoricalBrown: Color
+    public let dataCategoricalCyan: Color
+    public let dataCategoricalGreen: Color
+    public let dataCategoricalIndigo: Color
+    public let dataCategoricalOrange: Color
+    public let dataCategoricalPink: Color
+    public let dataCategoricalPurple: Color
+    public let dataCategoricalRed: Color
+    public let dataCategoricalTeal: Color
+    public let dataGray1: Color
+    public let dataGray2: Color
+    public let dataGray3: Color
+    public let dataGray4: Color
+    public let dataGray5: Color
+    public let dataNeutral: Color
+    public let dataOrange1: Color
+    public let dataOrange2: Color
+    public let dataOrange3: Color
+    public let dataOrange4: Color
+    public let dataOrange5: Color
+    public let dataPink1: Color
+    public let dataPink2: Color
+    public let dataPink3: Color
+    public let dataPink4: Color
+    public let dataPink5: Color
+    public let dataPurple1: Color
+    public let dataPurple2: Color
+    public let dataPurple3: Color
+    public let dataPurple4: Color
+    public let dataPurple5: Color
+    public let dataRed1: Color
+    public let dataRed2: Color
+    public let dataRed3: Color
+    public let dataRed4: Color
+    public let dataRed5: Color
+    public let dataShamrock1: Color
+    public let dataShamrock2: Color
+    public let dataShamrock3: Color
+    public let dataShamrock4: Color
+    public let dataShamrock5: Color
+    public let dataTeal1: Color
+    public let dataTeal2: Color
+    public let dataTeal3: Color
+    public let dataTeal4: Color
+    public let dataTeal5: Color
+    public let dataYellow1: Color
+    public let dataYellow2: Color
+    public let dataYellow3: Color
+    public let dataYellow4: Color
+    public let dataYellow5: Color
     public let dataviz1: Color
     public let dataviz2: Color
     public let dataviz3: Color
@@ -3904,13 +19691,20 @@ public struct UndColors {
     public let dataviz8: Color
     public let datavizAxis: Color
     public let datavizGridline: Color
+    public let elevationShadowColor: Color
     public let fgDefault: Color
     public let fgDisabled: Color
     public let fgInverse: Color
     public let fgMuted: Color
     public let fgOnAccent: Color
+    public let fgOnDark: Color
+    public let fgOnLight: Color
     public let fgSubtle: Color
     public let focusRing: Color
+    public let iconAccent: Color
+    public let iconDefault: Color
+    public let iconDisabled: Color
+    public let iconMuted: Color
     public let linkDefault: Color
     public let linkVisited: Color
     public let materialChromeBg: Color
@@ -3928,6 +19722,7 @@ public struct UndColors {
     public let statusDangerBorder: Color
     public let statusDangerFg: Color
     public let statusDangerFgStrong: Color
+    public let statusDangerIcon: Color
     public let statusDangerOnSolid: Color
     public let statusDangerSolid: Color
     public let statusDangerSolidHover: Color
@@ -3936,6 +19731,7 @@ public struct UndColors {
     public let statusInfoBorder: Color
     public let statusInfoFg: Color
     public let statusInfoFgStrong: Color
+    public let statusInfoIcon: Color
     public let statusInfoOnSolid: Color
     public let statusInfoSolid: Color
     public let statusInfoSolidHover: Color
@@ -3944,6 +19740,7 @@ public struct UndColors {
     public let statusSuccessBorder: Color
     public let statusSuccessFg: Color
     public let statusSuccessFgStrong: Color
+    public let statusSuccessIcon: Color
     public let statusSuccessOnSolid: Color
     public let statusSuccessSolid: Color
     public let statusSuccessSolidHover: Color
@@ -3952,9 +19749,68 @@ public struct UndColors {
     public let statusWarningBorder: Color
     public let statusWarningFg: Color
     public let statusWarningFgStrong: Color
+    public let statusWarningIcon: Color
     public let statusWarningOnSolid: Color
     public let statusWarningSolid: Color
     public let statusWarningSolidHover: Color
+    public let syntaxAddedMarker: Color
+    public let syntaxAttribute: Color
+    public let syntaxBackground: Color
+    public let syntaxComment: Color
+    public let syntaxConstant: Color
+    public let syntaxDiffHeader: Color
+    public let syntaxFunction: Color
+    public let syntaxKeyword: Color
+    public let syntaxNumber: Color
+    public let syntaxOperator: Color
+    public let syntaxProperty: Color
+    public let syntaxPunctuation: Color
+    public let syntaxRemovedMarker: Color
+    public let syntaxString: Color
+    public let syntaxTag: Color
+    public let syntaxType: Color
+    public let syntaxVariable: Color
+    public let tintHover: Color
+    public let toneBlueBg: Color
+    public let toneBlueBorder: Color
+    public let toneBlueFg: Color
+    public let toneBlueIcon: Color
+    public let toneCyanBg: Color
+    public let toneCyanBorder: Color
+    public let toneCyanFg: Color
+    public let toneCyanIcon: Color
+    public let toneGrayBg: Color
+    public let toneGrayBorder: Color
+    public let toneGrayFg: Color
+    public let toneGrayIcon: Color
+    public let toneGreenBg: Color
+    public let toneGreenBorder: Color
+    public let toneGreenFg: Color
+    public let toneGreenIcon: Color
+    public let toneOrangeBg: Color
+    public let toneOrangeBorder: Color
+    public let toneOrangeFg: Color
+    public let toneOrangeIcon: Color
+    public let tonePinkBg: Color
+    public let tonePinkBorder: Color
+    public let tonePinkFg: Color
+    public let tonePinkIcon: Color
+    public let tonePurpleBg: Color
+    public let tonePurpleBorder: Color
+    public let tonePurpleFg: Color
+    public let tonePurpleIcon: Color
+    public let toneRedBg: Color
+    public let toneRedBorder: Color
+    public let toneRedFg: Color
+    public let toneRedIcon: Color
+    public let toneTealBg: Color
+    public let toneTealBorder: Color
+    public let toneTealFg: Color
+    public let toneTealIcon: Color
+    public let toneYellowBg: Color
+    public let toneYellowBorder: Color
+    public let toneYellowFg: Color
+    public let toneYellowIcon: Color
 
     public init(_ roles: UndColorRoles) {
         accentBg = roles.accentBg.color
@@ -3966,19 +19822,81 @@ public struct UndColors {
         accentSolid = roles.accentSolid.color
         accentSolidHover = roles.accentSolidHover.color
         bgCanvas = roles.bgCanvas.color
+        bgCard = roles.bgCard.color
+        bgHover = roles.bgHover.color
         bgInverse = roles.bgInverse.color
+        bgInverseDanger = roles.bgInverseDanger.color
         bgMuted = roles.bgMuted.color
         bgMutedActive = roles.bgMutedActive.color
         bgMutedHover = roles.bgMutedHover.color
         bgOverlay = roles.bgOverlay.color
+        bgPressed = roles.bgPressed.color
         bgRaised = roles.bgRaised.color
+        bgSkeleton = roles.bgSkeleton.color
         bgSubtle = roles.bgSubtle.color
         bgSurface = roles.bgSurface.color
+        bgTrack = roles.bgTrack.color
         borderControl = roles.borderControl.color
         borderControlHover = roles.borderControlHover.color
         borderDefault = roles.borderDefault.color
         borderStrong = roles.borderStrong.color
         borderSubtle = roles.borderSubtle.color
+        dataBlue1 = roles.dataBlue1.color
+        dataBlue2 = roles.dataBlue2.color
+        dataBlue3 = roles.dataBlue3.color
+        dataBlue4 = roles.dataBlue4.color
+        dataBlue5 = roles.dataBlue5.color
+        dataCategoricalBlue = roles.dataCategoricalBlue.color
+        dataCategoricalBrown = roles.dataCategoricalBrown.color
+        dataCategoricalCyan = roles.dataCategoricalCyan.color
+        dataCategoricalGreen = roles.dataCategoricalGreen.color
+        dataCategoricalIndigo = roles.dataCategoricalIndigo.color
+        dataCategoricalOrange = roles.dataCategoricalOrange.color
+        dataCategoricalPink = roles.dataCategoricalPink.color
+        dataCategoricalPurple = roles.dataCategoricalPurple.color
+        dataCategoricalRed = roles.dataCategoricalRed.color
+        dataCategoricalTeal = roles.dataCategoricalTeal.color
+        dataGray1 = roles.dataGray1.color
+        dataGray2 = roles.dataGray2.color
+        dataGray3 = roles.dataGray3.color
+        dataGray4 = roles.dataGray4.color
+        dataGray5 = roles.dataGray5.color
+        dataNeutral = roles.dataNeutral.color
+        dataOrange1 = roles.dataOrange1.color
+        dataOrange2 = roles.dataOrange2.color
+        dataOrange3 = roles.dataOrange3.color
+        dataOrange4 = roles.dataOrange4.color
+        dataOrange5 = roles.dataOrange5.color
+        dataPink1 = roles.dataPink1.color
+        dataPink2 = roles.dataPink2.color
+        dataPink3 = roles.dataPink3.color
+        dataPink4 = roles.dataPink4.color
+        dataPink5 = roles.dataPink5.color
+        dataPurple1 = roles.dataPurple1.color
+        dataPurple2 = roles.dataPurple2.color
+        dataPurple3 = roles.dataPurple3.color
+        dataPurple4 = roles.dataPurple4.color
+        dataPurple5 = roles.dataPurple5.color
+        dataRed1 = roles.dataRed1.color
+        dataRed2 = roles.dataRed2.color
+        dataRed3 = roles.dataRed3.color
+        dataRed4 = roles.dataRed4.color
+        dataRed5 = roles.dataRed5.color
+        dataShamrock1 = roles.dataShamrock1.color
+        dataShamrock2 = roles.dataShamrock2.color
+        dataShamrock3 = roles.dataShamrock3.color
+        dataShamrock4 = roles.dataShamrock4.color
+        dataShamrock5 = roles.dataShamrock5.color
+        dataTeal1 = roles.dataTeal1.color
+        dataTeal2 = roles.dataTeal2.color
+        dataTeal3 = roles.dataTeal3.color
+        dataTeal4 = roles.dataTeal4.color
+        dataTeal5 = roles.dataTeal5.color
+        dataYellow1 = roles.dataYellow1.color
+        dataYellow2 = roles.dataYellow2.color
+        dataYellow3 = roles.dataYellow3.color
+        dataYellow4 = roles.dataYellow4.color
+        dataYellow5 = roles.dataYellow5.color
         dataviz1 = roles.dataviz1.color
         dataviz2 = roles.dataviz2.color
         dataviz3 = roles.dataviz3.color
@@ -3989,13 +19907,20 @@ public struct UndColors {
         dataviz8 = roles.dataviz8.color
         datavizAxis = roles.datavizAxis.color
         datavizGridline = roles.datavizGridline.color
+        elevationShadowColor = roles.elevationShadowColor.color
         fgDefault = roles.fgDefault.color
         fgDisabled = roles.fgDisabled.color
         fgInverse = roles.fgInverse.color
         fgMuted = roles.fgMuted.color
         fgOnAccent = roles.fgOnAccent.color
+        fgOnDark = roles.fgOnDark.color
+        fgOnLight = roles.fgOnLight.color
         fgSubtle = roles.fgSubtle.color
         focusRing = roles.focusRing.color
+        iconAccent = roles.iconAccent.color
+        iconDefault = roles.iconDefault.color
+        iconDisabled = roles.iconDisabled.color
+        iconMuted = roles.iconMuted.color
         linkDefault = roles.linkDefault.color
         linkVisited = roles.linkVisited.color
         materialChromeBg = roles.materialChromeBg.color
@@ -4013,6 +19938,7 @@ public struct UndColors {
         statusDangerBorder = roles.statusDangerBorder.color
         statusDangerFg = roles.statusDangerFg.color
         statusDangerFgStrong = roles.statusDangerFgStrong.color
+        statusDangerIcon = roles.statusDangerIcon.color
         statusDangerOnSolid = roles.statusDangerOnSolid.color
         statusDangerSolid = roles.statusDangerSolid.color
         statusDangerSolidHover = roles.statusDangerSolidHover.color
@@ -4021,6 +19947,7 @@ public struct UndColors {
         statusInfoBorder = roles.statusInfoBorder.color
         statusInfoFg = roles.statusInfoFg.color
         statusInfoFgStrong = roles.statusInfoFgStrong.color
+        statusInfoIcon = roles.statusInfoIcon.color
         statusInfoOnSolid = roles.statusInfoOnSolid.color
         statusInfoSolid = roles.statusInfoSolid.color
         statusInfoSolidHover = roles.statusInfoSolidHover.color
@@ -4029,6 +19956,7 @@ public struct UndColors {
         statusSuccessBorder = roles.statusSuccessBorder.color
         statusSuccessFg = roles.statusSuccessFg.color
         statusSuccessFgStrong = roles.statusSuccessFgStrong.color
+        statusSuccessIcon = roles.statusSuccessIcon.color
         statusSuccessOnSolid = roles.statusSuccessOnSolid.color
         statusSuccessSolid = roles.statusSuccessSolid.color
         statusSuccessSolidHover = roles.statusSuccessSolidHover.color
@@ -4037,9 +19965,68 @@ public struct UndColors {
         statusWarningBorder = roles.statusWarningBorder.color
         statusWarningFg = roles.statusWarningFg.color
         statusWarningFgStrong = roles.statusWarningFgStrong.color
+        statusWarningIcon = roles.statusWarningIcon.color
         statusWarningOnSolid = roles.statusWarningOnSolid.color
         statusWarningSolid = roles.statusWarningSolid.color
         statusWarningSolidHover = roles.statusWarningSolidHover.color
+        syntaxAddedMarker = roles.syntaxAddedMarker.color
+        syntaxAttribute = roles.syntaxAttribute.color
+        syntaxBackground = roles.syntaxBackground.color
+        syntaxComment = roles.syntaxComment.color
+        syntaxConstant = roles.syntaxConstant.color
+        syntaxDiffHeader = roles.syntaxDiffHeader.color
+        syntaxFunction = roles.syntaxFunction.color
+        syntaxKeyword = roles.syntaxKeyword.color
+        syntaxNumber = roles.syntaxNumber.color
+        syntaxOperator = roles.syntaxOperator.color
+        syntaxProperty = roles.syntaxProperty.color
+        syntaxPunctuation = roles.syntaxPunctuation.color
+        syntaxRemovedMarker = roles.syntaxRemovedMarker.color
+        syntaxString = roles.syntaxString.color
+        syntaxTag = roles.syntaxTag.color
+        syntaxType = roles.syntaxType.color
+        syntaxVariable = roles.syntaxVariable.color
+        tintHover = roles.tintHover.color
+        toneBlueBg = roles.toneBlueBg.color
+        toneBlueBorder = roles.toneBlueBorder.color
+        toneBlueFg = roles.toneBlueFg.color
+        toneBlueIcon = roles.toneBlueIcon.color
+        toneCyanBg = roles.toneCyanBg.color
+        toneCyanBorder = roles.toneCyanBorder.color
+        toneCyanFg = roles.toneCyanFg.color
+        toneCyanIcon = roles.toneCyanIcon.color
+        toneGrayBg = roles.toneGrayBg.color
+        toneGrayBorder = roles.toneGrayBorder.color
+        toneGrayFg = roles.toneGrayFg.color
+        toneGrayIcon = roles.toneGrayIcon.color
+        toneGreenBg = roles.toneGreenBg.color
+        toneGreenBorder = roles.toneGreenBorder.color
+        toneGreenFg = roles.toneGreenFg.color
+        toneGreenIcon = roles.toneGreenIcon.color
+        toneOrangeBg = roles.toneOrangeBg.color
+        toneOrangeBorder = roles.toneOrangeBorder.color
+        toneOrangeFg = roles.toneOrangeFg.color
+        toneOrangeIcon = roles.toneOrangeIcon.color
+        tonePinkBg = roles.tonePinkBg.color
+        tonePinkBorder = roles.tonePinkBorder.color
+        tonePinkFg = roles.tonePinkFg.color
+        tonePinkIcon = roles.tonePinkIcon.color
+        tonePurpleBg = roles.tonePurpleBg.color
+        tonePurpleBorder = roles.tonePurpleBorder.color
+        tonePurpleFg = roles.tonePurpleFg.color
+        tonePurpleIcon = roles.tonePurpleIcon.color
+        toneRedBg = roles.toneRedBg.color
+        toneRedBorder = roles.toneRedBorder.color
+        toneRedFg = roles.toneRedFg.color
+        toneRedIcon = roles.toneRedIcon.color
+        toneTealBg = roles.toneTealBg.color
+        toneTealBorder = roles.toneTealBorder.color
+        toneTealFg = roles.toneTealFg.color
+        toneTealIcon = roles.toneTealIcon.color
+        toneYellowBg = roles.toneYellowBg.color
+        toneYellowBorder = roles.toneYellowBorder.color
+        toneYellowFg = roles.toneYellowFg.color
+        toneYellowIcon = roles.toneYellowIcon.color
     }
 }
 
@@ -4096,7 +20083,7 @@ extension UndTextStyle {
 }
 
 private struct UndThemeKey: EnvironmentKey {
-    static let defaultValue: UndTheme = .ujala
+    static let defaultValue: UndTheme = .nabh
 }
 
 extension EnvironmentValues {

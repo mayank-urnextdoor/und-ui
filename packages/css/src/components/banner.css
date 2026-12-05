@@ -1,38 +1,45 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-banner: the CSS-only twin of <und-banner>, a full-width page-level
  * message bar (use .und-alert for a message inside one part of the page).
  *
  *   <div class="und-banner und-banner--warning" role="region" aria-label="Maintenance">
  *     <span class="und-banner__icon"><svg aria-hidden="true">...</svg></span>
- *     <div class="und-banner__message">Maintenance on Sunday, 2 to 4 am.</div>
+ *     <div class="und-banner__message">
+ *       <div class="und-banner__heading">Scheduled maintenance</div>
+ *       <div class="und-banner__description">Sunday, 2 to 4 am.</div>
+ *     </div>
  *     <div class="und-banner__actions"><a href="/status">Status page</a></div>
  *     <button type="button" class="und-banner__dismiss" aria-label="Dismiss">...</button>
  *   </div>
  *
- * Tones: info (default), --success, --warning, --danger, --neutral. Add
- * --sticky to keep it at the top while scrolling. Add role="status" or
- * role="alert" only to banners inserted after the page loads. Dismissing
- * needs script; hide the banner yourself.
+ * The heading and description are optional: plain text in __message works.
+ * Tones: info (default), --success, --warning, --danger, --neutral. --card
+ * rounds the corners for a banner in the page flow; --elevation-low, -med,
+ * -high add a shadow. Add --sticky to keep it at the top while scrolling. Add
+ * role="status" or role="alert" only to banners inserted after the page
+ * loads. Dismissing needs script; hide the banner yourself.
  */
 @layer und.components {
   .und-banner {
-    --_bg: var(--und-status-info-bg, #ecf3fb);
-    --_border: var(--und-status-info-border, #b0cdef);
-    --_fg: var(--und-status-info-fg, #0065b7);
+    --_bg: var(--und-status-info-bg, #0082fb33);
+    --_fg: var(--und-status-info-fg, #042f97);
     --_lh-indic: var(--und-text-body-md-lh-indic, 1.75);
 
     box-sizing: border-box;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--und-banner-gap, var(--und-space-2, 0.5rem) var(--und-space-3, 0.75rem));
+    gap: var(--und-banner-gap, var(--und-space-3, 0.75rem) var(--und-space-2, 0.5rem));
     align-items: center;
-    padding-block: var(--und-banner-padding-block, var(--und-space-2, 0.5rem));
+    padding-block: var(--und-banner-padding-block, var(--und-space-3, 0.75rem));
     padding-inline: var(--und-banner-padding-inline, var(--und-space-4, 1rem));
-    border-block-end: var(--und-border-width, 1px) solid var(--_border);
+    border-radius: 0;
     background-color: var(--_bg);
-    color: var(--und-fg-default, #23252c);
-    font-size: var(--und-text-body-md-size, 1rem);
-    line-height: var(--und-text-body-md-lh, 1.5);
+    box-shadow: var(--_elevation, none);
+    color: var(--_fg);
+    font-size: var(--und-text-body-sm-size, 0.875rem);
+    line-height: 1.4286;
   }
 
   .und-banner:is(
@@ -55,27 +62,39 @@
   }
 
   .und-banner--success {
-    --_bg: var(--und-status-success-bg, #edf5ef);
-    --_border: var(--und-status-success-border, #b4d3bb);
-    --_fg: var(--und-status-success-fg, #03793c);
+    --_bg: var(--und-status-success-bg, #0b991f33);
+    --_fg: var(--und-status-success-fg, #09441f);
   }
 
   .und-banner--warning {
-    --_bg: var(--und-status-warning-bg, #f7f2ea);
-    --_border: var(--und-status-warning-border, #dcc7a5);
-    --_fg: var(--und-status-warning-fg, #835d02);
+    --_bg: var(--und-status-warning-bg, #e2a40033);
+    --_fg: var(--und-status-warning-fg, #753f07);
   }
 
   .und-banner--danger {
-    --_bg: var(--und-status-danger-bg, #fdefed);
-    --_border: var(--und-status-danger-border, #f2bab4);
-    --_fg: var(--und-status-danger-fg, #b81e27);
+    --_bg: var(--und-status-danger-bg, #e3193b33);
+    --_fg: var(--und-status-danger-fg, #7b0210);
   }
 
   .und-banner--neutral {
-    --_bg: var(--und-bg-subtle, #f9f9fb);
-    --_border: var(--und-border-subtle, #d6d8dd);
-    --_fg: var(--und-fg-muted, #62646e);
+    --_bg: var(--und-bg-muted, #0536590c);
+    --_fg: var(--und-fg-default, #0a1317);
+  }
+
+  .und-banner--card {
+    border-radius: var(--und-banner-radius, var(--und-radius-xl, 12px));
+  }
+
+  .und-banner--elevation-low {
+    --_elevation: var(--und-shadow-1, 0 1px 1px rgb(0 0 0 / 10%), 0 2px 8px rgb(0 0 0 / 10%));
+  }
+
+  .und-banner--elevation-med {
+    --_elevation: var(--und-shadow-2, 0 1px 2px rgb(0 0 0 / 10%), 0 2px 12px rgb(0 0 0 / 10%));
+  }
+
+  .und-banner--elevation-high {
+    --_elevation: var(--und-shadow-3, 0 2px 2px rgb(0 0 0 / 10%), 0 8px 24px rgb(0 0 0 / 10%));
   }
 
   .und-banner--sticky {
@@ -84,22 +103,38 @@
     z-index: var(--und-banner-z-index, 10);
   }
 
+  /* With a heading, the icon and the controls line up with its first line. */
+  .und-banner:has(.und-banner__heading) {
+    align-items: flex-start;
+  }
+
   .und-banner__icon {
     display: inline-flex;
     flex: none;
     align-items: center;
-    color: var(--_fg);
+    color: inherit;
   }
 
   .und-banner__icon svg {
-    inline-size: 1.25em;
-    block-size: 1.25em;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
   }
 
   .und-banner__message {
-    flex: 1 1 16rem;
+    flex: 1 1 8rem;
     min-inline-size: 0;
     overflow-wrap: anywhere;
+  }
+
+  .und-banner__heading {
+    font-size: var(--und-text-label-md-size, 0.875rem);
+    font-weight: var(--und-font-weight-semibold, 600);
+  }
+
+  .und-banner__description {
+    margin: 0;
+    font-size: var(--und-text-caption-size, 0.75rem);
+    line-height: 1.6667;
   }
 
   .und-banner__actions {
@@ -107,6 +142,7 @@
     flex-wrap: wrap;
     gap: var(--und-space-2, 0.5rem);
     align-items: center;
+    color: var(--und-fg-default, #0a1317);
   }
 
   .und-banner__dismiss {
@@ -114,31 +150,45 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    min-inline-size: var(--und-target-min, 24px);
-    min-block-size: var(--und-target-min, 24px);
-    margin: 0;
+    min-inline-size: var(--und-banner-control-size, 28px);
+    min-block-size: var(--und-banner-control-size, 28px);
+    margin: calc(var(--und-space-2, 0.5rem) - var(--und-space-3, 0.75rem)) 0;
     margin-inline-start: auto;
     padding: 0;
     border: 0;
-    border-radius: var(--und-radius-control, 0.375rem);
-    background: transparent;
+    border-radius: var(--und-radius-lg, 8px);
+    background-color: transparent;
     color: inherit;
     font: inherit;
     cursor: pointer;
+    transition: background-color var(--und-duration-fast, 175ms)
+      var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
   }
 
-  .und-banner__dismiss:hover {
-    background-color: color-mix(in srgb, var(--_fg) 12%, transparent);
+  @media (hover: hover) {
+    .und-banner__dismiss:hover {
+      background-color: var(
+        --und-banner-overlay-hover,
+        color-mix(in srgb, var(--und-fg-default, #0a1317) 5%, transparent)
+      );
+    }
+  }
+
+  .und-banner__dismiss:active {
+    background-color: var(
+      --und-banner-overlay-pressed,
+      color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, transparent)
+    );
   }
 
   .und-banner__dismiss:focus-visible {
-    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-    outline-offset: var(--und-focus-ring-offset, 2px);
+    outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #0064e0);
+    outline-offset: var(--und-focus-offset, 3px);
   }
 
   .und-banner__dismiss svg {
-    inline-size: 1em;
-    block-size: 1em;
+    inline-size: 1rem;
+    block-size: 1rem;
   }
 
   @media (pointer: coarse) {
@@ -148,9 +198,16 @@
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .und-banner__dismiss {
+      transition: none;
+    }
+  }
+
   @media (forced-colors: active) {
     .und-banner {
-      border-block-end-color: CanvasText;
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
     }
 
     .und-banner__icon {
@@ -172,9 +229,9 @@
 @layer und.base {
   und-banner:not(:defined) {
     display: block;
-    padding-block: 0.5rem;
+    padding-block: 0.75rem;
     padding-inline: 1rem;
-    border-block-end: 1px solid currentcolor;
-    line-height: 1.5;
+    font-size: 0.875rem;
+    line-height: 1.4286;
   }
 }

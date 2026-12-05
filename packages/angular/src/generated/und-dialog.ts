@@ -41,7 +41,7 @@ export class UndDialog {
     return this.#el.variant;
   }
 
-  /** Preferred width. */
+  /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
   @Input()
   set size(value: UndDialogElement['size']) {
     this.#el.size = value;
@@ -66,6 +66,15 @@ export class UndDialog {
   }
   get label(): UndDialogElement['label'] {
     return this.#el.label;
+  }
+
+  /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
+  @Input()
+  set description(value: UndDialogElement['description']) {
+    this.#el.description = value;
+  }
+  get description(): UndDialogElement['description'] {
+    return this.#el.description;
   }
 
   /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */

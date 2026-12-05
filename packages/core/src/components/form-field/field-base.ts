@@ -22,7 +22,16 @@ import {
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
-import { createPart, idList, renderError, renderLabel } from './field-helpers.js';
+import {
+  createPart,
+  getFieldStrings,
+  idList,
+  PART_ATTRIBUTE,
+  renderError,
+  renderLabel,
+  type FieldStatusType,
+  type FieldStatusVariant,
+} from './field-helpers.js';
 import { errorSummaryStyles } from './error-summary.styles.js';
 import { fieldStyles } from './form-field.styles.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
@@ -65,7 +74,15 @@ export abstract class UndFieldElement extends UndElement {
     optional: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
     name: { reflect: true },
+    status: { reflect: true },
+    statusMessage: { attribute: 'status-message' },
+    statusVariant: { attribute: 'status-variant', reflect: true },
+    labelHidden: { type: Boolean, attribute: 'label-hidden', reflect: true },
+    labelTooltip: { attribute: 'label-tooltip' },
   };
+
+  /** Status placement when `status-variant` is not set. */
+  static defaultStatusVariant: FieldStatusVariant = 'detached';
 
   /**
    * Visible label text. Rich content (links) can be passed as children
@@ -114,6 +131,44 @@ export abstract class UndFieldElement extends UndElement {
    */
   declare name: string | undefined;
 
+  /**
+   * Validation status without blocking submission: `warning` or `success`
+   * (or `error`, which marks the control invalid like `error` does, without
+   * a custom validity message). Colours the border, shows a status icon and
+   * the `status-message`. A non-empty `error` always wins.
+   * @attr status
+   */
+  declare status: FieldStatusType | undefined;
+
+  /**
+   * Message shown for `status` (announced with a hidden "Warning:" or
+   * "Success:" prefix).
+   * @attr status-message
+   */
+  declare statusMessage: string | undefined;
+
+  /**
+   * Where the status message sits: `attached` (tucked under the bordered
+   * control) or `detached` (its own box with an icon). Defaults per control.
+   * @attr status-variant
+   */
+  declare statusVariant: FieldStatusVariant | undefined;
+
+  /**
+   * Hides the label and description visually; they stay in the accessibility
+   * tree (use for search boxes whose icon says enough).
+   * @attr label-hidden
+   */
+  declare labelHidden: boolean;
+
+  /**
+   * Help text for an info button after the label (an `und-info-tip` named
+   * "About {label}"). Register `und-info-tip` yourself (import
+   * `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it.
+   * @attr label-tooltip
+   */
+  declare labelTooltip: string | undefined;
+
   /** The native control. Created on first connection. */
   protected control: NativeControl | undefined;
   protected labelEl: HTMLElement | undefined;
@@ -133,6 +188,7 @@ export abstract class UndFieldElement extends UndElement {
     this.required = false;
     this.optional = false;
     this.disabled = false;
+    this.labelHidden = false;
     this.baseId = createId((this.constructor as typeof UndElement).tagName || 'und-field');
   }
 
@@ -228,6 +284,20 @@ export abstract class UndFieldElement extends UndElement {
     return this.error || this.#nativeError;
   }
 
+  /** The status currently shown: `error` (property or native), else `status`. */
+  protected get shownStatus(): FieldStatusType | undefined {
+    if (this.shownError) return 'error';
+    return isStatus(this.status) ? this.status : undefined;
+  }
+
+  /** The resolved status placement. */
+  protected get resolvedStatusVariant(): FieldStatusVariant {
+    const variant = this.statusVariant;
+    return variant === 'attached' || variant === 'detached'
+      ? variant
+      : (this.constructor as typeof UndFieldElement).defaultStatusVariant;
+  }
+
   protected override render(): TemplateResult {
     return html`<slot></slot>`;
   }
@@ -268,19 +338,23 @@ export abstract class UndFieldElement extends UndElement {
     this.descriptionEl.textContent = description;
     this.descriptionEl.hidden = !description;
     const error = this.shownError;
-    renderError(this.errorEl, error);
+    const status = this.shownStatus;
+    const message = error || (status ? (this.statusMessage ?? '') : '');
+    renderError(this.errorEl, message, status ?? 'error', this.resolvedStatusVariant);
+    this.errorEl.parentElement?.classList.toggle('und-field--label-hidden', this.labelHidden);
+    syncLabelTooltip(label, this.labelTooltip, labelText);
     control.setAttribute(
       'aria-describedby',
       idList(
         this.#authorDescribedBy,
         description ? this.descriptionEl.id : '',
-        error ? this.errorEl.id : '',
+        message ? this.errorEl.id : '',
       ),
     );
     if (!control.getAttribute('aria-describedby')) control.removeAttribute('aria-describedby');
-    if (error) control.setAttribute('aria-invalid', 'true');
+    if (status === 'error') control.setAttribute('aria-invalid', 'true');
     else control.removeAttribute('aria-invalid');
-    this.setCustomState('invalid', Boolean(error));
+    this.setCustomState('invalid', status === 'error');
   }
 
   /** Resets the control to its default value (form reset). */
@@ -332,4 +406,52 @@ export abstract class UndFieldElement extends UndElement {
       this.removeAttribute(attribute);
     }
   }
+}
+
+/**
+ * Puts an info button after the label: label and button share a row
+ * (`.und-field__label-row`), because a button inside a `<label>` would join
+ * the control's accessible name and activate it.
+ */
+export function syncLabelTooltip(
+  label: HTMLElement,
+  text: string | undefined,
+  labelText: string,
+): void {
+  let row = label.parentElement?.classList.contains('und-field__label-row')
+    ? label.parentElement
+    : null;
+  if (!text) {
+    if (row) {
+      row.before(label);
+      row.remove();
+    }
+    return;
+  }
+  if (!row) {
+    row = createPart('span', 'und-field__label-row', 'label-row');
+    label.before(row);
+    row.append(label);
+  }
+  let tip = row.querySelector<HTMLElement & { label?: string }>(':scope > und-info-tip');
+  if (!tip) {
+    tip = document.createElement('und-info-tip');
+    tip.setAttribute(PART_ATTRIBUTE, 'label-tooltip');
+    tip.setAttribute('size', 'sm');
+    row.append(tip);
+    if (!customElements.get('und-info-tip')) {
+      warnOnce(
+        'label-tooltip',
+        'label-tooltip needs <und-info-tip>: import "@und-ui/core/info-tip.js" or use the autoloader.',
+      );
+    }
+  }
+  const about = getFieldStrings().about;
+  tip.setAttribute('label', labelText ? `${about} ${labelText}` : about);
+  if (tip.textContent !== text) tip.textContent = text;
+  row.hidden = label.hidden;
+}
+
+function isStatus(value: unknown): value is FieldStatusType {
+  return value === 'error' || value === 'warning' || value === 'success';
 }

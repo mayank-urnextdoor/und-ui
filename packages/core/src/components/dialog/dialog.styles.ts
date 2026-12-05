@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -5,9 +6,14 @@ import { css } from 'lit';
  * custom properties; a parity test keeps the two lists and the computed styles
  * in sync.
  *
- * Motion (research 02, section 4): enter at `motion.dialog-enter` with scale
- * 0.96 -> 1 and an 8px rise; the scrim fades at `motion.scrim`; exit at
- * `motion.dialog-exit`. `@starting-style` drives the entry. The exit keeps the
+ * Surface: no border (the shadow is the edge; forced colours add a 1px
+ * border), container radius, surface background, 16px padding, a 400px
+ * default width and a 75dvh height cap.
+ *
+ * Motion: enter over `duration.medium-max` on the standard (enter) curve with
+ * scale 0.95 -> 1 and a 16px rise. `motion.dialog-enter` gates it: when that
+ * token is 0ms (reduced motion themes, tests) the entry is instant. The scrim
+ * fades at `motion.scrim`; exit at `motion.dialog-exit`. `@starting-style` drives the entry. The exit keeps the
  * dialog in the top layer with `overlay` + `allow-discrete`, so it only runs
  * where `overlay` is supported; elsewhere the dialog closes instantly.
  * Reduced motion removes the movement and keeps at most a short cross-fade.
@@ -23,29 +29,33 @@ export const dialogStyles = css`
     }
 
     .dialog {
-      --_enter: var(--und-motion-dialog-enter, 310ms);
+      --_enter: min(
+        calc(var(--und-motion-dialog-enter, 310ms) * 100),
+        var(--und-duration-medium-max, 550ms)
+      );
       --_exit: var(--und-motion-dialog-exit, 217ms);
       --_spatial: var(--und-motion-spatial, 1);
-      --_shift: calc(8px * var(--_spatial));
-      --_scale: calc(1 - 0.04 * var(--_spatial));
-      --_width: 32rem;
+      --_shift: calc(16px * var(--_spatial));
+      --_scale: calc(1 - 0.05 * var(--_spatial));
+      --_width: 25rem;
 
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
       inline-size: min(var(--und-dialog-width, var(--_width)), calc(100vw - 2rem));
       max-inline-size: calc(100vw - 2rem);
-      max-block-size: calc(100dvh - 2rem);
+      max-block-size: min(var(--und-dialog-max-height, 75dvh), calc(100dvh - 2rem));
       margin: auto;
       padding: 0;
       overflow: hidden;
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
-      border-radius: var(--und-dialog-radius, var(--und-shape-dialog, 1rem));
-      background: var(--und-bg-raised, #fff);
+      border: 0 solid transparent;
+      border-radius: var(--und-dialog-radius, var(--und-radius-xl, 12px));
+      background: var(--und-bg-surface, #fff);
       color: var(--und-fg-default, #1b1d26);
-      box-shadow: var(--und-shadow-4, 0 8px 16px #13151f14, 0 24px 48px #13151f29);
+      box-shadow: var(--und-shadow-3, 0 4px 8px #13151f0f, 0 12px 24px #13151f1f);
       font: inherit;
-      line-height: var(--und-line-height-body, 1.5);
+      font-size: var(--und-text-body-sm-size, 0.875rem);
+      line-height: 1.4286;
       opacity: 1;
       transform: none;
       transition:
@@ -97,18 +107,22 @@ export const dialogStyles = css`
     }
 
     :host([size='sm']) .dialog {
-      --_width: 24rem;
+      --_width: 20rem;
     }
 
     :host([size='lg']) .dialog {
-      --_width: 48rem;
+      --_width: 40rem;
     }
 
     :host([size='full']) .dialog {
+      --_spatial: 0;
+
       inline-size: 100vw;
       max-inline-size: 100vw;
       block-size: 100dvh;
       max-block-size: 100dvh;
+      padding-block: env(safe-area-inset-top, 0) env(safe-area-inset-bottom, 0);
+      padding-inline: env(safe-area-inset-left, 0) env(safe-area-inset-right, 0);
       border: 0;
       border-radius: 0;
     }
@@ -117,41 +131,53 @@ export const dialogStyles = css`
       display: flex;
       gap: var(--und-space-3, 0.75rem);
       align-items: start;
-      padding-block: var(--und-space-5, 1.25rem) 0;
-      padding-inline: var(--und-space-6, 1.5rem);
+      padding-block: calc(var(--und-space-3, 0.75rem) - 2px) 0;
+      padding-inline: var(--und-space-4, 1rem);
+    }
+
+    :host([variant='alert']) .header {
+      padding-block-start: var(--und-space-4, 1rem);
     }
 
     .title {
       flex: 1 1 auto;
+      min-inline-size: 0;
       margin: 0;
       font-size: 1.25rem;
       font-weight: var(--und-font-weight-semibold, 600);
-      line-height: 1.4;
+      line-height: 1.75rem;
     }
 
     .description {
       margin: 0;
-      padding-block-start: var(--und-space-2, 0.5rem);
-      padding-inline: var(--und-space-6, 1.5rem);
+      padding-inline: var(--und-space-4, 1rem);
       color: var(--und-fg-muted, #4b5060);
     }
 
     .body {
       flex: 1 1 auto;
       min-block-size: 0;
-      padding-block: var(--und-space-4, 1rem);
-      padding-inline: var(--und-space-6, 1.5rem);
+      padding-block: var(--und-space-2, 0.5rem) 0;
+      padding-inline: var(--und-space-4, 1rem);
       overflow: auto;
       overscroll-behavior: contain;
+    }
+
+    .body:has(+ [hidden]) {
+      padding-block-end: var(--und-space-4, 1rem);
+    }
+
+    :host([variant='alert']) .body {
+      padding-block-start: 0;
     }
 
     .footer {
       display: flex;
       flex-wrap: wrap;
       gap: var(--und-space-2, 0.5rem);
+      align-items: center;
       justify-content: flex-end;
-      padding-block: 0 var(--und-space-5, 1.25rem);
-      padding-inline: var(--und-space-6, 1.5rem);
+      padding: var(--und-space-4, 1rem);
     }
 
     [hidden] {
@@ -164,19 +190,22 @@ export const dialogStyles = css`
       place-items: center;
       inline-size: 2rem;
       block-size: 2rem;
-      margin-block-start: -0.25rem;
-      margin-inline-end: -0.5rem;
+      margin-block: -2px;
+      margin-inline-end: calc(-1 * var(--und-space-2, 0.5rem));
       padding: 0;
       border: 0;
-      border-radius: var(--und-radius-control, 0.375rem);
+      border-radius: var(--und-radius-lg, 8px);
       background: transparent;
-      color: var(--und-fg-muted, #4b5060);
+      color: var(--und-fg-default, #1b1d26);
       cursor: pointer;
     }
 
     .close:hover {
+      background: var(--und-bg-muted, #eef0f5);
+    }
+
+    .close:active {
       background: var(--und-bg-muted-hover, #e4e6ee);
-      color: var(--und-fg-default, #1b1d26);
     }
 
     .close:focus-visible {
@@ -185,14 +214,22 @@ export const dialogStyles = css`
     }
 
     .close svg {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
     }
 
     @media (pointer: coarse) {
       .close {
         inline-size: var(--und-target-min-coarse, 44px);
         block-size: var(--und-target-min-coarse, 44px);
+        margin-block: -8px;
+      }
+    }
+
+    @media (max-width: 40rem) {
+      :host([variant='alert']) .footer {
+        flex-direction: column;
+        align-items: stretch;
       }
     }
 
@@ -206,7 +243,11 @@ export const dialogStyles = css`
 
     @media (forced-colors: active) {
       .dialog {
-        border-color: CanvasText;
+        border: 1px solid CanvasText;
+      }
+
+      :host([size='full']) .dialog {
+        border: 0;
       }
 
       .close:focus-visible {

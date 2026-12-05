@@ -1,19 +1,27 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-thumbnail: the CSS-only twin of <und-thumbnail>. A box with a fixed
  * aspect ratio around an img (no fallback on load error: that needs script).
  *
  *   <div class="und-thumbnail und-thumbnail--16x9">
  *     <img class="und-thumbnail__image" src="/photo.jpg" alt="Rangoli at the entrance" loading="lazy" />
+ *     <button type="button" class="und-thumbnail__remove" aria-label="Remove photo.jpg">...</button>
  *   </div>
  *
  * Ratios: --1x1 (default), --4x3, --3x2, --16x9. Or set --_ratio yourself.
- * --contain letterboxes the image instead of cropping it.
+ * --contain letterboxes the image instead of cropping it. --disabled dims it.
+ * --skeleton shimmers while there is no image yet; an upload in progress is
+ * <div class="und-thumbnail__busy"><span class="und-thumbnail__spinner"></span></div>
+ * (add aria-busy="true" on the box). The remove button shows on hover and
+ * focus (always on touch screens), or always with --remove-always.
  */
 @layer und.components {
   .und-thumbnail {
     --_ratio: 1 / 1;
 
     position: relative;
+    isolation: isolate;
     display: grid;
     place-items: center;
     box-sizing: border-box;
@@ -21,9 +29,16 @@
     max-inline-size: 100%;
     aspect-ratio: var(--_ratio);
     overflow: hidden;
-    border-radius: var(--und-thumbnail-radius, var(--und-radius-md, 0.5rem));
-    background-color: var(--und-thumbnail-bg, var(--und-bg-muted, #f1f2f6));
-    color: var(--und-fg-subtle, #62646e);
+    border-radius: var(--und-thumbnail-radius, var(--und-radius-lg, 8px));
+    background-color: var(
+      --und-thumbnail-bg,
+      color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, transparent)
+    );
+    color: var(--und-fg-subtle, #4e606f);
+  }
+
+  .und-thumbnail--disabled {
+    opacity: var(--und-disabled-opacity, 0.5);
   }
 
   .und-thumbnail--4x3 {
@@ -38,6 +53,17 @@
     --_ratio: 16 / 9;
   }
 
+  /* A hairline inside the edge, so a light image keeps its shape. */
+  .und-thumbnail:has(.und-thumbnail__image)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--und-border-subtle, #05365919);
+    pointer-events: none;
+  }
+
   .und-thumbnail__image {
     grid-area: 1 / 1;
     inline-size: 100%;
@@ -49,9 +75,128 @@
     object-fit: contain;
   }
 
+  .und-thumbnail--skeleton {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--und-bg-surface, #fff) 50%, transparent) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: und-thumbnail-shimmer 1.5s linear infinite;
+  }
+
+  @keyframes und-thumbnail-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: -100% 0;
+    }
+  }
+
+  .und-thumbnail__busy {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    background-color: var(--und-thumbnail-scrim, var(--und-bg-overlay, #01122866));
+  }
+
+  .und-thumbnail__spinner {
+    box-sizing: border-box;
+    inline-size: 1rem;
+    block-size: 1rem;
+    border: 2px solid color-mix(in srgb, var(--und-thumbnail-on-scrim, #fff) 30%, transparent);
+    border-block-start-color: var(--und-thumbnail-on-scrim, #fff);
+    border-radius: 50%;
+    animation: und-thumbnail-spin 0.8s linear infinite;
+  }
+
+  @keyframes und-thumbnail-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  .und-thumbnail__remove {
+    position: absolute;
+    inset-block-start: var(--und-space-1, 0.25rem);
+    inset-inline-end: var(--und-space-1, 0.25rem);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 20px;
+    block-size: 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--und-radius-lg, 8px) - var(--und-space-1, 0.25rem));
+    background-color: var(--und-thumbnail-scrim, var(--und-bg-overlay, #01122866));
+    color: var(--und-thumbnail-on-scrim, #fff);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity var(--und-duration-fast, 175ms)
+      var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+  }
+
+  .und-thumbnail__remove::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+  }
+
+  .und-thumbnail__remove svg {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+  }
+
+  .und-thumbnail__remove:focus-visible {
+    outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #0064e0);
+    outline-offset: var(--und-focus-offset, 3px);
+  }
+
+  .und-thumbnail--remove-always .und-thumbnail__remove {
+    opacity: 1;
+  }
+
+  .und-thumbnail:is(:hover, :focus-within) .und-thumbnail__remove {
+    opacity: 1;
+  }
+
+  @media (pointer: coarse) {
+    .und-thumbnail__remove {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .und-thumbnail__remove {
+      transition: none;
+    }
+
+    .und-thumbnail--skeleton {
+      animation: none;
+    }
+
+    .und-thumbnail__spinner {
+      animation-duration: 2.4s;
+    }
+  }
+
   @media (forced-colors: active) {
     .und-thumbnail {
       border: 1px solid CanvasText;
+    }
+
+    .und-thumbnail__remove {
+      border: 1px solid ButtonText;
+      background-color: ButtonFace;
+      color: ButtonText;
     }
   }
 }

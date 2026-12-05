@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, nothing, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
@@ -9,7 +10,7 @@ import { tableLightStyles, tableStyles } from './table.styles.js';
 
 export { compareValues, sortData } from './sort.js';
 
-export type TableDensity = 'comfortable' | 'compact';
+export type TableDensity = 'comfortable' | 'balanced' | 'spacious' | 'compact';
 export type TableSortDirection = 'ascending' | 'descending';
 
 export interface TableSortDetail {
@@ -120,6 +121,10 @@ const sortValue = (cell: HTMLTableCellElement | undefined): string =>
  * @cssprop [--und-table-font-size] - Font size of the table.
  * @cssprop [--und-table-cell-padding-block] - Block padding of cells.
  * @cssprop [--und-table-cell-padding-inline] - Inline padding of cells.
+ * @cssprop [--und-table-cell-padding-block-spacious] - Block padding of cells (spacious).
+ * @cssprop [--und-table-cell-padding-inline-spacious] - Inline padding of cells (spacious).
+ * @cssprop [--und-table-row-hover-bg] - Background of the row under the pointer (hoverable).
+ * @cssprop [--und-table-group-bg] - Background of group header rows (`data-group`).
  * @cssprop [--und-table-cell-padding-block-compact] - Block padding of cells (compact).
  * @cssprop [--und-table-cell-padding-inline-compact] - Inline padding of cells (compact).
  * @cssprop [--und-table-header-bg] - Header row background.
@@ -137,6 +142,8 @@ export class UndTable extends UndElement {
     label: {},
     density: { reflect: true },
     striped: { type: Boolean, reflect: true },
+    hoverable: { type: Boolean, reflect: true },
+    columnDividers: { type: Boolean, reflect: true, attribute: 'column-dividers' },
     stickyHeader: { type: Boolean, reflect: true, attribute: 'sticky-header' },
     stickyFirstColumn: { type: Boolean, reflect: true, attribute: 'sticky-first-column' },
     resizable: { type: Boolean, reflect: true },
@@ -154,7 +161,8 @@ export class UndTable extends UndElement {
   declare label: string | undefined;
 
   /**
-   * Cell spacing.
+   * Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the
+   * default) and `spacious` (12/16 px).
    * @attr density
    */
   declare density: TableDensity;
@@ -164,6 +172,18 @@ export class UndTable extends UndElement {
    * @attr striped
    */
   declare striped: boolean;
+
+  /**
+   * Tints the body row under the pointer.
+   * @attr hoverable
+   */
+  declare hoverable: boolean;
+
+  /**
+   * Draws a divider between columns.
+   * @attr column-dividers
+   */
+  declare columnDividers: boolean;
 
   /**
    * Keeps the header row visible while the region scrolls vertically. Set a
@@ -230,6 +250,8 @@ export class UndTable extends UndElement {
     super();
     this.density = 'comfortable';
     this.striped = false;
+    this.hoverable = false;
+    this.columnDividers = false;
     this.stickyHeader = false;
     this.stickyFirstColumn = false;
     this.resizable = false;

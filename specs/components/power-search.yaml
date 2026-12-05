@@ -1,0 +1,174 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: power-search
+name: Power Search
+tag: und-power-search
+specVersion: 0.1.0
+summary: Structured search. Free text plus filter tokens (field, operator, value) built step by step from suggestions or typed as query text.
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+apg: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
+anatomy:
+  [
+    field,
+    icon,
+    tokens,
+    token,
+    tokenEdit,
+    tokenRemove,
+    pending,
+    input,
+    clear,
+    popup,
+    listbox,
+    option,
+    group,
+    groupLabel,
+  ]
+
+props:
+  label:
+    type: string
+    default: Search
+    attribute: label
+    description: Accessible name of the search input.
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: Placeholder shown while there are no filters.
+  name:
+    type: string
+    attribute: name
+    description: Form field name; the form receives the query text.
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: Size of the control.
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: Disables the control.
+  readOnly:
+    type: boolean
+    default: false
+    attribute: readonly
+    description: Shows the filters without letting the user change them.
+  strict:
+    type: boolean
+    default: false
+    attribute: strict
+    description: Only structured filters; free text is not accepted.
+  noClear:
+    type: boolean
+    default: false
+    attribute: no-clear
+    description: Hides the clear-all button.
+  contentField:
+    type: string
+    default: ''
+    attribute: content-field
+    description: Field key that free text is stored under.
+  maxResults:
+    type: number
+    default: 10
+    attribute: max-results
+    description: Maximum suggestions for typed text (the empty input lists every field).
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the suggestions are open.
+  fields:
+    type: string
+    attribute: null
+    description: 'The fields (key, label, type text|number|enum|date, operators, values, group, aliases).'
+    platforms: [web]
+  filters:
+    type: string
+    attribute: null
+    description: 'The applied filters ({ field, operator, value, readOnly }).'
+    platforms: [web]
+  value:
+    type: string
+    attribute: null
+    description: The filters as query text, for example status:open priority>=2 "road repair". Setting it parses the text.
+    platforms: [web]
+  inputValue:
+    type: string
+    attribute: null
+    description: The text currently in the input.
+
+events:
+  - name: input
+    description: The filters changed by user action.
+  - name: change
+    description: The filters changed by user action.
+  - name: und-change
+    description: The filters changed; says how.
+    detail: '{ filters: PowerSearchFilter[]; action: "add" | "edit" | "remove" | "clear"; index: number }'
+  - name: und-open-change
+    description: The suggestions opened or closed.
+    detail: '{ open: boolean }'
+
+slots: {}
+
+states: [enabled, hovered, focused, disabled, readonly, invalid, expanded, open]
+
+tokens:
+  field.border: border.control
+  field.background: bg.surface
+  field.radius: radius.control
+  token.background: bg.muted
+  token.secondaryText: fg.muted
+  popup.background: bg.overlay
+  focusRing.color: focus.ring
+
+a11y:
+  role: combobox (list autocomplete) controlling a listbox; filters are a list of tokens, each with an edit button and a remove button
+  name: The label prop (default "Search").
+  description: While a filter is being built, the chosen field and operator describe the input.
+  keyboard:
+    - key: Down Arrow / Up Arrow
+      action: Opens the suggestions and moves through them.
+    - key: Enter
+      action: Picks the highlighted suggestion; otherwise applies the typed value or query text; with an empty input, submits the form.
+    - key: Backspace
+      action: In the empty input, steps back (value, operator, field), then removes the last editable filter.
+    - key: Escape
+      action: Closes the suggestions; pressed again, cancels the filter being built or edited.
+    - key: Tab
+      action: Moves between the token buttons, the input and the clear button.
+  minTarget:
+    web: 24px (WCAG 2.5.8)
+    webCoarsePointer: 44px
+  announce:
+    added: '"Added filter: {filter}", politely.'
+    removed: '"Removed filter: {filter}", politely.'
+    cleared: '"Cleared all filters", politely.'
+    invalid: '"“{text}” is not a valid value for {field}", politely.'
+  notes:
+    - DOM focus stays in the input; aria-activedescendant points at the highlighted suggestion in the same shadow root.
+    - Every edit and removal has a visible, named button; Backspace is a shortcut, never the only way.
+    - Read-only filters render as plain text and are skipped by Backspace and clear.
+    - Form-associated; the form value is the query text.
+
+platforms:
+  web:
+    element: und-power-search
+    notes: Form-associated through ElementInternals. No CSS-only twin (building filters needs script). parsePowerSearchQuery and formatPowerSearchQuery are exported for servers.
+  flutter:
+    mapping: A Wrap of InputChips plus a TextField with an overlay of suggestions.
+  swiftui:
+    mapping: .searchable with search tokens and suggestions.
+  compose:
+    mapping: SearchBar with InputChips and a suggestions list.
+  react-native:
+    mapping: Pressable tokens plus a TextInput with a suggestions list.

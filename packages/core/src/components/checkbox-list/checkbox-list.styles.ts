@@ -4,6 +4,25 @@ import { css } from 'lit';
 
 /** Light-DOM styles, identical to `@und-ui/css` (checkbox-list.css). */
 export const checkboxListStyles = css`
+  /*
+ * .und-checkbox-list: the CSS-only twin of <und-checkbox-list>. A native
+ * <fieldset> with a <legend> holds checkboxes as card-like rows (label,
+ * description, whole row clickable). Each checkbox is the .und-checkbox
+ * markup (checkbox.css).
+ *
+ *   <fieldset class="und-checkbox-list">
+ *     <legend class="und-field__label">Notify me about</legend>
+ *     <div class="und-checkbox-list__items">
+ *       <div class="und-checkbox">
+ *         <span class="und-checkbox__control">
+ *           <input class="und-checkbox__input" type="checkbox" id="n1" name="notify" value="mail" />
+ *         </span>
+ *         <label class="und-checkbox__label" for="n1">Email</label>
+ *         <p class="und-field__description">Weekly summary.</p>
+ *       </div>
+ *     </div>
+ *   </fieldset>
+ */
   @layer und.components {
     .und-checkbox-list {
       display: flex;
@@ -21,40 +40,39 @@ export const checkboxListStyles = css`
     .und-checkbox-list__items {
       display: flex;
       flex-direction: column;
-      gap: var(--und-checkbox-list-gap, 0.5rem);
+      gap: var(--und-checkbox-list-gap, 0);
     }
 
     :is(.und-checkbox-list, und-checkbox-list) .und-checkbox {
       position: relative;
       padding: var(
         --und-checkbox-list-padding,
-        var(--und-space-3, 0.75rem) var(--und-space-4, 1rem)
+        var(--und-space-2, 0.5rem) var(--und-space-3, 0.75rem)
       );
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d6d8dd);
+      border: 0;
       border-radius: var(--und-shape-control, 0.375rem);
-      background: var(--und-bg-surface, #fff);
-      transition:
-        border-color var(--und-motion-hover, 130ms) ease,
-        background-color var(--und-motion-hover, 130ms) ease;
+      background: transparent;
+      transition: background-color var(--und-motion-hover, 130ms) ease;
     }
 
-    :is(.und-checkbox-list, und-checkbox-list) .und-checkbox:hover {
-      border-color: var(--und-border-control-hover, #7d808a);
+    @media (hover: hover) and (forced-colors: none) {
+      :is(.und-checkbox-list, und-checkbox-list)
+        .und-checkbox:hover:not(:has(.und-checkbox__input:disabled)) {
+        background: var(--und-bg-muted, #f1f2f6);
+      }
     }
 
     :is(.und-checkbox-list, und-checkbox-list) .und-checkbox:has(.und-checkbox__input:checked) {
-      border-color: var(--und-accent-solid, #504bf2);
       background: var(--und-accent-bg, #eff2fe);
-      box-shadow: inset 0 0 0 var(--und-border-width, 1px) var(--und-accent-solid, #504bf2);
     }
 
     :is(.und-checkbox-list, und-checkbox-list)
       .und-checkbox:has(.und-checkbox__input[aria-invalid='true']) {
-      border-color: var(--und-status-danger-fg, #b81e27);
+      box-shadow: inset 0 0 0 var(--und-border-width, 1px) var(--und-status-danger-fg, #b81e27);
     }
 
     :is(.und-checkbox-list, und-checkbox-list) .und-checkbox__label {
-      font-weight: var(--und-font-weight-medium, 500);
+      font-weight: var(--und-font-weight-normal, 400);
     }
 
     /* The label's box stretches over the row, so a click anywhere toggles it. */
@@ -72,7 +90,7 @@ export const checkboxListStyles = css`
 
     /* A disabled row dims its control and label, not its description (which stays readable). */
     :is(.und-checkbox-list, und-checkbox-list) .und-checkbox:has(.und-checkbox__input:disabled) {
-      background: var(--und-bg-muted, #f1f2f6);
+      background: transparent;
       opacity: 1;
     }
 
@@ -89,14 +107,8 @@ export const checkboxListStyles = css`
     }
 
     @media (forced-colors: active) {
-      :is(.und-checkbox-list, und-checkbox-list) .und-checkbox,
-      :is(.und-checkbox-list, und-checkbox-list) .und-checkbox:hover {
-        border-color: CanvasText;
-      }
-
       :is(.und-checkbox-list, und-checkbox-list) .und-checkbox:has(.und-checkbox__input:checked) {
         outline: var(--und-border-width-thick, 2px) solid Highlight;
-        border-color: Highlight;
         box-shadow: none;
       }
     }

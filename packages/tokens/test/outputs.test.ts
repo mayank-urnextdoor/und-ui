@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { colorCss, cssName } from '../src/build/css-values.js';
 import type { ColorLike } from '../src/build/css-values.js';
 import type { CssBlock } from '../src/build/formats/css.js';
+import { pickLightDark } from '../src/build/formats/css.js';
 import { jsTree } from '../src/build/formats/js.js';
 import { buildAll } from '../src/build/index.js';
 import type { BuildResult } from '../src/build/index.js';
@@ -57,7 +58,7 @@ describe('output snapshots', () => {
         prefix,
       ).toBe(true);
     }
-    expect(names.filter((n) => n.startsWith('json/flat/'))).toHaveLength(22);
+    expect(names.filter((n) => n.startsWith('json/flat/'))).toHaveLength(52);
   });
 
   it.each(FULL)('%s matches its snapshot', async (file) => {
@@ -212,7 +213,9 @@ describe('CSS', () => {
         : v.replace(/var\((--[\w-]+)\)/g, (_, name: string) =>
             resolve(decls.get(name) ?? `MISSING(${name})`, depth + 1),
           );
-    return new Map([...decls].map(([k, v]) => [k, resolve(v)]));
+    // light-dark() follows the color-scheme each mode block sets.
+    const mode = input.mode as 'light' | 'dark';
+    return new Map([...decls].map(([k, v]) => [k, pickLightDark(resolve(v), mode)]));
   }
 
   it('the CSS cascade equals the resolver for every context (colours, dimensions, durations, numbers)', () => {

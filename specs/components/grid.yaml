@@ -20,15 +20,14 @@ props:
     attribute: columns
     description: 'A fixed number of equal columns (1 to 12). Unset: columns adapt to min.'
   min:
-    type: enum
-    values: [xs, sm, md, lg, xl]
+    type: string
     default: md
     attribute: min
-    description: 'Minimum column width of the responsive grid (8, 12, 16, 24 or 32 rem). --und-grid-min sets any width.'
+    description: 'Minimum column width of the responsive grid (8, 12, 16, 24 or 32 rem), or a number of pixels such as 240 (Astryx minWidth). --und-grid-min sets any width.'
   gap:
     type: string
     attribute: gap
-    description: 'Gap, a space token step (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 or 32). Default 4.'
+    description: 'Gap, a space step (0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 or 32). Default 4.'
   alignItems:
     type: enum
     values: [start, center, end, stretch]
@@ -39,6 +38,33 @@ props:
     default: false
     attribute: dense
     description: Back-fills holes left by wide items (visual order may differ from DOM order).
+  rowGap:
+    type: string
+    attribute: row-gap
+    description: Gap between rows, a space step. Wins over gap for rows.
+  columnGap:
+    type: string
+    attribute: column-gap
+    description: Gap between columns, a space step. Wins over gap for columns.
+  justifyItems:
+    type: enum
+    values: [start, center, end, stretch]
+    attribute: justify-items
+    description: Inline-axis alignment of the items in their cells (Astryx justify).
+  maxColumns:
+    type: number
+    attribute: max-columns
+    description: 'Caps the number of responsive columns (1 to 12); the columns present still fill the row. Ignored with columns.'
+  repeat:
+    type: enum
+    values: [fit, fill]
+    default: fit
+    attribute: repeat
+    description: 'Responsive tracks: fit stretches the items to fill the row, fill keeps empty tracks.'
+  rowHeight:
+    type: number
+    attribute: row-height
+    description: Height of every implicit row in pixels (grid-auto-rows), for masonry-like layouts.
 
 slots:
   default: 'Grid items: und-grid-item or any element.'

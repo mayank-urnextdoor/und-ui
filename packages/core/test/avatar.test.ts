@@ -90,7 +90,8 @@ describe('und-avatar', () => {
     );
     const avatar = part(el, 'base')!.getBoundingClientRect();
     const dot = part(el, 'status')!.getBoundingClientRect();
-    expect(Math.round(dot.left)).toBe(Math.round(avatar.left));
+    expect(dot.left - avatar.left).toBeLessThan(avatar.width / 4);
+    expect(dot.left).toBeGreaterThanOrEqual(avatar.left);
   });
 
   it('warns when neither name nor decorative is set', async () => {

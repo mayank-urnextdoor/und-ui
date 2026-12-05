@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: nav-item
+name: Nav item
+tag: und-nav-item
+specVersion: 0.1.0
+summary: 'A navigation link or button row with a current-page state.'
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [base, start, label, end]
+
+props:
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: 'md'
+    attribute: size
+    description: 'Minimum height 32, 40 or 48px.'
+  current:
+    type: boolean
+    default: False
+    attribute: current
+    description: 'Marks the current page (aria-current=page).'
+  disabled:
+    type: boolean
+    default: False
+    attribute: disabled
+    description: 'Disables the item; a disabled link has no destination.'
+  href:
+    type: string
+    attribute: href
+    description: 'Renders a native link (safe URLs only).'
+  target:
+    type: string
+    attribute: target
+    description: 'Link target; a target other than _self adds rel noopener noreferrer.'
+  rel:
+    type: string
+    attribute: rel
+    description: 'Link relationship.'
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name for an icon-only item.'
+
+slots:
+  default: The label.
+  start: Icon before the label.
+  end: Badge or hint after the label.
+
+states: [enabled, hovered, focused, pressed, selected, disabled]
+
+tokens:
+  current.background: bg.muted
+  hover.background: bg.subtle
+
+a11y:
+  role: link (with href) or button
+  name: 'Its content, or the label attribute.'
+  keyboard:
+    - key: Enter
+      action: Follows the link or activates the button.
+    - key: Space
+      action: Activates a button.
+  notes:
+    - 'A disabled link keeps role=link with aria-disabled and tabindex -1, and has no href.'
+    - 'Forced colors: the current page uses Highlight and HighlightText.'
+
+platforms:
+  web:
+    element: und-nav-item
+    cssClass: .und-nav-item
+    notes: 'The CSS twin uses .und-nav-item with __start, __label, __end, --sm, --lg, --disabled and aria-current=page.'
+  flutter:
+    mapping: 'ListTile in a Drawer.'
+  swiftui:
+    mapping: 'NavigationLink.'
+  compose:
+    mapping: 'NavigationDrawerItem.'
+  react-native:
+    mapping: 'Pressable with accessibilityState selected.'

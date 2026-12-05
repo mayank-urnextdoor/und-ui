@@ -23,6 +23,24 @@ export class UndDivider {
     return this.#el.orientation;
   }
 
+  /** Weight of the line: `subtle` (default) or `strong`. */
+  @Input()
+  set variant(value: UndDividerElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndDividerElement['variant'] {
+    return this.#el.variant;
+  }
+
+  /** Reaches past the container padding to its edges (`--und-divider-bleed`). */
+  @Input({ transform: booleanAttribute })
+  set fullBleed(value: boolean) {
+    this.#el.fullBleed = value;
+  }
+  get fullBleed(): UndDividerElement['fullBleed'] {
+    return this.#el.fullBleed;
+  }
+
   /** Purely visual: hides the divider from assistive technology. */
   @Input({ transform: booleanAttribute })
   set decorative(value: boolean) {

@@ -50,6 +50,42 @@ export class UndCarousel {
     return this.#el.loop;
   }
 
+  /** `slide` (default) shows one slide at a time; `scroll` shows a horizontal scroll strip of slides. */
+  @Input()
+  set layout(value: UndCarouselElement['layout']) {
+    this.#el.layout = value;
+  }
+  get layout(): UndCarouselElement['layout'] {
+    return this.#el.layout;
+  }
+
+  /** With `layout="scroll"`: how many slides fill one view. Unset (0) keeps each slide at its own width. */
+  @Input()
+  set slidesPerView(value: UndCarouselElement['slidesPerView']) {
+    this.#el.slidesPerView = value;
+  }
+  get slidesPerView(): UndCarouselElement['slidesPerView'] {
+    return this.#el.slidesPerView;
+  }
+
+  /** With `layout="scroll"` and `slides-per-view`: leave room so part of the next slide shows. */
+  @Input({ transform: booleanAttribute })
+  set peek(value: boolean) {
+    this.#el.peek = value;
+  }
+  get peek(): UndCarouselElement['peek'] {
+    return this.#el.peek;
+  }
+
+  /** With `layout="scroll"`: snap slides to the start edge. */
+  @Input({ transform: booleanAttribute })
+  set snap(value: boolean) {
+    this.#el.snap = value;
+  }
+  get snap(): UndCarouselElement['snap'] {
+    return this.#el.snap;
+  }
+
   /** Rotate automatically. Off by default; see the class description. */
   @Input({ transform: booleanAttribute })
   set autoplay(value: boolean) {

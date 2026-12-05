@@ -22,10 +22,16 @@ props:
     description: 'Width over height: 16/9, 4:3 or a number such as 1.5. Presets (1/1, 4/3, 3/2, 16/9, 21/9, 9/16, 3/4, 2/3) work before the element upgrades.'
   fit:
     type: enum
-    values: [cover, contain, fill]
+    values: [cover, contain, fill, center]
     default: cover
     attribute: fit
-    description: How an image or video fills the box.
+    description: 'How the child fills the box; center keeps its natural size, centered.'
+  shape:
+    type: enum
+    values: [rectangle, ellipse]
+    default: rectangle
+    attribute: shape
+    description: 'Shape of the box: ellipse clips it (a circle at 1/1), as in Astryx.'
 
 slots:
   default: The media or content to fit.

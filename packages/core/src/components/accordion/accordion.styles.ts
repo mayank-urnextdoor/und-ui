@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /** Shadow styles for `und-accordion` (the host only; items are light DOM). */
@@ -33,12 +34,13 @@ export const accordionLightStyles = css`
     :where(und-accordion) > details > summary {
       box-sizing: border-box;
       display: flex;
-      gap: 0.75rem;
+      gap: var(--und-space-2, 0.5rem);
       align-items: center;
       justify-content: space-between;
       min-block-size: var(--und-accordion-trigger-height, 3rem);
       padding-block: 0.5rem;
       padding-inline: 0;
+      font-size: var(--und-accordion-font-size, var(--und-text-body-lg-size, 1.125rem));
       font-weight: var(--und-accordion-font-weight, 600);
       line-height: 1.5;
       list-style: none;
@@ -75,7 +77,7 @@ export const accordionLightStyles = css`
     }
 
     :where(und-accordion) > details > summary:hover {
-      color: var(--und-accent-fg, #3f3ac0);
+      color: var(--und-fg-default, #1b1d22);
     }
 
     :where(und-accordion) > details > summary:focus-visible {

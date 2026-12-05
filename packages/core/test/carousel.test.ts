@@ -321,6 +321,140 @@ describe('und-carousel', () => {
   });
 });
 
+const CARDS = html`<div style="inline-size:200px;block-size:60px">Asha Rao</div>
+  <div style="inline-size:200px;block-size:60px">Ravi Menon</div>
+  <div style="inline-size:200px;block-size:60px">Meera Iyer</div>
+  <div style="inline-size:200px;block-size:60px">Kabir Shah</div>`;
+
+const viewportOf = (el: UndCarousel): HTMLElement =>
+  el.shadowRoot!.querySelector<HTMLElement>('.viewport')!;
+
+describe('und-carousel look', () => {
+  it('floats round previous/next pills over the slides and shows dots below', async () => {
+    const el = await mount();
+    const next = step(el, 'next');
+    const stage = el.shadowRoot!.querySelector('.stage')!;
+    expect(next.parentElement).toBe(stage);
+    expect(getComputedStyle(next).position).toBe('absolute');
+    expect(getComputedStyle(next).borderRadius).toBe('9999px');
+    expect(getComputedStyle(next).boxShadow).not.toBe('none');
+    // At the first slide the previous pill steps aside.
+    expect(getComputedStyle(step(el, 'previous')).opacity).toBe('0');
+    const [current, other] = tabs(el).map((dot) => getComputedStyle(dot, '::before'));
+    expect(parseFloat(current!.width)).toBeGreaterThan(parseFloat(other!.width));
+  });
+});
+
+describe('und-carousel layout="scroll"', () => {
+  it('shows every slide in a scroll strip and pages with next and previous', async () => {
+    const el = await mount(
+      html`<und-carousel layout="scroll" label="Team">${CARDS}</und-carousel>`,
+      'ltr',
+      '480px',
+    );
+    const viewport = viewportOf(el);
+    expect(visible(el)).toHaveLength(4);
+    expect(el.slides.some((slide) => slide.hasAttribute('inert'))).toBe(false);
+    expect(el.slides[0]!.getAttribute('role')).toBe('tabpanel');
+    expect(viewport.getAttribute('aria-live')).toBe('off');
+    await vi.waitFor(() => expect(viewport.getAttribute('tabindex')).toBe('0'));
+    expect(viewport.getAttribute('role')).toBe('group');
+    expect(viewport.getAttribute('aria-label')).toBe('Team');
+    expect(step(el, 'previous').getAttribute('aria-disabled')).toBe('true');
+    expect(step(el, 'next').hasAttribute('aria-disabled')).toBe(false);
+    await vi.waitFor(() => expect(viewport.classList.contains('fade-end')).toBe(true));
+    expect(viewport.classList.contains('fade-start')).toBe(false);
+    step(el, 'next').click();
+    await vi.waitFor(() => expect(viewport.scrollLeft).toBeGreaterThan(100));
+    await vi.waitFor(() => expect(step(el, 'previous').hasAttribute('aria-disabled')).toBe(false));
+    await vi.waitFor(() => expect(viewport.classList.contains('fade-start')).toBe(true));
+    await vi.waitFor(() => expect(el.index).toBeGreaterThan(0));
+    await expectNoAxeViolations(el);
+  });
+
+  it('follows the index and the picker with a scroll, and the index follows the reader', async () => {
+    await commands.undEmulateMedia({ reducedMotion: 'reduce' });
+    const el = await mount(
+      html`<und-carousel layout="scroll" label="Team">${CARDS}</und-carousel>`,
+      'ltr',
+      '320px',
+    );
+    const viewport = viewportOf(el);
+    const changes: number[] = [];
+    el.addEventListener('und-slide-change', (event) =>
+      changes.push((event as CustomEvent<{ index: number }>).detail.index),
+    );
+    tabs(el)[1]!.click();
+    await vi.waitFor(() => expect(viewport.scrollLeft).toBeGreaterThan(150));
+    expect(el.index).toBe(1);
+    // The reader scrolls back to the start: the index follows.
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    viewport.scrollLeft = 0;
+    await vi.waitFor(() => expect(el.index).toBe(0));
+    expect(changes).toEqual([1, 0]);
+  });
+
+  it('sizes slides with slides-per-view and leaves room with peek', async () => {
+    const el = await mount(
+      html`<und-carousel
+        layout="scroll"
+        slides-per-view="2"
+        label="Pairs"
+        style="--und-carousel-gap:0px;--und-carousel-peek:40px"
+        >${CARDS}</und-carousel
+      >`,
+      'ltr',
+      '400px',
+    );
+    await vi.waitFor(() => expect(el.slides[0]!.getBoundingClientRect().width).toBeCloseTo(200, 0));
+    el.peek = true;
+    await el.updateComplete;
+    await vi.waitFor(() => expect(el.slides[0]!.getBoundingClientRect().width).toBeCloseTo(180, 0));
+  });
+
+  it('snaps with snap and wraps with loop', async () => {
+    await commands.undEmulateMedia({ reducedMotion: 'reduce' });
+    const el = await mount(
+      html`<und-carousel layout="scroll" snap loop label="Team">${CARDS}</und-carousel>`,
+      'ltr',
+      '320px',
+    );
+    const viewport = viewportOf(el);
+    expect(getComputedStyle(viewport).scrollSnapType).toContain('mandatory');
+    await vi.waitFor(() => expect(step(el, 'previous').hasAttribute('aria-disabled')).toBe(false));
+    step(el, 'previous').click();
+    await vi.waitFor(() =>
+      expect(viewport.scrollLeft).toBeGreaterThanOrEqual(
+        viewport.scrollWidth - viewport.clientWidth - 1,
+      ),
+    );
+    await vi.waitFor(() => expect(el.index).toBe(3));
+  });
+
+  it('pages toward the start edge in RTL', async () => {
+    await commands.undEmulateMedia({ reducedMotion: 'reduce' });
+    const el = await mount(
+      html`<und-carousel layout="scroll" label="Team">${CARDS}</und-carousel>`,
+      'rtl',
+      '320px',
+    );
+    const viewport = viewportOf(el);
+    await vi.waitFor(() => expect(step(el, 'next').hasAttribute('aria-disabled')).toBe(false));
+    step(el, 'next').click();
+    await vi.waitFor(() => expect(viewport.scrollLeft).toBeLessThan(-100));
+  });
+
+  it('keeps the slide layout when the layout goes back', async () => {
+    const el = await mount(
+      html`<und-carousel layout="scroll" label="Team">${CARDS}</und-carousel>`,
+    );
+    el.layout = 'slide';
+    await el.updateComplete;
+    expect(visible(el)).toEqual(['Asha Rao']);
+    expect(viewportOf(el).hasAttribute('tabindex')).toBe(false);
+  });
+});
+
 function swipe(el: UndCarousel, dx: number, dy: number, pointerType = 'touch'): void {
   const viewport = el.shadowRoot!.querySelector('.viewport')!;
   const init = { pointerType, isPrimary: true, pointerId: 7, bubbles: true, composed: true };

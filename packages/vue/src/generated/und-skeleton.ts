@@ -15,6 +15,12 @@ export const UndSkeleton = defineComponent({
     shape: { type: String as PropType<UndSkeletonElement['shape']>, default: undefined },
     /** Number of text lines (`text` shape). The last of several lines is shorter. */
     lines: { type: Number as PropType<UndSkeletonElement['lines']>, default: undefined },
+    /** Corner radius: `none`/`0` square, `1` 4px, `2` 8px, `3`/`4` 12px (the default), `rounded` a pill. A circle stays round. */
+    radius: { type: String as PropType<UndSkeletonElement['radius']>, default: undefined },
+    /** Animation: `pulse` (a stepped fade), `shimmer` (a moving highlight) or `none`. */
+    effect: { type: String as PropType<UndSkeletonElement['effect']>, default: undefined },
+    /** Position in a group of skeletons; each step delays the fade by 100ms so the group fades in a wave. */
+    index: { type: Number as PropType<UndSkeletonElement['index']>, default: undefined },
   },
   emits: {
   },

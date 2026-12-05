@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -27,11 +28,14 @@ export const menuStyles = css`
       margin: 0;
       padding: var(--und-space-1, 0.25rem);
       overflow: auto;
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
-      border-radius: var(--und-menu-radius, var(--und-shape-popover, 0.5rem));
+      border: var(--und-menu-border-width, 0) solid var(--und-border-subtle, #d9dbe3);
+      border-radius: var(--und-menu-radius, var(--und-radius-xl, 0.75rem));
       background: var(--und-bg-raised, #fff);
       color: var(--und-fg-default, #1b1d26);
-      box-shadow: var(--und-shadow-2, 0 2px 4px #13151f0f, 0 4px 12px #13151f1a);
+      box-shadow: var(
+        --und-menu-shadow,
+        var(--und-shadow-1, 0 1px 1px #0000001a, 0 2px 8px #0000001a)
+      );
       font: inherit;
       line-height: var(--und-line-height-body, 1.5);
       opacity: 0;
@@ -86,7 +90,7 @@ export const menuItemStyles = css`
       min-block-size: max(2rem, var(--und-target-min, 24px));
       padding-block: var(--und-space-1, 0.25rem);
       padding-inline: var(--und-space-2, 0.5rem);
-      border-radius: var(--und-radius-sm, 0.25rem);
+      border-radius: var(--und-menu-item-radius, var(--und-radius-md, 0.5rem));
       color: var(--und-fg-default, #1b1d26);
       cursor: default;
       user-select: none;

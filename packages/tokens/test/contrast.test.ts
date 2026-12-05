@@ -21,7 +21,7 @@ describe('WCAG 2.2 AA contrast matrix (blocking)', () => {
   const contexts = resolveColorContexts(files());
 
   it('covers every theme and mode, standard and more contrast', () => {
-    expect(contexts.map(contextLabel)).toHaveLength(22);
+    expect(contexts.map(contextLabel)).toHaveLength(52);
   });
 
   it('every documented text/UI pair passes AA in every context', () => {
@@ -58,7 +58,7 @@ describe('WCAG 2.2 AA contrast matrix (blocking)', () => {
   });
 
   it('reduced transparency keeps glass text readable (opaque materials)', () => {
-    for (const theme of ['ujala', 'kesar', 'raat']) {
+    for (const theme of ['nabh', 'ujala', 'kesar', 'raat', 'gothic', 'y2k']) {
       const ctx = resolveContext(files(), { theme, mode: 'dark', transparency: 'reduced' });
       for (const r of evaluateContext(ctx))
         expect(r.pass, `${theme}: ${r.fg} on ${r.bg}`).toBe(true);

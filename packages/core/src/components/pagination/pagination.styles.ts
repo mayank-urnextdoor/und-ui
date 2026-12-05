@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -33,13 +34,13 @@ export const paginationStyles = css`
       min-block-size: var(--und-pagination-item-size, 2.25rem);
       margin: 0;
       padding-block: 0;
-      padding-inline: 0.5rem;
+      padding-inline: var(--und-space-2, 0.5rem);
       border: var(--und-border-width, 1px) solid transparent;
-      border-radius: var(--und-pagination-radius, var(--und-radius-control, 0.375rem));
+      border-radius: var(--und-pagination-radius, var(--und-radius-md, 0.5rem));
       background: transparent;
       color: var(--und-fg-default, #1a1d21);
       font: inherit;
-      font-size: var(--und-pagination-font-size, 1rem);
+      font-size: var(--und-pagination-font-size, var(--und-text-label-md-size, 0.875rem));
       font-variant-numeric: tabular-nums;
       line-height: 1.5;
       text-decoration: none;
@@ -48,7 +49,7 @@ export const paginationStyles = css`
     }
 
     .item:hover {
-      background: var(--und-bg-subtle, #f4f5f7);
+      background: var(--und-pagination-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
     }
 
     .item:focus-visible {
@@ -57,10 +58,9 @@ export const paginationStyles = css`
     }
 
     .item[aria-current='page'] {
-      border-color: var(--und-accent-fg, #1f4fd1);
-      background: var(--und-accent-bg, #e9edfb);
-      color: var(--und-accent-fg, #1f4fd1);
-      font-weight: 600;
+      background: var(--und-pagination-selected-bg, var(--und-bg-muted, rgb(0 0 0 / 6%)));
+      color: var(--und-fg-default, #1a1d21);
+      font-weight: var(--und-pagination-selected-font-weight, 500);
     }
 
     .item:disabled,

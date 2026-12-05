@@ -2,7 +2,17 @@ import { css, html, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
-import { createPart, idList, PART_ATTRIBUTE, renderError, renderLabel } from './field-helpers.js';
+import {
+  createPart,
+  idList,
+  PART_ATTRIBUTE,
+  renderError,
+  renderLabel,
+  type FieldStatusType,
+  type FieldStatusVariant,
+} from './field-helpers.js';
+
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { errorSummaryStyles } from './error-summary.styles.js';
 import { fieldStyles } from './form-field.styles.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
@@ -39,9 +49,12 @@ export class UndFormField extends UndElement {
 
   static override styles = css`
     :host {
+      --_status-overlap: calc(var(--und-control-height-md, 2.5rem) / 2);
+
       display: flex;
       flex-direction: column;
-      gap: var(--und-field-gap, 0.375rem);
+      gap: var(--und-field-gap, var(--und-space-1, 0.25rem));
+      isolation: isolate;
       min-inline-size: 0;
     }
 
@@ -56,6 +69,10 @@ export class UndFormField extends UndElement {
     error: {},
     required: { type: Boolean, reflect: true },
     optional: { type: Boolean, reflect: true },
+    status: { reflect: true },
+    statusMessage: { attribute: 'status-message' },
+    statusVariant: { attribute: 'status-variant', reflect: true },
+    labelHidden: { type: Boolean, attribute: 'label-hidden', reflect: true },
   };
 
   /**
@@ -89,6 +106,33 @@ export class UndFormField extends UndElement {
    */
   declare optional: boolean;
 
+  /**
+   * Non-blocking status: `warning` or `success` (or `error`, which marks the
+   * control invalid without a custom validity message). A non-empty `error`
+   * always wins.
+   * @attr status
+   */
+  declare status: FieldStatusType | undefined;
+
+  /**
+   * Message shown for `status`.
+   * @attr status-message
+   */
+  declare statusMessage: string | undefined;
+
+  /**
+   * `detached` (default: its own box with an icon) or `attached` (tucked
+   * under a bordered control such as a native input styled as a text field).
+   * @attr status-variant
+   */
+  declare statusVariant: FieldStatusVariant | undefined;
+
+  /**
+   * Hides the label and description visually; they stay in the accessibility tree.
+   * @attr label-hidden
+   */
+  declare labelHidden: boolean;
+
   readonly #id = createId('und-form-field');
   #label: HTMLElement | undefined;
   #description: HTMLElement | undefined;
@@ -101,6 +145,7 @@ export class UndFormField extends UndElement {
     super();
     this.required = false;
     this.optional = false;
+    this.labelHidden = false;
   }
 
   /** The wrapped control. */
@@ -149,19 +194,33 @@ export class UndFormField extends UndElement {
     this.#description.hidden = !description;
     control.setCustomValidity?.(this.error ?? '');
     const error = this.error || this.#nativeError;
-    renderError(this.#error, error);
+    const status: FieldStatusType | undefined = error
+      ? 'error'
+      : this.status === 'error' || this.status === 'warning' || this.status === 'success'
+        ? this.status
+        : undefined;
+    const message = error || (status ? (this.statusMessage ?? '') : '');
+    renderError(
+      this.#error,
+      message,
+      status ?? 'error',
+      this.statusVariant === 'attached' ? 'attached' : 'detached',
+    );
+    for (const part of [label, this.#description]) {
+      part.classList.toggle('und-field__label--hidden', this.labelHidden);
+    }
     const describedBy = idList(
       this.#authorDescribedBy.get(control),
       description ? this.#description.id : '',
-      error ? this.#error.id : '',
+      message ? this.#error.id : '',
     );
     if (describedBy) control.setAttribute('aria-describedby', describedBy);
     else control.removeAttribute('aria-describedby');
-    if (error) control.setAttribute('aria-invalid', 'true');
+    if (status === 'error') control.setAttribute('aria-invalid', 'true');
     else control.removeAttribute('aria-invalid');
     if (label instanceof HTMLLabelElement) label.htmlFor = control.id;
     else if (this.label) control.setAttribute('aria-labelledby', label.id);
-    this.setCustomState('invalid', Boolean(error));
+    this.setCustomState('invalid', status === 'error');
   }
 
   /** @internal Form reset: the native control resets itself; clear its message. */

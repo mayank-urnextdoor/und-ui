@@ -14,8 +14,10 @@ const CONSUMERS = ['core/src', 'css/src', 'tailwind']
   .map((p) => join(PACKAGES, p))
   .filter((p) => existsSync(p));
 const COMPONENT_HOOKS =
-  /^--und-(button|input|dialog|drawer|popover|tooltip|menu|toast|tabs|card|badge|switch|checkbox|avatar|icon-button|link|divider|spinner|progress|skeleton|field|text-field|textarea|radio|radio-group|slider|accordion|alert|breadcrumb|pagination|table|listbox|token|aspect-ratio|stack|grid|center|section|scroll-area|app-shell|form-layout|resize-handle|heading|kbd|code|blockquote|list|metadata-list|empty-state|status-dot|timestamp|thumbnail|icon|banner|info-tip|bottom-sheet|lightbox|hover-card|command-palette|carousel|chat|citation|markdown|timer|side-nav|top-nav|mobile-nav|outline|overflow-list|tree-list|tab-menu|calendar|date-input|toolbar|stepper|step|segmented-control|file-input|selectable-card)-/;
-const COMPONENT_HOOK_BARE = /^--und-aspect-ratio$/;
+  /^--und-(button|input|dialog|drawer|popover|tooltip|menu|toast|tabs|card|badge|switch|checkbox|avatar|icon-button|link|divider|spinner|progress|skeleton|field|text-field|textarea|radio|radio-group|slider|accordion|alert|breadcrumb|pagination|table|listbox|token|aspect-ratio|stack|grid|center|section|scroll-area|app-shell|form-layout|resize-handle|heading|kbd|code|blockquote|list|metadata-list|empty-state|status-dot|timestamp|thumbnail|icon|banner|info-tip|bottom-sheet|lightbox|hover-card|command-palette|carousel|chat|citation|markdown|timer|side-nav|top-nav|mobile-nav|outline|overflow-list|tree-list|tab-menu|calendar|date-input|toolbar|stepper|step|segmented-control|file-input|selectable-card|indicator|item|layout|more-menu|nav-icon|nav-item|nav-menu|number-input|power-search|snap-paging|swipe-action|swipe)-/;
+// Bare hooks that always carry a literal fallback (not yet shipped as tokens).
+const COMPONENT_HOOK_BARE =
+  /^--und-(aspect-ratio|space-0-5|border-danger|fg-danger|text-(label|supporting)-(size|leading))$/;
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {

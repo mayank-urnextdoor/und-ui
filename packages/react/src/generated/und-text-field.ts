@@ -8,7 +8,11 @@ import type { UndTextField as UndTextFieldElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndTextFieldProps
-  extends Omit<HTMLAttributes<UndTextFieldElement>, 'type' | 'value' | 'defaultValue' | 'size' | 'readOnly' | 'placeholder' | 'autocomplete' | 'inputMode' | 'enterKeyHint' | 'minLength' | 'maxLength' | 'pattern' | 'min' | 'max' | 'step' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndTextFieldElement>, 'clearable' | 'loading' | 'type' | 'value' | 'defaultValue' | 'size' | 'readOnly' | 'placeholder' | 'autocomplete' | 'inputMode' | 'enterKeyHint' | 'minLength' | 'maxLength' | 'pattern' | 'min' | 'max' | 'step' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onUndClear' | 'onInput' | 'onChange'> {
+  /** Shows a clear button while the input has a value. */
+  clearable?: UndTextFieldElement['clearable'];
+  /** Shows a spinner at the end of the input (async validation, search). */
+  loading?: UndTextFieldElement['loading'];
   /** Input type. */
   type?: UndTextFieldElement['type'];
   /** Current value. The `value` attribute also sets the default value that a form reset restores, as on a native input. */
@@ -53,6 +57,18 @@ export interface UndTextFieldProps
   disabled?: UndTextFieldElement['disabled'];
   /** Name submitted with the form data. */
   name?: UndTextFieldElement['name'];
+  /** Validation status without blocking submission: `warning` or `success` (or `error`, which marks the control invalid like `error` does, without a custom validity message). Colours the border, shows a status icon and the `status-message`. A non-empty `error` always wins. */
+  status?: UndTextFieldElement['status'];
+  /** Message shown for `status` (announced with a hidden "Warning:" or "Success:" prefix). */
+  statusMessage?: UndTextFieldElement['statusMessage'];
+  /** Where the status message sits: `attached` (tucked under the bordered control) or `detached` (its own box with an icon). Defaults per control. */
+  statusVariant?: UndTextFieldElement['statusVariant'];
+  /** Hides the label and description visually; they stay in the accessibility tree (use for search boxes whose icon says enough). */
+  labelHidden?: UndTextFieldElement['labelHidden'];
+  /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader); fields do not bundle it. */
+  labelTooltip?: UndTextFieldElement['labelTooltip'];
+  /** The clear button emptied the input (an `input` event fires too). */
+  onUndClear?: (event: UndEvent<CustomEvent<unknown>, UndTextFieldElement>) => void;
   /** Native `input` from the inner `<input>`, bubbling through the host. `event.isComposing` is true during IME composition. */
   onInput?: (event: UndEvent<InputEvent, UndTextFieldElement>) => void;
   /** Native `change`: fires when the value is committed, never in the middle of IME composition. */
@@ -62,12 +78,13 @@ export interface UndTextFieldProps
 
 /** A labelled single-line text input with description and error. */
 export function UndTextField(props: UndTextFieldProps): ReactElement {
-  const { onInput, onChange, ref, ...rest } = props;
+  const { onUndClear, onInput, onChange, ref, ...rest } = props;
   // Controlled when `value` is set: a change the handler rejects is undone.
   const controlled = useControlledProp<UndTextFieldElement, 'value'>('value', props.value, ref);
   return createElement('und-text-field', {
     ...rest,
     ref: controlled.ref,
+    'onund-clear': onUndClear,
     'oninput': (event: UndEvent<InputEvent, UndTextFieldElement>) => {
       onInput?.(event);
       controlled.settle();

@@ -1,7 +1,9 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 
-export type AspectFit = 'cover' | 'contain' | 'fill';
+export type AspectFit = 'cover' | 'contain' | 'fill' | 'center';
+export type AspectShape = 'rectangle' | 'ellipse';
 
 /** `16/9`, `16:9` or a single number such as `1.5`: nothing else reaches the CSSOM. */
 const RATIO = /^(\d+(?:\.\d+)?)\s*(?:[/:]\s*(\d+(?:\.\d+)?))?$/;
@@ -14,6 +16,10 @@ const RATIO = /^(\d+(?:\.\d+)?)\s*(?:[/:]\s*(\d+(?:\.\d+)?))?$/;
  * Presets (`1/1`, `4/3`, `3/2`, `16/9`, `21/9`, `9/16`, `3/4`, `2/3`) are
  * plain CSS and work before the element upgrades; any other ratio is
  * applied by script.
+ *
+ * As in the Astryx AspectRatio, `shape="ellipse"` clips the box to an
+ * ellipse (a circle at `1/1`) and `fit="center"` keeps the child at its
+ * natural size, centered.
  *
  * @summary A box with a fixed aspect ratio that fills slotted media.
  * @tag und-aspect-ratio
@@ -29,15 +35,24 @@ export class UndAspectRatio extends UndElement {
   static override properties = {
     ratio: { reflect: true },
     fit: { reflect: true },
+    shape: { reflect: true },
   };
 
   static override styles = css`
     @layer und.components {
       :host {
         display: block;
+        position: relative;
+        flex-shrink: 0;
+        box-sizing: border-box;
         aspect-ratio: var(--und-aspect-ratio, var(--_ratio, 1 / 1));
-        overflow: hidden;
+        overflow: clip;
         min-inline-size: 0;
+        min-block-size: 0;
+      }
+
+      :host([shape='ellipse']) {
+        border-radius: 50%;
       }
 
       :host([hidden]) {
@@ -91,6 +106,18 @@ export class UndAspectRatio extends UndElement {
       :host([fit='fill']) {
         --und-aspect-ratio-fit: fill;
       }
+
+      :host([fit='center']) {
+        display: grid;
+        place-items: center;
+      }
+
+      :host([fit='center']) ::slotted(*) {
+        inline-size: auto;
+        block-size: auto;
+        max-inline-size: 100%;
+        max-block-size: 100%;
+      }
     }
   `;
 
@@ -101,10 +128,17 @@ export class UndAspectRatio extends UndElement {
   declare ratio: string | undefined;
 
   /**
-   * How an image or video fills the box: `cover` (default), `contain`, `fill`.
+   * How the child fills the box: `cover` (default), `contain`, `fill`, or
+   * `center` (natural size, centered).
    * @attr fit
    */
   declare fit: AspectFit | undefined;
+
+  /**
+   * Shape of the box: `rectangle` (default) or `ellipse` (a circle at `1/1`).
+   * @attr shape
+   */
+  declare shape: AspectShape | undefined;
 
   protected override updated(changed: PropertyValues<this>): void {
     if (!changed.has('ratio')) return;

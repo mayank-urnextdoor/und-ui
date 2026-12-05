@@ -4,6 +4,7 @@
  *   vars         same shape, every leaf is var(--und-...) for runtime theming
  *   getTokens()  any resolver input; built from per-context diffs
  */
+import { DEFAULT_THEME } from '../../themes/definitions.js';
 import type { Context } from '../../dtcg/engine.js';
 import { cssName } from '../css-values.js';
 import { fluidClamp, hex8 } from '../css-values.js';
@@ -223,7 +224,7 @@ function apply(tree, diff) {
  * Values match the CSS output for the same attributes (radius and tempo applied).
  */
 export function getTokens(input = {}) {
-  const theme = input.theme ?? 'ujala';
+  const theme = input.theme ?? ${JSON.stringify(DEFAULT_THEME)};
   const meta = themes.find((t) => t.name === theme);
   if (!meta) throw new Error('Unknown UND theme: ' + theme);
   const mode = meta.modes.includes(input.mode ?? 'light') ? (input.mode ?? 'light') : meta.modes[0];

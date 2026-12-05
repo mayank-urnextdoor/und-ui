@@ -7,15 +7,17 @@ import '@und-ui/core/icon.js';
 import type { UndIcon as UndIconElement } from '@und-ui/core';
 
 export interface UndIconProps
-  extends Omit<HTMLAttributes<UndIconElement>, 'name' | 'definition' | 'label' | 'size' | 'flipRtl'> {
+  extends Omit<HTMLAttributes<UndIconElement>, 'name' | 'definition' | 'label' | 'size' | 'tone' | 'flipRtl'> {
   /** Name of a registered icon. */
   name?: UndIconElement['name'];
   /** An icon given directly (property only): path data, an array of `[tag, attributes]` nodes or `{ viewBox, nodes }`. Wins over `name`. */
   definition?: UndIconElement['definition'];
   /** Accessible name. Without it the icon is decorative and hidden from assistive technology. */
   label?: UndIconElement['label'];
-  /** Fixed size; without it the icon is `1em` (or `--und-icon-size`). */
+  /** Fixed size: `xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32 px (`xsm` is an alias of `xs`). Without it the icon is `1em` (or `--und-icon-size`). */
   size?: UndIconElement['size'];
+  /** Color from the theme: primary, secondary, tertiary, disabled, accent, info, success, warning, danger (or error), or a hue (blue, red, green, gray, cyan, teal, yellow, orange, pink, purple). Unset inherits the text color. */
+  tone?: UndIconElement['tone'];
   /** Mirrors the icon in right-to-left text (arrows, chevrons, "back"). */
   flipRtl?: UndIconElement['flipRtl'];
   ref?: Ref<UndIconElement>;

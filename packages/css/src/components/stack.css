@@ -1,16 +1,25 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-stack: the CSS-only twin of <und-stack>. A column by default.
  *
  *   <div class="und-stack und-stack--gap-4">...</div>
  *   <div class="und-stack und-stack--row und-stack--gap-2 und-stack--align-center und-stack--wrap">...</div>
  *
- * Gap modifiers take a space token step: .und-stack--gap-0 to --gap-32.
+ * Gap modifiers take a space step: .und-stack--gap-0, --gap-0-5, --gap-1,
+ * --gap-1-5, --gap-2 ... --gap-32. --horizontal is an alias of --row.
+ * --h-* and --v-* align on the physical axes whatever the direction (Astryx
+ * hAlign / vAlign). Padding: --padding-N, --padding-inline-N and
+ * --padding-block-N for N in 0, 0-5, 1, 1-5, 2, 3, 4, 5, 6, 8, 10, 12 (the
+ * element also takes per-side padding attributes). --wrap-reverse, --nowrap
+ * and --scrollable match the element attributes.
  */
 @layer und.components {
   .und-stack {
     display: flex;
     flex-direction: column;
     gap: var(--und-stack-gap, var(--und-space-4, 1rem));
+    box-sizing: border-box;
     min-inline-size: 0;
   }
 
@@ -18,12 +27,25 @@
     display: inline-flex;
   }
 
-  .und-stack--row {
+  .und-stack--row,
+  .und-stack--horizontal {
     flex-direction: row;
   }
 
   .und-stack--wrap {
     flex-wrap: wrap;
+  }
+
+  .und-stack--nowrap {
+    flex-wrap: nowrap;
+  }
+
+  .und-stack--wrap-reverse {
+    flex-wrap: wrap-reverse;
+  }
+
+  .und-stack--scrollable {
+    overflow: auto;
   }
 
   .und-stack--align-start {
@@ -70,12 +92,100 @@
     justify-content: space-evenly;
   }
 
+  .und-stack:is(.und-stack--row, .und-stack--horizontal).und-stack--h-start {
+    justify-content: flex-start;
+  }
+
+  .und-stack:is(.und-stack--row, .und-stack--horizontal).und-stack--h-center {
+    justify-content: center;
+  }
+
+  .und-stack:is(.und-stack--row, .und-stack--horizontal).und-stack--h-end {
+    justify-content: flex-end;
+  }
+
+  .und-stack:is(.und-stack--row, .und-stack--horizontal).und-stack--h-between {
+    justify-content: space-between;
+  }
+
+  .und-stack:is(.und-stack--row, .und-stack--horizontal).und-stack--h-around {
+    justify-content: space-around;
+  }
+
+  .und-stack:is(.und-stack--row, .und-stack--horizontal).und-stack--h-evenly {
+    justify-content: space-evenly;
+  }
+
+  .und-stack:is(.und-stack--row, .und-stack--horizontal).und-stack--v-start {
+    align-items: flex-start;
+  }
+
+  .und-stack:is(.und-stack--row, .und-stack--horizontal).und-stack--v-center {
+    align-items: center;
+  }
+
+  .und-stack:is(.und-stack--row, .und-stack--horizontal).und-stack--v-end {
+    align-items: flex-end;
+  }
+
+  .und-stack:is(.und-stack--row, .und-stack--horizontal).und-stack--v-stretch {
+    align-items: stretch;
+  }
+
+  .und-stack:not(.und-stack--row, .und-stack--horizontal).und-stack--h-start {
+    align-items: flex-start;
+  }
+
+  .und-stack:not(.und-stack--row, .und-stack--horizontal).und-stack--h-center {
+    align-items: center;
+  }
+
+  .und-stack:not(.und-stack--row, .und-stack--horizontal).und-stack--h-end {
+    align-items: flex-end;
+  }
+
+  .und-stack:not(.und-stack--row, .und-stack--horizontal).und-stack--h-stretch {
+    align-items: stretch;
+  }
+
+  .und-stack:not(.und-stack--row, .und-stack--horizontal).und-stack--v-start {
+    justify-content: flex-start;
+  }
+
+  .und-stack:not(.und-stack--row, .und-stack--horizontal).und-stack--v-center {
+    justify-content: center;
+  }
+
+  .und-stack:not(.und-stack--row, .und-stack--horizontal).und-stack--v-end {
+    justify-content: flex-end;
+  }
+
+  .und-stack:not(.und-stack--row, .und-stack--horizontal).und-stack--v-between {
+    justify-content: space-between;
+  }
+
+  .und-stack:not(.und-stack--row, .und-stack--horizontal).und-stack--v-around {
+    justify-content: space-around;
+  }
+
+  .und-stack:not(.und-stack--row, .und-stack--horizontal).und-stack--v-evenly {
+    justify-content: space-evenly;
+  }
+
   .und-stack--gap-0 {
     gap: var(--und-stack-gap, var(--und-space-0, 0));
   }
 
+  .und-stack--gap-0-5 {
+    gap: var(--und-stack-gap, 0.125rem);
+  }
+
   .und-stack--gap-1 {
     gap: var(--und-stack-gap, var(--und-space-1, 0.25rem));
+  }
+
+  .und-stack--gap-1-5 {
+    gap: var(--und-stack-gap, 0.375rem);
   }
 
   .und-stack--gap-2 {
@@ -125,6 +235,150 @@
   .und-stack--gap-32 {
     gap: var(--und-stack-gap, var(--und-space-32, 8rem));
   }
+
+  .und-stack--padding-0 {
+    padding: 0;
+  }
+
+  .und-stack--padding-0-5 {
+    padding: 0.125rem;
+  }
+
+  .und-stack--padding-1 {
+    padding: var(--und-space-1, 0.25rem);
+  }
+
+  .und-stack--padding-1-5 {
+    padding: 0.375rem;
+  }
+
+  .und-stack--padding-2 {
+    padding: var(--und-space-2, 0.5rem);
+  }
+
+  .und-stack--padding-3 {
+    padding: var(--und-space-3, 0.75rem);
+  }
+
+  .und-stack--padding-4 {
+    padding: var(--und-space-4, 1rem);
+  }
+
+  .und-stack--padding-5 {
+    padding: var(--und-space-5, 1.25rem);
+  }
+
+  .und-stack--padding-6 {
+    padding: var(--und-space-6, 1.5rem);
+  }
+
+  .und-stack--padding-8 {
+    padding: var(--und-space-8, 2rem);
+  }
+
+  .und-stack--padding-10 {
+    padding: var(--und-space-10, 2.5rem);
+  }
+
+  .und-stack--padding-12 {
+    padding: var(--und-space-12, 3rem);
+  }
+
+  .und-stack--padding-inline-0 {
+    padding-inline: 0;
+  }
+
+  .und-stack--padding-inline-0-5 {
+    padding-inline: 0.125rem;
+  }
+
+  .und-stack--padding-inline-1 {
+    padding-inline: var(--und-space-1, 0.25rem);
+  }
+
+  .und-stack--padding-inline-1-5 {
+    padding-inline: 0.375rem;
+  }
+
+  .und-stack--padding-inline-2 {
+    padding-inline: var(--und-space-2, 0.5rem);
+  }
+
+  .und-stack--padding-inline-3 {
+    padding-inline: var(--und-space-3, 0.75rem);
+  }
+
+  .und-stack--padding-inline-4 {
+    padding-inline: var(--und-space-4, 1rem);
+  }
+
+  .und-stack--padding-inline-5 {
+    padding-inline: var(--und-space-5, 1.25rem);
+  }
+
+  .und-stack--padding-inline-6 {
+    padding-inline: var(--und-space-6, 1.5rem);
+  }
+
+  .und-stack--padding-inline-8 {
+    padding-inline: var(--und-space-8, 2rem);
+  }
+
+  .und-stack--padding-inline-10 {
+    padding-inline: var(--und-space-10, 2.5rem);
+  }
+
+  .und-stack--padding-inline-12 {
+    padding-inline: var(--und-space-12, 3rem);
+  }
+
+  .und-stack--padding-block-0 {
+    padding-block: 0;
+  }
+
+  .und-stack--padding-block-0-5 {
+    padding-block: 0.125rem;
+  }
+
+  .und-stack--padding-block-1 {
+    padding-block: var(--und-space-1, 0.25rem);
+  }
+
+  .und-stack--padding-block-1-5 {
+    padding-block: 0.375rem;
+  }
+
+  .und-stack--padding-block-2 {
+    padding-block: var(--und-space-2, 0.5rem);
+  }
+
+  .und-stack--padding-block-3 {
+    padding-block: var(--und-space-3, 0.75rem);
+  }
+
+  .und-stack--padding-block-4 {
+    padding-block: var(--und-space-4, 1rem);
+  }
+
+  .und-stack--padding-block-5 {
+    padding-block: var(--und-space-5, 1.25rem);
+  }
+
+  .und-stack--padding-block-6 {
+    padding-block: var(--und-space-6, 1.5rem);
+  }
+
+  .und-stack--padding-block-8 {
+    padding-block: var(--und-space-8, 2rem);
+  }
+
+  .und-stack--padding-block-10 {
+    padding-block: var(--und-space-10, 2.5rem);
+  }
+
+  .und-stack--padding-block-12 {
+    padding-block: var(--und-space-12, 3rem);
+  }
 }
 
 /* Before upgrade: same layout as the upgraded element, so nothing shifts. */
@@ -135,7 +389,8 @@
     gap: var(--und-stack-gap, var(--und-space-4, 1rem));
   }
 
-  und-stack:not(:defined)[direction='row'] {
+  und-stack:not(:defined)[direction='row'],
+  und-stack:not(:defined)[direction='horizontal'] {
     flex-direction: row;
   }
 

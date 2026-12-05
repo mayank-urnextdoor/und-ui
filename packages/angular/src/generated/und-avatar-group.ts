@@ -32,13 +32,22 @@ export class UndAvatarGroup {
     return this.#el.max;
   }
 
-  /** Size of the "+N" counter; match it to the avatars. */
+  /** Size of the overlap and of the "+N" counter; match it to the avatars. */
   @Input()
   set size(value: UndAvatarGroupElement['size']) {
     this.#el.size = value;
   }
   get size(): UndAvatarGroupElement['size'] {
     return this.#el.size;
+  }
+
+  /** Corner style of the rings and the "+N" counter; match it to the avatars. */
+  @Input()
+  set shape(value: UndAvatarGroupElement['shape']) {
+    this.#el.shape = value;
+  }
+  get shape(): UndAvatarGroupElement['shape'] {
+    return this.#el.shape;
   }
 
   /** Spoken text of the counter; `{count}` is replaced by the hidden count. */

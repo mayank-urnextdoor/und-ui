@@ -20,6 +20,9 @@ interface FontFile {
 }
 interface Family {
   id: string;
+  /** Static weights of one family share a CSS file (and licence folder) named by `css`. */
+  css?: string;
+  weight?: number;
   family: string;
   display: string;
   axes: Record<string, [number, number, number]>;
@@ -35,7 +38,10 @@ const sources = JSON.parse(readFileSync(join(PKG, 'sources.json'), 'utf8')) as {
   upstream: { rawBase: string };
   families: { id: string; source: { path: string; sha256: string } }[];
   budgets: { latin: number; indic: number; other: number; total: number };
+  themes: Record<string, string[] | string>;
 };
+const cssId = (fam: Family) => fam.css ?? fam.id;
+const cssIds = [...new Set(manifest.families.map(cssId))];
 const sha256 = (buf: Buffer) => createHash('sha256').update(buf).digest('hex');
 const allFiles = manifest.families.flatMap((f) => f.files);
 const INDIC_SUBSETS = new Set([
@@ -111,7 +117,10 @@ describe('CSS', async () => {
   const generated = (await generate()) as Map<string, string>;
 
   it('css/ matches what scripts/build-css.mjs generates', () => {
-    const onDisk = readdirSync(join(PKG, 'css')).sort();
+    const onDisk = readdirSync(join(PKG, 'css'), { recursive: true })
+      .map((f) => String(f).replaceAll('\\', '/'))
+      .filter((f) => f.endsWith('.css'))
+      .sort();
     expect(onDisk).toEqual([...generated.keys()].sort());
     for (const [name, css] of generated) {
       expect(readFileSync(join(PKG, 'css', name), 'utf8'), name).toBe(css);
@@ -120,8 +129,8 @@ describe('CSS', async () => {
 
   it('every @font-face has font-display, a woff2 src that exists and a unicode-range', () => {
     let faces = 0;
-    for (const fam of manifest.families) {
-      const css = generated.get(`${fam.id}.css`)!;
+    for (const id of cssIds) {
+      const css = generated.get(`${id}.css`)!;
       for (const block of css.match(/@font-face \{[^}]+\}/g) ?? []) {
         if (block.includes('local(')) continue;
         faces++;
@@ -160,10 +169,36 @@ describe('CSS', async () => {
   });
 
   it('index.css and indic.css import the family files', () => {
-    for (const fam of manifest.families) {
-      expect(generated.get('index.css')).toContain(`@import './${fam.id}.css';`);
+    for (const id of cssIds) {
+      expect(generated.get('index.css')).toContain(`@import './${id}.css';`);
     }
     expect(generated.get('indic.css')).toContain("@import './noto-sans-tamil.css';");
     expect(generated.get('indic.css')).not.toContain('inter.css');
+  });
+
+  it('static weights share one file with one face per weight and subset', () => {
+    const poppins = generated.get('poppins.css')!;
+    for (const w of [400, 500, 600, 700]) expect(poppins).toContain(`font-weight: ${w};`);
+    expect(poppins.match(/font-family: 'Poppins Fallback'/g)).toHaveLength(1);
+    expect(generated.has('poppins-400.css')).toBe(false);
+  });
+
+  it('each theme file imports exactly the families of that theme', () => {
+    const themes = Object.entries(sources.themes).filter(([k]) => !k.startsWith('$'));
+    expect(themes.map(([k]) => k).sort()).toEqual([
+      'butter',
+      'chocolate',
+      'gothic',
+      'matcha',
+      'neutral',
+      'stone',
+      'y2k',
+    ]);
+    for (const [theme, ids] of themes) {
+      const css = generated.get(`themes/${theme}.css`)!;
+      const imports = [...css.matchAll(/@import '\.\.\/([a-z0-9-]+)\.css';/g)].map((m) => m[1]);
+      expect(imports, theme).toEqual(ids);
+      for (const id of ids as string[]) expect(cssIds, `${theme}: ${id}`).toContain(id);
+    }
   });
 });

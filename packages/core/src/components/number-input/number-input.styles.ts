@@ -5,46 +5,70 @@ import { css } from 'lit';
 /** Light-DOM styles, identical to `@und-ui/css` (number-input.css). */
 export const numberInputStyles = css`
   @layer und.components {
-    .und-number-input {
-      padding-inline: 0;
-      overflow: hidden;
+    .und-number-input:has(> .und-number-input__steppers:not([hidden])) {
+      padding-inline-end: 0;
     }
 
     .und-number-input__input {
-      padding-inline: var(--und-control-gap, 0.5rem);
       font-variant-numeric: tabular-nums;
-      text-align: center;
+    }
+
+    .und-number-input__units {
+      flex: none;
+      color: var(--und-fg-muted, #62646e);
+    }
+
+    .und-number-input__units[hidden],
+    .und-number-input__steppers[hidden] {
+      display: none;
+    }
+
+    .und-number-input__steppers {
+      display: flex;
+      flex: none;
+      flex-direction: column-reverse;
+      align-self: stretch;
+      inline-size: var(--und-number-input-stepper-width, var(--und-space-4, 1rem));
+      margin-block: calc(-1 * var(--und-space-1, 0.25rem));
+      border-inline-start: var(--und-border-width, 1px) solid var(--und-border-control, #898c96);
+      border-start-end-radius: var(--und-shape-control, 0.375rem);
+      border-end-end-radius: var(--und-shape-control, 0.375rem);
+      overflow: hidden;
     }
 
     .und-number-input__button {
       box-sizing: border-box;
-      display: inline-grid;
-      place-items: center;
-      align-self: stretch;
-      min-inline-size: max(
-        var(--und-target-min, 24px),
-        var(--_height) - var(--und-border-width, 1px) * 2
-      );
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 0;
       margin: 0;
       padding: 0;
       border: 0;
-      border-radius: 0;
-      background: transparent;
-      color: var(--und-fg-default, #23252c);
-      font: inherit;
-      font-size: var(--und-text-body-lg-size, 1.125rem);
-      line-height: 1;
+      background: var(--und-bg-surface, #fff);
+      color: var(--und-fg-muted, #62646e);
       cursor: pointer;
       user-select: none;
-      transition: background-color var(--und-motion-hover, 130ms) ease;
+      transition: background-color var(--und-duration-fast, 175ms) var(--und-ease-enter, ease);
+    }
+
+    .und-number-input__button + .und-number-input__button {
+      border-block-end: var(--und-border-width, 1px) solid var(--und-border-control, #898c96);
+    }
+
+    .und-number-input__button svg {
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
     }
 
     .und-number-input__button:hover {
-      background: var(--und-bg-muted, #f1f2f6);
+      background: var(--und-bg-muted-hover, #e8e9ee);
+      color: var(--und-fg-default, #23252c);
     }
 
     .und-number-input__button:active {
-      background: var(--und-bg-muted-hover, #e4e6ee);
+      background: var(--und-bg-muted-active, #dddfe6);
     }
 
     .und-number-input__button:focus-visible {
@@ -53,22 +77,18 @@ export const numberInputStyles = css`
     }
 
     .und-number-input__button:disabled {
-      background: transparent;
+      background: var(--und-bg-surface, #fff);
       color: var(--und-fg-disabled, #9a9ca6);
-      cursor: not-allowed;
-    }
-
-    .und-number-input .und-text-field__adornment {
-      align-self: stretch;
-    }
-
-    .und-number-input .und-text-field__adornment[hidden] {
-      display: none;
+      cursor: default;
     }
 
     @media (pointer: coarse) {
-      .und-number-input__button {
-        min-inline-size: var(--und-target-min-coarse, 44px);
+      .und-number-input__steppers {
+        display: none;
+      }
+
+      .und-number-input:has(> .und-number-input__steppers) {
+        padding-inline-end: var(--und-space-2, 0.5rem);
       }
     }
 
@@ -102,7 +122,7 @@ export const numberInputStyles = css`
   @layer und.base {
     und-number-input:not(:defined) {
       display: block;
-      min-block-size: calc(1.4 * 0.875rem + 0.375rem + 2.5rem);
+      min-block-size: calc(1.4286 * 0.875rem + 0.25rem + 2.5rem);
     }
   }
 `;

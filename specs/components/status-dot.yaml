@@ -25,6 +25,17 @@ props:
     type: string
     attribute: label
     description: 'Accessible name of a dot with no visible text. Ignored when the element has text.'
+  shape:
+    type: enum
+    values: [auto, dot]
+    default: auto
+    attribute: shape
+    description: '`auto` draws a different shape per tone; `dot` a round dot for every tone (only next to visible text).'
+  pulse:
+    type: boolean
+    default: false
+    attribute: pulse
+    description: 'Pulses the dot to show ongoing activity (still under reduced motion).'
 
 slots:
   default: 'Optional visible status text; the dot is then decorative.'

@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -39,39 +40,59 @@ export const tabMenuStyles = css`
       gap: 0.5em;
       align-items: center;
       justify-content: center;
-      min-block-size: var(--und-tab-menu-height, 2.5rem);
+      min-block-size: var(--und-tab-menu-height, 2.25rem);
       min-inline-size: var(--und-target-min, 24px);
       margin-block-end: calc(-1 * var(--und-border-width, 1px));
       padding-block: 0;
-      padding-inline: var(--und-tab-menu-padding-inline, 1rem);
-      border-block-end: var(--und-tab-menu-indicator-width, 2px) solid var(--_indicator);
+      padding-inline: var(--und-tab-menu-padding-inline, var(--und-space-3, 0.75rem));
+      border-block-end: 0;
+      border-radius: var(--und-tab-menu-radius, var(--und-radius-md, 0.5rem));
+      background-color: transparent;
+      background-image: linear-gradient(var(--_indicator), var(--_indicator));
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-size: calc(
+          100% - 2 * var(--und-tab-menu-padding-inline, var(--und-space-3, 0.75rem))
+        )
+        var(--und-tab-menu-indicator-width, 2px);
       color: var(--und-fg-muted, #5b616e);
-      font-weight: var(--und-tab-menu-font-weight, 600);
+      font-size: var(--und-text-body-sm-size, 0.875rem);
+      font-weight: var(--und-tab-menu-font-weight, 400);
       line-height: 1.5;
       text-decoration: none;
       white-space: nowrap;
       -webkit-tap-highlight-color: transparent;
       transition:
         color var(--und-duration-fast, 120ms) ease,
-        border-color var(--und-duration-fast, 120ms) ease;
+        background-color var(--und-duration-fast, 120ms) ease;
     }
 
     :host([orientation='vertical']) ::slotted(a) {
       justify-content: flex-start;
       margin-block-end: 0;
       margin-inline-end: calc(-1 * var(--und-border-width, 1px));
-      border-block-end-width: 0;
-      border-inline-end: var(--und-tab-menu-indicator-width, 2px) solid var(--_indicator);
+      background-position: right center;
+      background-size: var(--und-tab-menu-indicator-width, 2px) calc(100% - 1rem);
+    }
+
+    :host([orientation='vertical']) ::slotted(a:dir(rtl)) {
+      background-position: left center;
     }
 
     ::slotted(a:hover) {
+      background-color: var(--und-tab-menu-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1b1d22);
+    }
+
+    ::slotted(a:active) {
+      background-color: var(--und-tab-menu-pressed-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 10%)));
     }
 
     ::slotted(a[aria-current]:not([aria-current='false'])) {
       --_indicator: var(--und-tab-menu-indicator-color, var(--und-accent-solid, #504bf2));
 
       color: var(--und-fg-default, #1b1d22);
+      font-weight: var(--und-tab-menu-selected-font-weight, 600);
     }
 
     ::slotted(a:focus-visible) {
@@ -86,7 +107,10 @@ export const tabMenuStyles = css`
 
     @media (pointer: coarse) {
       ::slotted(a) {
-        min-block-size: max(var(--und-tab-menu-height, 2.5rem), var(--und-target-min-coarse, 44px));
+        min-block-size: max(
+          var(--und-tab-menu-height, 2.25rem),
+          var(--und-target-min-coarse, 44px)
+        );
       }
     }
 
@@ -106,12 +130,12 @@ export const tabMenuStyles = css`
       ::slotted(a[aria-current]:not([aria-current='false'])) {
         --_indicator: Highlight;
 
-        border-block-end-width: calc(var(--und-tab-menu-indicator-width, 2px) * 2);
+        border-block-end: calc(var(--und-tab-menu-indicator-width, 2px) * 2) solid Highlight;
       }
 
       :host([orientation='vertical']) ::slotted(a[aria-current]:not([aria-current='false'])) {
-        border-block-end-width: 0;
-        border-inline-end-width: calc(var(--und-tab-menu-indicator-width, 2px) * 2);
+        border-block-end: 0;
+        border-inline-end: calc(var(--und-tab-menu-indicator-width, 2px) * 2) solid Highlight;
       }
 
       ::slotted(a:focus-visible) {

@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /**
@@ -46,7 +47,7 @@ export const buttonStyles = css`
       --_fg: var(--_on);
       --_border: var(--_solid);
       --_border-hover: var(--_solid-hover);
-      --_height: var(--und-button-height, var(--und-control-height-md, 2.5rem));
+      --_height: var(--und-button-height, var(--und-button-element-md, 2rem));
 
       box-sizing: border-box;
       display: inline-flex;
@@ -58,14 +59,17 @@ export const buttonStyles = css`
       min-inline-size: var(--und-size-target-fine, 24px);
       margin: 0;
       padding-block: 0;
-      padding-inline: var(--und-button-padding-inline, 1rem);
+      padding-inline: var(--und-button-padding-inline, 0.75rem);
       border: var(--und-border-width-thin, 1px) solid var(--_border);
-      border-radius: var(--und-button-radius, var(--und-shape-control, 0.375rem));
+      border-radius: var(
+        --und-button-radius,
+        var(--und-button-element-radius, var(--und-shape-control, 0.5rem))
+      );
       background-color: var(--_bg);
       color: var(--_fg);
       font: inherit;
-      font-size: var(--und-button-font-size, 1rem);
-      font-weight: var(--und-button-font-weight, 600);
+      font-size: var(--und-button-font-size, 0.875rem);
+      font-weight: var(--und-button-font-weight, var(--und-font-weight-medium, 500));
       line-height: 1.5;
       text-align: center;
       text-decoration: none;
@@ -168,6 +172,22 @@ export const buttonStyles = css`
       --_border-hover: var(--_tone-border);
     }
 
+    /* Astryx secondary: neutral fill, default text colour. */
+    :host([variant='secondary']) .button {
+      --_bg: var(--und-bg-muted, #f1f2f6);
+      --_bg-hover: var(--und-bg-muted-hover, #e9eaef);
+      --_fg: var(--und-fg-default, #23252c);
+      --_border: transparent;
+      --_border-hover: transparent;
+    }
+
+    /* Astryx destructive: solid in the danger tone, whatever the tone attribute. */
+    :host([variant='destructive']) .button {
+      --_solid: var(--und-button-tone, var(--und-status-danger-solid, #dd1d2c));
+      --_solid-hover: var(--und-button-tone-hover, var(--und-status-danger-solid-hover, #cd0221));
+      --_on: var(--und-button-on-tone, var(--und-status-danger-on-solid, #fff));
+    }
+
     :host([variant='ghost']) .button,
     :host([variant='link']) .button {
       --_bg: transparent;
@@ -204,17 +224,17 @@ export const buttonStyles = css`
 
     /* Sizes */
     :host([size='sm']) .button {
-      --_height: var(--und-button-height-sm, var(--und-control-height-sm, 2rem));
+      --_height: var(--und-button-height-sm, var(--und-button-element-sm, 1.75rem));
 
-      padding-inline: var(--und-button-padding-inline-sm, 0.75rem);
-      font-size: var(--und-button-font-size-sm, 0.875rem);
+      padding-inline: var(--und-button-padding-inline-sm, 0.625rem);
+      font-size: var(--und-button-font-size-sm, 0.8125rem);
     }
 
     :host([size='lg']) .button {
-      --_height: var(--und-button-height-lg, var(--und-control-height-lg, 3rem));
+      --_height: var(--und-button-height-lg, var(--und-button-element-lg, 2.25rem));
 
-      padding-inline: var(--und-button-padding-inline-lg, 1.25rem);
-      font-size: var(--und-button-font-size-lg, 1.125rem);
+      padding-inline: var(--und-button-padding-inline-lg, 1rem);
+      font-size: var(--und-button-font-size-lg, 0.9375rem);
     }
 
     .button[aria-busy='true'] {
@@ -274,7 +294,15 @@ export const buttonStyles = css`
 
       /* Solid fill: opt out of the forced-colors text backplate, which paints
          Canvas behind HighlightText and hides the label. */
-      :host(:not([variant='soft'], [variant='outline'], [variant='ghost'], [variant='link']))
+      :host(
+          :not(
+            [variant='soft'],
+            [variant='secondary'],
+            [variant='outline'],
+            [variant='ghost'],
+            [variant='link']
+          )
+        )
         .button:not(
           :disabled,
           [aria-disabled='true']:not([aria-busy='true']),

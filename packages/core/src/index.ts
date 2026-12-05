@@ -21,6 +21,8 @@ export * from './components/form-field/error-summary.js';
 export {
   getFieldStrings,
   setFieldStrings,
+  type FieldStatusType,
+  type FieldStatusVariant,
   type FieldStrings,
 } from './components/form-field/field-helpers.js';
 export * from './components/text-field/text-field.js';
@@ -47,6 +49,7 @@ export * from './components/accordion/accordion.js';
 export * from './components/tabs/tabs.js';
 export * from './components/breadcrumb/breadcrumb.js';
 export * from './components/pagination/pagination.js';
+export * from './components/power-search/power-search.js';
 export * from './components/table/table.js';
 export * from './components/button-group/button-group.js';
 export * from './components/checkbox-list/checkbox-list.js';
@@ -125,3 +128,15 @@ export {
   setDateStrings,
   type DateStrings,
 } from './components/shared/date-strings.js';
+// Wave 3: Astryx parity components.
+export * from './components/indicator/indicator.js';
+export * from './components/item/item.js';
+export * from './components/layout/layout.js';
+export * from './components/nav-icon/nav-icon.js';
+export * from './components/nav-item/nav-item.js';
+export * from './components/nav-menu/nav-menu.js';
+export * from './components/nav-menu/nav-menu-item.js';
+export * from './components/snap-paging/snap-paging.js';
+export * from './components/swipe/swipe.js';
+export * from './components/swipe/swipe-action.js';
+export * from './components/toggle-button/toggle-button.js';

@@ -15,6 +15,16 @@ export const UndCodeBlock = defineComponent({
     code: { type: String as PropType<UndCodeBlockElement['code']>, default: undefined },
     /** Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar, and exposed to styles and a future highlighter; it does not change how the code is rendered in v1. */
     language: { type: String as PropType<UndCodeBlockElement['language']>, default: undefined },
+    /** Title shown in the header (a file name, "Example"), before the language. */
+    heading: { type: String as PropType<UndCodeBlockElement['heading']>, default: undefined },
+    /** Code size: `md` (default, 14 px) or `sm` (12 px). */
+    size: { type: String as PropType<UndCodeBlockElement['size']>, default: undefined },
+    /** `card` (default) draws a border and a muted background; `section` blends into the surface around it. */
+    container: { type: String as PropType<UndCodeBlockElement['container']>, default: undefined },
+    /** Lines to highlight, by number as shown: "3", "2, 4-6". */
+    highlightLines: { type: String as PropType<UndCodeBlockElement['highlightLines']>, default: undefined },
+    /** Treats the code as a unified diff: lines starting with `+` and `-` are tinted, hunk headers are muted. The text is unchanged. */
+    diff: { type: Boolean as PropType<UndCodeBlockElement['diff']>, default: undefined },
     /** Shows line numbers (not part of the copied text). */
     lineNumbers: { type: Boolean as PropType<UndCodeBlockElement['lineNumbers']>, default: undefined },
     /** Number of the first line with `line-numbers`. */

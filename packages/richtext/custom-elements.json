@@ -1,0 +1,1048 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/components/rich-text-editor/rich-text-editor.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "setRichTextStrings",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "next",
+              "type": {
+                "text": "Partial<RichTextStrings>"
+              }
+            }
+          ],
+          "description": "Replaces some built-in English strings of `und-rich-text-editor`. Unknown keys and non-strings are ignored."
+        },
+        {
+          "kind": "class",
+          "description": "A small rich text editor: a formatting toolbar (bold, italic, underline,\nstrikethrough, inline code, link, headings, quote, lists), Markdown\nshortcuts as you type (`## `, `- `, `1. `, `> `, `**bold**`, `` `code` ``),\nautolinked URLs and native undo.\n\nSecurity first: pasted, dropped and assigned HTML goes through an\nallowlist sanitizer that rebuilds clean nodes (no HTML-string sinks, safe\nlink URLs only, Trusted Types friendly), and `value` is always sanitized\nHTML. The editable area is light DOM (ADR 0002), so selection, spell\nchecking and assistive technology work as in a plain contenteditable.\n\nForm-associated: submits the sanitized HTML under `name`, and the Markdown\nunder `markdown-name` when set.",
+          "name": "UndRichTextEditor",
+          "cssProperties": [
+            {
+              "description": "Minimum block size of the editing area (default 8rem).",
+              "name": "--und-rich-text-min-height"
+            },
+            {
+              "description": "Maximum block size before the editing area scrolls.",
+              "name": "--und-rich-text-max-height"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The formatting toolbar.",
+              "name": "toolbar"
+            },
+            {
+              "description": "Each toolbar button.",
+              "name": "button"
+            },
+            {
+              "description": "The link address form.",
+              "name": "link-form"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-rich-text-editor'"
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name (and visible label) of the editing area.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown while the editor is empty.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name for the sanitized HTML.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "markdownName",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name for the Markdown version (optional).",
+              "attribute": "markdown-name"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables editing and the toolbar. A disabled ancestor fieldset also disables it.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readOnly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the content without allowing edits.",
+              "attribute": "readonly",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires some text before the form submits.",
+              "attribute": "required",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "noToolbar",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the toolbar (keyboard shortcuts and Markdown shortcuts still work).",
+              "attribute": "no-toolbar",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#editor",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#labelEl",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#value",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#default",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#range",
+              "privacy": "private",
+              "type": {
+                "text": "Range | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#escape",
+              "privacy": "private",
+              "type": {
+                "text": "Node | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "default": "new Set<Tool>()"
+            },
+            {
+              "kind": "field",
+              "name": "#linkOpen",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#linkError",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#focusIndex",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#changedSinceFocus",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#fieldsetDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#id",
+              "privacy": "private",
+              "readonly": true,
+              "default": "`und-rte-${++counter}`"
+            },
+            {
+              "kind": "field",
+              "name": "#locale",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocaleDirController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The content as sanitized HTML. Setting it sanitizes the input (never\ntrust it), so assigning user or server HTML is safe.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "markdown",
+              "type": {
+                "text": "string"
+              },
+              "description": "The content as Markdown (CommonMark plus `~~strikethrough~~`).",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The form the editor belongs to.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "editor",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "description": "The editable element (light DOM).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#build",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#load",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#serialize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ html: string; markdown: string }"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncForm",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | FormData | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether the editor's value satisfies its constraints."
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Like `checkValidity()`, and shows the browser's message when invalid."
+            },
+            {
+              "kind": "method",
+              "name": "#afterChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "user",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#unnest",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "editor",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Lifts lists, quotes and code blocks that an engine nested inside a paragraph or heading."
+            },
+            {
+              "kind": "method",
+              "name": "#isEmpty",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#selectionRange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Range | undefined"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSelectionChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#activeTools",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Set<Tool>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "range",
+                  "type": {
+                    "text": "Range"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#blockOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "Node | null"
+                  }
+                }
+              ],
+              "description": "The editor's direct child that contains `node`."
+            },
+            {
+              "kind": "method",
+              "name": "#restore",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Range | undefined"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#exec",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "command",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#apply",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "tool",
+                  "type": {
+                    "text": "Tool"
+                  }
+                }
+              ],
+              "description": "Runs a toolbar action."
+            },
+            {
+              "kind": "method",
+              "name": "#toggleCode",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "range",
+                  "type": {
+                    "text": "Range"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "Node"
+                  }
+                },
+                {
+                  "name": "collapseToEnd",
+                  "default": "false"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#openLink",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#closeLink",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "refocus",
+                  "default": "true"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#applyLink",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "raw",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#removeLink",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#linkAt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLAnchorElement | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "range",
+                  "type": {
+                    "text": "Range"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#caretAfter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "Node"
+                  }
+                }
+              ],
+              "description": "Puts the caret after an inline element; the next typed text goes outside it."
+            },
+            {
+              "kind": "method",
+              "name": "#atBoundary",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "Node"
+                  }
+                },
+                {
+                  "name": "range",
+                  "type": {
+                    "text": "Range"
+                  }
+                }
+              ],
+              "description": "Whether the caret sits right after `node` (or at its very end), with nothing in between."
+            },
+            {
+              "kind": "field",
+              "name": "#onFocus",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBlur",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBeforeInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onEditorKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPaste",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onDrop",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#insert",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "fragment",
+                  "type": {
+                    "text": "DocumentFragment"
+                  }
+                }
+              ],
+              "description": "Inserts clean content at the caret, splitting the current block when the content has blocks."
+            },
+            {
+              "kind": "method",
+              "name": "#placeAfter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "Node"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#blockShortcut",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "`## `, `- `, `1. `, `> ` and ``` at the start of a paragraph."
+            },
+            {
+              "kind": "method",
+              "name": "#inlineShortcut",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "`**bold**`, `_italic_`, `~~strike~~` and `` `code` `` when the closing mark is typed."
+            },
+            {
+              "kind": "method",
+              "name": "#autolink",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "offset",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Links a URL just typed before the caret (`offset` skips the space that triggered it)."
+            },
+            {
+              "kind": "method",
+              "name": "#buttons",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLButtonElement[]"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onToolbarKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onLinkKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderTool",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "tool",
+                  "type": {
+                    "text": "Tool"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderLinkForm",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "The content changed."
+            },
+            {
+              "description": "The content changed and the editor lost focus.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name (and visible label) of the editing area.",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown while the editor is empty.",
+              "fieldName": "placeholder",
+              "attribute": "placeholder"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name for the sanitized HTML.",
+              "fieldName": "name",
+              "attribute": "name"
+            },
+            {
+              "name": "markdown-name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Form field name for the Markdown version (optional).",
+              "fieldName": "markdownName",
+              "attribute": "markdown-name"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables editing and the toolbar. A disabled ancestor fieldset also disables it.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the content without allowing edits.",
+              "fieldName": "readOnly",
+              "attribute": "readonly",
+              "default": "false"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Requires some text before the form submits.",
+              "fieldName": "required",
+              "attribute": "required",
+              "default": "false"
+            },
+            {
+              "name": "no-toolbar",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the toolbar (keyboard shortcuts and Markdown shortcuts still work).",
+              "fieldName": "noToolbar",
+              "attribute": "no-toolbar",
+              "default": "false"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The content as sanitized HTML. Setting it sanitizes the input (never\ntrust it), so assigning user or server HTML is safe.",
+              "fieldName": "value",
+              "attribute": "value"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "package": "@und-ui/core/base/UndElement"
+          },
+          "tagName": "und-rich-text-editor",
+          "customElement": true,
+          "summary": "A small, security-first rich text editor with Markdown shortcuts."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "setRichTextStrings",
+          "declaration": {
+            "name": "setRichTextStrings",
+            "module": "src/components/rich-text-editor/rich-text-editor.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndRichTextEditor",
+          "declaration": {
+            "name": "UndRichTextEditor",
+            "module": "src/components/rich-text-editor/rich-text-editor.ts"
+          }
+        }
+      ]
+    }
+  ]
+}

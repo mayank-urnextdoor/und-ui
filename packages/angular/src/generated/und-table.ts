@@ -23,7 +23,7 @@ export class UndTable {
     return this.#el.label;
   }
 
-  /** Cell spacing. */
+  /** Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the default) and `spacious` (12/16 px). */
   @Input()
   set density(value: UndTableElement['density']) {
     this.#el.density = value;
@@ -39,6 +39,24 @@ export class UndTable {
   }
   get striped(): UndTableElement['striped'] {
     return this.#el.striped;
+  }
+
+  /** Tints the body row under the pointer. */
+  @Input({ transform: booleanAttribute })
+  set hoverable(value: boolean) {
+    this.#el.hoverable = value;
+  }
+  get hoverable(): UndTableElement['hoverable'] {
+    return this.#el.hoverable;
+  }
+
+  /** Draws a divider between columns. */
+  @Input({ transform: booleanAttribute })
+  set columnDividers(value: boolean) {
+    this.#el.columnDividers = value;
+  }
+  get columnDividers(): UndTableElement['columnDividers'] {
+    return this.#el.columnDividers;
   }
 
   /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */

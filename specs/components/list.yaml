@@ -26,6 +26,28 @@ props:
     default: 1
     attribute: start
     description: 'Number of the first item when type is ordered.'
+  marker:
+    type: enum
+    values: [disc, circle, square, decimal, lower-alpha, lower-roman]
+    attribute: marker
+    description: 'Marker shape: `disc`, `circle` or `square` bullets for an unordered'
+  density:
+    type: enum
+    values: [compact, balanced, spacious]
+    default: 'balanced'
+    attribute: density
+    description: 'Row height: `compact`, `balanced` (default) or `spacious`.'
+  edge:
+    type: enum
+    values: [padded, flush, outset]
+    default: 'padded'
+    attribute: edge
+    description: 'Where the row text sits: `padded` (default) inside the row padding,'
+  dividers:
+    type: boolean
+    default: false
+    attribute: dividers
+    description: 'Draws a rule between rows.'
 
 slots:
   default: 'The und-list-item elements.'

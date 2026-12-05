@@ -1,7 +1,8 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { isServer } from '../../utils/ssr-safe.js';
-import type { AvatarSize } from './avatar.js';
+import type { AvatarShape, AvatarSize } from './avatar.js';
 
 /**
  * A row of overlapping avatars (`role="group"`, named by `label`). With
@@ -16,7 +17,12 @@ import type { AvatarSize } from './avatar.js';
  * @csspart base - The group wrapper.
  * @csspart overflow - The "+N" counter.
  *
- * @cssprop [--und-avatar-group-overlap] - How far each avatar overlaps the previous one.
+ * @cssprop [--und-avatar-group-overlap] - Inline-start margin of each avatar after the first (negative to overlap; default: a quarter of the size, less the 2px rings).
+ * @cssprop [--und-avatar-size-xs] - Size used by `size="xs"` (20px).
+ * @cssprop [--und-avatar-size-sm] - Size used by `size="sm"` (24px).
+ * @cssprop [--und-avatar-size-md] - Size used by `size="md"` (36px).
+ * @cssprop [--und-avatar-size-lg] - Size used by `size="lg"` (48px).
+ * @cssprop [--und-avatar-size-xl] - Size used by `size="xl"` (128px).
  * @cssprop [--und-avatar-ring] - Ring color around each avatar.
  */
 export class UndAvatarGroup extends UndElement {
@@ -26,13 +32,15 @@ export class UndAvatarGroup extends UndElement {
     label: {},
     max: { type: Number },
     size: { reflect: true },
+    shape: { reflect: true },
     moreLabel: { attribute: 'more-label' },
   };
 
   static override styles = css`
     @layer und.components {
       :host {
-        --_size: var(--und-size-avatar-md, 2rem);
+        --_size: var(--und-avatar-size-md, 36px);
+        --_radius: var(--und-radius-full, 9999px);
 
         display: inline-flex;
         vertical-align: middle;
@@ -43,19 +51,27 @@ export class UndAvatarGroup extends UndElement {
       }
 
       :host([size='xs']) {
-        --_size: var(--und-size-avatar-xs, 1.25rem);
+        --_size: var(--und-avatar-size-xs, 20px);
       }
 
       :host([size='sm']) {
-        --_size: var(--und-size-avatar-sm, 1.5rem);
+        --_size: var(--und-avatar-size-sm, 24px);
       }
 
       :host([size='lg']) {
-        --_size: var(--und-size-avatar-lg, 2.5rem);
+        --_size: var(--und-avatar-size-lg, 48px);
       }
 
       :host([size='xl']) {
-        --_size: var(--und-size-avatar-xl, 3.5rem);
+        --_size: var(--und-avatar-size-xl, 128px);
+      }
+
+      :host([shape='rounded']) {
+        --_radius: var(--und-radius-lg, 8px);
+      }
+
+      :host([shape='square']) {
+        --_radius: 0;
       }
 
       .group {
@@ -64,13 +80,13 @@ export class UndAvatarGroup extends UndElement {
       }
 
       ::slotted(*) {
-        border-radius: var(--und-shape-chip, 9999px);
-        box-shadow: 0 0 0 2px var(--und-avatar-ring, var(--und-bg-canvas, #fcfdfe));
+        border-radius: var(--_radius);
+        box-shadow: 0 0 0 2px var(--und-avatar-ring, var(--und-bg-surface, #fff));
       }
 
       ::slotted(:not(:first-child)),
       .overflow {
-        margin-inline-start: var(--und-avatar-group-overlap, -0.5rem);
+        margin-inline-start: var(--und-avatar-group-overlap, calc(4px - var(--_size) * 0.25));
       }
 
       .overflow {
@@ -80,14 +96,18 @@ export class UndAvatarGroup extends UndElement {
         justify-content: center;
         min-inline-size: var(--_size);
         block-size: var(--_size);
-        padding-inline: 0.25em;
-        border-radius: var(--und-shape-chip, 9999px);
-        background-color: var(--und-bg-muted, #f1f2f6);
-        box-shadow: 0 0 0 2px var(--und-avatar-ring, var(--und-bg-canvas, #fcfdfe));
-        color: var(--und-fg-default, #23252c);
-        font-size: calc(var(--_size) * 0.38);
-        font-weight: var(--und-font-weight-semibold, 600);
-        line-height: 1;
+        padding-inline: var(--und-space-2, 0.5rem);
+        border-radius: var(--_radius);
+        background-color: color-mix(
+          in srgb,
+          var(--und-fg-default, #0a1317) 10%,
+          var(--und-bg-surface, #fff)
+        );
+        box-shadow: 0 0 0 2px var(--und-avatar-ring, var(--und-bg-surface, #fff));
+        color: var(--und-fg-muted, #445564);
+        font-size: max(var(--und-text-caption-size, 0.75rem), calc(var(--_size) * 0.35));
+        font-weight: var(--und-font-weight-medium, 500);
+        line-height: 1.6667;
       }
 
       @media (forced-colors: active) {
@@ -111,10 +131,16 @@ export class UndAvatarGroup extends UndElement {
   declare max: number | undefined;
 
   /**
-   * Size of the "+N" counter; match it to the avatars.
+   * Size of the overlap and of the "+N" counter; match it to the avatars.
    * @attr size
    */
   declare size: AvatarSize;
+
+  /**
+   * Corner style of the rings and the "+N" counter; match it to the avatars.
+   * @attr shape
+   */
+  declare shape: AvatarShape;
 
   /**
    * Spoken text of the counter; `{count}` is replaced by the hidden count.
@@ -130,6 +156,7 @@ export class UndAvatarGroup extends UndElement {
   constructor() {
     super();
     this.size = 'md';
+    this.shape = 'circle';
     this.moreLabel = '{count} more';
   }
 

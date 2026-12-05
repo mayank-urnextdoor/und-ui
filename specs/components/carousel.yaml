@@ -82,6 +82,27 @@ props:
     default: Stop automatic slide show
     attribute: pause-label
     description: Name of the rotation button while rotating.
+  layout:
+    type: enum
+    values: [slide, scroll]
+    default: 'slide'
+    attribute: layout
+    description: '`slide` (default) shows one slide at a time; `scroll` shows a'
+  slidesPerView:
+    type: number
+    default: 0
+    attribute: slides-per-view
+    description: 'With `layout="scroll"`: how many slides fill one view. Unset (0) keeps'
+  peek:
+    type: boolean
+    default: false
+    attribute: peek
+    description: 'With `layout="scroll"` and `slides-per-view`: leave room so part of'
+  snap:
+    type: boolean
+    default: false
+    attribute: snap
+    description: 'With `layout="scroll"`: snap slides to the start edge.'
 
 events:
   - name: und-slide-change

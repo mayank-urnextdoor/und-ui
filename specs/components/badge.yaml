@@ -38,6 +38,11 @@ props:
     default: false
     attribute: dot
     description: Shows a decorative status dot before the text.
+  color:
+    type: enum
+    values: [blue, cyan, gray, green, orange, pink, purple, red, teal, yellow]
+    attribute: color
+    description: 'Categorical colour (a tinted fill with dark text); overrides `tone`.'
 
 slots:
   default: Badge text.

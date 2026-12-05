@@ -1,15 +1,19 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /** Shadow styles for `und-calendar`. */
 export const calendarStyles = css`
   @layer und.components {
     :host {
-      --_day: var(--und-calendar-day-size, var(--und-control-height-md, 2.5rem));
+      --_day: var(--und-calendar-day-size, 2rem);
       --_accent: var(--und-accent-solid, #4b4dd5);
       --_on-accent: var(--und-fg-on-accent, #fff);
 
       display: inline-block;
+      box-sizing: border-box;
+      min-inline-size: 220px;
       max-inline-size: 100%;
+      padding: var(--und-calendar-padding, var(--und-space-3, 0.75rem));
       color: var(--und-fg-default, #23252c);
       font: inherit;
     }
@@ -39,8 +43,9 @@ export const calendarStyles = css`
     .heading {
       flex: 1 1 auto;
       margin: 0;
-      font-size: var(--und-text-body-md-size, 1rem);
+      font-size: var(--und-text-label-size, 0.875rem);
       font-weight: var(--und-font-weight-semibold, 600);
+      line-height: var(--und-text-label-leading, 1.25rem);
       text-align: center;
     }
 
@@ -57,7 +62,7 @@ export const calendarStyles = css`
       place-items: center;
       padding: 0;
       border: 0;
-      border-radius: var(--und-shape-control, 0.375rem);
+      border-radius: 999px;
       background: transparent;
       color: inherit;
       cursor: pointer;
@@ -99,8 +104,9 @@ export const calendarStyles = css`
       inline-size: var(--_day);
       padding: 0;
       color: var(--und-fg-muted, #62646e);
-      font-size: var(--und-text-body-sm-size, 0.875rem);
-      font-weight: var(--und-font-weight-medium, 500);
+      font-size: var(--und-text-supporting-size, 0.75rem);
+      font-weight: var(--und-font-weight-normal, 400);
+      line-height: var(--und-text-supporting-leading, 1rem);
       text-align: center;
     }
 
@@ -117,8 +123,8 @@ export const calendarStyles = css`
       block-size: var(--_day);
       margin: 0;
       padding: 0;
-      border: var(--und-border-width, 1px) solid transparent;
-      border-radius: var(--und-shape-control, 0.375rem);
+      border: 0;
+      border-radius: 999px;
       background: transparent;
       color: inherit;
       font: inherit;
@@ -140,8 +146,11 @@ export const calendarStyles = css`
     }
 
     .today {
-      border-color: var(--und-border-strong, #62646e);
-      font-weight: var(--und-font-weight-semibold, 600);
+      box-shadow: inset 0 0 0 1px var(--und-border-strong, #62646e);
+    }
+
+    .today.in-range {
+      box-shadow: inset 0 0 0 1px var(--und-fg-default, #23252c);
     }
 
     .in-range {
@@ -153,15 +162,15 @@ export const calendarStyles = css`
     .selected:hover {
       background: var(--_accent);
       color: var(--_on-accent);
-      font-weight: var(--und-font-weight-semibold, 600);
+      box-shadow: none;
     }
 
     .disabled,
     .disabled:hover {
       background: transparent;
-      color: var(--und-fg-disabled, #9a9ca6);
+      color: var(--und-fg-default, #23252c);
       cursor: not-allowed;
-      text-decoration: line-through;
+      opacity: 0.3;
     }
 
     @media (pointer: coarse) {
@@ -199,7 +208,7 @@ export const calendarStyles = css`
       }
 
       .today {
-        border-color: CanvasText;
+        box-shadow: inset 0 0 0 1px CanvasText;
         text-decoration: underline;
       }
 

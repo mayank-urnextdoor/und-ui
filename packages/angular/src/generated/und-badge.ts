@@ -49,4 +49,13 @@ export class UndBadge {
   get dot(): UndBadgeElement['dot'] {
     return this.#el.dot;
   }
+
+  /** Categorical colour (a tinted fill with dark text); overrides `tone`. */
+  @Input()
+  set color(value: UndBadgeElement['color']) {
+    this.#el.color = value;
+  }
+  get color(): UndBadgeElement['color'] {
+    return this.#el.color;
+  }
 }

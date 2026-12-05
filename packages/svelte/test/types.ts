@@ -13,4 +13,4 @@ export const valid: SvelteHTMLElements['und-button'] = {
 export const hidden: SvelteHTMLElements['und-visually-hidden'] = { focusable: true };
 
 // @ts-expect-error: not a ButtonVariant
-export const invalid: SvelteHTMLElements['und-button'] = { variant: 'primary' };
+export const invalid: SvelteHTMLElements['und-button'] = { variant: 'bogus' };

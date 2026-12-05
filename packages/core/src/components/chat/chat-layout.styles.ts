@@ -1,15 +1,20 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
 
 /** Shadow styles for `und-chat-layout`. */
 export const chatLayoutStyles = css`
   @layer und.components {
     :host {
+      --_max: var(--und-chat-layout-max-width, 50rem);
+      --_pad-inline: var(--und-chat-layout-padding-inline, var(--und-space-4, 1rem));
+      --_bg: var(--und-chat-layout-bg, var(--und-bg-canvas, #fff));
+
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
       block-size: var(--und-chat-layout-height, 100%);
       min-block-size: 0;
-      background: var(--und-chat-layout-bg, var(--und-bg-canvas, #fff));
+      background: var(--_bg);
       color: var(--und-fg-default, #1b1d22);
     }
 
@@ -30,10 +35,12 @@ export const chatLayoutStyles = css`
 
     .scroller {
       box-sizing: border-box;
+      display: flex;
       flex: 1 1 auto;
+      flex-direction: column;
       min-inline-size: 0;
-      padding-block: var(--und-chat-layout-padding-block, 1rem);
-      padding-inline: var(--und-chat-layout-padding-inline, 1rem);
+      padding-block: var(--und-chat-layout-padding-block, var(--und-space-4, 1rem));
+      padding-inline: var(--_pad-inline);
       overflow-y: auto;
       overscroll-behavior: contain;
     }
@@ -43,34 +50,92 @@ export const chatLayoutStyles = css`
       outline-offset: calc(var(--und-focus-ring-width, 2px) * -1);
     }
 
+    /* Short conversations sit at the bottom, next to the composer. */
     .content {
+      box-sizing: border-box;
       display: flex;
+      flex: none;
       flex-direction: column;
-      gap: var(--und-chat-layout-gap, 0.5rem);
-      max-inline-size: var(--und-chat-layout-max-width, 56rem);
+      gap: var(--und-chat-layout-gap, var(--und-space-4, 1rem));
+      inline-size: 100%;
+      max-inline-size: var(--_max);
+      margin-block-start: auto;
       margin-inline: auto;
     }
 
+    .empty {
+      display: flex;
+      flex: 1 1 auto;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 0;
+    }
+
+    .empty:not(.has-content) {
+      display: none;
+    }
+
+    /* Scroll-to-bottom: a round icon button that widens to a labelled pill
+       when new content arrives. */
     .jump {
       position: absolute;
-      inset-block-end: 0.75rem;
+      inset-block-end: var(--und-space-3, 0.75rem);
       inset-inline: 0;
       box-sizing: border-box;
+      display: inline-flex;
+      gap: var(--und-space-1, 0.25rem);
+      align-items: center;
+      justify-content: center;
       inline-size: fit-content;
-      min-block-size: var(--und-target-min, 24px);
+      min-inline-size: var(--und-size-control-compact-md, 2rem);
+      block-size: var(--und-size-control-compact-md, 2rem);
       margin-inline: auto;
-      padding: 0.375rem 1rem;
-      border: var(--und-border-width, 1px) solid var(--und-border-default, #b9bdc7);
-      border-radius: var(--und-chat-jump-radius, 999px);
+      padding: 0 var(--und-space-2, 0.5rem);
+      border: 0;
+      border-radius: var(--und-radius-full, 9999px);
       background: var(--und-bg-raised, #fff);
       box-shadow: var(--und-shadow-2, 0 4px 12px rgb(0 0 0 / 15%));
       color: var(--und-fg-default, #1b1d22);
       font: inherit;
+      font-size: var(--und-text-body-sm-size, 0.875rem);
+      white-space: nowrap;
       cursor: pointer;
     }
 
+    .jump.expanded {
+      padding-inline-end: var(--und-space-3, 0.75rem);
+    }
+
+    .jump .icon {
+      flex: none;
+      inline-size: var(--und-size-icon-sm, 16px);
+      block-size: var(--und-size-icon-sm, 16px);
+    }
+
+    .jump:not(.expanded) .jump-label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .jump:not([hidden]) {
+        animation: und-chat-jump-in var(--und-duration-fast, 175ms)
+          var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+      }
+    }
+
+    @keyframes und-chat-jump-in {
+      from {
+        transform: translateY(var(--und-space-2, 0.5rem)) scale(0.9);
+      }
+    }
+
     .jump:hover {
-      background: var(--und-bg-muted, #eceef2);
+      background: var(--und-bg-subtle, #f4f5f7);
     }
 
     .jump:focus-visible {
@@ -86,28 +151,46 @@ export const chatLayoutStyles = css`
       display: none;
     }
 
+    /* The composer docks below the list; a soft fade lets messages run
+       under its top edge. */
     .composer {
+      position: relative;
       flex: none;
-      padding-block: var(--und-chat-layout-composer-padding-block, 0.75rem);
-      padding-inline: var(--und-chat-layout-padding-inline, 1rem);
-      border-block-start: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
+      padding-block: 0 var(--und-chat-layout-composer-padding-block, var(--und-space-3, 0.75rem));
+      padding-inline: var(--_pad-inline);
+    }
+
+    .composer::before {
+      position: absolute;
+      inset-block-end: 100%;
+      inset-inline: 0;
+      block-size: var(--und-space-6, 1.5rem);
+      background: linear-gradient(to bottom, transparent, var(--_bg));
+      content: '';
+      pointer-events: none;
+    }
+
+    .dock {
+      max-inline-size: var(--_max);
+      margin-inline: auto;
     }
 
     @media (pointer: coarse) {
       .jump {
+        min-inline-size: var(--und-target-min-coarse, 44px);
         min-block-size: var(--und-target-min-coarse, 44px);
       }
     }
 
     @media (forced-colors: active) {
-      .jump,
-      .composer {
-        border-color: CanvasText;
-      }
-
       .jump {
+        border: 1px solid CanvasText;
         background: ButtonFace;
         color: ButtonText;
+      }
+
+      .composer::before {
+        display: none;
       }
     }
   }

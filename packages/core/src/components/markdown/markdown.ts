@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { isServer } from '../../utils/ssr-safe.js';
@@ -7,6 +8,8 @@ import { renderMarkdownBlocks } from './render.js';
 
 /** Default cap on the input size; longer text is cut (see `maxLength`). */
 const DEFAULT_MAX_LENGTH = 100_000;
+
+export type MarkdownDensity = 'default' | 'compact';
 
 /**
  * Renders a safe subset of Markdown (headings, paragraphs, emphasis, links,
@@ -28,8 +31,20 @@ const DEFAULT_MAX_LENGTH = 100_000;
  *
  * @csspart content - The wrapper around the rendered nodes.
  *
- * @cssprop [--und-markdown-block-gap] - Space between blocks.
+ * Text is set on a 14/20 body scale with headings sized by their Markdown
+ * level (`#` 24/32 down to `######` 12/20), whatever `heading-offset` makes
+ * the rendered tag. `density="compact"` tightens the space between blocks.
+ *
+ * @cssprop [--und-markdown-font-size] - Body text size (default: the small body size, 14px).
+ * @cssprop [--und-markdown-line-height] - Body line height (default 20/14).
+ * @cssprop [--und-markdown-block-gap] - Space between blocks (overrides both densities).
  * @cssprop [--und-markdown-heading-gap] - Space above headings.
+ * @cssprop [--und-markdown-h1-size] - Size of `#` headings (default 1.5rem).
+ * @cssprop [--und-markdown-h2-size] - Size of `##` headings (default 1.25rem).
+ * @cssprop [--und-markdown-h3-size] - Size of `###` headings (default 1.0625rem).
+ * @cssprop [--und-markdown-h4-size] - Size of `####` headings (default: body size).
+ * @cssprop [--und-markdown-h5-size] - Size of `#####` and `######` headings (default: caption size).
+ * @cssprop [--und-markdown-list-indent] - Indent of list items.
  * @cssprop [--und-markdown-code-padding] - Padding of code blocks.
  */
 export class UndMarkdown extends UndElement {
@@ -42,6 +57,7 @@ export class UndMarkdown extends UndElement {
     headingOffset: { type: Number, attribute: 'heading-offset' },
     maxLength: { type: Number, attribute: 'max-length' },
     streaming: { type: Boolean, reflect: true },
+    density: { reflect: true },
     codeLabel: { attribute: 'code-label' },
     tableLabel: { attribute: 'table-label' },
   };
@@ -78,6 +94,13 @@ export class UndMarkdown extends UndElement {
   declare streaming: boolean;
 
   /**
+   * Space between blocks: `default`, or `compact` for chat bubbles and
+   * other tight places.
+   * @attr density
+   */
+  declare density: MarkdownDensity;
+
+  /**
    * Accessible name of scrollable code blocks.
    * @attr code-label
    */
@@ -99,6 +122,7 @@ export class UndMarkdown extends UndElement {
     this.headingOffset = 2;
     this.maxLength = DEFAULT_MAX_LENGTH;
     this.streaming = false;
+    this.density = 'default';
     this.codeLabel = 'Code';
     this.tableLabel = 'Table';
   }

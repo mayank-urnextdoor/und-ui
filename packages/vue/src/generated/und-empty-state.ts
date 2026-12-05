@@ -15,6 +15,8 @@ export const UndEmptyState = defineComponent({
     heading: { type: String as PropType<UndEmptyStateElement['heading']>, default: undefined },
     /** Outline level of the heading, 1 to 6. */
     headingLevel: { type: Number as PropType<UndEmptyStateElement['headingLevel']>, default: undefined },
+    /** Tighter spacing and smaller text for a panel, a table cell or a popover; the actions stack. */
+    compact: { type: Boolean as PropType<UndEmptyStateElement['compact']>, default: undefined },
   },
   emits: {
   },

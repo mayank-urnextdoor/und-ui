@@ -46,6 +46,13 @@ props:
     attribute: open
     description: 'Whether the popover is open.'
 
+  size:
+    type: enum
+    values: [xsm, sm, md, lg]
+    attribute: size
+    description: 'Icon size: xsm (12px), sm (16px, default), md (20px), lg (24px).'
+    platforms: [web, css]
+
 events:
   - name: und-open-change
     description: 'The popover is about to open or close (from und-popover); cancelable only when opening.'

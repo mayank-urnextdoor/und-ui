@@ -47,20 +47,22 @@ describe('und-spinner', () => {
     const sizes = [...wrapper.querySelectorAll<UndSpinner>('und-spinner')].map(
       (el) => ring(el).getBoundingClientRect().width,
     );
-    expect(sizes).toEqual([16, 20, 24]);
+    expect(sizes).toEqual([12, 17, 21]);
   });
 
   it('pulses instead of turning under reduced motion', async () => {
     const el = await fixture<UndSpinner>(html`<und-spinner></und-spinner>`);
-    expect(getComputedStyle(ring(el)).animationDuration).toBe('0.8s');
+    expect(getComputedStyle(ring(el), '::before').animationName).toBe('und-spinner-spin');
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
-    await vi.waitFor(() => expect(getComputedStyle(ring(el)).animationDuration).toBe('1.6s'));
-    expect(getComputedStyle(ring(el)).animationName).toBe('und-spinner-pulse');
+    await vi.waitFor(() =>
+      expect(getComputedStyle(ring(el)).animationName).toBe('und-spinner-pulse'),
+    );
+    expect(getComputedStyle(ring(el), '::before').animationName).toBe('none');
   });
 
   it.runIf(server.browser === 'chromium')('uses system colors in forced colors', async () => {
     const wrapper = await fixture<HTMLDivElement>(
-      html`<div><und-spinner></und-spinner><span id="ref" style="color: CanvasText"></span></div>`,
+      html`<div><und-spinner></und-spinner><span id="ref" style="color: GrayText"></span></div>`,
     );
     await commands.undEmulateMedia({ forcedColors: 'active' });
     const el = wrapper.querySelector<UndSpinner>('und-spinner')!;

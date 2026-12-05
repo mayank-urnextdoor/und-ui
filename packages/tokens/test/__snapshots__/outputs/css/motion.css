@@ -44,6 +44,8 @@
   --und-spring-expressive: linear(0, 0.031, 0.109, 0.218, 0.344, 0.473, 0.599, 0.714, 0.814, 0.899, 0.966, 1.018, 1.054, 1.078, 1.091, 1.095, 1.092, 1.085, 1.075, 1.063, 1.051, 1.039, 1.028, 1.018, 1.01, 1.004, 0.999, 0.995, 0.993, 0.991, 0.991, 0.991, 0.992, 0.993, 0.994, 0.995, 0.996, 0.997, 0.998, 1);
   --und-spring-expressive-fallback: cubic-bezier(0.2, 0, 0, 1.57);
   --und-spring-expressive-duration: calc(890ms * var(--_und-tempo));
+  --und-duration-exit: var(--und-duration-fast);
+  --und-ease-standard: var(--und-ease-enter);
   --und-motion-tempo: 1;
   --und-motion-focus: var(--und-duration-instant);
   --und-motion-press: var(--und-duration-micro);
@@ -104,6 +106,20 @@
   }
 }
 
+/* theme:nabh:default */
+:where(:is(:root, [data-und-theme], [data-und-mode], [data-und-contrast]):not([data-und-theme]:not([data-und-theme="nabh"])):not([data-und-theme]:not([data-und-theme="nabh"]) *)) {
+  --und-motion-tempo: 1;
+  --und-motion-ease-enter: var(--und-ease-enter);
+  --und-motion-ease-move: var(--und-ease-standard);
+}
+
+/* theme:nabh */
+:where([data-und-theme="nabh"], [data-und-theme="nabh"] :is([data-und-mode], [data-und-contrast]):not([data-und-theme])) {
+  --und-motion-tempo: 1;
+  --und-motion-ease-enter: var(--und-ease-enter);
+  --und-motion-ease-move: var(--und-ease-standard);
+}
+
 /* theme:ujala */
 :where([data-und-theme="ujala"], [data-und-theme="ujala"] :is([data-und-mode], [data-und-contrast]):not([data-und-theme])) {
   --und-motion-tempo: 1;
@@ -144,6 +160,118 @@
   --und-motion-tempo: 0.85;
   --und-motion-ease-enter: var(--und-ease-move);
   --und-motion-ease-move: var(--und-ease-move);
+}
+
+/* theme:neutral */
+:where([data-und-theme="neutral"], [data-und-theme="neutral"] :is([data-und-mode], [data-und-contrast]):not([data-und-theme])) {
+  --und-motion-tempo: 1;
+  --und-motion-ease-enter: var(--und-ease-enter);
+  --und-motion-ease-move: var(--und-ease-standard);
+  --und-duration-fast-min: calc(95ms * var(--_und-tempo));
+  --und-duration-fast: calc(125ms * var(--_und-tempo));
+  --und-duration-fast-max: calc(165ms * var(--_und-tempo));
+  --und-duration-medium-min: calc(225ms * var(--_und-tempo));
+  --und-duration-medium: calc(300ms * var(--_und-tempo));
+  --und-duration-medium-max: calc(400ms * var(--_und-tempo));
+  --und-duration-slow-min: calc(525ms * var(--_und-tempo));
+  --und-duration-slow: calc(700ms * var(--_und-tempo));
+  --und-duration-slow-max: calc(935ms * var(--_und-tempo));
+}
+
+/* theme:stone */
+:where([data-und-theme="stone"], [data-und-theme="stone"] :is([data-und-mode], [data-und-contrast]):not([data-und-theme])) {
+  --und-motion-tempo: 1;
+  --und-motion-ease-enter: var(--und-ease-enter);
+  --und-motion-ease-move: var(--und-ease-standard);
+  --und-duration-fast-min: calc(95ms * var(--_und-tempo));
+  --und-duration-fast: calc(125ms * var(--_und-tempo));
+  --und-duration-fast-max: calc(165ms * var(--_und-tempo));
+  --und-duration-medium-min: calc(225ms * var(--_und-tempo));
+  --und-duration-medium: calc(300ms * var(--_und-tempo));
+  --und-duration-medium-max: calc(400ms * var(--_und-tempo));
+  --und-duration-slow-min: calc(525ms * var(--_und-tempo));
+  --und-duration-slow: calc(700ms * var(--_und-tempo));
+  --und-duration-slow-max: calc(935ms * var(--_und-tempo));
+}
+
+/* theme:butter */
+:where([data-und-theme="butter"], [data-und-theme="butter"] :is([data-und-mode], [data-und-contrast]):not([data-und-theme])) {
+  --und-motion-tempo: 1;
+  --und-motion-ease-enter: var(--und-ease-enter);
+  --und-motion-ease-move: var(--und-ease-standard);
+  --und-duration-fast-min: calc(95ms * var(--_und-tempo));
+  --und-duration-fast: calc(125ms * var(--_und-tempo));
+  --und-duration-fast-max: calc(165ms * var(--_und-tempo));
+  --und-duration-medium-min: calc(225ms * var(--_und-tempo));
+  --und-duration-medium: calc(300ms * var(--_und-tempo));
+  --und-duration-medium-max: calc(400ms * var(--_und-tempo));
+  --und-duration-slow-min: calc(525ms * var(--_und-tempo));
+  --und-duration-slow: calc(700ms * var(--_und-tempo));
+  --und-duration-slow-max: calc(935ms * var(--_und-tempo));
+}
+
+/* theme:chocolate */
+:where([data-und-theme="chocolate"], [data-und-theme="chocolate"] :is([data-und-mode], [data-und-contrast]):not([data-und-theme])) {
+  --und-motion-tempo: 1;
+  --und-motion-ease-enter: var(--und-ease-enter);
+  --und-motion-ease-move: var(--und-ease-standard);
+  --und-duration-fast-min: calc(95ms * var(--_und-tempo));
+  --und-duration-fast: calc(125ms * var(--_und-tempo));
+  --und-duration-fast-max: calc(165ms * var(--_und-tempo));
+  --und-duration-medium-min: calc(225ms * var(--_und-tempo));
+  --und-duration-medium: calc(300ms * var(--_und-tempo));
+  --und-duration-medium-max: calc(400ms * var(--_und-tempo));
+  --und-duration-slow-min: calc(525ms * var(--_und-tempo));
+  --und-duration-slow: calc(700ms * var(--_und-tempo));
+  --und-duration-slow-max: calc(935ms * var(--_und-tempo));
+}
+
+/* theme:gothic */
+:where([data-und-theme="gothic"], [data-und-theme="gothic"] :is([data-und-mode], [data-und-contrast]):not([data-und-theme])) {
+  --und-motion-tempo: 1;
+  --und-motion-ease-enter: var(--und-ease-enter);
+  --und-motion-ease-move: var(--und-ease-standard);
+  --und-duration-fast-min: calc(115ms * var(--_und-tempo));
+  --und-duration-fast: calc(150ms * var(--_und-tempo));
+  --und-duration-fast-max: calc(200ms * var(--_und-tempo));
+  --und-duration-medium-min: calc(265ms * var(--_und-tempo));
+  --und-duration-medium: calc(350ms * var(--_und-tempo));
+  --und-duration-medium-max: calc(465ms * var(--_und-tempo));
+  --und-duration-slow-min: calc(600ms * var(--_und-tempo));
+  --und-duration-slow: calc(800ms * var(--_und-tempo));
+  --und-duration-slow-max: calc(1065ms * var(--_und-tempo));
+}
+
+/* theme:matcha */
+:where([data-und-theme="matcha"], [data-und-theme="matcha"] :is([data-und-mode], [data-und-contrast]):not([data-und-theme])) {
+  --und-motion-tempo: 1;
+  --und-motion-ease-enter: var(--und-ease-enter);
+  --und-motion-ease-move: var(--und-ease-standard);
+  --und-duration-fast-min: calc(95ms * var(--_und-tempo));
+  --und-duration-fast: calc(125ms * var(--_und-tempo));
+  --und-duration-fast-max: calc(165ms * var(--_und-tempo));
+  --und-duration-medium-min: calc(225ms * var(--_und-tempo));
+  --und-duration-medium: calc(300ms * var(--_und-tempo));
+  --und-duration-medium-max: calc(400ms * var(--_und-tempo));
+  --und-duration-slow-min: calc(525ms * var(--_und-tempo));
+  --und-duration-slow: calc(700ms * var(--_und-tempo));
+  --und-duration-slow-max: calc(935ms * var(--_und-tempo));
+}
+
+/* theme:y2k */
+:where([data-und-theme="y2k"], [data-und-theme="y2k"] :is([data-und-mode], [data-und-contrast]):not([data-und-theme])) {
+  --und-motion-tempo: 1;
+  --und-motion-ease-enter: var(--und-ease-enter);
+  --und-motion-ease-move: var(--und-ease-standard);
+  --und-duration-fast-min: calc(80ms * var(--_und-tempo));
+  --und-duration-fast: calc(100ms * var(--_und-tempo));
+  --und-duration-fast-max: calc(125ms * var(--_und-tempo));
+  --und-duration-medium-min: calc(200ms * var(--_und-tempo));
+  --und-duration-medium: calc(250ms * var(--_und-tempo));
+  --und-duration-medium-max: calc(315ms * var(--_und-tempo));
+  --und-duration-slow-min: calc(480ms * var(--_und-tempo));
+  --und-duration-slow: calc(600ms * var(--_und-tempo));
+  --und-duration-slow-max: calc(750ms * var(--_und-tempo));
 }
 
 /* motion:reduced */

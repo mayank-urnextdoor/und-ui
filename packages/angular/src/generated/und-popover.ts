@@ -68,6 +68,24 @@ export class UndPopover {
     return this.#el.label;
   }
 
+  /** Inner padding as a spacing-scale step: `0`, `1`, `2`, `3` (default, 0.75rem), `4`, `5`, `6` or `8`. Use `0` for edge-to-edge content. */
+  @Input()
+  set padding(value: UndPopoverElement['padding']) {
+    this.#el.padding = value;
+  }
+  get padding(): UndPopoverElement['padding'] {
+    return this.#el.padding;
+  }
+
+  /** Fixed inline size: a CSS length (`18rem`) or a number of pixels. It is still capped to the viewport. Without it the popover fits its content. */
+  @Input()
+  set width(value: UndPopoverElement['width']) {
+    this.#el.width = value;
+  }
+  get width(): UndPopoverElement['width'] {
+    return this.#el.width;
+  }
+
   /** The popover is about to open or close. Cancelable only when opening. */
   @Output() readonly undOpenChange = new EventEmitter<CustomEvent<{ open: boolean; reason: string }>>();
   /** The popover opened and its entry animation finished. */

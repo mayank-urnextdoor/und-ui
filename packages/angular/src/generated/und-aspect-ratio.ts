@@ -23,12 +23,21 @@ export class UndAspectRatio {
     return this.#el.ratio;
   }
 
-  /** How an image or video fills the box: `cover` (default), `contain`, `fill`. */
+  /** How the child fills the box: `cover` (default), `contain`, `fill`, or `center` (natural size, centered). */
   @Input()
   set fit(value: UndAspectRatioElement['fit']) {
     this.#el.fit = value;
   }
   get fit(): UndAspectRatioElement['fit'] {
     return this.#el.fit;
+  }
+
+  /** Shape of the box: `rectangle` (default) or `ellipse` (a circle at `1/1`). */
+  @Input()
+  set shape(value: UndAspectRatioElement['shape']) {
+    this.#el.shape = value;
+  }
+  get shape(): UndAspectRatioElement['shape'] {
+    return this.#el.shape;
   }
 }

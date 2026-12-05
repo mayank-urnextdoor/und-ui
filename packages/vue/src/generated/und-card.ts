@@ -11,8 +11,10 @@ export const UndCard = defineComponent({
   name: 'UndCard',
   props: {
     ...nativeListenerProps,
-    /** Surface style. */
+    /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
     variant: { type: String as PropType<UndCardElement['variant']>, default: undefined },
+    /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
+    elevation: { type: String as PropType<UndCardElement['elevation']>, default: undefined },
     /** Level of the heading (1 to 6), so the card fits the page outline. */
     headingLevel: { type: Number as PropType<UndCardElement['headingLevel']>, default: undefined },
     /** Makes the card interactive: the heading becomes a link whose hit area covers the card. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */

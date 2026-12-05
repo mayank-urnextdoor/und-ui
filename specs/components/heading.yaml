@@ -22,15 +22,44 @@ props:
     description: 'Outline level, 1 to 6; it becomes the h1 to h6 element. Anything else falls back to 2.'
   size:
     type: enum
-    values: [sm, md, lg, xl, 2xl]
+    values: [2xs, xs, sm, md, lg, xl, 2xl]
     attribute: size
-    description: 'Visual size. Defaults by level (1 xl, 2 lg, 3 md, 4 to 6 sm).'
+    description: 'Visual size. Defaults by level (1 xl, 2 lg, 3 md, 4 sm, 5 xs, 6 2xs).'
   tone:
     type: enum
-    values: [default, muted]
+    values: [default, muted, accent, disabled, inherit]
     default: 'default'
     attribute: tone
     description: 'Color intent.'
+  type:
+    type: enum
+    values: [display-1, display-2, display-3]
+    attribute: type
+    description: 'Display type (larger, regular weight); wins over size.'
+  weight:
+    type: enum
+    values: [regular, medium, semibold, bold]
+    attribute: weight
+    description: 'Font weight; unset keeps the weight of the size.'
+  align:
+    type: enum
+    values: [start, center, end]
+    attribute: align
+    description: 'Text alignment (logical).'
+  textWrap:
+    type: enum
+    values: [wrap, nowrap, balance, pretty]
+    attribute: text-wrap
+    description: 'Line wrapping (default balance).'
+  lines:
+    type: number
+    attribute: lines
+    description: 'Clamps the heading to this many lines with an ellipsis (visual only).'
+  strikethrough:
+    type: boolean
+    default: false
+    attribute: strikethrough
+    description: 'Draws a line through the text.'
 
 slots:
   default: 'The heading text.'

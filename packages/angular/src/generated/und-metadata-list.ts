@@ -14,7 +14,7 @@ import type { UndMetadataList as UndMetadataListElement } from '@und-ui/core';
 export class UndMetadataList {
   readonly #el: UndMetadataListElement = inject<ElementRef<UndMetadataListElement>>(ElementRef).nativeElement;
 
-  /** Label column placement: `stacked` puts the label above the value, `inline` puts it beside the value. */
+  /** Label placement: `stacked` puts the label above the value, `inline` puts it beside the value and `horizontal` flows stacked pairs in a wrapping row. */
   @Input()
   set layout(value: UndMetadataListElement['layout']) {
     this.#el.layout = value;
@@ -30,5 +30,41 @@ export class UndMetadataList {
   }
   get divided(): UndMetadataListElement['divided'] {
     return this.#el.divided;
+  }
+
+  /** `multi` fills the width with columns at least `--und-metadata-list-column-min` wide. */
+  @Input()
+  set columns(value: UndMetadataListElement['columns']) {
+    this.#el.columns = value;
+  }
+  get columns(): UndMetadataListElement['columns'] {
+    return this.#el.columns;
+  }
+
+  /** Shows only this many rows, plus a button to reveal the rest. 0 shows all. */
+  @Input()
+  set maxItems(value: UndMetadataListElement['maxItems']) {
+    this.#el.maxItems = value;
+  }
+  get maxItems(): UndMetadataListElement['maxItems'] {
+    return this.#el.maxItems;
+  }
+
+  /** Text of the button that reveals the hidden rows (localise it). */
+  @Input()
+  set showMoreLabel(value: UndMetadataListElement['showMoreLabel']) {
+    this.#el.showMoreLabel = value;
+  }
+  get showMoreLabel(): UndMetadataListElement['showMoreLabel'] {
+    return this.#el.showMoreLabel;
+  }
+
+  /** Text of the button that hides the extra rows again (localise it). */
+  @Input()
+  set showLessLabel(value: UndMetadataListElement['showLessLabel']) {
+    this.#el.showLessLabel = value;
+  }
+  get showLessLabel(): UndMetadataListElement['showLessLabel'] {
+    return this.#el.showLessLabel;
   }
 }

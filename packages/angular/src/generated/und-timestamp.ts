@@ -94,4 +94,22 @@ export class UndTimestamp {
   get locale(): UndTimestampElement['locale'] {
     return this.#el.locale;
   }
+
+  /** Text style: `supporting` (12px), `body` (14px) or `inherit` (the surrounding text). */
+  @Input()
+  set type(value: UndTimestampElement['type']) {
+    this.#el.type = value;
+  }
+  get type(): UndTimestampElement['type'] {
+    return this.#el.type;
+  }
+
+  /** Text colour: `secondary`, `primary` or `inherit`. */
+  @Input()
+  set color(value: UndTimestampElement['color']) {
+    this.#el.color = value;
+  }
+  get color(): UndTimestampElement['color'] {
+    return this.#el.color;
+  }
 }

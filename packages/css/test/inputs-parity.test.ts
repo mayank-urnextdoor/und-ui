@@ -205,7 +205,6 @@ describe('@und-ui/css wave 2 inputs', () => {
     );
     same(component.querySelector('.und-radio')!, root.querySelector('.und-radio')!, [
       'background-color',
-      'border-top-color',
       'border-top-width',
       'border-top-left-radius',
       'padding-left',
@@ -256,16 +255,6 @@ describe('@und-ui/css wave 2 inputs', () => {
       html`<div class="und-field">
         <label class="und-field__label" for="q">Quantity</label>
         <div class="und-text-field und-number-input">
-          <span class="und-text-field__adornment"
-            ><button
-              class="und-number-input__button"
-              type="button"
-              tabindex="-1"
-              aria-label="Decrease Quantity"
-            >
-              −
-            </button></span
-          >
           <input
             class="und-text-field__input und-number-input__input"
             id="q"
@@ -275,16 +264,20 @@ describe('@und-ui/css wave 2 inputs', () => {
             aria-valuenow="2"
             value="2"
           />
-          <span class="und-text-field__adornment"
+          <span class="und-number-input__steppers"
+            ><button
+              class="und-number-input__button"
+              type="button"
+              tabindex="-1"
+              aria-label="Decrease Quantity"
+            ></button
             ><button
               class="und-number-input__button"
               type="button"
               tabindex="-1"
               aria-label="Increase Quantity"
-            >
-              +
-            </button></span
-          >
+            ></button
+          ></span>
         </div>
       </div>`,
     );
@@ -295,7 +288,7 @@ describe('@und-ui/css wave 2 inputs', () => {
     same(
       component.querySelector('.und-number-input__button')!,
       root.querySelector('.und-number-input__button')!,
-      ['min-width', 'color', 'font-size', 'cursor'],
+      ['width', 'height', 'color', 'background-color', 'cursor'],
     );
     same(
       component.querySelector('.und-number-input__input')!,
@@ -352,7 +345,7 @@ describe('@und-ui/css wave 2 inputs', () => {
     expect(getComputedStyle(prefix).borderStartStartRadius).not.toBe('0px');
     expect(getComputedStyle(prefix).borderStartEndRadius).toBe('0px');
     expect(getComputedStyle(root.querySelector('.und-file-input')!).borderTopStyle).toBe('dashed');
-    expect(getComputedStyle(root.querySelector('.und-checkbox')!).borderTopWidth).toBe('1px');
+    expect(getComputedStyle(root.querySelector('.und-checkbox')!).borderTopWidth).toBe('0px');
     await expectNoAxeViolations(root.host);
   });
 

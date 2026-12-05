@@ -35,6 +35,11 @@ props:
     default: false
     attribute: no-announce
     description: Turns off the completion announcement, for apps that announce on their own.
+  newLabel:
+    type: string
+    default: 'New messages'
+    attribute: new-label
+    description: 'Text the jump button widens to when new content arrives below the fold.'
 
 events:
   - name: und-scroll-state

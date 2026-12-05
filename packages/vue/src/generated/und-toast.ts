@@ -15,6 +15,8 @@ export const UndToast = defineComponent({
     label: { type: String as PropType<UndToastElement['label']>, default: undefined },
     /** Color intent. */
     tone: { type: String as PropType<UndToastElement['tone']>, default: undefined },
+    /** Look of the card: `inverted` (default, dark on a light page; `danger` paints it in the danger color) or `surface` (a raised card with a stripe in the tone color). */
+    variant: { type: String as PropType<UndToastElement['variant']>, default: undefined },
     /** Time in ms before the toast dismisses itself; `0` keeps it until closed. Defaults to 5000, or 0 when the toast has an action. */
     duration: { type: Number as PropType<UndToastElement['duration']>, default: undefined },
     /** `assertive` interrupts the screen reader; reserve it for errors. */

@@ -106,12 +106,14 @@ describe('und-alert', () => {
 
   it('mirrors the accent border in RTL', async () => {
     const wrapper = await fixture<HTMLDivElement>(
-      html`<div dir="rtl"><und-alert tone="warning">تنبيه</und-alert></div>`,
+      html`<div dir="rtl" style="--und-alert-accent-width: 4px">
+        <und-alert tone="warning">تنبيه</und-alert>
+      </div>`,
     );
     const base = wrapper.querySelector('und-alert')!.shadowRoot!.querySelector('.alert')!;
     const style = getComputedStyle(base);
     expect(style.borderRightWidth).toBe('4px');
-    expect(style.borderLeftWidth).toBe('1px');
+    expect(style.borderLeftWidth).toBe('0px');
   });
 
   it('defines forced-colors and coarse-pointer styles', () => {

@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { DismissableLayerController } from '../../controllers/dismissable-layer.js';
@@ -12,6 +13,8 @@ const hoverCardStyles = css`
   @layer und.components {
     :host {
       max-inline-size: min(var(--und-hover-card-max-width, 22rem), calc(100vw - 1rem));
+      background: var(--und-bg-surface, #fff);
+      box-shadow: var(--und-shadow-2, 0 1px 2px #0000001a, 0 2px 12px #0000001a);
     }
   }
 `;
@@ -55,6 +58,7 @@ let visible: UndHoverCard | null = null;
  *
  * @cssprop [--und-hover-card-max-width] - Maximum inline size.
  * @cssprop [--und-popover-radius] - Corner radius.
+ * @cssprop [--und-popover-border-width] - Border width (default `0`: the shadow is the edge).
  *
  * @cssstate open - The card is visible.
  *
@@ -154,9 +158,9 @@ export class UndHoverCard extends UndElement {
     super();
     this.open = false;
     this.placement = 'bottom';
-    this.offset = 8;
-    this.openDelay = 700;
-    this.closeDelay = 300;
+    this.offset = 4;
+    this.openDelay = 300;
+    this.closeDelay = 200;
     this.disabled = false;
   }
 

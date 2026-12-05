@@ -82,8 +82,7 @@ describe('@und-ui/css .und-side-nav', () => {
         'color',
         'min-height',
         'padding-left',
-        'border-left-color',
-        'border-left-width',
+        'background-color',
         'font-weight',
         'border-top-left-radius',
       ]) {

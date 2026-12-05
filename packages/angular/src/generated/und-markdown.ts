@@ -59,6 +59,15 @@ export class UndMarkdown {
     return this.#el.streaming;
   }
 
+  /** Space between blocks: `default`, or `compact` for chat bubbles and other tight places. */
+  @Input()
+  set density(value: UndMarkdownElement['density']) {
+    this.#el.density = value;
+  }
+  get density(): UndMarkdownElement['density'] {
+    return this.#el.density;
+  }
+
   /** Accessible name of scrollable code blocks. */
   @Input()
   set codeLabel(value: UndMarkdownElement['codeLabel']) {

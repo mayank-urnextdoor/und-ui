@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: swipe
+name: Swipe
+tag: und-swipe
+specVersion: 0.1.0
+summary: 'A row that uncovers actions when swiped sideways.'
+status:
+  web: experimental
+  css: planned
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [surface, leadingPanel, trailingPanel, action]
+
+props:
+  behavior:
+    type: enum
+    values: [reveal, commit]
+    default: 'reveal'
+    attribute: behavior
+    description: 'reveal rests the row open; commit runs the outermost action on a long swipe.'
+  open:
+    type: enum
+    values: [leading, trailing]
+    attribute: open
+    description: 'The side currently open, if any.'
+  disabled:
+    type: boolean
+    default: False
+    attribute: disabled
+    description: 'Turns the gesture off.'
+
+events:
+  - name: und-swipe-change
+    description: The open side changed.
+    detail: "{ open: 'leading' | 'trailing' | null }"
+  - name: und-swipe-action
+    description: An action was activated (the row closes).
+    detail: "{ action: HTMLElement; side: 'leading' | 'trailing' }"
+
+slots:
+  default: The row content.
+  leading: und-swipe-action elements uncovered by dragging toward the inline end.
+  trailing: und-swipe-action elements uncovered by dragging toward the inline start.
+
+states: [enabled, open]
+
+tokens:
+  action.accent: accent.solid
+  action.danger: status.danger.solid
+
+a11y:
+  role: none
+  name: 'Each action is a native button named by its text.'
+  keyboard:
+    - key: Escape
+      action: Closes an open row.
+  notes:
+    - 'The gesture is a touch accelerator, never a verb the row only offers by swipe: every action must also be reachable through the row content (a menu or a button).'
+    - 'The panels are inert while closed, so no hidden action is a tab stop.'
+    - 'Fingers, pens and a trackpad two-finger swipe drag the row; a mouse drag and mouse wheel notches never do; a mostly vertical drag stays the scroller.'
+    - 'An open row closes on a tap on its content (nothing activates), a press elsewhere, page scroll with focus outside, Escape and after an action.'
+    - 'und-swipe-action is its action: attributes variant (accent, neutral, danger, success, warning), disabled and label.'
+
+platforms:
+  web:
+    element: und-swipe
+    notes: 'No CSS twin: the gesture needs JavaScript.'
+  flutter:
+    mapping: 'Dismissible with background.'
+  swiftui:
+    mapping: 'swipeActions.'
+  compose:
+    mapping: 'SwipeToDismissBox.'
+  react-native:
+    mapping: 'Swipeable.'

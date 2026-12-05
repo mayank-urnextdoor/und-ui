@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, type TemplateResult } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { UndElement } from '../../base/UndElement.js';
@@ -21,7 +22,8 @@ import { indicLineHeight } from '../shared/indic.js';
  * @csspart caption - The `figcaption` element.
  *
  * @cssprop [--und-blockquote-accent] - Color of the inline-start rule.
- * @cssprop [--und-blockquote-accent-width] - Width of the inline-start rule.
+ * @cssprop [--und-blockquote-accent-width] - Width of the inline-start rule (default 4px).
+ * @cssprop [--und-blockquote-fg] - Text color of the quote and caption.
  */
 export class UndBlockquote extends UndElement {
   static override tagName = 'und-blockquote';
@@ -44,33 +46,36 @@ export class UndBlockquote extends UndElement {
         margin: 0;
         padding-inline-start: var(--und-space-4, 1rem);
         border-inline-start: var(--und-blockquote-accent-width, 4px) solid
-          var(--und-blockquote-accent, var(--und-border-default, #c8c9d1));
-        color: var(--und-fg-default, #23252c);
+          var(--und-blockquote-accent, var(--und-border-default, #ccd3db));
+        color: var(--und-blockquote-fg, var(--und-fg-muted, #445564));
+        overflow-wrap: break-word;
       }
 
       .quote {
-        --_lh-indic: var(--und-text-body-lg-lh-indic, 1.8);
+        --_lh-indic: var(--und-text-body-md-lh-indic, 1.75);
 
         margin: 0;
-        font-size: var(--und-text-body-lg-size, 1.125rem);
-        line-height: var(--und-text-body-lg-lh, 1.55);
+        font-size: inherit;
+        line-height: inherit;
       }
 
       ${indicLineHeight('.quote')}
 
       .caption {
         margin-block-start: var(--und-space-2, 0.5rem);
-        color: var(--und-fg-muted, #62646e);
-        font-size: var(--und-text-body-sm-size, 0.875rem);
-        line-height: var(--und-text-body-sm-lh, 1.45);
+        font-size: var(--und-text-caption-size, 0.75rem);
+        font-style: normal;
+        line-height: 1.6667;
       }
 
       .caption.empty {
         display: none;
       }
 
-      .caption:not(.empty)::before {
-        content: '\\2014\\00a0' / '';
+      @media (forced-colors: active) {
+        .figure {
+          border-inline-start-color: CanvasText;
+        }
       }
     }
   `;

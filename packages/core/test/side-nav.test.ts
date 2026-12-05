@@ -222,16 +222,13 @@ describe('und-side-nav', () => {
     await expectNoAxeViolations(el);
   });
 
-  it('mirrors the indicator side in RTL', async () => {
+  it('fills the current item the same way in LTR and RTL', async () => {
     const ltr = await mount('ltr');
     const rtl = await mount('rtl');
-    const edge = (nav: UndSideNav): string => {
-      const link = items(nav)[0]!.shadowRoot!.querySelector('a')!;
-      const s = getComputedStyle(link);
-      return s.borderLeftWidth !== '0px' ? 'left' : s.borderRightWidth !== '0px' ? 'right' : 'none';
-    };
-    expect(edge(ltr)).toBe('left');
-    expect(edge(rtl)).toBe('right');
+    const fill = (nav: UndSideNav): string =>
+      getComputedStyle(items(nav)[0]!.shadowRoot!.querySelector('a')!).backgroundColor;
+    expect(fill(ltr)).not.toBe('rgba(0, 0, 0, 0)');
+    expect(fill(rtl)).toBe(fill(ltr));
   });
 
   it('reads Hindi labels', async () => {
@@ -270,7 +267,7 @@ describe('und-side-nav', () => {
     const el = await mount();
     await commands.undEmulateMedia({ forcedColors: 'active' });
     expect(matchMedia('(forced-colors: active)').matches).toBe(true);
-    const link = items(el)[0]!.shadowRoot!.querySelector('a')!;
+    const link = items(el)[1]!.shadowRoot!.querySelector('a')!; // not current: current fills with Highlight
     const probe = document.createElement('span');
     probe.style.color = 'LinkText';
     document.body.append(probe);

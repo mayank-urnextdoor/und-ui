@@ -8,13 +8,17 @@ import type { UndTable as UndTableElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndTableProps
-  extends Omit<HTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'stickyHeader' | 'stickyFirstColumn' | 'resizable' | 'selectionMessage' | 'resizeLabel' | 'sortMessage' | 'ascendingLabel' | 'descendingLabel' | 'onUndSort' | 'onUndSelectionChange' | 'onUndColumnResize' | 'onUndExpandChange'> {
+  extends Omit<HTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'stickyHeader' | 'stickyFirstColumn' | 'resizable' | 'selectionMessage' | 'resizeLabel' | 'sortMessage' | 'ascendingLabel' | 'descendingLabel' | 'onUndSort' | 'onUndSelectionChange' | 'onUndColumnResize' | 'onUndExpandChange'> {
   /** Accessible name of the scroll region. Defaults to the caption text. */
   label?: UndTableElement['label'];
-  /** Cell spacing. */
+  /** Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the default) and `spacious` (12/16 px). */
   density?: UndTableElement['density'];
   /** Shades every other body row. */
   striped?: UndTableElement['striped'];
+  /** Tints the body row under the pointer. */
+  hoverable?: UndTableElement['hoverable'];
+  /** Draws a divider between columns. */
+  columnDividers?: UndTableElement['columnDividers'];
   /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
   stickyHeader?: UndTableElement['stickyHeader'];
   /** Keeps the first column visible while the region scrolls horizontally. */
