@@ -69,3 +69,15 @@
 .comp-card__sum { font-size: .875rem; line-height: 1.5; color: var(--und-fg-muted); }
 @media (prefers-reduced-motion: reduce) { .comp-card__link { transition: none; } }
 @media (max-width: 40rem) { .demo__stage { padding: 1.25rem 1rem; } }
+
+/* Index cards with a live, inert preview of the first example (Astryx docsite style). */
+.comp-card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--und-border-subtle); border-radius: 16px; background: var(--site-surface); overflow: hidden; transition: box-shadow .15s, border-color .15s; }
+.comp-card:hover { border-color: var(--und-border-default); box-shadow: var(--site-shadow); }
+.comp-card__preview { position: relative; height: 150px; overflow: hidden; background: var(--und-bg-subtle); border-bottom: 1px solid var(--und-border-subtle); display: grid; place-items: center; pointer-events: none; }
+.comp-card__scale { width: 200%; transform: scale(.5); transform-origin: center; display: flex; justify-content: center; align-items: center; padding: 1rem; }
+.comp-card__preview--empty code { color: var(--und-fg-muted); font-size: .8rem; }
+.comp-card .comp-card__link { border: 0; border-radius: 0; box-shadow: none; flex: 1; }
+.comp-card .comp-card__link::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.comp-card .comp-card__link:focus-visible { outline: none; }
+.comp-card:has(.comp-card__link:focus-visible) { outline: 2px solid var(--und-focus-ring); outline-offset: 2px; }
+.comp-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }

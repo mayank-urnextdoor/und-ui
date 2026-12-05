@@ -266,7 +266,7 @@ function indexPage(ctx, filterJs) {
 ${ctx.categories.map((cat) => html`<section class="comp-cat" data-comp-cat aria-labelledby="cat-${cat.slug}">
   <h2 id="cat-${cat.slug}">${cat.label} <span class="comp-count">${cat.components.length}</span></h2>
   <p>${cat.description}</p>
-  <ul class="comp-grid">${cat.components.map((id) => by.get(id)).map((c) => html`<li class="comp-card" data-comp-card data-name="${(c.name + ' ' + c.tag + ' ' + c.summary).toLowerCase()}"><a class="comp-card__link" href="${c.path}"><span class="comp-card__name">${c.name}</span><span class="comp-card__tag">${c.tag}</span><span class="comp-card__sum">${c.summary}</span></a></li>`)}</ul>
+  <ul class="comp-grid">${cat.components.map((id) => by.get(id)).map((c) => html`<li class="comp-card" data-comp-card data-name="${(c.name + ' ' + c.tag + ' ' + c.summary).toLowerCase()}">${c.demos.length ? html`<div class="comp-card__preview" inert aria-hidden="true"><div class="comp-card__scale">${raw(c.demos[0].html)}</div></div>` : html`<div class="comp-card__preview comp-card__preview--empty" aria-hidden="true"><code>&lt;${c.tag}&gt;</code></div>`}<a class="comp-card__link" href="${c.path}"><span class="comp-card__name">${c.name}</span><span class="comp-card__tag">${c.tag}</span><span class="comp-card__sum">${c.summary}</span></a></li>`)}</ul>
 </section>`)}
 <p class="comp-empty" data-comp-empty hidden>No component matches that search.</p>`;
   const md = ['# Components', '', `UND UI has ${n} web components in ${nCats} categories.`, '',

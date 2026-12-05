@@ -151,7 +151,8 @@
 .home-stat dd { margin: 6px 0 0; color: var(--und-fg-muted); font-size: 14px; line-height: 1.45; }
 
 /* News + FAQ */
-.home-news { max-width: 640px; }
+.home-news { max-width: 720px; display: grid; gap: 1rem; }
+.home-tpls { margin-top: 1.5rem; }
 .home-faq { max-width: 760px; display: grid; gap: 10px; }
 .home-faq details { border: 1px solid var(--und-border-default); border-radius: 16px; padding: 4px 20px; background: var(--und-bg-surface); }
 .home-faq summary { cursor: pointer; padding: 14px 0; font-weight: 600; min-height: 24px; }

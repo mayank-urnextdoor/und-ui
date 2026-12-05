@@ -6,8 +6,8 @@ writes plain files into `dist/`, nginx serves `dist/`. No server code, no databa
 no cookies. The site **dogfoods UND UI**: every live example and most of the site
 chrome are real `<und-*>` elements, self-hosted from `dist/und/<version>/`.
 
-Look and feel: inspired by the Astryx design-system site (ideas only, our own code
-and copy): a calm light canvas, a huge brand wordmark hero with floating live
+Look and feel: modelled on the Astryx docsite (MIT; ported visual design is credited in
+the repository's THIRD_PARTY_NOTICES.md; our own code, copy and UND branding only): a calm light canvas, a huge brand wordmark hero with floating live
 component cards, rounded white sections, a solid accent CTA, a live themes showcase,
 a sidebar + content + "On this page" docs layout. Brand: UND Indigo `#504fec`
 (the Ujala theme accent), Inter (self-hosted from `@und-ui/fonts`).
@@ -34,7 +34,12 @@ a sidebar + content + "On this page" docs layout. Brand: UND Indigo `#504fec`
 | `src/pages/components.mjs` | `/components` (file `components.html`) + `/components/<id>` | components |
 | `src/content/demos/<id>.html` | The live example(s) for each component. | components |
 | `src/pages/docs.mjs` | `/docs/<slug>` | docs |
-| `src/pages/themes.mjs`, `playground.mjs`, `changelog.mjs` | `/themes`, `/playground`, `/changelog` | docs |
+| `src/pages/themes.mjs`, `playground.mjs`, `changelog.mjs` | `/themes` (explorer; uses the `theme-showcase` template when present), `/playground` (`?theme=&mode=&example=`), `/changelog` | docs |
+| `src/data/05-themes.mjs` | `ctx.themes`: every theme in the built tokens package (`tokens/css/themes/*.css`), with colours; generates the swatch/tile CSS via `ctx.assets.addCss`. | site |
+| `src/data/30-templates.mjs` | `ctx.templates` from `src/content/templates/<slug>.html` (first line `<!-- template: {"title","category","description"} -->`, optional `<slug>.css` scoped under `.tpl-<slug>`, optional `<slug>.js`; `_*.js` / `_*.css` are shared helpers loaded into every frame, never listed). | site |
+| `src/pages/templates.mjs` | `/templates` (gallery, search, category chips), `/templates/<slug>` (viewer: widths, light/dark, theme, copy), `/templates/<slug>/frame` (bare, noindex; CSS/JS hashed under `/assets/tpl/`). | site |
+| `src/pages/theme-builder.mjs` | `/themes/builder`: uses `@und-ui/tokens/generate` (`generateTheme(input) -> { css, scale?, report? }`) when staged, else the built-in OKLCH generator in `src/js/theme-builder.js`. | site |
+| `src/pages/sandbox.mjs`, `blog.mjs`, `community.mjs` | `/sandbox` (every component, theme/mode/contrast/density/RTL switches), `/blog` + `/blog/<slug>` (`src/content/blog/*.md`), `/community` | site |
 | `src/pages/errors.mjs` | `/404` (file `404.html`, noindex) | design |
 | `src/hooks/*.mjs` | sitemap, robots, llms.txt, llms-full.txt, markdown twins, search index, OG images, IndexNow, manifest. | seo |
 | `tests/run.mjs` | Conformance suite (exit 0 = green). | seo (+ each builder adds its checks in its own `tests/<area>.test.mjs`) |

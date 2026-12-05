@@ -1,4 +1,5 @@
 // Home page: "/". Hero with floating live cards, themes showcase, components, agents, stacks, speed, FAQ.
+import { loadPosts } from './blog.mjs';
 import { html } from '../lib/html.mjs';
 import { codeBlock } from '../views/partials/code.mjs';
 import { brandMark } from '../views/partials/icons.mjs';
@@ -21,9 +22,6 @@ const STATS = [
   ['10', 'token output formats, from CSS to Swift, Kotlin and Dart'],
 ];
 
-const THEMES = [
-  ['ujala', 'Ujala'], ['kesar', 'Kesar'], ['neem', 'Neem'], ['mitti', 'Mitti'], ['raat', 'Raat'], ['sutra', 'Sutra'],
-];
 
 const cdnSnippet = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/tokens@0.2.0/dist/css/base.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/css@0.2.0/dist/undefined.css" />
@@ -114,6 +112,7 @@ export async function pages(ctx) {
   </ul>
 </section>`;
 
+  const THEMES = (ctx.themes || [{ id: 'ujala', name: 'Ujala' }]).slice(0, 8).map((t) => [t.id, t.name]);
   const chips = THEMES.map(([id, name], i) => html`<button type="button" class="home-chip" data-home-theme="${id}" aria-pressed="${i === 0 ? 'true' : 'false'}">${name}</button>`);
 
   const themes = html`
@@ -228,7 +227,11 @@ export async function pages(ctx) {
       <span slot="heading">v${v}: 77 new elements and load-only-what-you-use</span>
       v0.2.0 adds 77 elements to the 41 of v0.1.0 and a CDN autoloader. It is still experimental.
     </und-card>
-    <p class="home-more"><a href="/changelog">Read the changelog <span aria-hidden="true">→</span></a> · <a href="https://github.com/mayank-urnextdoor/und-ui/releases">GitHub releases <span aria-hidden="true">→</span></a></p>
+    ${loadPosts(ctx.root).slice(0, 2).map((p) => html`<und-card variant="outlined" href="${p.path}" heading-level="3">
+      <span slot="heading">${p.title}</span>
+      ${p.description}
+    </und-card>`)}
+    <p class="home-more"><a href="/blog">Read the blog <span aria-hidden="true">→</span></a> · <a href="/changelog">Read the changelog <span aria-hidden="true">→</span></a> · <a href="https://github.com/mayank-urnextdoor/und-ui/releases">GitHub releases <span aria-hidden="true">→</span></a></p>
   </div>
 </section>`;
 
@@ -238,7 +241,35 @@ export async function pages(ctx) {
   <div class="home-faq">${FAQ.map((f) => html`<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}</div>
 </section>`;
 
-  const body = html`<div class="home">${hero}${intro}${themes}${comps}${agents}${stacks}${speed}${news}${faq}</div>`;
+  // Templates: a few live thumbnails (lazy iframes of the template frames) and the count.
+  const tpls = ctx.templates || [];
+  const picked = ['dashboard', 'login-card', 'theme-showcase', 'kanban-board', 'settings-sidebar', 'centered-hero']
+    .map((s) => tpls.find((t) => t.slug === s)).filter(Boolean);
+  const tplShow = (picked.length >= 3 ? picked : tpls).slice(0, 6);
+  const templatesSec = tpls.length ? html`
+<section class="home-sheet" aria-labelledby="home-tpl-h">
+  <h2 id="home-tpl-h" class="home-h2">${tpls.length} page templates</h2>
+  <p class="home-lead">Dashboards, sign-in screens, settings, tables and marketing pages, built only from UND UI elements. Preview any of them in every theme, then copy the code.</p>
+  <ul class="tpl-grid home-tpls">${tplShow.map((t) => html`<li class="tpl-card"><a class="tpl-card__link" href="${t.path}"><span class="tpl-thumb" inert aria-hidden="true"><iframe class="tpl-thumb__frame" src="${t.framePath}?mode=light&amp;thumb=1" title="" tabindex="-1" loading="lazy"></iframe></span><span class="tpl-card__body"><span class="tpl-card__title">${t.title}</span><span class="tpl-card__cat">${t.category}</span></span></a></li>`)}</ul>
+  <p class="home-more"><a href="/templates">Browse all templates <span aria-hidden="true">→</span></a></p>
+</section>` : '';
+
+  const cliSnippet = [
+    'npx @und-ui/cli init --components button,dialog --theme kesar',
+    'npx @und-ui/cli add tabs',
+    'npx @und-ui/cli template add login-card src/pages',
+    'npx @und-ui/cli theme create mybrand --accent "#0b7a75"',
+    'npx @und-ui/cli doctor',
+  ].join('\n');
+  const cli = html`
+<section class="home-sheet" aria-labelledby="home-cli-h">
+  <h2 id="home-cli-h" class="home-h2">Set up from the terminal</h2>
+  <p class="home-lead">The <code>und</code> command detects your stack and writes the setup, prints imports for the components you use, shows docs offline, copies templates and creates themes. Every command has JSON output for agents.</p>
+  <div class="home-term">${codeBlock(cliSnippet, 'sh', { title: 'Terminal' })}</div>
+  <p class="home-more"><a href="/docs/cli">Read the CLI guide <span aria-hidden="true">→</span></a></p>
+</section>`;
+
+  const body = html`<div class="home">${hero}${intro}${themes}${comps}${templatesSec}${cli}${agents}${stacks}${speed}${news}${faq}</div>`;
 
   const fence = (lang, code) => '```' + lang + '\n' + code + '\n```';
   const markdown = `# UND UI
