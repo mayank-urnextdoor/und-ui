@@ -18,7 +18,7 @@ UND UI is for teams that ship one product on several stacks: a React or Vue app,
 | What                        | Count                                                                                                 |
 | --------------------------- | ----------------------------------------------------------------------------------------------------- |
 | Web components              | 118 `und-*` custom elements (the public API is `packages/core/custom-elements.json`)                  |
-| npm packages                | 12, under [`@und-ui`](https://www.npmjs.com/org/und-ui)                                               |
+| npm packages                | 13, under [`@und-ui`](https://www.npmjs.com/org/und-ui), including the `und` CLI                      |
 | Native platforms            | 4: Flutter, SwiftUI, Jetpack Compose and React Native (previews)                                      |
 | Themes                      | 6, with light and dark modes (Raat is dark only) and a "more contrast" variant                        |
 | Colour contexts tested      | 22 theme, mode and contrast combinations; every documented colour pair is checked against WCAG 2.2 AA |
@@ -30,6 +30,15 @@ UND UI is for teams that ship one product on several stacks: a React or Vue app,
 | Every element at once       | Within a 138 kB CI budget for `all.js`, the CDN bundle with all 118 elements                          |
 
 ## Install in 30 seconds
+
+**Let the CLI do it.** In your project folder, `npx @und-ui/cli init` detects the stack (plain HTML,
+PHP, Vite, React, Next, Vue, Angular, Svelte or Solid), writes the setup for it, loading only
+what you use, and prints the install command. Then `und add <component>` prints the imports,
+`und docs <component>` shows the API offline and `und template add <slug>` copies a page
+template. See [docs/cli.md](docs/cli.md).
+
+**Coding agents.** [AGENTS.md](AGENTS.md) tells agents how to build with UND UI. In Claude Code:
+`/plugin marketplace add mayank-urnextdoor/und-ui`, then `/plugin install und-ui@und-ui`.
 
 **npm, pnpm, yarn or bun** (Deno: `deno add npm:@und-ui/core npm:@und-ui/css npm:@und-ui/tokens`):
 
@@ -328,6 +337,8 @@ packages/react|vue|angular|svelte|solid    wrappers generated from custom-elemen
 packages/tailwind                          Tailwind v4 preset
 packages/fonts                             self-hosted OFL fonts
 packages/email                             email-safe button and card
+packages/cli                               the und command: setup, offline docs, templates, themes, doctor
+plugins/und-ui                             agent plugin (skills) for Claude Code and Codex
 native/flutter|swift|compose|react-native  native implementations
 docs/adr                                   architecture decisions
 ```

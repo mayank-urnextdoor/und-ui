@@ -1,0 +1,10 @@
+{
+  "name": "und-ui",
+  "version": "0.1.0",
+  "description": "Teaches coding agents to build accessible UI with UND UI through the und command: setup, components, templates and themes.",
+  "author": { "name": "UND UI" },
+  "homepage": "https://ui.urnextdoor.com",
+  "repository": "https://github.com/mayank-urnextdoor/und-ui",
+  "license": "MIT",
+  "keywords": ["und-ui", "design-system", "web-components", "ui", "accessibility"]
+}

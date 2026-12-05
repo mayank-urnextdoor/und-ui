@@ -1,0 +1,77 @@
+{
+  "name": "@und-ui/cli",
+  "version": "0.2.0",
+  "description": "The UND UI command line: set up a project for any stack, add components, read component docs offline, list and copy page templates, create themes and check an install. JSON output for coding agents.",
+  "license": "MIT",
+  "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/cli#readme",
+  "bugs": {
+    "url": "https://github.com/mayank-urnextdoor/und-ui/issues"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayank-urnextdoor/und-ui.git",
+    "directory": "packages/cli"
+  },
+  "keywords": [
+    "cli",
+    "design-system",
+    "web-components",
+    "agent-docs",
+    "llms-txt",
+    "und-ui"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "und": "./bin/und.mjs"
+  },
+  "types": "./lib/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.mts",
+      "default": "./lib/index.mjs"
+    },
+    "./llms.txt": "./llms.txt",
+    "./llms-full.txt": "./dist/llms-full.txt",
+    "./data/components.json": "./dist/data/components.json",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "bin",
+    "lib",
+    "dist",
+    "llms.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build-data.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:chromium": "vitest run"
+  },
+  "peerDependencies": {
+    "@und-ui/tokens": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "@und-ui/tokens": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@und-ui/core": "workspace:*",
+    "@und-ui/css": "workspace:*",
+    "@und-ui/tokens": "workspace:*",
+    "typescript": "~6.0.3",
+    "vitest": "^4.1.12",
+    "yaml": "^2.9.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
