@@ -1,18 +1,39 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
- * .und-code: the CSS-only twin of <und-code>. Use it on a real code element.
+ * .und-code: the CSS-only twin of <und-code>. Use it on a real code element
+ * (add dir="ltr" inside right-to-left text).
  *
  *   Run <code class="und-code">pnpm install</code> first.
+ *
+ * Modifiers: --muted, --inherit (surrounding color), --inherit-size
+ * (surrounding font size).
  */
 @layer und.components {
   .und-code {
-    padding-block: 0.0625em;
-    padding-inline: 0.35em;
-    border-radius: var(--und-code-radius, var(--und-radius-sm, 0.25rem));
-    background-color: var(--und-code-bg, var(--und-bg-muted, #f1f2f6));
-    color: var(--und-code-fg, var(--und-fg-default, #23252c));
-    font-family: var(--und-typeface-code, ui-monospace, monospace);
-    font-size: 0.875em;
-    overflow-wrap: anywhere;
+    --_color: var(--und-fg-default, #0a1317);
+
+    padding-block: 0;
+    padding-inline: var(--und-space-1, 0.25rem);
+    border-radius: var(--und-code-radius, var(--und-radius-sm, 4px));
+    background-color: var(--und-code-bg, var(--und-bg-muted, #0536590c));
+    color: var(--und-code-fg, var(--_color));
+    font-family: var(--und-typeface-code, 'SF Mono', Monaco, Consolas, monospace);
+    font-size: var(--und-text-code-size, 0.875rem);
+    line-height: inherit;
+    overflow-wrap: break-word;
+  }
+
+  .und-code--muted {
+    --_color: var(--und-fg-muted, #445564);
+  }
+
+  .und-code--inherit {
+    --_color: currentcolor;
+  }
+
+  .und-code--inherit-size {
+    font-size: inherit;
   }
 
   @media (forced-colors: active) {

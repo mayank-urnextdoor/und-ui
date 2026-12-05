@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { isServer } from '../../utils/ssr-safe.js';
@@ -9,7 +10,29 @@ import {
   type IconDefinition,
 } from './icon-registry.js';
 
-export type IconSize = 'sm' | 'md' | 'lg' | 'xl';
+export type IconSize = 'xs' | 'xsm' | 'sm' | 'md' | 'lg' | 'xl';
+export type IconTone =
+  | 'inherit'
+  | 'primary'
+  | 'secondary'
+  | 'tertiary'
+  | 'disabled'
+  | 'accent'
+  | 'info'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'error'
+  | 'blue'
+  | 'red'
+  | 'green'
+  | 'gray'
+  | 'cyan'
+  | 'teal'
+  | 'yellow'
+  | 'orange'
+  | 'pink'
+  | 'purple';
 
 /**
  * Draws an icon from the registry (`registerIcons()`) or from a `definition`
@@ -21,7 +44,8 @@ export type IconSize = 'sm' | 'md' | 'lg' | 'xl';
  * It is decorative by default (`aria-hidden`). Set `label` to give it a name
  * (role `img`); an icon that is the only content of a button should be named
  * on the button instead. Strokes use `currentColor` and scale with the font
- * size unless `size` is set.
+ * size unless `size` is set. `tone` colors it from the theme (semantic or
+ * categorical); the default inherits the text color.
  *
  * @summary An SVG icon drawn from registered path data.
  * @tag und-icon
@@ -29,8 +53,8 @@ export type IconSize = 'sm' | 'md' | 'lg' | 'xl';
  * @csspart svg - The `svg` element.
  *
  * @cssprop [--und-icon-size] - Width and height (default 1em).
- * @cssprop [--und-icon-stroke-width] - Stroke width on the 24 grid (default 2).
- * @cssprop [--und-icon-color] - Color (default currentColor).
+ * @cssprop [--und-icon-stroke-width] - Stroke width on the 24 grid (default 1.5).
+ * @cssprop [--und-icon-color] - Color (overrides `tone`; default currentColor).
  */
 export class UndIcon extends UndElement {
   static override tagName = 'und-icon';
@@ -40,6 +64,7 @@ export class UndIcon extends UndElement {
     definition: { attribute: false },
     label: {},
     size: { reflect: true },
+    tone: { reflect: true },
     flipRtl: { type: Boolean, reflect: true, attribute: 'flip-rtl' },
   };
 
@@ -56,14 +81,21 @@ export class UndIcon extends UndElement {
       }
 
       .svg {
+        --_color: currentcolor;
+
         inline-size: var(--und-icon-size, 1em);
         block-size: var(--und-icon-size, 1em);
-        color: var(--und-icon-color, inherit);
+        color: var(--und-icon-color, var(--_color));
         fill: none;
         stroke: currentcolor;
         stroke-linecap: round;
         stroke-linejoin: round;
-        stroke-width: var(--und-icon-stroke-width, 2);
+        stroke-width: var(--und-icon-stroke-width, 1.5);
+      }
+
+      :host([size='xs']) .svg,
+      :host([size='xsm']) .svg {
+        --und-icon-size: 0.75rem;
       }
 
       :host([size='sm']) .svg {
@@ -80,6 +112,86 @@ export class UndIcon extends UndElement {
 
       :host([size='xl']) .svg {
         --und-icon-size: 2rem;
+      }
+
+      :host([tone='primary']) .svg {
+        --_color: var(--und-fg-default, #0a1317);
+      }
+
+      :host([tone='secondary']) .svg {
+        --_color: var(--und-fg-subtle, #4e606f);
+      }
+
+      :host([tone='tertiary']) .svg {
+        --_color: var(--und-fg-subtle, #4e606f);
+      }
+
+      :host([tone='disabled']) .svg {
+        --_color: var(--und-fg-disabled, #a4b0bc);
+      }
+
+      :host([tone='accent']) .svg {
+        --_color: var(--und-accent-solid, #0064e0);
+      }
+
+      :host([tone='info']) .svg {
+        --_color: var(--und-status-info-fg, #042f97);
+      }
+
+      :host([tone='success']) .svg {
+        --_color: var(--und-status-success-fg, #09441f);
+      }
+
+      :host([tone='warning']) .svg {
+        --_color: var(--und-status-warning-fg, #753f07);
+      }
+
+      :host([tone='danger']) .svg {
+        --_color: var(--und-status-danger-fg, #7b0210);
+      }
+
+      :host([tone='error']) .svg {
+        --_color: var(--und-status-danger-fg, #7b0210);
+      }
+
+      :host([tone='blue']) .svg {
+        --_color: var(--und-color-blue-9, #0064e0);
+      }
+
+      :host([tone='red']) .svg {
+        --_color: var(--und-color-red-9, #d31130);
+      }
+
+      :host([tone='green']) .svg {
+        --_color: var(--und-color-green-9, #0d8626);
+      }
+
+      :host([tone='gray']) .svg {
+        --_color: var(--und-color-gray-11, #4e606f);
+      }
+
+      :host([tone='cyan']) .svg {
+        --_color: var(--und-color-teal-9, #00acc1);
+      }
+
+      :host([tone='teal']) .svg {
+        --_color: var(--und-color-teal-10, #009688);
+      }
+
+      :host([tone='yellow']) .svg {
+        --_color: var(--und-color-amber-9, #fbc02d);
+      }
+
+      :host([tone='orange']) .svg {
+        --_color: var(--und-color-saffron-9, #e9690b);
+      }
+
+      :host([tone='pink']) .svg {
+        --_color: var(--und-color-pink-9, #c2185b);
+      }
+
+      :host([tone='purple']) .svg {
+        --_color: var(--und-color-indigo-9, #5b08d8);
       }
 
       :host([flip-rtl]:dir(rtl)) .svg {
@@ -108,10 +220,20 @@ export class UndIcon extends UndElement {
   declare label: string | undefined;
 
   /**
-   * Fixed size; without it the icon is `1em` (or `--und-icon-size`).
+   * Fixed size: `xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32 px (`xsm` is an
+   * alias of `xs`). Without it the icon is `1em` (or `--und-icon-size`).
    * @attr size
    */
   declare size: IconSize | undefined;
+
+  /**
+   * Color from the theme: primary, secondary, tertiary, disabled, accent,
+   * info, success, warning, danger (or error), or a hue (blue, red, green,
+   * gray, cyan, teal, yellow, orange, pink, purple). Unset inherits the text
+   * color.
+   * @attr tone
+   */
+  declare tone: IconTone | undefined;
 
   /**
    * Mirrors the icon in right-to-left text (arrows, chevrons, "back").

@@ -1,3 +1,5 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-blockquote: the CSS-only twin of <und-blockquote>.
  *
@@ -12,17 +14,18 @@
   .und-blockquote {
     margin: 0;
     padding-inline-start: var(--und-space-4, 1rem);
-    border-inline-start: var(--und-blockquote-accent-width, 4px) solid
-      var(--und-blockquote-accent, var(--und-border-default, #c8c9d1));
-    color: var(--und-fg-default, #23252c);
+    border-inline-start: var(--und-blockquote-accent-width, 2px) solid
+      var(--und-blockquote-accent, var(--und-border-default, #ccd3db));
+    color: var(--und-blockquote-fg, var(--und-fg-muted, #445564));
+    overflow-wrap: break-word;
   }
 
   .und-blockquote__quote {
-    --_lh-indic: var(--und-text-body-lg-lh-indic, 1.8);
+    --_lh-indic: var(--und-text-body-md-lh-indic, 1.75);
 
     margin: 0;
-    font-size: var(--und-text-body-lg-size, 1.125rem);
-    line-height: var(--und-text-body-lg-lh, 1.55);
+    font-size: inherit;
+    line-height: inherit;
   }
 
   .und-blockquote__quote:is(
@@ -46,12 +49,14 @@
 
   .und-blockquote__caption {
     margin-block-start: var(--und-space-2, 0.5rem);
-    color: var(--und-fg-muted, #62646e);
-    font-size: var(--und-text-body-sm-size, 0.875rem);
-    line-height: var(--und-text-body-sm-lh, 1.45);
+    font-size: var(--und-text-caption-size, 0.75rem);
+    font-style: normal;
+    line-height: 1.6667;
   }
 
-  .und-blockquote__caption::before {
-    content: '\2014\00a0' / '';
+  @media (forced-colors: active) {
+    .und-blockquote {
+      border-inline-start-color: CanvasText;
+    }
   }
 }

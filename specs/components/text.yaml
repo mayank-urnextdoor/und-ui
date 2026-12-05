@@ -28,7 +28,7 @@ props:
     description: 'Font weight; unset keeps the weight of the size.'
   tone:
     type: enum
-    values: [default, muted, subtle, accent, success, warning, danger]
+    values: [default, muted, subtle, accent, success, warning, danger, disabled, inherit]
     default: 'default'
     attribute: tone
     description: 'Color intent.'
@@ -41,6 +41,31 @@ props:
     default: false
     attribute: block
     description: 'Lays the text out as a block instead of inline.'
+  type:
+    type: enum
+    values: [body, large, label, supporting, code, display-1, display-2, display-3]
+    attribute: type
+    description: 'Type role; wins over size.'
+  align:
+    type: enum
+    values: [start, center, end]
+    attribute: align
+    description: 'Text alignment (logical).'
+  textWrap:
+    type: enum
+    values: [wrap, nowrap, balance, pretty]
+    attribute: text-wrap
+    description: 'Line wrapping.'
+  strikethrough:
+    type: boolean
+    default: false
+    attribute: strikethrough
+    description: 'Draws a line through the text.'
+  tabular:
+    type: boolean
+    default: false
+    attribute: tabular
+    description: 'Uses tabular (equal width) numbers.'
 
 slots:
   default: 'The text.'

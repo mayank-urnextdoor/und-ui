@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, nothing, svg, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
@@ -25,6 +26,32 @@ export function dedent(raw: string): string {
   const shared = indents.length > 0 ? Math.min(...indents) : 0;
   return lines.map((line) => line.slice(shared)).join('\n');
 }
+
+/**
+ * Parses `highlight-lines` ("2, 4-6") into a set of line numbers. Ranges are
+ * capped so a typo like `1-99999999` cannot allocate a huge set.
+ */
+export function parseLineSet(value: string | undefined): Set<number> {
+  const lines = new Set<number>();
+  for (const part of (value ?? '').split(',')) {
+    const match = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(part);
+    if (!match) continue;
+    const from = Number(match[1]);
+    const to = Math.min(Number(match[2] ?? match[1]), from + 10_000);
+    for (let n = from; n <= to; n += 1) lines.add(n);
+  }
+  return lines;
+}
+
+/** Kind of a diff line from its first characters. */
+const diffKind = (line: string): string => {
+  if (line.startsWith('@@') || line.startsWith('+++') || line.startsWith('---')) {
+    return ' diff-header';
+  }
+  if (line.startsWith('+')) return ' added';
+  if (line.startsWith('-')) return ' removed';
+  return '';
+};
 
 /** Letters, digits and `+#-` only, so a language name is safe in a class name. */
 const toLanguageClass = (language: string | undefined): string | undefined => {
@@ -58,8 +85,14 @@ const icon = (content: ReturnType<typeof svg>): TemplateResult =>
  *
  * There is no syntax highlighting engine in v1. `language` is reflected, put
  * on the `code` element (`class="language-xx"`, `data-language`) and shown in
- * the toolbar, and the `--und-code-token-*` properties with the `.tok-*`
- * classes are the hook a later highlighter plugs into.
+ * the header (after `heading`), and the `--und-code-token-*` properties with
+ * the `.tok-*` classes are the hook a later highlighter plugs into.
+ *
+ * `highlight-lines` tints chosen lines, `diff` tints added and removed lines
+ * of a unified diff, `size="sm"` uses the smaller code size and
+ * `container="section"` drops the border and background to sit inside a card.
+ * Without a header, the copy and wrap buttons sit in their own column beside
+ * the first line.
  *
  * The scrolling code area is keyboard focusable (arrow keys scroll it). The
  * copy button uses the Clipboard API and announces "Copied" (or the failure)
@@ -71,13 +104,13 @@ const icon = (content: ReturnType<typeof svg>): TemplateResult =>
  * @slot - The code, as plain text.
  *
  * @csspart base - The outer box.
- * @csspart toolbar - The bar with the language and the buttons.
- * @csspart language - The language label.
+ * @csspart toolbar - The header with the title and the buttons (or the button column).
+ * @csspart language - The title and language label.
  * @csspart wrap-button - The wrap toggle.
  * @csspart copy-button - The copy button.
  * @csspart pre - The scrolling `pre` element.
  * @csspart code - The `code` element.
- * @csspart line - One line (only with `line-numbers`).
+ * @csspart line - One line (with `line-numbers`, `highlight-lines` or `diff`).
  * @csspart line-number - The line number (only with `line-numbers`).
  *
  * @cssprop [--und-code-block-bg] - Background color.
@@ -91,6 +124,15 @@ const icon = (content: ReturnType<typeof svg>): TemplateResult =>
  * @cssprop [--und-code-token-number] - Highlight hook: number color.
  * @cssprop [--und-code-token-comment] - Highlight hook: comment color.
  * @cssprop [--und-code-token-function] - Highlight hook: function color.
+ * @cssprop [--und-code-token-type] - Highlight hook: type color.
+ * @cssprop [--und-code-token-tag] - Highlight hook: tag color.
+ * @cssprop [--und-code-token-attribute] - Highlight hook: attribute color.
+ * @cssprop [--und-code-token-property] - Highlight hook: property and operator color.
+ * @cssprop [--und-code-block-max-height] - Maximum height of the code area before it scrolls (default none).
+ * @cssprop [--und-code-block-button-size] - Size of the copy and wrap buttons (default 28px).
+ * @cssprop [--und-code-block-highlight-bg] - Background of `highlight-lines` lines.
+ * @cssprop [--und-code-block-added-bg] - Background of added diff lines.
+ * @cssprop [--und-code-block-removed-bg] - Background of removed diff lines.
  *
  * @fires {CustomEvent<CodeBlockCopyDetail>} und-copy - The copy button was used; `success` tells whether the clipboard accepted the text.
  * @fires {CustomEvent<CodeBlockWrapDetail>} und-wrap-change - The wrap toggle changed `wrap`.
@@ -102,6 +144,11 @@ export class UndCodeBlock extends UndElement {
   static override properties = {
     code: {},
     language: { reflect: true },
+    heading: {},
+    size: { reflect: true },
+    container: { reflect: true },
+    highlightLines: { attribute: 'highlight-lines' },
+    diff: { type: Boolean, reflect: true },
     lineNumbers: { type: Boolean, reflect: true, attribute: 'line-numbers' },
     startLine: { type: Number, attribute: 'start-line' },
     wrap: { type: Boolean, reflect: true },
@@ -127,6 +174,38 @@ export class UndCodeBlock extends UndElement {
    * @attr language
    */
   declare language: string | undefined;
+
+  /**
+   * Title shown in the header (a file name, "Example"), before the language.
+   * @attr heading
+   */
+  declare heading: string | undefined;
+
+  /**
+   * Code size: `md` (default, 14 px) or `sm` (12 px).
+   * @attr size
+   */
+  declare size: 'sm' | 'md';
+
+  /**
+   * `card` (default) draws a border and a muted background; `section` blends
+   * into the surface around it.
+   * @attr container
+   */
+  declare container: 'card' | 'section';
+
+  /**
+   * Lines to highlight, by number as shown: "3", "2, 4-6".
+   * @attr highlight-lines
+   */
+  declare highlightLines: string | undefined;
+
+  /**
+   * Treats the code as a unified diff: lines starting with `+` and `-` are
+   * tinted, hunk headers are muted. The text is unchanged.
+   * @attr diff
+   */
+  declare diff: boolean;
 
   /**
    * Shows line numbers (not part of the copied text).
@@ -197,6 +276,9 @@ export class UndCodeBlock extends UndElement {
   constructor() {
     super();
     this.lineNumbers = false;
+    this.size = 'md';
+    this.container = 'card';
+    this.diff = false;
     this.startLine = 1;
     this.wrap = false;
     this.wrapToggle = false;
@@ -280,31 +362,42 @@ export class UndCodeBlock extends UndElement {
   #renderCode(): TemplateResult {
     const language = toLanguageClass(this.language);
     const cls = language ? `code language-${language}` : 'code';
-    if (!this.lineNumbers) {
+    const highlighted = parseLineSet(this.highlightLines);
+    if (!this.lineNumbers && !this.diff && highlighted.size === 0) {
       return html`<code part="code" class=${cls} data-language=${language ?? nothing}
         >${this.text}</code
       >`;
     }
     const first = Math.trunc(Number(this.startLine)) || 1;
     return html`<code part="code" class=${cls} data-language=${language ?? nothing}
-      >${this.text
-        .split('\n')
-        .map(
-          (line, index) =>
-            html`<span part="line" class="line"
-              ><span part="line-number" class="ln" aria-hidden="true">${first + index}</span
-              ><span class="lc">${line}</span></span
-            >`,
-        )}</code
+      >${this.text.split('\n').map((line, index) => {
+        const number = first + index;
+        const kind = `line${highlighted.has(number) ? ' highlighted' : ''}${
+          this.diff ? diffKind(line) : ''
+        }`;
+        return html`<span part="line" class=${kind}
+          >${
+            this.lineNumbers
+              ? html`<span part="line-number" class="ln" aria-hidden="true">${number}</span>`
+              : nothing
+          }<span class="lc">${line}</span></span
+        >`;
+      })}</code
     >`;
   }
 
   protected override render(): TemplateResult {
     const language = toLanguageClass(this.language);
-    const hasToolbar = Boolean(language) || this.copyable || this.wrapToggle;
-    return html`<div part="base" class="block">
-      <div part="toolbar" class="toolbar" ?hidden=${!hasToolbar}>
-        <span part="language" class="language">${language ?? nothing}</span>
+    const heading = this.heading?.trim() ?? '';
+    const title = heading && language ? `${heading} \u2014 ${language}` : heading || language || '';
+    const hasControls = this.copyable || this.wrapToggle;
+    const copied = this.#copyState === 'copied';
+    const classes = `block${title ? ' titled' : hasControls ? ' corner' : ''}${
+      this.lineNumbers ? ' numbered' : ''
+    }`;
+    return html`<div part="base" class=${classes}>
+      <div part="toolbar" class="toolbar" ?hidden=${!title && !hasControls}>
+        <span part="language" class="language">${title}</span>
         <div class="actions">
           ${
             this.wrapToggle
@@ -315,7 +408,7 @@ export class UndCodeBlock extends UndElement {
                   aria-pressed=${this.wrap ? 'true' : 'false'}
                   @click=${this.#toggleWrap}
                 >
-                  ${icon(WRAP_ICON)}${this.wrapLabel}
+                  ${icon(WRAP_ICON)}<span class="sr">${this.wrapLabel}</span>
                 </button>`
               : nothing
           }
@@ -327,9 +420,9 @@ export class UndCodeBlock extends UndElement {
                   type="button"
                   @click=${() => void this.copy()}
                 >
-                  ${icon(this.#copyState === 'copied' ? CHECK_ICON : COPY_ICON)}${
-                    this.#copyState === 'copied' ? this.copiedLabel : this.copyLabel
-                  }
+                  ${icon(copied ? CHECK_ICON : COPY_ICON)}<span class="sr"
+                    >${copied ? this.copiedLabel : this.copyLabel}</span
+                  >
                 </button>`
               : nothing
           }

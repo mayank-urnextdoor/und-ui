@@ -14,7 +14,19 @@ status:
   react-native: planned
 anatomy: [code]
 
-props: {}
+props:
+  tone:
+    type: enum
+    values: [default, muted, inherit]
+    default: 'default'
+    attribute: tone
+    description: 'Text color; inherit keeps the surrounding color.'
+  size:
+    type: enum
+    values: [md, inherit]
+    default: 'md'
+    attribute: size
+    description: 'inherit adopts the surrounding font size instead of the code size.'
 
 slots:
   default: 'The code text.'

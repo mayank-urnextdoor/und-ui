@@ -1,11 +1,14 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
-import { linkRel, safeHref } from '../../utils/safe-url.js';
+import { linkRel, safeHref, safeImageSrc } from '../../utils/safe-url.js';
 
 /**
- * A numbered inline reference that links to a source, as in `...a claim [1]`.
+ * A numbered inline reference that links to a source, as in `...a claim [1]`
+ * (`variant="number"`, a small badge), or a pill with the source title and an
+ * optional favicon (`variant="label"`).
  * The link goes through the URL allowlist (an unsafe or missing `href` renders
  * the number as plain text) and gets `rel="noopener noreferrer"` when it opens
  * a new tab. Content in the `preview` slot appears on hover or keyboard focus
@@ -19,7 +22,8 @@ import { linkRel, safeHref } from '../../utils/safe-url.js';
  * @csspart link - The link (or the number when there is no safe link).
  * @csspart preview - The preview bubble.
  *
- * @cssprop [--und-citation-size] - Minimum target size of the number.
+ * @cssprop [--und-citation-size] - Minimum size of the number badge (default 1.25rem).
+ * @cssprop [--und-citation-hover-bg] - Hover background of a linked citation (default a 5% tint of the text color).
  */
 export class UndCitation extends UndElement {
   static override tagName = 'und-citation';
@@ -30,6 +34,8 @@ export class UndCitation extends UndElement {
     target: {},
     label: {},
     sourceTitle: { attribute: 'source-title' },
+    variant: { reflect: true },
+    src: {},
     hasPreview: { state: true, attribute: false },
     dismissed: { state: true, attribute: false },
   };
@@ -39,9 +45,12 @@ export class UndCitation extends UndElement {
       :host {
         position: relative;
         display: inline-block;
-        font-size: 0.75em;
         line-height: 1;
         vertical-align: super;
+      }
+
+      :host([variant='label']) {
+        vertical-align: middle;
       }
 
       :host([hidden]) {
@@ -53,28 +62,82 @@ export class UndCitation extends UndElement {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-inline-size: var(--und-citation-size, 1.5em);
-        min-block-size: var(--und-citation-size, 1.5em);
-        padding-inline: 0.25em;
-        border-radius: var(--und-radius-sm, 0.25rem);
-        background: var(--und-bg-muted, #eceef2);
-        color: var(--und-accent-fg, #3f3ac0);
+        min-inline-size: var(--und-citation-size, 1.25rem);
+        block-size: max(var(--und-citation-size, 1.25rem), min(1lh, 1.5em));
+        padding-inline: var(--und-space-1, 0.25rem);
+        border-radius: var(--und-radius-full, 9999px);
+        background-color: var(--und-accent-bg, #0082fb33);
+        color: var(--und-fg-muted, #445564);
+        font-size: var(--und-text-caption-size, 0.75rem);
         font-variant-numeric: tabular-nums;
+        font-weight: var(--und-font-weight-semibold, 600);
+        line-height: 1.6667;
         text-decoration: none;
+        transition-duration: var(--und-duration-fast, 175ms);
+        transition-property: background-color, border-color, color;
+        transition-timing-function: var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
       }
 
-      a.ref:hover {
-        background: var(--und-bg-muted-hover, #e1e4ea);
-        text-decoration: underline;
+      .bracket {
+        display: none;
+      }
+
+      .label {
+        gap: var(--und-space-1, 0.25rem);
+        max-inline-size: 15em;
+        min-inline-size: 0;
+        margin-inline-start: 0.125rem;
+        padding-inline: var(--und-space-2, 0.5rem);
+        overflow: hidden;
+        border: var(--und-border-width-thin, 1px) solid var(--und-border-subtle, #05365919);
+        border-radius: var(--und-radius-lg, 8px);
+        background-color: transparent;
+        font-weight: var(--und-font-weight-regular, 400);
+      }
+
+      .label.with-icon {
+        padding-inline-start: 0.125rem;
+      }
+
+      .title {
+        min-inline-size: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .icon {
+        box-sizing: border-box;
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        inline-size: var(--und-space-4, 1rem);
+        block-size: var(--und-space-4, 1rem);
+        overflow: hidden;
+        border: var(--und-border-width-thin, 1px) solid var(--und-border-subtle, #05365919);
+        border-radius: var(--und-radius-full, 9999px);
+        background-color: var(--und-bg-surface, #fff);
+      }
+
+      .icon img {
+        inline-size: var(--und-space-3, 0.75rem);
+        block-size: var(--und-space-3, 0.75rem);
+      }
+
+      @media (hover: hover) {
+        a.ref:hover {
+          background-color: var(
+            --und-citation-hover-bg,
+            color-mix(in srgb, var(--und-fg-default, #0a1317) 5%, transparent)
+          );
+          color: var(--und-fg-default, #0a1317);
+        }
       }
 
       a.ref:focus-visible {
-        outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-        outline-offset: var(--und-focus-ring-offset, 2px);
-      }
-
-      span.ref {
-        color: var(--und-fg-muted, #4a5059);
+        outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #0064e0);
+        outline-offset: var(--und-focus-offset, 3px);
       }
 
       .preview {
@@ -85,15 +148,16 @@ export class UndCitation extends UndElement {
         box-sizing: border-box;
         inline-size: max-content;
         max-inline-size: min(20rem, 80vw);
-        margin-block-start: 0.25rem;
-        padding: 0.5rem 0.75rem;
-        border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
-        border-radius: var(--und-radius-control, 0.375rem);
+        margin-block-start: var(--und-space-1, 0.25rem);
+        padding-block: var(--und-space-2, 0.5rem);
+        padding-inline: var(--und-space-3, 0.75rem);
+        border: var(--und-border-width-thin, 1px) solid var(--und-border-subtle, #05365919);
+        border-radius: var(--und-radius-lg, 8px);
         background: var(--und-bg-raised, #fff);
         box-shadow: var(--und-shadow-2, 0 4px 12px rgb(0 0 0 / 15%));
-        color: var(--und-fg-default, #1b1d22);
-        font-size: 1rem;
-        line-height: 1.4;
+        color: var(--und-fg-default, #0a1317);
+        font-size: var(--und-text-body-sm-size, 0.875rem);
+        line-height: 1.4286;
         vertical-align: baseline;
         visibility: hidden;
       }
@@ -103,11 +167,21 @@ export class UndCitation extends UndElement {
         visibility: visible;
       }
 
+      @media (prefers-reduced-motion: reduce) {
+        .ref {
+          transition-duration: 0s;
+        }
+      }
+
       @media (forced-colors: active) {
         .ref {
-          background: Canvas;
           border: 1px solid CanvasText;
+          background: Canvas;
           color: LinkText;
+        }
+
+        span.ref {
+          color: CanvasText;
         }
 
         .preview {
@@ -149,6 +223,20 @@ export class UndCitation extends UndElement {
    */
   declare sourceTitle: string | undefined;
 
+  /**
+   * `number` (default) shows a small numbered badge; `label` shows a pill
+   * with the source title (or the number) and an optional `src` icon.
+   * @attr variant
+   */
+  declare variant: 'number' | 'label';
+
+  /**
+   * Image URL of a favicon or logo for the `label` variant. Only safe image
+   * URLs are used.
+   * @attr src
+   */
+  declare src: string | undefined;
+
   declare private hasPreview: boolean;
   declare private dismissed: boolean;
 
@@ -158,6 +246,7 @@ export class UndCitation extends UndElement {
   constructor() {
     super();
     this.index = 1;
+    this.variant = 'number';
     this.target = '_blank';
     this.label = 'Source {n}';
     this.hasPreview = false;
@@ -185,24 +274,40 @@ export class UndCitation extends UndElement {
     this.hasPreview = slot.assignedNodes({ flatten: true }).some((n) => n.textContent?.trim());
   };
 
+  #content(number: string): TemplateResult {
+    if (this.variant === 'label') {
+      const src = safeImageSrc(this.src);
+      return html`${
+        src ? html`<span class="icon" aria-hidden="true"><img src=${src} alt="" /></span>` : nothing
+      }<span class="title">${this.sourceTitle || number}</span>`;
+    }
+    return html`<span class="bracket" aria-hidden="true">[</span>${number}<span
+        class="bracket"
+        aria-hidden="true"
+        >]</span
+      >`;
+  }
+
   protected override render(): TemplateResult {
     const href = safeHref(this.href);
     const number = this.#number();
     const name = this.label.replaceAll('{n}', number);
     const label = this.sourceTitle ? `${name}: ${this.sourceTitle}` : name;
-    const text = `[${number}]`;
+    const isLabel = this.variant === 'label';
+    const icon = isLabel && safeImageSrc(this.src) ? ' with-icon' : '';
+    const cls = isLabel ? `ref label${icon}` : 'ref';
     return html`${
         href === undefined
-          ? html`<span class="ref" part="link">${text}</span>`
+          ? html`<span class=${cls} part="link">${this.#content(number)}</span>`
           : html`<a
-              class="ref"
+              class=${cls}
               part="link"
               href=${href}
               target=${this.target || nothing}
               rel=${linkRel(this.target, undefined) ?? nothing}
               aria-label=${label}
               aria-describedby=${this.hasPreview ? this.#previewId : nothing}
-              >${text}</a
+              >${this.#content(number)}</a
             >`
       }<span
         class=${this.dismissed ? 'preview dismissed' : 'preview'}

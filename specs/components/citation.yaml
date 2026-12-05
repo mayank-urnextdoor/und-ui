@@ -38,6 +38,16 @@ props:
     type: string
     attribute: source-title
     description: Title of the source, appended to the accessible name.
+  variant:
+    type: enum
+    values: [number, label]
+    default: number
+    attribute: variant
+    description: number shows a small numbered badge; label shows a pill with the source title and an optional icon.
+  src:
+    type: string
+    attribute: src
+    description: Image URL of a favicon or logo for the label variant (safe image URLs only).
 
 slots:
   preview: Optional preview content (title, snippet) shown on hover or keyboard focus.

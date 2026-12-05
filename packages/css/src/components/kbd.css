@@ -1,31 +1,56 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
 /*
  * .und-kbd: the CSS-only twin of <und-kbd>. Use it on a real kbd element.
  *
  *   <kbd class="und-kbd">Ctrl</kbd> + <kbd class="und-kbd">K</kbd>
+ *
+ * A whole shortcut: wrap the keys in .und-kbd-group and name the group.
+ *
+ *   <span class="und-kbd-group" role="img" aria-label="Control + K">
+ *     <kbd class="und-kbd" aria-hidden="true">Ctrl</kbd><kbd class="und-kbd" aria-hidden="true">K</kbd>
+ *   </span>
  */
 @layer und.components {
+  .und-kbd-group {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--und-space-1, 0.25rem);
+    align-items: center;
+    vertical-align: middle;
+  }
+
   .und-kbd {
     box-sizing: border-box;
-    display: inline-block;
-    min-inline-size: 1.5em;
-    padding-block: 0.0625em;
-    padding-inline: 0.4em;
-    border: var(--und-border-width-thin, 1px) solid
-      var(--und-kbd-border, var(--und-border-default, #c8c9d1));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--und-kbd-size, 1.25rem);
+    block-size: var(--und-kbd-size, 1.25rem);
+    min-block-size: 1lh;
+    padding-block: 0;
+    padding-inline: var(--und-space-1, 0.25rem);
+    border: 0 solid var(--und-kbd-border, var(--und-border-default, #ccd3db));
     border-block-end-width: 2px;
-    border-radius: var(--und-kbd-radius, var(--und-radius-sm, 0.25rem));
-    background-color: var(--und-kbd-bg, var(--und-bg-muted, #f1f2f6));
-    color: var(--und-kbd-fg, var(--und-fg-default, #23252c));
-    font-family: var(--und-typeface-code, ui-monospace, monospace);
-    font-size: 0.875em;
-    line-height: 1.4;
+    border-radius: var(--und-kbd-radius, var(--und-radius-sm, 4px));
+    background-color: var(
+      --und-kbd-bg,
+      color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, transparent)
+    );
+    color: var(--und-kbd-fg, var(--und-fg-default, #0a1317));
+    font-family: var(--und-typeface-body, inherit);
+    font-size: var(--und-text-caption-size, 0.75rem);
+    font-weight: var(--und-font-weight-medium, 500);
+    line-height: 1.6667;
     text-align: center;
     white-space: nowrap;
+    user-select: none;
   }
 
   @media (forced-colors: active) {
     .und-kbd {
-      border-color: ButtonText;
+      border: 1px solid ButtonText;
+      border-block-end-width: 2px;
     }
   }
 }

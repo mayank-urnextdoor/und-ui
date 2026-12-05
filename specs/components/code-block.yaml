@@ -73,6 +73,31 @@ props:
     default: 'Wrap lines'
     attribute: wrap-label
     description: 'Text of the wrap toggle (localisable).'
+  heading:
+    type: string
+    attribute: heading
+    description: 'Title shown in the header before the language.'
+  size:
+    type: enum
+    values: [sm, md]
+    default: 'md'
+    attribute: size
+    description: 'Code size (md 14 px, sm 12 px).'
+  container:
+    type: enum
+    values: [card, section]
+    default: 'card'
+    attribute: container
+    description: 'card draws a border and muted background; section blends into the surface around it.'
+  highlightLines:
+    type: string
+    attribute: highlight-lines
+    description: 'Lines to highlight, by shown number: "3", "2, 4-6".'
+  diff:
+    type: boolean
+    default: false
+    attribute: diff
+    description: 'Treats the code as a unified diff and tints added and removed lines.'
 
 events:
   - name: und-copy

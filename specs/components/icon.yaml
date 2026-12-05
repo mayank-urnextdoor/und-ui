@@ -29,14 +29,19 @@ props:
     description: 'Accessible name. Without it the icon is decorative (aria-hidden).'
   size:
     type: enum
-    values: [sm, md, lg, xl]
+    values: [xs, xsm, sm, md, lg, xl]
     attribute: size
-    description: 'Fixed size; without it the icon is 1em.'
+    description: 'Fixed size (12, 12, 16, 20, 24, 32 px); without it the icon is 1em.'
   flipRtl:
     type: boolean
     default: false
     attribute: flip-rtl
     description: 'Mirrors the icon in right-to-left text.'
+  tone:
+    type: enum
+    values: [inherit, primary, secondary, tertiary, disabled, accent, info, success, warning, danger, error, blue, red, green, gray, cyan, teal, yellow, orange, pink, purple]
+    attribute: tone
+    description: 'Color from the theme; unset inherits the text color.'
 
 states: [enabled]
 
