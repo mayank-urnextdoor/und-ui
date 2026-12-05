@@ -10,4 +10,4 @@
 .tpl-table-inbox__when { font-size: var(--und-text-xs); color: var(--und-fg-muted); grid-row: 1; grid-column: 2; }
 .tpl-table-inbox__composer { display: grid; gap: var(--und-space-3); }
 .tpl-table-inbox__actions { display: flex; gap: var(--und-space-2); }
-@media (max-width: 44rem) { .tpl-table-inbox { flex-direction: column; } .tpl-table-inbox__list { flex: none; } und-resize-handle { display: none; } }
+@media (max-width: 44rem) { .tpl-table-inbox { flex-direction: column; } .tpl-table-inbox__list { flex: none; } .tpl-table-inbox und-resize-handle { display: none; } }
