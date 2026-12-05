@@ -3,20 +3,21 @@
 UND UI ships these packages for the web and React Native. Native platforms (Flutter, SwiftUI,
 Compose) are covered in `docs/install-native.md`.
 
-| Package                | What it is                                                                       |
-| ---------------------- | -------------------------------------------------------------------------------- |
-| `@und-ui/tokens`       | Design tokens: CSS custom properties, JS/TS, JSON, SCSS, Tailwind, native        |
-| `@und-ui/core`         | The web components (Lit 3) and the Custom Elements Manifest                      |
-| `@und-ui/css`          | CSS-only layer (`.und-*` classes) and `:not(:defined)` styles                    |
-| `@und-ui/tailwind`     | Tailwind CSS v4 preset                                                           |
-| `@und-ui/fonts`        | Self-hosted fonts (subset WOFF2)                                                 |
-| `@und-ui/email`        | Email-safe, table-based button and card HTML                                     |
-| `@und-ui/react`        | React 19 wrappers                                                                |
-| `@und-ui/vue`          | Vue 3 components and plugin                                                      |
-| `@und-ui/angular`      | Angular standalone components (`@und-ui/angular/forms` for ControlValueAccessor) |
-| `@und-ui/svelte`       | Svelte 5 element typings                                                         |
-| `@und-ui/solid`        | Solid 2 JSX typings                                                              |
-| `@und-ui/react-native` | React Native components (New Architecture, Reanimated 4)                         |
+| Package                | What it is                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| `@und-ui/tokens`       | Design tokens: CSS custom properties, JS/TS, JSON, SCSS, Tailwind, native            |
+| `@und-ui/core`         | The web components (Lit 3) and the Custom Elements Manifest                          |
+| `@und-ui/css`          | CSS-only layer (`.und-*` classes) and `:not(:defined)` styles                        |
+| `@und-ui/tailwind`     | Tailwind CSS v4 preset                                                               |
+| `@und-ui/fonts`        | Self-hosted fonts (subset WOFF2)                                                     |
+| `@und-ui/email`        | Email-safe, table-based button and card HTML                                         |
+| `@und-ui/react`        | React 19 wrappers                                                                    |
+| `@und-ui/vue`          | Vue 3 components and plugin                                                          |
+| `@und-ui/angular`      | Angular standalone components (`@und-ui/angular/forms` for ControlValueAccessor)     |
+| `@und-ui/svelte`       | Svelte 5 element typings                                                             |
+| `@und-ui/solid`        | Solid 2 JSX typings                                                                  |
+| `@und-ui/react-native` | React Native components (New Architecture, Reanimated 4)                             |
+| `@und-ui/cli`          | The `und` command: project setup, offline docs, templates, themes, doctor (Node 20+) |
 
 Every package is ESM-only and needs Node 22.12 or later for tooling. The wrappers depend on
 `@und-ui/core`, so you only need to add the wrapper for your framework.
@@ -24,6 +25,9 @@ Every package is ESM-only and needs Node 22.12 or later for tooling. The wrapper
 > **Status: v0.2.0 is on npm** under the [`@und-ui`](https://www.npmjs.com/org/und-ui) scope. The same
 > tarballs are attached to the [GitHub Release](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0)
 > with a `SHA256SUMS` file. `@und-ui/email` and `@und-ui/fonts` stay at 0.1.0 and `@und-ui/react-native` is 0.1.1.
+
+The quickest start is `npx @und-ui/cli init` in your project folder: it detects the stack, writes
+the setup and prints the install command. See [cli.md](cli.md).
 
 ## From npm
 
