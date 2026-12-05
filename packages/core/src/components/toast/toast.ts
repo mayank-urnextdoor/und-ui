@@ -288,23 +288,23 @@ export class UndToast extends UndElement {
           <slot name="action" @slotchange=${this.#onActionSlotChange}></slot>
         </div>
         ${
-        this.dismissible
-          ? html`<button
-              type="button"
-              part="close-button"
-              class="close"
-              aria-label=${this.closeLabel}
-              @click=${() => void this.dismiss('close-button')}
-            >
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path
-                  d="M5 5l10 10M15 5L5 15"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </button>`
+          this.dismissible
+            ? html`<button
+                type="button"
+                part="close-button"
+                class="close"
+                aria-label=${this.closeLabel}
+                @click=${() => void this.dismiss('close-button')}
+              >
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 5l10 10M15 5L5 15"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>`
             : nothing
         }
       </div>

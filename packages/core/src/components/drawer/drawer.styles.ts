@@ -15,10 +15,7 @@ import { css } from 'lit';
 export const drawerStyles = css`
   @layer und.components {
     .dialog {
-      --_enter: min(
-        var(--und-spring-gentle-duration, 882ms),
-        var(--und-motion-sheet-enter, 410ms)
-      );
+      --_enter: min(var(--und-spring-gentle-duration, 882ms), var(--und-motion-sheet-enter, 410ms));
       --_exit: var(--und-motion-sheet-exit, 287ms);
       --_size: var(--und-drawer-size, 25rem);
       --_edge: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
@@ -55,8 +52,7 @@ export const drawerStyles = css`
     }
 
     .dialog::backdrop {
-      transition: opacity var(--_enter)
-        var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+      transition: opacity var(--_enter) var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
     }
 
     :host([placement='start']) .dialog {

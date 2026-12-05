@@ -32,7 +32,10 @@ export const menuStyles = css`
       border-radius: var(--und-menu-radius, var(--und-radius-xl, 0.75rem));
       background: var(--und-bg-raised, #fff);
       color: var(--und-fg-default, #1b1d26);
-      box-shadow: var(--und-menu-shadow, var(--und-shadow-1, 0 1px 1px #0000001a, 0 2px 8px #0000001a));
+      box-shadow: var(
+        --und-menu-shadow,
+        var(--und-shadow-1, 0 1px 1px #0000001a, 0 2px 8px #0000001a)
+      );
       font: inherit;
       line-height: var(--und-line-height-body, 1.5);
       opacity: 0;
