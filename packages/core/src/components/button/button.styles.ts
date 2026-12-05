@@ -200,7 +200,7 @@ export const buttonStyles = css`
     :host([variant='link']) .button {
       --_bg-hover: transparent;
 
-      min-block-size: 0;
+      min-block-size: var(--und-size-target-fine, 24px);
       padding-inline: 0;
       text-decoration: underline;
       text-underline-offset: 0.2em;

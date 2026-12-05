@@ -7,7 +7,7 @@ import {
   resetMedia,
 } from '@und-ui/test-utils';
 import { html } from 'lit';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import '../src/indicator.js';
 import type { UndIndicator } from '../src/indicator.js';
 import { systemColor } from './helpers.js';
@@ -79,8 +79,8 @@ describe('und-indicator', () => {
     const el = await fixture<UndIndicator>(html`<und-indicator></und-indicator>`);
     const before = getComputedStyle(base(el)).backgroundColor;
     el.style.setProperty('--und-indicator-hover', '1');
-    const after = getComputedStyle(base(el)).backgroundColor;
-    expect(after).not.toBe(before);
+    // The box transitions its colour; Firefox reports the start value first.
+    await vi.waitFor(() => expect(getComputedStyle(base(el)).backgroundColor).not.toBe(before));
   });
 
   it('disabled draws the muted look', async () => {

@@ -9,7 +9,7 @@ import {
 } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { server, userEvent } from 'vitest/browser';
 import '../src/checkbox-list.js';
 import type { UndCheckboxList } from '../src/checkbox-list.js';
 import { submitForm, systemColor } from './helpers.js';
@@ -121,7 +121,7 @@ describe('und-checkbox-list', () => {
     expect(list.checkboxes.every((box) => !box.input!.disabled)).toBe(true);
   });
 
-  it('keeps the card rows readable in RTL, Hindi, forced colors and reduced motion', async () => {
+  it('keeps the rows readable in RTL, Hindi, forced colors and reduced motion', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div dir="rtl" style="inline-size: 320px">
         <und-checkbox-list label="सूचनाएँ">
@@ -144,8 +144,9 @@ describe('und-checkbox-list', () => {
     await emulateMedia({ reducedMotion: 'reduce' });
     await vi.waitFor(() => expect(getComputedStyle(row).transitionDuration).toBe('0s'));
     await emulateMedia({ forcedColors: 'active' });
-    if (matchMedia('(forced-colors: active)').matches) {
-      expect(getComputedStyle(row).borderTopColor).toBe(systemColor('CanvasText'));
+    // WebKit does not force the text colour under emulated forced colors.
+    if (server.browser !== 'webkit' && matchMedia('(forced-colors: active)').matches) {
+      expect(getComputedStyle(row).color).toBe(systemColor('CanvasText'));
     }
     await expectNoAxeViolations(wrapper);
   });
