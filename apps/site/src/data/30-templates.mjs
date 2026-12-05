@@ -17,7 +17,7 @@ export function parseTemplate(file, text) {
   try {
     meta = JSON.parse(m[1]);
   } catch (e) {
-    throw new Error(`templates: ${file} has invalid JSON in its first line (${e.message})`);
+    throw new Error(`templates: ${file} has invalid JSON in its first line (${e.message})`, { cause: e });
   }
   for (const k of ['title', 'category', 'description']) {
     if (typeof meta[k] !== 'string' || !meta[k].trim()) throw new Error(`templates: ${file} needs a "${k}" string`);
