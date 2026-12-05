@@ -12,4 +12,4 @@ export const tags: readonly string[] = undTagNames;
 export const isCustom: boolean = isUndCustomElement('und-button');
 
 // @ts-expect-error: not a ButtonVariant
-export const invalid = h(UndButton, { variant: 'primary' });
+export const invalid = h(UndButton, { variant: 'bogus' });

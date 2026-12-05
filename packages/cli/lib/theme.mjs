@@ -38,6 +38,16 @@ import { UndCliError, usageError } from './errors.mjs';
  */
 
 export const NEUTRALS = ['neutral', 'gray', 'warm', 'sage', 'sand', 'midnight'];
+
+/** Hex tint seeds for the named neutral scales, used with @und-ui/tokens/generate. */
+const NEUTRAL_SEEDS = /** @type {Record<string, string>} */ ({
+  neutral: '#8b8d98',
+  gray: '#8d8d8d',
+  warm: '#8f8a83',
+  sage: '#868e8b',
+  sand: '#8d8d86',
+  midnight: '#7e869c',
+});
 const BUILT_IN = new Set(['ujala', 'kesar', 'neem', 'mitti', 'raat', 'sutra']);
 
 /**
@@ -67,7 +77,14 @@ async function importFrom(specifier, cwd) {
 export async function loadGenerator(cwd) {
   const mod = await importFrom('@und-ui/tokens/generate', cwd);
   if (mod && typeof mod.generateTheme === 'function') {
-    return { generate: mod.generateTheme, engine: 'tokens-generate' };
+    /** @type {GenerateTheme} */
+    const generate = (input) =>
+      mod.generateTheme({
+        ...input,
+        // The generator tints the neutral from a hex seed; map the named scales to one.
+        neutral: input.neutral ? NEUTRAL_SEEDS[input.neutral] : undefined,
+      });
+    return { generate, engine: 'tokens-generate' };
   }
   const lib = await importFrom('@und-ui/tokens/generator', cwd);
   if (!lib) {
