@@ -1,5 +1,4 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-const emailOk = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s).trim());
 const NOTE_ONLY = new Set(['und-checkbox', 'und-switch', 'und-file-input']);
 const read = (el) => {
   if (!el) return '';

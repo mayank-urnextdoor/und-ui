@@ -239,7 +239,9 @@ describe('und template', () => {
     await und(['template', 'add', 'login-card', 'pages', '--json'], { cwd });
     const added = (await und(['template', 'add', 'dashboard', 'dash', '--json'], { cwd })).json();
     expect(added.needs).toEqual(['charts']);
-    expect((await und(['template', 'add', 'dashboard', 'dash2'], { cwd })).stdout).toContain('@und-ui/charts/chart.js');
+    expect((await und(['template', 'add', 'dashboard', 'dash2'], { cwd })).stdout).toContain(
+      '@und-ui/charts/chart.js',
+    );
     expect(existsSync(join(cwd, 'pages/login-card.js'))).toBe(true);
     expect(existsSync(join(cwd, 'pages/_icons.js'))).toBe(true);
   });

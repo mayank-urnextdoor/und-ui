@@ -8,7 +8,6 @@ if (root) {
   const search = root.querySelector('[data-query]');
   const views = root.querySelector('[data-views]');
   const table = root.querySelector('und-table');
-  const TODAY = '2026-12-06';
   const ME = 'Asha Rao';
   const label = (value) => value.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
   const labelOf = (key, value) => (key === 'status' || key === 'priority' ? label(value) : value);

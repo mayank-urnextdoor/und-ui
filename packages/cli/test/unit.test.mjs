@@ -193,7 +193,9 @@ describe('describeTemplate', () => {
       'stats',
     );
     expect(t.needs).toEqual(['charts']);
-    expect(describeTemplate('<!-- template: {"title":"A","description":"B"} -->', 'a').needs).toBeUndefined();
+    expect(
+      describeTemplate('<!-- template: {"title":"A","description":"B"} -->', 'a').needs,
+    ).toBeUndefined();
   });
   it('falls back to the leading comment and the slug', () => {
     const t = describeTemplate(
