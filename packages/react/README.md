@@ -38,6 +38,28 @@ To load one component without the others, import its subpath:
 `import { UndButton } from '@und-ui/react/button';`. See
 [Load only what you use](https://github.com/mayank-urnextdoor/und-ui/blob/main/docs/performance.md).
 
+## Charts and rich text (optional)
+
+`@und-ui/charts` and `@und-ui/richtext` are optional peer dependencies: install the one you use and
+import its subpath. The main `@und-ui/react` entry never loads them.
+
+```sh
+npm install @und-ui/charts      # for @und-ui/react/charts
+npm install @und-ui/richtext    # for @und-ui/react/richtext
+```
+
+```tsx
+import { UndChart } from '@und-ui/react/charts';
+import { UndRichTextEditor } from '@und-ui/react/richtext';
+
+<UndChart
+  type="bar"
+  label="Visits"
+  data={{ labels: ['Jan', 'Feb'], series: [{ name: 'Visits', data: [3, 5] }] }}
+/>;
+<UndRichTextEditor label="Notes" name="notes" onInput={(e) => setHtml(e.currentTarget.value)} />;
+```
+
 ## License
 
 [MIT](LICENSE)

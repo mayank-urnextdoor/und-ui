@@ -36,6 +36,32 @@ export class SaveComponent {}
 `@und-ui/angular/forms` (for example `UndCheckboxValueAccessor`). Add
 `node_modules/@und-ui/css/dist/und.css` to the `styles` array in `angular.json`.
 
+## Charts and rich text (optional)
+
+`@und-ui/charts` and `@und-ui/richtext` are optional peer dependencies: install the one you use and
+import its subpath. The main `@und-ui/angular` entry never loads them.
+
+```sh
+npm install @und-ui/charts      # for @und-ui/angular/charts
+npm install @und-ui/richtext    # for @und-ui/angular/richtext (+ /richtext/forms)
+```
+
+```ts
+import { UndChart } from '@und-ui/angular/charts';
+import { UndRichTextEditor } from '@und-ui/angular/richtext';
+// ngModel / formControl on und-rich-text-editor (needs @angular/forms):
+import { UND_UI_RICHTEXT_FORMS } from '@und-ui/angular/richtext/forms';
+
+@Component({
+  imports: [UndChart, UndRichTextEditor, ReactiveFormsModule, ...UND_UI_RICHTEXT_FORMS],
+  template: `
+    <und-chart type="bar" label="Visits" [data]="data"></und-chart>
+    <und-rich-text-editor label="Notes" [formControl]="notes"></und-rich-text-editor>
+  `,
+})
+export class Report {}
+```
+
 ## License
 
 [MIT](LICENSE)

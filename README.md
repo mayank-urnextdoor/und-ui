@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@und-ui/core?label=%40und-ui%2Fcore)](https://www.npmjs.com/package/@und-ui/core) [![pub.dev](https://img.shields.io/pub/v/und_ui?label=pub.dev%20und_ui)](https://pub.dev/packages/und_ui) [![Release](https://img.shields.io/github/v/release/mayank-urnextdoor/und-ui?filter=npm-v*&label=release)](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-![Six UND UI theme cards (Ujala, Kesar, Neem, Mitti, Raat, Sutra) above a panel of components: text field, switch, checkbox, slider, tabs, badges, progress bar and buttons.](docs/assets/hero.svg)
+![Fourteen UND UI theme cards (Nabh, Neutral, Stone, Butter, Chocolate, Gothic, Matcha, Y2K, Ujala, Raat, Kesar, Neem, Mitti, Sutra), each with its page colour, accent and a Save button, above a panel of components in the default Nabh theme: text field, switch, checkbox, tabs, slider, progress bar, badges and buttons.](docs/assets/hero.svg)
 
 UND UI is for teams that ship one product on several stacks: a React or Vue app, a PHP, Django or Rails site, an email, and a mobile app, all of which should look and behave alike. It is also built for Indian languages. Devanagari and the other Indic scripts get their own fonts and line heights.
 

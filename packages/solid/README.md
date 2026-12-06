@@ -34,6 +34,18 @@ export function Save() {
 }
 ```
 
+## Charts and rich text (optional)
+
+`@und-ui/charts` and `@und-ui/richtext` are optional peer dependencies. Install the one you use,
+import its element, and import the typings from the matching subpath:
+
+```ts
+import '@und-ui/charts/chart.js';
+import '@und-ui/solid/charts'; // types <und-chart>
+import '@und-ui/richtext/rich-text-editor.js';
+import '@und-ui/solid/richtext'; // types <und-rich-text-editor>
+```
+
 ## License
 
 [MIT](LICENSE)

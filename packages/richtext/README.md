@@ -85,3 +85,11 @@ repository. Toolbar icons from Lucide (ISC).
 ## Licence
 
 MIT
+
+## Framework wrappers
+
+React, Vue and Angular wrappers ship in the framework packages as an optional subpath, so the main
+framework entry never loads this package: `@und-ui/react/richtext`, `@und-ui/vue/richtext`,
+`@und-ui/angular/richtext` (and `@und-ui/angular/richtext/forms` for ngModel and
+formControl). Svelte and Solid typings: `@und-ui/svelte/richtext`, `@und-ui/solid/richtext`.
+This package is an optional peer dependency of each of them.

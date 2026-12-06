@@ -26,6 +26,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "default": "./dist/charts.js"
+    },
+    "./richtext": {
+      "types": "./dist/richtext.d.ts",
+      "default": "./dist/richtext.js"
+    },
     "./*": {
       "types": "./dist/generated/und-*.d.ts",
       "default": "./dist/generated/und-*.js"
@@ -49,11 +57,23 @@
     "@und-ui/core": "workspace:*"
   },
   "peerDependencies": {
-    "react": "^19.0.0"
+    "react": "^19.0.0",
+    "@und-ui/charts": "workspace:^",
+    "@und-ui/richtext": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "@und-ui/charts": {
+      "optional": true
+    },
+    "@und-ui/richtext": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@und-ui/charts": "workspace:*",
+    "@und-ui/richtext": "workspace:*",
     "@und-ui/test-utils": "workspace:*",
     "@vitest/browser-playwright": "^4.1.12",
     "playwright": "^1.65.1",

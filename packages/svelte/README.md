@@ -33,6 +33,18 @@ without it the components fall back to the default light theme).
 Importing `@und-ui/svelte` once (or adding it to `compilerOptions.types`) loads the typings. The
 `@und-ui/core/<element>.js` imports register the elements.
 
+## Charts and rich text (optional)
+
+`@und-ui/charts` and `@und-ui/richtext` are optional peer dependencies. Install the one you use,
+import its element, and import the typings from the matching subpath:
+
+```ts
+import '@und-ui/charts/chart.js';
+import '@und-ui/svelte/charts'; // types <und-chart>
+import '@und-ui/richtext/rich-text-editor.js';
+import '@und-ui/svelte/richtext'; // types <und-rich-text-editor>
+```
+
 ## License
 
 [MIT](LICENSE)

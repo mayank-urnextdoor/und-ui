@@ -22,7 +22,10 @@ Compose) are covered in `docs/install-native.md`.
 | `@und-ui/cli`          | The `und` command: project setup, offline docs, 58 page templates, themes, doctor (Node 20+) |
 
 Every package is ESM-only and needs Node 22.12 or later for tooling. The wrappers depend on
-`@und-ui/core`, so you only need to add the wrapper for your framework.
+`@und-ui/core`, so you only need to add the wrapper for your framework. `@und-ui/charts` and
+`@und-ui/richtext` are optional peer dependencies of the wrappers: install one only if you use it,
+and import its wrappers from the subpath (`@und-ui/react/charts`, `@und-ui/vue/richtext`,
+`@und-ui/angular/richtext/forms`, `@und-ui/svelte/charts` ...). The main wrapper entries never load them.
 
 > **Status: v0.2.0 is on npm** under the [`@und-ui`](https://www.npmjs.com/org/und-ui) scope. The same
 > tarballs are attached to the [GitHub Release](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0)
@@ -184,7 +187,7 @@ If a no-build CDN is needed earlier, the release-only-commit option is the fallb
    `SHA256SUMS`.
 4. If the repository variable `NPM_PUBLISH` is `true`, its `npm` job publishes the same tarballs
    to npm with trusted publishing (OIDC) and provenance, in the `npm` environment. Versions that
-   are already on npm are skipped, so fonts, email and react-native (which version on their own)
+   are already on npm are skipped, so fonts and email (which version on their own)
    only publish when they changed. A pre-release version (`npm-v0.2.0-beta.1`) is published
    under the `next` dist-tag.
 

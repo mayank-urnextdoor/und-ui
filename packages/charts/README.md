@@ -65,3 +65,10 @@ repository.
 ## Licence
 
 MIT
+
+## Framework wrappers
+
+React, Vue and Angular wrappers ship in the framework packages as an optional subpath, so the main
+framework entry never loads this package: `@und-ui/react/charts`, `@und-ui/vue/charts`,
+`@und-ui/angular/charts`. Svelte and Solid typings: `@und-ui/svelte/charts`, `@und-ui/solid/charts`.
+This package is an optional peer dependency of each of them.

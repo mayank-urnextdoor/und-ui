@@ -8,9 +8,42 @@
 /** @typedef {import('./manifest.mjs').Component} Component */
 /** @typedef {import('./manifest.mjs').ComponentProp} ComponentProp */
 
-export const HEADER = `// GENERATED FILE. DO NOT EDIT.
-// Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
+/**
+ * Options of one generator run. The main entry wraps @und-ui/core; an extra entry
+ * (`charts`, `richtext`) wraps an optional package into `src/generated/<entry>/`,
+ * shipped as the `@und-ui/<framework>/<entry>` subpath.
+ * @typedef {object} GenerateOptions
+ * @property {string} [entry]        Extra entry name; undefined for the main entry
+ * @property {string} [packageName]  Package the manifest belongs to (header text)
+ */
+
+/** @param {string} [packageName] */
+export const header = (packageName = '@und-ui/core') => `// GENERATED FILE. DO NOT EDIT.
+// Source: ${packageName} custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run \`pnpm codegen\` (or \`pnpm build\`) after changing a component.`;
+
+export const HEADER = header();
+
+/**
+ * Names that differ per entry, so a subpath never shadows the main entry's exports.
+ * @param {GenerateOptions} options
+ */
+function entryNames(options) {
+  const e = options.entry;
+  const pascal = e ? `${e[0]?.toUpperCase()}${e.slice(1)}` : '';
+  const upper = e ? `_${e.toUpperCase()}` : '';
+  return {
+    HEADER: header(options.packageName),
+    /** Relative path from the generated files to the main entry's shared files. */
+    up: e ? '../' : './',
+    owner: e && options.packageName ? options.packageName : 'UND UI',
+    tagNames: `und${pascal}TagNames`,
+    plugin: `UndUi${pascal}`,
+    intrinsic: `Und${pascal}IntrinsicElements`,
+    components: `UND_UI${upper}_COMPONENTS`,
+    forms: `UND_UI${upper}_FORMS`,
+  };
+}
 
 /** @param {string} text */
 const doc = (text, indent = '  ') =>
@@ -24,7 +57,7 @@ const elementAlias = (c) => `${c.className}Element`;
 
 /** @param {Component[]} components */
 const importElementTypes = (components) =>
-  `import type { ${components.map((c) => `${c.className} as ${elementAlias(c)}`).join(', ')} } from '@und-ui/core';`;
+  `import type { ${components.map((c) => `${c.className} as ${elementAlias(c)}`).join(', ')} } from '${components[0]?.packageName ?? '@und-ui/core'}';`;
 
 /**
  * @param {Component} c
@@ -143,8 +176,12 @@ export function useControlledProp<E extends HTMLElement, K extends keyof E>(
  */
 const reactHandler = (e, c) => `(event: UndEvent<${e.type}, ${elementAlias(c)}>) => void`;
 
-/** @param {Component[]} components */
-export function react(components) {
+/**
+ * @param {Component[]} components
+ * @param {GenerateOptions} [options]
+ */
+export function react(components, options = {}) {
+  const { HEADER, up, intrinsic: intrinsicName } = entryNames(options);
   /** @type {Record<string, string>} */
   const files = {};
   for (const c of components) {
@@ -195,7 +232,7 @@ ${HEADER}
 import { createElement, type HTMLAttributes, type ReactElement, type Ref } from 'react';
 import '${c.entry}';
 ${importElementTypes([c])}
-${sharedImports.length > 0 ? `import { ${sharedImports.join(', ')} } from './shared.js';\n` : ''}
+${sharedImports.length > 0 ? `import { ${sharedImports.join(', ')} } from '${up}shared.js';\n` : ''}
 export interface ${c.className}Props
   extends Omit<HTMLAttributes<${elementAlias(c)}>, ${omitted.map((name) => `'${name}'`).join(' | ') || 'never'}> {
 ${props}${events}  ref?: Ref<${elementAlias(c)}>;
@@ -206,7 +243,7 @@ ${body}
 }
 `;
   }
-  files['shared.ts'] = REACT_SHARED;
+  if (!options.entry) files['shared.ts'] = REACT_SHARED;
   // Raw `<und-*>` tags in TSX. React 19 sets known properties on custom
   // elements and listens to `on<exact-event-name>` props; native events keep
   // React's own synthetic handler types.
@@ -232,23 +269,23 @@ ${body}
 // they map \`onUndOpenChange\` to \`und-open-change\` and support controlled props.
 import type { HTMLAttributes } from 'react';
 ${importElementTypes(components)}
-import type { UndEvent } from './shared.js';
+import type { UndEvent } from '${up}shared.js';
 ${components.map((c) => `import type { ${c.className}Props } from './${c.tagName}.js';`).join('\n')}
 
 /** Props of every raw \`<und-*>\` tag, merged into \`React.JSX.IntrinsicElements\`. */
-export interface UndIntrinsicElements {
+export interface ${intrinsicName} {
 ${intrinsic}}
 
 declare module 'react' {
   namespace JSX {
-    interface IntrinsicElements extends UndIntrinsicElements {}
+    interface IntrinsicElements extends ${intrinsicName} {}
   }
 }
 `;
   files['index.ts'] = `${HEADER}
 ${components.map((c) => `export * from './${c.tagName}.js';`).join('\n')}
-export type { UndEvent } from './shared.js';
-export type { UndIntrinsicElements } from './jsx.js';
+export type { UndEvent } from '${up}shared.js';
+export type { ${intrinsicName} } from './jsx.js';
 `;
   return files;
 }
@@ -319,8 +356,12 @@ ${VUE_NATIVE_LISTENERS.map(([name, type]) => `  on${name[0]?.toUpperCase()}${nam
 };
 `;
 
-/** @param {Component[]} components */
-export function vue(components) {
+/**
+ * @param {Component[]} components
+ * @param {GenerateOptions} [options]
+ */
+export function vue(components, options = {}) {
+  const { HEADER, up, owner, tagNames, plugin } = entryNames(options);
   /** @type {Record<string, string>} */
   const files = {};
   for (const c of components) {
@@ -371,7 +412,7 @@ ${
 import { defineComponent, h, type PropType } from 'vue';
 import '${c.entry}';
 ${importElementTypes([c])}
-import { nativeListenerProps } from './native-listeners.js';
+import { nativeListenerProps } from '${up}native-listeners.js';
 
 ${doc(c.summary, '')}export const ${c.className} = defineComponent({
   name: '${c.className}',
@@ -398,24 +439,27 @@ ${listeners}${modelListeners}        },
 });
 `;
   }
-  files['native-listeners.ts'] = VUE_SHARED;
+  if (!options.entry) files['native-listeners.ts'] = VUE_SHARED;
+  const isCustom = options.entry
+    ? ''
+    : `
+/**
+ * For \`compilerOptions.isCustomElement\` (Vite: \`vue({ template: { compilerOptions } })\`)
+ * when you use the raw \`<und-*>\` tags in templates.
+ */
+export const isUndCustomElement = (tag: string): boolean => tag.startsWith('und-');
+`;
   files['index.ts'] = `${HEADER}
 import type { App, Plugin } from 'vue';
 ${components.map((c) => `import { ${c.className} } from './${c.tagName}.js';`).join('\n')}
 
 ${components.map((c) => `export { ${c.className} } from './${c.tagName}.js';`).join('\n')}
 
-/** Tag names of every UND UI element. */
-export const undTagNames = [${components.map((c) => `'${c.tagName}'`).join(', ')}] as const;
-
-/**
- * For \`compilerOptions.isCustomElement\` (Vite: \`vue({ template: { compilerOptions } })\`)
- * when you use the raw \`<und-*>\` tags in templates.
- */
-export const isUndCustomElement = (tag: string): boolean => tag.startsWith('und-');
-
-/** Registers every wrapper globally: \`app.use(UndUi)\`. */
-export const UndUi: Plugin = {
+/** Tag names of every ${owner} element. */
+export const ${tagNames} = [${components.map((c) => `'${c.tagName}'`).join(', ')}] as const;
+${isCustom}
+/** Registers every wrapper globally: \`app.use(${plugin})\`. */
+export const ${plugin}: Plugin = {
   install(app: App) {
 ${components.map((c) => `    app.component('${c.className}', ${c.className});`).join('\n')}
   },
@@ -432,8 +476,12 @@ ${components.map((c) => `    ${c.className}: typeof ${c.className};`).join('\n')
 
 // ----------------------------------------------------------------- Angular
 
-/** @param {Component[]} components */
-export function angular(components) {
+/**
+ * @param {Component[]} components
+ * @param {GenerateOptions} [options]
+ */
+export function angular(components, options = {}) {
+  const { HEADER, owner, components: listName, forms: formsName } = entryNames(options);
   /** @type {Record<string, string>} */
   const files = {};
   for (const c of components) {
@@ -591,7 +639,7 @@ export class UndControlError implements DoCheck {
   if (models.length > 0)
     files['forms.ts'] = `${HEADER}
 // ControlValueAccessor directives: ngModel, formControl and formControlName on
-// UND UI form controls. Import from \`@und-ui/angular/forms\` (needs @angular/forms).
+// UND UI form controls. Import from \`@und-ui/angular/${options.entry ? `${options.entry}/` : ''}forms\` (needs @angular/forms).
 import { ${withError.length > 0 ? 'DestroyRef, Directive, type DoCheck, ElementRef, forwardRef, inject, Input' : 'Directive, ElementRef, forwardRef, inject'} } from '@angular/core';
 import { ${withError.length > 0 ? 'ControlContainer, NG_VALUE_ACCESSOR, NgControl, type AbstractControl, type ControlValueAccessor, type ValidationErrors' : 'NG_VALUE_ACCESSOR, type ControlValueAccessor'} } from '@angular/forms';
 ${importElementTypes(models)}
@@ -657,15 +705,15 @@ export class ${c.className}ValueAccessor implements ControlValueAccessor {
   })
   .join('')}${errorDirective}
 /** Every value accessor${withError.length > 0 ? ' and `UndControlError`' : ''}, for a standalone component's \`imports\`. */
-export const UND_UI_FORMS = [${[...models.map((c) => `${c.className}ValueAccessor`), ...(withError.length > 0 ? ['UndControlError'] : [])].join(', ')}] as const;
+export const ${formsName} = [${[...models.map((c) => `${c.className}ValueAccessor`), ...(withError.length > 0 ? ['UndControlError'] : [])].join(', ')}] as const;
 `;
   files['index.ts'] = `${HEADER}
 ${components.map((c) => `import { ${c.className} } from './${c.tagName}.js';`).join('\n')}
 
 ${components.map((c) => `export { ${c.className} } from './${c.tagName}.js';`).join('\n')}
 
-/** Every UND UI component, for a standalone component's \`imports\`. */
-export const UND_UI_COMPONENTS = [${components.map((c) => c.className).join(', ')}] as const;
+/** Every ${owner} component, for a standalone component's \`imports\`. */
+export const ${listName} = [${components.map((c) => c.className).join(', ')}] as const;
 `;
   return files;
 }
@@ -683,8 +731,12 @@ function attributeEntries(c) {
     .join('');
 }
 
-/** @param {Component[]} components */
-export function svelte(components) {
+/**
+ * @param {Component[]} components
+ * @param {GenerateOptions} [options]
+ */
+export function svelte(components, options = {}) {
+  const { HEADER, owner, tagNames } = entryNames(options);
   const omitted = (/** @type {Component} */ c) =>
     [...new Set(c.props.flatMap((p) => [p.name, p.attribute ?? p.name]))]
       .map((n) => `'${n}'`)
@@ -712,16 +764,20 @@ ${elements}
   }
 }
 
-/** Tag names of every UND UI element. */
-export const undTagNames = [${components.map((c) => `'${c.tagName}'`).join(', ')}] as const;
+/** Tag names of every ${owner} element. */
+export const ${tagNames} = [${components.map((c) => `'${c.tagName}'`).join(', ')}] as const;
 `,
   };
 }
 
 // ---------------------------------------------------- Solid 2 (types only)
 
-/** @param {Component[]} components */
-export function solid(components) {
+/**
+ * @param {Component[]} components
+ * @param {GenerateOptions} [options]
+ */
+export function solid(components, options = {}) {
+  const { HEADER, owner, tagNames } = entryNames(options);
   const elements = components
     .map(
       (c) => `      '${c.tagName}': SolidJSX.HTMLAttributes<${elementAlias(c)}> & {
@@ -752,8 +808,8 @@ ${elements}
   }
 }
 
-/** Tag names of every UND UI element. */
-export const undTagNames = [${components.map((c) => `'${c.tagName}'`).join(', ')}] as const;
+/** Tag names of every ${owner} element. */
+export const ${tagNames} = [${components.map((c) => `'${c.tagName}'`).join(', ')}] as const;
 `,
   };
 }

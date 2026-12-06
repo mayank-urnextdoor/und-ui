@@ -63,7 +63,7 @@ const entries = [
     gzip: true,
     // Research 03 asks for 10 kB. The security fixes (URL scheme allowlist,
     // invoker fallback loader) add about 0.6 kB; the positioner's Floating UI
-    // glue loads lazily with Floating UI. Measured 10.45 kB (size pass), plus ~2%.
+    // glue loads lazily with Floating UI. Measured 10.45 kB (wave 4), plus ~3%.
     limit: '10.76 kB',
   },
   {
@@ -356,7 +356,7 @@ const entries = [
   },
   {
     // Wave 3: structured search (fields, operators, values, query parser, the
-    // shared listbox). Measured 8.49 kB, plus ~3%.
+    // shared listbox). Measured 8.52 kB (wave 4), plus ~3%.
     name: 'und-power-search (excl. runtime)',
     path: 'dist/power-search.js',
     import: '*',
@@ -367,7 +367,7 @@ const entries = [
   },
   {
     // Wave 2 data pass: selection, resize, expandable rows and the sort helper
-    // (the budget was 3 kB). Measured 5.58 kB, plus ~3%.
+    // (the budget was 3 kB). Measured 5.82 kB (wave 4), plus ~3%.
     name: 'und-table (excl. runtime)',
     path: 'dist/table.js',
     import: '*',
@@ -1006,7 +1006,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 1.80 kB measured (wave 3), plus ~3%.
+    // 1.85 kB measured (wave 4), plus ~3%.
     limit: '1.91 kB',
   },
   {
@@ -1016,7 +1016,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 764 B measured (wave 3), plus ~3%.
+    // 766 B measured (wave 4), plus ~3%.
     limit: '0.79 kB',
   },
   {
@@ -1026,7 +1026,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 1.62 kB measured (wave 3), plus ~3%.
+    // 1.63 kB measured (wave 4), plus ~3%.
     limit: '1.67 kB',
   },
   {
@@ -1066,7 +1066,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 3.06 kB measured (wave 3), plus ~3%.
+    // 3.07 kB measured (wave 4), plus ~3%.
     limit: '3.15 kB',
   },
   {
@@ -1076,7 +1076,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 1.16 kB measured (wave 3), plus ~3%.
+    // 1.17 kB measured (wave 4), plus ~3%.
     limit: '1.2 kB',
   },
   {
@@ -1086,7 +1086,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 3.75 kB measured (wave 3), plus ~3%.
+    // 3.85 kB measured (wave 4), plus ~3%.
     limit: '3.96 kB',
   },
   {
@@ -1095,8 +1095,8 @@ const entries = [
     import: '*',
     gzip: true,
     modifyRolldownConfig: excludeElementEntries,
-    // Grows ~8-10 B per element (static tag -> import map). 1.75 kB with 118 elements after wave 2.
-    // 0.8 kB with 41; each element adds about 10 bytes.
+    // Grows ~8-10 B per element (static tag -> import map): 1.85 kB measured with 130 elements
+    // (wave 4), plus ~3%; 0.8 kB with 41.
     limit: '1.9 kB',
   },
   {
@@ -1105,7 +1105,7 @@ const entries = [
     import: '*',
     ignore: lazy,
     gzip: true,
-    // Every element at once (118 elements after wave 2): 134.07 kB measured, plus ~3%. This is the
+    // Every element at once (130 elements, wave 4): 171.08 kB measured, plus ~3%. This is the
     // 'everything' option; pages should use per-component entries or the autoloader, which
     // load only the elements a page uses.
     limit: '176.2 kB',

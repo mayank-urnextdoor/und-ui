@@ -106,6 +106,13 @@ import { UndCheckboxValueAccessor } from '@und-ui/angular/forms';
 import { undTagNames as svelteTags } from '@und-ui/svelte';
 import { undTagNames as solidTags } from '@und-ui/solid';
 import { loadCatalog } from '@und-ui/cli';
+// Optional subpaths: the wrappers of the optional peers @und-ui/charts and @und-ui/richtext.
+import { UndChart as ReactChart } from '@und-ui/react/charts';
+import { UndRichTextEditor as VueEditor, undRichtextTagNames } from '@und-ui/vue/richtext';
+import { UND_UI_CHARTS_COMPONENTS } from '@und-ui/angular/charts';
+import { UND_UI_RICHTEXT_FORMS } from '@und-ui/angular/richtext/forms';
+import { undChartsTagNames as svelteCharts } from '@und-ui/svelte/charts';
+import { undRichtextTagNames as solidEditors } from '@und-ui/solid/richtext';
 import type { SvelteHTMLElements } from 'svelte/elements';
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
 
@@ -123,6 +130,8 @@ const cliTag: string = loadCatalog().components[0]!.tag;
 // The svelte and solid packages augment the frameworks' element typings.
 const svelteProps: SvelteHTMLElements['und-button'] = { variant: 'solid', 'loading-label': 'Saving' };
 const solidProps: SolidJSX.IntrinsicElements['und-button'] = { variant: 'solid', 'prop:loading': true };
+const svelteChart: SvelteHTMLElements['und-chart'] = { type: 'bar', stacked: true };
+export const extras = [ReactChart, VueEditor, undRichtextTagNames, UND_UI_CHARTS_COMPONENTS, UND_UI_RICHTEXT_FORMS, svelteCharts, solidEditors, svelteChart];
 export const smoke = [chart, ticks, editor, svelteProps, solidProps, el, html, accent, dark, name, first, second, cliTag, tokens, themes, ReactButton, VueButton, NgButton, UndCheckboxValueAccessor];
 `;
 
@@ -141,6 +150,10 @@ assert.equal(typeof core.UndButton, 'function', 'core exports UndButton');
 
 const cli = await import('@und-ui/cli');
 assert.ok(cli.loadCatalog().components.some((c) => c.tag === 'und-button'), 'cli catalog');
+
+for (const spec of ['@und-ui/react/charts', '@und-ui/vue/richtext', '@und-ui/angular/richtext/forms']) {
+  assert.ok(import.meta.resolve(spec).startsWith('file:'), spec);
+}
 
 const charts = await import('@und-ui/charts');
 assert.deepEqual(charts.niceDomain(0, 10, 5).domain, [0, 10], 'charts scale helpers');
