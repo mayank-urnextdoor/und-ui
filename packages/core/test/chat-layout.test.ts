@@ -45,6 +45,12 @@ const atBottom = (layout: UndChatLayout): boolean => {
   const s = scroller(layout);
   return s.scrollHeight - s.scrollTop - s.clientHeight <= 24;
 };
+// Scroll events are dispatched in a rendered frame, and an engine can hold
+// the first frames back (WebKit while it sets up a composited layer such as
+// the blur behind the composer). Following the bottom needs no frame; noticing
+// the reader scroll does, so wait for one before scrolling.
+const frame = (): Promise<void> =>
+  new Promise((resolve) => requestAnimationFrame(() => resolve()));
 const liveText = (): string =>
   [...document.querySelectorAll('[data-und-live-region]')].map((n) => n.textContent).join('');
 
@@ -78,6 +84,7 @@ describe('und-chat-layout', () => {
     layout.addEventListener('und-scroll-state', (event) =>
       states.push((event as CustomEvent<{ pinned: boolean }>).detail.pinned),
     );
+    await frame();
     scroller(layout).scrollTop = 0;
     await vi.waitFor(() => expect(layout.isPinned).toBe(false));
     await layout.updateComplete;
@@ -98,6 +105,7 @@ describe('und-chat-layout', () => {
     await commands.undEmulateMedia({ reducedMotion: 'reduce' });
     const layout = await mount(12);
     await vi.waitFor(() => expect(atBottom(layout)).toBe(true));
+    await frame();
     scroller(layout).scrollTop = 0;
     await vi.waitFor(() => expect(layout.isPinned).toBe(false));
     await layout.updateComplete;
@@ -189,6 +197,7 @@ describe('und-chat-layout', () => {
   it('centres the jump button in RTL and reflows at 320px', async () => {
     const layout = await mount(12, '320px', 'rtl');
     await vi.waitFor(() => expect(atBottom(layout)).toBe(true));
+    await frame();
     scroller(layout).scrollTop = 0;
     await vi.waitFor(() => expect(layout.isPinned).toBe(false));
     await layout.updateComplete;
@@ -203,6 +212,7 @@ describe('und-chat-layout', () => {
     await commands.undEmulateMedia({ forcedColors: 'active' });
     const layout = await mount(12);
     await vi.waitFor(() => expect(atBottom(layout)).toBe(true));
+    await frame();
     scroller(layout).scrollTop = 0;
     await vi.waitFor(() => expect(layout.isPinned).toBe(false));
     await layout.updateComplete;

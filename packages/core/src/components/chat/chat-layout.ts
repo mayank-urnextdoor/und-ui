@@ -1,5 +1,5 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-import { html, type TemplateResult } from 'lit';
+import { html, type PropertyValues, type ReactiveElement, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
 import { isServer } from '../../utils/ssr-safe.js';
@@ -117,6 +117,8 @@ export class UndChatLayout extends UndElement {
   readonly #streaming = new Set<Element>();
   #resize: ResizeObserver | undefined;
   #lastTop = 0;
+  /** Scroll and client height when the list last jumped to the bottom. */
+  #pinnedSize = '';
 
   constructor() {
     super();
@@ -150,27 +152,25 @@ export class UndChatLayout extends UndElement {
   scrollToBottom(options: { smooth?: boolean } = {}): void {
     const scroller = this.#scroller;
     if (!scroller) return;
-    const smooth = options.smooth === true && !this.#prefersReducedMotion();
-    scroller.scrollTo({ top: scroller.scrollHeight, behavior: smooth ? 'smooth' : 'instant' });
-    this.#lastTop = scroller.scrollTop;
     this.#setPinned(true);
-    if (!smooth) this.#settle();
+    if (options.smooth === true && !this.#prefersReducedMotion()) {
+      scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
+      this.#lastTop = scroller.scrollTop;
+    } else this.#pin(scroller);
   }
 
   /**
-   * WebKit can lay out the scroller (and its composited blur layer) a frame
-   * after the first scroll, so the first jump lands short. Re-pin next frame.
+   * Jumps (never animates) to the bottom. The position is remembered so the
+   * scroll event this causes reads as moving down and never unpins.
    */
-  #settle(): void {
-    if (isServer) return;
-    requestAnimationFrame(() => {
-      const scroller = this.#scroller;
-      if (!scroller || !this.pinned) return;
-      if (scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight > 1) {
-        scroller.scrollTop = scroller.scrollHeight;
-        this.#lastTop = scroller.scrollTop;
-      }
-    });
+  #pin(scroller: HTMLElement): void {
+    scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'instant' });
+    this.#lastTop = scroller.scrollTop;
+    this.#pinnedSize = this.#size(scroller);
+  }
+
+  #size({ scrollHeight, clientHeight }: HTMLElement): string {
+    return `${String(scrollHeight)}:${String(clientHeight)}`;
   }
 
   #prefersReducedMotion(): boolean {
@@ -187,12 +187,19 @@ export class UndChatLayout extends UndElement {
   #onScroll = (): void => {
     const scroller = this.#scroller;
     if (!scroller) return;
-    const distance = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight;
-    const movedUp = scroller.scrollTop < this.#lastTop - 1;
-    this.#lastTop = scroller.scrollTop;
-    if (distance <= BOTTOM_THRESHOLD) this.#setPinned(true);
+    const { scrollTop, scrollHeight, clientHeight } = scroller;
+    const movedUp = scrollTop < this.#lastTop - 1;
+    this.#lastTop = scrollTop;
+    // Within the threshold counts as the bottom (sub-pixel or clamped positions).
+    if (scrollHeight - scrollTop - clientHeight <= BOTTOM_THRESHOLD) this.#setPinned(true);
     else if (movedUp) this.#setPinned(false);
   };
+
+  /** Follows the bottom now, while pinned (a synchronous layout read, no frame needed). */
+  #follow(): void {
+    const scroller = this.#scroller;
+    if (scroller && this.pinned) this.#pin(scroller);
+  }
 
   #onJump = (): void => {
     this.scrollToBottom({ smooth: true });
@@ -229,12 +236,18 @@ export class UndChatLayout extends UndElement {
   override connectedCallback(): void {
     super.connectedCallback();
     if (isServer || typeof ResizeObserver === 'undefined') return;
-    this.#resize = new ResizeObserver(() => {
-      if (this.pinned) this.scrollToBottom();
-      else this.unseen = true;
+    // Content growing (streaming text, images) or the list shrinking (the
+    // composer growing) both keep a pinned list at the bottom.
+    // A notification for a size already followed (late after a held-back
+    // frame) is skipped, so it cannot undo a scroll the reader just made.
+    this.#resize = new ResizeObserver((entries) => {
+      const scroller = this.#scroller;
+      if (this.pinned) {
+        if (scroller && this.#size(scroller) !== this.#pinnedSize) this.#pin(scroller);
+      } else if (entries.some((entry) => entry.target.classList.contains('content')))
+        this.unseen = true;
     });
-    const content = this.renderRoot.querySelector('.content');
-    if (content) this.#resize.observe(content);
+    this.#observe();
   }
 
   override disconnectedCallback(): void {
@@ -243,14 +256,35 @@ export class UndChatLayout extends UndElement {
     this.#resize = undefined;
   }
 
+  #observe(): void {
+    for (const part of this.renderRoot.querySelectorAll('.scroller, .content'))
+      this.#resize?.observe(part);
+  }
+
   protected override firstUpdated(): void {
-    const content = this.renderRoot.querySelector('.content');
-    if (content) this.#resize?.observe(content);
+    this.#observe();
     this.scrollToBottom();
   }
 
+  protected override updated(changed: PropertyValues): void {
+    // Showing the composer, header or messages resizes the list; follow it now
+    // rather than waiting for a ResizeObserver frame.
+    if (['hasComposer', 'hasHeader', 'hasMessages', 'hasEmpty'].some((key) => changed.has(key)))
+      this.#follow();
+  }
+
+  /**
+   * ResizeObserver, scroll events and animation frames all wait for a rendered
+   * frame, and an engine can hold frames back for a long time (WebKit while it
+   * sets up the composited blur layer). New messages are followed without one,
+   * once the custom elements among them have rendered.
+   */
   #onDefaultSlot = (event: Event): void => {
-    this.hasMessages = (event.target as HTMLSlotElement).assignedElements().length > 0;
+    const elements = (event.target as HTMLSlotElement).assignedElements();
+    this.hasMessages = elements.length > 0;
+    void Promise.allSettled(
+      elements.map((element) => (element as Partial<ReactiveElement>).updateComplete),
+    ).then(() => this.#follow());
   };
 
   protected override render(): TemplateResult {

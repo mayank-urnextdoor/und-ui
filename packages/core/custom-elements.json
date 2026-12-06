@@ -7546,6 +7546,16 @@
             },
             {
               "kind": "field",
+              "name": "#pinnedSize",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Scroll and client height when the list last jumped to the bottom."
+            },
+            {
+              "kind": "field",
               "name": "isPinned",
               "type": {
                 "text": "boolean"
@@ -7583,14 +7593,40 @@
             },
             {
               "kind": "method",
-              "name": "#settle",
+              "name": "#pin",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "void"
                 }
               },
-              "description": "WebKit can lay out the scroller (and its composited blur layer) a frame\nafter the first scroll, so the first jump lands short. Re-pin next frame."
+              "parameters": [
+                {
+                  "name": "scroller",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Jumps (never animates) to the bottom. The position is remembered so the\nscroll event this causes reads as moving down and never unpins."
+            },
+            {
+              "kind": "method",
+              "name": "#size",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "{ scrollHeight, clientHeight }",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",
@@ -7626,6 +7662,17 @@
               "privacy": "private"
             },
             {
+              "kind": "method",
+              "name": "#follow",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Follows the bottom now, while pinned (a synchronous layout read, no frame needed)."
+            },
+            {
               "kind": "field",
               "name": "#onJump",
               "privacy": "private"
@@ -7651,9 +7698,20 @@
               }
             },
             {
+              "kind": "method",
+              "name": "#observe",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
               "kind": "field",
               "name": "#onDefaultSlot",
-              "privacy": "private"
+              "privacy": "private",
+              "description": "ResizeObserver, scroll events and animation frames all wait for a rendered\nframe, and an engine can hold frames back for a long time (WebKit while it\nsets up the composited blur layer). New messages are followed without one,\nonce the custom elements among them have rendered."
             }
           ],
           "events": [

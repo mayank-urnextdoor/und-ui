@@ -752,7 +752,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '3.59 kB',
+    limit: '3.77 kB',
   },
   {
     name: 'und-chat-message (includes und-markdown) (excl. runtime)',
