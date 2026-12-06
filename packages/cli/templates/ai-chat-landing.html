@@ -1,16 +1,24 @@
-<!-- template: {"title":"AI Chat Landing","category":"AI Chat","description":"A zero-state entry surface centred on one composer with suggestion chips, sized for the moment before any content exists."} -->
+<!-- template: {"title":"AI Chat Landing","category":"AI Chat","description":"A zero-state entry surface: a greeting, one composer with a mode switch, category tabs that change the suggestion cards, and a send that moves into a streaming conversation with a way back to a new chat."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
-<main class="tpl-ai-chat-landing">
-  <div class="tpl-ai-chat-landing__center">
-    <span class="tpl-ai-chat-landing__mark" aria-hidden="true"></span>
+<main class="tpl-ai-chat-landing" data-state="landing">
+  <header class="tpl-ai-chat-landing__bar">
+    <und-stack direction="row" align-items="center" gap="2"><span class="tpl-ai-chat-landing__mark" aria-hidden="true"></span><und-text weight="semibold">Sahayak</und-text></und-stack>
+    <und-stack direction="row" align-items="center" gap="1">
+      <und-button variant="ghost" tone="neutral" size="sm" data-new hidden><und-icon slot="icon" name="plus"></und-icon>New chat</und-button>
+      <und-more-menu trigger-label="Settings"><und-menu-item value="shortcuts">Keyboard shortcuts</und-menu-item><und-menu-item value="prefs">Preferences</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item value="about">About</und-menu-item></und-more-menu>
+    </und-stack>
+  </header>
+  <section class="tpl-ai-chat-landing__center" data-landing>
     <und-heading level="1" size="2xl">Good morning, Asha</und-heading>
     <und-text tone="muted" block>What would you like to work on today?</und-text>
-    <und-chat-composer label="Message" placeholder="Ask anything" class="tpl-ai-chat-landing__composer"></und-chat-composer>
-    <ul class="tpl-ai-chat-landing__chips" aria-label="Suggestions">
-      <li><und-button variant="outline" tone="neutral" size="sm">Summarise this week's orders</und-button></li>
-      <li><und-button variant="outline" tone="neutral" size="sm">Draft a Diwali offer email</und-button></li>
-      <li><und-button variant="outline" tone="neutral" size="sm">Explain GST on shipping</und-button></li>
-      <li><und-button variant="outline" tone="neutral" size="sm">Plan a stock check</und-button></li>
-    </ul>
+    <und-tabs label="Suggestion categories" value="writing" data-cats><und-tab value="writing">Writing</und-tab><und-tab value="coding">Coding</und-tab><und-tab value="research">Research</und-tab><und-tab value="creative">Creative</und-tab></und-tabs>
+    <ul class="tpl-ai-chat-landing__cards" aria-label="Suggestions" data-cards></ul>
+  </section>
+  <und-chat-layout class="tpl-ai-chat-landing__thread" label="Conversation" hidden data-thread></und-chat-layout>
+  <div class="tpl-ai-chat-landing__composer-wrap">
+    <und-chat-composer label="Message" placeholder="Ask anything" send-key="enter" class="tpl-ai-chat-landing__composer">
+      <und-segmented-control slot="leading" label="Mode" label-hidden value="auto" size="sm" data-mode><und-segmented-control-item value="auto" label="Auto"></und-segmented-control-item><und-segmented-control-item value="deep" label="Deep Mode"></und-segmented-control-item></und-segmented-control>
+    </und-chat-composer>
   </div>
+  <und-toaster></und-toaster>
 </main>
