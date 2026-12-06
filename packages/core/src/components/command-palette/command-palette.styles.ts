@@ -8,7 +8,7 @@ import { css } from 'lit';
 export const commandPaletteStyles = css`
   @layer und.components {
     :host {
-      --und-dialog-width: var(--und-command-palette-width, 36rem);
+      --und-dialog-width: var(--und-command-palette-width, 40rem);
     }
 
     .dialog {
@@ -40,8 +40,8 @@ export const commandPaletteStyles = css`
 
     .search svg {
       flex: none;
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
     }
 
     .input {
@@ -52,8 +52,8 @@ export const commandPaletteStyles = css`
       background: transparent;
       color: var(--und-fg-default, #1b1d26);
       font: inherit;
-      font-size: var(--und-text-body-md-size, 1rem);
-      line-height: var(--und-text-body-md-lh, 1.5);
+      font-size: var(--und-text-body-sm-size, 0.875rem);
+      line-height: var(--und-text-body-sm-lh, 1.45);
       outline: none;
     }
 
@@ -93,14 +93,14 @@ export const commandPaletteStyles = css`
       min-block-size: max(2.25rem, var(--und-target-min, 24px));
       padding-block: var(--und-space-2, 0.5rem);
       padding-inline: var(--und-space-3, 0.75rem);
-      border-radius: var(--und-command-palette-item-radius, var(--und-radius-md, 0.5rem));
+      border-radius: var(--und-command-palette-item-radius, var(--und-radius-element, 0.5rem));
       font-size: var(--und-text-label-md-size, 0.875rem);
       cursor: pointer;
       user-select: none;
     }
 
     .option[data-active] {
-      background: var(--und-bg-muted-hover, #e4e6ee);
+      background: var(--und-bg-hover, #e4e6ee);
     }
 
     .option[aria-disabled='true'] {
@@ -144,6 +144,8 @@ export const commandPaletteStyles = css`
       padding-inline: var(--und-space-1, 0.25rem);
       border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
       border-radius: var(--und-radius-sm, 0.25rem);
+      background: var(--und-bg-muted, rgb(0 0 0 / 6%));
+      color: var(--und-fg-default, #1b1d26);
       font-family: inherit;
     }
 

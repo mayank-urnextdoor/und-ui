@@ -135,3 +135,40 @@ describe('und-layout', () => {
     await expectNoAxeViolations(wrapper);
   });
 });
+
+describe('und-layout resizable panels', () => {
+  it('start-resizable adds a labelled separator that resizes the start panel by keyboard', async () => {
+    const layout = await fixture<UndLayout>(
+      html`<und-layout
+        start-resizable
+        start-label="Navigation"
+        style="inline-size:800px;block-size:300px"
+      >
+        <nav slot="start">Nav</nav>
+        Content
+      </und-layout>`,
+    );
+    await layout.updateComplete;
+    await layout.updateComplete;
+    const handle = layout.shadowRoot!.querySelector<HTMLElement>('und-resize-handle')!;
+    expect(handle).not.toBeNull();
+    expect(handle.getAttribute('aria-label')).toBe('Resize Navigation');
+    const start = layout.shadowRoot!.querySelector<HTMLElement>('.start')!;
+    handle.focus();
+    const before = start.getBoundingClientRect().width;
+    handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await new Promise((r) => requestAnimationFrame(r));
+    expect(start.getBoundingClientRect().width).toBeGreaterThan(before);
+  });
+
+  it('has no handles unless asked', async () => {
+    const layout = await fixture<UndLayout>(
+      html`<und-layout
+        ><nav slot="start">Nav</nav>
+        Content</und-layout
+      >`,
+    );
+    await layout.updateComplete;
+    expect(layout.shadowRoot!.querySelector('und-resize-handle')).toBeNull();
+  });
+});

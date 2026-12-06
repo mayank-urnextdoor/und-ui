@@ -34,7 +34,7 @@ export const toolbarStyles = css`
       align-items: center;
       padding: var(--und-toolbar-padding, 0);
       border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd);
-      border-radius: var(--und-toolbar-radius, var(--und-radius-md, 0.5rem));
+      border-radius: var(--und-toolbar-radius, var(--und-radius-element, 0.5rem));
       background: var(--und-toolbar-bg, transparent);
       color: var(--und-fg-default, #23252c);
     }

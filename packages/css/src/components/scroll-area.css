@@ -37,8 +37,15 @@
     min-inline-size: 0;
     overflow: hidden auto;
     overscroll-behavior: contain;
-    scrollbar-color: var(--und-scroll-area-thumb, var(--und-bg-muted-hover, rgb(0 0 0 / 20%)))
+    scrollbar-color: var(--und-scroll-area-thumb, var(--und-border-strong, rgb(0 0 0 / 35%)))
       transparent;
+  }
+
+  /* Descendants can react to the scroll position with @container scroll-state(...). */
+  @supports (container-type: scroll-state) {
+    .und-scroll-area {
+      container-type: scroll-state;
+    }
   }
 
   .und-scroll-area--horizontal {

@@ -8,7 +8,7 @@ import type { UndHoverCard as UndHoverCardElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndHoverCardProps
-  extends Omit<HTMLAttributes<UndHoverCardElement>, 'open' | 'htmlFor' | 'placement' | 'offset' | 'openDelay' | 'closeDelay' | 'disabled' | 'label' | 'onUndOpenChange'> {
+  extends Omit<HTMLAttributes<UndHoverCardElement>, 'open' | 'htmlFor' | 'placement' | 'offset' | 'openDelay' | 'closeDelay' | 'disabled' | 'label' | 'indication' | 'onUndOpenChange'> {
   /** Whether the card is visible. Set it to show or hide the card from code. */
   open?: UndHoverCardElement['open'];
   /** Id of the trigger element, in the same tree. Defaults to the previous sibling element. */
@@ -25,6 +25,8 @@ export interface UndHoverCardProps
   disabled?: UndHoverCardElement['disabled'];
   /** Accessible name of the card (for example "Asha Rao, profile preview"). */
   label?: UndHoverCardElement['label'];
+  /** Dashed underline on a plain text trigger, hinting that it opens a card. `auto` (default) marks a trigger that holds only text and is not a link or control; `on` always marks it; `off` never does. A trigger that sets its own `text-decoration` is left alone. */
+  indication?: UndHoverCardElement['indication'];
   /** The card was shown or hidden. */
   onUndOpenChange?: (event: UndEvent<CustomEvent<{ open: boolean; reason: string }>, UndHoverCardElement>) => void;
   ref?: Ref<UndHoverCardElement>;

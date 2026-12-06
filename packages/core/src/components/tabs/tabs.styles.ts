@@ -74,13 +74,13 @@ export const tabStyles = css`
       gap: 0.5em;
       align-items: center;
       justify-content: center;
-      min-block-size: var(--und-tabs-tab-height, 2.25rem);
+      min-block-size: var(--und-tabs-tab-height, var(--und-size-element-lg, 2.25rem));
       min-inline-size: var(--und-target-min, 24px);
       margin-block-end: calc(-1 * var(--und-border-width, 1px));
       padding-block: 0;
       padding-inline: var(--und-tabs-tab-padding-inline, var(--und-space-3, 0.75rem));
       border-block-end: 0;
-      border-radius: var(--und-tabs-tab-radius, var(--und-radius-md, 0.5rem));
+      border-radius: var(--und-tabs-tab-radius, var(--und-radius-element, 0.5rem));
       background-color: transparent;
       background-image: linear-gradient(var(--_indicator), var(--_indicator));
       background-repeat: no-repeat;
@@ -107,16 +107,16 @@ export const tabStyles = css`
     }
 
     :host(:hover) {
-      background-color: var(--und-tabs-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
+      background-color: var(--und-tabs-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1b1d22);
     }
 
     :host(:active) {
-      background-color: var(--und-tabs-pressed-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 10%)));
+      background-color: var(--und-tabs-pressed-bg, var(--und-bg-pressed, rgb(0 0 0 / 10%)));
     }
 
     :host([selected]) {
-      --_indicator: var(--und-tabs-indicator-color, var(--und-accent-solid, #504bf2));
+      --_indicator: var(--und-tabs-indicator-color, var(--und-fg-default, #1b1d22));
 
       color: var(--und-fg-default, #1b1d22);
       font-weight: var(--und-tabs-selected-font-weight, 600);
@@ -142,7 +142,7 @@ export const tabStyles = css`
     @media (pointer: coarse) {
       :host {
         min-block-size: max(
-          var(--und-tabs-tab-height, 2.25rem),
+          var(--und-tabs-tab-height, var(--und-size-element-lg, 2.25rem)),
           var(--und-target-min-coarse, 44px)
         );
       }

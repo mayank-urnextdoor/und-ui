@@ -37,8 +37,8 @@ export const UndSelect = defineComponent({
     modelValue: { type: String as PropType<UndSelectElement['value']>, default: undefined },
   },
   emits: {
-    'input': (_event: Event) => true,
     'change': (_event: Event) => true,
+    'input': (_event: Event) => true,
     'und-open-change': (_event: CustomEvent<unknown>) => true,
     'update:modelValue': (_value: UndSelectElement['value']) => true,
   },

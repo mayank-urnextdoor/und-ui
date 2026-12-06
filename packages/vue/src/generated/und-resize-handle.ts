@@ -25,8 +25,10 @@ export const UndResizeHandle = defineComponent({
     collapsible: { type: Boolean as PropType<UndResizeHandleElement['collapsible']>, default: undefined },
     /** The element is collapsed (size zero). */
     collapsed: { type: Boolean as PropType<UndResizeHandleElement['collapsed']>, default: undefined },
-    /** Id of the element to resize. Default: the previous sibling. */
+    /** Id of the element to resize. Default: the previous sibling (the next one with `reverse`; with `for`, add `reverse` when the named element comes after the handle). */
     for: { type: String as PropType<UndResizeHandleElement['for']>, default: undefined },
+    /** The element to resize sits after the handle (an end panel), so dragging toward it shrinks it. */
+    reverse: { type: Boolean as PropType<UndResizeHandleElement['reverse']>, default: undefined },
     /** Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins. */
     label: { type: String as PropType<UndResizeHandleElement['label']>, default: undefined },
   },

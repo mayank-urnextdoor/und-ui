@@ -27,6 +27,8 @@ export const UndHoverCard = defineComponent({
     disabled: { type: Boolean as PropType<UndHoverCardElement['disabled']>, default: undefined },
     /** Accessible name of the card (for example "Asha Rao, profile preview"). */
     label: { type: String as PropType<UndHoverCardElement['label']>, default: undefined },
+    /** Dashed underline on a plain text trigger, hinting that it opens a card. `auto` (default) marks a trigger that holds only text and is not a link or control; `on` always marks it; `off` never does. A trigger that sets its own `text-decoration` is left alone. */
+    indication: { type: String as PropType<UndHoverCardElement['indication']>, default: undefined },
   },
   emits: {
     'und-open-change': (_event: CustomEvent<{ open: boolean; reason: string }>) => true,

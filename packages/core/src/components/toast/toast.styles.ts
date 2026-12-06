@@ -20,7 +20,7 @@ export const toastStyles = css`
       display: block;
       inline-size: min(var(--und-toast-width, 25rem), calc(100vw - 2rem));
       border: 0;
-      border-radius: var(--und-toast-radius, var(--und-radius-xl, 0.75rem));
+      border-radius: var(--und-toast-radius, var(--und-radius-container, 0.75rem));
       background: var(--und-bg-inverse, #0a1317);
       color: var(--und-fg-inverse, #fff);
       box-shadow: var(--und-shadow-2, 0 1px 2px #0000001a, 0 2px 12px #0000001a);
@@ -75,7 +75,7 @@ export const toastStyles = css`
 
     :host([variant='surface']) {
       --_tone: var(--und-fg-muted, #4b5060);
-      --_hover: var(--und-bg-muted-hover, #e4e6ee);
+      --_hover: var(--und-bg-hover, #e4e6ee);
 
       border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
       border-inline-start: 4px solid var(--_tone);
@@ -153,7 +153,7 @@ export const toastStyles = css`
       padding-block: 0;
       padding-inline: var(--und-space-2, 0.5rem);
       border: 0;
-      border-radius: var(--und-radius-lg, 0.5rem);
+      border-radius: var(--und-radius-element, 0.5rem);
       background: transparent;
       color: inherit;
       font: inherit;
@@ -179,7 +179,7 @@ export const toastStyles = css`
       block-size: var(--und-toast-control-size, 1.75rem);
       padding: 0;
       border: 0;
-      border-radius: var(--und-radius-lg, 0.5rem);
+      border-radius: var(--und-radius-element, 0.5rem);
       background: transparent;
       color: inherit;
       cursor: pointer;

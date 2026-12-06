@@ -68,6 +68,15 @@ export class UndTable {
     return this.#el.stickyHeader;
   }
 
+  /** Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card. */
+  @Input({ transform: booleanAttribute })
+  set bare(value: boolean) {
+    this.#el.bare = value;
+  }
+  get bare(): UndTableElement['bare'] {
+    return this.#el.bare;
+  }
+
   /** Keeps the first column visible while the region scrolls horizontally. */
   @Input({ transform: booleanAttribute })
   set stickyFirstColumn(value: boolean) {
@@ -84,6 +93,15 @@ export class UndTable {
   }
   get resizable(): UndTableElement['resizable'] {
     return this.#el.resizable;
+  }
+
+  /** Zero-based indexes of columns to hide, comma separated (`1,3`). Build your own column picker with `columns` and `setColumnHidden()`; this stays headless. */
+  @Input()
+  set hiddenColumns(value: UndTableElement['hiddenColumns']) {
+    this.#el.hiddenColumns = value;
+  }
+  get hiddenColumns(): UndTableElement['hiddenColumns'] {
+    return this.#el.hiddenColumns;
   }
 
   /** Text of the selected-count status; `{count}` is replaced. */
@@ -139,6 +157,8 @@ export class UndTable {
   @Output() readonly undColumnResize = new EventEmitter<CustomEvent<unknown>>();
   /** The user expanded or collapsed a row. */
   @Output() readonly undExpandChange = new EventEmitter<CustomEvent<unknown>>();
+  /** `setColumnHidden()` changed which columns are shown. */
+  @Output() readonly undColumnsChange = new EventEmitter<CustomEvent<{ hidden: number[] }>>();
 
   constructor() {
     const zone = inject(NgZone);
@@ -153,6 +173,9 @@ export class UndTable {
     );
     this.#el.addEventListener('und-expand-change', (event) =>
       zone.run(() => this.undExpandChange.emit(event as CustomEvent<unknown>)),
+    );
+    this.#el.addEventListener('und-columns-change', (event) =>
+      zone.run(() => this.undColumnsChange.emit(event as CustomEvent<{ hidden: number[] }>)),
     );
   }
 }

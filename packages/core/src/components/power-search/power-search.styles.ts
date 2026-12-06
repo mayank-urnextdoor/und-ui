@@ -180,7 +180,7 @@ export const powerSearchStyles = [
       .token-remove:hover,
       .clear:hover,
       button.token-edit:hover {
-        background: var(--und-bg-muted-hover, #e3e5e9);
+        background: var(--und-bg-hover, #e3e5e9);
         color: var(--und-fg-default, #1c2024);
       }
 

@@ -49,7 +49,7 @@ export const dialogStyles = css`
       padding: 0;
       overflow: hidden;
       border: 0 solid transparent;
-      border-radius: var(--und-dialog-radius, var(--und-radius-xl, 12px));
+      border-radius: var(--und-dialog-radius, var(--und-radius-container, 12px));
       background: var(--und-bg-surface, #fff);
       color: var(--und-fg-default, #1b1d26);
       box-shadow: var(--und-shadow-3, 0 4px 8px #13151f0f, 0 12px 24px #13151f1f);
@@ -189,12 +189,12 @@ export const dialogStyles = css`
       flex: none;
       place-items: center;
       inline-size: 2rem;
-      block-size: 2rem;
+      block-size: var(--und-size-element-md, 2rem);
       margin-block: -2px;
       margin-inline-end: calc(-1 * var(--und-space-2, 0.5rem));
       padding: 0;
       border: 0;
-      border-radius: var(--und-radius-lg, 8px);
+      border-radius: var(--und-radius-element, 8px);
       background: transparent;
       color: var(--und-fg-default, #1b1d26);
       cursor: pointer;
@@ -205,7 +205,7 @@ export const dialogStyles = css`
     }
 
     .close:active {
-      background: var(--und-bg-muted-hover, #e4e6ee);
+      background: var(--und-bg-hover, #e4e6ee);
     }
 
     .close:focus-visible {

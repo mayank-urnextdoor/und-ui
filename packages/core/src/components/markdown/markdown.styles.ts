@@ -113,7 +113,7 @@ export const markdownStyles = css`
 
     .und-markdown__link {
       border-radius: var(--und-radius-xs, 2px);
-      color: var(--und-link-default, #3f3ac0);
+      color: var(--und-markdown-link-color, inherit);
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 0.15em;
@@ -159,7 +159,7 @@ export const markdownStyles = css`
       );
       overflow: auto;
       border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
-      border-radius: var(--und-radius-lg, 0.5rem);
+      border-radius: var(--und-radius-element, 0.5rem);
       background: var(--und-bg-subtle, #f4f5f7);
       color: var(--und-fg-default, #1b1d22);
       font-size: 1em;

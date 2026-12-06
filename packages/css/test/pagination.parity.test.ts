@@ -101,6 +101,55 @@ describe('@und-ui/css .und-pagination', () => {
     }
   });
 
+  it('matches the component dots and status (compact/count) variants', async () => {
+    await import('@und-ui/core/pagination.js');
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div style="font: 16px/1.5 system-ui, sans-serif">
+        <und-pagination variant="dots" page="2" total="5"></und-pagination>
+        <und-pagination variant="compact" page="2" total="5"></und-pagination>
+        <nav class="und-pagination und-pagination--dots" aria-label="Dots CSS">
+          <ul class="und-pagination__list">
+            <li>
+              <a class="und-pagination__item" href="#p2" aria-label="Page 2" aria-current="page"
+                ><span class="und-pagination__dot"></span
+              ></a>
+            </li>
+          </ul>
+        </nav>
+        <nav class="und-pagination" aria-label="Compact CSS">
+          <ul class="und-pagination__list">
+            <li class="und-pagination__status">Page 2 of 5</li>
+          </ul>
+        </nav>
+      </div>`,
+    );
+    const [dotsEl, compactEl] = [...wrapper.querySelectorAll<UndPagination>('und-pagination')];
+    const cmp = (a: Element, b: Element, props: readonly string[], label: string): void => {
+      const x = getComputedStyle(a);
+      const y = getComputedStyle(b);
+      for (const p of props)
+        expect.soft(y.getPropertyValue(p), `${label} ${p}`).toBe(x.getPropertyValue(p));
+    };
+    cmp(
+      dotsEl!.shadowRoot!.querySelector('[aria-current="page"] .dot')!,
+      wrapper.querySelector('.und-pagination__dot')!,
+      ['width', 'height', 'background-color', 'border-top-left-radius'],
+      'dot',
+    );
+    cmp(
+      dotsEl!.shadowRoot!.querySelector('[aria-current="page"]')!,
+      wrapper.querySelector('.und-pagination--dots [aria-current="page"]')!,
+      ['min-width', 'min-height', 'padding-left', 'background-color'],
+      'dots item',
+    );
+    cmp(
+      compactEl!.shadowRoot!.querySelector('.status')!,
+      wrapper.querySelector('.und-pagination__status')!,
+      ['color', 'font-size', 'padding-left', 'white-space'],
+      'status',
+    );
+  });
+
   it('keeps the CSS-only markup accessible', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div style="background:#fff">${cssMarkup}</div>`,

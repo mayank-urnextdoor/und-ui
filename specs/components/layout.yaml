@@ -42,6 +42,16 @@ props:
     type: string
     attribute: end-label
     description: 'Names the end panel and exposes it as a region.'
+  startResizable:
+    type: boolean
+    default: false
+    attribute: start-resizable
+    description: Adds a draggable, keyboard-operable handle that resizes the start panel.
+  endResizable:
+    type: boolean
+    default: false
+    attribute: end-resizable
+    description: Adds a draggable, keyboard-operable handle that resizes the end panel.
 
 slots:
   default: The main content.

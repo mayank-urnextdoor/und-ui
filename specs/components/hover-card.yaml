@@ -73,6 +73,12 @@ props:
     type: string
     attribute: label
     description: Accessible name of the card.
+  indication:
+    type: enum
+    values: [auto, 'on', 'off']
+    default: auto
+    attribute: indication
+    description: Dashed underline on a plain text trigger. auto marks a trigger that holds only text and is not a link or control; on always marks it; off never does.
 
 events:
   - name: und-open-change

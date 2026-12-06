@@ -11,6 +11,7 @@
  *     </table>
  *   </div>
  *
+ * The scroll wrapper is a rounded card; add .und-table-scroll--bare to drop it.
  * Modifiers: --compact, --spacious, --hoverable, --column-dividers, --striped, --sticky-header (inside .und-table-scroll,
  * with --und-table-max-height), --sticky-first-column, --resizable. Selection
  * bar: <div class="und-table-selection">. Sortable header (sorting needs JS):
@@ -25,6 +26,16 @@
     max-block-size: var(--und-table-max-height, none);
     overflow: auto;
     overscroll-behavior-inline: contain;
+    border: var(--und-border-width, 1px) solid
+      var(--und-table-border-color, var(--und-border-subtle, #d9dce1));
+    border-radius: var(--und-table-radius, var(--und-radius-container, 0.75rem));
+    background: var(--und-bg-surface, #fff);
+  }
+
+  .und-table-scroll--bare {
+    border-color: transparent;
+    border-radius: 0;
+    background: transparent;
   }
 
   .und-table-scroll:focus-visible {
@@ -156,7 +167,7 @@
   }
 
   .und-table > thead > tr > th[aria-sort] > button:hover {
-    background: var(--und-bg-muted-hover, #e3e5e9);
+    background: var(--und-bg-hover, #e3e5e9);
   }
 
   .und-table > thead > tr > th[aria-sort] > button:focus-visible {
@@ -247,7 +258,7 @@
   }
 
   .und-table button[data-expand]:hover {
-    background: var(--und-bg-muted-hover, #e3e5e9);
+    background: var(--und-bg-hover, #e3e5e9);
   }
 
   .und-table button[data-expand]:focus-visible {

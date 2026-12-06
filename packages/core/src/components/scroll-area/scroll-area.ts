@@ -20,7 +20,7 @@ const SLACK = 1;
  * @summary A scroll container that is focusable when it overflows, with edge fades.
  * @tag und-scroll-area
  *
- * @slot - The scrolling content.
+ * @slot - The scrolling content. It can use `@container scroll-state(...)` queries against the viewport.
  *
  * @csspart viewport - The scrolling element.
  *
@@ -61,8 +61,16 @@ export class UndScrollArea extends UndElement {
         max-block-size: inherit;
         overflow: hidden auto;
         overscroll-behavior: contain;
-        scrollbar-color: var(--und-scroll-area-thumb, var(--und-bg-muted-hover, rgb(0 0 0 / 20%)))
+        scrollbar-color: var(--und-scroll-area-thumb, var(--und-border-strong, rgb(0 0 0 / 35%)))
           transparent;
+      }
+
+      /* Slotted content can react to the scroll position, for example with
+         @container scroll-state(stuck: top). Engines without it ignore this. */
+      @supports (container-type: scroll-state) {
+        .viewport {
+          container-type: scroll-state;
+        }
       }
 
       :host([orientation='horizontal']) .viewport {

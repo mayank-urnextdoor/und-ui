@@ -210,6 +210,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-after-close'?: (event: CustomEvent<undefined>) => void;
       };
       'und-breadcrumb': SolidJSX.HTMLAttributes<UndBreadcrumbElement> & {
+        /** Glyph between the steps: `slash` (default) or `chevron`. */
+        separator?: UndBreadcrumbElement['separator'];
+        'prop:separator'?: UndBreadcrumbElement['separator'];
         /** Accessible name of the navigation landmark (localise it). */
         label?: UndBreadcrumbElement['label'];
         'prop:label'?: UndBreadcrumbElement['label'];
@@ -497,6 +500,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the message log. */
         label?: UndChatLayoutElement['label'];
         'prop:label'?: UndChatLayoutElement['label'];
+        /** Size of the blur behind the composer: `compact`, `balanced` (default) or `spacious`. */
+        density?: UndChatLayoutElement['density'];
+        'prop:density'?: UndChatLayoutElement['density'];
         /** Text of the jump button. */
         'jump-label'?: UndChatLayoutElement['jumpLabel'];
         'prop:jumpLabel'?: UndChatLayoutElement['jumpLabel'];
@@ -1395,6 +1401,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the card (for example "Asha Rao, profile preview"). */
         label?: UndHoverCardElement['label'];
         'prop:label'?: UndHoverCardElement['label'];
+        /** Dashed underline on a plain text trigger, hinting that it opens a card. `auto` (default) marks a trigger that holds only text and is not a link or control; `on` always marks it; `off` never does. A trigger that sets its own `text-decoration` is left alone. */
+        indication?: UndHoverCardElement['indication'];
+        'prop:indication'?: UndHoverCardElement['indication'];
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       };
       'und-icon': SolidJSX.HTMLAttributes<UndIconElement> & {
@@ -1663,6 +1672,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Names the end panel and exposes it as a region. */
         'end-label'?: UndLayoutElement['endLabel'];
         'prop:endLabel'?: UndLayoutElement['endLabel'];
+        /** Adds a draggable, keyboard-operable handle that resizes the start panel. */
+        'start-resizable'?: boolean;
+        'prop:startResizable'?: UndLayoutElement['startResizable'];
+        /** Adds a draggable, keyboard-operable handle that resizes the end panel. */
+        'end-resizable'?: boolean;
+        'prop:endResizable'?: UndLayoutElement['endResizable'];
       };
       'und-lightbox': SolidJSX.HTMLAttributes<UndLightboxElement> & {
         /** The images, instead of `<img>` children. */
@@ -2005,6 +2020,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the menu, when its heading does not name it through `aria-labelledby`. */
         label?: UndNavMenuElement['label'];
         'prop:label'?: UndNavMenuElement['label'];
+        /** A short heading shown above the items. It also names the menu when `label` is not set. Use the `heading` slot for rich content. */
+        heading?: UndNavMenuElement['heading'];
+        'prop:heading'?: UndNavMenuElement['heading'];
         'onUnd-close'?: (event: CustomEvent<{ reason: 'select' | 'escape' }>) => void;
       };
       'und-nav-menu-item': SolidJSX.HTMLAttributes<UndNavMenuItemElement> & {
@@ -2177,6 +2195,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of each page; `{page}` is replaced by the formatted number. */
         'page-label'?: UndPaginationElement['pageLabel'];
         'prop:pageLabel'?: UndPaginationElement['pageLabel'];
+        /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21-40 of 200" (needs `page-size` and `item-count`). */
+        variant?: UndPaginationElement['variant'];
+        'prop:variant'?: UndPaginationElement['variant'];
+        /** Items per page, for the `count` variant. */
+        'page-size'?: UndPaginationElement['pageSize'];
+        'prop:pageSize'?: UndPaginationElement['pageSize'];
+        /** Total items, for the `count` variant. */
+        'item-count'?: UndPaginationElement['itemCount'];
+        'prop:itemCount'?: UndPaginationElement['itemCount'];
+        /** Text of the `compact` variant; `{page}` and `{total}` are replaced. */
+        'compact-label'?: UndPaginationElement['compactLabel'];
+        'prop:compactLabel'?: UndPaginationElement['compactLabel'];
+        /** Text of the `count` variant; `{start}`, `{end}` and `{count}` are replaced. */
+        'count-label'?: UndPaginationElement['countLabel'];
+        'prop:countLabel'?: UndPaginationElement['countLabel'];
         'onUnd-page-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-popover': SolidJSX.HTMLAttributes<UndPopoverElement> & {
@@ -2392,9 +2425,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** The element is collapsed (size zero). */
         collapsed?: boolean;
         'prop:collapsed'?: UndResizeHandleElement['collapsed'];
-        /** Id of the element to resize. Default: the previous sibling. */
+        /** Id of the element to resize. Default: the previous sibling (the next one with `reverse`; with `for`, add `reverse` when the named element comes after the handle). */
         for?: UndResizeHandleElement['for'];
         'prop:for'?: UndResizeHandleElement['for'];
+        /** The element to resize sits after the handle (an end panel), so dragging toward it shrinks it. */
+        reverse?: boolean;
+        'prop:reverse'?: UndResizeHandleElement['reverse'];
         /** Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins. */
         label?: UndResizeHandleElement['label'];
         'prop:label'?: UndResizeHandleElement['label'];
@@ -2525,8 +2561,8 @@ declare module '@solidjs/web/jsx-runtime' {
         /** The current value: the `value` of the selected option. */
         value?: UndSelectElement['value'];
         'prop:value'?: UndSelectElement['value'];
-        'onInput'?: (event: Event) => void;
         'onChange'?: (event: Event) => void;
+        'onInput'?: (event: Event) => void;
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-selectable-card': SolidJSX.HTMLAttributes<UndSelectableCardElement> & {
@@ -2973,12 +3009,18 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
         'sticky-header'?: boolean;
         'prop:stickyHeader'?: UndTableElement['stickyHeader'];
+        /** Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card. */
+        bare?: boolean;
+        'prop:bare'?: UndTableElement['bare'];
         /** Keeps the first column visible while the region scrolls horizontally. */
         'sticky-first-column'?: boolean;
         'prop:stickyFirstColumn'?: UndTableElement['stickyFirstColumn'];
         /** Adds a keyboard- and pointer-operable resize handle to each header cell (cells with `data-resize="false"` or a column span are skipped). */
         resizable?: boolean;
         'prop:resizable'?: UndTableElement['resizable'];
+        /** Zero-based indexes of columns to hide, comma separated (`1,3`). Build your own column picker with `columns` and `setColumnHidden()`; this stays headless. */
+        'hidden-columns'?: UndTableElement['hiddenColumns'];
+        'prop:hiddenColumns'?: UndTableElement['hiddenColumns'];
         /** Text of the selected-count status; `{count}` is replaced. */
         'selection-message'?: UndTableElement['selectionMessage'];
         'prop:selectionMessage'?: UndTableElement['selectionMessage'];
@@ -2998,6 +3040,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-selection-change'?: (event: CustomEvent<unknown>) => void;
         'onUnd-column-resize'?: (event: CustomEvent<unknown>) => void;
         'onUnd-expand-change'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-columns-change'?: (event: CustomEvent<{ hidden: number[] }>) => void;
       };
       'und-tabs': SolidJSX.HTMLAttributes<UndTabsElement> & {
         /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */

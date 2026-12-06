@@ -30,13 +30,13 @@ export const paginationStyles = css`
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-inline-size: var(--und-pagination-item-size, 2.25rem);
-      min-block-size: var(--und-pagination-item-size, 2.25rem);
+      min-inline-size: var(--und-pagination-item-size, var(--und-size-element-lg, 2.25rem));
+      min-block-size: var(--und-pagination-item-size, var(--und-size-element-lg, 2.25rem));
       margin: 0;
       padding-block: 0;
       padding-inline: var(--und-space-2, 0.5rem);
       border: var(--und-border-width, 1px) solid transparent;
-      border-radius: var(--und-pagination-radius, var(--und-radius-md, 0.5rem));
+      border-radius: var(--und-pagination-radius, var(--und-radius-element, 0.5rem));
       background: transparent;
       color: var(--und-fg-default, #1a1d21);
       font: inherit;
@@ -49,7 +49,7 @@ export const paginationStyles = css`
     }
 
     .item:hover {
-      background: var(--und-pagination-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
+      background: var(--und-pagination-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
     }
 
     .item:focus-visible {
@@ -72,6 +72,47 @@ export const paginationStyles = css`
     .item:disabled:hover,
     .item[aria-disabled='true']:hover {
       background: transparent;
+    }
+
+    .status {
+      padding-inline: var(--und-space-2, 0.5rem);
+      color: var(--und-fg-muted, #4a5059);
+      font-size: var(--und-pagination-font-size, var(--und-text-label-md-size, 0.875rem));
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Dots: one small dot per page, the current one filled. */
+    :host([variant='dots']) .list {
+      gap: 0;
+    }
+
+    :host([variant='dots']) .item {
+      min-inline-size: var(--und-target-min, 24px);
+      min-block-size: var(--und-target-min, 24px);
+      padding: 0;
+      border-radius: var(--und-radius-full, 9999px);
+    }
+
+    :host([variant='dots']) .item:hover,
+    :host([variant='dots']) .item[aria-current='page'] {
+      background: transparent;
+    }
+
+    .dot {
+      inline-size: var(--und-pagination-dot-size, 0.375rem);
+      block-size: var(--und-pagination-dot-size, 0.375rem);
+      border-radius: var(--und-radius-full, 9999px);
+      background: var(--und-border-strong, #8b8f98);
+      transition: background-color var(--und-duration-fast, 120ms) ease;
+    }
+
+    .item:hover .dot {
+      background: var(--und-fg-muted, #4a5059);
+    }
+
+    .item[aria-current='page'] .dot {
+      background: var(--und-fg-default, #1a1d21);
     }
 
     .gap {
@@ -98,11 +139,11 @@ export const paginationStyles = css`
     @media (pointer: coarse) {
       .item {
         min-inline-size: max(
-          var(--und-pagination-item-size, 2.25rem),
+          var(--und-pagination-item-size, var(--und-size-element-lg, 2.25rem)),
           var(--und-target-min-coarse, 44px)
         );
         min-block-size: max(
-          var(--und-pagination-item-size, 2.25rem),
+          var(--und-pagination-item-size, var(--und-size-element-lg, 2.25rem)),
           var(--und-target-min-coarse, 44px)
         );
       }

@@ -40,6 +40,12 @@ props:
     default: 'New messages'
     attribute: new-label
     description: 'Text the jump button widens to when new content arrives below the fold.'
+  density:
+    type: enum
+    values: [compact, balanced, spacious]
+    default: balanced
+    attribute: density
+    description: Size of the blur behind the composer.
 
 events:
   - name: und-scroll-state

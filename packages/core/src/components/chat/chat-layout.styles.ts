@@ -8,6 +8,8 @@ export const chatLayoutStyles = css`
       --_max: var(--und-chat-layout-max-width, 50rem);
       --_pad-inline: var(--und-chat-layout-padding-inline, var(--und-space-4, 1rem));
       --_bg: var(--und-chat-layout-bg, var(--und-bg-canvas, #fff));
+      --_blur-size: 6.25rem;
+      --_blur-fade: 2.25rem;
 
       display: flex;
       flex-direction: column;
@@ -135,7 +137,17 @@ export const chatLayoutStyles = css`
     }
 
     .jump:hover {
-      background: var(--und-bg-subtle, #f4f5f7);
+      background-image: linear-gradient(
+        var(--und-bg-hover, #0000000f),
+        var(--und-bg-hover, #0000000f)
+      );
+    }
+
+    .jump:active {
+      background-image: linear-gradient(
+        var(--und-bg-pressed, #0000001a),
+        var(--und-bg-pressed, #0000001a)
+      );
     }
 
     .jump:focus-visible {
@@ -160,17 +172,31 @@ export const chatLayoutStyles = css`
       padding-inline: var(--_pad-inline);
     }
 
+    /* A soft fade and a blur let messages run under the composer's top edge. */
     .composer::before {
       position: absolute;
-      inset-block-end: 100%;
+      inset-block-end: 0;
       inset-inline: 0;
-      block-size: var(--und-space-6, 1.5rem);
+      block-size: var(--_blur-size);
+      mask-image: linear-gradient(to bottom, transparent, #000 var(--_blur-fade));
+      backdrop-filter: blur(12px);
       background: linear-gradient(to bottom, transparent, var(--_bg));
       content: '';
       pointer-events: none;
     }
 
+    :host([density='compact']) {
+      --_blur-size: 5rem;
+      --_blur-fade: 1.5rem;
+    }
+
+    :host([density='spacious']) {
+      --_blur-size: 7.5rem;
+      --_blur-fade: 3rem;
+    }
+
     .dock {
+      position: relative;
       max-inline-size: var(--_max);
       margin-inline: auto;
     }

@@ -8,11 +8,11 @@ export const moreMenuStyles = css`
       display: inline-grid;
       place-items: center;
       box-sizing: border-box;
-      inline-size: var(--und-more-menu-size, 2rem);
-      block-size: var(--und-more-menu-size, 2rem);
+      inline-size: var(--und-more-menu-size, var(--und-size-element-md, 2rem));
+      block-size: var(--und-more-menu-size, var(--und-size-element-md, 2rem));
       padding: 0;
       border: 0;
-      border-radius: var(--und-more-menu-radius, var(--und-radius-md, 0.5rem));
+      border-radius: var(--und-more-menu-radius, var(--und-radius-element, 0.5rem));
       background: transparent;
       color: var(--und-fg-muted, #4b5060);
       font: inherit;
@@ -21,7 +21,7 @@ export const moreMenuStyles = css`
 
     .trigger:hover,
     .trigger[aria-expanded='true'] {
-      background: var(--und-bg-muted-hover, #e4e6ee);
+      background: var(--und-bg-hover, #e4e6ee);
       color: var(--und-fg-default, #1b1d26);
     }
 
@@ -36,7 +36,7 @@ export const moreMenuStyles = css`
     }
 
     .trigger:active {
-      background: var(--und-more-menu-pressed-bg, var(--und-bg-muted-hover, #e4e6ee));
+      background: var(--und-more-menu-pressed-bg, var(--und-bg-pressed, #e4e6ee));
     }
 
     @media (pointer: coarse) {

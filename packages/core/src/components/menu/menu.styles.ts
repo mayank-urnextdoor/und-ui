@@ -29,7 +29,7 @@ export const menuStyles = css`
       padding: var(--und-space-1, 0.25rem);
       overflow: auto;
       border: var(--und-menu-border-width, 0) solid var(--und-border-subtle, #d9dbe3);
-      border-radius: var(--und-menu-radius, var(--und-radius-xl, 0.75rem));
+      border-radius: var(--und-menu-radius, var(--und-radius-container, 0.75rem));
       background: var(--und-bg-raised, #fff);
       color: var(--und-fg-default, #1b1d26);
       box-shadow: var(
@@ -37,6 +37,7 @@ export const menuStyles = css`
         var(--und-shadow-1, 0 1px 1px #0000001a, 0 2px 8px #0000001a)
       );
       font: inherit;
+      font-size: var(--und-menu-font-size, var(--und-text-body-sm-size, 0.875rem));
       line-height: var(--und-line-height-body, 1.5);
       opacity: 0;
       transform-origin: top center;
@@ -87,10 +88,10 @@ export const menuItemStyles = css`
       display: flex;
       gap: var(--und-space-2, 0.5rem);
       align-items: center;
-      min-block-size: max(2rem, var(--und-target-min, 24px));
+      min-block-size: max(2.125rem, var(--und-target-min, 24px));
       padding-block: var(--und-space-1, 0.25rem);
       padding-inline: var(--und-space-2, 0.5rem);
-      border-radius: var(--und-menu-item-radius, var(--und-radius-md, 0.5rem));
+      border-radius: var(--und-menu-item-radius, var(--und-radius-element, 0.5rem));
       color: var(--und-fg-default, #1b1d26);
       cursor: default;
       user-select: none;
@@ -103,12 +104,12 @@ export const menuItemStyles = css`
 
     :host(:hover),
     :host(:focus) {
-      background: var(--und-bg-muted-hover, #e4e6ee);
+      background: var(--und-bg-hover, #e4e6ee);
     }
 
     /* Its own rule: an unsupported :state() must not void the rule above. */
     :host(:state(expanded)) {
-      background: var(--und-bg-muted-hover, #e4e6ee);
+      background: var(--und-bg-hover, #e4e6ee);
     }
 
     :host(:focus-visible) {

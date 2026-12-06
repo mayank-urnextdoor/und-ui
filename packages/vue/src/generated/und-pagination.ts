@@ -29,6 +29,16 @@ export const UndPagination = defineComponent({
     nextLabel: { type: String as PropType<UndPaginationElement['nextLabel']>, default: undefined },
     /** Accessible name of each page; `{page}` is replaced by the formatted number. */
     pageLabel: { type: String as PropType<UndPaginationElement['pageLabel']>, default: undefined },
+    /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21-40 of 200" (needs `page-size` and `item-count`). */
+    variant: { type: String as PropType<UndPaginationElement['variant']>, default: undefined },
+    /** Items per page, for the `count` variant. */
+    pageSize: { type: Number as PropType<UndPaginationElement['pageSize']>, default: undefined },
+    /** Total items, for the `count` variant. */
+    itemCount: { type: Number as PropType<UndPaginationElement['itemCount']>, default: undefined },
+    /** Text of the `compact` variant; `{page}` and `{total}` are replaced. */
+    compactLabel: { type: String as PropType<UndPaginationElement['compactLabel']>, default: undefined },
+    /** Text of the `count` variant; `{start}`, `{end}` and `{count}` are replaced. */
+    countLabel: { type: String as PropType<UndPaginationElement['countLabel']>, default: undefined },
   },
   emits: {
     'und-page-change': (_event: CustomEvent<unknown>) => true,

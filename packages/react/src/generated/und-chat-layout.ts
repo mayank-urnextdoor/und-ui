@@ -8,9 +8,11 @@ import type { UndChatLayout as UndChatLayoutElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndChatLayoutProps
-  extends Omit<HTMLAttributes<UndChatLayoutElement>, 'label' | 'jumpLabel' | 'newLabel' | 'announceMaxLength' | 'noAnnounce' | 'onUndScrollState'> {
+  extends Omit<HTMLAttributes<UndChatLayoutElement>, 'label' | 'density' | 'jumpLabel' | 'newLabel' | 'announceMaxLength' | 'noAnnounce' | 'onUndScrollState'> {
   /** Accessible name of the message log. */
   label?: UndChatLayoutElement['label'];
+  /** Size of the blur behind the composer: `compact`, `balanced` (default) or `spacious`. */
+  density?: UndChatLayoutElement['density'];
   /** Text of the jump button. */
   jumpLabel?: UndChatLayoutElement['jumpLabel'];
   /** Text the jump button widens to when new content arrives below the fold. */

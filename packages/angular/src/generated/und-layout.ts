@@ -67,4 +67,22 @@ export class UndLayout {
   get endLabel(): UndLayoutElement['endLabel'] {
     return this.#el.endLabel;
   }
+
+  /** Adds a draggable, keyboard-operable handle that resizes the start panel. */
+  @Input({ transform: booleanAttribute })
+  set startResizable(value: boolean) {
+    this.#el.startResizable = value;
+  }
+  get startResizable(): UndLayoutElement['startResizable'] {
+    return this.#el.startResizable;
+  }
+
+  /** Adds a draggable, keyboard-operable handle that resizes the end panel. */
+  @Input({ transform: booleanAttribute })
+  set endResizable(value: boolean) {
+    this.#el.endResizable = value;
+  }
+  get endResizable(): UndLayoutElement['endResizable'] {
+    return this.#el.endResizable;
+  }
 }

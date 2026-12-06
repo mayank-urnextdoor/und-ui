@@ -218,3 +218,18 @@ describe('und-nav-menu', () => {
     await expectNoAxeViolations(wrapper);
   });
 });
+
+describe('und-nav-menu heading', () => {
+  it('shows the heading and names the menu with it', async () => {
+    const menu = await fixture<HTMLElement>(
+      html`<und-nav-menu heading="Products"
+        ><und-nav-menu-item>Dashboard</und-nav-menu-item></und-nav-menu
+      >`,
+    );
+    await (menu as unknown as { updateComplete: Promise<boolean> }).updateComplete;
+    expect(menu.getAttribute('aria-label')).toBe('Products');
+    const heading = menu.shadowRoot!.querySelector<HTMLElement>('.heading')!;
+    expect(heading.hidden).toBe(false);
+    expect(heading.textContent!.trim()).toBe('Products');
+  });
+});

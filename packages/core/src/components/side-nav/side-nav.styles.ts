@@ -137,13 +137,13 @@ export const sideNavItemStyles = css`
       gap: var(--und-space-2, 0.5rem);
       align-items: center;
       inline-size: 100%;
-      min-block-size: var(--und-side-nav-item-height, 2.25rem);
+      min-block-size: var(--und-side-nav-item-height, var(--und-size-element-md, 2rem));
       min-inline-size: var(--und-target-min, 24px);
       margin: 0;
       padding-block: 0;
       padding-inline: var(--und-side-nav-item-padding-inline, var(--und-space-2, 0.5rem));
       border: 0;
-      border-radius: var(--und-side-nav-item-radius, var(--und-radius-md, 0.5rem));
+      border-radius: var(--und-side-nav-item-radius, var(--und-radius-element, 0.5rem));
       background: transparent;
       color: var(--und-fg-default, #1a1d21);
       font: inherit;
@@ -160,14 +160,14 @@ export const sideNavItemStyles = css`
     }
 
     .link:hover {
-      background: var(--und-side-nav-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
+      background: var(--und-side-nav-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1a1d21);
     }
 
     :host([current]) .link {
       background: var(--und-side-nav-selected-bg, var(--und-bg-muted, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1a1d21);
-      font-weight: var(--und-side-nav-selected-font-weight, 500);
+      font-weight: var(--und-side-nav-selected-font-weight, 400);
     }
 
     .link:focus-visible {
@@ -305,13 +305,13 @@ export const sideNavSectionStyles = css`
       gap: var(--und-space-2, 0.5rem);
       align-items: center;
       inline-size: 100%;
-      min-block-size: var(--und-side-nav-item-height, 2.25rem);
+      min-block-size: var(--und-side-nav-item-height, var(--und-size-element-md, 2rem));
       min-inline-size: var(--und-target-min, 24px);
       margin: 0;
       padding-block: 0;
       padding-inline: var(--und-side-nav-item-padding-inline, var(--und-space-2, 0.5rem));
       border: 0;
-      border-radius: var(--und-side-nav-item-radius, var(--und-radius-md, 0.5rem));
+      border-radius: var(--und-side-nav-item-radius, var(--und-radius-element, 0.5rem));
       background: transparent;
       color: var(--und-fg-default, #1a1d21);
       font: inherit;
@@ -323,7 +323,7 @@ export const sideNavSectionStyles = css`
     }
 
     .toggle:hover {
-      background: var(--und-side-nav-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
+      background: var(--und-side-nav-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1a1d21);
     }
 
@@ -421,7 +421,7 @@ export const sideNavHeadingStyles = css`
       padding-block: var(--und-space-1, 0.25rem);
       padding-inline: var(--und-side-nav-item-padding-inline, var(--und-space-2, 0.5rem));
       color: var(--und-fg-muted, #4a5059);
-      font-size: var(--und-text-body-sm-size, 0.875rem);
+      font-size: var(--und-text-label-sm-size, 0.75rem);
       font-weight: 600;
       line-height: 1.5;
     }

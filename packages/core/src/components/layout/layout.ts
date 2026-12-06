@@ -1,6 +1,7 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
+import { UndResizeHandle } from '../resize-handle/resize-handle.js';
 import { SlotPresenceController } from '../shared/slot-presence.js';
 import { spaceRules } from '../shared/layout.js';
 
@@ -37,6 +38,8 @@ export type LayoutHeight = 'fill' | 'auto';
  * @csspart content - The scrolling content region.
  * @csspart end - The end panel.
  * @csspart footer - The footer region.
+ * @csspart start-handle - The resize handle of the start panel (`start-resizable`).
+ * @csspart end-handle - The resize handle of the end panel (`end-resizable`).
  *
  * @cssprop [--und-layout-content-width] - Maximum aligned width (same as `content-width`).
  * @cssprop [--und-layout-start-width] - Width of the start panel (default 16rem).
@@ -46,6 +49,12 @@ export type LayoutHeight = 'fill' | 'auto';
 export class UndLayout extends UndElement {
   static override tagName = 'und-layout';
 
+  /** Registers the element and `und-resize-handle`, which resizable panels use. */
+  static override define(this: typeof UndElement, tagName?: string): void {
+    super.define(tagName);
+    UndResizeHandle.define();
+  }
+
   static override properties = {
     height: { reflect: true },
     contentWidth: { attribute: 'content-width' },
@@ -53,6 +62,8 @@ export class UndLayout extends UndElement {
     dividers: { type: Boolean, reflect: true },
     startLabel: { attribute: 'start-label' },
     endLabel: { attribute: 'end-label' },
+    startResizable: { type: Boolean, attribute: 'start-resizable', reflect: true },
+    endResizable: { type: Boolean, attribute: 'end-resizable', reflect: true },
   };
 
   static override styles = css`
@@ -163,6 +174,12 @@ export class UndLayout extends UndElement {
         border-inline-start: var(--und-border-width-thin, 1px) solid var(--_line);
       }
 
+      /* A resizable panel keeps its own edge divider as the handle's line. */
+      :host([start-resizable]) .start,
+      :host([end-resizable]) .end {
+        border-inline: 0;
+      }
+
       .content {
         flex: 1;
         min-inline-size: 0;
@@ -215,12 +232,26 @@ export class UndLayout extends UndElement {
    */
   declare endLabel: string | undefined;
 
+  /**
+   * Adds a draggable, keyboard-operable handle that resizes the start panel.
+   * @attr start-resizable
+   */
+  declare startResizable: boolean;
+
+  /**
+   * Adds a draggable, keyboard-operable handle that resizes the end panel.
+   * @attr end-resizable
+   */
+  declare endResizable: boolean;
+
   readonly #presence = new SlotPresenceController(this);
 
   constructor() {
     super();
     this.height = 'fill';
     this.dividers = false;
+    this.startResizable = false;
+    this.endResizable = false;
   }
 
   protected override updated(): void {
@@ -238,6 +269,7 @@ export class UndLayout extends UndElement {
       </div>
       <div class="middle">
         <div
+          id="start"
           part="start"
           class="panel start"
           role=${startLabel ? 'region' : nothing}
@@ -246,8 +278,32 @@ export class UndLayout extends UndElement {
         >
           <slot name="start" @slotchange=${slotted}></slot>
         </div>
+        ${
+          this.startResizable && this.#presence.has('start')
+            ? html`<und-resize-handle
+                part="start-handle"
+                for="start"
+                label=${this.startLabel ? `Resize ${this.startLabel}` : 'Resize start panel'}
+                min="10"
+                max="50"
+              ></und-resize-handle>`
+            : nothing
+        }
         <div part="content" class="content"><slot></slot></div>
+        ${
+          this.endResizable && this.#presence.has('end')
+            ? html`<und-resize-handle
+                part="end-handle"
+                for="end"
+                reverse
+                label=${this.endLabel ? `Resize ${this.endLabel}` : 'Resize end panel'}
+                min="10"
+                max="50"
+              ></und-resize-handle>`
+            : nothing
+        }
         <div
+          id="end"
           part="end"
           class="panel end"
           role=${endLabel ? 'region' : nothing}

@@ -21,7 +21,7 @@ export const mobileNavStyles = css`
       min-inline-size: var(--und-target-min, 24px);
       padding: var(--und-mobile-nav-toggle-padding, var(--und-space-2, 0.5rem));
       border: 0;
-      border-radius: var(--und-mobile-nav-toggle-radius, var(--und-radius-md, 0.5rem));
+      border-radius: var(--und-mobile-nav-toggle-radius, var(--und-radius-element, 0.5rem));
       background: transparent;
       color: var(--und-fg-default, #1a1d21);
       cursor: pointer;
@@ -29,14 +29,11 @@ export const mobileNavStyles = css`
     }
 
     .toggle:hover {
-      background: var(--und-mobile-nav-toggle-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
+      background: var(--und-mobile-nav-toggle-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
     }
 
     .toggle:active {
-      background: var(
-        --und-mobile-nav-toggle-pressed-bg,
-        var(--und-bg-muted-hover, rgb(0 0 0 / 10%))
-      );
+      background: var(--und-mobile-nav-toggle-pressed-bg, var(--und-bg-pressed, rgb(0 0 0 / 10%)));
     }
 
     .toggle:focus-visible {

@@ -190,7 +190,7 @@ export const lightboxStyles = css`
     .error {
       margin: var(--und-space-6, 1.5rem);
       padding: var(--und-space-4, 1rem) var(--und-space-6, 1.5rem);
-      border-radius: var(--und-radius-xl, 12px);
+      border-radius: var(--und-radius-container, 12px);
       background: var(--_control-bg);
       text-align: center;
     }

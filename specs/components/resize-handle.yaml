@@ -60,6 +60,11 @@ props:
     default: Resize
     attribute: label
     description: Accessible name (English default; override per locale). An aria-label or aria-labelledby attribute wins.
+  reverse:
+    type: boolean
+    default: false
+    attribute: reverse
+    description: The element to resize sits after the handle (an end panel), so dragging toward it shrinks it.
 
 events:
   - name: und-resize

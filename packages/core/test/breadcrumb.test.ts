@@ -124,3 +124,22 @@ describe('und-breadcrumb', () => {
     expectNoBrokenIdRefs(el);
   });
 });
+
+describe('und-breadcrumb separator', () => {
+  const paths = async (separator?: string): Promise<string> => {
+    const crumb = await fixture<UndBreadcrumb>(
+      html`<und-breadcrumb separator=${separator ?? 'slash'}>
+        <und-breadcrumb-item href="/">Home</und-breadcrumb-item>
+        <und-breadcrumb-item>Now</und-breadcrumb-item>
+      </und-breadcrumb>`,
+    );
+    const item = crumb.querySelector<UndBreadcrumbItem>('und-breadcrumb-item')!;
+    await item.updateComplete;
+    return item.shadowRoot!.querySelector('.separator path')!.getAttribute('d')!;
+  };
+
+  it('is a slash by default and a chevron on request', async () => {
+    expect(await paths()).toContain('M10.5');
+    expect(await paths('chevron')).toContain('m6 3.5');
+  });
+});

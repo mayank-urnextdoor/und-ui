@@ -31,7 +31,7 @@ export const carouselStyles = css`
     .viewport {
       position: relative;
       overflow: hidden;
-      border-radius: var(--und-carousel-radius, var(--und-radius-xl, 0.75rem));
+      border-radius: var(--und-carousel-radius, var(--und-radius-container, 0.75rem));
       touch-action: pan-y pinch-zoom;
     }
 
@@ -213,14 +213,21 @@ export const carouselStyles = css`
       inset-inline-end: var(--und-space-2, 0.5rem);
     }
 
+    /* The hover and pressed tints are translucent, so they layer over the raised fill. */
     .step:hover:not([aria-disabled='true']),
     .rotate:hover {
-      background: var(--und-bg-subtle, #f4f5f7);
+      background-image: linear-gradient(
+        var(--und-bg-hover, #0000000f),
+        var(--und-bg-hover, #0000000f)
+      );
     }
 
     .step:active:not([aria-disabled='true']),
     .rotate:active {
-      background: var(--und-bg-muted, #eceef2);
+      background-image: linear-gradient(
+        var(--und-bg-pressed, #0000001a),
+        var(--und-bg-pressed, #0000001a)
+      );
     }
 
     /* At an edge the button steps aside, unless keyboard focus is on it. */

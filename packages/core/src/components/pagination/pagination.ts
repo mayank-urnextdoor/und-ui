@@ -106,6 +106,11 @@ export class UndPagination extends UndElement {
     previousLabel: { attribute: 'previous-label' },
     nextLabel: { attribute: 'next-label' },
     pageLabel: { attribute: 'page-label' },
+    variant: { reflect: true },
+    pageSize: { type: Number, attribute: 'page-size' },
+    itemCount: { type: Number, attribute: 'item-count' },
+    compactLabel: { attribute: 'compact-label' },
+    countLabel: { attribute: 'count-label' },
   };
 
   /**
@@ -164,6 +169,36 @@ export class UndPagination extends UndElement {
    */
   declare pageLabel: string;
 
+  /**
+   * What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21-40 of 200" (needs `page-size` and `item-count`).
+   * @attr variant
+   */
+  declare variant: 'pages' | 'dots' | 'compact' | 'count';
+
+  /**
+   * Items per page, for the `count` variant.
+   * @attr page-size
+   */
+  declare pageSize: number | undefined;
+
+  /**
+   * Total items, for the `count` variant.
+   * @attr item-count
+   */
+  declare itemCount: number | undefined;
+
+  /**
+   * Text of the `compact` variant; `{page}` and `{total}` are replaced.
+   * @attr compact-label
+   */
+  declare compactLabel: string;
+
+  /**
+   * Text of the `count` variant; `{start}`, `{end}` and `{count}` are replaced.
+   * @attr count-label
+   */
+  declare countLabel: string;
+
   readonly #locale = new LocaleDirController(this);
   #refocus = false;
 
@@ -177,6 +212,9 @@ export class UndPagination extends UndElement {
     this.previousLabel = 'Previous page';
     this.nextLabel = 'Next page';
     this.pageLabel = 'Page {page}';
+    this.variant = 'pages';
+    this.compactLabel = 'Page {page} of {total}';
+    this.countLabel = '{start}-{end} of {count}';
   }
 
   protected override updated(): void {
@@ -261,17 +299,7 @@ export class UndPagination extends UndElement {
             disabled: page <= 1,
           })}
         </li>
-        ${items.map((item) =>
-          item === 'gap'
-            ? html`<li aria-hidden="true"><span part="gap" class="item gap">…</span></li>`
-            : html`<li>
-                ${this.#control(item, this.#format(item), {
-                  part: 'page',
-                  label: this.pageLabel.replaceAll('{page}', this.#format(item)),
-                  current: item === page,
-                })}
-              </li>`,
-        )}
+        ${this.#middle(page, total, items)}
         <li>
           ${this.#control(page + 1, chevron('m6 3.5 4.5 4.5L6 12.5'), {
             part: 'next',
@@ -281,6 +309,52 @@ export class UndPagination extends UndElement {
         </li>
       </ul>
     </nav>`;
+  }
+
+  /** The part between the previous and next controls, by variant. */
+  #middle(
+    page: number,
+    total: number,
+    items: (number | 'gap')[],
+  ): TemplateResult | TemplateResult[] {
+    if (this.variant === 'compact' || this.variant === 'count') {
+      const count = Math.max(0, toInt(this.itemCount, 0));
+      const size = Math.max(1, toInt(this.pageSize, 1));
+      const text =
+        this.variant === 'compact'
+          ? this.compactLabel
+              .replaceAll('{page}', this.#format(page))
+              .replaceAll('{total}', this.#format(total))
+          : this.countLabel
+              .replaceAll('{start}', this.#format(count === 0 ? 0 : (page - 1) * size + 1))
+              .replaceAll('{end}', this.#format(Math.min(count, page * size)))
+              .replaceAll('{count}', this.#format(count));
+      return html`<li part="status" class="status">${text}</li>`;
+    }
+    if (this.variant === 'dots') {
+      return Array.from(
+        { length: total },
+        (_, index) =>
+          html`<li>
+            ${this.#control(index + 1, html`<span class="dot" aria-hidden="true"></span>`, {
+              part: 'dot',
+              label: this.pageLabel.replaceAll('{page}', this.#format(index + 1)),
+              current: index + 1 === page,
+            })}
+          </li>`,
+      );
+    }
+    return items.map((item) =>
+      item === 'gap'
+        ? html`<li aria-hidden="true"><span part="gap" class="item gap">…</span></li>`
+        : html`<li>
+            ${this.#control(item, this.#format(item), {
+              part: 'page',
+              label: this.pageLabel.replaceAll('{page}', this.#format(item)),
+              current: item === page,
+            })}
+          </li>`,
+    );
   }
 }
 

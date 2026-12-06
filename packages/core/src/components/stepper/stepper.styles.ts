@@ -76,17 +76,17 @@ export const stepStyles = css`
 
     :host([state='complete']),
     :host([state='current']) {
-      --_rail: var(--und-accent-solid, #504bf2);
+      --_rail: var(--und-bg-inverse, #23252c);
     }
 
     :host([state='complete']) {
-      --_marker-bg: var(--und-accent-solid, #504bf2);
-      --_marker-fg: var(--und-fg-on-accent, #fff);
+      --_marker-bg: var(--und-bg-inverse, #23252c);
+      --_marker-fg: var(--und-fg-inverse, #fcfdfe);
     }
 
     :host([state='current']) {
-      --_marker-bg: var(--und-accent-solid, #504bf2);
-      --_marker-fg: var(--und-fg-on-accent, #fff);
+      --_marker-bg: var(--und-bg-inverse, #23252c);
+      --_marker-fg: var(--und-fg-inverse, #fcfdfe);
 
       color: var(--und-fg-default, #23252c);
     }
@@ -94,7 +94,7 @@ export const stepStyles = css`
     :host([state='error']) {
       --_rail: var(--und-status-danger-fg, #b81e27);
       --_marker-bg: var(--und-status-danger-fg, #b81e27);
-      --_marker-fg: var(--und-fg-on-accent, #fff);
+      --_marker-fg: var(--und-fg-inverse, #fcfdfe);
 
       color: var(--und-fg-default, #23252c);
     }
