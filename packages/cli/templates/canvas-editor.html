@@ -1,34 +1,100 @@
-<!-- template: {"title":"Canvas Editor","category":"Tools","description":"A layered artboard workspace: document tabs over a layer rail, a fixed-size frame you zoom on a muted backdrop, and an inspector that retargets to the selected layer."} -->
+<!-- template: {"title": "Canvas Editor", "category": "Tools", "description": "A layered artboard workspace: a menu bar and document tabs, a layers tree and asset library on the left, a zoomable artboard with a floating tool strip and a status bar, and an inspector (position, text, fill, effects, export) that retargets to the selected layer. Layers can be dragged, nudged with the arrow keys, added, duplicated, deleted and undone."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-canvas-editor">
-  <und-tabs value="poster" label="Documents" class="tpl-canvas-editor__docs"><und-tab value="poster">Diwali poster</und-tab><und-tab value="banner">Shop banner</und-tab><und-tab-panel value="poster"></und-tab-panel><und-tab-panel value="banner"></und-tab-panel></und-tabs>
+  <header class="tpl-canvas-editor__bar">
+    <und-icon name="layout-grid" aria-hidden="true"></und-icon>
+    <und-text weight="semibold">Studio</und-text>
+    <nav class="tpl-canvas-editor__menus" aria-label="Menu bar"><und-menu><und-button slot="trigger" variant="ghost" tone="neutral" size="sm">File</und-button><und-menu-item value="new">New poster</und-menu-item><und-menu-item value="dup-doc">Duplicate document</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item value="export">Export as PNG</und-menu-item><und-menu-item value="save">Save a copy</und-menu-item></und-menu><und-menu><und-button slot="trigger" variant="ghost" tone="neutral" size="sm">Edit</und-button><und-menu-item value="undo">Undo</und-menu-item><und-menu-item value="redo">Redo</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item value="duplicate">Duplicate layer</und-menu-item><und-menu-item value="delete">Delete layer</und-menu-item></und-menu><und-menu><und-button slot="trigger" variant="ghost" tone="neutral" size="sm">View</und-button><und-menu-item value="zoom-in">Zoom in</und-menu-item><und-menu-item value="zoom-out">Zoom out</und-menu-item><und-menu-item value="fit">Fit to screen</und-menu-item><und-menu-item value="zoom-100">Actual size</und-menu-item></und-menu><und-menu><und-button slot="trigger" variant="ghost" tone="neutral" size="sm">Object</und-button><und-menu-item value="forward">Bring forward</und-menu-item><und-menu-item value="backward">Send backward</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item value="add-text">Add text</und-menu-item><und-menu-item value="add-shape">Add shape</und-menu-item></und-menu><und-menu><und-button slot="trigger" variant="ghost" tone="neutral" size="sm">Help</und-button><und-menu-item value="help">Keyboard shortcuts</und-menu-item><und-menu-item value="about">About this editor</und-menu-item></und-menu></nav>
+    <span class="tpl-canvas-editor__grow"></span>
+    <und-button variant="outline" tone="neutral" size="sm" data-export>Export</und-button>
+    <und-button variant="solid" tone="primary" size="sm">Share</und-button>
+  </header>
+  <und-tabs value="poster" label="Open documents" class="tpl-canvas-editor__docs"><und-tab value="poster">Diwali poster</und-tab><und-tab value="banner">Shop banner</und-tab><und-tab value="card">Gift card</und-tab><und-tab-panel value="poster"></und-tab-panel><und-tab-panel value="banner"></und-tab-panel><und-tab-panel value="card"></und-tab-panel></und-tabs>
   <div class="tpl-canvas-editor__work">
-    <aside class="tpl-canvas-editor__layers" aria-label="Layers">
-      <und-text size="sm" weight="semibold" tone="muted" block>LAYERS</und-text>
-      <ul class="tpl-canvas-editor__layer-list" data-layers>
-        <li><button type="button" class="tpl-canvas-editor__layer" data-layer="title" aria-pressed="true">Headline</button></li>
-        <li><button type="button" class="tpl-canvas-editor__layer" data-layer="sun" aria-pressed="false">Diya glow</button></li>
-        <li><button type="button" class="tpl-canvas-editor__layer" data-layer="card" aria-pressed="false">Offer card</button></li>
-        <li><button type="button" class="tpl-canvas-editor__layer" data-layer="bg" aria-pressed="false">Background</button></li>
-      </ul>
+    <aside class="tpl-canvas-editor__left" aria-label="Layers and library">
+      <und-tabs value="layers" label="Left panel"><und-tab value="layers">Layers</und-tab><und-tab value="library">Library</und-tab>
+        <und-tab-panel value="layers">
+          <und-tree-list label="Layers" selection="single" data-layers>
+            <und-tree-item value="frame" expanded><und-icon slot="icon" name="frame"></und-icon><span data-label>Diwali poster</span>
+              <und-tree-item value="headline"><und-icon slot="icon" name="type"></und-icon><span data-label>Headline</span></und-tree-item><und-tree-item value="sub"><und-icon slot="icon" name="type"></und-icon><span data-label>Subhead</span></und-tree-item><und-tree-item value="offer"><und-icon slot="icon" name="type"></und-icon><span data-label>Offer text</span></und-tree-item><und-tree-item value="card"><und-icon slot="icon" name="square"></und-icon><span data-label>Offer card</span></und-tree-item><und-tree-item value="glow"><und-icon slot="icon" name="circle"></und-icon><span data-label>Diya glow</span></und-tree-item><und-tree-item value="rangoli"><und-icon slot="icon" name="circle"></und-icon><span data-label>Rangoli ring</span></und-tree-item><und-tree-item value="bg"><und-icon slot="icon" name="image"></und-icon><span data-label>Background</span></und-tree-item>
+            </und-tree-item>
+          </und-tree-list>
+        </und-tab-panel>
+        <und-tab-panel value="library">
+          <und-stack gap="3">
+            <und-text size="xs" weight="semibold" tone="muted" block>TEXT</und-text>
+            <div class="tpl-canvas-editor__tiles">
+              <und-button variant="outline" tone="neutral" size="sm" data-add="heading">Heading</und-button><und-button variant="outline" tone="neutral" size="sm" data-add="body">Body text</und-button>
+            </div>
+            <und-text size="xs" weight="semibold" tone="muted" block>SHAPES</und-text>
+            <div class="tpl-canvas-editor__tiles">
+              <und-button variant="outline" tone="neutral" size="sm" data-add="circle">Circle</und-button><und-button variant="outline" tone="neutral" size="sm" data-add="rect">Rectangle</und-button><und-button variant="outline" tone="neutral" size="sm" data-add="ring">Ring</und-button>
+            </div>
+          </und-stack>
+        </und-tab-panel>
+      </und-tabs>
     </aside>
-    <section class="tpl-canvas-editor__stage" aria-label="Artboard">
-      <div class="tpl-canvas-editor__frame" data-frame>
-        <div class="tpl-canvas-editor__art tpl-canvas-editor__art--bg" data-obj="bg"></div>
-        <div class="tpl-canvas-editor__art tpl-canvas-editor__art--sun" data-obj="sun"></div>
-        <div class="tpl-canvas-editor__art tpl-canvas-editor__art--card" data-obj="card"><und-text weight="semibold" block>Up to 40% off</und-text></div>
-        <div class="tpl-canvas-editor__art tpl-canvas-editor__art--title" data-obj="title">Happy Diwali</div>
+    <section class="tpl-canvas-editor__stage" aria-label="Artboard" tabindex="-1">
+      <div class="tpl-canvas-editor__scroller">
+        <div class="tpl-canvas-editor__frame" data-frame>
+          <div class="tpl-canvas-editor__art tpl-canvas-editor__art--bg" data-obj="bg" data-kind="shape"></div>
+          <div class="tpl-canvas-editor__art tpl-canvas-editor__art--rangoli" data-obj="rangoli" data-kind="shape"></div>
+          <div class="tpl-canvas-editor__art tpl-canvas-editor__art--glow" data-obj="glow" data-kind="shape"></div>
+          <div class="tpl-canvas-editor__art tpl-canvas-editor__art--card" data-obj="card" data-kind="shape"></div>
+          <div class="tpl-canvas-editor__art tpl-canvas-editor__art--offer" data-obj="offer" data-kind="text">Up to 40% off</div>
+          <div class="tpl-canvas-editor__art tpl-canvas-editor__art--sub" data-obj="sub" data-kind="text">Handloom sarees and kurtas</div>
+          <div class="tpl-canvas-editor__art tpl-canvas-editor__art--headline" data-obj="headline" data-kind="text">Happy Diwali</div>
+        </div>
       </div>
-      <und-slider label="Zoom" min="50" max="150" step="10" value="100" data-zoom class="tpl-canvas-editor__zoom"></und-slider>
+      <und-toolbar label="Canvas tools" class="tpl-canvas-editor__tools">
+        <und-icon-button variant="ghost" tone="neutral" size="sm" label="Undo" data-act=undo><und-icon name="undo-2" aria-hidden="true"></und-icon></und-icon-button><und-icon-button variant="ghost" tone="neutral" size="sm" label="Redo" data-act=redo><und-icon name="redo-2" aria-hidden="true"></und-icon></und-icon-button><und-divider orientation="vertical"></und-divider>
+        <und-icon-button variant="ghost" tone="neutral" size="sm" label="Add text" data-act=add-text><und-icon name="type" aria-hidden="true"></und-icon></und-icon-button><und-icon-button variant="ghost" tone="neutral" size="sm" label="Add shape" data-act=add-shape><und-icon name="square" aria-hidden="true"></und-icon></und-icon-button><und-divider orientation="vertical"></und-divider>
+        <und-icon-button variant="ghost" tone="neutral" size="sm" label="Zoom out" data-act=zoom-out><und-icon name="minus" aria-hidden="true"></und-icon></und-icon-button><und-text size="sm" class="tpl-canvas-editor__zoomlabel" data-zoomlabel>100%</und-text><und-icon-button variant="ghost" tone="neutral" size="sm" label="Zoom in" data-act=zoom-in><und-icon name="plus" aria-hidden="true"></und-icon></und-icon-button><und-icon-button variant="ghost" tone="neutral" size="sm" label="Fit to screen" data-act=fit><und-icon name="maximize" aria-hidden="true"></und-icon></und-icon-button>
+      </und-toolbar>
     </section>
     <aside class="tpl-canvas-editor__inspector" aria-label="Inspector">
-      <und-text size="sm" weight="semibold" tone="muted" block>INSPECTOR</und-text>
-      <und-form-layout>
-        <und-text-field label="Layer name" data-prop="name" value="Headline"></und-text-field>
-        <und-grid columns="2" gap="3"><und-number-input label="X" value="48"></und-number-input><und-number-input label="Y" value="64"></und-number-input></und-grid>
-        <und-slider label="Opacity" min="0" max="100" value="100" data-opacity></und-slider>
-        <und-select label="Blend"><select><option>Normal</option><option>Multiply</option><option>Screen</option></select></und-select>
-      </und-form-layout>
+      <und-text size="xs" weight="semibold" tone="muted" block data-kindlabel>LAYER</und-text>
+      <und-accordion type="multiple">
+        <details open><summary>Layer</summary>
+          <und-form-layout class="tpl-canvas-editor__sec">
+            <und-text-field label="Name" data-prop="name"></und-text-field>
+            <und-grid columns="2" gap="3"><und-switch label="Visible" data-prop="visible"></und-switch><und-switch label="Locked" data-prop="locked"></und-switch></und-grid>
+          </und-form-layout>
+        </details>
+        <details open><summary>Position and size</summary>
+          <und-form-layout class="tpl-canvas-editor__sec">
+            <und-grid columns="3" gap="3"><und-number-input label="X %" data-prop="x" min="-100" max="200"></und-number-input><und-number-input label="Y %" data-prop="y" min="-100" max="200"></und-number-input><und-number-input label="W %" data-prop="w" min="1" max="200"></und-number-input></und-grid>
+            <und-slider label="Rotation" min="-180" max="180" step="1" data-prop="rot"></und-slider>
+          </und-form-layout>
+        </details>
+        <details open data-text-only><summary>Text</summary>
+          <und-form-layout class="tpl-canvas-editor__sec">
+            <und-textarea label="Content" rows="2" data-prop="text"></und-textarea>
+            <und-slider label="Size" min="2" max="14" step="0.5" data-prop="size"></und-slider>
+            <und-select label="Weight" data-prop="weight"><select><option value="400">Regular</option><option value="600">Semibold</option><option value="700">Bold</option></select></und-select>
+            <und-segmented-control label="Align" value="center" data-prop="align"><und-segmented-control-item value="start" label="Left"></und-segmented-control-item><und-segmented-control-item value="center" label="Centre"></und-segmented-control-item><und-segmented-control-item value="end" label="Right"></und-segmented-control-item></und-segmented-control>
+          </und-form-layout>
+        </details>
+        <details open><summary>Fill</summary>
+          <div class="tpl-canvas-editor__sec tpl-canvas-editor__swatches" role="group" aria-label="Fill colour"><button type="button" class="tpl-canvas-editor__swatch" data-swatch="ink" data-group="fill" aria-label="Ink" aria-pressed="false"></button><button type="button" class="tpl-canvas-editor__swatch" data-swatch="terracotta" data-group="fill" aria-label="Terracotta" aria-pressed="false"></button><button type="button" class="tpl-canvas-editor__swatch" data-swatch="saffron" data-group="fill" aria-label="Saffron" aria-pressed="false"></button><button type="button" class="tpl-canvas-editor__swatch" data-swatch="sage" data-group="fill" aria-label="Sage" aria-pressed="false"></button><button type="button" class="tpl-canvas-editor__swatch" data-swatch="blue" data-group="fill" aria-label="Blue" aria-pressed="false"></button><button type="button" class="tpl-canvas-editor__swatch" data-swatch="paper" data-group="fill" aria-label="Paper" aria-pressed="false"></button></div>
+        </details>
+        <details><summary>Effects</summary>
+          <und-form-layout class="tpl-canvas-editor__sec">
+            <und-slider label="Opacity" min="0" max="100" step="1" data-prop="opacity"></und-slider>
+            <und-slider label="Blur" min="0" max="20" step="1" data-prop="blur"></und-slider>
+            <und-slider label="Corner radius" min="0" max="50" step="1" data-prop="radius"></und-slider>
+          </und-form-layout>
+        </details>
+        <details><summary>Export</summary>
+          <und-form-layout class="tpl-canvas-editor__sec">
+            <und-select label="Format" data-prop="format"><select><option>PNG</option><option>SVG</option><option>PDF</option></select></und-select>
+            <und-select label="Scale" data-prop="scale"><select><option>1x</option><option>2x</option><option>3x</option></select></und-select>
+            <und-button variant="outline" tone="neutral" size="sm" data-export>Export poster</und-button>
+          </und-form-layout>
+        </details>
+      </und-accordion>
     </aside>
   </div>
+  <footer class="tpl-canvas-editor__status"><und-text size="xs" tone="muted">Diwali poster, 1080 x 1350 px (4:5)</und-text><und-text size="xs" tone="muted" role="status" data-selection>Nothing selected</und-text><und-text size="xs" tone="muted" data-history>No changes yet</und-text></footer>
+  <und-toaster></und-toaster>
 </main>
