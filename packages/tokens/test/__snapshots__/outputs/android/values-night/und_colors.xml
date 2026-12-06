@@ -21,7 +21,7 @@
   <color name="und_bg_muted">#33dfe2e5</color>
   <color name="und_bg_muted_active">#47eaecee</color>
   <color name="und_bg_muted_hover">#3de5e8ea</color>
-  <color name="und_bg_overlay">#99111112</color>
+  <color name="und_bg_overlay">#cc000000</color>
   <color name="und_bg_pressed">#19ffffff</color>
   <color name="und_bg_raised">#ff28292c</color>
   <color name="und_bg_skeleton">#ff5a5e66</color>

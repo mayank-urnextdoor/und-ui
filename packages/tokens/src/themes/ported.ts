@@ -137,7 +137,7 @@ export const PORTED: Readonly<Record<string, PortedTheme>> = {
     'color-on-success-muted': ['#09441f', '#a5f690'],
     'color-on-warning': '#0a1317',
     'color-on-warning-muted': ['#753f07', '#fbce03'],
-    'color-overlay': ['#01122866', '#11111299'],
+    'color-overlay': ['#00000080', '#000000cc'],
     'color-overlay-hover': ['#0536590c', '#ffffff0c'],
     'color-overlay-pressed': ['#05365919', '#ffffff19'],
     'color-shadow': ['rgba(5, 54, 89, 0.1)', 'rgba(0, 0, 0, 0.3)'],

@@ -37,12 +37,7 @@
     },
     "overlay": {
       "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [0.0039, 0.0706, 0.1569],
-        "alpha": 0.4,
-        "hex": "#011228"
-      }
+      "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.502, "hex": "#000000" }
     },
     "hover": {
       "$type": "color",

@@ -2180,7 +2180,7 @@
   --und-bg-raised: light-dark(#ffffff, #28292c);
   --und-bg-subtle: light-dark(#0536590c, #1111127f);
   --und-bg-muted: light-dark(#0536591a, #dfe2e533);
-  --und-bg-overlay: light-dark(#01122866, #11111299);
+  --und-bg-overlay: light-dark(#00000080, #000000cc);
   --und-bg-hover: light-dark(#0536590c, #ffffff0c);
   --und-bg-pressed: light-dark(#05365919, #ffffff19);
   --und-bg-inverse: light-dark(#0a1317, #ffffff);
@@ -2355,7 +2355,7 @@
   --und-bg-raised: light-dark(#ffffff, #28292c);
   --und-bg-subtle: light-dark(#0536590c, #1111127f);
   --und-bg-muted: light-dark(#0536591a, #dfe2e533);
-  --und-bg-overlay: light-dark(#01122866, #11111299);
+  --und-bg-overlay: light-dark(#00000080, #000000cc);
   --und-bg-hover: light-dark(#0536590c, #ffffff0c);
   --und-bg-pressed: light-dark(#05365919, #ffffff19);
   --und-bg-inverse: light-dark(#0a1317, #ffffff);
