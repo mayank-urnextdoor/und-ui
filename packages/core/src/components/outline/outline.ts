@@ -2,6 +2,7 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
+import { toHeadingLevel } from '../shared/heading-tag.js';
 import { safeHref } from '../../utils/safe-url.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { outlineStyles } from './outline.styles.js';
@@ -48,6 +49,13 @@ function nest(items: readonly OutlineItem[]): OutlineNode[] {
     stack.push({ level, node });
   }
   return roots;
+}
+
+/** Level of an `h1`-`h6` or of an `und-heading` (its `level` attribute). */
+function headingLevel(heading: HTMLElement): number {
+  return heading.localName === 'und-heading'
+    ? toHeadingLevel(Number(heading.getAttribute('level') ?? 2))
+    : Number(heading.localName.slice(1));
 }
 
 /**
@@ -217,11 +225,17 @@ export class UndOutline extends UndElement {
     }
     const min = Math.max(1, Math.min(6, this.minLevel));
     const max = Math.max(min, Math.min(6, this.maxLevel));
-    const selector = Array.from({ length: max - min + 1 }, (_, i) => `h${min + i}`).join(',');
+    // `und-heading` keeps its real h1-h6 in shadow DOM, so list the host itself.
+    const selector = [
+      ...Array.from({ length: max - min + 1 }, (_, i) => `h${min + i}`),
+      'und-heading',
+    ].join(',');
     const taken = new Set<string>();
     const found: OutlineItem[] = [];
     const root = this.getRootNode() as Document | ShadowRoot;
     for (const heading of container.querySelectorAll<HTMLElement>(selector)) {
+      const level = headingLevel(heading);
+      if (level < min || level > max) continue;
       const label = (heading.textContent ?? '').trim();
       if (!label) continue;
       if (!heading.id) {
@@ -230,7 +244,7 @@ export class UndOutline extends UndElement {
         heading.id = id;
       }
       taken.add(heading.id);
-      found.push({ id: heading.id, label, level: Number(heading.localName.slice(1)) });
+      found.push({ id: heading.id, label, level });
     }
     const same =
       found.length === this.#scanned.length &&
@@ -256,7 +270,13 @@ export class UndOutline extends UndElement {
         if (this.isConnected) this.#rescan();
       });
     });
-    this.#mo.observe(container, { childList: true, subtree: true, characterData: true });
+    this.#mo.observe(container, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['level'],
+    });
   }
 
   #teardown(): void {

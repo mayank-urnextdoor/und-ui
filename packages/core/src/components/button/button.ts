@@ -262,11 +262,23 @@ export class UndButton extends UndElement {
 
   /** @internal Called by the browser when an ancestor fieldset toggles. */
   formDisabledCallback(disabled: boolean): void {
-    this.#formDisabled = disabled;
+    this.#formDisabled = disabled && !this.hasAttribute('disabled');
     this.requestUpdate();
   }
 
   protected override updated(changed: PropertyValues<this>): void {
+    // `:disabled` also matches the host's own reflected attribute, which is
+    // already covered by `disabled`. Tracking it as well left the control stuck
+    // disabled after `disabled = false` (the callback for the re-enabled state
+    // fires mid-update and its requestUpdate() is dropped), so only ancestor
+    // fieldsets count here.
+    if (changed.has('disabled')) {
+      const inherited = !this.hasAttribute('disabled') && this.matches(':disabled');
+      if (inherited !== this.#formDisabled) {
+        this.#formDisabled = inherited;
+        this.requestUpdate();
+      }
+    }
     if (changed.has('loading') && this.loading && changed.get('loading') !== undefined) {
       if (this.loadingLabel) void announce(this.loadingLabel);
     }

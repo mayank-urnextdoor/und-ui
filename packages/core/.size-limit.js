@@ -779,7 +779,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '3.05 kB',
+    limit: '3.15 kB',
   },
   {
     name: 'und-overflow-list (excl. runtime)',
