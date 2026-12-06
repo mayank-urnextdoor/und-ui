@@ -9,7 +9,7 @@
         "../../specs/components/**",
         "../../packages/css/src/components/**",
         "../../packages/tokens/tokens/themes/**",
-        "../../apps/site/src/content/templates/**"
+        "templates/**"
       ],
       "outputs": ["dist/**"]
     }

@@ -43,6 +43,7 @@
     "bin",
     "lib",
     "dist",
+    "templates",
     "llms.txt",
     "README.md",
     "LICENSE"

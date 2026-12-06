@@ -65,7 +65,7 @@ export interface Catalog {
 }
 
 export interface TemplateSource {
-  kind: 'flag' | 'env' | 'repo' | 'package';
+  kind: 'flag' | 'env' | 'package';
   dir: string;
 }
 

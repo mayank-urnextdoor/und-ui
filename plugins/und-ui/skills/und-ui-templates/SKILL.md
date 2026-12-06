@@ -32,5 +32,5 @@ lines for the elements the template uses, for this project's stack. Add `--dry-r
 
 ## Where templates come from
 
-From the first that exists: `--from <dir>`, the `UND_UI_TEMPLATES` environment variable, the UND
-UI repository checkout (`apps/site/src/content/templates`), then the copy inside `@und-ui/cli`.
+From the first that exists: `--from <dir>`, the `UND_UI_TEMPLATES` environment variable, then the
+templates shipped inside `@und-ui/cli` (`packages/cli/templates` in the repository).

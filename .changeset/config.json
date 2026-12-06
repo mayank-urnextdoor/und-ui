@@ -20,7 +20,7 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@und-ui/test-utils", "@und-ui/site"],
+  "ignore": ["@und-ui/test-utils"],
   "privatePackages": {
     "version": false,
     "tag": false

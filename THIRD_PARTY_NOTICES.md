@@ -33,8 +33,8 @@ SOFTWARE.
 
 ## Lucide icons
 
-The icon path data in `apps/site/src/content/templates/_icons.js` (used by the template
-previews on the website) comes from Lucide (https://lucide.dev), licensed under the ISC licence:
+The icon path data in `packages/cli/templates/_icons.js` (used by the page
+templates) comes from Lucide (https://lucide.dev), licensed under the ISC licence:
 
 ISC License
 

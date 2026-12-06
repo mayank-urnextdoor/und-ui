@@ -221,6 +221,22 @@ describe('und template', () => {
     ).toBe(0);
   });
 
+  it('ships the page templates with their metadata, behaviour and icons', async () => {
+    const r = (await und(['template', 'list', '--json'])).json();
+    expect(r.source.kind).toBe('package');
+    expect(r.templates.length).toBeGreaterThanOrEqual(50);
+    expect(r.templates.some((t) => t.slug.startsWith('_'))).toBe(false);
+    const login = r.templates.find((t) => t.slug === 'login-card');
+    expect(login).toMatchObject({ title: 'Login card', category: 'Auth' });
+    expect(login.files).toEqual(
+      expect.arrayContaining(['login-card.html', 'login-card.css', 'login-card.js', '_icons.js']),
+    );
+    const cwd = project({ 'package.json': '{}' });
+    await und(['template', 'add', 'login-card', 'pages', '--json'], { cwd });
+    expect(existsSync(join(cwd, 'pages/login-card.js'))).toBe(true);
+    expect(existsSync(join(cwd, 'pages/_icons.js'))).toBe(true);
+  });
+
   it('refuses unsafe or unknown names', async () => {
     expect((await und(['template', 'add', '../../etc', ...from])).code).toBe(2);
     const r = await und(['template', 'show', 'sign', ...from, '--json']);

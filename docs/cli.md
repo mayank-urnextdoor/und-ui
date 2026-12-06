@@ -81,11 +81,12 @@ und template show <slug>
 und template add <slug> [folder] [--force] [--dry-run]
 ```
 
-Page templates are `<slug>.html` plus `<slug>.css`. `add` copies them (never outside the target
+Page templates are `<slug>.html` plus `<slug>.css` and `<slug>.js` when present (and the shared
+`_icons.js` when the template names icons). `add` copies them (never outside the target
 folder, never over existing files without `--force`) and prints the imports for the elements
 the template uses. Templates are read from the first of: `--from <dir>`, the `UND_UI_TEMPLATES`
-environment variable, the UND UI repository checkout (`apps/site/src/content/templates`), and
-the copy inside the package.
+environment variable, then the templates shipped in the package (`packages/cli/templates` in
+the repository).
 
 ### `und theme list | create`
 

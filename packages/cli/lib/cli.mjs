@@ -54,8 +54,8 @@ Lists every element with its summary. A query filters by name or summary.`,
 und template show <slug>
 und template add <slug> [folder] [--force] [--dry-run]
 
-Templates are <slug>.html plus <slug>.css. Read from --from, then UND_UI_TEMPLATES, then the
-UND UI repository (apps/site/src/content/templates), then the copy in this package.`,
+Templates are <slug>.html plus <slug>.css and <slug>.js when present (and _icons.js when the
+template names icons). Read from --from, then UND_UI_TEMPLATES, then the copy in this package.`,
   theme: `und theme list
 und theme create <name> --accent <#hex> [--neutral <scale>] [--radius <factor>] [--font "<stack>"]
                  [--heading-font "<stack>"] [--out <file.css>] [--stdout] [--force] [--dry-run]

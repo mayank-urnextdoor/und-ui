@@ -8,20 +8,11 @@
  *                              contract (keyboard, ARIA, platforms) from
  *                              specs/components/*.yaml, import paths, CSS twin
  *   dist/data/templates/       page templates copied from
- *                              apps/site/src/content/templates (when present)
  *   dist/llms-full.txt         llms.txt plus the API of every component
  *
  *   node scripts/build-data.mjs
  */
-import {
-  cpSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -233,16 +224,10 @@ function build() {
   };
   writeFileSync(join(dataDir, 'components.json'), `${JSON.stringify(catalog)}\n`);
 
-  // Page templates (built by the site team). Shipped so `und template` works
-  // outside the repository too.
-  const templatesSrc = join(repoRoot, 'apps/site/src/content/templates');
-  let templateCount = 0;
-  if (existsSync(templatesSrc)) {
-    const files = readdirSync(templatesSrc).filter((f) => /^[a-z0-9-]+\.(html|css)$/.test(f));
-    mkdirSync(join(dataDir, 'templates'), { recursive: true });
-    for (const f of files) cpSync(join(templatesSrc, f), join(dataDir, 'templates', f));
-    templateCount = files.filter((f) => f.endsWith('.html')).length;
-  }
+  // Page templates live in packages/cli/templates and ship as they are (package.json files).
+  const templateCount = readdirSync(join(pkgDir, 'templates')).filter((f) =>
+    /^[a-z0-9-]+\.html$/.test(f),
+  ).length;
 
   const llms = readFileSync(join(pkgDir, 'llms.txt'), 'utf8');
   const full = [

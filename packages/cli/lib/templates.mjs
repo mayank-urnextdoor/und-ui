@@ -1,42 +1,26 @@
 // @ts-check
 /**
- * Page templates: `<slug>.html` plus an optional `<slug>.css`. They are read
- * from the first source that exists:
+ * Page templates: `<slug>.html` plus an optional `<slug>.css` (scoped under `.tpl-<slug>`) and
+ * `<slug>.js`. The first line of the HTML is `<!-- template: {"title","category","description"} -->`.
+ * Files starting with "_" are shared helpers (`_icons.js` draws the Lucide icons the templates
+ * name). They are read from the first source that exists:
  *
  *   1. `--from <dir>` or the UND_UI_TEMPLATES environment variable
- *   2. the UND UI repository (apps/site/src/content/templates), found by
- *      walking up from the current folder or from this package
- *   3. the copy shipped in this package (dist/data/templates)
+ *   2. the templates shipped in this package (packages/cli/templates in the repository)
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { UndCliError, usageError } from './errors.mjs';
 
-const REPO_TEMPLATES = join('apps', 'site', 'src', 'content', 'templates');
-const SHIPPED = fileURLToPath(new URL('../dist/data/templates', import.meta.url));
+const SHIPPED = fileURLToPath(new URL('../templates', import.meta.url));
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /**
  * @typedef {object} TemplateSource
- * @property {'flag' | 'env' | 'repo' | 'package'} kind
+ * @property {'flag' | 'env' | 'package'} kind
  * @property {string} dir
  */
-
-/**
- * @param {string} start
- * @returns {string | undefined}
- */
-function findRepoTemplates(start) {
-  let dir = resolve(start);
-  for (;;) {
-    const candidate = join(dir, REPO_TEMPLATES);
-    if (existsSync(candidate) && existsSync(join(dir, 'pnpm-workspace.yaml'))) return candidate;
-    const parent = dirname(dir);
-    if (parent === dir) return undefined;
-    dir = parent;
-  }
-}
 
 /**
  * @param {{ cwd: string, from?: string, env?: Record<string, string | undefined> }} o
@@ -50,9 +34,6 @@ export function templateSource(o) {
   }
   const env = o.env?.UND_UI_TEMPLATES;
   if (env && existsSync(env)) return { kind: 'env', dir: resolve(env) };
-  const repo =
-    findRepoTemplates(o.cwd) ?? findRepoTemplates(fileURLToPath(new URL('..', import.meta.url)));
-  if (repo) return { kind: 'repo', dir: repo };
   if (existsSync(SHIPPED)) return { kind: 'package', dir: SHIPPED };
   return undefined;
 }
@@ -72,11 +53,37 @@ function decodeEntities(s) {
 }
 
 /**
+ * @param {string} html
+ * @returns {string[]}
+ */
+function tagsOf(html) {
+  return [
+    ...new Set([...html.matchAll(/<(und-[a-z0-9-]+)/g)].map((m) => /** @type {string} */ (m[1]))),
+  ].sort();
+}
+
+/**
  * Reads a template's title, description and the elements it uses.
  * @param {string} html
  * @param {string} slug
  */
 export function describeTemplate(html, slug) {
+  const head = /^<!--\s*template:\s*(\{.*?\})\s*-->/.exec(html);
+  if (head) {
+    try {
+      const m = JSON.parse(String(head[1]));
+      if (typeof m.title === 'string' && typeof m.description === 'string') {
+        return {
+          title: m.title.trim(),
+          description: m.description.trim(),
+          category: typeof m.category === 'string' ? m.category.trim() : undefined,
+          components: tagsOf(html),
+        };
+      }
+    } catch {
+      // fall through to the older heuristics
+    }
+  }
   const meta =
     /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i.exec(html)?.[1] ??
     // The first comment line that is not the licence header.
@@ -88,9 +95,7 @@ export function describeTemplate(html, slug) {
     /<title>([^<]*)<\/title>/i.exec(html)?.[1] ??
     /<h1[^>]*>([^<]*)</i.exec(html)?.[1] ??
     slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
-  const tags = [
-    ...new Set([...html.matchAll(/<(und-[a-z0-9-]+)/g)].map((m) => /** @type {string} */ (m[1]))),
-  ].sort();
+  const tags = tagsOf(html);
   const category = /<meta\s+name=["']und:category["']\s+content=["']([^"']*)["']/i.exec(html)?.[1];
   return {
     title: decodeEntities(title),
@@ -125,7 +130,11 @@ export function listTemplates(source) {
     if (!statSync(full).isFile()) continue;
     const html = readFileSync(full, 'utf8');
     const files = [file];
-    if (existsSync(join(source.dir, `${slug}.css`))) files.push(`${slug}.css`);
+    for (const ext of ['css', 'js'])
+      if (existsSync(join(source.dir, `${slug}.${ext}`))) files.push(`${slug}.${ext}`);
+    // Templates that name icons need the shared icon table next to them.
+    if (/<und-icon[^>]*\sname=/.test(html) && existsSync(join(source.dir, '_icons.js')))
+      files.push('_icons.js');
     out.push({ slug, ...describeTemplate(html, slug), files });
   }
   return out;

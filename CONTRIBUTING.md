@@ -39,7 +39,7 @@ packages/tokens      Design tokens (placeholder; DTCG + Style Dictionary later)
 packages/react|vue|angular|svelte|solid   Wrappers generated from the CEM
 packages/tailwind    Tailwind v4 preset (placeholder)
 native/*             Flutter, SwiftUI, Compose, React Native (placeholders)
-apps/site            The website, ui.urnextdoor.com (static pre-render)
+packages/cli         The `und` CLI; packages/cli/templates holds the page templates
 specs/               Per-component YAML specs + JSON Schema
 tests/               Shared test utilities (@und-ui/test-utils)
 tools/               Codegen and repository checks
