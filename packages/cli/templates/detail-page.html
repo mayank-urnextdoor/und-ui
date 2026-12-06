@@ -1,28 +1,54 @@
-<!-- template: {"title":"Order Detail","category":"Dashboard","description":"A single-record detail page in two columns: summary header with status and actions, line items, totals and a chronological activity timeline."} -->
+<!-- template: {"title":"Detail Page","category":"Detail","description":"An order page: unfulfilled and fulfilled item groups with a fulfil action, a payment summary that follows refunds, a timeline that records each action and accepts notes, customer and address cards, a send-invoice action and a refund dialog that validates quantities."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-detail-page">
   <header class="tpl-detail-page__head">
-    <und-stack gap="1"><und-breadcrumb label="Breadcrumb"><und-breadcrumb-item href="#">Orders</und-breadcrumb-item><und-breadcrumb-item current>#KT-20418</und-breadcrumb-item></und-breadcrumb>
-    <und-stack direction="row" gap="3" align-items="center"><und-heading level="1" size="xl">Order #KT-20418</und-heading><und-badge tone="warning" variant="soft">Packed</und-badge></und-stack></und-stack>
-    <und-stack direction="row" gap="2"><und-button variant="outline" tone="neutral">Print invoice</und-button><und-button variant="solid" tone="primary">Mark as shipped</und-button></und-stack>
+    <und-stack gap="2">
+      <und-breadcrumb label="Breadcrumb"><und-breadcrumb-item href="#">Orders</und-breadcrumb-item><und-breadcrumb-item current>#2043</und-breadcrumb-item></und-breadcrumb>
+      <und-stack direction="row" align-items="center" gap="2" wrap><und-heading level="1" size="lg">Order #2043</und-heading><und-badge tone="success" variant="soft" data-paid>Paid</und-badge><und-badge tone="warning" variant="soft" data-fulfil-badge>Unfulfilled</und-badge></und-stack>
+      <und-text size="sm" tone="muted">Placed on 4 December 2026, 6:42 pm, from the online store</und-text>
+    </und-stack>
+    <und-stack direction="row" gap="2" wrap><und-button variant="outline" tone="neutral" size="sm" data-refund>Refund</und-button><und-button variant="outline" tone="neutral" size="sm" data-invoice>Send invoice</und-button><und-more-menu trigger-label="More actions"><und-menu-item value="print">Print order</und-menu-item><und-menu-item value="copy">Copy order link</und-menu-item><und-menu-item value="cancel">Cancel order</und-menu-item></und-more-menu></und-stack>
   </header>
-  <div class="tpl-detail-page__layout">
+  <div class="tpl-detail-page__grid">
     <div class="tpl-detail-page__main">
-      <und-card variant="outlined"><und-stack gap="3"><und-heading level="2" size="sm">Items</und-heading>
-        <ul class="tpl-detail-page__lines">
-          <li><span class="tpl-detail-page__thumb tpl-detail-page__thumb--a" aria-hidden="true"></span><und-stack gap="1"><und-text weight="semibold" block>Cotton kurta, indigo</und-text><und-text size="sm" tone="muted" block>Size M, quantity 1</und-text></und-stack><und-text>1,899</und-text></li>
-          <li><span class="tpl-detail-page__thumb tpl-detail-page__thumb--b" aria-hidden="true"></span><und-stack gap="1"><und-text weight="semibold" block>Handloom stole, saffron</und-text><und-text size="sm" tone="muted" block>One size, quantity 2</und-text></und-stack><und-text>2,400</und-text></li>
-        </ul>
-        <dl class="tpl-detail-page__totals"><div><dt>Subtotal</dt><dd>4,299</dd></div><div><dt>Shipping</dt><dd>Free</dd></div><div><dt>GST (5%)</dt><dd>215</dd></div><div class="tpl-detail-page__total"><dt>Total</dt><dd>4,514</dd></div></dl></und-stack></und-card>
-      <und-card variant="outlined"><und-metadata-list divided><und-metadata-item label="Customer">Asha Rao</und-metadata-item><und-metadata-item label="Ship to">14, 3rd Cross, Jayanagar, Bengaluru 560011</und-metadata-item><und-metadata-item label="Payment">UPI, paid</und-metadata-item></und-metadata-list></und-card>
+      <und-card variant="outlined" data-group="unfulfilled">
+        <und-stack direction="row" justify-content="space-between" align-items="center" gap="2"><und-heading level="2" size="sm">Unfulfilled <und-badge size="sm" variant="soft" tone="neutral" data-count="unfulfilled"></und-badge></und-heading><und-button variant="primary" size="sm" data-fulfil>Fulfil items</und-button></und-stack>
+        <ul class="tpl-detail-page__items" data-items="unfulfilled"></ul>
+      </und-card>
+      <und-card variant="outlined" data-group="fulfilled" hidden>
+        <und-heading level="2" size="sm">Fulfilled <und-badge size="sm" variant="soft" tone="success" data-count="fulfilled"></und-badge></und-heading>
+        <ul class="tpl-detail-page__items" data-items="fulfilled"></ul>
+        <und-text size="sm" tone="muted">Shipped with Delhivery, tracking 3827 4410 9921.</und-text>
+      </und-card>
+      <und-card variant="outlined">
+        <und-heading level="2" size="sm">Payment</und-heading>
+        <dl class="tpl-detail-page__sum">
+          <div><dt>Subtotal</dt><dd data-t="sub"></dd></div><div><dt>Discount, NABH10</dt><dd data-t="disc"></dd></div><div><dt>Shipping</dt><dd data-t="ship"></dd></div><div><dt>GST included (5%)</dt><dd data-t="gst"></dd></div>
+          <div class="tpl-detail-page__total"><dt>Total</dt><dd data-t="total"></dd></div><div><dt>Paid by customer</dt><dd data-t="paid"></dd></div><div hidden data-refunded-row><dt>Refunded</dt><dd data-t="refunded"></dd></div>
+        </dl>
+      </und-card>
+      <und-card variant="outlined">
+        <und-heading level="2" size="sm">Timeline</und-heading>
+        <form data-note class="tpl-detail-page__note"><und-avatar name="Asha Rao" size="sm"></und-avatar><und-text-field label="Leave a note" label-hidden placeholder="Leave a note" size="sm"></und-text-field><und-button type="submit" variant="outline" tone="neutral" size="sm">Post</und-button></form>
+        <ol class="tpl-detail-page__timeline" data-timeline></ol>
+      </und-card>
     </div>
-    <aside class="tpl-detail-page__rail" aria-label="Activity">
-      <und-heading level="2" size="sm">Activity</und-heading>
-      <ol class="tpl-detail-page__timeline">
-        <li><und-status-dot tone="success"></und-status-dot><und-stack gap="1"><und-text weight="medium" block>Packed</und-text><und-timestamp datetime="2026-12-06T09:10:00+05:30" format="datetime"></und-timestamp></und-stack></li>
-        <li><und-status-dot tone="success"></und-status-dot><und-stack gap="1"><und-text weight="medium" block>Payment received</und-text><und-timestamp datetime="2026-12-05T21:42:00+05:30" format="datetime"></und-timestamp></und-stack></li>
-        <li><und-status-dot tone="neutral"></und-status-dot><und-stack gap="1"><und-text weight="medium" block>Order placed</und-text><und-timestamp datetime="2026-12-05T21:40:00+05:30" format="datetime"></und-timestamp></und-stack></li>
-      </ol>
+    <aside class="tpl-detail-page__side">
+      <und-card variant="outlined"><und-heading level="2" size="sm">Customer</und-heading>
+        <und-stack direction="row" align-items="center" gap="3"><und-avatar name="Kavya Reddy"></und-avatar><und-stack gap="0"><und-text weight="semibold">Kavya Reddy</und-text><und-text size="sm" tone="muted">6 orders, 18,420 INR spent</und-text></und-stack></und-stack>
+        <und-metadata-list divided><und-metadata-item label="Email">kavya.reddy@example.in</und-metadata-item><und-metadata-item label="Phone">+91 98450 12345</und-metadata-item></und-metadata-list>
+      </und-card>
+      <und-card variant="outlined"><und-heading level="2" size="sm">Shipping address</und-heading><address class="tpl-detail-page__addr">Kavya Reddy<br>14, 3rd Cross, Indiranagar<br>Bengaluru, Karnataka 560038<br>India</address>
+        <und-heading level="2" size="sm">Billing address</und-heading><und-text size="sm" tone="muted">Same as the shipping address</und-text></und-card>
+      <und-card variant="outlined"><und-heading level="2" size="sm">Risk level</und-heading><und-progress value="18" label="Risk level" size="sm"></und-progress><und-text size="sm" tone="muted">Low. The address and card country match, and the customer has paid before.</und-text></und-card>
     </aside>
   </div>
+  <und-dialog label="Refund items" description="Choose how many of each item to refund." size="md" data-dialog>
+    <ul class="tpl-detail-page__refund" data-refund-lines></ul>
+    <und-alert tone="danger" hidden data-refund-error></und-alert>
+    <und-stack direction="row" justify-content="space-between"><und-text weight="semibold">Refund total</und-text><und-text weight="semibold" data-refund-total>0 INR</und-text></und-stack>
+    <und-button slot="footer" variant="ghost" tone="neutral" data-cancel>Cancel</und-button>
+    <und-button slot="footer" variant="primary" data-confirm>Refund</und-button>
+  </und-dialog>
+  <und-toaster></und-toaster>
 </main>

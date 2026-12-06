@@ -11,3 +11,4 @@
 .tpl-form-two-column__card { padding: var(--und-space-8); }
 .tpl-form-two-column__form { display: flex; flex-direction: column; gap: var(--und-space-4); }
 .tpl-form-two-column__strip { display: flex; flex-direction: column; gap: var(--und-space-6); }
+.tpl-form-two-column [hidden] { display: none; }

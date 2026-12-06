@@ -33,8 +33,10 @@
         </und-radio-group>
         <und-select label="Budget range"><select><option value="">Select a budget range</option><option>Under 2,00,000</option><option>2,00,000 to 10,00,000</option><option>Above 10,00,000</option></select></und-select>
         <und-textarea label="Project details" rows="4" required></und-textarea>
+        <und-alert tone="danger" hidden data-problem>Please fix the highlighted fields.</und-alert>
         <und-button type="submit" variant="solid" tone="primary">Let's connect</und-button>
       </form>
+      <und-empty-state hidden data-done heading="Thank you, we have your message"><und-icon slot="icon" name="circle-check"></und-icon><span data-done-text></span><und-button slot="actions" variant="outline" tone="neutral" data-again>Send another</und-button></und-empty-state>
     </und-card>
   </div>
   <section class="tpl-form-two-column__strip" aria-label="Other ways to reach us">
