@@ -218,3 +218,39 @@ describe('und-pagination', () => {
     expectNoBrokenIdRefs(el);
   });
 });
+
+describe('und-pagination variants', () => {
+  it('compact and count show text between the arrows', async () => {
+    const compact = await fixture<UndPagination>(
+      html`<und-pagination variant="compact" page="5" total="10"></und-pagination>`,
+    );
+    await compact.updateComplete;
+    expect(compact.shadowRoot!.querySelector('.status')!.textContent).toBe('Page 5 of 10');
+    expect(compact.shadowRoot!.querySelectorAll('button').length).toBe(2);
+    const count = await fixture<UndPagination>(
+      html`<und-pagination
+        variant="count"
+        page="2"
+        total="10"
+        page-size="20"
+        item-count="200"
+      ></und-pagination>`,
+    );
+    await count.updateComplete;
+    expect(count.shadowRoot!.querySelector('.status')!.textContent).toBe('21-40 of 200');
+  });
+
+  it('dots has one named control per page and marks the current one', async () => {
+    const el = await fixture<UndPagination>(
+      html`<und-pagination variant="dots" page="3" total="5"></und-pagination>`,
+    );
+    await el.updateComplete;
+    const dots = el.shadowRoot!.querySelectorAll<HTMLElement>('[part="dot"]');
+    expect(dots.length).toBe(5);
+    expect(dots[2]!.getAttribute('aria-current')).toBe('page');
+    expect(dots[0]!.getAttribute('aria-label')).toBe('Page 1');
+    dots[3]!.click();
+    await el.updateComplete;
+    expect(el.page).toBe(4);
+  });
+});

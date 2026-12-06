@@ -27,6 +27,8 @@ export const UndTable = defineComponent({
     stickyFirstColumn: { type: Boolean as PropType<UndTableElement['stickyFirstColumn']>, default: undefined },
     /** Adds a keyboard- and pointer-operable resize handle to each header cell (cells with `data-resize="false"` or a column span are skipped). */
     resizable: { type: Boolean as PropType<UndTableElement['resizable']>, default: undefined },
+    /** Zero-based indexes of columns to hide, comma separated (`1,3`). Build your own column picker with `columns` and `setColumnHidden()`; this stays headless. */
+    hiddenColumns: { type: String as PropType<UndTableElement['hiddenColumns']>, default: undefined },
     /** Text of the selected-count status; `{count}` is replaced. */
     selectionMessage: { type: String as PropType<UndTableElement['selectionMessage']>, default: undefined },
     /** Accessible name of a resize handle; `{column}` is replaced by the header text. */
@@ -43,6 +45,7 @@ export const UndTable = defineComponent({
     'und-selection-change': (_event: CustomEvent<unknown>) => true,
     'und-column-resize': (_event: CustomEvent<unknown>) => true,
     'und-expand-change': (_event: CustomEvent<unknown>) => true,
+    'und-columns-change': (_event: CustomEvent<{ hidden: number[] }>) => true,
   },
   setup(props, { slots, emit }) {
     return () => {
@@ -58,6 +61,7 @@ export const UndTable = defineComponent({
         onUndSelectionChange: (event: CustomEvent<unknown>) => emit('und-selection-change', event),
         onUndColumnResize: (event: CustomEvent<unknown>) => emit('und-column-resize', event),
         onUndExpandChange: (event: CustomEvent<unknown>) => emit('und-expand-change', event),
+        onUndColumnsChange: (event: CustomEvent<{ hidden: number[] }>) => emit('und-columns-change', event),
         },
         slots.default?.(),
       );

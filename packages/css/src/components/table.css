@@ -156,7 +156,7 @@
   }
 
   .und-table > thead > tr > th[aria-sort] > button:hover {
-    background: var(--und-bg-muted-hover, #e3e5e9);
+    background: var(--und-bg-hover, #e3e5e9);
   }
 
   .und-table > thead > tr > th[aria-sort] > button:focus-visible {
@@ -247,7 +247,7 @@
   }
 
   .und-table button[data-expand]:hover {
-    background: var(--und-bg-muted-hover, #e3e5e9);
+    background: var(--und-bg-hover, #e3e5e9);
   }
 
   .und-table button[data-expand]:focus-visible {

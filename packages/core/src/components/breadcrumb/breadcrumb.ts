@@ -1,3 +1,4 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { safeHref } from '../../utils/safe-url.js';
@@ -26,7 +27,14 @@ export class UndBreadcrumb extends UndElement {
 
   static override properties = {
     label: {},
+    separator: { reflect: true },
   };
+
+  /**
+   * Glyph between the steps: `slash` (default) or `chevron`.
+   * @attr separator
+   */
+  declare separator: 'slash' | 'chevron';
 
   /**
    * Accessible name of the navigation landmark (localise it).
@@ -37,6 +45,11 @@ export class UndBreadcrumb extends UndElement {
   constructor() {
     super();
     this.label = 'Breadcrumb';
+    this.separator = 'slash';
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    if (changed.has('separator')) this.#onSlotChange();
   }
 
   #onSlotChange = (): void => {
@@ -127,6 +140,7 @@ export class UndBreadcrumbItem extends UndElement {
 
   protected override render(): TemplateResult {
     const isLast = !isServer && this.#siblings().at(-1) === this;
+    const chevron = this.parentElement?.getAttribute('separator') === 'chevron';
     const href = safeHref(this.href);
     const label = this.isCurrentPage
       ? html`<span part="current" class="current" aria-current="page"><slot></slot></span>`
@@ -146,7 +160,7 @@ export class UndBreadcrumbItem extends UndElement {
               stroke-linejoin="round"
               focusable="false"
             >
-              <path d="m6 3.5 4.5 4.5L6 12.5" /></svg
+              <path d=${chevron ? 'm6 3.5 4.5 4.5L6 12.5' : 'M10.5 2.5 5.5 13.5'} /></svg
           ></span>`
     }`;
   }

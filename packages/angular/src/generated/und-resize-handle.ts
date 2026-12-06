@@ -77,13 +77,22 @@ export class UndResizeHandle {
     return this.#el.collapsed;
   }
 
-  /** Id of the element to resize. Default: the previous sibling. */
+  /** Id of the element to resize. Default: the previous sibling (the next one with `reverse`; with `for`, add `reverse` when the named element comes after the handle). */
   @Input()
   set for(value: UndResizeHandleElement['for']) {
     this.#el.for = value;
   }
   get for(): UndResizeHandleElement['for'] {
     return this.#el.for;
+  }
+
+  /** The element to resize sits after the handle (an end panel), so dragging toward it shrinks it. */
+  @Input({ transform: booleanAttribute })
+  set reverse(value: boolean) {
+    this.#el.reverse = value;
+  }
+  get reverse(): UndResizeHandleElement['reverse'] {
+    return this.#el.reverse;
   }
 
   /** Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins. */

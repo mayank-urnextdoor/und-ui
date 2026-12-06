@@ -24,6 +24,7 @@ const ITEM = 'und-nav-menu-item';
  * @slot - `und-nav-menu-item` elements (and `und-divider`).
  *
  * @csspart base - The menu surface.
+ * @csspart heading - The heading above the items (`heading` attribute).
  *
  * @fires {CustomEvent<{ reason: 'select' | 'escape' }>} und-close - An item was chosen or Escape was pressed.
  *
@@ -35,6 +36,7 @@ export class UndNavMenu extends UndElement {
   static override properties = {
     size: { reflect: true },
     label: {},
+    heading: {},
   };
 
   static override styles = css`
@@ -61,6 +63,22 @@ export class UndNavMenu extends UndElement {
         --_menu-pad-inline: var(--und-space-3, 0.75rem);
       }
 
+      .heading {
+        padding-block: var(--und-space-1, 0.25rem);
+        padding-inline: var(--und-space-3, 0.75rem);
+        color: var(--und-fg-muted, #5c6068);
+        font-family: var(--und-text-body-sm-family, inherit);
+        font-size: var(--und-text-caption-size, 0.75rem);
+        font-weight: var(--und-text-caption-weight, 600);
+        line-height: var(--und-text-caption-lh, 1rem);
+        letter-spacing: var(--und-text-caption-tracking, normal);
+        text-transform: none;
+      }
+
+      .heading[hidden] {
+        display: none;
+      }
+
       .base {
         display: flex;
         flex-direction: column;
@@ -82,6 +100,12 @@ export class UndNavMenu extends UndElement {
    * @attr label
    */
   declare label: string | undefined;
+
+  /**
+   * A short heading shown above the items. It also names the menu when `label` is not set. Use the `heading` slot for rich content.
+   * @attr heading
+   */
+  declare heading: string | undefined;
 
   readonly #dir = new LocaleDirController(this);
 
@@ -118,7 +142,8 @@ export class UndNavMenu extends UndElement {
   }
 
   protected override updated(): void {
-    if (this.label) this.setAttribute('aria-label', this.label);
+    const name = this.label || this.heading;
+    if (name) this.setAttribute('aria-label', name);
     else if (!this.hasAttribute('aria-labelledby')) this.removeAttribute('aria-label');
     this.#roving.sync();
   }
@@ -146,7 +171,13 @@ export class UndNavMenu extends UndElement {
   };
 
   protected override render(): TemplateResult {
-    return html`<div part="base" class="base"><slot @slotchange=${this.#onSlot}></slot></div>`;
+    // The heading is visual: the menu is named through aria-label, and a menu may only hold items.
+    return html`<div part="base" class="base">
+      <div part="heading" class="heading" aria-hidden="true" ?hidden=${!this.heading}>
+        ${this.heading}
+      </div>
+      <slot @slotchange=${this.#onSlot}></slot>
+    </div>`;
   }
 
   #onSlot = (): void => {

@@ -195,3 +195,35 @@ describe('und-hover-card', () => {
       .toBe(true);
   });
 });
+
+describe('und-hover-card indication', () => {
+  it('underlines a plain text trigger with a dashed line and leaves controls alone', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div>
+        <span id="text">Asha Rao</span>
+        <und-hover-card label="Profile"><p>Maintainer</p></und-hover-card>
+        <button type="button" id="btn">Button</button>
+        <und-hover-card label="Other"><p>Other</p></und-hover-card>
+      </div>`,
+    );
+    const cards = wrapper.querySelectorAll<UndHoverCard>('und-hover-card');
+    await Promise.all([...cards].map((card) => card.updateComplete));
+    const text = getComputedStyle(wrapper.querySelector('#text')!);
+    expect(text.textDecorationLine).toBe('underline');
+    expect(text.textDecorationStyle).toBe('dashed');
+    expect(getComputedStyle(wrapper.querySelector('#btn')!).textDecorationStyle).not.toBe('dashed');
+  });
+
+  it('indication="off" never marks the trigger', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div>
+        <span id="text">Asha Rao</span>
+        <und-hover-card label="Profile" indication="off"><p>Maintainer</p></und-hover-card>
+      </div>`,
+    );
+    await wrapper.querySelector<UndHoverCard>('und-hover-card')!.updateComplete;
+    expect(getComputedStyle(wrapper.querySelector('#text')!).textDecorationStyle).not.toBe(
+      'dashed',
+    );
+  });
+});

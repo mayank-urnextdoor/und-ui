@@ -28,7 +28,7 @@ export const tooltipStyles = css`
       padding-inline: var(--und-space-2, 0.5rem);
       overflow: visible;
       border: 0;
-      border-radius: var(--und-tooltip-radius, var(--und-radius-xl, 0.75rem));
+      border-radius: var(--und-tooltip-radius, var(--und-radius-container, 0.75rem));
       background: var(--und-bg-inverse, #0a1317);
       color: var(--und-fg-inverse, #fff);
       box-shadow: none;

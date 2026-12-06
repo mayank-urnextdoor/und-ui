@@ -77,6 +77,7 @@ export class UndHoverCard extends UndElement {
     closeDelay: { type: Number, attribute: 'close-delay' },
     disabled: { type: Boolean, reflect: true },
     label: {},
+    indication: {},
   };
 
   /**
@@ -128,9 +129,16 @@ export class UndHoverCard extends UndElement {
    */
   declare label: string | undefined;
 
+  /**
+   * Dashed underline on a plain text trigger, hinting that it opens a card. `auto` (default) marks a trigger that holds only text and is not a link or control; `on` always marks it; `off` never does. A trigger that sets its own `text-decoration` is left alone.
+   * @attr indication
+   */
+  declare indication: 'auto' | 'on' | 'off';
+
   #locale = new LocaleDirController(this);
   #trigger: Element | null = null;
   #unlinkDetails: (() => void) | undefined;
+  #unmark: (() => void) | undefined;
   #timer: ReturnType<typeof setTimeout> | undefined;
   #lastPointerType = '';
   /** True while focus is moved back to the trigger, which must not reopen the card. */
@@ -162,6 +170,7 @@ export class UndHoverCard extends UndElement {
     this.openDelay = 300;
     this.closeDelay = 200;
     this.disabled = false;
+    this.indication = 'auto';
   }
 
   override connectedCallback(): void {
@@ -194,7 +203,7 @@ export class UndHoverCard extends UndElement {
 
   protected override updated(changed: PropertyValues<this>): void {
     if (changed.has('label')) syncLabel(this, this.label, changed.get('label'));
-    if (changed.has('htmlFor') || !this.#trigger) this.#link();
+    if (changed.has('htmlFor') || changed.has('indication') || !this.#trigger) this.#link();
     if (changed.has('open')) this.#sync();
   }
 
@@ -204,6 +213,7 @@ export class UndHoverCard extends UndElement {
     if (!trigger) return;
     this.#trigger = trigger;
     this.#unlinkDetails = this.#pointDetails(trigger);
+    this.#mark(trigger);
     for (const [type, listener] of this.#triggerListeners) trigger.addEventListener(type, listener);
   }
 
@@ -215,7 +225,33 @@ export class UndHoverCard extends UndElement {
     }
     this.#unlinkDetails?.();
     this.#unlinkDetails = undefined;
+    this.#unmark?.();
+    this.#unmark = undefined;
     this.#trigger = null;
+  }
+
+  /** Dashed underline on a text trigger (set through CSSOM, so it works under a strict CSP). */
+  #mark(trigger: Element): void {
+    const mode = this.indication;
+    if (mode === 'off' || !(trigger instanceof HTMLElement) || trigger.style.textDecorationLine) {
+      return;
+    }
+    const plain =
+      trigger.childElementCount === 0 &&
+      Boolean(trigger.textContent?.trim()) &&
+      !trigger.matches('a,button,input,select,textarea,summary,[role],[tabindex]');
+    if (mode !== 'on' && !plain) return;
+    const style = trigger.style;
+    style.textDecorationLine = 'underline';
+    style.textDecorationStyle = 'dashed';
+    style.textDecorationColor = 'var(--und-border-strong, currentColor)';
+    style.textUnderlineOffset = 'var(--und-space-1, 0.25rem)';
+    this.#unmark = () => {
+      style.removeProperty('text-decoration-line');
+      style.removeProperty('text-decoration-style');
+      style.removeProperty('text-decoration-color');
+      style.removeProperty('text-underline-offset');
+    };
   }
 
   /** The trigger's `aria-details` points at the card (a long description with structure). */

@@ -95,6 +95,51 @@ export class UndPagination {
     return this.#el.pageLabel;
   }
 
+  /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21-40 of 200" (needs `page-size` and `item-count`). */
+  @Input()
+  set variant(value: UndPaginationElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndPaginationElement['variant'] {
+    return this.#el.variant;
+  }
+
+  /** Items per page, for the `count` variant. */
+  @Input()
+  set pageSize(value: UndPaginationElement['pageSize']) {
+    this.#el.pageSize = value;
+  }
+  get pageSize(): UndPaginationElement['pageSize'] {
+    return this.#el.pageSize;
+  }
+
+  /** Total items, for the `count` variant. */
+  @Input()
+  set itemCount(value: UndPaginationElement['itemCount']) {
+    this.#el.itemCount = value;
+  }
+  get itemCount(): UndPaginationElement['itemCount'] {
+    return this.#el.itemCount;
+  }
+
+  /** Text of the `compact` variant; `{page}` and `{total}` are replaced. */
+  @Input()
+  set compactLabel(value: UndPaginationElement['compactLabel']) {
+    this.#el.compactLabel = value;
+  }
+  get compactLabel(): UndPaginationElement['compactLabel'] {
+    return this.#el.compactLabel;
+  }
+
+  /** Text of the `count` variant; `{start}`, `{end}` and `{count}` are replaced. */
+  @Input()
+  set countLabel(value: UndPaginationElement['countLabel']) {
+    this.#el.countLabel = value;
+  }
+  get countLabel(): UndPaginationElement['countLabel'] {
+    return this.#el.countLabel;
+  }
+
   /** Before the page changes. Cancelable: call `preventDefault()` to handle navigation yourself. */
   @Output() readonly undPageChange = new EventEmitter<CustomEvent<unknown>>();
 

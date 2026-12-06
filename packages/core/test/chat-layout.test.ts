@@ -244,3 +244,22 @@ describe('und-chat-layout', () => {
     expect(Math.abs(column.left - box.left - (box.right - column.right))).toBeLessThan(2);
   });
 });
+
+describe('und-chat-layout density', () => {
+  it('sizes the blur behind the composer by density', async () => {
+    const heights: Record<string, number> = {};
+    for (const density of ['compact', 'balanced', 'spacious']) {
+      const el = await fixture<UndChatLayout>(
+        html`<und-chat-layout density=${density} style="block-size:400px">
+          <und-chat-composer slot="composer" label="Message"></und-chat-composer>
+        </und-chat-layout>`,
+      );
+      await el.updateComplete;
+      heights[density] = Number.parseFloat(
+        getComputedStyle(el.shadowRoot!.querySelector('.composer')!, '::before').height,
+      );
+    }
+    expect(heights.compact).toBeLessThan(heights.balanced!);
+    expect(heights.balanced).toBeLessThan(heights.spacious!);
+  });
+});

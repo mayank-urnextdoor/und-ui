@@ -23,6 +23,15 @@ export class UndChatLayout {
     return this.#el.label;
   }
 
+  /** Size of the blur behind the composer: `compact`, `balanced` (default) or `spacious`. */
+  @Input()
+  set density(value: UndChatLayoutElement['density']) {
+    this.#el.density = value;
+  }
+  get density(): UndChatLayoutElement['density'] {
+    return this.#el.density;
+  }
+
   /** Text of the jump button. */
   @Input()
   set jumpLabel(value: UndChatLayoutElement['jumpLabel']) {

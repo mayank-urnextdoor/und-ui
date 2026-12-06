@@ -25,6 +25,10 @@ props:
     type: string
     attribute: label
     description: 'Accessible name of the menu.'
+  heading:
+    type: string
+    attribute: heading
+    description: A short heading shown above the items. It also names the menu when label is not set.
 
 events:
   - name: und-close

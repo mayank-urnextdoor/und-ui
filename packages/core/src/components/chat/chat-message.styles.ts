@@ -351,7 +351,7 @@ export const chatMessageStyles = css`
       min-block-size: var(--und-target-min, 24px);
       margin-inline: calc(var(--und-space-1, 0.25rem) * -1);
       padding: 0.125rem var(--und-space-1, 0.25rem);
-      border-radius: var(--und-radius-lg, 8px);
+      border-radius: var(--und-radius-element, 8px);
     }
 
     summary.tool-row {
@@ -486,7 +486,7 @@ export const chatMessageStyles = css`
       margin: 0;
       padding: var(--und-space-2, 0.5rem) var(--und-space-3, 0.75rem);
       overflow: auto;
-      border-radius: var(--und-radius-lg, 8px);
+      border-radius: var(--und-radius-element, 8px);
       background: var(--und-bg-subtle, #f4f5f7);
       color: var(--und-fg-default, #1b1d22);
       font-family: var(--und-font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);

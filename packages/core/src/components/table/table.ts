@@ -35,6 +35,14 @@ export interface TableColumnResizeDetail {
   width: number;
 }
 
+export interface TableColumnInfo {
+  /** Zero-based column index. */
+  index: number;
+  /** Header text of the column. */
+  label: string;
+  hidden: boolean;
+}
+
 export interface TableExpandDetail {
   /** `id` of the row whose disclosure button was activated. */
   id: string;
@@ -116,6 +124,7 @@ const sortValue = (cell: HTMLTableCellElement | undefined): string =>
  * @fires {CustomEvent<TableSelectionDetail>} und-selection-change - The user changed the row selection.
  * @fires {CustomEvent<TableColumnResizeDetail>} und-column-resize - The user resized a column.
  * @fires {CustomEvent<TableExpandDetail>} und-expand-change - The user expanded or collapsed a row.
+ * @fires {CustomEvent<{ hidden: number[] }>} und-columns-change - `setColumnHidden()` changed which columns are shown.
  *
  * @cssprop [--und-table-max-height] - Maximum block size of the scroll container (use with `sticky-header`).
  * @cssprop [--und-table-font-size] - Font size of the table.
@@ -147,6 +156,7 @@ export class UndTable extends UndElement {
     stickyHeader: { type: Boolean, reflect: true, attribute: 'sticky-header' },
     stickyFirstColumn: { type: Boolean, reflect: true, attribute: 'sticky-first-column' },
     resizable: { type: Boolean, reflect: true },
+    hiddenColumns: { attribute: 'hidden-columns', reflect: true },
     selectionMessage: { attribute: 'selection-message' },
     resizeLabel: { attribute: 'resize-label' },
     sortMessage: { attribute: 'sort-message' },
@@ -204,6 +214,12 @@ export class UndTable extends UndElement {
    * @attr resizable
    */
   declare resizable: boolean;
+
+  /**
+   * Zero-based indexes of columns to hide, comma separated (`1,3`). Build your own column picker with `columns` and `setColumnHidden()`; this stays headless.
+   * @attr hidden-columns
+   */
+  declare hiddenColumns: string | undefined;
 
   /**
    * Text of the selected-count status; `{count}` is replaced.
@@ -309,10 +325,56 @@ export class UndTable extends UndElement {
     this.#syncFeatures();
   }
 
+  get #hidden(): Set<number> {
+    return new Set(
+      (this.hiddenColumns ?? '')
+        .split(',')
+        .map((part) => Number.parseInt(part, 10))
+        .filter((n) => Number.isInteger(n) && n >= 0),
+    );
+  }
+
+  /** The columns with their header text and visibility, for a column picker. */
+  get columns(): TableColumnInfo[] {
+    const head = this.table?.tHead?.rows[0];
+    if (!head) return [];
+    const hidden = this.#hidden;
+    return [...head.cells].map((cell, index) => ({
+      index,
+      label: cell.textContent?.trim() ?? '',
+      hidden: hidden.has(index),
+    }));
+  }
+
+  /** Shows or hides a column (by zero-based index) and fires `und-columns-change`. */
+  setColumnHidden(index: number, hidden: boolean): void {
+    const next = this.#hidden;
+    if (hidden) next.add(index);
+    else next.delete(index);
+    const list = [...next].sort((a, b) => a - b);
+    this.hiddenColumns = list.join(',') || undefined;
+    this.emit<{ hidden: number[] }>('und-columns-change', { hidden: list });
+  }
+
+  /** Hides the listed columns with CSSOM (never a style string), and shows the rest. */
+  #syncColumns(): void {
+    const table = this.table;
+    if (!table) return;
+    const hidden = this.#hidden;
+    for (const row of table.rows) {
+      for (const cell of row.cells) {
+        const off = hidden.has(cell.cellIndex);
+        if (off) cell.style.display = 'none';
+        else if (cell.style.display === 'none') cell.style.removeProperty('display');
+      }
+    }
+  }
+
   /** Re-applies selection, expanded rows and resize handles to the table. */
   #syncFeatures(): void {
     if (isServer || !this.table) return;
     this.#syncRows();
+    this.#syncColumns();
     this.#syncSelection();
     this.#syncHandles();
   }

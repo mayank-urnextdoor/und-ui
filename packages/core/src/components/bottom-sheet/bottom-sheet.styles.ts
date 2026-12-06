@@ -17,8 +17,8 @@ export const bottomSheetStyles = css`
       max-inline-size: min(100%, var(--und-bottom-sheet-max-width, 40rem));
       margin-inline: auto;
       border-inline: var(--_edge);
-      border-start-start-radius: var(--und-bottom-sheet-radius, var(--und-radius-xl, 12px));
-      border-start-end-radius: var(--und-bottom-sheet-radius, var(--und-radius-xl, 12px));
+      border-start-start-radius: var(--und-bottom-sheet-radius, var(--und-radius-container, 12px));
+      border-start-end-radius: var(--und-bottom-sheet-radius, var(--und-radius-container, 12px));
     }
 
     .dialog.settling {

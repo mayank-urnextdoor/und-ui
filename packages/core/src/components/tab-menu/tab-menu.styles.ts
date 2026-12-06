@@ -40,13 +40,13 @@ export const tabMenuStyles = css`
       gap: 0.5em;
       align-items: center;
       justify-content: center;
-      min-block-size: var(--und-tab-menu-height, 2.25rem);
+      min-block-size: var(--und-tab-menu-height, var(--und-size-element-lg, 2.25rem));
       min-inline-size: var(--und-target-min, 24px);
       margin-block-end: calc(-1 * var(--und-border-width, 1px));
       padding-block: 0;
       padding-inline: var(--und-tab-menu-padding-inline, var(--und-space-3, 0.75rem));
       border-block-end: 0;
-      border-radius: var(--und-tab-menu-radius, var(--und-radius-md, 0.5rem));
+      border-radius: var(--und-tab-menu-radius, var(--und-radius-element, 0.5rem));
       background-color: transparent;
       background-image: linear-gradient(var(--_indicator), var(--_indicator));
       background-repeat: no-repeat;
@@ -80,12 +80,12 @@ export const tabMenuStyles = css`
     }
 
     ::slotted(a:hover) {
-      background-color: var(--und-tab-menu-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
+      background-color: var(--und-tab-menu-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1b1d22);
     }
 
     ::slotted(a:active) {
-      background-color: var(--und-tab-menu-pressed-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 10%)));
+      background-color: var(--und-tab-menu-pressed-bg, var(--und-bg-pressed, rgb(0 0 0 / 10%)));
     }
 
     ::slotted(a[aria-current]:not([aria-current='false'])) {
@@ -108,7 +108,7 @@ export const tabMenuStyles = css`
     @media (pointer: coarse) {
       ::slotted(a) {
         min-block-size: max(
-          var(--und-tab-menu-height, 2.25rem),
+          var(--und-tab-menu-height, var(--und-size-element-lg, 2.25rem)),
           var(--und-target-min-coarse, 44px)
         );
       }

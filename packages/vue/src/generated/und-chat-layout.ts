@@ -13,6 +13,8 @@ export const UndChatLayout = defineComponent({
     ...nativeListenerProps,
     /** Accessible name of the message log. */
     label: { type: String as PropType<UndChatLayoutElement['label']>, default: undefined },
+    /** Size of the blur behind the composer: `compact`, `balanced` (default) or `spacious`. */
+    density: { type: String as PropType<UndChatLayoutElement['density']>, default: undefined },
     /** Text of the jump button. */
     jumpLabel: { type: String as PropType<UndChatLayoutElement['jumpLabel']>, default: undefined },
     /** Text the jump button widens to when new content arrives below the fold. */

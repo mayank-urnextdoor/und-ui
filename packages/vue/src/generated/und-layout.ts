@@ -23,6 +23,10 @@ export const UndLayout = defineComponent({
     startLabel: { type: String as PropType<UndLayoutElement['startLabel']>, default: undefined },
     /** Names the end panel and exposes it as a region. */
     endLabel: { type: String as PropType<UndLayoutElement['endLabel']>, default: undefined },
+    /** Adds a draggable, keyboard-operable handle that resizes the start panel. */
+    startResizable: { type: Boolean as PropType<UndLayoutElement['startResizable']>, default: undefined },
+    /** Adds a draggable, keyboard-operable handle that resizes the end panel. */
+    endResizable: { type: Boolean as PropType<UndLayoutElement['endResizable']>, default: undefined },
   },
   emits: {
   },

@@ -192,7 +192,7 @@ export const tableLightStyles = css`
     }
 
     :where(und-table) > table > thead > tr > th[aria-sort] > button:hover {
-      background: var(--und-bg-muted-hover, #e3e5e9);
+      background: var(--und-bg-hover, #e3e5e9);
     }
 
     :where(und-table) > table > thead > tr > th[aria-sort] > button:focus-visible {
@@ -307,7 +307,7 @@ export const tableLightStyles = css`
     }
 
     :where(und-table) > table button[data-expand]:hover {
-      background: var(--und-bg-muted-hover, #e3e5e9);
+      background: var(--und-bg-hover, #e3e5e9);
     }
 
     :where(und-table) > table button[data-expand]:focus-visible {

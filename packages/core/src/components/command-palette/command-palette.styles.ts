@@ -93,14 +93,14 @@ export const commandPaletteStyles = css`
       min-block-size: max(2.25rem, var(--und-target-min, 24px));
       padding-block: var(--und-space-2, 0.5rem);
       padding-inline: var(--und-space-3, 0.75rem);
-      border-radius: var(--und-command-palette-item-radius, var(--und-radius-md, 0.5rem));
+      border-radius: var(--und-command-palette-item-radius, var(--und-radius-element, 0.5rem));
       font-size: var(--und-text-label-md-size, 0.875rem);
       cursor: pointer;
       user-select: none;
     }
 
     .option[data-active] {
-      background: var(--und-bg-muted-hover, #e4e6ee);
+      background: var(--und-bg-hover, #e4e6ee);
     }
 
     .option[aria-disabled='true'] {

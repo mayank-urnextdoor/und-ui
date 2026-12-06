@@ -8,7 +8,7 @@ import type { UndPagination as UndPaginationElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndPaginationProps
-  extends Omit<HTMLAttributes<UndPaginationElement>, 'page' | 'total' | 'siblings' | 'boundaries' | 'hrefTemplate' | 'label' | 'previousLabel' | 'nextLabel' | 'pageLabel' | 'onUndPageChange'> {
+  extends Omit<HTMLAttributes<UndPaginationElement>, 'page' | 'total' | 'siblings' | 'boundaries' | 'hrefTemplate' | 'label' | 'previousLabel' | 'nextLabel' | 'pageLabel' | 'variant' | 'pageSize' | 'itemCount' | 'compactLabel' | 'countLabel' | 'onUndPageChange'> {
   /** The current page (1-based). */
   page?: UndPaginationElement['page'];
   /** Number of pages. */
@@ -27,6 +27,16 @@ export interface UndPaginationProps
   nextLabel?: UndPaginationElement['nextLabel'];
   /** Accessible name of each page; `{page}` is replaced by the formatted number. */
   pageLabel?: UndPaginationElement['pageLabel'];
+  /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21-40 of 200" (needs `page-size` and `item-count`). */
+  variant?: UndPaginationElement['variant'];
+  /** Items per page, for the `count` variant. */
+  pageSize?: UndPaginationElement['pageSize'];
+  /** Total items, for the `count` variant. */
+  itemCount?: UndPaginationElement['itemCount'];
+  /** Text of the `compact` variant; `{page}` and `{total}` are replaced. */
+  compactLabel?: UndPaginationElement['compactLabel'];
+  /** Text of the `count` variant; `{start}`, `{end}` and `{count}` are replaced. */
+  countLabel?: UndPaginationElement['countLabel'];
   /** Before the page changes. Cancelable: call `preventDefault()` to handle navigation yourself. */
   onUndPageChange?: (event: UndEvent<CustomEvent<unknown>, UndPaginationElement>) => void;
   ref?: Ref<UndPaginationElement>;

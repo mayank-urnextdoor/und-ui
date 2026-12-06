@@ -32,6 +32,15 @@ export class UndNavMenu {
     return this.#el.label;
   }
 
+  /** A short heading shown above the items. It also names the menu when `label` is not set. Use the `heading` slot for rich content. */
+  @Input()
+  set heading(value: UndNavMenuElement['heading']) {
+    this.#el.heading = value;
+  }
+  get heading(): UndNavMenuElement['heading'] {
+    return this.#el.heading;
+  }
+
   /** An item was chosen or Escape was pressed. */
   @Output() readonly undClose = new EventEmitter<CustomEvent<{ reason: 'select' | 'escape' }>>();
 

@@ -35,13 +35,13 @@ const control = css`
   display: inline-flex;
   gap: var(--und-space-2, 0.5rem);
   align-items: center;
-  min-block-size: var(--und-top-nav-item-height, 2rem);
+  min-block-size: var(--und-top-nav-item-height, var(--und-size-element-md, 2rem));
   min-inline-size: var(--und-target-min, 24px);
   padding-block: 0;
   padding-inline: var(--und-top-nav-item-padding-inline, var(--und-space-3, 0.75rem));
   border: 0;
   border-block-end: 0;
-  border-radius: var(--und-top-nav-item-radius, var(--und-radius-md, 0.5rem));
+  border-radius: var(--und-top-nav-item-radius, var(--und-radius-element, 0.5rem));
   background: transparent;
   color: var(--und-fg-muted, #4a5059);
   font: inherit;
@@ -58,7 +58,7 @@ const control = css`
 
 const controlStates = css`
   .control:hover {
-    background: var(--und-top-nav-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
+    background: var(--und-top-nav-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
     color: var(--und-fg-default, #1a1d21);
   }
 
@@ -135,7 +135,7 @@ export const topNavMenuStyles = css`
     }
 
     :host([open]) .control {
-      background: var(--und-top-nav-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
+      background: var(--und-top-nav-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1a1d21);
     }
 
@@ -161,7 +161,7 @@ export const topNavMenuStyles = css`
       max-inline-size: 100vw;
       padding: var(--und-top-nav-panel-padding, var(--und-space-1, 0.25rem));
       border: var(--und-top-nav-panel-border-width, 0) solid var(--und-border-subtle, #d9dbe3);
-      border-radius: var(--und-top-nav-panel-radius, var(--und-radius-xl, 0.75rem));
+      border-radius: var(--und-top-nav-panel-radius, var(--und-radius-container, 0.75rem));
       background: var(--und-bg-raised, #fff);
       color: var(--und-fg-default, #1a1d21);
       box-shadow: var(
@@ -208,7 +208,7 @@ export const topNavMenuStyles = css`
     :host([variant='mega']) .featured.has-content {
       display: block;
       padding: var(--und-top-nav-mega-padding, 1.5rem);
-      border-radius: var(--und-top-nav-panel-radius, var(--und-radius-xl, 0.75rem));
+      border-radius: var(--und-top-nav-panel-radius, var(--und-radius-container, 0.75rem));
       background: var(--und-bg-subtle, #f3f4f7);
     }
 
@@ -224,13 +224,13 @@ export const topNavMenuStyles = css`
       min-block-size: var(--und-target-min, 24px);
       padding-block: var(--und-space-2, 0.5rem);
       padding-inline: var(--und-space-3, 0.75rem);
-      border-radius: var(--und-top-nav-item-radius, var(--und-radius-md, 0.5rem));
+      border-radius: var(--und-top-nav-item-radius, var(--und-radius-element, 0.5rem));
       color: var(--und-fg-default, #1a1d21);
       text-decoration: none;
     }
 
     ::slotted(a:hover) {
-      background: var(--und-top-nav-hover-bg, var(--und-bg-muted-hover, rgb(0 0 0 / 6%)));
+      background: var(--und-top-nav-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
     }
 
     ::slotted(a:focus-visible) {

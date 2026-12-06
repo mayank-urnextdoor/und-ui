@@ -21,6 +21,12 @@ props:
     default: Breadcrumb
     attribute: label
     description: Accessible name of the navigation landmark (localisable).
+  separator:
+    type: enum
+    values: [slash, chevron]
+    default: slash
+    attribute: separator
+    description: Glyph between the steps.
 
 slots:
   default: und-breadcrumb-item elements, from the root to the current page.

@@ -180,3 +180,16 @@ describe('und-scroll-area', () => {
     expect(wrapper.scrollWidth).toBeLessThanOrEqual(wrapper.clientWidth);
   });
 });
+
+describe('und-scroll-area scroll-state container', () => {
+  it('makes the viewport a scroll-state container where supported', async () => {
+    const el = await fixture<HTMLElement>(
+      html`<und-scroll-area label="List" style="block-size:60px"
+        ><div style="block-size:300px">x</div></und-scroll-area
+      >`,
+    );
+    const viewport = el.shadowRoot!.querySelector<HTMLElement>('.viewport')!;
+    const supported = CSS.supports('container-type', 'scroll-state');
+    expect(getComputedStyle(viewport).containerType).toBe(supported ? 'scroll-state' : 'normal');
+  });
+});

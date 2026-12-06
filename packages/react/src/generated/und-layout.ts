@@ -7,7 +7,7 @@ import '@und-ui/core/layout.js';
 import type { UndLayout as UndLayoutElement } from '@und-ui/core';
 
 export interface UndLayoutProps
-  extends Omit<HTMLAttributes<UndLayoutElement>, 'height' | 'contentWidth' | 'padding' | 'dividers' | 'startLabel' | 'endLabel'> {
+  extends Omit<HTMLAttributes<UndLayoutElement>, 'height' | 'contentWidth' | 'padding' | 'dividers' | 'startLabel' | 'endLabel' | 'startResizable' | 'endResizable'> {
   /** `fill` fits the container and scrolls the content inside; `auto` grows with the content and lets the page scroll. */
   height?: UndLayoutElement['height'];
   /** Maximum width the header, content and footer children align to, as any CSS length (`60ch`, `960px`). */
@@ -20,6 +20,10 @@ export interface UndLayoutProps
   startLabel?: UndLayoutElement['startLabel'];
   /** Names the end panel and exposes it as a region. */
   endLabel?: UndLayoutElement['endLabel'];
+  /** Adds a draggable, keyboard-operable handle that resizes the start panel. */
+  startResizable?: UndLayoutElement['startResizable'];
+  /** Adds a draggable, keyboard-operable handle that resizes the end panel. */
+  endResizable?: UndLayoutElement['endResizable'];
   ref?: Ref<UndLayoutElement>;
 }
 

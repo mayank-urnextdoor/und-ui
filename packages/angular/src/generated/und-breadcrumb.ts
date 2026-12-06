@@ -14,6 +14,15 @@ import type { UndBreadcrumb as UndBreadcrumbElement } from '@und-ui/core';
 export class UndBreadcrumb {
   readonly #el: UndBreadcrumbElement = inject<ElementRef<UndBreadcrumbElement>>(ElementRef).nativeElement;
 
+  /** Glyph between the steps: `slash` (default) or `chevron`. */
+  @Input()
+  set separator(value: UndBreadcrumbElement['separator']) {
+    this.#el.separator = value;
+  }
+  get separator(): UndBreadcrumbElement['separator'] {
+    return this.#el.separator;
+  }
+
   /** Accessible name of the navigation landmark (localise it). */
   @Input()
   set label(value: UndBreadcrumbElement['label']) {

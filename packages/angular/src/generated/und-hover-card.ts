@@ -86,6 +86,15 @@ export class UndHoverCard {
     return this.#el.label;
   }
 
+  /** Dashed underline on a plain text trigger, hinting that it opens a card. `auto` (default) marks a trigger that holds only text and is not a link or control; `on` always marks it; `off` never does. A trigger that sets its own `text-decoration` is left alone. */
+  @Input()
+  set indication(value: UndHoverCardElement['indication']) {
+    this.#el.indication = value;
+  }
+  get indication(): UndHoverCardElement['indication'] {
+    return this.#el.indication;
+  }
+
   /** The card was shown or hidden. */
   @Output() readonly undOpenChange = new EventEmitter<CustomEvent<{ open: boolean; reason: string }>>();
 

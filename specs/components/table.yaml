@@ -96,6 +96,10 @@ props:
     default: false
     attribute: column-dividers
     description: 'Draws a divider between columns.'
+  hiddenColumns:
+    type: string
+    attribute: hidden-columns
+    description: Zero-based indexes of columns to hide, comma separated. Build a column picker with the columns getter and setColumnHidden(); this stays headless.
 
 events:
   - name: und-sort

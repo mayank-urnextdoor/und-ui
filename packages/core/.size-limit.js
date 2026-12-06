@@ -343,7 +343,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '1.64 kB',
+    limit: '1.71 kB',
   },
   {
     name: 'und-pagination (excl. runtime)',
@@ -352,7 +352,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.51 kB',
+    limit: '2.99 kB',
   },
   {
     // Wave 3: structured search (fields, operators, values, query parser, the
@@ -374,7 +374,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '6 kB',
+    limit: '6.25 kB',
   },
   {
     name: 'und-multi-select (excl. runtime; includes und-token and the und-select styles)',
@@ -491,7 +491,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.36 kB',
+    limit: '2.7 kB',
   },
   {
     name: 'und-banner (excl. runtime)',
@@ -653,7 +653,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.8 kB',
+    limit: '3.08 kB',
   },
   {
     name: 'und-command-palette (incl. und-dialog) (excl. runtime)',
@@ -752,7 +752,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '3.48 kB',
+    limit: '3.64 kB',
   },
   {
     name: 'und-chat-message (includes und-markdown) (excl. runtime)',
@@ -1007,7 +1007,7 @@ const entries = [
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
     // 1.80 kB measured (wave 3), plus ~3%.
-    limit: '1.91 kB',
+    limit: '4.32 kB',
   },
   {
     name: 'und-nav-icon (excl. runtime)',
@@ -1037,7 +1037,7 @@ const entries = [
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
     // 2.34 kB measured (wave 3), plus ~3%.
-    limit: '2.41 kB',
+    limit: '2.57 kB',
   },
   {
     name: 'und-nav-menu-item (excl. runtime)',

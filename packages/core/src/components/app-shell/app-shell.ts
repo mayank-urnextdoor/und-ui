@@ -120,7 +120,7 @@ export class UndAppShell extends UndElement {
         min-block-size: var(--und-space-10, 2.5rem);
         padding-inline: var(--und-space-3, 0.75rem);
         border: 0;
-        border-radius: var(--und-app-shell-toggle-radius, var(--und-radius-md, 0.5rem));
+        border-radius: var(--und-app-shell-toggle-radius, var(--und-radius-element, 0.5rem));
         background: transparent;
         color: inherit;
         font: inherit;

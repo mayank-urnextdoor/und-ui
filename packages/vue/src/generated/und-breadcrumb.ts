@@ -11,6 +11,8 @@ export const UndBreadcrumb = defineComponent({
   name: 'UndBreadcrumb',
   props: {
     ...nativeListenerProps,
+    /** Glyph between the steps: `slash` (default) or `chevron`. */
+    separator: { type: String as PropType<UndBreadcrumbElement['separator']>, default: undefined },
     /** Accessible name of the navigation landmark (localise it). */
     label: { type: String as PropType<UndBreadcrumbElement['label']>, default: undefined },
   },

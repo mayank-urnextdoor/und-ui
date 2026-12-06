@@ -114,7 +114,7 @@ export class UndListItem extends UndElement {
     @layer und.components {
       :host {
         display: block;
-        border-radius: var(--und-list-item-radius, var(--und-radius-lg, 8px));
+        border-radius: var(--und-list-item-radius, var(--und-radius-element, 8px));
       }
 
       :host([hidden]) {
@@ -131,7 +131,7 @@ export class UndListItem extends UndElement {
         align-items: center;
         padding-block: var(--_list-pad-block, var(--und-space-2, 0.5rem));
         padding-inline: var(--_list-inset, var(--und-space-2, 0.5rem));
-        border-radius: var(--und-list-item-radius, var(--und-radius-lg, 8px));
+        border-radius: var(--und-list-item-radius, var(--und-radius-element, 8px));
         color: var(--und-fg-default, #23252c);
         font-size: var(--und-text-body-sm-size, 0.875rem);
         line-height: var(--und-text-body-sm-lh, 1.45);
@@ -231,7 +231,7 @@ export class UndListItem extends UndElement {
       .action::after {
         position: absolute;
         inset: 0;
-        border-radius: var(--und-list-item-radius, var(--und-radius-lg, 8px));
+        border-radius: var(--und-list-item-radius, var(--und-radius-element, 8px));
         content: '';
       }
 
@@ -245,7 +245,7 @@ export class UndListItem extends UndElement {
       }
 
       .is-action:active {
-        background: var(--und-list-item-active-bg, var(--und-bg-muted-hover, #e9eaef));
+        background: var(--und-list-item-active-bg, var(--und-bg-hover, #e9eaef));
       }
 
       :host([selected]) .item {

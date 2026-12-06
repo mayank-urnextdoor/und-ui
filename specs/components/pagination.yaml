@@ -59,6 +59,30 @@ props:
     default: Page {page}
     attribute: page-label
     description: Accessible name of each page with {page} replaced by the formatted number.
+  variant:
+    type: enum
+    values: [pages, dots, compact, count]
+    default: pages
+    attribute: variant
+    description: 'What sits between the previous and next controls: numbered pages, one dot per page, compact text such as Page 5 of 10, or count text such as 21-40 of 200.'
+  pageSize:
+    type: number
+    attribute: page-size
+    description: Items per page, for the count variant.
+  itemCount:
+    type: number
+    attribute: item-count
+    description: Total items, for the count variant.
+  compactLabel:
+    type: string
+    default: 'Page {page} of {total}'
+    attribute: compact-label
+    description: 'Text of the compact variant; {page} and {total} are replaced.'
+  countLabel:
+    type: string
+    default: '{start}-{end} of {count}'
+    attribute: count-label
+    description: 'Text of the count variant; {start}, {end} and {count} are replaced.'
 
 events:
   - name: und-page-change

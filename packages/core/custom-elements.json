@@ -3346,6 +3346,18 @@
             },
             {
               "kind": "field",
+              "name": "separator",
+              "privacy": "public",
+              "type": {
+                "text": "'slash' | 'chevron'"
+              },
+              "description": "Glyph between the steps: `slash` (default) or `chevron`.",
+              "attribute": "separator",
+              "default": "'slash'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -3362,6 +3374,16 @@
             }
           ],
           "attributes": [
+            {
+              "name": "separator",
+              "type": {
+                "text": "'slash' | 'chevron'"
+              },
+              "description": "Glyph between the steps: `slash` (default) or `chevron`.",
+              "fieldName": "separator",
+              "attribute": "separator",
+              "default": "'slash'"
+            },
             {
               "name": "label",
               "type": {
@@ -7373,6 +7395,18 @@
             },
             {
               "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "'compact' | 'balanced' | 'spacious'"
+              },
+              "description": "Size of the blur behind the composer: `compact`, `balanced` (default) or `spacious`.",
+              "attribute": "density",
+              "default": "'balanced'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "jumpLabel",
               "privacy": "public",
               "type": {
@@ -7622,6 +7656,16 @@
               "fieldName": "label",
               "attribute": "label",
               "default": "'Conversation'"
+            },
+            {
+              "name": "density",
+              "type": {
+                "text": "'compact' | 'balanced' | 'spacious'"
+              },
+              "description": "Size of the blur behind the composer: `compact`, `balanced` (default) or `spacious`.",
+              "fieldName": "density",
+              "attribute": "density",
+              "default": "'balanced'"
             },
             {
               "name": "jump-label",
@@ -24513,6 +24557,17 @@
             },
             {
               "kind": "field",
+              "name": "indication",
+              "privacy": "public",
+              "type": {
+                "text": "'auto' | 'on' | 'off'"
+              },
+              "description": "Dashed underline on a plain text trigger, hinting that it opens a card. `auto` (default) marks a trigger that holds only text and is not a link or control; `on` always marks it; `off` never does. A trigger that sets its own `text-decoration` is left alone.",
+              "attribute": "indication",
+              "default": "'auto'"
+            },
+            {
+              "kind": "field",
               "name": "#locale",
               "privacy": "private",
               "default": "new LocaleDirController(this)"
@@ -24529,6 +24584,14 @@
             {
               "kind": "field",
               "name": "#unlinkDetails",
+              "privacy": "private",
+              "type": {
+                "text": "(() => void) | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#unmark",
               "privacy": "private",
               "type": {
                 "text": "(() => void) | undefined"
@@ -24591,6 +24654,25 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "#mark",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "trigger",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ],
+              "description": "Dashed underline on a text trigger (set through CSSOM, so it works under a strict CSP)."
             },
             {
               "kind": "method",
@@ -24788,6 +24870,16 @@
               "description": "Accessible name of the card (for example \"Asha Rao, profile preview\").",
               "fieldName": "label",
               "attribute": "label"
+            },
+            {
+              "name": "indication",
+              "type": {
+                "text": "'auto' | 'on' | 'off'"
+              },
+              "description": "Dashed underline on a plain text trigger, hinting that it opens a card. `auto` (default) marks a trigger that holds only text and is not a link or control; `on` always marks it; `off` never does. A trigger that sets its own `text-decoration` is left alone.",
+              "fieldName": "indication",
+              "attribute": "indication",
+              "default": "'auto'"
             }
           ],
           "cssStates": [
@@ -28805,6 +28897,14 @@
             {
               "description": "The footer region.",
               "name": "footer"
+            },
+            {
+              "description": "The resize handle of the start panel (`start-resizable`).",
+              "name": "start-handle"
+            },
+            {
+              "description": "The resize handle of the end panel (`end-resizable`).",
+              "name": "end-handle"
             }
           ],
           "slots": [
@@ -28838,6 +28938,32 @@
               },
               "static": true,
               "default": "'und-layout'"
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "this",
+                  "type": {
+                    "text": "typeof UndElement"
+                  }
+                },
+                {
+                  "name": "tagName",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element and `und-resize-handle`, which resizable panels use."
             },
             {
               "kind": "field",
@@ -28906,6 +29032,30 @@
             },
             {
               "kind": "field",
+              "name": "startResizable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds a draggable, keyboard-operable handle that resizes the start panel.",
+              "attribute": "start-resizable",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "endResizable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds a draggable, keyboard-operable handle that resizes the end panel.",
+              "attribute": "end-resizable",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#presence",
               "privacy": "private",
               "readonly": true,
@@ -28968,6 +29118,26 @@
               "description": "Names the end panel and exposes it as a region.",
               "fieldName": "endLabel",
               "attribute": "end-label"
+            },
+            {
+              "name": "start-resizable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds a draggable, keyboard-operable handle that resizes the start panel.",
+              "fieldName": "startResizable",
+              "attribute": "start-resizable",
+              "default": "false"
+            },
+            {
+              "name": "end-resizable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds a draggable, keyboard-operable handle that resizes the end panel.",
+              "fieldName": "endResizable",
+              "attribute": "end-resizable",
+              "default": "false"
             }
           ],
           "superclass": {
@@ -35305,6 +35475,10 @@
             {
               "description": "The menu surface.",
               "name": "base"
+            },
+            {
+              "description": "The heading above the items (`heading` attribute).",
+              "name": "heading"
             }
           ],
           "slots": [
@@ -35344,6 +35518,16 @@
               },
               "description": "Accessible name of the menu, when its heading does not name it through\n`aria-labelledby`.",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short heading shown above the items. It also names the menu when `label` is not set. Use the `heading` slot for rich content.",
+              "attribute": "heading"
             },
             {
               "kind": "field",
@@ -35419,6 +35603,15 @@
               "description": "Accessible name of the menu, when its heading does not name it through\n`aria-labelledby`.",
               "fieldName": "label",
               "attribute": "label"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "A short heading shown above the items. It also names the menu when `label` is not set. Use the `heading` slot for rich content.",
+              "fieldName": "heading",
+              "attribute": "heading"
             }
           ],
           "superclass": {
@@ -38149,6 +38342,60 @@
             },
             {
               "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'pages' | 'dots' | 'compact' | 'count'"
+              },
+              "description": "What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as \"Page 5 of 10\", or `count` text such as \"21-40 of 200\" (needs `page-size` and `item-count`).",
+              "attribute": "variant",
+              "default": "'pages'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pageSize",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Items per page, for the `count` variant.",
+              "attribute": "page-size"
+            },
+            {
+              "kind": "field",
+              "name": "itemCount",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Total items, for the `count` variant.",
+              "attribute": "item-count"
+            },
+            {
+              "kind": "field",
+              "name": "compactLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the `compact` variant; `{page}` and `{total}` are replaced.",
+              "attribute": "compact-label",
+              "default": "'Page {page} of {total}'"
+            },
+            {
+              "kind": "field",
+              "name": "countLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the `count` variant; `{start}`, `{end}` and `{count}` are replaced.",
+              "attribute": "count-label",
+              "default": "'{start}-{end} of {count}'"
+            },
+            {
+              "kind": "field",
               "name": "#locale",
               "privacy": "private",
               "readonly": true,
@@ -38229,6 +38476,37 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "#middle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | TemplateResult[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "total",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "(number | 'gap')[]"
+                  }
+                }
+              ],
+              "description": "The part between the previous and next controls, by variant."
             }
           ],
           "events": [
@@ -38329,6 +38607,54 @@
               "fieldName": "pageLabel",
               "attribute": "page-label",
               "default": "'Page {page}'"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'pages' | 'dots' | 'compact' | 'count'"
+              },
+              "description": "What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as \"Page 5 of 10\", or `count` text such as \"21-40 of 200\" (needs `page-size` and `item-count`).",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'pages'"
+            },
+            {
+              "name": "page-size",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Items per page, for the `count` variant.",
+              "fieldName": "pageSize",
+              "attribute": "page-size"
+            },
+            {
+              "name": "item-count",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Total items, for the `count` variant.",
+              "fieldName": "itemCount",
+              "attribute": "item-count"
+            },
+            {
+              "name": "compact-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the `compact` variant; `{page}` and `{total}` are replaced.",
+              "fieldName": "compactLabel",
+              "attribute": "compact-label",
+              "default": "'Page {page} of {total}'"
+            },
+            {
+              "name": "count-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text of the `count` variant; `{start}`, `{end}` and `{count}` are replaced.",
+              "fieldName": "countLabel",
+              "attribute": "count-label",
+              "default": "'{start}-{end} of {count}'"
             }
           ],
           "superclass": {
@@ -41827,12 +42153,20 @@
             {
               "description": "Line color.",
               "name": "--und-resize-handle-color"
+            },
+            {
+              "description": "Length of the grab pill.",
+              "name": "--und-resize-handle-pill-length"
             }
           ],
           "cssParts": [
             {
               "description": "The visible line.",
               "name": "line"
+            },
+            {
+              "description": "The grab pill shown beside the line on hover, focus and drag.",
+              "name": "pill"
             }
           ],
           "members": [
@@ -41931,8 +42265,20 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element to resize. Default: the previous sibling.",
+              "description": "Id of the element to resize. Default: the previous sibling (the next one with `reverse`; with `for`, add `reverse` when the named element comes after the handle).",
               "attribute": "for",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "reverse",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The element to resize sits after the handle (an end panel), so dragging toward it shrinks it.",
+              "attribute": "reverse",
+              "default": "false",
               "reflects": true
             },
             {
@@ -41986,6 +42332,16 @@
                 "text": "HTMLElement | null"
               },
               "description": "The element this handle resizes.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#reversed",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True when the resized element follows the handle (`reverse`).",
               "readonly": true
             },
             {
@@ -42211,9 +42567,19 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element to resize. Default: the previous sibling.",
+              "description": "Id of the element to resize. Default: the previous sibling (the next one with `reverse`; with `for`, add `reverse` when the named element comes after the handle).",
               "fieldName": "for",
               "attribute": "for"
+            },
+            {
+              "name": "reverse",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The element to resize sits after the handle (an end panel), so dragging toward it shrinks it.",
+              "fieldName": "reverse",
+              "attribute": "reverse",
+              "default": "false"
             },
             {
               "name": "label",
@@ -42272,7 +42638,7 @@
           ],
           "slots": [
             {
-              "description": "The scrolling content.",
+              "description": "The scrolling content. It can use `@container scroll-state(...)` queries against the viewport.",
               "name": ""
             }
           ],
@@ -53332,6 +53698,17 @@
             },
             {
               "kind": "field",
+              "name": "hiddenColumns",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Zero-based indexes of columns to hide, comma separated (`1,3`). Build your own column picker with `columns` and `setColumnHidden()`; this stays headless.",
+              "attribute": "hidden-columns",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "selectionMessage",
               "privacy": "public",
               "type": {
@@ -53467,6 +53844,59 @@
               },
               "description": "The slotted native table.",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#hidden",
+              "privacy": "private",
+              "type": {
+                "text": "Set<number>"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "type": {
+                "text": "TableColumnInfo[]"
+              },
+              "description": "The columns with their header text and visibility, for a column picker.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setColumnHidden",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "hidden",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Shows or hides a column (by zero-based index) and fires `und-columns-change`."
+            },
+            {
+              "kind": "method",
+              "name": "#syncColumns",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Hides the listed columns with CSSOM (never a style string), and shows the rest."
             },
             {
               "kind": "method",
@@ -53822,6 +54252,13 @@
               },
               "description": "The user expanded or collapsed a row.",
               "name": "und-expand-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ hidden: number[] }>"
+              },
+              "description": "`setColumnHidden()` changed which columns are shown.",
+              "name": "und-columns-change"
             }
           ],
           "attributes": [
@@ -53903,6 +54340,15 @@
               "fieldName": "resizable",
               "attribute": "resizable",
               "default": "false"
+            },
+            {
+              "name": "hidden-columns",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Zero-based indexes of columns to hide, comma separated (`1,3`). Build your own column picker with `columns` and `setColumnHidden()`; this stays headless.",
+              "fieldName": "hiddenColumns",
+              "attribute": "hidden-columns"
             },
             {
               "name": "selection-message",
@@ -63236,7 +63682,7 @@
         {
           "kind": "variable",
           "name": "toolbarStyles",
-          "default": "css` @layer und.components { :host { box-sizing: border-box; display: flex; flex-flow: row wrap; gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem)); align-items: center; padding: var(--und-toolbar-padding, 0); border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd); border-radius: var(--und-toolbar-radius, var(--und-radius-md, 0.5rem)); background: var(--und-toolbar-bg, transparent); color: var(--und-fg-default, #23252c); } :host([orientation='vertical']) { flex-direction: column; align-items: stretch; inline-size: max-content; } :host([hidden]) { display: none; } ::slotted(und-divider) { align-self: stretch; margin: 0; } @media (forced-colors: active) { :host { border-color: CanvasText; } } } `"
+          "default": "css` @layer und.components { :host { box-sizing: border-box; display: flex; flex-flow: row wrap; gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem)); align-items: center; padding: var(--und-toolbar-padding, 0); border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd); border-radius: var(--und-toolbar-radius, var(--und-radius-element, 0.5rem)); background: var(--und-toolbar-bg, transparent); color: var(--und-fg-default, #23252c); } :host([orientation='vertical']) { flex-direction: column; align-items: stretch; inline-size: max-content; } :host([hidden]) { display: none; } ::slotted(und-divider) { align-self: stretch; margin: 0; } @media (forced-colors: active) { :host { border-color: CanvasText; } } } `"
         },
         {
           "kind": "class",

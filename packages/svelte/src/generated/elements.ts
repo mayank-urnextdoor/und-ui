@@ -166,7 +166,9 @@ declare module 'svelte/elements' {
       'onund-after-open'?: (event: CustomEvent<undefined>) => void;
       'onund-after-close'?: (event: CustomEvent<undefined>) => void;
     };
-    'und-breadcrumb': Omit<SvelteHTMLAttributes<UndBreadcrumbElement>, 'label'> & {
+    'und-breadcrumb': Omit<SvelteHTMLAttributes<UndBreadcrumbElement>, 'separator' | 'label'> & {
+      /** Glyph between the steps: `slash` (default) or `chevron`. */
+      separator?: UndBreadcrumbElement['separator'];
       /** Accessible name of the navigation landmark (localise it). */
       label?: UndBreadcrumbElement['label'];
     };
@@ -388,9 +390,11 @@ declare module 'svelte/elements' {
       'onund-stop'?: (event: CustomEvent<unknown>) => void;
       'onund-dictation'?: (event: CustomEvent<{ listening: boolean }>) => void;
     };
-    'und-chat-layout': Omit<SvelteHTMLAttributes<UndChatLayoutElement>, 'label' | 'jumpLabel' | 'jump-label' | 'newLabel' | 'new-label' | 'announceMaxLength' | 'announce-max-length' | 'noAnnounce' | 'no-announce'> & {
+    'und-chat-layout': Omit<SvelteHTMLAttributes<UndChatLayoutElement>, 'label' | 'density' | 'jumpLabel' | 'jump-label' | 'newLabel' | 'new-label' | 'announceMaxLength' | 'announce-max-length' | 'noAnnounce' | 'no-announce'> & {
       /** Accessible name of the message log. */
       label?: UndChatLayoutElement['label'];
+      /** Size of the blur behind the composer: `compact`, `balanced` (default) or `spacious`. */
+      density?: UndChatLayoutElement['density'];
       /** Text of the jump button. */
       jumpLabel?: UndChatLayoutElement['jumpLabel'];
       /** Text the jump button widens to when new content arrives below the fold. */
@@ -1077,7 +1081,7 @@ declare module 'svelte/elements' {
       strikethrough?: UndHeadingElement['strikethrough'];
       'text-wrap'?: UndHeadingElement['textWrap'];
     };
-    'und-hover-card': Omit<SvelteHTMLAttributes<UndHoverCardElement>, 'open' | 'htmlFor' | 'for' | 'placement' | 'offset' | 'openDelay' | 'open-delay' | 'closeDelay' | 'close-delay' | 'disabled' | 'label'> & {
+    'und-hover-card': Omit<SvelteHTMLAttributes<UndHoverCardElement>, 'open' | 'htmlFor' | 'for' | 'placement' | 'offset' | 'openDelay' | 'open-delay' | 'closeDelay' | 'close-delay' | 'disabled' | 'label' | 'indication'> & {
       /** Whether the card is visible. Set it to show or hide the card from code. */
       open?: UndHoverCardElement['open'];
       /** Id of the trigger element, in the same tree. Defaults to the previous sibling element. */
@@ -1094,6 +1098,8 @@ declare module 'svelte/elements' {
       disabled?: UndHoverCardElement['disabled'];
       /** Accessible name of the card (for example "Asha Rao, profile preview"). */
       label?: UndHoverCardElement['label'];
+      /** Dashed underline on a plain text trigger, hinting that it opens a card. `auto` (default) marks a trigger that holds only text and is not a link or control; `on` always marks it; `off` never does. A trigger that sets its own `text-decoration` is left alone. */
+      indication?: UndHoverCardElement['indication'];
       for?: UndHoverCardElement['htmlFor'];
       'open-delay'?: UndHoverCardElement['openDelay'];
       'close-delay'?: UndHoverCardElement['closeDelay'];
@@ -1287,7 +1293,7 @@ declare module 'svelte/elements' {
       /** A whole shortcut, keys joined by `+` (`mod+k`, `shift+plus`, `esc`). Special keys: mod (Command on Apple, Ctrl elsewhere), ctrl, alt, shift, meta, enter, backspace, escape, tab, up, down, left, right, plus. */
       keys?: UndKbdElement['keys'];
     };
-    'und-layout': Omit<SvelteHTMLAttributes<UndLayoutElement>, 'height' | 'contentWidth' | 'content-width' | 'padding' | 'dividers' | 'startLabel' | 'start-label' | 'endLabel' | 'end-label'> & {
+    'und-layout': Omit<SvelteHTMLAttributes<UndLayoutElement>, 'height' | 'contentWidth' | 'content-width' | 'padding' | 'dividers' | 'startLabel' | 'start-label' | 'endLabel' | 'end-label' | 'startResizable' | 'start-resizable' | 'endResizable' | 'end-resizable'> & {
       /** `fill` fits the container and scrolls the content inside; `auto` grows with the content and lets the page scroll. */
       height?: UndLayoutElement['height'];
       /** Maximum width the header, content and footer children align to, as any CSS length (`60ch`, `960px`). */
@@ -1300,9 +1306,15 @@ declare module 'svelte/elements' {
       startLabel?: UndLayoutElement['startLabel'];
       /** Names the end panel and exposes it as a region. */
       endLabel?: UndLayoutElement['endLabel'];
+      /** Adds a draggable, keyboard-operable handle that resizes the start panel. */
+      startResizable?: UndLayoutElement['startResizable'];
+      /** Adds a draggable, keyboard-operable handle that resizes the end panel. */
+      endResizable?: UndLayoutElement['endResizable'];
       'content-width'?: UndLayoutElement['contentWidth'];
       'start-label'?: UndLayoutElement['startLabel'];
       'end-label'?: UndLayoutElement['endLabel'];
+      'start-resizable'?: boolean;
+      'end-resizable'?: boolean;
     };
     'und-lightbox': Omit<SvelteHTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'zoomLabel' | 'zoom-label' | 'errorLabel' | 'error-label' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'no-close-button' | 'open' | 'modal' | 'variant' | 'closedBy' | 'closedby' | 'description' | 'initialFocus' | 'initial-focus' | 'closeLabel' | 'close-label' | 'returnValue'> & {
       /** The images, instead of `<img>` children. */
@@ -1565,11 +1577,13 @@ declare module 'svelte/elements' {
       /** Accessible name for an icon-only item. */
       label?: UndNavItemElement['label'];
     };
-    'und-nav-menu': Omit<SvelteHTMLAttributes<UndNavMenuElement>, 'size' | 'label'> & {
+    'und-nav-menu': Omit<SvelteHTMLAttributes<UndNavMenuElement>, 'size' | 'label' | 'heading'> & {
       /** Size: `sm` (160px), `md` (200px) or `lg` (240px) minimum width. The items take their padding from it. */
       size?: UndNavMenuElement['size'];
       /** Accessible name of the menu, when its heading does not name it through `aria-labelledby`. */
       label?: UndNavMenuElement['label'];
+      /** A short heading shown above the items. It also names the menu when `label` is not set. Use the `heading` slot for rich content. */
+      heading?: UndNavMenuElement['heading'];
       'onund-close'?: (event: CustomEvent<{ reason: 'select' | 'escape' }>) => void;
     };
     'und-nav-menu-item': Omit<SvelteHTMLAttributes<UndNavMenuItemElement>, 'href' | 'target' | 'rel' | 'disabled'> & {
@@ -1685,7 +1699,7 @@ declare module 'svelte/elements' {
       'more-label'?: UndOverflowListElement['moreLabel'];
       'onund-overflow-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-pagination': Omit<SvelteHTMLAttributes<UndPaginationElement>, 'page' | 'total' | 'siblings' | 'boundaries' | 'hrefTemplate' | 'href-template' | 'label' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'pageLabel' | 'page-label'> & {
+    'und-pagination': Omit<SvelteHTMLAttributes<UndPaginationElement>, 'page' | 'total' | 'siblings' | 'boundaries' | 'hrefTemplate' | 'href-template' | 'label' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'pageLabel' | 'page-label' | 'variant' | 'pageSize' | 'page-size' | 'itemCount' | 'item-count' | 'compactLabel' | 'compact-label' | 'countLabel' | 'count-label'> & {
       /** The current page (1-based). */
       page?: UndPaginationElement['page'];
       /** Number of pages. */
@@ -1704,10 +1718,24 @@ declare module 'svelte/elements' {
       nextLabel?: UndPaginationElement['nextLabel'];
       /** Accessible name of each page; `{page}` is replaced by the formatted number. */
       pageLabel?: UndPaginationElement['pageLabel'];
+      /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21-40 of 200" (needs `page-size` and `item-count`). */
+      variant?: UndPaginationElement['variant'];
+      /** Items per page, for the `count` variant. */
+      pageSize?: UndPaginationElement['pageSize'];
+      /** Total items, for the `count` variant. */
+      itemCount?: UndPaginationElement['itemCount'];
+      /** Text of the `compact` variant; `{page}` and `{total}` are replaced. */
+      compactLabel?: UndPaginationElement['compactLabel'];
+      /** Text of the `count` variant; `{start}`, `{end}` and `{count}` are replaced. */
+      countLabel?: UndPaginationElement['countLabel'];
       'href-template'?: UndPaginationElement['hrefTemplate'];
       'previous-label'?: UndPaginationElement['previousLabel'];
       'next-label'?: UndPaginationElement['nextLabel'];
       'page-label'?: UndPaginationElement['pageLabel'];
+      'page-size'?: UndPaginationElement['pageSize'];
+      'item-count'?: UndPaginationElement['itemCount'];
+      'compact-label'?: UndPaginationElement['compactLabel'];
+      'count-label'?: UndPaginationElement['countLabel'];
       'onund-page-change'?: (event: CustomEvent<unknown>) => void;
     };
     'und-popover': Omit<SvelteHTMLAttributes<UndPopoverElement>, 'open' | 'placement' | 'offset' | 'htmlFor' | 'for' | 'mode' | 'label' | 'padding' | 'width'> & {
@@ -1855,7 +1883,7 @@ declare module 'svelte/elements' {
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
-    'und-resize-handle': Omit<SvelteHTMLAttributes<UndResizeHandleElement>, 'orientation' | 'value' | 'min' | 'max' | 'step' | 'collapsible' | 'collapsed' | 'for' | 'label'> & {
+    'und-resize-handle': Omit<SvelteHTMLAttributes<UndResizeHandleElement>, 'orientation' | 'value' | 'min' | 'max' | 'step' | 'collapsible' | 'collapsed' | 'for' | 'reverse' | 'label'> & {
       /** `vertical` (default): a vertical bar that resizes width. `horizontal`: a horizontal bar that resizes height. */
       orientation?: UndResizeHandleElement['orientation'];
       /** Size of the resized element as a percentage of its container. Unset: measured from the layout. */
@@ -1870,8 +1898,10 @@ declare module 'svelte/elements' {
       collapsible?: UndResizeHandleElement['collapsible'];
       /** The element is collapsed (size zero). */
       collapsed?: UndResizeHandleElement['collapsed'];
-      /** Id of the element to resize. Default: the previous sibling. */
+      /** Id of the element to resize. Default: the previous sibling (the next one with `reverse`; with `for`, add `reverse` when the named element comes after the handle). */
       for?: UndResizeHandleElement['for'];
+      /** The element to resize sits after the handle (an end panel), so dragging toward it shrinks it. */
+      reverse?: UndResizeHandleElement['reverse'];
       /** Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins. */
       label?: UndResizeHandleElement['label'];
       'onund-resize'?: (event: CustomEvent<unknown>) => void;
@@ -2305,7 +2335,7 @@ declare module 'svelte/elements' {
       /** Matches the `value` of the tab that controls this panel. Defaults to the panel's position. */
       value?: UndTabPanelElement['value'];
     };
-    'und-table': Omit<SvelteHTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'column-dividers' | 'stickyHeader' | 'sticky-header' | 'stickyFirstColumn' | 'sticky-first-column' | 'resizable' | 'selectionMessage' | 'selection-message' | 'resizeLabel' | 'resize-label' | 'sortMessage' | 'sort-message' | 'ascendingLabel' | 'ascending-label' | 'descendingLabel' | 'descending-label'> & {
+    'und-table': Omit<SvelteHTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'column-dividers' | 'stickyHeader' | 'sticky-header' | 'stickyFirstColumn' | 'sticky-first-column' | 'resizable' | 'hiddenColumns' | 'hidden-columns' | 'selectionMessage' | 'selection-message' | 'resizeLabel' | 'resize-label' | 'sortMessage' | 'sort-message' | 'ascendingLabel' | 'ascending-label' | 'descendingLabel' | 'descending-label'> & {
       /** Accessible name of the scroll region. Defaults to the caption text. */
       label?: UndTableElement['label'];
       /** Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the default) and `spacious` (12/16 px). */
@@ -2322,6 +2352,8 @@ declare module 'svelte/elements' {
       stickyFirstColumn?: UndTableElement['stickyFirstColumn'];
       /** Adds a keyboard- and pointer-operable resize handle to each header cell (cells with `data-resize="false"` or a column span are skipped). */
       resizable?: UndTableElement['resizable'];
+      /** Zero-based indexes of columns to hide, comma separated (`1,3`). Build your own column picker with `columns` and `setColumnHidden()`; this stays headless. */
+      hiddenColumns?: UndTableElement['hiddenColumns'];
       /** Text of the selected-count status; `{count}` is replaced. */
       selectionMessage?: UndTableElement['selectionMessage'];
       /** Accessible name of a resize handle; `{column}` is replaced by the header text. */
@@ -2335,6 +2367,7 @@ declare module 'svelte/elements' {
       'column-dividers'?: boolean;
       'sticky-header'?: boolean;
       'sticky-first-column'?: boolean;
+      'hidden-columns'?: UndTableElement['hiddenColumns'];
       'selection-message'?: UndTableElement['selectionMessage'];
       'resize-label'?: UndTableElement['resizeLabel'];
       'sort-message'?: UndTableElement['sortMessage'];
@@ -2344,6 +2377,7 @@ declare module 'svelte/elements' {
       'onund-selection-change'?: (event: CustomEvent<unknown>) => void;
       'onund-column-resize'?: (event: CustomEvent<unknown>) => void;
       'onund-expand-change'?: (event: CustomEvent<unknown>) => void;
+      'onund-columns-change'?: (event: CustomEvent<{ hidden: number[] }>) => void;
     };
     'und-tabs': Omit<SvelteHTMLAttributes<UndTabsElement>, 'value' | 'orientation' | 'activation' | 'label'> & {
       /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */

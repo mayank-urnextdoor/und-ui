@@ -254,3 +254,42 @@ describe('und-table', () => {
     warn.mockClear();
   });
 });
+
+describe('und-table column visibility', () => {
+  it('hides columns by index, lists them for a picker and reports changes', async () => {
+    const el = await fixture<UndTable>(
+      html`<und-table label="People">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>City</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Asha</td>
+              <td>Lead</td>
+              <td>Pune</td>
+            </tr>
+          </tbody>
+        </table>
+      </und-table>`,
+    );
+    await el.updateComplete;
+    expect(el.columns.map((c) => c.label)).toEqual(['Name', 'Role', 'City']);
+    const changed = vi.fn();
+    el.addEventListener('und-columns-change', changed);
+    el.setColumnHidden(1, true);
+    await el.updateComplete;
+    const cells = el.querySelectorAll<HTMLElement>('tbody td');
+    expect(getComputedStyle(cells[1]!).display).toBe('none');
+    expect(getComputedStyle(cells[0]!).display).not.toBe('none');
+    expect(changed).toHaveBeenCalledTimes(1);
+    expect(el.columns[1]!.hidden).toBe(true);
+    el.setColumnHidden(1, false);
+    await el.updateComplete;
+    expect(getComputedStyle(cells[1]!).display).not.toBe('none');
+  });
+});

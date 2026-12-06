@@ -56,6 +56,7 @@ export class UndChatLayout extends UndElement {
 
   static override properties = {
     label: {},
+    density: { reflect: true },
     jumpLabel: { attribute: 'jump-label' },
     newLabel: { attribute: 'new-label' },
     announceMaxLength: { type: Number, attribute: 'announce-max-length' },
@@ -74,6 +75,12 @@ export class UndChatLayout extends UndElement {
    * @attr label
    */
   declare label: string;
+
+  /**
+   * Size of the blur behind the composer: `compact`, `balanced` (default) or `spacious`.
+   * @attr density
+   */
+  declare density: 'compact' | 'balanced' | 'spacious';
 
   /**
    * Text of the jump button.
@@ -114,6 +121,7 @@ export class UndChatLayout extends UndElement {
   constructor() {
     super();
     this.label = 'Conversation';
+    this.density = 'balanced';
     this.jumpLabel = 'Jump to latest';
     this.newLabel = 'New messages';
     this.hasMessages = false;

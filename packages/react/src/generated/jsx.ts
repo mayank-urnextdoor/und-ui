@@ -448,7 +448,7 @@ export interface UndIntrinsicElements {
   'und-tab': UndTabProps;
   'und-tab-menu': UndTabMenuProps;
   'und-tab-panel': UndTabPanelProps;
-  'und-table': Omit<UndTableProps, 'onUndSort' | 'onUndSelectionChange' | 'onUndColumnResize' | 'onUndExpandChange'> & {
+  'und-table': Omit<UndTableProps, 'onUndSort' | 'onUndSelectionChange' | 'onUndColumnResize' | 'onUndExpandChange' | 'onUndColumnsChange'> & {
     /** A sortable header was activated. Cancel it to sort the data yourself; `aria-sort` and the announcement still update. */
     'onund-sort'?: (event: UndEvent<CustomEvent<unknown>, UndTableElement>) => void;
     /** The user changed the row selection. */
@@ -457,6 +457,8 @@ export interface UndIntrinsicElements {
     'onund-column-resize'?: (event: UndEvent<CustomEvent<unknown>, UndTableElement>) => void;
     /** The user expanded or collapsed a row. */
     'onund-expand-change'?: (event: UndEvent<CustomEvent<unknown>, UndTableElement>) => void;
+    /** `setColumnHidden()` changed which columns are shown. */
+    'onund-columns-change'?: (event: UndEvent<CustomEvent<{ hidden: number[] }>, UndTableElement>) => void;
   };
   'und-tabs': Omit<UndTabsProps, 'onUndChange'> & {
     /** The user selected another tab. */

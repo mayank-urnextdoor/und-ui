@@ -36,10 +36,12 @@ export interface ResizeDetail {
  * @fires {CustomEvent<ResizeDetail>} und-resize - The user changed the size, by keys or by dragging.
  *
  * @csspart line - The visible line.
+ * @csspart pill - The grab pill shown beside the line on hover, focus and drag.
  *
  * @cssprop [--und-resize-handle-size] - Hit area thickness (24 px, the WCAG minimum, by default).
  * @cssprop [--und-resize-handle-line] - Visible line thickness.
  * @cssprop [--und-resize-handle-color] - Line color.
+ * @cssprop [--und-resize-handle-pill-length] - Length of the grab pill.
  */
 export class UndResizeHandle extends UndElement {
   static override tagName = 'und-resize-handle';
@@ -53,6 +55,7 @@ export class UndResizeHandle extends UndElement {
     collapsible: { type: Boolean, reflect: true },
     collapsed: { type: Boolean, reflect: true },
     for: { reflect: true },
+    reverse: { type: Boolean, reflect: true },
     label: {},
     _dragging: { state: true, attribute: false },
   };
@@ -115,14 +118,66 @@ export class UndResizeHandle extends UndElement {
         inset-inline: 0;
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        .line {
-          transition: none;
+      /* The grab pill: a short rounded bar beside the line, shown on hover, focus and drag. */
+      .pill {
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-end: calc(100% + var(--und-space-1, 0.25rem));
+        inline-size: 3px;
+        block-size: var(--und-resize-handle-pill-length, var(--und-space-8, 2rem));
+        border-radius: var(--und-radius-full, 9999px);
+        background-color: var(--und-resize-handle-color, var(--und-border-default, #c8c9d1));
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-50%);
+        transition:
+          opacity var(--und-duration-fast, 120ms) ease,
+          background-color var(--und-duration-fast, 120ms) ease;
+      }
+
+      :host([orientation='horizontal']) .pill {
+        inset-block: auto calc(100% + var(--und-space-1, 0.25rem));
+        inset-inline-start: 50%;
+        inline-size: var(--und-resize-handle-pill-length, var(--und-space-8, 2rem));
+        block-size: 3px;
+        transform: translateX(-50%);
+      }
+
+      :host([orientation='horizontal']:dir(rtl)) .pill {
+        transform: translateX(50%);
+      }
+
+      :host(:hover) .pill,
+      :host(:focus-visible) .pill,
+      .pill.dragging {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* A pressed bar (mouse or touch) takes the stronger color. */
+      .pill.dragging,
+      :host(:active) .pill {
+        background-color: var(--und-resize-handle-color, var(--und-border-strong, #4d4f58));
+      }
+
+      :host(:active) .line {
+        background-color: var(--und-resize-handle-color, var(--und-border-strong, #4d4f58));
+      }
+
+      /* Touch has no hover: keep the pill visible so the bar can be found. */
+      @media (pointer: coarse) {
+        :host {
+          --_hit: var(--und-resize-handle-size, var(--und-space-8, 2rem));
+        }
+
+        .pill {
+          opacity: 1;
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .line {
+        .line,
+        .pill {
           transition: none;
         }
       }
@@ -135,6 +190,10 @@ export class UndResizeHandle extends UndElement {
         :host(:hover) .line,
         .line.dragging {
           background-color: Highlight;
+        }
+
+        .pill {
+          background-color: ButtonBorder;
         }
 
         :host(:focus-visible) {
@@ -187,10 +246,16 @@ export class UndResizeHandle extends UndElement {
   declare collapsed: boolean;
 
   /**
-   * Id of the element to resize. Default: the previous sibling.
+   * Id of the element to resize. Default: the previous sibling (the next one with `reverse`; with `for`, add `reverse` when the named element comes after the handle).
    * @attr for
    */
   declare for: string | undefined;
+
+  /**
+   * The element to resize sits after the handle (an end panel), so dragging toward it shrinks it.
+   * @attr reverse
+   */
+  declare reverse: boolean;
 
   /**
    * Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins.
@@ -212,6 +277,7 @@ export class UndResizeHandle extends UndElement {
     this.step = 5;
     this.collapsible = false;
     this.collapsed = false;
+    this.reverse = false;
     this.label = 'Resize';
     this._dragging = false;
   }
@@ -244,7 +310,14 @@ export class UndResizeHandle extends UndElement {
       const root = this.getRootNode() as Document | ShadowRoot;
       return root.getElementById?.(this.for) ?? null;
     }
-    return this.previousElementSibling as HTMLElement | null;
+    return (
+      this.reverse ? this.nextElementSibling : this.previousElementSibling
+    ) as HTMLElement | null;
+  }
+
+  /** True when the resized element follows the handle (`reverse`). */
+  get #reversed(): boolean {
+    return this.reverse;
   }
 
   get #vertical(): boolean {
@@ -378,7 +451,7 @@ export class UndResizeHandle extends UndElement {
     if (delta === 0 && absolute === undefined) return;
     event.preventDefault();
     const current = this.collapsed ? this.min : (this.value ?? this.#measure() ?? this.min);
-    this.#commit(absolute ?? current + delta * this.step);
+    this.#commit(absolute ?? current + (this.#reversed ? -delta : delta) * this.step);
   };
 
   #onPointerDown = (event: PointerEvent): void => {
@@ -402,8 +475,10 @@ export class UndResizeHandle extends UndElement {
     if (container <= 0) return;
     const box = target.getBoundingClientRect();
     let size: number;
-    if (!this.#vertical) size = event.clientY - box.top;
-    else size = this.#dir.isRtl ? box.right - event.clientX : event.clientX - box.left;
+    const fromEnd = this.#reversed;
+    if (!this.#vertical) size = fromEnd ? box.bottom - event.clientY : event.clientY - box.top;
+    else if (this.#dir.isRtl !== fromEnd) size = box.right - event.clientX;
+    else size = event.clientX - box.left;
     this.#commit((size / container) * 100);
   };
 
@@ -414,6 +489,8 @@ export class UndResizeHandle extends UndElement {
   };
 
   protected override render(): TemplateResult {
-    return html`<span part="line" class="line ${this._dragging ? 'dragging' : ''}"></span>`;
+    const dragging = this._dragging ? 'dragging' : '';
+    return html`<span part="line" class="line ${dragging}"></span
+      ><span part="pill" class="pill ${dragging}"></span>`;
   }
 }

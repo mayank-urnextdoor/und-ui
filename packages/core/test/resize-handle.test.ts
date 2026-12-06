@@ -206,3 +206,55 @@ describe('und-resize-handle', () => {
     expect(parseFloat(getComputedStyle(handle).transitionDuration)).toBe(0);
   });
 });
+
+describe('und-resize-handle pill and reverse', () => {
+  it('shows a grab pill on hover and focus, hidden otherwise', async () => {
+    const { handle } = await split();
+    const pill = handle.shadowRoot!.querySelector<HTMLElement>('.pill')!;
+    expect(getComputedStyle(pill).opacity).toBe('0');
+    await userEvent.hover(handle);
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    expect(getComputedStyle(pill).opacity).toBe('1');
+  });
+
+  it('reverse resizes the element after the handle and flips the arrow keys', async () => {
+    const wrapper = await fixture<HTMLElement>(
+      html`<div style="display:flex;inline-size:1000px;block-size:200px">
+        <div style="flex:1 1 0;min-inline-size:0">Content</div>
+        <und-resize-handle label="Resize end" reverse value="30"></und-resize-handle>
+        <div id="end" style="min-inline-size:0">End</div>
+      </div>`,
+    );
+    const handle = wrapper.querySelector<UndResizeHandle>('und-resize-handle')!;
+    await handle.updateComplete;
+    const end = wrapper.querySelector<HTMLElement>('#end')!;
+    expect(handle.target).toBe(end);
+    handle.focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await handle.updateComplete;
+    expect(handle.value).toBe(35);
+    expect(pct(end)).toBe(35);
+  });
+});
+
+describe('und-resize-handle pane after the handle', () => {
+  it.each(['ltr', 'rtl'])('for + reverse resizes the later pane in %s', async (dir) => {
+    const wrapper = await fixture<HTMLElement>(
+      html`<div dir=${dir} style="display:flex;inline-size:1000px;block-size:200px">
+        <div style="flex:1 1 0;min-inline-size:0">Content</div>
+        <und-resize-handle label="Resize end" for="end" reverse value="30"></und-resize-handle>
+        <div id="end" style="min-inline-size:0">End</div>
+      </div>`,
+    );
+    const handle = wrapper.querySelector<UndResizeHandle>('und-resize-handle')!;
+    await handle.updateComplete;
+    handle.focus();
+    // Toward the end pane's own edge shrinks it: Right in LTR, Left in RTL.
+    await userEvent.keyboard(dir === 'rtl' ? '{ArrowLeft}' : '{ArrowRight}');
+    await handle.updateComplete;
+    expect(handle.value).toBe(25);
+    await userEvent.keyboard(dir === 'rtl' ? '{ArrowRight}' : '{ArrowLeft}');
+    await handle.updateComplete;
+    expect(handle.value).toBe(30);
+  });
+});
