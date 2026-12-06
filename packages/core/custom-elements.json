@@ -33169,7 +33169,7 @@
               "name": "--und-mobile-nav-toggle-pressed-bg"
             },
             {
-              "description": "Inline size of the panel.",
+              "description": "Inline size of the panel (default 320px).",
               "name": "--und-drawer-size"
             }
           ],
@@ -64329,6 +64329,10 @@
             {
               "description": "Gap between items.",
               "name": "--und-top-nav-gap"
+            },
+            {
+              "description": "Bar background (default the surface color at 80% over a 12px backdrop blur).",
+              "name": "--und-top-nav-bg"
             }
           ],
           "cssParts": [

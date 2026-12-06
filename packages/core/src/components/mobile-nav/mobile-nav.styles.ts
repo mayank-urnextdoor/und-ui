@@ -41,6 +41,28 @@ export const mobileNavStyles = css`
       outline-offset: var(--und-focus-ring-offset, 2px);
     }
 
+    /* The panel, like Astryx's: a 48px header row with a divider, and an 8px
+       inset around the title, close button and navigation. */
+    und-drawer::part(header) {
+      align-items: center;
+      min-block-size: var(--und-space-12, 3rem);
+      padding-block: 0;
+      padding-inline: var(--und-space-2, 0.5rem);
+      border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
+    }
+
+    und-drawer::part(title) {
+      margin-inline-start: var(--und-space-1, 0.25rem);
+    }
+
+    und-drawer::part(close-button) {
+      margin-inline-end: 0;
+    }
+
+    und-drawer::part(body) {
+      padding: var(--und-space-2, 0.5rem);
+    }
+
     .icon {
       inline-size: 1.25rem;
       block-size: 1.25rem;

@@ -36,7 +36,9 @@ function ask(options: AlertDialogOptions, withCancel: boolean): Promise<boolean>
     dialog.variant = 'alert';
     dialog.label = options.title;
     if (options.message) {
-      const message = document.createElement('p');
+      // A div, not a p: the page's paragraph margins would push the message
+      // away from the title (the dialog's description part sets the spacing).
+      const message = document.createElement('div');
       message.slot = 'description';
       message.textContent = options.message;
       dialog.append(message);

@@ -35,7 +35,7 @@ export interface MobileNavOpenChangeDetail {
  * @cssprop [--und-mobile-nav-toggle-radius] - Corner radius of the toggle button.
  * @cssprop [--und-mobile-nav-toggle-hover-bg] - Toggle background on hover.
  * @cssprop [--und-mobile-nav-toggle-pressed-bg] - Toggle background while pressed.
- * @cssprop [--und-drawer-size] - Inline size of the panel.
+ * @cssprop [--und-drawer-size] - Inline size of the panel (default 320px).
  *
  * @cssstate open - The panel is open.
  *
@@ -175,6 +175,7 @@ export class UndMobileNav extends UndElement {
       <und-drawer
         part="drawer"
         id=${drawerId}
+        size="sm"
         label=${this.label}
         close-label=${this.closeLabel}
         placement=${this.placement}

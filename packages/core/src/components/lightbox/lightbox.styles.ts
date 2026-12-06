@@ -179,6 +179,12 @@ export const lightboxStyles = css`
       box-sizing: border-box;
       flex: none;
       inline-size: 100%;
+      /* Two caption lines tall whatever the caption (as Astryx's band), so the
+         photo area keeps its size from one photo to the next. */
+      min-block-size: calc(
+        var(--und-space-2, 0.5rem) + 2lh + var(--und-space-3, 0.75rem) +
+          env(safe-area-inset-bottom, 0px)
+      );
       padding-block: var(--und-space-2, 0.5rem)
         calc(var(--und-space-3, 0.75rem) + env(safe-area-inset-bottom, 0px));
       padding-inline: max(var(--und-space-3, 0.75rem), calc((100% - 600px) / 2));
