@@ -114,18 +114,13 @@ ${roles.map((r) => `    public let ${r}: UndDynamicColor`).join('\n')}
 `);
   L.push('extension UndColorRoles {');
   for (const t of model.themes) {
-    L.push(`    public static let ${t.def.name} = UndColorRoles(`);
-    L.push(
-      roles
-        .map((r) => {
-          const parts = VARIANTS.map((v) => `${v}: ${rgba(t.colors[v].get(r)!)}`).join(
-            ',\n            ',
-          );
-          return `        ${r}: UndDynamicColor(\n            ${parts}\n        )`;
-        })
-        .join(',\n'),
-    );
-    L.push('    )');
+    L.push(`    public static let ${t.def.name}: UndColorRoles = {`);
+    for (const r of roles) {
+      const parts = VARIANTS.map((v) => `${v}: ${rgba(t.colors[v].get(r)!)}`).join(', ');
+      L.push(`        let ${r}: UndDynamicColor = UndDynamicColor(${parts})`);
+    }
+    L.push(`        return UndColorRoles(${roles.map((r) => `${r}: ${r}`).join(', ')})`);
+    L.push('    }()');
   }
   L.push('}\n');
 

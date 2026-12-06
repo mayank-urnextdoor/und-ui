@@ -70,9 +70,14 @@ ${roles.map((r) => `    val ${r}: Color,`).join('\n')}
 ${model.themes
   .flatMap((t) =>
     VARIANTS.map(
-      (v) => `        val ${t.def.name}${cap(v)}: UndColors = UndColors(
-${roles.map((r) => `            ${r} = ${color(t.colors[v].get(r)!)},`).join('\n')}
-        )`,
+      (
+        v,
+      ) => `        // Lazy: a single huge static initialiser would exceed the JVM 64 KB method limit.
+        val ${t.def.name}${cap(v)}: UndColors by lazy(LazyThreadSafetyMode.PUBLICATION) {
+            UndColors(
+${roles.map((r) => `                ${r} = ${color(t.colors[v].get(r)!)},`).join('\n')}
+            )
+        }`,
     ),
   )
   .join('\n\n')}
