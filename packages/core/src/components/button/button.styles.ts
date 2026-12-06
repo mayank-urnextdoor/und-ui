@@ -104,7 +104,7 @@ export const buttonStyles = css`
       );
       opacity: 0;
       pointer-events: none;
-      transition: opacity var(--und-motion-exit, 150ms) var(--und-motion-ease-exit, ease);
+      transition: opacity var(--und-motion-hover-out, 175ms) var(--und-motion-ease-exit, ease);
     }
 
     @media (pointer: fine) {

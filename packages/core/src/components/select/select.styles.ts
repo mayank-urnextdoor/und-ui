@@ -239,7 +239,7 @@ export const selectLightStyles = css`
         padding: 0.25rem;
         border: var(--und-border-width, 1px) solid var(--und-border-subtle, #cdced6);
         border-radius: var(--und-listbox-radius, var(--und-shape-popover, 0.5rem));
-        background: var(--und-bg-overlay, #fff);
+        background: var(--und-bg-raised, #fff);
         color: var(--und-fg-default, #1c2024);
         box-shadow: var(--und-shadow-2, 0 4px 16px rgb(0 0 0 / 16%));
       }
