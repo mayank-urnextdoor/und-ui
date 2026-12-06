@@ -49,8 +49,7 @@ const atBottom = (layout: UndChatLayout): boolean => {
 // the first frames back (WebKit while it sets up a composited layer such as
 // the blur behind the composer). Following the bottom needs no frame; noticing
 // the reader scroll does, so wait for one before scrolling.
-const frame = (): Promise<void> =>
-  new Promise((resolve) => requestAnimationFrame(() => resolve()));
+const frame = (): Promise<void> => new Promise((resolve) => requestAnimationFrame(() => resolve()));
 const liveText = (): string =>
   [...document.querySelectorAll('[data-und-live-region]')].map((n) => n.textContent).join('');
 
