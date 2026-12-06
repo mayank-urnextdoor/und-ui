@@ -111,4 +111,21 @@ describe('und-switch', () => {
       expect(getComputedStyle(inputOf(el)).backgroundColor).toBe(systemColor('Highlight'));
     }
   });
+
+  it('treats default-checked as the initial state and restores it on reset', async () => {
+    const form = await fixture<HTMLFormElement>(
+      html`<form><und-switch label="Opt in" name="opt" default-checked></und-switch></form>`,
+    );
+    const el = form.querySelector<UndSwitch>('und-switch')!;
+    await el.updateComplete;
+    expect(el.checked).toBe(true);
+    expect(inputOf(el).checked).toBe(true);
+    expect(submitForm(form)?.get('opt')).toBe('on');
+    await userEvent.click(el.querySelector('label')!);
+    expect(el.checked).toBe(false);
+    form.reset();
+    await el.updateComplete;
+    expect(el.checked).toBe(true);
+    expect(inputOf(el).checked).toBe(true);
+  });
 });

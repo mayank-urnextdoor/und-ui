@@ -15,7 +15,7 @@ export const UndCheckbox = defineComponent({
     indeterminate: { type: Boolean as PropType<UndCheckboxElement['indeterminate']>, default: undefined },
     /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
     checked: { type: Boolean as PropType<UndCheckboxElement['checked']>, default: undefined },
-    /** Checked state restored on form reset (defaults to the initial `checked`). */
+    /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
     defaultChecked: { type: Boolean as PropType<UndCheckboxElement['defaultChecked']>, default: undefined },
     /** Value submitted with `name` when checked. */
     value: { type: String as PropType<UndCheckboxElement['value']>, default: undefined },

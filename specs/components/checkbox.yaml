@@ -24,7 +24,7 @@ props:
   defaultChecked:
     type: boolean
     attribute: default-checked
-    description: Checked state restored on form reset.
+    description: Initial checked state, restored on form reset.
     platforms: [web, css]
   indeterminate:
     type: boolean

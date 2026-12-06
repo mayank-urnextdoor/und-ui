@@ -567,7 +567,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
         checked?: boolean;
         'prop:checked'?: UndCheckboxElement['checked'];
-        /** Checked state restored on form reset (defaults to the initial `checked`). */
+        /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
         'default-checked'?: UndCheckboxElement['defaultChecked'];
         'prop:defaultChecked'?: UndCheckboxElement['defaultChecked'];
         /** Value submitted with `name` when checked. */
@@ -2578,7 +2578,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
         checked?: boolean;
         'prop:checked'?: UndSelectableCardElement['checked'];
-        /** Checked state restored on form reset (defaults to the initial `checked`). */
+        /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
         'default-checked'?: UndSelectableCardElement['defaultChecked'];
         'prop:defaultChecked'?: UndSelectableCardElement['defaultChecked'];
         /** Value submitted with `name` when checked. */
@@ -2924,7 +2924,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
         checked?: boolean;
         'prop:checked'?: UndSwitchElement['checked'];
-        /** Checked state restored on form reset (defaults to the initial `checked`). */
+        /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
         'default-checked'?: UndSwitchElement['defaultChecked'];
         'prop:defaultChecked'?: UndSwitchElement['defaultChecked'];
         /** Value submitted with `name` when checked. */

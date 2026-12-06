@@ -444,7 +444,7 @@ declare module 'svelte/elements' {
       indeterminate?: UndCheckboxElement['indeterminate'];
       /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
       checked?: UndCheckboxElement['checked'];
-      /** Checked state restored on form reset (defaults to the initial `checked`). */
+      /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
       defaultChecked?: UndCheckboxElement['defaultChecked'];
       /** Value submitted with `name` when checked. */
       value?: UndCheckboxElement['value'];
@@ -2013,7 +2013,7 @@ declare module 'svelte/elements' {
       hideIndicator?: UndSelectableCardElement['hideIndicator'];
       /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
       checked?: UndSelectableCardElement['checked'];
-      /** Checked state restored on form reset (defaults to the initial `checked`). */
+      /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
       defaultChecked?: UndSelectableCardElement['defaultChecked'];
       /** Value submitted with `name` when checked. */
       value?: UndSelectableCardElement['value'];
@@ -2283,7 +2283,7 @@ declare module 'svelte/elements' {
     'und-switch': Omit<SvelteHTMLAttributes<UndSwitchElement>, 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
       checked?: UndSwitchElement['checked'];
-      /** Checked state restored on form reset (defaults to the initial `checked`). */
+      /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
       defaultChecked?: UndSwitchElement['defaultChecked'];
       /** Value submitted with `name` when checked. */
       value?: UndSwitchElement['value'];

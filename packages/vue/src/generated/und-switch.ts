@@ -13,7 +13,7 @@ export const UndSwitch = defineComponent({
     ...nativeListenerProps,
     /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
     checked: { type: Boolean as PropType<UndSwitchElement['checked']>, default: undefined },
-    /** Checked state restored on form reset (defaults to the initial `checked`). */
+    /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
     defaultChecked: { type: Boolean as PropType<UndSwitchElement['defaultChecked']>, default: undefined },
     /** Value submitted with `name` when checked. */
     value: { type: String as PropType<UndSwitchElement['value']>, default: undefined },

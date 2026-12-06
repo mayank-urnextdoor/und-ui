@@ -17,7 +17,7 @@ export const UndSelectableCard = defineComponent({
     hideIndicator: { type: Boolean as PropType<UndSelectableCardElement['hideIndicator']>, default: undefined },
     /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
     checked: { type: Boolean as PropType<UndSelectableCardElement['checked']>, default: undefined },
-    /** Checked state restored on form reset (defaults to the initial `checked`). */
+    /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
     defaultChecked: { type: Boolean as PropType<UndSelectableCardElement['defaultChecked']>, default: undefined },
     /** Value submitted with `name` when checked. */
     value: { type: String as PropType<UndSelectableCardElement['value']>, default: undefined },

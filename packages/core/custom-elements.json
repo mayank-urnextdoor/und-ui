@@ -8925,7 +8925,7 @@
               "type": {
                 "text": "boolean | undefined"
               },
-              "description": "Checked state restored on form reset (defaults to the initial `checked`).",
+              "description": "Initial checked state, restored on form reset (defaults to the initial `checked`).",
               "attribute": "default-checked"
             },
             {
@@ -9652,7 +9652,7 @@
               "type": {
                 "text": "boolean | undefined"
               },
-              "description": "Checked state restored on form reset (defaults to the initial `checked`).",
+              "description": "Initial checked state, restored on form reset (defaults to the initial `checked`).",
               "fieldName": "defaultChecked",
               "attribute": "default-checked"
             },
@@ -10002,7 +10002,7 @@
               "type": {
                 "text": "boolean | undefined"
               },
-              "description": "Checked state restored on form reset (defaults to the initial `checked`).",
+              "description": "Initial checked state, restored on form reset (defaults to the initial `checked`).",
               "attribute": "default-checked",
               "inheritedFrom": {
                 "name": "UndCheckableElement",
@@ -10710,7 +10710,7 @@
               "type": {
                 "text": "boolean | undefined"
               },
-              "description": "Checked state restored on form reset (defaults to the initial `checked`).",
+              "description": "Initial checked state, restored on form reset (defaults to the initial `checked`).",
               "fieldName": "defaultChecked",
               "attribute": "default-checked",
               "inheritedFrom": {
@@ -45346,7 +45346,7 @@
               "type": {
                 "text": "boolean | undefined"
               },
-              "description": "Checked state restored on form reset (defaults to the initial `checked`).",
+              "description": "Initial checked state, restored on form reset (defaults to the initial `checked`).",
               "attribute": "default-checked",
               "inheritedFrom": {
                 "name": "UndCheckableElement",
@@ -46049,7 +46049,7 @@
               "type": {
                 "text": "boolean | undefined"
               },
-              "description": "Checked state restored on form reset (defaults to the initial `checked`).",
+              "description": "Initial checked state, restored on form reset (defaults to the initial `checked`).",
               "fieldName": "defaultChecked",
               "attribute": "default-checked",
               "inheritedFrom": {
@@ -52480,7 +52480,7 @@
               "type": {
                 "text": "boolean | undefined"
               },
-              "description": "Checked state restored on form reset (defaults to the initial `checked`).",
+              "description": "Initial checked state, restored on form reset (defaults to the initial `checked`).",
               "attribute": "default-checked",
               "inheritedFrom": {
                 "name": "UndCheckableElement",
@@ -53200,7 +53200,7 @@
               "type": {
                 "text": "boolean | undefined"
               },
-              "description": "Checked state restored on form reset (defaults to the initial `checked`).",
+              "description": "Initial checked state, restored on form reset (defaults to the initial `checked`).",
               "fieldName": "defaultChecked",
               "attribute": "default-checked",
               "inheritedFrom": {

@@ -195,4 +195,55 @@ describe('und-toaster and und-toast', () => {
     dialog.close();
     await vi.waitFor(() => expect(toaster.matches(':popover-open')).toBe(true));
   });
+
+  describe('tones', () => {
+    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+    const channels = (color: string): number[] => {
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = color;
+      ctx.fillRect(0, 0, 1, 1);
+      return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+    };
+    const luminance = (color: string): number => {
+      const [r, g, b] = channels(color).map((v) => {
+        const c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    const contrast = (a: string, b: string): number => {
+      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (hi! + 0.05) / (lo! + 0.05);
+    };
+
+    /** The painted surface: the tint layer composited over the opaque base. */
+    const surface = (style: CSSStyleDeclaration): string => {
+      const base = channels(style.backgroundColor);
+      const tint = (style.backgroundImage.match(/rgba?\([^)]*\)/) ?? [])[0];
+      if (!tint) return style.backgroundColor;
+      const [r, g, b, alpha = '1'] = tint.match(/[\d.]+/g)!;
+      const mixed = [r, g, b].map((v, i) =>
+        Math.round(Number(v) * Number(alpha) + base[i]! * (1 - Number(alpha))),
+      );
+      return `rgb(${mixed.join(', ')})`;
+    };
+
+    it('paints every tone with its own status colours that meet AA', async () => {
+      const toaster = await fixture<UndToaster>(html`<und-toaster></und-toaster>`);
+      const seen = new Set<string>();
+      for (const tone of ['neutral', 'info', 'success', 'warning', 'danger'] as const) {
+        const el = toast({ label: tone, tone, duration: 0 }, toaster);
+        await el.updateComplete;
+        const style = getComputedStyle(el);
+        const bg = surface(style);
+        seen.add(bg);
+        expect(contrast(style.color, bg), tone).toBeGreaterThanOrEqual(4.5);
+        if (tone !== 'neutral') {
+          expect(style.borderTopWidth, tone).toBe('1px');
+          expect(style.borderTopColor, tone).toBe(style.color);
+        }
+      }
+      expect(seen.size).toBe(5);
+    });
+  });
 });

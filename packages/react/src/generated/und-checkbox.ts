@@ -13,7 +13,7 @@ export interface UndCheckboxProps
   indeterminate?: UndCheckboxElement['indeterminate'];
   /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
   checked?: UndCheckboxElement['checked'];
-  /** Checked state restored on form reset (defaults to the initial `checked`). */
+  /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
   defaultChecked?: UndCheckboxElement['defaultChecked'];
   /** Value submitted with `name` when checked. */
   value?: UndCheckboxElement['value'];

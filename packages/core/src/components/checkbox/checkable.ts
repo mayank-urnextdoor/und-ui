@@ -25,7 +25,7 @@ export abstract class UndCheckableElement extends UndFieldElement {
   declare checked: boolean;
 
   /**
-   * Checked state restored on form reset (defaults to the initial `checked`).
+   * Initial checked state, restored on form reset (defaults to the initial `checked`).
    * @attr default-checked
    */
   declare defaultChecked: boolean | undefined;
@@ -77,10 +77,13 @@ export abstract class UndCheckableElement extends UndFieldElement {
     const input = parts.control as HTMLInputElement;
     input.classList.add(`${this.block}__input`);
     if (input.hasAttribute(PART_ATTRIBUTE)) {
+      // `default-checked` is also the initial state, as `checked` is on a native input.
+      if (this.defaultChecked) this.checked = true;
       input.defaultChecked = this.defaultChecked ?? this.checked;
     } else {
       this.checked ||= input.checked;
       this.defaultChecked ??= input.defaultChecked;
+      if (this.defaultChecked) this.checked = true;
       if (input.hasAttribute('value')) this.value = input.value;
     }
     const root = createPart('div', this.block, 'field');

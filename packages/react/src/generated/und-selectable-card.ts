@@ -15,7 +15,7 @@ export interface UndSelectableCardProps
   hideIndicator?: UndSelectableCardElement['hideIndicator'];
   /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
   checked?: UndSelectableCardElement['checked'];
-  /** Checked state restored on form reset (defaults to the initial `checked`). */
+  /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
   defaultChecked?: UndSelectableCardElement['defaultChecked'];
   /** Value submitted with `name` when checked. */
   value?: UndSelectableCardElement['value'];

@@ -68,9 +68,56 @@ export const toastStyles = css`
           var(--und-motion-ease-exit, cubic-bezier(0.3, 0, 0.6, 0.6));
     }
 
+    :host([tone='info']:not([variant='surface'])) {
+      --_tone: var(--und-status-info-icon, #042f97);
+
+      border: var(--und-border-width, 1px) solid var(--und-status-info-border, #042f97);
+      /* The tinted status layer sits on an opaque surface so a floating toast stays legible. */
+      background-color: var(--und-bg-raised, #fff);
+      background-image: linear-gradient(
+        var(--und-status-info-bg, #0082fb33),
+        var(--und-status-info-bg, #0082fb33)
+      );
+      color: var(--und-status-info-fg, #042f97);
+    }
+
+    :host([tone='success']:not([variant='surface'])) {
+      --_tone: var(--und-status-success-icon, #09441f);
+
+      border: var(--und-border-width, 1px) solid var(--und-status-success-border, #09441f);
+      /* The tinted status layer sits on an opaque surface so a floating toast stays legible. */
+      background-color: var(--und-bg-raised, #fff);
+      background-image: linear-gradient(
+        var(--und-status-success-bg, #0b991f33),
+        var(--und-status-success-bg, #0b991f33)
+      );
+      color: var(--und-status-success-fg, #09441f);
+    }
+
+    :host([tone='warning']:not([variant='surface'])) {
+      --_tone: var(--und-status-warning-icon, #753f07);
+
+      border: var(--und-border-width, 1px) solid var(--und-status-warning-border, #753f07);
+      /* The tinted status layer sits on an opaque surface so a floating toast stays legible. */
+      background-color: var(--und-bg-raised, #fff);
+      background-image: linear-gradient(
+        var(--und-status-warning-bg, #e2a40033),
+        var(--und-status-warning-bg, #e2a40033)
+      );
+      color: var(--und-status-warning-fg, #753f07);
+    }
+
     :host([tone='danger']:not([variant='surface'])) {
-      background: var(--und-status-danger-solid, #b3261e);
-      color: var(--und-status-danger-on-solid, #fff);
+      --_tone: var(--und-status-danger-icon, #7b0210);
+
+      border: var(--und-border-width, 1px) solid var(--und-status-danger-border, #7b0210);
+      /* The tinted status layer sits on an opaque surface so a floating toast stays legible. */
+      background-color: var(--und-bg-raised, #fff);
+      background-image: linear-gradient(
+        var(--und-status-danger-bg, #e3193b33),
+        var(--und-status-danger-bg, #e3193b33)
+      );
+      color: var(--und-status-danger-fg, #7b0210);
     }
 
     :host([variant='surface']) {

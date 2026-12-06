@@ -35,7 +35,7 @@ export class UndCheckbox {
     return this.#el.checked;
   }
 
-  /** Checked state restored on form reset (defaults to the initial `checked`). */
+  /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
   @Input()
   set defaultChecked(value: UndCheckboxElement['defaultChecked']) {
     this.#el.defaultChecked = value;
