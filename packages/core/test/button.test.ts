@@ -24,7 +24,7 @@ describe('und-button', () => {
   it('renders a native button named by its slotted label', async () => {
     const el = await fixture<UndButton>(html`<und-button>Save changes</und-button>`);
     expect(inner(el).localName).toBe('button');
-    expect(el.getAttribute('variant')).toBe('solid');
+    expect(el.getAttribute('variant')).toBe('secondary');
     expect(el.getAttribute('tone')).toBe('primary');
     expect(el.getAttribute('size')).toBe('md');
     await expectRoleAndName(el, 'button', 'Save changes');
@@ -32,7 +32,7 @@ describe('und-button', () => {
   });
 
   it('has no axe violations in any variant and tone', async () => {
-    const variants: ButtonVariant[] = ['solid', 'soft', 'outline', 'ghost', 'link'];
+    const variants: ButtonVariant[] = ['secondary', 'solid', 'soft', 'outline', 'ghost', 'link'];
     const tones: ButtonTone[] = ['neutral', 'primary', 'danger', 'success', 'warning'];
     const wrapper = await fixture<HTMLDivElement>(
       html`<div style="background:#fff;color:#111">

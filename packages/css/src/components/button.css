@@ -9,7 +9,7 @@
  *   <button class="und-button und-button--ghost und-button--neutral und-button--icon"
  *     aria-label="Close"><svg aria-hidden="true">...</svg></button>
  *
- * Modifiers: variant (--soft, --outline, --ghost, --link), tone (--neutral,
+ * Modifiers: variant (--solid, --soft, --outline, --ghost, --link; secondary is the default), tone (--neutral,
  * --danger, --success, --warning; primary is the default), size (--sm, --lg),
  * --full-width, --icon (square icon-only button).
  * States come from ARIA, as on the component: disabled (:disabled, or
@@ -36,13 +36,16 @@
     --_subtle: var(--und-button-tone-subtle, var(--_t-subtle));
     --_subtle-hover: var(--und-button-tone-subtle-hover, var(--_t-subtle-hover));
     --_tone-border: var(--und-button-tone-border, var(--_t-border));
-    --_bg: var(--_solid);
-    --_bg-hover: var(--_solid-hover);
-    --_fg: var(--_on);
-    --_border: var(--_solid);
-    --_border-hover: var(--_solid-hover);
-    --_height: var(--und-button-height, var(--und-button-element-md, 2rem));
+    --_n-bg: var(--und-bg-muted, #f1f2f6);
+    --_n-fg: var(--und-fg-default, #23252c);
+    --_bg: var(--_n-bg);
+    --_bg-hover: var(--und-bg-muted-hover, #e9eaef);
+    --_fg: var(--_n-fg);
+    --_border: transparent;
+    --_border-hover: transparent;
+    --_height: var(--und-button-height, var(--und-size-element-md, 2rem));
 
+    position: relative;
     box-sizing: border-box;
     display: inline-flex;
     gap: var(--und-button-gap, 0.5em);
@@ -56,7 +59,7 @@
     border: var(--und-border-width-thin, 1px) solid var(--_border);
     border-radius: var(
       --und-button-radius,
-      var(--und-button-element-radius, var(--und-shape-control, 0.5rem))
+      var(--und-radius-element, var(--und-shape-control, 0.5rem))
     );
     background-color: var(--_bg);
     color: var(--_fg);
@@ -84,6 +87,26 @@
 
   .und-button:not(:where(:disabled, [aria-disabled='true'])):active {
     transform: scale(var(--und-motion-press-scale, 0.97));
+  }
+
+  /* Press layer (Astryx): the pressed overlay paints while :active. */
+  .und-button::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--und-border-width-thin, 1px) * -1);
+    border-radius: inherit;
+    background: var(
+      --und-overlay-pressed,
+      color-mix(in srgb, var(--und-fg-default, #23252c) 12%, transparent)
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--und-motion-exit, 150ms) var(--und-motion-ease-exit, ease);
+  }
+
+  .und-button:not(:where(:disabled, [aria-disabled='true'])):active::after {
+    opacity: 1;
+    transition: none;
   }
 
   .und-button:focus-visible {
@@ -144,6 +167,8 @@
   /* Disabled (native or disabled-focusable); loading keeps its colors. */
   .und-button:disabled,
   .und-button[aria-disabled='true']:not([aria-busy='true']) {
+    --_n-bg: var(--und-bg-muted, #f1f2f6);
+    --_n-fg: var(--und-fg-disabled, #b2b4bd);
     --_solid: var(--und-bg-muted, #f1f2f6);
     --_solid-hover: var(--und-bg-muted, #f1f2f6);
     --_on: var(--und-fg-disabled, #b2b4bd);
@@ -154,7 +179,7 @@
     cursor: not-allowed;
   }
 
-  /* Variants (solid is the default above) */
+  /* Variants (secondary is the default above) */
   .und-button--soft {
     --_bg: var(--_subtle);
     --_bg-hover: var(--_subtle-hover);
@@ -171,13 +196,15 @@
     --_border-hover: var(--_tone-border);
   }
 
-  /* Astryx secondary: neutral fill. */
-  .und-button--secondary {
-    --_bg: var(--und-bg-muted, #f1f2f6);
-    --_bg-hover: var(--und-bg-muted-hover, #e9eaef);
-    --_fg: var(--und-fg-default, #23252c);
-    --_border: transparent;
-    --_border-hover: transparent;
+  /* Astryx secondary is the default above; solid/primary and destructive fill with the tone. */
+  .und-button--solid,
+  .und-button--primary,
+  .und-button--destructive {
+    --_bg: var(--_solid);
+    --_bg-hover: var(--_solid-hover);
+    --_fg: var(--_on);
+    --_border: var(--_solid);
+    --_border-hover: var(--_solid-hover);
   }
 
   /* Astryx destructive: solid danger fill (same as .und-button--danger). */
@@ -223,14 +250,14 @@
 
   /* Sizes */
   .und-button--sm {
-    --_height: var(--und-button-height-sm, var(--und-button-element-sm, 1.75rem));
+    --_height: var(--und-button-height-sm, var(--und-size-element-sm, 1.75rem));
 
     padding-inline: var(--und-button-padding-inline-sm, 0.625rem);
     font-size: var(--und-button-font-size-sm, 0.8125rem);
   }
 
   .und-button--lg {
-    --_height: var(--und-button-height-lg, var(--und-button-element-lg, 2.25rem));
+    --_height: var(--und-button-height-lg, var(--und-size-element-lg, 2.25rem));
 
     padding-inline: var(--und-button-padding-inline-lg, 1rem);
     font-size: var(--und-button-font-size-lg, 0.9375rem);
@@ -270,6 +297,10 @@
       transform: none;
     }
 
+    .und-button::after {
+      transition: none;
+    }
+
     /* No rotation: a slow opacity pulse still shows that work is going on. */
     .und-button__spinner {
       animation: und-button-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
@@ -283,6 +314,10 @@
   }
 
   @media (forced-colors: active) {
+    .und-button::after {
+      display: none;
+    }
+
     .und-button {
       border-color: ButtonText;
     }
@@ -299,12 +334,7 @@
 
     /* Solid fill: opt out of the forced-colors text backplate, which paints
        Canvas behind HighlightText and hides the label. */
-    .und-button:not(
-      .und-button--soft,
-      .und-button--secondary,
-      .und-button--outline,
-      .und-button--ghost,
-      .und-button--link,
+    .und-button:is(.und-button--solid, .und-button--primary, .und-button--destructive):not(
       :disabled,
       [aria-disabled='true']:not([aria-busy='true']),
       [aria-pressed='true']
@@ -326,7 +356,7 @@
 
   /* Icon-only: square, sized by the control height (twin of <und-icon-button>) */
   .und-button--icon {
-    --_height: var(--und-icon-button-size, var(--und-button-element-md, 2rem));
+    --_height: var(--und-icon-button-size, var(--und-size-element-md, 2rem));
 
     inline-size: var(--_height);
     padding-inline: 0;
@@ -335,14 +365,14 @@
   }
 
   .und-button--icon.und-button--sm {
-    --_height: var(--und-icon-button-size-sm, var(--und-button-element-sm, 1.75rem));
+    --_height: var(--und-icon-button-size-sm, var(--und-size-element-sm, 1.75rem));
 
     padding-inline: 0;
     font-size: var(--und-icon-button-icon-size-sm, var(--und-size-icon-sm, 1rem));
   }
 
   .und-button--icon.und-button--lg {
-    --_height: var(--und-icon-button-size-lg, var(--und-button-element-lg, 2.25rem));
+    --_height: var(--und-icon-button-size-lg, var(--und-size-element-lg, 2.25rem));
 
     padding-inline: 0;
     font-size: var(--und-icon-button-icon-size-lg, var(--und-size-icon-lg, 1.5rem));

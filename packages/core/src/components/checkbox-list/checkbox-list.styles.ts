@@ -47,7 +47,7 @@ export const checkboxListStyles = css`
       position: relative;
       padding: var(
         --und-checkbox-list-padding,
-        var(--und-space-2, 0.5rem) var(--und-space-3, 0.75rem)
+        var(--und-space-2, 0.5rem) var(--und-space-2, 0.5rem)
       );
       border: 0;
       border-radius: var(--und-shape-control, 0.375rem);

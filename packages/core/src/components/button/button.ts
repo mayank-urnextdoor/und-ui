@@ -3,10 +3,11 @@ import { installInvokerCommands, setCommandForElement } from '../../utils/invoke
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
 import { linkRel, safeHref } from '../../utils/safe-url.js';
+import { installPressFeedback } from '../../utils/press-feedback.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { buttonStyles } from './button.styles.js';
 
-/** `primary` is an alias of `solid`; `secondary` and `destructive` follow Astryx. */
+/** `secondary` is the default (Astryx); `primary` is an alias of `solid`. */
 export type ButtonVariant =
   'solid' | 'primary' | 'secondary' | 'destructive' | 'soft' | 'outline' | 'ghost' | 'link';
 export type ButtonTone = 'neutral' | 'primary' | 'danger' | 'success' | 'warning';
@@ -224,7 +225,7 @@ export class UndButton extends UndElement {
 
   constructor() {
     super();
-    this.variant = 'solid';
+    this.variant = 'secondary';
     this.tone = 'primary';
     this.size = 'md';
     this.type = 'button';
@@ -234,6 +235,19 @@ export class UndButton extends UndElement {
     this.fullWidth = false;
     this.toggle = false;
     this.pressed = false;
+  }
+
+  #releasePress: (() => void) | undefined;
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.#releasePress = installPressFeedback();
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#releasePress?.();
+    this.#releasePress = undefined;
   }
 
   /** The form the button is associated with, if any. */
@@ -358,6 +372,7 @@ export class UndButton extends UndElement {
       id="control"
       part="base"
       class="button"
+      data-und-pressable
       href=${linked ? href : nothing}
       target=${linked && this.target ? this.target : nothing}
       rel=${(linked && linkRel(this.target, this.rel)) || nothing}
@@ -379,6 +394,7 @@ export class UndButton extends UndElement {
       id="control"
       part="base"
       class="button"
+      data-und-pressable
       type="button"
       ?disabled=${this.#disabled}
       command=${(!blocked && this.command) || nothing}

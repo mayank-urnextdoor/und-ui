@@ -109,6 +109,12 @@
     visibility: hidden;
   }
 
+  /* Astryx indeterminate bar: half the box wide, 2px thick, fully rounded. */
+  .und-checkbox__dash {
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+  }
+
   .und-checkbox__input:checked:not(:indeterminate) + .und-checkbox__icon .und-checkbox__check,
   .und-checkbox__input:indeterminate + .und-checkbox__icon .und-checkbox__dash {
     visibility: visible;

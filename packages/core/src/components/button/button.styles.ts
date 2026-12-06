@@ -42,13 +42,16 @@ export const buttonStyles = css`
       --_subtle: var(--und-button-tone-subtle, var(--_t-subtle));
       --_subtle-hover: var(--und-button-tone-subtle-hover, var(--_t-subtle-hover));
       --_tone-border: var(--und-button-tone-border, var(--_t-border));
-      --_bg: var(--_solid);
-      --_bg-hover: var(--_solid-hover);
-      --_fg: var(--_on);
-      --_border: var(--_solid);
-      --_border-hover: var(--_solid-hover);
-      --_height: var(--und-button-height, var(--und-button-element-md, 2rem));
+      --_n-bg: var(--und-bg-muted, #f1f2f6);
+      --_n-fg: var(--und-fg-default, #23252c);
+      --_bg: var(--_n-bg);
+      --_bg-hover: var(--und-bg-muted-hover, #e9eaef);
+      --_fg: var(--_n-fg);
+      --_border: transparent;
+      --_border-hover: transparent;
+      --_height: var(--und-button-height, var(--und-size-element-md, 2rem));
 
+      position: relative;
       box-sizing: border-box;
       display: inline-flex;
       flex: 1 1 auto;
@@ -63,7 +66,7 @@ export const buttonStyles = css`
       border: var(--und-border-width-thin, 1px) solid var(--_border);
       border-radius: var(
         --und-button-radius,
-        var(--und-button-element-radius, var(--und-shape-control, 0.5rem))
+        var(--und-radius-element, var(--und-shape-control, 0.5rem))
       );
       background-color: var(--_bg);
       color: var(--_fg);
@@ -88,8 +91,38 @@ export const buttonStyles = css`
       border-color: var(--_border-hover);
     }
 
-    .button:not(:where(:disabled, [aria-disabled='true'])):active {
-      transform: scale(var(--und-motion-press-scale, 0.97));
+    /* Press layer (Astryx): the pressed overlay paints on a mouse :active (fine pointer) and on the
+       touch controller's data-und-press (coarse pointer, where :active also fires on scroll). */
+    .button::after {
+      content: '';
+      position: absolute;
+      inset: calc(var(--und-border-width-thin, 1px) * -1);
+      border-radius: inherit;
+      background: var(
+        --und-overlay-pressed,
+        color-mix(in srgb, var(--und-fg-default, #23252c) 12%, transparent)
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--und-motion-exit, 150ms) var(--und-motion-ease-exit, ease);
+    }
+
+    @media (pointer: fine) {
+      .button:not(:where(:disabled, [aria-disabled='true'])):active {
+        transform: scale(var(--und-motion-press-scale, 0.97));
+      }
+
+      .button:not(:where(:disabled, [aria-disabled='true'])):active::after {
+        opacity: 1;
+        transition: none;
+      }
+    }
+
+    @media (pointer: coarse) {
+      .button[data-und-press='on']::after {
+        opacity: 1;
+        transition: none;
+      }
     }
 
     .button:focus-visible {
@@ -145,6 +178,8 @@ export const buttonStyles = css`
     /* Disabled (native or disabled-focusable); loading keeps its colors. */
     .button:disabled,
     .button[aria-disabled='true']:not([aria-busy='true']) {
+      --_n-bg: var(--und-bg-muted, #f1f2f6);
+      --_n-fg: var(--und-fg-disabled, #b2b4bd);
       --_solid: var(--und-bg-muted, #f1f2f6);
       --_solid-hover: var(--und-bg-muted, #f1f2f6);
       --_on: var(--und-fg-disabled, #b2b4bd);
@@ -155,7 +190,7 @@ export const buttonStyles = css`
       cursor: not-allowed;
     }
 
-    /* Variants (solid is the default above) */
+    /* Variants (secondary is the default above) */
     :host([variant='soft']) .button {
       --_bg: var(--_subtle);
       --_bg-hover: var(--_subtle-hover);
@@ -172,13 +207,15 @@ export const buttonStyles = css`
       --_border-hover: var(--_tone-border);
     }
 
-    /* Astryx secondary: neutral fill, default text colour. */
-    :host([variant='secondary']) .button {
-      --_bg: var(--und-bg-muted, #f1f2f6);
-      --_bg-hover: var(--und-bg-muted-hover, #e9eaef);
-      --_fg: var(--und-fg-default, #23252c);
-      --_border: transparent;
-      --_border-hover: transparent;
+    /* Astryx secondary is the default above; solid/primary and destructive fill with the tone. */
+    :host([variant='solid']) .button,
+    :host([variant='primary']) .button,
+    :host([variant='destructive']) .button {
+      --_bg: var(--_solid);
+      --_bg-hover: var(--_solid-hover);
+      --_fg: var(--_on);
+      --_border: var(--_solid);
+      --_border-hover: var(--_solid-hover);
     }
 
     /* Astryx destructive: solid in the danger tone, whatever the tone attribute. */
@@ -224,14 +261,14 @@ export const buttonStyles = css`
 
     /* Sizes */
     :host([size='sm']) .button {
-      --_height: var(--und-button-height-sm, var(--und-button-element-sm, 1.75rem));
+      --_height: var(--und-button-height-sm, var(--und-size-element-sm, 1.75rem));
 
       padding-inline: var(--und-button-padding-inline-sm, 0.625rem);
       font-size: var(--und-button-font-size-sm, 0.8125rem);
     }
 
     :host([size='lg']) .button {
-      --_height: var(--und-button-height-lg, var(--und-button-element-lg, 2.25rem));
+      --_height: var(--und-button-height-lg, var(--und-size-element-lg, 2.25rem));
 
       padding-inline: var(--und-button-padding-inline-lg, 1rem);
       font-size: var(--und-button-font-size-lg, 0.9375rem);
@@ -271,6 +308,10 @@ export const buttonStyles = css`
         transform: none;
       }
 
+      .button::after {
+        transition: none;
+      }
+
       /* No rotation: a slow opacity pulse still shows that work is going on. */
       .spinner {
         animation: und-button-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
@@ -284,6 +325,10 @@ export const buttonStyles = css`
     }
 
     @media (forced-colors: active) {
+      .button::after {
+        display: none;
+      }
+
       .button {
         border-color: ButtonText;
       }
@@ -294,15 +339,7 @@ export const buttonStyles = css`
 
       /* Solid fill: opt out of the forced-colors text backplate, which paints
          Canvas behind HighlightText and hides the label. */
-      :host(
-          :not(
-            [variant='soft'],
-            [variant='secondary'],
-            [variant='outline'],
-            [variant='ghost'],
-            [variant='link']
-          )
-        )
+      :host(:is([variant='solid'], [variant='primary'], [variant='destructive']))
         .button:not(
           :disabled,
           [aria-disabled='true']:not([aria-busy='true']),

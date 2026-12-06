@@ -31,9 +31,9 @@ export const tokenStyles = css`
       background-color: var(--und-token-bg, var(--und-bg-muted, #f1f2f6));
       color: var(--und-token-fg, var(--und-fg-default, #23252c));
       font: inherit;
-      font-size: var(--und-text-supporting-size, 0.75rem);
+      font-size: var(--und-text-label-sm-size, 0.75rem);
       font-weight: var(--und-font-weight-medium, 500);
-      line-height: var(--und-text-supporting-leading, 1rem);
+      line-height: var(--und-text-label-sm-lh, 1.25);
       unicode-bidi: plaintext;
     }
     .label {
