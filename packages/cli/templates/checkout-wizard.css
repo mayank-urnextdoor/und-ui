@@ -22,3 +22,4 @@
 .tpl-checkout-wizard__totals dd { margin: 0; font-variant-numeric: tabular-nums; }
 .tpl-checkout-wizard__grand { padding-block-start: var(--und-space-2); border-block-start: var(--und-border-width) solid var(--und-border-subtle); font-weight: var(--und-font-weight-semibold); font-size: var(--und-font-size-md); }
 @media (max-width: 52rem) { .tpl-checkout-wizard { grid-template-columns: 1fr; padding: var(--und-space-4); } .tpl-checkout-wizard__summary { position: static; } .tpl-checkout-wizard__lines > li { grid-template-columns: 3rem minmax(0, 1fr) auto; } .tpl-checkout-wizard__lines > li > :last-child { grid-column: 2 / -1; } }
+.tpl-checkout-wizard [data-step] > und-form-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--und-space-3); }
