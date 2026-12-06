@@ -64,20 +64,30 @@ Some common semantic tokens:
 }
 ```
 
-## The six themes
+## The 14 themes
 
-| Theme | Attribute value   | Accent                                               | Character                                                                          | Modes       |
-| ----- | ----------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------- |
-| Ujala | `ujala` (default) | UND Indigo `#504bf2`, white text                     | Friendly and modern. The UND brand                                                 | light, dark |
-| Kesar | `kesar`           | Saffron `#f68001`, dark text                         | Warm and festive; rounder corners; Anek headings                                   | light, dark |
-| Neem  | `neem`            | Green `#018241`                                      | Calm and steady                                                                    | light, dark |
-| Mitti | `mitti`           | Terracotta `#bb4d2a`                                 | Editorial; serif headings, cream canvas, softest corners, slower motion            | light, dark |
-| Raat  | `raat`            | Indigo with a brighter glow                          | Night and media; glass materials on                                                | dark only   |
-| Sutra | `sutra`           | Near-black (or near-white in dark) solid, blue links | Monochrome and precise; Geist type, sharp corners, compact density, quicker motion | light, dark |
+Nabh is the default. Nabh, Neutral, Stone, Butter, Chocolate, Gothic, Matcha and Y2K are palette themes whose visual design is ported from Astryx (MIT; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)). The other six are the original UND UI themes.
+
+| Theme     | Attribute value  | Accent                                                          | Character                                                                          | Modes       |
+| --------- | ---------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------- |
+| Nabh      | `nabh` (default) | Sky blue `#0064e0` (dark `#0171e3`)                             | Clear and familiar; cool greys, system fonts, crisp corners. Built into `base.css` | light, dark |
+| Neutral   | `neutral`        | Near-black `#1b1b1b` (dark `#f1f1f1`)                           | Restrained warm greys; Figtree                                                     | light, dark |
+| Stone     | `stone`          | Slate `#25252a` (dark `#f0f0f9`)                                | Warm stone and slate; Figtree body, Montserrat headings                            | light, dark |
+| Butter    | `butter`         | Blue `#225bff` (dark yellow `#fdee8c`)                          | Creamy yellows; Outfit, Sarina display                                             | light, dark |
+| Chocolate | `chocolate`      | Brown `#8c5927` (dark `#d4a06a`)                                | Rich browns, editorial; Fraunces headings                                          | light, dark |
+| Gothic    | `gothic`         | Pale blue-white `#e8f1f6`                                       | Deep blue-greys; blackletter display, Fustat body                                  | dark only   |
+| Matcha    | `matcha`         | Olive green `#3e481d` (dark `#c0cba9`)                          | Earthy greens, roomy spacing; Playwrite headings                                   | light, dark |
+| Y2K       | `y2k`            | Dark brown `#2d241b` (dark `#edeffc`), pink and lime highlights | Periwinkle, hot pink and lime; square corners, Poppins                             | light, dark |
+| Ujala     | `ujala`          | UND Indigo `#504bf2`, white text                                | Friendly and modern. The original UND brand theme                                  | light, dark |
+| Kesar     | `kesar`          | Saffron `#f68001`, dark text                                    | Warm and festive; rounder corners; Anek headings                                   | light, dark |
+| Neem      | `neem`           | Green `#018241`                                                 | Calm and steady                                                                    | light, dark |
+| Mitti     | `mitti`          | Terracotta `#bb4d2a`                                            | Editorial; serif headings, cream canvas, softest corners, slower motion            | light, dark |
+| Raat      | `raat`           | Indigo with a brighter glow                                     | Night and media; glass materials on                                                | dark only   |
+| Sutra     | `sutra`          | Near-black (or near-white in dark) solid, blue links            | Monochrome and precise; Geist type, sharp corners, compact density, quicker motion | light, dark |
 
 A theme sets more than colour. It also sets the radius factor, the motion tempo and character, the default density, whether glass materials are on, and the heading fonts.
 
-Every theme gets a "more contrast" variant, reduced transparency, reduced motion and forced-colours handling. A theme cannot switch any of these off. A test checks every documented text and UI colour pair against WCAG 2.2 AA in all 22 theme, mode and contrast combinations.
+Every theme gets a "more contrast" variant, reduced transparency, reduced motion and forced-colours handling. A theme cannot switch any of these off. A test checks every documented text and UI colour pair against WCAG 2.2 AA in all 52 theme, mode and contrast combinations.
 
 ## Choosing a theme, mode, contrast and density
 
@@ -94,14 +104,14 @@ Set `data-und-*` attributes on `<html>`:
 ></html>
 ```
 
-| Attribute               | Values                                             | Without the attribute (or with `auto` / `system`)   |
-| ----------------------- | -------------------------------------------------- | --------------------------------------------------- |
-| `data-und-theme`        | `ujala`, `kesar`, `neem`, `mitti`, `raat`, `sutra` | Ujala                                               |
-| `data-und-mode`         | `light`, `dark`, `system`                          | Follows `prefers-color-scheme`. Raat is always dark |
-| `data-und-contrast`     | `more`, `auto`                                     | Follows `prefers-contrast: more`                    |
-| `data-und-density`      | `comfortable`, `compact`, `touch`, `auto`          | The theme's density; `touch` on coarse pointers     |
-| `data-und-transparency` | `reduced`, `auto`                                  | Follows `prefers-reduced-transparency`              |
-| `data-und-motion`       | `reduced`, `auto`                                  | Follows `prefers-reduced-motion`                    |
+| Attribute               | Values                                    | Without the attribute (or with `auto` / `system`)               |
+| ----------------------- | ----------------------------------------- | --------------------------------------------------------------- |
+| `data-und-theme`        | X                                         |
+| `data-und-mode`         | `light`, `dark`, `system`                 | Follows `prefers-color-scheme`. Raat and Gothic are always dark |
+| `data-und-contrast`     | `more`, `auto`                            | Follows `prefers-contrast: more`                                |
+| `data-und-density`      | `comfortable`, `compact`, `touch`, `auto` | The theme's density; `touch` on coarse pointers                 |
+| `data-und-transparency` | `reduced`, `auto`                         | Follows `prefers-reduced-transparency`                          |
+| `data-und-motion`       | `reduced`, `auto`                         | Follows `prefers-reduced-motion`                                |
 
 `data-und-glass="off"` turns glass materials off. Safari has no reduced-transparency media query, so set `data-und-transparency="reduced"` or `data-und-glass="off"` yourself if you need it there.
 
@@ -136,15 +146,19 @@ Store the user's choice yourself (for example in `localStorage`) and set the att
 ## Loading the CSS
 
 ```css
-/* Everything: all six themes and every mode */
+/* Everything: all 14 themes and every mode */
 @import '@und-ui/tokens/css';
 
-/* Or the base (Ujala plus every mode) and only the themes you use */
+/* Or the base (Nabh plus every mode) and only the themes you use */
 @import '@und-ui/tokens/css/base.css';
 @import '@und-ui/tokens/css/themes/kesar.css';
+/* The palette themes (not Nabh) also load their fonts, for example: */
+@import '@und-ui/fonts/themes/butter.css';
 ```
 
 With Tailwind v4, `@import '@und-ui/tailwind';` loads the tokens too, and adds variants such as `dark:`, `und-more:`, `und-compact:` and `theme-kesar:`. See the [Tailwind preset README](../packages/tailwind/README.md).
+
+To make your own theme from a few seeds, use `generateTheme(...)` from `@und-ui/tokens/generate` (see the [tokens README](../packages/tokens/README.md)), or `und theme create` from the CLI.
 
 For CSS-in-JS, `@und-ui/tokens` exports `vars` (values like `'var(--und-bg-surface)'` that follow the theme) and `getTokens({ theme, mode, contrast, density, motion })`, which returns the resolved values.
 

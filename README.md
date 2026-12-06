@@ -20,7 +20,7 @@ UND UI is for teams that ship one product on several stacks: a React or Vue app,
 | Web components              | 118 `und-*` custom elements (the public API is `packages/core/custom-elements.json`)                  |
 | npm packages                | 13, under [`@und-ui`](https://www.npmjs.com/org/und-ui), including the `und` CLI                      |
 | Native platforms            | 4: Flutter, SwiftUI, Jetpack Compose and React Native (previews)                                      |
-| Themes                      | 6, with light and dark modes (Raat is dark only) and a "more contrast" variant                        |
+| Themes                      | 14, with light and dark modes (Raat and Gothic are dark only) and a "more contrast" variant           |
 | Colour contexts tested      | 22 theme, mode and contrast combinations; every documented colour pair is checked against WCAG 2.2 AA |
 | Tokens per context          | 754 resolved tokens, validated in all 352 resolver contexts                                           |
 | Token output formats        | 10: CSS, SCSS, JS/TS, JSON, Tailwind v4, Swift, Kotlin, Dart, React Native and Android XML            |
@@ -137,7 +137,7 @@ UND UI is new (v0.2.0). The libraries below are mature and widely used, so read 
 | Tailwind preset or integration                                        | Y (v4)           | Y         | P               | Y          | P         | N           | N         | N            | N           | N         | P           |
 | Native mobile and desktop UI (not a web view)                         | P [3]            | N         | N               | N          | N         | N           | N         | N            | N           | Y         | Y           |
 | One token source exported to Swift, Kotlin and Dart                   | Y                | N         | N               | P          | N         | N           | N         | P            | P           | N         | P           |
-| Themes and dark mode                                                  | Y (6)            | Y         | P (unstyled)    | Y          | Y         | Y           | Y         | Y            | Y           | Y         | Y           |
+| Themes and dark mode                                                  | Y (14)           | Y         | P (unstyled)    | Y          | Y         | Y           | Y         | Y            | Y           | Y         | Y           |
 | High contrast, forced colours, density and reduced motion as settings | Y                | P         | P               | Y          | P         | P           | P         | Y            | Y           | P         | P           |
 | Typography designed for Indic scripts                                 | Y                | N         | N               | P          | N         | N           | N         | N            | N           | P         | N           |
 | Accessibility claims backed by screen reader testing                  | **N** [4]        | P         | Y               | Y          | Y         | Y           | P         | Y            | Y           | P         | P           |
@@ -151,7 +151,7 @@ UND UI is new (v0.2.0). The libraries below are mature and widely used, so read 
 3. Previews: 8 Flutter widgets and 5 components each for SwiftUI, Jetpack Compose and React Native. SwiftUI and Compose are built and tested in CI only.
 4. Automated checks only (axe, keyboard, accessibility tree, contrast). No manual screen reader pass or independent audit yet.
 
-**Where others are ahead today:** maturity and adoption, depth in complex components (UND UI now has a calendar, date and time inputs, a tree list and table selection, sorting and tree rows, but no virtualised table or list, no charts and no rich text editor, and MUI X and Ant Design go much further with data grids and pickers), screen reader testing (React Aria leads here), translated strings and locale formatting, depth on native platforms (Flutter's own widgets, Tamagui on React Native), and docs sites. Chakra UI, Mantine, Ant Design and Headless UI were also reviewed. They are React-first (Headless UI also supports Vue) and have no native packages or CSS-only layer.
+**Where others are ahead today:** maturity and adoption, depth in complex components (UND UI now has a calendar, date and time inputs, a tree list and table selection, sorting and tree rows, but no virtualised table or list, and only first versions of charts and the rich text editor, and MUI X and Ant Design go much further with data grids and pickers), screen reader testing (React Aria leads here), translated strings and locale formatting, depth on native platforms (Flutter's own widgets, Tamagui on React Native), and docs sites. Chakra UI, Mantine, Ant Design and Headless UI were also reviewed. They are React-first (Headless UI also supports Vue) and have no native packages or CSS-only layer.
 
 Competitor cells are our reading of each project's documentation in December 2026, not a benchmark. If a cell is wrong, please open an issue.
 
@@ -162,7 +162,7 @@ Competitor cells are our reading of each project's documentation in December 202
 - **Form controls that behave like native ones.** The real `<input>`, `<label>`, hint and error live in the light DOM, so autofill, password managers, form reset, constraint validation and IME input work as usual ([ADR 0002](docs/adr/0002-light-dom-first-forms.md)).
 - **A CSS-only layer** (`@und-ui/css`) with `.und-*` classes for pages without JavaScript, plus styles that keep the layout and text of the web components readable before they load. Fields with a nested native `<input>` stay usable; most other elements are text only until they upgrade ([per-component table](docs/no-js.md)).
 - **Generated framework wrappers** for React 19, Vue 3, Angular 21+, Svelte 5 and Solid 2, built from the Custom Elements Manifest. Nobody edits them by hand. The React, Vue and Angular wrappers are runtime-tested; Svelte and Solid are type-checked.
-- **Design tokens** in DTCG 2025.10 format: six themes, light and dark modes, a "more contrast" variant, three densities, and reduced motion and transparency. They compile to CSS, SCSS, JS/TS, JSON, Tailwind v4, Swift, Kotlin, Dart, React Native and Android XML.
+- **Design tokens** in DTCG 2025.10 format: 14 themes, light and dark modes, a "more contrast" variant, three densities, and reduced motion and transparency. They compile to CSS, SCSS, JS/TS, JSON, Tailwind v4, Swift, Kotlin, Dart, React Native and Android XML.
 - **Self-hosted OFL fonts**: Inter, Noto Sans for nine Indic scripts plus Arabic and Hebrew, Anek and Geist Mono. Pages never call a font CDN at runtime.
 - **Email-safe snippets**: a table-based button and card with inline hex and px values that Outlook understands.
 - **Native previews** for Flutter, SwiftUI, Jetpack Compose and React Native. These are real native widgets, not web views ([ADR 0004](docs/adr/0004-native-packages-not-webviews.md)).
@@ -182,7 +182,7 @@ Competitor cells are our reading of each project's documentation in December 202
 | Email                           | `@und-ui/email`                     | Experimental. Button and card only                                                                           |
 | Charts                          | `@und-ui/charts`                    | Experimental. `und-chart`: line, area, bar, pie, donut and sparkline in plain SVG                            |
 | Rich text                       | `@und-ui/richtext`                  | Experimental. `und-rich-text-editor`: toolbar, Markdown shortcuts, sanitized HTML and Markdown values        |
-| Design tokens (every platform)  | `@und-ui/tokens`                    | Experimental. Six themes and all the outputs listed above                                                    |
+| Design tokens (every platform)  | `@und-ui/tokens`                    | Experimental. 14 themes, a theme generator and all the outputs listed above                                  |
 | Fonts                           | `@und-ui/fonts`                     | Experimental. 24 WOFF2 files, one subset per script                                                          |
 | Flutter                         | `und_ui` (`native/flutter`)         | Preview. 8 widgets: Text, Button, IconButton, Badge, Card, Switch, Checkbox, TextField                       |
 | SwiftUI (iOS, macOS, visionOS)  | `UndUI` (`native/swift`)            | Preview. 5 components: Text, Button, Badge, Card, Switch. Built and tested in CI only                        |
@@ -286,7 +286,7 @@ Not built yet: voice dictation and table virtualization.
 
 The design language is "quiet precision, warm motion, every script": neutral surfaces, one accent colour, motion from springs, and real support for Indic scripts. Colours are generated as 12-step OKLCH scales.
 
-There are six themes: **Ujala** (indigo, the default), **Kesar** (saffron), **Neem** (green), **Mitti** (terracotta, serif headings), **Raat** (dark only) and **Sutra** (monochrome and compact). Pick one with attributes on `<html>` or on any element:
+There are 14 themes. **Nabh** (clear blue, the default) plus **Neutral**, **Stone**, **Butter**, **Chocolate**, **Gothic** (dark only), **Matcha** and **Y2K**, whose visual design is ported from Astryx (MIT, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), and the original six: **Ujala** (indigo), **Kesar** (saffron), **Neem** (green), **Mitti** (terracotta, serif headings), **Raat** (dark only) and **Sutra** (monochrome and compact). Each extra theme is one small CSS file that loads only when used, and `@und-ui/tokens/generate` builds your own from a few seed colours. Pick one with attributes on `<html>` or on any element:
 
 ```html
 <html

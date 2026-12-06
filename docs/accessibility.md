@@ -22,7 +22,7 @@ ID references (`for`, `aria-labelledby`, `aria-describedby` and others) do not c
 
 ### Colour contrast across every theme
 
-The token tests ([`packages/tokens/test/contrast.test.ts`](../packages/tokens/test/contrast.test.ts)) check every documented text and UI colour pair against WCAG 2 contrast in all 22 combinations of theme, mode and contrast setting:
+The token tests ([`packages/tokens/test/contrast.test.ts`](../packages/tokens/test/contrast.test.ts)) check every documented text and UI colour pair against WCAG 2 contrast in all 52 combinations of theme, mode and contrast setting:
 
 - 4.5:1 for normal text,
 - 3:1 for large text and for UI parts such as borders, focus rings and controls.

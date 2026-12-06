@@ -25,7 +25,7 @@ The colour palettes and spring curves come from a generator in `src/`, so anyone
 | `tokens/primitives/`                                       | The primitive layer: 15 OKLCH scales × 12 steps in light and dark, with alpha twins and an on-solid `contrast` colour per scale. Also spacing, sizes, radius, border widths, breakpoints, containers, z-index, font stacks and weights, durations, easings, tempo bounds and springs. |
 | `tokens/semantic/`                                         | The semantic layer: scale aliases, surfaces, text, borders, accent, focus, status, links, data-viz, glass, layout, type scale and motion aliases.                                                                                                                                     |
 | `tokens/modes/`                                            | Values that differ between light and dark mode: surfaces, scrim, selection, glass backgrounds and shadows.                                                                                                                                                                            |
-| `tokens/themes/`                                           | Overrides for the six themes.                                                                                                                                                                                                                                                         |
+| `tokens/themes/`                                           | Overrides for the 14 themes.                                                                                                                                                                                                                                                          |
 | `tokens/contrast/`, `density/`, `transparency/`, `motion/` | The accessibility and density modifiers.                                                                                                                                                                                                                                              |
 | `src/color/`                                               | The OKLCH palette generator with P3 and then sRGB gamut fitting, plus WCAG 2.x contrast, APCA (advisory only) and the documented contrast pairs.                                                                                                                                      |
 | `src/motion/spring.ts`                                     | Spring maths: response and ζ to stiffness and damping, overshoot, settle time, `linear()` sampling and a cubic-bezier fallback.                                                                                                                                                       |
@@ -49,7 +49,7 @@ The colour palettes and spring curves come from a generator in `src/`, so anyone
   - 5 font weights
 - 1,661 token definitions across 26 source files.
 - 857 CSS custom properties.
-- 22 colour contexts (themes × modes × contrast).
+- 52 colour contexts (themes × modes × contrast).
 - 352 resolver contexts in total, all validated.
 
 ### Themes
@@ -364,7 +364,7 @@ The v0 components in `@und-ui/core` and `@und-ui/css` (`und-button`) read an old
 
 ## Contrast (WCAG 2.2 AA, enforced)
 
-`pnpm test` and `pnpm contrast` check 104–108 documented pairs in each of the 22 contexts:
+`pnpm test` and `pnpm contrast` check 104–108 documented pairs in each of the 52 contexts:
 
 | Kind       | Threshold | Pairs                                                                                                                                                                                                                                                                                                                                            |
 | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

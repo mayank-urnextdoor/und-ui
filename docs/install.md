@@ -3,21 +3,23 @@
 UND UI ships these packages for the web and React Native. Native platforms (Flutter, SwiftUI,
 Compose) are covered in `docs/install-native.md`.
 
-| Package                | What it is                                                                           |
-| ---------------------- | ------------------------------------------------------------------------------------ |
-| `@und-ui/tokens`       | Design tokens: CSS custom properties, JS/TS, JSON, SCSS, Tailwind, native            |
-| `@und-ui/core`         | The web components (Lit 3) and the Custom Elements Manifest                          |
-| `@und-ui/css`          | CSS-only layer (`.und-*` classes) and `:not(:defined)` styles                        |
-| `@und-ui/tailwind`     | Tailwind CSS v4 preset                                                               |
-| `@und-ui/fonts`        | Self-hosted fonts (subset WOFF2)                                                     |
-| `@und-ui/email`        | Email-safe, table-based button and card HTML                                         |
-| `@und-ui/react`        | React 19 wrappers                                                                    |
-| `@und-ui/vue`          | Vue 3 components and plugin                                                          |
-| `@und-ui/angular`      | Angular standalone components (`@und-ui/angular/forms` for ControlValueAccessor)     |
-| `@und-ui/svelte`       | Svelte 5 element typings                                                             |
-| `@und-ui/solid`        | Solid 2 JSX typings                                                                  |
-| `@und-ui/react-native` | React Native components (New Architecture, Reanimated 4)                             |
-| `@und-ui/cli`          | The `und` command: project setup, offline docs, templates, themes, doctor (Node 20+) |
+| Package                | What it is                                                                                   |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| `@und-ui/tokens`       | Design tokens: CSS custom properties, JS/TS, JSON, SCSS, Tailwind, native                    |
+| `@und-ui/core`         | The web components (Lit 3) and the Custom Elements Manifest                                  |
+| `@und-ui/css`          | CSS-only layer (`.und-*` classes) and `:not(:defined)` styles                                |
+| `@und-ui/charts`       | `<und-chart>`: line, area, bar, pie, donut and sparkline charts in SVG                       |
+| `@und-ui/richtext`     | `<und-rich-text-editor>`: a small rich text editor with a sanitizer                          |
+| `@und-ui/tailwind`     | Tailwind CSS v4 preset                                                                       |
+| `@und-ui/fonts`        | Self-hosted fonts (subset WOFF2)                                                             |
+| `@und-ui/email`        | Email-safe, table-based button and card HTML                                                 |
+| `@und-ui/react`        | React 19 wrappers                                                                            |
+| `@und-ui/vue`          | Vue 3 components and plugin                                                                  |
+| `@und-ui/angular`      | Angular standalone components (`@und-ui/angular/forms` for ControlValueAccessor)             |
+| `@und-ui/svelte`       | Svelte 5 element typings                                                                     |
+| `@und-ui/solid`        | Solid 2 JSX typings                                                                          |
+| `@und-ui/react-native` | React Native components (New Architecture, Reanimated 4)                                     |
+| `@und-ui/cli`          | The `und` command: project setup, offline docs, 58 page templates, themes, doctor (Node 20+) |
 
 Every package is ESM-only and needs Node 22.12 or later for tooling. The wrappers depend on
 `@und-ui/core`, so you only need to add the wrapper for your framework.

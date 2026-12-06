@@ -14,9 +14,9 @@ v0.1; the other rows are v0.2.0 figures (118 elements) or CI budgets from
 | The autoloader itself                                   | under 2 kB (CI budget 1.85 kB) |
 | `@und-ui/css/base.css` + `@und-ui/css/button.css`       | about 3 kB                     |
 | All of `@und-ui/css`                                    | about 42 kB                    |
-| `@und-ui/tokens/css/base.css` (default theme)           | about 15 kB                    |
-| One more theme (`@und-ui/tokens/css/themes/<name>.css`) | 0.6 to 4 kB                    |
-| All themes (`@und-ui/tokens/css`)                       | about 19 kB                    |
+| `@und-ui/tokens/css/base.css` (default theme, Nabh)     | about 19 kB                    |
+| One more theme (`@und-ui/tokens/css/themes/<name>.css`) | 0.6 to 6 kB                    |
+| All 14 themes (`@und-ui/tokens/css`)                    | about 40 kB                    |
 
 ## npm and a bundler (Vite, webpack, Rollup, esbuild, Parcel)
 
@@ -120,7 +120,7 @@ you need only `@und-ui/css/undefined.css` (the styles before the elements upgrad
 
 ## Tokens per theme (`@und-ui/tokens`)
 
-`css/base.css` holds every token, light and dark modes and the default theme (Ujala). Add only the
+`css/base.css` holds every token, light and dark modes and the default theme (Nabh). Add only the
 themes you use:
 
 ```css

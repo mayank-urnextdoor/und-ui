@@ -7,7 +7,7 @@ description: 'UND UI, an accessible UI library of <und-*> web components with wr
 
 UND UI is an accessible (WCAG 2.2 AA) UI library for every stack: `<und-*>` web components, a
 CSS-only layer for plain HTML and server-rendered pages, generated wrappers for React, Vue,
-Angular, Svelte and Solid, and `--und-*` design tokens with six themes. The `und` command
+Angular, Svelte and Solid, and `--und-*` design tokens with 14 themes (Nabh by default). The `und` command
 (`@und-ui/cli`) answers every question about it offline. Ask it; do not read package files or
 guess APIs.
 
