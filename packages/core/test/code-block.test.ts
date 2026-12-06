@@ -169,4 +169,11 @@ describe('und-code-block', () => {
     expect(text).toContain('--und-code-token-keyword');
     expect(text).not.toContain('animation');
   });
+
+  it('uses the card surface and separates a titled header with a border', () => {
+    const text = codeBlockStyles.cssText;
+    expect(text).toContain('--und-bg-card');
+    expect(text).toContain('--und-radius-container');
+    expect(text).toContain('.titled .toolbar');
+  });
 });

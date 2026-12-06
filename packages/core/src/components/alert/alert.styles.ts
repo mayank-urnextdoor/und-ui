@@ -77,6 +77,7 @@ export const alertStyles = css`
     }
 
     .content {
+      font-weight: var(--und-font-weight-medium, 500);
       flex: 1 1 auto;
       min-inline-size: 0;
       overflow-wrap: anywhere;
@@ -84,6 +85,7 @@ export const alertStyles = css`
 
     /* With a title, the message below it reads as its description. */
     .has-title .content {
+      font-weight: var(--und-font-weight-regular, 400);
       font-size: var(--und-text-caption-size, 0.75rem);
       line-height: 1.6667;
     }

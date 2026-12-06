@@ -28,8 +28,9 @@ export const dateFieldStyles = css`
       flex: none;
       place-items: center;
       box-sizing: border-box;
-      inline-size: var(--und-date-input-button-size, 1.75rem);
-      block-size: var(--und-date-input-button-size, 1.75rem);
+      inline-size: var(--und-date-input-button-size, 1.5rem);
+      block-size: var(--und-date-input-button-size, 1.5rem);
+      margin-block: -0.125rem;
       padding: 0;
       border: 0;
       border-radius: var(--und-shape-control, 0.375rem);
