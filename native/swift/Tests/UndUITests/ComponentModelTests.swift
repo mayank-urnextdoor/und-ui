@@ -78,7 +78,7 @@ struct ButtonModelTests {
         #expect(UndButtonMetrics.of(.sutra, .md).paddingX == 12)
     }
 
-    @Test("Solid label text clears AA on its fill", arguments: [UndTheme.ujala, .kesar, .neem, .mitti, .raat, .sutra])
+    @Test("Solid label text clears AA on its fill", arguments: [UndTheme.nabh, .ujala, .kesar, .neem, .mitti, .raat, .sutra, .neutral, .stone, .butter, .chocolate, .gothic, .matcha, .y2k])
     func solidContrast(theme: UndTheme) {
         for dark in [false, true] {
             let p = UndPalette(theme: theme, appearance: UndAppearance(dark: dark))

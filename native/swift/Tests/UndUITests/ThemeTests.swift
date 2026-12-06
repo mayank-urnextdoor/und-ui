@@ -2,19 +2,20 @@ import Testing
 import UndUI
 import UndUITokens
 
-private let allThemes: [UndTheme] = [.ujala, .kesar, .neem, .mitti, .raat, .sutra]
+private let allThemes: [UndTheme] = [.nabh, .ujala, .kesar, .neem, .mitti, .raat, .sutra, .neutral, .stone, .butter, .chocolate, .gothic, .matcha, .y2k]
 
 @Suite("Themes and palettes")
 struct ThemeTests {
-    @Test("Six themes, names match the token enum")
-    func sixThemes() {
+    @Test("14 themes, Nabh first, names match the token enum")
+    func fourteenThemes() {
         #expect(allThemes.map(\.name) == UndThemeName.allCases)
-        #expect(Set(allThemes.map(\.label)).count == 6)
+        #expect(Set(allThemes.map(\.label)).count == 14)
+        #expect(allThemes.first?.name == .nabh)
     }
 
-    @Test("Only Raat is dark-only")
+    @Test("Only Raat and Gothic are dark-only")
     func darkOnly() {
-        #expect(allThemes.filter(\.darkOnly).map(\.name) == [.raat])
+        #expect(allThemes.filter(\.darkOnly).map(\.name) == [.raat, .gothic])
     }
 
     @Test("Dark-only themes resolve dark even when light is asked for")
