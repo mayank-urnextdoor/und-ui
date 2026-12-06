@@ -1,57 +1,70 @@
-<!-- template: {"title": "Payment form", "category": "Commerce", "description": "Long sectioned checkout form beside a sticky order summary that recalculates with the delivery choice, ending on a confirm of the total."} -->
+<!-- template: {"title":"Payment Form","category":"Form","description":"A one-page checkout: editable cart lines with quantities and a promo code, contact and delivery details with PIN checks, delivery speeds that reprice the order, UPI, card or net banking with card-brand detection, a gift message, and an order summary that follows every change."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-payment-form">
-  <form class="tpl-payment-form__form" novalidate>
+  <form class="tpl-payment-form__form" novalidate data-form>
     <und-heading level="1" size="lg">Checkout</und-heading>
-    <section class="tpl-payment-form__section" aria-labelledby="tpl-pf-contact">
+    <und-banner tone="info" data-ship-banner></und-banner>
+    <section class="tpl-payment-form__group" aria-labelledby="tpl-pf-cart">
+      <und-heading level="2" size="sm" id="tpl-pf-cart">Your cart</und-heading>
+      <ul class="tpl-payment-form__lines" data-lines></ul>
+      <und-empty-state heading="Your cart is empty" hidden data-empty>Add something to place an order.</und-empty-state>
+      <div class="tpl-payment-form__promo"><und-text-field label="Promo code" placeholder="Try NABH10 or FESTIVE200" data-promo></und-text-field><und-button variant="outline" tone="neutral" data-apply>Apply</und-button></div>
+    </section>
+    <section class="tpl-payment-form__group" aria-labelledby="tpl-pf-contact">
       <und-heading level="2" size="sm" id="tpl-pf-contact">Contact</und-heading>
-      <und-text-field label="Email" type="email" name="email" autocomplete="email" placeholder="asha.rao@example.in" required></und-text-field>
-      <und-text-field label="Mobile number" type="tel" name="phone" autocomplete="tel-national" placeholder="98765 43210" required></und-text-field>
+      <und-form-layout>
+        <und-text-field label="Email" type="email" data-field="email" value="divya.nair@example.in" autocomplete="email" required></und-text-field>
+        <und-text-field label="Mobile number" type="tel" data-field="phone" value="9847012345" autocomplete="tel-national" required></und-text-field>
+      </und-form-layout>
+      <und-checkbox label="Email me about new arrivals and offers" data-field="news"></und-checkbox>
     </section>
-    <section class="tpl-payment-form__section" aria-labelledby="tpl-pf-address">
+    <section class="tpl-payment-form__group" aria-labelledby="tpl-pf-address">
       <und-heading level="2" size="sm" id="tpl-pf-address">Delivery address</und-heading>
-      <und-text-field label="Full name" name="name" autocomplete="name" placeholder="Asha Rao" required></und-text-field>
-      <und-text-field label="Address" name="address" autocomplete="address-line1" placeholder="14, 3rd Cross, Indiranagar" required></und-text-field>
-      <div class="tpl-payment-form__pair">
-        <und-text-field label="City" name="city" autocomplete="address-level2" placeholder="Bengaluru" required></und-text-field>
-        <und-text-field label="PIN code" name="pin" autocomplete="postal-code" inputmode="numeric" maxlength="6" placeholder="560038" required></und-text-field>
-      </div>
-      <und-select label="State">
-        <select name="state" autocomplete="address-level1"><option>Karnataka</option><option>Maharashtra</option><option>Tamil Nadu</option><option>Delhi</option><option>Gujarat</option></select>
-      </und-select>
+      <und-form-layout>
+        <und-text-field label="Full name" data-field="name" value="Divya Nair" autocomplete="name" required></und-text-field>
+        <und-text-field label="Address" data-field="street" value="Flat 4B, Marine Drive" autocomplete="address-line1" required></und-text-field>
+        <und-text-field label="City" data-field="city" value="Kochi" autocomplete="address-level2" required></und-text-field>
+        <und-text-field label="PIN code" data-field="pin" value="682031" inputmode="numeric" maxlength="6" autocomplete="postal-code" required></und-text-field>
+        <und-select label="State" data-field="state" required><select><option value="">Choose a state</option><option selected>Kerala</option><option>Karnataka</option><option>Tamil Nadu</option><option>Maharashtra</option><option>Delhi</option></select></und-select>
+      </und-form-layout>
+      <und-switch label="This is a gift" data-field="gift"></und-switch>
+      <und-textarea label="Gift message" data-field="giftnote" rows="2" hidden></und-textarea>
     </section>
-    <section class="tpl-payment-form__section" aria-labelledby="tpl-pf-delivery">
+    <section class="tpl-payment-form__group" aria-labelledby="tpl-pf-delivery">
       <und-heading level="2" size="sm" id="tpl-pf-delivery">Delivery</und-heading>
-      <und-radio-group label="Delivery speed" name="delivery" value="standard" data-delivery>
-        <und-radio value="standard" label="Standard" description="Arrives in 4 to 6 days. Free over ₹1,500."></und-radio>
-        <und-radio value="express" label="Express" description="Arrives in 1 to 2 days. ₹149."></und-radio>
-        <und-radio value="pickup" label="Store pickup" description="Ready the next day at Indiranagar. Free."></und-radio>
+      <und-radio-group label="Delivery speed" label-hidden data-field="ship" value="standard">
+        <und-radio value="standard" label="Standard" description="3 to 7 working days. Free above 2,000 INR."></und-radio>
+        <und-radio value="express" label="Express" description="1 to 2 working days, 149 INR."></und-radio>
+        <und-radio value="pickup" label="Store pickup" description="Collect from Marine Drive, free."></und-radio>
       </und-radio-group>
     </section>
-    <section class="tpl-payment-form__section" aria-labelledby="tpl-pf-card">
+    <section class="tpl-payment-form__group" aria-labelledby="tpl-pf-card">
       <und-heading level="2" size="sm" id="tpl-pf-card">Payment</und-heading>
-      <und-text-field label="Card number" name="card" autocomplete="cc-number" inputmode="numeric" placeholder="4111 1111 1111 1111" required></und-text-field>
-      <div class="tpl-payment-form__pair">
-        <und-text-field label="Expiry" name="exp" autocomplete="cc-exp" placeholder="MM / YY" required></und-text-field>
-        <und-text-field label="CVV" name="cvv" autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder="123" required></und-text-field>
-      </div>
-      <und-checkbox label="Save this card for next time"></und-checkbox>
+      <und-segmented-control label="Pay with" value="card" data-field="method"><und-segmented-control-item value="upi" label="UPI"></und-segmented-control-item><und-segmented-control-item value="card" label="Card"></und-segmented-control-item><und-segmented-control-item value="netbanking" label="Net banking"></und-segmented-control-item></und-segmented-control>
+      <und-form-layout data-panel="upi" hidden><und-text-field label="UPI ID" data-field="upi" placeholder="name@bank" autocomplete="off"></und-text-field></und-form-layout>
+      <und-form-layout data-panel="card">
+        <und-text-field label="Card number" data-field="card" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="cc-number" maxlength="19"><und-badge slot="end" size="sm" variant="soft" tone="neutral" data-brand hidden></und-badge></und-text-field>
+        <und-text-field label="Name on card" data-field="cardname" autocomplete="cc-name"></und-text-field>
+        <und-text-field label="Expiry (MM/YY)" data-field="exp" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp"></und-text-field>
+        <und-text-field label="CVV" data-field="cvv" type="password" inputmode="numeric" maxlength="4" autocomplete="cc-csc"></und-text-field>
+      </und-form-layout>
+      <und-form-layout data-panel="netbanking" hidden><und-select label="Bank" data-field="bank"><select><option value="">Choose your bank</option><option>State Bank of India</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak Mahindra Bank</option></select></und-select></und-form-layout>
+      <und-checkbox label="Save my details for a faster checkout next time" data-field="save"></und-checkbox>
     </section>
-    <und-button type="submit" tone="primary" size="lg" full-width data-pay>Pay ₹3,498</und-button>
-    <und-text size="xs" tone="muted" role="status" data-status>Demo only: nothing is charged.</und-text>
+    <und-alert tone="danger" hidden data-problem>Please fix the highlighted fields.</und-alert>
+    <und-button type="submit" variant="primary" size="lg" data-pay>Place order</und-button>
+    <und-alert tone="success" hidden data-done></und-alert>
   </form>
-
-  <aside class="tpl-payment-form__summary" aria-labelledby="tpl-pf-summary">
-    <und-heading level="2" size="sm" id="tpl-pf-summary">Order summary</und-heading>
-    <ul class="tpl-payment-form__lines">
-      <li><span class="tpl-payment-form__thumb tpl-payment-form__thumb--1" aria-hidden="true"></span><span class="tpl-payment-form__name">Khadi kurta, indigo<br><und-text size="xs" tone="muted">Size M · Qty 1</und-text></span><span>₹1,899</span></li>
-      <li><span class="tpl-payment-form__thumb tpl-payment-form__thumb--2" aria-hidden="true"></span><span class="tpl-payment-form__name">Block-print dupatta<br><und-text size="xs" tone="muted">Qty 2</und-text></span><span>₹1,599</span></li>
-    </ul>
+  <aside class="tpl-payment-form__summary" aria-label="Order summary">
+    <und-heading level="2" size="md">Order summary</und-heading>
+    <ul class="tpl-payment-form__mini" data-mini></ul>
+    <und-divider></und-divider>
     <dl class="tpl-payment-form__totals">
-      <div><dt>Subtotal</dt><dd data-subtotal>₹3,498</dd></div>
-      <div><dt>Delivery</dt><dd data-shipping>Free</dd></div>
-      <div><dt>GST (5%, included)</dt><dd data-gst>₹167</dd></div>
-      <div class="tpl-payment-form__total"><dt>Total</dt><dd data-total>₹3,498</dd></div>
+      <div><dt>Subtotal</dt><dd data-t="sub"></dd></div>
+      <div hidden data-discount-row><dt>Discount <und-token size="sm" data-code></und-token></dt><dd data-t="disc"></dd></div>
+      <div><dt>Delivery</dt><dd data-t="ship"></dd></div>
+      <div><dt>GST (5% included)</dt><dd data-t="gst"></dd></div>
+      <div class="tpl-payment-form__grand"><dt>Total</dt><dd data-t="total"></dd></div>
     </dl>
   </aside>
 </main>

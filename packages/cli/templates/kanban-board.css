@@ -14,3 +14,7 @@
 .tpl-kanban-board__who { display: inline-flex; align-items: center; gap: var(--und-space-1); }
 .tpl-kanban-board__move { display: flex; justify-content: flex-end; }
 .tpl-kanban-board__hint { margin: 0; padding: 0 var(--und-space-5) var(--und-space-3); font-size: var(--und-text-xs); color: var(--und-fg-muted); min-block-size: 1.5em; }
+.tpl-kanban-board__tools { display: flex; align-items: center; gap: var(--und-space-3); }
+.tpl-kanban-board__card:focus-visible { outline: 2px solid var(--und-focus-ring); outline-offset: 2px; }
+.tpl-kanban-board__empty { padding: var(--und-space-3); border: 1px dashed var(--und-border-default); border-radius: var(--und-radius-md); text-align: center; }
+.tpl-kanban-board [hidden] { display: none; }

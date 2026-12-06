@@ -10,3 +10,5 @@
 .tpl-library__art--3 { background: color-mix(in oklab, var(--und-status-success-solid) 22%, var(--und-bg-surface)); }
 .tpl-library__art--4 { background: color-mix(in oklab, var(--und-status-danger-solid) 18%, var(--und-bg-surface)); }
 .tpl-library__live { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.tpl-library__group { display: grid; gap: var(--und-space-3); padding-block-start: var(--und-space-4); margin-block-end: var(--und-space-5); border-block-start: var(--und-border-width) solid var(--und-border-subtle); }
+.tpl-library__group[hidden], .tpl-library [hidden] { display: none; }

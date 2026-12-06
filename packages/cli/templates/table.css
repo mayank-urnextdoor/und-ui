@@ -1,6 +1,12 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-.tpl-table { max-inline-size: 64rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; display: grid; gap: var(--und-space-4); color: var(--und-fg-default); }
-.tpl-table__head { display: flex; align-items: center; justify-content: space-between; }
+.tpl-table { display: grid; gap: var(--und-space-4); max-inline-size: 72rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; }
+.tpl-table__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-table__tools { align-items: flex-end; display: flex; flex-wrap: wrap; gap: var(--und-space-2); }
+.tpl-table__tools und-text-field { flex: 1; min-inline-size: 12rem; max-inline-size: 22rem; }
 .tpl-table__bulk { display: flex; gap: var(--und-space-2); }
-.tpl-table__num { text-align: end; font-variant-numeric: tabular-nums; }
-.tpl-table__note { margin: 0; min-block-size: 1.5em; font-size: var(--und-text-sm); color: var(--und-fg-muted); }
+.tpl-table__who { display: flex; align-items: center; gap: var(--und-space-3); }
+.tpl-table__who small { display: block; color: var(--und-text-secondary); font-weight: var(--und-font-weight-regular); }
+.tpl-table__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-table tr[data-hidden] { display: none; }
+.tpl-table [hidden] { display: none; }
+@media (max-width: 40rem) { .tpl-table { padding: var(--und-space-4); } }

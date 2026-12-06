@@ -1,38 +1,62 @@
-<!-- template: {"title":"Dialog Wizard","category":"Form","description":"A short step-by-step flow inside a dialog launched from the page underneath, with compact step markers and a pinned action row."} -->
+<!-- template: {"title": "Dialog Wizard", "category": "Form", "description": "A three-step flow inside a dialog launched from a reports page: compact step markers, validation on each step, a pinned action row, and the finished report added to the page behind."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-form-wizard-dialog">
-  <und-stack gap="3" align-items="center">
-    <und-heading level="1" size="xl">Projects</und-heading>
-    <und-text tone="muted" block>The page stays where it was while the wizard is open.</und-text>
-    <und-button variant="solid" tone="primary" command="--und-open" commandfor="tpl-form-wizard-dialog-dlg">New project</und-button>
-  </und-stack>
-  <und-dialog id="tpl-form-wizard-dialog-dlg" size="md" label="New project" class="tpl-form-wizard-dialog__dlg">
-    <und-stepper label="New project progress" current="0" slot="description">
-      <und-step label="Basics"></und-step>
-      <und-step label="Access"></und-step>
-      <und-step label="Finish"></und-step>
+  <section class="tpl-form-wizard-dialog__page">
+    <header class="tpl-form-wizard-dialog__head">
+      <und-stack gap="1"><und-heading level="1" size="xl">Scheduled reports</und-heading><und-text tone="muted" block>Email a summary to your team on a schedule. The page stays where it was while the wizard is open.</und-text></und-stack>
+      <und-button variant="solid" tone="primary" command="--und-open" commandfor="tpl-form-wizard-dialog-dlg"><und-icon slot="start" name="plus"></und-icon>Schedule a report</und-button>
+    </header>
+    <und-card variant="outlined">
+      <ul class="tpl-form-wizard-dialog__list" data-list>
+        <li><div><und-text block>Weekly sales summary</und-text><und-text size="sm" tone="muted" block>Every Monday at 9:00 am IST, 4 recipients</und-text></div><und-badge tone="success" variant="soft" size="sm">Active</und-badge></li>
+        <li><div><und-text block>Monthly GST reconciliation</und-text><und-text size="sm" tone="muted" block>1st of every month at 8:00 am IST, 2 recipients</und-text></div><und-badge tone="success" variant="soft" size="sm">Active</und-badge></li>
+      </ul>
+    </und-card>
+  </section>
+  <und-dialog id="tpl-form-wizard-dialog-dlg" size="md" label="Schedule a report" class="tpl-form-wizard-dialog__dlg">
+    <und-stepper label="Report setup progress" current="0" slot="description">
+      <und-step label="Report"></und-step>
+      <und-step label="Delivery"></und-step>
+      <und-step label="Review"></und-step>
     </und-stepper>
-    <div class="tpl-form-wizard-dialog__panels">
+    <form class="tpl-form-wizard-dialog__panels" novalidate>
       <section data-step>
         <und-form-layout>
-          <und-text-field label="Project name" placeholder="Monsoon campaign" required></und-text-field>
-          <und-textarea label="Description" rows="3"></und-textarea>
+          <und-text-field label="Report name" data-field="name" description="Used as the email subject line." required></und-text-field>
+          <und-select label="Dataset" data-field="dataset"><select><option>Sales pipeline</option><option>Revenue and bookings</option><option>Churn and retention</option><option>Support tickets</option><option>Product usage</option></select></und-select>
+          <und-checkbox-list label="Sections to include" data-field="sections">
+            <und-checkbox value="Executive summary" label="Executive summary" description="Headline numbers and week-over-week change." checked></und-checkbox>
+            <und-checkbox value="Trend charts" label="Trend charts" description="Twelve-week series for each headline metric."></und-checkbox>
+            <und-checkbox value="Segment breakdown" label="Segment breakdown" description="Split by region, plan and account size."></und-checkbox>
+            <und-checkbox value="Anomaly callouts" label="Anomaly callouts" description="Metrics more than two standard deviations off trend."></und-checkbox>
+          </und-checkbox-list>
         </und-form-layout>
       </section>
       <section data-step hidden>
-        <und-radio-group label="Who can see this project?" value="team">
-          <und-radio value="team" label="Only my team" description="Members you invite can view and edit."></und-radio>
-          <und-radio value="org" label="Everyone in the organisation" description="Anyone at Rao Textiles can view."></und-radio>
-        </und-radio-group>
+        <und-form-layout>
+          <und-textarea label="Recipients" data-field="recipients" rows="3" placeholder="asha@example.in, finance@example.in" description="Email addresses separated by commas."></und-textarea>
+          <und-select label="Frequency" data-field="frequency"><select><option>Weekly</option><option>Daily</option><option>Monthly</option></select></und-select>
+          <und-select label="Day" data-field="day"><select><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></und-select>
+          <und-text-field label="Send time" data-field="time" type="time" value="09:00"></und-text-field>
+          <und-select label="Time zone" data-field="zone"><select><option>India Standard Time (IST)</option><option>Gulf Standard Time (GST)</option><option>Singapore Time (SGT)</option><option>Greenwich Mean Time (GMT)</option></select></und-select>
+        </und-form-layout>
       </section>
       <section data-step hidden>
-        <und-alert tone="success"><span slot="title">Ready to create</span>Monsoon campaign will be created with team access.</und-alert>
+        <und-metadata-list divided>
+          <und-metadata-item label="Report"><span data-sum="name"></span></und-metadata-item>
+          <und-metadata-item label="Dataset"><span data-sum="dataset"></span></und-metadata-item>
+          <und-metadata-item label="Sections"><span data-sum="sections"></span></und-metadata-item>
+          <und-metadata-item label="Recipients"><span data-sum="recipients"></span></und-metadata-item>
+          <und-metadata-item label="Schedule"><span><span data-sum="frequency"></span>, <span data-sum="day"></span> at <span data-sum="time"></span></span></und-metadata-item>
+        </und-metadata-list>
+        <und-checkbox label="Send me a test email first" data-field="test"></und-checkbox>
       </section>
-    </div>
+    </form>
     <div slot="footer" class="tpl-form-wizard-dialog__foot">
-      <und-button variant="ghost" tone="neutral" command="--und-close" commandfor="tpl-form-wizard-dialog-dlg">Cancel</und-button>
+      <und-button variant="ghost" tone="neutral" data-cancel>Cancel</und-button>
       <und-button variant="outline" tone="neutral" data-back>Back</und-button>
       <und-button variant="solid" tone="primary" data-next>Continue</und-button>
     </div>
   </und-dialog>
+  <und-toaster></und-toaster>
 </main>

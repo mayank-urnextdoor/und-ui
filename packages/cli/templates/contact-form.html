@@ -32,9 +32,17 @@
       <und-select label="When are you thinking?"><select><option value="">Pick a launch window</option><option>This month</option><option>Next quarter</option><option>Later this year</option><option>Just exploring</option></select></und-select>
       <und-select label="Budget"><select><option value="">Pick a range</option><option>Under 2,00,000</option><option>2,00,000 to 5,00,000</option><option>5,00,000 to 15,00,000</option><option>Above 15,00,000</option></select></und-select>
     </und-grid>
+    <und-grid min="md" gap="4">
+      <und-select label="Ballpark budget"><select><option value="">Choose a range</option><option>Under 50,000 INR</option><option>50,000 to 2,00,000 INR</option><option>2,00,000 to 10,00,000 INR</option><option>Above 10,00,000 INR</option></select></und-select>
+      <und-select label="When are you thinking?"><select><option value="">Choose a timeline</option><option>This month</option><option>Next quarter</option><option>Later this year</option><option>Just exploring</option></select></und-select>
+    </und-grid>
+    <und-radio-group label="How did you hear about us?" orientation="horizontal" value="search"><und-radio value="search" label="Search engine"></und-radio><und-radio value="social" label="Social media"></und-radio><und-radio value="word" label="Word of mouth"></und-radio><und-radio value="event" label="Event or conference"></und-radio></und-radio-group>
     <und-textarea label="Tell us more" rows="5" placeholder="What are you trying to achieve?"></und-textarea>
     <und-select label="How did you hear about us?"><select><option>A friend or colleague</option><option>Search</option><option>Social media</option><option>Event</option></select></und-select>
     <und-checkbox label="I am the decision maker for this project"></und-checkbox>
+    <und-checkbox label="I am the budget decision-maker" description="We will route your enquiry to a senior member of the team."></und-checkbox>
+    <und-alert tone="danger" hidden data-problem>Please fix the highlighted fields.</und-alert>
     <und-button type="submit" variant="solid" tone="primary" size="lg">Send enquiry</und-button>
   </form>
+  <und-empty-state class="tpl-contact-form__done" heading="Thank you, we have your message" hidden data-done><und-icon slot="icon" name="circle-check"></und-icon><span data-done-text></span><und-button slot="actions" variant="outline" tone="neutral" data-again>Send another</und-button></und-empty-state>
 </main>

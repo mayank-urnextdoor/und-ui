@@ -1,12 +1,34 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-.tpl-course-detail { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--und-space-10); max-inline-size: 72rem; min-block-size: 100dvh; margin-inline: auto; padding: var(--und-space-8) var(--und-space-6); background: var(--und-bg-surface); }
+.tpl-course-detail { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: var(--und-space-10); max-inline-size: 75rem; min-block-size: 100dvh; margin-inline: auto; padding: var(--und-space-8) var(--und-space-6); background: var(--und-bg-surface); }
 .tpl-course-detail__main { display: flex; flex-direction: column; gap: var(--und-space-6); min-inline-size: 0; }
-.tpl-course-detail__main section { display: flex; flex-direction: column; gap: var(--und-space-3); }
+.tpl-course-detail__head, .tpl-course-detail__sec { display: flex; flex-direction: column; gap: var(--und-space-3); }
+.tpl-course-detail__sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--und-space-2); }
+.tpl-course-detail__badges, .tpl-course-detail__rating { display: flex; align-items: center; gap: var(--und-space-2); }
+.tpl-course-detail__stars { display: inline-flex; gap: var(--und-space-1); color: var(--und-color-saffron-7); }
+.tpl-course-detail__stars .is-off { color: var(--und-fg-subtle); opacity: .5; }
 .tpl-course-detail__poster { overflow: hidden; border-radius: var(--und-radius-2xl); }
 .tpl-course-detail__poster svg { display: block; inline-size: 100%; block-size: 100%; }
 .tpl-course-detail__sky { fill: var(--und-color-blue-4); } .tpl-course-detail__b1 { fill: var(--und-color-blue-6); } .tpl-course-detail__b2 { fill: var(--und-color-blue-7); } .tpl-course-detail__b3 { fill: var(--und-color-blue-8); } .tpl-course-detail__b4 { fill: var(--und-color-saffron-7); }
-.tpl-course-detail__skills { display: flex; flex-wrap: wrap; gap: var(--und-space-2); margin: 0; padding: 0; list-style: none; }
+.tpl-course-detail__facts, .tpl-course-detail__skills, .tpl-course-detail__incl, .tpl-course-detail__lessons, .tpl-course-detail__aspects { margin: 0; padding: 0; list-style: none; }
+.tpl-course-detail__facts { display: flex; flex-wrap: wrap; gap: var(--und-space-2) var(--und-space-5); color: var(--und-fg-muted); }
+.tpl-course-detail__facts li, .tpl-course-detail__incl li { display: flex; align-items: flex-start; gap: var(--und-space-1); }
+.tpl-course-detail__skills { display: flex; flex-wrap: wrap; gap: var(--und-space-2); }
+.tpl-course-detail__lessons { display: flex; flex-direction: column; gap: var(--und-space-2); }
+.tpl-course-detail__lessons li { display: flex; align-items: center; gap: var(--und-space-2); }
+.tpl-course-detail__lessons span { flex: 1; }
+.tpl-course-detail__inst, .tpl-course-detail__who { display: flex; align-items: center; gap: var(--und-space-3); margin-block-end: var(--und-space-3); }
+.tpl-course-detail__inst + .tpl-course-detail__facts { margin-block-end: var(--und-space-3); }
+.tpl-course-detail__score { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--und-space-6); align-items: center; }
+.tpl-course-detail__big { font-size: var(--und-text-heading-xl-size); font-weight: var(--und-font-weight-semibold); }
+.tpl-course-detail__aspects { display: flex; flex-direction: column; gap: var(--und-space-2); }
+.tpl-course-detail__aspects span { display: flex; justify-content: space-between; }
+.tpl-course-detail__reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--und-space-4); }
+.tpl-course-detail__rev { display: flex; flex-direction: column; gap: var(--und-space-3); align-items: flex-start; }
+.tpl-course-detail__rev .tpl-course-detail__who { margin: 0; }
 .tpl-course-detail__rail { align-self: start; position: sticky; inset-block-start: var(--und-space-6); }
+.tpl-course-detail__buy { display: flex; flex-direction: column; gap: var(--und-space-4); }
+.tpl-course-detail__priceline { display: flex; align-items: center; gap: var(--und-space-2); }
 .tpl-course-detail__price { font-size: var(--und-text-heading-xl-size); font-weight: var(--und-font-weight-semibold); }
-.tpl-course-detail__incl { display: flex; flex-direction: column; gap: var(--und-space-2); margin: 0; padding-inline-start: var(--und-space-5); color: var(--und-fg-muted); }
-@media (max-width: 56rem) { .tpl-course-detail { grid-template-columns: minmax(0, 1fr); } .tpl-course-detail__rail { position: static; order: -1; } }
+.tpl-course-detail__incl { display: flex; flex-direction: column; gap: var(--und-space-2); color: var(--und-fg-muted); }
+.tpl-course-detail [hidden] { display: none; }
+@media (max-width: 56rem) { .tpl-course-detail { grid-template-columns: minmax(0, 1fr); } .tpl-course-detail__rail { position: static; order: -1; } .tpl-course-detail__score { grid-template-columns: minmax(0, 1fr); } }

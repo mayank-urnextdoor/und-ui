@@ -1,39 +1,239 @@
-<!-- template: {"title": "Filtered table", "category": "Tables", "description": "A support queue built around progressive filtering: a query bar with status, owner and priority tokens, saved views, and a detail pane for the opened ticket."} -->
+<!-- template: {"title": "Filtered table", "category": "Tables", "description": "A field-service job queue built around progressive filtering: a full query bar (power search) with typed fields and operators, saved views, bulk actions, column, density and grouping controls, load-more paging, and a detail pane."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-table-filter">
   <section class="tpl-table-filter__main">
     <header class="tpl-table-filter__head">
-      <und-heading level="1" size="lg">Support queue</und-heading>
-      <und-segmented-control aria-label="Saved views" value="all" data-views>
-        <und-segmented-control-item value="all" label="All"></und-segmented-control-item>
-        <und-segmented-control-item value="status:open" label="Open"></und-segmented-control-item>
-        <und-segmented-control-item value="owner:asha" label="Mine"></und-segmented-control-item>
-        <und-segmented-control-item value="priority:high" label="Urgent"></und-segmented-control-item>
-      </und-segmented-control>
+      <und-stack gap="1"><und-heading level="1" size="lg">Service jobs</und-heading><und-text tone="muted" size="sm" block>Rao Facilities, Pune and Mumbai branches.</und-text></und-stack>
+      <und-button tone="primary"><und-icon slot="start" name="plus"></und-icon>New job</und-button>
     </header>
-    <und-text-field type="search" aria-label="Filter tickets" placeholder="Type to search, or use status:open owner:asha priority:high" data-query></und-text-field>
-    <und-text size="xs" tone="muted" role="status" data-count>7 tickets</und-text>
-    <und-table label="Tickets">
+    <und-segmented-control label="Saved views" value="all" data-views><und-segmented-control-item value="all" label="All jobs"></und-segmented-control-item><und-segmented-control-item value="upcoming" label="Upcoming"></und-segmented-control-item><und-segmented-control-item value="overdue" label="Overdue"></und-segmented-control-item><und-segmented-control-item value="mine" label="Mine"></und-segmented-control-item></und-segmented-control>
+    <und-power-search label="Filter jobs" placeholder="Filter by customer, technician, status, priority, quote or date" data-query></und-power-search>
+    <div class="tpl-table-filter__tools">
+      <und-text size="sm" tone="muted" role="status" data-count>28 jobs</und-text>
+      <div class="tpl-table-filter__controls">
+        <und-select label="Group by" size="sm" data-group><select><option value="">No grouping</option><option value="status">Status</option><option value="priority">Priority</option><option value="technician">Technician</option></select></und-select>
+        <und-segmented-control label="Density" value="balanced" size="sm" data-density><und-segmented-control-item value="compact" label="Compact"></und-segmented-control-item><und-segmented-control-item value="balanced" label="Balanced"></und-segmented-control-item><und-segmented-control-item value="spacious" label="Spacious"></und-segmented-control-item></und-segmented-control>
+        <und-more-menu trigger-label="Choose columns" data-columns><und-menu-item type="checkbox" checked value="customer">Customer</und-menu-item><und-menu-item type="checkbox" checked value="technician">Technician</und-menu-item><und-menu-item type="checkbox" checked value="status">Status</und-menu-item><und-menu-item type="checkbox" checked value="priority">Priority</und-menu-item><und-menu-item type="checkbox" checked value="quoted">Quote</und-menu-item><und-menu-item type="checkbox" checked value="scheduled">Scheduled</und-menu-item></und-more-menu>
+      </div>
+    </div>
+    <und-table label="Service jobs" density="balanced" sticky-header>
+      <div slot="selection" class="tpl-table-filter__bulk"><und-button size="sm" variant="soft" tone="neutral" data-bulk="Assign">Assign</und-button><und-button size="sm" variant="soft" tone="neutral" data-bulk="Reschedule">Reschedule</und-button><und-button size="sm" variant="soft" tone="danger" data-bulk="Cancel">Cancel jobs</und-button></div>
       <table>
-        <thead><tr><th scope="col" aria-sort="none"><button type="button">ID</button></th><th scope="col" aria-sort="none"><button type="button">Title</button></th><th scope="col" aria-sort="none"><button type="button">Status</button></th><th scope="col" aria-sort="none"><button type="button">Owner</button></th><th scope="col" aria-sort="none"><button type="button">Priority</button></th></tr></thead>
+        <thead><tr><th scope="col"><input type="checkbox" data-select-all aria-label="Select all jobs"></th><th scope="col" data-col="summary" aria-sort="none"><button type="button">Job</button></th><th scope="col" data-col="customer" aria-sort="none"><button type="button">Customer</button></th><th scope="col" data-col="technician" aria-sort="none"><button type="button">Technician</button></th><th scope="col" data-col="status" aria-sort="none"><button type="button">Status</button></th><th scope="col" data-col="priority" aria-sort="none"><button type="button">Priority</button></th><th scope="col" data-col="quoted" aria-sort="none" class="tpl-table-filter__num"><button type="button">Quote</button></th><th scope="col" data-col="scheduled" aria-sort="none"><button type="button">Scheduled</button></th></tr></thead>
         <tbody data-body>
-        <tr data-status="Open" data-owner="Asha Rao" data-pri="High" data-title="Refund not received" data-id="T-101"><th scope="row">T-101</th><td><button type="button" class="tpl-table-filter__link" data-open>Refund not received</button></td><td>Open</td><td>Asha Rao</td><td>High</td></tr>
-        <tr data-status="Open" data-owner="Ravi Menon" data-pri="Medium" data-title="GST invoice mismatch" data-id="T-102"><th scope="row">T-102</th><td><button type="button" class="tpl-table-filter__link" data-open>GST invoice mismatch</button></td><td>Open</td><td>Ravi Menon</td><td>Medium</td></tr>
-        <tr data-status="In progress" data-owner="Meera Iyer" data-pri="High" data-title="App crashes on login" data-id="T-103"><th scope="row">T-103</th><td><button type="button" class="tpl-table-filter__link" data-open>App crashes on login</button></td><td>In progress</td><td>Meera Iyer</td><td>High</td></tr>
-        <tr data-status="Closed" data-owner="Asha Rao" data-pri="Low" data-title="Change registered mobile" data-id="T-104"><th scope="row">T-104</th><td><button type="button" class="tpl-table-filter__link" data-open>Change registered mobile</button></td><td>Closed</td><td>Asha Rao</td><td>Low</td></tr>
-        <tr data-status="In progress" data-owner="Dev Malhotra" data-pri="Medium" data-title="Delivery delayed to Pune" data-id="T-105"><th scope="row">T-105</th><td><button type="button" class="tpl-table-filter__link" data-open>Delivery delayed to Pune</button></td><td>In progress</td><td>Dev Malhotra</td><td>Medium</td></tr>
-        <tr data-status="Closed" data-owner="Sana Qureshi" data-pri="Low" data-title="Update billing address" data-id="T-106"><th scope="row">T-106</th><td><button type="button" class="tpl-table-filter__link" data-open>Update billing address</button></td><td>Closed</td><td>Sana Qureshi</td><td>Low</td></tr>
-        <tr data-status="Open" data-owner="Sana Qureshi" data-pri="Medium" data-title="Coupon code rejected" data-id="T-107"><th scope="row">T-107</th><td><button type="button" class="tpl-table-filter__link" data-open>Coupon code rejected</button></td><td>Open</td><td>Sana Qureshi</td><td>Medium</td></tr>
+<tr data-id="JOB-1040" data-summary="Replace cold-room compressor" data-customer="Shah Pharmacy" data-technician="Asha Rao" data-status="overdue" data-priority="high" data-quoted="13750" data-scheduled="2026-12-02">
+<td><input type="checkbox" data-select-row value="JOB-1040" aria-label="Select JOB-1040"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Replace cold-room compressor</button><und-text size="xs" tone="muted" block>JOB-1040</und-text></th>
+<td data-col="customer">Shah Pharmacy</td><td data-col="technician">Asha Rao</td>
+<td data-col="status"><und-badge tone="danger" variant="soft" size="sm">Overdue</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="warning"></und-status-dot>High</span></td>
+<td data-col="quoted" data-sort-value="13750" class="tpl-table-filter__num">₹13,750</td><td data-col="scheduled" data-sort-value="2026-12-02">2 Dec 2026</td></tr>
+<tr data-id="JOB-1041" data-summary="Quarterly generator service" data-customer="Menon Foods" data-technician="Asha Rao" data-status="scheduled" data-priority="high" data-quoted="69250" data-scheduled="2026-12-05">
+<td><input type="checkbox" data-select-row value="JOB-1041" aria-label="Select JOB-1041"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Quarterly generator service</button><und-text size="xs" tone="muted" block>JOB-1041</und-text></th>
+<td data-col="customer">Menon Foods</td><td data-col="technician">Asha Rao</td>
+<td data-col="status"><und-badge tone="info" variant="soft" size="sm">Scheduled</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="warning"></und-status-dot>High</span></td>
+<td data-col="quoted" data-sort-value="69250" class="tpl-table-filter__num">₹69,250</td><td data-col="scheduled" data-sort-value="2026-12-05">5 Dec 2026</td></tr>
+<tr data-id="JOB-1042" data-summary="Fix flickering shop-floor lights" data-customer="Kapoor Hardware" data-technician="Kabir Shah" data-status="in-progress" data-priority="urgent" data-quoted="58000" data-scheduled="2026-12-08">
+<td><input type="checkbox" data-select-row value="JOB-1042" aria-label="Select JOB-1042"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Fix flickering shop-floor lights</button><und-text size="xs" tone="muted" block>JOB-1042</und-text></th>
+<td data-col="customer">Kapoor Hardware</td><td data-col="technician">Kabir Shah</td>
+<td data-col="status"><und-badge tone="accent" variant="soft" size="sm">In progress</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="danger"></und-status-dot>Urgent</span></td>
+<td data-col="quoted" data-sort-value="58000" class="tpl-table-filter__num">₹58,000</td><td data-col="scheduled" data-sort-value="2026-12-08">8 Dec 2026</td></tr>
+<tr data-id="JOB-1043" data-summary="Install CCTV at loading bay" data-customer="Kapoor Hardware" data-technician="Divya Nair" data-status="scheduled" data-priority="high" data-quoted="58750" data-scheduled="2026-12-11">
+<td><input type="checkbox" data-select-row value="JOB-1043" aria-label="Select JOB-1043"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Install CCTV at loading bay</button><und-text size="xs" tone="muted" block>JOB-1043</und-text></th>
+<td data-col="customer">Kapoor Hardware</td><td data-col="technician">Divya Nair</td>
+<td data-col="status"><und-badge tone="info" variant="soft" size="sm">Scheduled</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="warning"></und-status-dot>High</span></td>
+<td data-col="quoted" data-sort-value="58750" class="tpl-table-filter__num">₹58,750</td><td data-col="scheduled" data-sort-value="2026-12-11">11 Dec 2026</td></tr>
+<tr data-id="JOB-1044" data-summary="Annual fire extinguisher check" data-customer="Kapoor Hardware" data-technician="Ravi Menon" data-status="scheduled" data-priority="normal" data-quoted="85000" data-scheduled="2026-12-14">
+<td><input type="checkbox" data-select-row value="JOB-1044" aria-label="Select JOB-1044"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Annual fire extinguisher check</button><und-text size="xs" tone="muted" block>JOB-1044</und-text></th>
+<td data-col="customer">Kapoor Hardware</td><td data-col="technician">Ravi Menon</td>
+<td data-col="status"><und-badge tone="info" variant="soft" size="sm">Scheduled</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="neutral"></und-status-dot>Normal</span></td>
+<td data-col="quoted" data-sort-value="85000" class="tpl-table-filter__num">₹85,000</td><td data-col="scheduled" data-sort-value="2026-12-14">14 Dec 2026</td></tr>
+<tr data-id="JOB-1045" data-summary="Repair rolling shutter motor" data-customer="Menon Foods" data-technician="Kabir Shah" data-status="scheduled" data-priority="normal" data-quoted="10750" data-scheduled="2026-12-17">
+<td><input type="checkbox" data-select-row value="JOB-1045" aria-label="Select JOB-1045"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Repair rolling shutter motor</button><und-text size="xs" tone="muted" block>JOB-1045</und-text></th>
+<td data-col="customer">Menon Foods</td><td data-col="technician">Kabir Shah</td>
+<td data-col="status"><und-badge tone="info" variant="soft" size="sm">Scheduled</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="neutral"></und-status-dot>Normal</span></td>
+<td data-col="quoted" data-sort-value="10750" class="tpl-table-filter__num">₹10,750</td><td data-col="scheduled" data-sort-value="2026-12-17">17 Dec 2026</td></tr>
+<tr data-id="JOB-1046" data-summary="Air-conditioner gas refill" data-customer="Menon Foods" data-technician="Ravi Menon" data-status="in-progress" data-priority="urgent" data-quoted="41500" data-scheduled="2026-12-20">
+<td><input type="checkbox" data-select-row value="JOB-1046" aria-label="Select JOB-1046"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Air-conditioner gas refill</button><und-text size="xs" tone="muted" block>JOB-1046</und-text></th>
+<td data-col="customer">Menon Foods</td><td data-col="technician">Ravi Menon</td>
+<td data-col="status"><und-badge tone="accent" variant="soft" size="sm">In progress</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="danger"></und-status-dot>Urgent</span></td>
+<td data-col="quoted" data-sort-value="41500" class="tpl-table-filter__num">₹41,500</td><td data-col="scheduled" data-sort-value="2026-12-20">20 Dec 2026</td></tr>
+<tr data-id="JOB-1047" data-summary="Water purifier filter change" data-customer="Menon Foods" data-technician="Asha Rao" data-status="completed" data-priority="high" data-quoted="77500" data-scheduled="2026-12-23">
+<td><input type="checkbox" data-select-row value="JOB-1047" aria-label="Select JOB-1047"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Water purifier filter change</button><und-text size="xs" tone="muted" block>JOB-1047</und-text></th>
+<td data-col="customer">Menon Foods</td><td data-col="technician">Asha Rao</td>
+<td data-col="status"><und-badge tone="success" variant="soft" size="sm">Completed</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="warning"></und-status-dot>High</span></td>
+<td data-col="quoted" data-sort-value="77500" class="tpl-table-filter__num">₹77,500</td><td data-col="scheduled" data-sort-value="2026-12-23">23 Dec 2026</td></tr>
+<tr data-id="JOB-1048" data-summary="Inverter battery replacement" data-customer="Rao Enterprises" data-technician="Ravi Menon" data-status="on-hold" data-priority="normal" data-quoted="17500" data-scheduled="2026-12-26">
+<td><input type="checkbox" data-select-row value="JOB-1048" aria-label="Select JOB-1048"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Inverter battery replacement</button><und-text size="xs" tone="muted" block>JOB-1048</und-text></th>
+<td data-col="customer">Rao Enterprises</td><td data-col="technician">Ravi Menon</td>
+<td data-col="status"><und-badge tone="neutral" variant="soft" size="sm">On hold</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="neutral"></und-status-dot>Normal</span></td>
+<td data-col="quoted" data-sort-value="17500" class="tpl-table-filter__num">₹17,500</td><td data-col="scheduled" data-sort-value="2026-12-26">26 Dec 2026</td></tr>
+<tr data-id="JOB-1049" data-summary="Network cabling for new counter" data-customer="Kapoor Hardware" data-technician="Divya Nair" data-status="in-progress" data-priority="high" data-quoted="12500" data-scheduled="2026-12-03">
+<td><input type="checkbox" data-select-row value="JOB-1049" aria-label="Select JOB-1049"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Network cabling for new counter</button><und-text size="xs" tone="muted" block>JOB-1049</und-text></th>
+<td data-col="customer">Kapoor Hardware</td><td data-col="technician">Divya Nair</td>
+<td data-col="status"><und-badge tone="accent" variant="soft" size="sm">In progress</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="warning"></und-status-dot>High</span></td>
+<td data-col="quoted" data-sort-value="12500" class="tpl-table-filter__num">₹12,500</td><td data-col="scheduled" data-sort-value="2026-12-03">3 Dec 2026</td></tr>
+<tr data-id="JOB-1050" data-summary="Pest control, warehouse" data-customer="Iyer and Sons" data-technician="Kabir Shah" data-status="scheduled" data-priority="normal" data-quoted="91500" data-scheduled="2026-12-06">
+<td><input type="checkbox" data-select-row value="JOB-1050" aria-label="Select JOB-1050"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Pest control, warehouse</button><und-text size="xs" tone="muted" block>JOB-1050</und-text></th>
+<td data-col="customer">Iyer and Sons</td><td data-col="technician">Kabir Shah</td>
+<td data-col="status"><und-badge tone="info" variant="soft" size="sm">Scheduled</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="neutral"></und-status-dot>Normal</span></td>
+<td data-col="quoted" data-sort-value="91500" class="tpl-table-filter__num">₹91,500</td><td data-col="scheduled" data-sort-value="2026-12-06">6 Dec 2026</td></tr>
+<tr data-id="JOB-1051" data-summary="Calibrate weighing scales" data-customer="Shah Pharmacy" data-technician="Divya Nair" data-status="completed" data-priority="high" data-quoted="62500" data-scheduled="2026-12-09">
+<td><input type="checkbox" data-select-row value="JOB-1051" aria-label="Select JOB-1051"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Calibrate weighing scales</button><und-text size="xs" tone="muted" block>JOB-1051</und-text></th>
+<td data-col="customer">Shah Pharmacy</td><td data-col="technician">Divya Nair</td>
+<td data-col="status"><und-badge tone="success" variant="soft" size="sm">Completed</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="warning"></und-status-dot>High</span></td>
+<td data-col="quoted" data-sort-value="62500" class="tpl-table-filter__num">₹62,500</td><td data-col="scheduled" data-sort-value="2026-12-09">9 Dec 2026</td></tr>
+<tr data-id="JOB-1052" data-summary="Diagnose billing printer jam" data-customer="Iyer and Sons" data-technician="Ravi Menon" data-status="overdue" data-priority="high" data-quoted="93750" data-scheduled="2026-12-12">
+<td><input type="checkbox" data-select-row value="JOB-1052" aria-label="Select JOB-1052"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Diagnose billing printer jam</button><und-text size="xs" tone="muted" block>JOB-1052</und-text></th>
+<td data-col="customer">Iyer and Sons</td><td data-col="technician">Ravi Menon</td>
+<td data-col="status"><und-badge tone="danger" variant="soft" size="sm">Overdue</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="warning"></und-status-dot>High</span></td>
+<td data-col="quoted" data-sort-value="93750" class="tpl-table-filter__num">₹93,750</td><td data-col="scheduled" data-sort-value="2026-12-12">12 Dec 2026</td></tr>
+<tr data-id="JOB-1053" data-summary="Seal roof leak, east wing" data-customer="Menon Foods" data-technician="Meera Iyer" data-status="in-progress" data-priority="urgent" data-quoted="71500" data-scheduled="2026-12-15">
+<td><input type="checkbox" data-select-row value="JOB-1053" aria-label="Select JOB-1053"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Seal roof leak, east wing</button><und-text size="xs" tone="muted" block>JOB-1053</und-text></th>
+<td data-col="customer">Menon Foods</td><td data-col="technician">Meera Iyer</td>
+<td data-col="status"><und-badge tone="accent" variant="soft" size="sm">In progress</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="danger"></und-status-dot>Urgent</span></td>
+<td data-col="quoted" data-sort-value="71500" class="tpl-table-filter__num">₹71,500</td><td data-col="scheduled" data-sort-value="2026-12-15">15 Dec 2026</td></tr>
+<tr data-id="JOB-1054" data-summary="Upgrade electrical panel" data-customer="Rao Enterprises" data-technician="Kabir Shah" data-status="completed" data-priority="high" data-quoted="41250" data-scheduled="2026-12-18">
+<td><input type="checkbox" data-select-row value="JOB-1054" aria-label="Select JOB-1054"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Upgrade electrical panel</button><und-text size="xs" tone="muted" block>JOB-1054</und-text></th>
+<td data-col="customer">Rao Enterprises</td><td data-col="technician">Kabir Shah</td>
+<td data-col="status"><und-badge tone="success" variant="soft" size="sm">Completed</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="warning"></und-status-dot>High</span></td>
+<td data-col="quoted" data-sort-value="41250" class="tpl-table-filter__num">₹41,250</td><td data-col="scheduled" data-sort-value="2026-12-18">18 Dec 2026</td></tr>
+<tr data-id="JOB-1055" data-summary="Service lift, block B" data-customer="Menon Foods" data-technician="Kabir Shah" data-status="scheduled" data-priority="urgent" data-quoted="25500" data-scheduled="2026-12-21">
+<td><input type="checkbox" data-select-row value="JOB-1055" aria-label="Select JOB-1055"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Service lift, block B</button><und-text size="xs" tone="muted" block>JOB-1055</und-text></th>
+<td data-col="customer">Menon Foods</td><td data-col="technician">Kabir Shah</td>
+<td data-col="status"><und-badge tone="info" variant="soft" size="sm">Scheduled</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="danger"></und-status-dot>Urgent</span></td>
+<td data-col="quoted" data-sort-value="25500" class="tpl-table-filter__num">₹25,500</td><td data-col="scheduled" data-sort-value="2026-12-21">21 Dec 2026</td></tr>
+<tr data-id="JOB-1056" data-summary="Replace CCTV hard disk" data-customer="Shah Pharmacy" data-technician="Kabir Shah" data-status="overdue" data-priority="high" data-quoted="9500" data-scheduled="2026-12-24" data-later>
+<td><input type="checkbox" data-select-row value="JOB-1056" aria-label="Select JOB-1056"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Replace CCTV hard disk</button><und-text size="xs" tone="muted" block>JOB-1056</und-text></th>
+<td data-col="customer">Shah Pharmacy</td><td data-col="technician">Kabir Shah</td>
+<td data-col="status"><und-badge tone="danger" variant="soft" size="sm">Overdue</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="warning"></und-status-dot>High</span></td>
+<td data-col="quoted" data-sort-value="9500" class="tpl-table-filter__num">₹9,500</td><td data-col="scheduled" data-sort-value="2026-12-24">24 Dec 2026</td></tr>
+<tr data-id="JOB-1057" data-summary="Clean overhead water tank" data-customer="Menon Foods" data-technician="Meera Iyer" data-status="scheduled" data-priority="normal" data-quoted="48000" data-scheduled="2026-12-27" data-later>
+<td><input type="checkbox" data-select-row value="JOB-1057" aria-label="Select JOB-1057"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Clean overhead water tank</button><und-text size="xs" tone="muted" block>JOB-1057</und-text></th>
+<td data-col="customer">Menon Foods</td><td data-col="technician">Meera Iyer</td>
+<td data-col="status"><und-badge tone="info" variant="soft" size="sm">Scheduled</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="neutral"></und-status-dot>Normal</span></td>
+<td data-col="quoted" data-sort-value="48000" class="tpl-table-filter__num">₹48,000</td><td data-col="scheduled" data-sort-value="2026-12-27">27 Dec 2026</td></tr>
+<tr data-id="JOB-1058" data-summary="Fix point-of-sale tablet dock" data-customer="Shah Pharmacy" data-technician="Divya Nair" data-status="overdue" data-priority="normal" data-quoted="62750" data-scheduled="2026-12-04" data-later>
+<td><input type="checkbox" data-select-row value="JOB-1058" aria-label="Select JOB-1058"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Fix point-of-sale tablet dock</button><und-text size="xs" tone="muted" block>JOB-1058</und-text></th>
+<td data-col="customer">Shah Pharmacy</td><td data-col="technician">Divya Nair</td>
+<td data-col="status"><und-badge tone="danger" variant="soft" size="sm">Overdue</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="neutral"></und-status-dot>Normal</span></td>
+<td data-col="quoted" data-sort-value="62750" class="tpl-table-filter__num">₹62,750</td><td data-col="scheduled" data-sort-value="2026-12-04">4 Dec 2026</td></tr>
+<tr data-id="JOB-1059" data-summary="Install exhaust fans in kitchen" data-customer="Nair Textiles" data-technician="Kabir Shah" data-status="scheduled" data-priority="urgent" data-quoted="93500" data-scheduled="2026-12-07" data-later>
+<td><input type="checkbox" data-select-row value="JOB-1059" aria-label="Select JOB-1059"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Install exhaust fans in kitchen</button><und-text size="xs" tone="muted" block>JOB-1059</und-text></th>
+<td data-col="customer">Nair Textiles</td><td data-col="technician">Kabir Shah</td>
+<td data-col="status"><und-badge tone="info" variant="soft" size="sm">Scheduled</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="danger"></und-status-dot>Urgent</span></td>
+<td data-col="quoted" data-sort-value="93500" class="tpl-table-filter__num">₹93,500</td><td data-col="scheduled" data-sort-value="2026-12-07">7 Dec 2026</td></tr>
+<tr data-id="JOB-1060" data-summary="Repaint compound wall" data-customer="Rao Enterprises" data-technician="Meera Iyer" data-status="scheduled" data-priority="urgent" data-quoted="87250" data-scheduled="2026-12-10" data-later>
+<td><input type="checkbox" data-select-row value="JOB-1060" aria-label="Select JOB-1060"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Repaint compound wall</button><und-text size="xs" tone="muted" block>JOB-1060</und-text></th>
+<td data-col="customer">Rao Enterprises</td><td data-col="technician">Meera Iyer</td>
+<td data-col="status"><und-badge tone="info" variant="soft" size="sm">Scheduled</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="danger"></und-status-dot>Urgent</span></td>
+<td data-col="quoted" data-sort-value="87250" class="tpl-table-filter__num">₹87,250</td><td data-col="scheduled" data-sort-value="2026-12-10">10 Dec 2026</td></tr>
+<tr data-id="JOB-1061" data-summary="Test earthing and surge protection" data-customer="Rao Enterprises" data-technician="Kabir Shah" data-status="completed" data-priority="high" data-quoted="90000" data-scheduled="2026-12-13" data-later>
+<td><input type="checkbox" data-select-row value="JOB-1061" aria-label="Select JOB-1061"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Test earthing and surge protection</button><und-text size="xs" tone="muted" block>JOB-1061</und-text></th>
+<td data-col="customer">Rao Enterprises</td><td data-col="technician">Kabir Shah</td>
+<td data-col="status"><und-badge tone="success" variant="soft" size="sm">Completed</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="warning"></und-status-dot>High</span></td>
+<td data-col="quoted" data-sort-value="90000" class="tpl-table-filter__num">₹90,000</td><td data-col="scheduled" data-sort-value="2026-12-13">13 Dec 2026</td></tr>
+<tr data-id="JOB-1062" data-summary="Replace cracked floor tiles" data-customer="Shah Pharmacy" data-technician="Meera Iyer" data-status="overdue" data-priority="urgent" data-quoted="26000" data-scheduled="2026-12-16" data-later>
+<td><input type="checkbox" data-select-row value="JOB-1062" aria-label="Select JOB-1062"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Replace cracked floor tiles</button><und-text size="xs" tone="muted" block>JOB-1062</und-text></th>
+<td data-col="customer">Shah Pharmacy</td><td data-col="technician">Meera Iyer</td>
+<td data-col="status"><und-badge tone="danger" variant="soft" size="sm">Overdue</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="danger"></und-status-dot>Urgent</span></td>
+<td data-col="quoted" data-sort-value="26000" class="tpl-table-filter__num">₹26,000</td><td data-col="scheduled" data-sort-value="2026-12-16">16 Dec 2026</td></tr>
+<tr data-id="JOB-1063" data-summary="Fix intercom, front desk" data-customer="Kapoor Hardware" data-technician="Ravi Menon" data-status="scheduled" data-priority="normal" data-quoted="41250" data-scheduled="2026-12-19" data-later>
+<td><input type="checkbox" data-select-row value="JOB-1063" aria-label="Select JOB-1063"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Fix intercom, front desk</button><und-text size="xs" tone="muted" block>JOB-1063</und-text></th>
+<td data-col="customer">Kapoor Hardware</td><td data-col="technician">Ravi Menon</td>
+<td data-col="status"><und-badge tone="info" variant="soft" size="sm">Scheduled</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="neutral"></und-status-dot>Normal</span></td>
+<td data-col="quoted" data-sort-value="41250" class="tpl-table-filter__num">₹41,250</td><td data-col="scheduled" data-sort-value="2026-12-19">19 Dec 2026</td></tr>
+<tr data-id="JOB-1064" data-summary="Service diesel pump" data-customer="Iyer and Sons" data-technician="Kabir Shah" data-status="in-progress" data-priority="normal" data-quoted="54500" data-scheduled="2026-12-22" data-later>
+<td><input type="checkbox" data-select-row value="JOB-1064" aria-label="Select JOB-1064"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Service diesel pump</button><und-text size="xs" tone="muted" block>JOB-1064</und-text></th>
+<td data-col="customer">Iyer and Sons</td><td data-col="technician">Kabir Shah</td>
+<td data-col="status"><und-badge tone="accent" variant="soft" size="sm">In progress</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="neutral"></und-status-dot>Normal</span></td>
+<td data-col="quoted" data-sort-value="54500" class="tpl-table-filter__num">₹54,500</td><td data-col="scheduled" data-sort-value="2026-12-22">22 Dec 2026</td></tr>
+<tr data-id="JOB-1065" data-summary="Repair loading dock leveller" data-customer="Iyer and Sons" data-technician="Kabir Shah" data-status="completed" data-priority="urgent" data-quoted="55750" data-scheduled="2026-12-25" data-later>
+<td><input type="checkbox" data-select-row value="JOB-1065" aria-label="Select JOB-1065"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Repair loading dock leveller</button><und-text size="xs" tone="muted" block>JOB-1065</und-text></th>
+<td data-col="customer">Iyer and Sons</td><td data-col="technician">Kabir Shah</td>
+<td data-col="status"><und-badge tone="success" variant="soft" size="sm">Completed</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="danger"></und-status-dot>Urgent</span></td>
+<td data-col="quoted" data-sort-value="55750" class="tpl-table-filter__num">₹55,750</td><td data-col="scheduled" data-sort-value="2026-12-25">25 Dec 2026</td></tr>
+<tr data-id="JOB-1066" data-summary="Replace emergency exit signage" data-customer="Shah Pharmacy" data-technician="Divya Nair" data-status="on-hold" data-priority="high" data-quoted="40000" data-scheduled="2026-12-02" data-later>
+<td><input type="checkbox" data-select-row value="JOB-1066" aria-label="Select JOB-1066"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Replace emergency exit signage</button><und-text size="xs" tone="muted" block>JOB-1066</und-text></th>
+<td data-col="customer">Shah Pharmacy</td><td data-col="technician">Divya Nair</td>
+<td data-col="status"><und-badge tone="neutral" variant="soft" size="sm">On hold</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="warning"></und-status-dot>High</span></td>
+<td data-col="quoted" data-sort-value="40000" class="tpl-table-filter__num">₹40,000</td><td data-col="scheduled" data-sort-value="2026-12-02">2 Dec 2026</td></tr>
+<tr data-id="JOB-1067" data-summary="Tune solar inverter" data-customer="Rao Enterprises" data-technician="Kabir Shah" data-status="completed" data-priority="high" data-quoted="34000" data-scheduled="2026-12-05" data-later>
+<td><input type="checkbox" data-select-row value="JOB-1067" aria-label="Select JOB-1067"></td>
+<th scope="row" data-col="summary"><button type="button" class="tpl-table-filter__link" data-open>Tune solar inverter</button><und-text size="xs" tone="muted" block>JOB-1067</und-text></th>
+<td data-col="customer">Rao Enterprises</td><td data-col="technician">Kabir Shah</td>
+<td data-col="status"><und-badge tone="success" variant="soft" size="sm">Completed</und-badge></td>
+<td data-col="priority"><span class="tpl-table-filter__pri"><und-status-dot tone="warning"></und-status-dot>High</span></td>
+<td data-col="quoted" data-sort-value="34000" class="tpl-table-filter__num">₹34,000</td><td data-col="scheduled" data-sort-value="2026-12-05">5 Dec 2026</td></tr>
         </tbody>
       </table>
     </und-table>
+    <div class="tpl-table-filter__more"><und-text size="sm" tone="muted" data-shown>Showing 16 of 28 jobs</und-text><und-button variant="secondary" size="sm" data-more>Show more jobs</und-button></div>
+    <und-empty-state heading="No jobs match these filters" description="Remove a filter or clear the query to see every job." data-empty hidden></und-empty-state>
+    <und-toaster></und-toaster>
   </section>
-  <aside class="tpl-table-filter__detail" aria-label="Ticket details">
-    <und-heading level="2" size="sm" data-title>Select a ticket</und-heading>
+  <aside class="tpl-table-filter__detail" aria-label="Job details">
+    <und-heading level="2" size="sm" data-title>Select a job</und-heading>
     <und-metadata-list divided>
-      <und-metadata-item label="Status" data-f-status>None</und-metadata-item>
-      <und-metadata-item label="Owner" data-f-owner>None</und-metadata-item>
-      <und-metadata-item label="Priority" data-f-pri>None</und-metadata-item>
+      <und-metadata-item label="Job ID"><span data-f-id>-</span></und-metadata-item>
+      <und-metadata-item label="Customer"><span data-f-customer>-</span></und-metadata-item>
+      <und-metadata-item label="Technician"><span data-f-technician>-</span></und-metadata-item>
+      <und-metadata-item label="Status"><span data-f-status>-</span></und-metadata-item>
+      <und-metadata-item label="Priority"><span data-f-priority>-</span></und-metadata-item>
+      <und-metadata-item label="Quote"><span data-f-quoted>-</span></und-metadata-item>
+      <und-metadata-item label="Scheduled"><span data-f-scheduled>-</span></und-metadata-item>
     </und-metadata-list>
   </aside>
 </main>

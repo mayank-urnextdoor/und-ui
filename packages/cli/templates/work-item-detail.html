@@ -1,37 +1,56 @@
-<!-- template: {"title": "Work item detail", "category": "Tools", "description": "A tracked item in two columns: title with status, description, subtask checklist with progress, attachments and a comment feed, plus a property rail."} -->
+<!-- template: {"title": "Work item detail", "category": "Tools", "description": "A tracked item in two columns: editable title, description and subtasks with progress and add or remove, attachments, an activity feed that records every change and accepts comments, and a properties panel for status, assignee, priority, labels, sprint and due date."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-work-item-detail">
   <div class="tpl-work-item-detail__main">
     <und-breadcrumb label="Breadcrumb"><und-breadcrumb-item href="#">Projects</und-breadcrumb-item><und-breadcrumb-item href="#">Billing</und-breadcrumb-item><und-breadcrumb-item current>BIL-482</und-breadcrumb-item></und-breadcrumb>
     <header class="tpl-work-item-detail__head">
-      <und-heading level="1" size="lg">Add GST report export</und-heading>
-      <und-select size="sm" aria-label="Status"><select data-status><option>To do</option><option selected>In progress</option><option>In review</option><option>Done</option></select></und-select>
+      <und-heading level="1" size="lg" data-title>Add GST report export</und-heading>
+      <und-stack direction="row" gap="1" align-items="center">
+        <und-toggle-button label="Watch" size="sm" data-watch><und-icon slot="icon" name="eye"></und-icon>Watch</und-toggle-button>
+        <und-button variant="ghost" tone="neutral" size="sm" data-share><und-icon slot="icon" name="share-2"></und-icon>Share</und-button>
+        <und-more-menu trigger-label="More actions"><und-menu-item value="edit">Rename</und-menu-item><und-menu-item value="duplicate">Duplicate</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item value="delete">Delete</und-menu-item></und-more-menu>
+      </und-stack>
     </header>
-    <section aria-labelledby="tpl-wi-desc"><und-heading level="2" size="sm" id="tpl-wi-desc">Description</und-heading>
-      <p class="tpl-work-item-detail__text">Finance needs a monthly GST report as a CSV file, grouped by HSN code and rate. The totals must match the filed return to the rupee, so rounding is applied per invoice line and not per report.</p></section>
-    <section aria-labelledby="tpl-wi-sub"><und-heading level="2" size="sm" id="tpl-wi-sub">Subtasks</und-heading>
-      <und-progress value="2" max="4" label="Subtasks done" data-progress></und-progress>
-      <ul class="tpl-work-item-detail__subs"><li><und-checkbox label="Draft the GST export spec" checked data-sub></und-checkbox></li><li><und-checkbox label="Review the spec with finance" checked data-sub></und-checkbox></li><li><und-checkbox label="Build the CSV export" data-sub></und-checkbox></li><li><und-checkbox label="Write tests for rounding" data-sub></und-checkbox></li></ul></section>
-    <section aria-labelledby="tpl-wi-att"><und-heading level="2" size="sm" id="tpl-wi-att">Attachments</und-heading>
-      <ul class="tpl-work-item-detail__files"><li><und-icon name="file-text" aria-hidden="true"></und-icon> gst-report-sample.csv <und-text size="xs" tone="muted">14 KB</und-text></li><li><und-icon name="file-text" aria-hidden="true"></und-icon> rounding-rules.pdf <und-text size="xs" tone="muted">212 KB</und-text></li></ul></section>
-    <section aria-labelledby="tpl-wi-act"><und-heading level="2" size="sm" id="tpl-wi-act">Activity</und-heading>
-      <ol class="tpl-work-item-detail__feed" data-feed>
-        <li><und-avatar name="Meera Iyer" size="sm"></und-avatar><div><strong>Meera Iyer</strong> <und-text size="xs" tone="muted">2 h ago</und-text><p>The sample file matches the October return. Moving on to the rounding tests.</p></div></li>
-        <li><und-avatar name="Ravi Menon" size="sm"></und-avatar><div><strong>Ravi Menon</strong> <und-text size="xs" tone="muted">Yesterday</und-text><p>Spec approved by finance with one change: include the cess column.</p></div></li>
-      </ol>
-      <form class="tpl-work-item-detail__comment" data-comment novalidate>
-        <und-textarea label="Add a comment" rows="3" placeholder="Write a comment"></und-textarea>
-        <und-button type="submit" tone="primary" size="sm">Comment</und-button>
-      </form></section>
+    <und-banner tone="warning" hidden data-deleted>This item was deleted. <und-button slot="actions" variant="link" size="sm" data-restore>Restore</und-button></und-banner>
+    <div class="tpl-work-item-detail__rename" hidden data-rename><und-text-field label="Title" label-hidden size="sm" data-title-input></und-text-field><und-button variant="primary" size="sm" data-title-save>Save</und-button><und-button variant="ghost" tone="neutral" size="sm" data-title-cancel>Cancel</und-button></div>
+    <section aria-labelledby="tpl-wi-desc">
+      <und-heading level="2" size="sm" id="tpl-wi-desc">Description</und-heading>
+      <p class="tpl-work-item-detail__text">Finance needs a monthly GST report as a CSV file, grouped by HSN code and rate. The totals must match the filed return to the rupee, so rounding is applied per invoice line and not on the grand total. Include the cess column for the items that carry it.</p>
+    </section>
+    <section aria-labelledby="tpl-wi-sub">
+      <und-heading level="2" size="sm" id="tpl-wi-sub">Subtasks <und-badge size="sm" variant="soft" tone="neutral" data-sub-count></und-badge></und-heading>
+      <und-progress value="0" max="1" label="Subtasks done" data-progress></und-progress>
+      <ul class="tpl-work-item-detail__subs" data-subs></ul>
+      <div class="tpl-work-item-detail__add"><und-text-field label="Add a subtask" label-hidden placeholder="Add a subtask" size="sm" data-sub-input></und-text-field><und-button variant="outline" tone="neutral" size="sm" data-sub-add>Add</und-button></div>
+    </section>
+    <section aria-labelledby="tpl-wi-att">
+      <und-heading level="2" size="sm" id="tpl-wi-att">Attachments</und-heading>
+      <ul class="tpl-work-item-detail__files" data-files></ul>
+      <und-button variant="outline" tone="neutral" size="sm" data-attach><und-icon slot="icon" name="paperclip"></und-icon>Add attachment</und-button>
+    </section>
+    <section aria-labelledby="tpl-wi-act">
+      <und-heading level="2" size="sm" id="tpl-wi-act">Activity</und-heading>
+      <ol class="tpl-work-item-detail__feed" data-feed></ol>
+      <form data-comment class="tpl-work-item-detail__comment"><und-avatar name="Asha Rao" size="sm"></und-avatar><und-textarea label="Add a comment" label-hidden placeholder="Write a comment" rows="2"></und-textarea><und-button type="submit" variant="primary" size="sm">Comment</und-button></form>
+    </section>
   </div>
-  <aside class="tpl-work-item-detail__rail" aria-label="Properties">
+  <aside class="tpl-work-item-detail__side" aria-label="Task details">
+    <und-heading level="2" size="sm">Task details</und-heading>
+    <und-form-layout>
+      <und-select label="Status" size="sm" data-prop="Status"><select><option>To do</option><option selected>In progress</option><option>In review</option><option>Done</option></select></und-select>
+      <und-select label="Assignee" size="sm" data-prop="Assignee"><select><option>Meera Iyer</option><option>Ravi Menon</option><option>Asha Rao</option><option>Dev Malhotra</option><option>Unassigned</option></select></und-select>
+      <und-select label="Priority" size="sm" data-prop="Priority"><select><option>Low</option><option selected>Mid</option><option>High</option></select></und-select>
+      <und-select label="Sprint" size="sm" data-prop="Sprint"><select><option>Sprint 41</option><option selected>Sprint 42</option><option>Sprint 43</option></select></und-select>
+      <und-date-input label="Due date" size="sm" data-prop="Due date" value="2026-12-18"></und-date-input>
+    </und-form-layout>
     <und-metadata-list divided>
-      <und-metadata-item label="Assignee"><span class="tpl-work-item-detail__who"><und-avatar name="Meera Iyer" size="xs"></und-avatar> Meera Iyer</span></und-metadata-item>
-      <und-metadata-item label="Reporter"><span class="tpl-work-item-detail__who"><und-avatar name="Asha Rao" size="xs"></und-avatar> Asha Rao</span></und-metadata-item>
-      <und-metadata-item label="Due"><und-timestamp datetime="2026-12-20" mode="absolute" date-style="medium">20 Dec 2026</und-timestamp></und-metadata-item>
-      <und-metadata-item label="Priority"><und-badge size="sm" tone="warning" variant="soft">High</und-badge></und-metadata-item>
-      <und-metadata-item label="Labels"><und-token>finance</und-token> <und-token>export</und-token></und-metadata-item>
-      <und-metadata-item label="Linked"><und-link href="#">BIL-455 Invoice rounding</und-link></und-metadata-item>
+      <und-metadata-item label="Reporter">Sana Qureshi</und-metadata-item>
+      <und-metadata-item label="Team">Finance tools</und-metadata-item>
+      <und-metadata-item label="Parent">BIL-470, Month-end close</und-metadata-item>
+      <und-metadata-item label="Created">1 December 2026</und-metadata-item>
     </und-metadata-list>
+    <div><und-text size="sm" weight="semibold" block>Labels</und-text><und-stack direction="row" gap="1" wrap data-labels></und-stack></div>
+    <div class="tpl-work-item-detail__add"><und-text-field label="Add a label" label-hidden placeholder="Add a label" size="sm" data-label-input></und-text-field><und-button variant="outline" tone="neutral" size="sm" data-label-add>Add</und-button></div>
   </aside>
+  <und-toaster></und-toaster>
 </main>

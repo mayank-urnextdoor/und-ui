@@ -1,34 +1,114 @@
-<!-- template: {"title": "Inbox table", "category": "Tables", "description": "Two-pane message queue: a list that indexes a reading pane, a draggable divider, a collapsible thread and an inline reply composer."} -->
+<!-- template: {"title": "Inbox table", "category": "Tables", "description": "A two-pane message queue: a searchable, filterable list with stars, unread state and bulk actions, a draggable divider, a reading pane that shows the whole thread as collapsible messages, and a reply composer that adds to the thread."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-table-inbox">
   <section class="tpl-table-inbox__list" id="tpl-ti-list" aria-label="Messages">
-    <und-heading level="1" size="sm">Inbox</und-heading>
-    <und-table label="Messages" density="compact">
+    <header class="tpl-table-inbox__head">
+      <und-heading level="1" size="sm">Inbox <und-badge tone="info" variant="soft" size="sm" data-unread-count>5 unread</und-badge></und-heading>
+      <und-segmented-control label="Show" value="all" size="sm" data-filter><und-segmented-control-item value="all" label="All"></und-segmented-control-item><und-segmented-control-item value="unread" label="Unread"></und-segmented-control-item><und-segmented-control-item value="starred" label="Starred"></und-segmented-control-item></und-segmented-control>
+    </header>
+    <und-text-field type="search" label="Search messages" label-hidden placeholder="Search by sender, subject or text" size="sm" data-search></und-text-field>
+    <und-table label="Messages" density="compact" sticky-header>
+      <div slot="selection" class="tpl-table-inbox__bulk"><und-button size="sm" variant="soft" tone="neutral" data-bulk="read">Mark read</und-button><und-button size="sm" variant="soft" tone="neutral" data-bulk="archive">Archive</und-button><und-button size="sm" variant="soft" tone="danger" data-bulk="delete">Delete</und-button></div>
       <table>
-        <thead><tr><th scope="col"><und-visually-hidden>Message</und-visually-hidden></th></tr></thead>
+        <thead><tr><th scope="col"><input type="checkbox" data-select-all aria-label="Select all messages"></th><th scope="col"><und-visually-hidden>Starred</und-visually-hidden></th><th scope="col"><und-visually-hidden>Message</und-visually-hidden></th><th scope="col"><und-visually-hidden>Received</und-visually-hidden></th></tr></thead>
         <tbody data-body>
-        <tr data-unread data-from="Kavya Reddy" data-subject="Order 2043 has not arrived" data-body="The courier marked it delivered on Friday but nothing reached us. Could you check with the hub in Hyderabad?" data-when="9:12"><td><button type="button" class="tpl-table-inbox__row" aria-pressed="true"><span class="tpl-table-inbox__from">Kavya Reddy</span><span class="tpl-table-inbox__subject">Order 2043 has not arrived</span><span class="tpl-table-inbox__when">9:12</span></button></td></tr>
-        <tr data-from="Imran Khan" data-subject="Invoice copy for September" data-body="Please send a GST invoice for September. We need it before filing on the 20th." data-when="8:40"><td><button type="button" class="tpl-table-inbox__row" aria-pressed="false"><span class="tpl-table-inbox__from">Imran Khan</span><span class="tpl-table-inbox__subject">Invoice copy for September</span><span class="tpl-table-inbox__when">8:40</span></button></td></tr>
-        <tr data-from="Lakshmi Nair" data-subject="Wrong size in my kurta" data-body="I ordered a medium but received a small. Happy to exchange if you can arrange a pickup." data-when="Yesterday"><td><button type="button" class="tpl-table-inbox__row" aria-pressed="false"><span class="tpl-table-inbox__from">Lakshmi Nair</span><span class="tpl-table-inbox__subject">Wrong size in my kurta</span><span class="tpl-table-inbox__when">Yesterday</span></button></td></tr>
-        <tr data-from="Kabir Shah" data-subject="Bulk pricing for 200 units" data-body="We run a weaving co-operative and would like a quote for 200 units of the block-print dupatta." data-when="Yesterday"><td><button type="button" class="tpl-table-inbox__row" aria-pressed="false"><span class="tpl-table-inbox__from">Kabir Shah</span><span class="tpl-table-inbox__subject">Bulk pricing for 200 units</span><span class="tpl-table-inbox__when">Yesterday</span></button></td></tr>
+<tr data-id="0" data-from="Kavya Reddy" data-subject="Order 2043 has not arrived" data-label="Orders" data-unread>
+<td><input type="checkbox" data-select-row value="0" aria-label="Select message from Kavya Reddy"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="false" aria-label="Star Order 2043 has not arrived" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Kavya Reddy</span><span class="tpl-table-inbox__subject">Order 2043 has not arrived</span><span class="tpl-table-inbox__preview">The courier marked it delivered on Friday but nothing reached us. Coul...</span></button></td>
+<td class="tpl-table-inbox__when">9:12</td></tr>
+<tr data-id="1" data-from="Imran Khan" data-subject="Invoice copy for September" data-label="Billing" data-unread data-starred>
+<td><input type="checkbox" data-select-row value="1" aria-label="Select message from Imran Khan"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="true" aria-label="Star Invoice copy for September" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Imran Khan</span><span class="tpl-table-inbox__subject">Invoice copy for September</span><span class="tpl-table-inbox__preview">Please send a GST invoice for September. We need it before filing on t...</span></button></td>
+<td class="tpl-table-inbox__when">8:40</td></tr>
+<tr data-id="2" data-from="Lakshmi Nair" data-subject="Wrong size in my kurta" data-label="Returns">
+<td><input type="checkbox" data-select-row value="2" aria-label="Select message from Lakshmi Nair"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="false" aria-label="Star Wrong size in my kurta" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Lakshmi Nair</span><span class="tpl-table-inbox__subject">Wrong size in my kurta</span><span class="tpl-table-inbox__preview">We can collect it tomorrow between 10 and 1. Please keep the tags on.</span></button></td>
+<td class="tpl-table-inbox__when">Yesterday</td></tr>
+<tr data-id="3" data-from="Kabir Shah" data-subject="Bulk pricing for 200 units" data-label="Sales" data-starred>
+<td><input type="checkbox" data-select-row value="3" aria-label="Select message from Kabir Shah"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="true" aria-label="Star Bulk pricing for 200 units" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Kabir Shah</span><span class="tpl-table-inbox__subject">Bulk pricing for 200 units</span><span class="tpl-table-inbox__preview">We run a weaving co-operative and would like a quote for 200 units of ...</span></button></td>
+<td class="tpl-table-inbox__when">Yesterday</td></tr>
+<tr data-id="4" data-from="Divya Nair" data-subject="Delivery slot for Saturday" data-label="Orders">
+<td><input type="checkbox" data-select-row value="4" aria-label="Select message from Divya Nair"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="false" aria-label="Star Delivery slot for Saturday" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Divya Nair</span><span class="tpl-table-inbox__subject">Delivery slot for Saturday</span><span class="tpl-table-inbox__preview">Can the Saturday delivery be moved to the afternoon? Nobody is home be...</span></button></td>
+<td class="tpl-table-inbox__when">Mon</td></tr>
+<tr data-id="5" data-from="Meera Iyer" data-subject="Festive collection photos" data-label="Marketing">
+<td><input type="checkbox" data-select-row value="5" aria-label="Select message from Meera Iyer"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="false" aria-label="Star Festive collection photos" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Meera Iyer</span><span class="tpl-table-inbox__subject">Festive collection photos</span><span class="tpl-table-inbox__preview">Great, I will pick the hero images tonight.</span></button></td>
+<td class="tpl-table-inbox__when">Mon</td></tr>
+<tr data-id="6" data-from="Rohan Joshi" data-subject="Payment failed on UPI" data-label="Billing" data-unread>
+<td><input type="checkbox" data-select-row value="6" aria-label="Select message from Rohan Joshi"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="false" aria-label="Star Payment failed on UPI" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Rohan Joshi</span><span class="tpl-table-inbox__subject">Payment failed on UPI</span><span class="tpl-table-inbox__preview">My UPI payment was debited but the order shows pending. Reference 4021...</span></button></td>
+<td class="tpl-table-inbox__when">Sun</td></tr>
+<tr data-id="7" data-from="Sneha Patil" data-subject="Gift wrapping for 12 orders" data-label="Orders">
+<td><input type="checkbox" data-select-row value="7" aria-label="Select message from Sneha Patil"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="false" aria-label="Star Gift wrapping for 12 orders" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Sneha Patil</span><span class="tpl-table-inbox__subject">Gift wrapping for 12 orders</span><span class="tpl-table-inbox__preview">We are gifting 12 sets to our staff. Can you wrap them individually an...</span></button></td>
+<td class="tpl-table-inbox__when">Sun</td></tr>
+<tr data-id="8" data-from="Arjun Menon" data-subject="Collaboration with your studio" data-label="Sales" data-starred>
+<td><input type="checkbox" data-select-row value="8" aria-label="Select message from Arjun Menon"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="true" aria-label="Star Collaboration with your studio" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Arjun Menon</span><span class="tpl-table-inbox__subject">Collaboration with your studio</span><span class="tpl-table-inbox__preview">I design for a boutique in Kochi and would love to stock your stoles. ...</span></button></td>
+<td class="tpl-table-inbox__when">Sat</td></tr>
+<tr data-id="9" data-from="Pooja Desai" data-subject="Refund still pending" data-label="Returns" data-unread>
+<td><input type="checkbox" data-select-row value="9" aria-label="Select message from Pooja Desai"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="false" aria-label="Star Refund still pending" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Pooja Desai</span><span class="tpl-table-inbox__subject">Refund still pending</span><span class="tpl-table-inbox__preview">It has been eight days since the return was received. When will the re...</span></button></td>
+<td class="tpl-table-inbox__when">Sat</td></tr>
+<tr data-id="10" data-from="Vikram Rao" data-subject="GSTIN update on account" data-label="Billing">
+<td><input type="checkbox" data-select-row value="10" aria-label="Select message from Vikram Rao"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="false" aria-label="Star GSTIN update on account" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Vikram Rao</span><span class="tpl-table-inbox__subject">GSTIN update on account</span><span class="tpl-table-inbox__preview">Our GSTIN changed after the merger. Please update it on all future inv...</span></button></td>
+<td class="tpl-table-inbox__when">Fri</td></tr>
+<tr data-id="11" data-from="Ananya Kulkarni" data-subject="Loved the dupatta" data-label="Feedback" data-starred>
+<td><input type="checkbox" data-select-row value="11" aria-label="Select message from Ananya Kulkarni"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="true" aria-label="Star Loved the dupatta" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Ananya Kulkarni</span><span class="tpl-table-inbox__subject">Loved the dupatta</span><span class="tpl-table-inbox__preview">Thank you Ananya, that made our day.</span></button></td>
+<td class="tpl-table-inbox__when">Fri</td></tr>
+<tr data-id="12" data-from="Siddharth Bose" data-subject="Courier address change" data-label="Orders">
+<td><input type="checkbox" data-select-row value="12" aria-label="Select message from Siddharth Bose"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="false" aria-label="Star Courier address change" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Siddharth Bose</span><span class="tpl-table-inbox__subject">Courier address change</span><span class="tpl-table-inbox__preview">Please deliver to my office in Kolkata instead. Address in the attache...</span></button></td>
+<td class="tpl-table-inbox__when">Thu</td></tr>
+<tr data-id="13" data-from="Nisha Verma" data-subject="Wholesale catalogue request" data-label="Sales">
+<td><input type="checkbox" data-select-row value="13" aria-label="Select message from Nisha Verma"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="false" aria-label="Star Wholesale catalogue request" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Nisha Verma</span><span class="tpl-table-inbox__subject">Wholesale catalogue request</span><span class="tpl-table-inbox__preview">Could you share the wholesale catalogue and minimum order quantities?</span></button></td>
+<td class="tpl-table-inbox__when">Thu</td></tr>
+<tr data-id="14" data-from="Farhan Ali" data-subject="Stole colour looks different" data-label="Returns" data-unread>
+<td><input type="checkbox" data-select-row value="14" aria-label="Select message from Farhan Ali"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="false" aria-label="Star Stole colour looks different" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Farhan Ali</span><span class="tpl-table-inbox__subject">Stole colour looks different</span><span class="tpl-table-inbox__preview">The sage stole looks greener than the photo. Can I exchange it for the...</span></button></td>
+<td class="tpl-table-inbox__when">Wed</td></tr>
+<tr data-id="15" data-from="Tara Menon" data-subject="Newsletter unsubscribe" data-label="Marketing">
+<td><input type="checkbox" data-select-row value="15" aria-label="Select message from Tara Menon"></td>
+<td><button type="button" class="tpl-table-inbox__star" aria-pressed="false" aria-label="Star Newsletter unsubscribe" data-star><und-icon name="star" aria-hidden="true"></und-icon></button></td>
+<td><button type="button" class="tpl-table-inbox__open" aria-pressed="false" data-open><span class="tpl-table-inbox__from">Tara Menon</span><span class="tpl-table-inbox__subject">Newsletter unsubscribe</span><span class="tpl-table-inbox__preview">Please remove me from the newsletter. I am getting two copies every we...</span></button></td>
+<td class="tpl-table-inbox__when">Wed</td></tr>
         </tbody>
       </table>
     </und-table>
+    <und-text size="sm" tone="muted" role="status" data-count>16 messages</und-text>
   </section>
-  <und-resize-handle for="tpl-ti-list" label="Resize message list" value="40" min="25" max="60"></und-resize-handle>
+  <und-resize-handle for="tpl-ti-list" label="Resize message list" value="42" min="28" max="62"></und-resize-handle>
   <article class="tpl-table-inbox__reader" aria-live="polite">
-    <und-heading level="2" size="md" data-subject>Order 2043 has not arrived</und-heading>
-    <und-collapsible>
-      <details open>
-        <summary><strong data-from>Kavya Reddy</strong> <und-text size="xs" tone="muted" data-when>9:12</und-text></summary>
-        <p data-body>The courier marked it delivered on Friday but nothing reached us. Could you check with the hub in Hyderabad?</p>
-      </details>
-    </und-collapsible>
-    <und-button variant="soft" tone="neutral" size="sm" data-reply>Reply</und-button>
-    <form class="tpl-table-inbox__composer" hidden data-composer>
-      <und-textarea label="Your reply" rows="4" placeholder="Write a reply"></und-textarea>
+    <header class="tpl-table-inbox__reader-head">
+      <und-stack gap="1"><und-heading level="2" size="md" data-subject>Select a message</und-heading><und-text size="sm" tone="muted" data-meta>Nothing is open.</und-text></und-stack>
+      <div class="tpl-table-inbox__actions"><und-button variant="soft" tone="neutral" size="sm" data-reply disabled>Reply</und-button><und-button variant="ghost" tone="neutral" size="sm" data-unread-btn disabled>Mark unread</und-button><und-button variant="ghost" tone="neutral" size="sm" data-archive disabled>Archive</und-button></div>
+    </header>
+    <und-empty-state heading="No message selected" data-none><und-text tone="muted">Pick a message from the list to read the thread.</und-text></und-empty-state>
+    <div class="tpl-table-inbox__thread" data-thread hidden></div>
+    <form class="tpl-table-inbox__composer" hidden data-composer novalidate>
+      <und-textarea label="Your reply" rows="4" placeholder="Write a reply" data-reply-text></und-textarea>
       <div class="tpl-table-inbox__actions"><und-button type="submit" tone="primary" size="sm">Send</und-button><und-button type="button" variant="ghost" tone="neutral" size="sm" data-cancel>Discard</und-button></div>
     </form>
-    <und-text size="sm" tone="muted" role="status" data-sent></und-text>
+    <und-toaster></und-toaster>
   </article>
 </main>

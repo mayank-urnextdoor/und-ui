@@ -31,3 +31,8 @@
 .tpl-theme-showcase__sum dd { margin: 0; font-variant-numeric: tabular-nums; }
 .tpl-theme-showcase__sum-total { font-weight: 600; padding-block-start: var(--und-space-2); border-block-start: 1px solid var(--und-border-subtle); }
 .tpl-theme-showcase__num { text-align: end; font-variant-numeric: tabular-nums; }
+.tpl-theme-showcase [hidden] { display: none; }
+.tpl-theme-showcase__bag { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--und-space-2); }
+.tpl-theme-showcase__bag li { display: grid; grid-template-columns: minmax(0, 1fr) 6rem auto auto; gap: var(--und-space-2); align-items: center; }
+.tpl-theme-showcase__actions { display: flex; gap: var(--und-space-2); align-items: center; }
+.tpl-theme-showcase__stack { display: grid; gap: var(--und-space-3); }

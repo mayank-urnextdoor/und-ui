@@ -1,35 +1,54 @@
-<!-- template: {"title": "Table page", "category": "Tables", "description": "A uniform invoice list under record-level facts, narrowed by search, a scope toggle and a status filter, with totals that follow the visible rows."} -->
+<!-- template: {"title": "Table page", "category": "Tables", "description": "An invoice page: summary metadata, a line-item table with search, category and billing filters, sortable columns, share-of-invoice bars, totals that follow the filter with a partial-view warning, and a dispute dialog that flags a line."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-table-page">
   <header class="tpl-table-page__head">
-    <und-heading level="1" size="lg">Invoices, FY 2026-27</und-heading>
-    <und-metadata-list layout="horizontal">
-      <und-metadata-item label="Account manager">Asha Rao</und-metadata-item>
-      <und-metadata-item label="Region">India</und-metadata-item>
-      <und-metadata-item label="Currency">INR</und-metadata-item>
-    </und-metadata-list>
+    <und-stack gap="2">
+      <und-breadcrumb label="Breadcrumb"><und-breadcrumb-item href="#">Billing</und-breadcrumb-item><und-breadcrumb-item href="#">Invoices</und-breadcrumb-item><und-breadcrumb-item current>INV-2043</und-breadcrumb-item></und-breadcrumb>
+      <und-stack direction="row" align-items="center" gap="3" wrap><und-heading level="1" size="lg">Invoice INV-2043</und-heading><und-badge tone="warning" variant="soft">Due 15 Dec 2026</und-badge></und-stack>
+    </und-stack>
+    <und-stack direction="row" gap="2"><und-button variant="outline" tone="neutral" size="sm" data-note="Your PDF would download here."><und-icon slot="icon" name="download"></und-icon>Download PDF</und-button><und-button variant="primary" size="sm" data-note="Payment would start here.">Pay now</und-button></und-stack>
   </header>
+  <und-metadata-list layout="horizontal" divided>
+    <und-metadata-item label="Billed to">Kaveri Robotics Pvt Ltd</und-metadata-item>
+    <und-metadata-item label="GSTIN">29AAKCK1234F1Z5</und-metadata-item>
+    <und-metadata-item label="Period">1 to 30 November 2026</und-metadata-item>
+    <und-metadata-item label="Issued">1 December 2026</und-metadata-item>
+  </und-metadata-list>
   <div class="tpl-table-page__tools">
-    <und-text-field type="search" aria-label="Search invoices" placeholder="Search invoices" data-search></und-text-field>
-    <und-segmented-control aria-label="Scope" value="all" data-scope>
-      <und-segmented-control-item value="all" label="All"></und-segmented-control-item>
-      <und-segmented-control-item value="open" label="Open"></und-segmented-control-item>
-    </und-segmented-control>
-    <und-select size="sm" aria-label="Status"><select data-status><option value="">Any status</option><option>Paid</option><option>Pending</option><option>Overdue</option></select></und-select>
+    <und-text-field type="search" label="Search line items" label-hidden placeholder="Search line items" size="sm" data-search></und-text-field>
+    <und-segmented-control label="Category" value="all" size="sm" data-cat></und-segmented-control>
+    <und-select label="Billing" size="sm" data-basis><select><option value="">All billing</option><option>Usage</option><option>Fixed</option></select></und-select>
   </div>
-  <und-table label="Invoices">
+  <und-alert tone="warning" hidden data-partial><strong>Filtered view.</strong> These totals are partial and cover only the lines shown. <und-button variant="link" size="sm" data-clear>Clear filters</und-button></und-alert>
+  <und-table label="Line items" sticky-header>
     <table>
-      <thead><tr><th scope="col" aria-sort="none"><button type="button">Invoice</button></th><th scope="col" aria-sort="none"><button type="button">Client</button></th><th scope="col" aria-sort="none"><button type="button">City</button></th><th scope="col">Status</th><th scope="col" aria-sort="none" class="tpl-table-page__num"><button type="button">Amount</button></th></tr></thead>
-      <tbody data-body>
-        <tr data-status="Paid" data-amount="48200"><th scope="row">INV-301</th><td>Sharma Textiles</td><td>Mumbai</td><td><und-badge size="sm" variant="soft" tone="success">Paid</und-badge></td><td class="tpl-table-page__num" data-sort-value="48200">₹48,200</td></tr>
-        <tr data-status="Overdue" data-amount="91500"><th scope="row">INV-302</th><td>Bharat Pay</td><td>Pune</td><td><und-badge size="sm" variant="soft" tone="danger">Overdue</und-badge></td><td class="tpl-table-page__num" data-sort-value="91500">₹91,500</td></tr>
-        <tr data-status="Pending" data-amount="27400"><th scope="row">INV-303</th><td>Dakshin Logistics</td><td>Chennai</td><td><und-badge size="sm" variant="soft" tone="warning">Pending</und-badge></td><td class="tpl-table-page__num" data-sort-value="27400">₹27,400</td></tr>
-        <tr data-status="Paid" data-amount="15800"><th scope="row">INV-304</th><td>Kaveri Foods</td><td>Bengaluru</td><td><und-badge size="sm" variant="soft" tone="success">Paid</und-badge></td><td class="tpl-table-page__num" data-sort-value="15800">₹15,800</td></tr>
-        <tr data-status="Pending" data-amount="33900"><th scope="row">INV-305</th><td>Himalaya Crafts</td><td>Dehradun</td><td><und-badge size="sm" variant="soft" tone="warning">Pending</und-badge></td><td class="tpl-table-page__num" data-sort-value="33900">₹33,900</td></tr>
-        <tr data-status="Overdue" data-amount="12600"><th scope="row">INV-306</th><td>Konkan Spices</td><td>Goa</td><td><und-badge size="sm" variant="soft" tone="danger">Overdue</und-badge></td><td class="tpl-table-page__num" data-sort-value="12600">₹12,600</td></tr>
-        <tr data-status="Paid" data-amount="120000"><th scope="row">INV-307</th><td>Narmada Steel</td><td>Vadodara</td><td><und-badge size="sm" variant="soft" tone="success">Paid</und-badge></td><td class="tpl-table-page__num" data-sort-value="120000">₹1,20,000</td></tr>
-      </tbody>
-      <tfoot><tr><th scope="row" colspan="4"><span data-count>7 invoices</span> <und-badge size="sm" variant="soft" tone="warning" hidden data-partial>Filtered total</und-badge></th><td class="tpl-table-page__num" data-total>₹3,49,400</td></tr></tfoot>
+      <thead><tr>
+        <th scope="col" aria-sort="none"><button type="button">Item</button></th>
+        <th scope="col" aria-sort="none"><button type="button">Category</button></th>
+        <th scope="col" aria-sort="none"><button type="button">Billing</button></th>
+        <th scope="col">Calculation</th>
+        <th scope="col" aria-sort="none"><button type="button">Share of invoice</button></th>
+        <th scope="col" aria-sort="none" data-numeric><button type="button">Amount</button></th>
+        <th scope="col"><und-visually-hidden>Actions</und-visually-hidden></th>
+      </tr></thead>
+      <tbody data-body></tbody>
+      <tfoot>
+        <tr><th scope="row" colspan="5">Subtotal</th><td data-numeric data-t="sub"></td><td></td></tr>
+        <tr><th scope="row" colspan="5">GST (18%)</th><td data-numeric data-t="gst"></td><td></td></tr>
+        <tr class="tpl-table-page__due"><th scope="row" colspan="5">Total due</th><td data-numeric data-t="total"></td><td></td></tr>
+      </tfoot>
     </table>
   </und-table>
+  <und-empty-state heading="No matching line items" hidden data-empty>No line matches the filters.<und-button slot="actions" variant="outline" tone="neutral" size="sm" data-clear>Clear filters</und-button></und-empty-state>
+
+  <und-dialog label="Dispute this line" size="sm" data-dialog>
+    <und-text size="sm" data-dispute-item></und-text>
+    <und-form-layout>
+      <und-select label="Reason" data-f="reason"><select><option value="">Choose a reason</option><option>Usage is higher than expected</option><option>Charged twice</option><option>Not part of my plan</option><option>Other</option></select></und-select>
+      <und-textarea label="Details" data-f="note" rows="3"></und-textarea>
+    </und-form-layout>
+    <und-button slot="footer" variant="ghost" tone="neutral" data-cancel>Cancel</und-button>
+    <und-button slot="footer" variant="primary" data-submit>Submit dispute</und-button>
+  </und-dialog>
+  <und-toaster></und-toaster>
 </main>

@@ -1,61 +1,40 @@
-<!-- template: {"title": "Table", "category": "Tables", "description": "Flat table where columns sort, rows select into a bulk-action bar, and each row has an overflow menu."} -->
+<!-- template: {"title": "Table", "category": "Tables", "description": "A members table with search, role and status filters, sortable columns, row selection with bulk remove and undo, per-row menus, pagination, and an invite dialog that validates before it adds a row."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-table">
   <header class="tpl-table__head">
-    <und-heading level="1" size="lg">Orders</und-heading>
-    <und-button tone="primary" size="sm">New order</und-button>
+    <und-stack gap="1"><und-heading level="1" size="lg">Members</und-heading><und-text size="sm" tone="muted" role="status" data-count></und-text></und-stack>
+    <und-button variant="primary" size="sm" data-invite><und-icon slot="icon" name="plus"></und-icon>Invite member</und-button>
   </header>
-  <und-table label="Recent orders" sticky-header>
-    <div slot="selection" class="tpl-table__bulk"><und-button size="sm" variant="soft" tone="neutral" data-bulk="export">Export</und-button><und-button size="sm" variant="soft" tone="danger" data-bulk="delete">Delete</und-button></div>
+  <div class="tpl-table__tools">
+    <und-text-field type="search" label="Search members" label-hidden placeholder="Search by name or email" size="sm" data-search></und-text-field>
+    <und-select label="Role" size="sm" data-role><select><option value="">All roles</option><option>Owner</option><option>Admin</option><option>Editor</option><option>Viewer</option></select></und-select>
+    <und-select label="Status" size="sm" data-status><select><option value="">All statuses</option><option>Active</option><option>Invited</option><option>Suspended</option></select></und-select>
+  </div>
+  <und-table label="Members" sticky-header>
+    <div slot="selection" class="tpl-table__bulk"><und-button size="sm" variant="soft" tone="neutral" data-bulk="role">Make viewers</und-button><und-button size="sm" variant="soft" tone="danger" data-bulk="remove">Remove</und-button></div>
     <table>
       <thead><tr>
-        <th scope="col"><input type="checkbox" data-select-all aria-label="Select all orders"></th>
-        <th scope="col" aria-sort="none"><button type="button">Order</button></th><th scope="col" aria-sort="none"><button type="button">Customer</button></th><th scope="col" aria-sort="none"><button type="button">Status</button></th><th scope="col" aria-sort="none" class="tpl-table__num"><button type="button">Amount</button></th><th scope="col" aria-sort="none"><button type="button">Date</button></th>
+        <th scope="col"><input type="checkbox" data-select-all aria-label="Select all members on this page"></th>
+        <th scope="col" aria-sort="none"><button type="button">Member</button></th>
+        <th scope="col" aria-sort="none"><button type="button">Role</button></th>
+        <th scope="col" aria-sort="none"><button type="button">Status</button></th>
+        <th scope="col" aria-sort="none"><button type="button">Last active</button></th>
         <th scope="col"><und-visually-hidden>Actions</und-visually-hidden></th>
       </tr></thead>
-      <tbody>
-          <tr>
-            <td><input type="checkbox" data-select-row value="ORD-2041" aria-label="Select ORD-2041"></td>
-            <th scope="row">ORD-2041</th><td>Asha Rao</td><td><und-badge size="sm" variant="soft" tone="success">Paid</und-badge></td><td data-sort-value="4200" class="tpl-table__num">₹4,200</td><td>12 Nov 2026</td>
-            <td><und-more-menu trigger-label="Actions for ORD-2041"><und-menu-item>View order</und-menu-item><und-menu-item>Download invoice</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item>Refund</und-menu-item></und-more-menu></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" data-select-row value="ORD-2042" aria-label="Select ORD-2042"></td>
-            <th scope="row">ORD-2042</th><td>Ravi Menon</td><td><und-badge size="sm" variant="soft" tone="warning">Pending</und-badge></td><td data-sort-value="1850" class="tpl-table__num">₹1,850</td><td>12 Nov 2026</td>
-            <td><und-more-menu trigger-label="Actions for ORD-2042"><und-menu-item>View order</und-menu-item><und-menu-item>Download invoice</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item>Refund</und-menu-item></und-more-menu></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" data-select-row value="ORD-2043" aria-label="Select ORD-2043"></td>
-            <th scope="row">ORD-2043</th><td>Meera Iyer</td><td><und-badge size="sm" variant="soft" tone="success">Paid</und-badge></td><td data-sort-value="12999" class="tpl-table__num">₹12,999</td><td>11 Nov 2026</td>
-            <td><und-more-menu trigger-label="Actions for ORD-2043"><und-menu-item>View order</und-menu-item><und-menu-item>Download invoice</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item>Refund</und-menu-item></und-more-menu></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" data-select-row value="ORD-2044" aria-label="Select ORD-2044"></td>
-            <th scope="row">ORD-2044</th><td>Dev Malhotra</td><td><und-badge size="sm" variant="soft" tone="neutral">Refunded</und-badge></td><td data-sort-value="799" class="tpl-table__num">₹799</td><td>10 Nov 2026</td>
-            <td><und-more-menu trigger-label="Actions for ORD-2044"><und-menu-item>View order</und-menu-item><und-menu-item>Download invoice</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item>Refund</und-menu-item></und-more-menu></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" data-select-row value="ORD-2045" aria-label="Select ORD-2045"></td>
-            <th scope="row">ORD-2045</th><td>Sana Qureshi</td><td><und-badge size="sm" variant="soft" tone="success">Paid</und-badge></td><td data-sort-value="2650" class="tpl-table__num">₹2,650</td><td>10 Nov 2026</td>
-            <td><und-more-menu trigger-label="Actions for ORD-2045"><und-menu-item>View order</und-menu-item><und-menu-item>Download invoice</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item>Refund</und-menu-item></und-more-menu></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" data-select-row value="ORD-2046" aria-label="Select ORD-2046"></td>
-            <th scope="row">ORD-2046</th><td>Kabir Shah</td><td><und-badge size="sm" variant="soft" tone="warning">Pending</und-badge></td><td data-sort-value="5400" class="tpl-table__num">₹5,400</td><td>09 Nov 2026</td>
-            <td><und-more-menu trigger-label="Actions for ORD-2046"><und-menu-item>View order</und-menu-item><und-menu-item>Download invoice</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item>Refund</und-menu-item></und-more-menu></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" data-select-row value="ORD-2047" aria-label="Select ORD-2047"></td>
-            <th scope="row">ORD-2047</th><td>Lakshmi Nair</td><td><und-badge size="sm" variant="soft" tone="success">Paid</und-badge></td><td data-sort-value="999" class="tpl-table__num">₹999</td><td>08 Nov 2026</td>
-            <td><und-more-menu trigger-label="Actions for ORD-2047"><und-menu-item>View order</und-menu-item><und-menu-item>Download invoice</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item>Refund</und-menu-item></und-more-menu></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" data-select-row value="ORD-2048" aria-label="Select ORD-2048"></td>
-            <th scope="row">ORD-2048</th><td>Imran Khan</td><td><und-badge size="sm" variant="soft" tone="danger">Failed</und-badge></td><td data-sort-value="3100" class="tpl-table__num">₹3,100</td><td>08 Nov 2026</td>
-            <td><und-more-menu trigger-label="Actions for ORD-2048"><und-menu-item>View order</und-menu-item><und-menu-item>Download invoice</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item>Refund</und-menu-item></und-more-menu></td>
-          </tr>
-      </tbody>
+      <tbody data-body></tbody>
     </table>
   </und-table>
-  <p class="tpl-table__note" role="status" data-note></p>
+  <und-empty-state heading="No members match" hidden data-empty>Try a different name, role or status.<und-button slot="actions" variant="outline" tone="neutral" size="sm" data-clear>Clear filters</und-button></und-empty-state>
+  <footer class="tpl-table__foot"><und-text size="sm" tone="muted" data-range></und-text><und-pagination label="Members pages" page="1" total="1"></und-pagination></footer>
+
+  <und-dialog label="Invite a member" description="They get an email with a link that expires in 7 days." size="sm" data-dialog>
+    <und-form-layout>
+      <und-text-field label="Full name" data-f="name" required></und-text-field>
+      <und-text-field label="Email" type="email" data-f="email" required></und-text-field>
+      <und-select label="Role" data-f="role"><select><option>Viewer</option><option>Editor</option><option>Admin</option></select></und-select>
+    </und-form-layout>
+    <und-button slot="footer" variant="ghost" tone="neutral" data-cancel>Cancel</und-button>
+    <und-button slot="footer" variant="primary" data-send>Send invite</und-button>
+  </und-dialog>
+  <und-toaster></und-toaster>
 </main>

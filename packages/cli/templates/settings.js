@@ -10,6 +10,13 @@ if (root) {
   for (const form of root.querySelectorAll('form[data-save]')) {
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      const next = form.querySelector('[data-new]');
+      if (next) {
+        const again = form.querySelector('[data-confirm]');
+        next.error = next.value.length < 8 ? 'Use at least 8 characters.' : '';
+        again.error = next.value !== again.value ? 'The passwords do not match.' : '';
+        if (next.error || again.error) return;
+      }
       say(form.dataset.save);
     });
   }

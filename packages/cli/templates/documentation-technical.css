@@ -1,6 +1,17 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-.tpl-documentation-technical { box-sizing: border-box; min-block-size: 100dvh; padding: var(--und-space-10) var(--und-space-6); background: var(--und-bg-surface); }
-.tpl-documentation-technical__article { display: flex; flex-direction: column; gap: var(--und-space-5); max-inline-size: 46rem; margin-inline: auto; }
-.tpl-documentation-technical__steps { display: flex; flex-direction: column; gap: var(--und-space-6); margin: 0; padding: 0; list-style: none; counter-reset: step; }
-.tpl-documentation-technical__steps li { position: relative; display: flex; flex-direction: column; gap: var(--und-space-2); padding-inline-start: var(--und-space-10); counter-increment: step; }
-.tpl-documentation-technical__steps li::before { content: counter(step); position: absolute; inset-inline-start: 0; inset-block-start: 0; display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border-radius: var(--und-radius-full); background: var(--und-bg-muted); font-weight: var(--und-font-weight-semibold); }
+.tpl-documentation-technical { box-sizing: border-box; display: grid; grid-template-columns: 14rem minmax(0, 46rem) 13rem; justify-content: center; gap: var(--und-space-7); min-block-size: 100dvh; padding: var(--und-space-8) var(--und-space-6); background: var(--und-bg-surface); }
+.tpl-documentation-technical__nav, .tpl-documentation-technical__toc { position: sticky; inset-block-start: var(--und-space-6); align-self: start; display: grid; gap: var(--und-space-3); max-block-size: calc(100dvh - var(--und-space-8)); overflow: auto; }
+.tpl-documentation-technical__links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--und-space-1); }
+.tpl-documentation-technical__links button { all: unset; box-sizing: border-box; inline-size: 100%; cursor: pointer; padding: var(--und-space-1) var(--und-space-2); border-radius: var(--und-radius-md); font-size: var(--und-font-size-sm); color: var(--und-text-secondary); }
+.tpl-documentation-technical__links button:hover { background: var(--und-bg-subtle); }
+.tpl-documentation-technical__links button[aria-current="page"] { background: var(--und-bg-subtle); color: var(--und-text-primary); font-weight: var(--und-font-weight-semibold); }
+.tpl-documentation-technical__links button:focus-visible { outline: 2px solid var(--und-focus-ring); outline-offset: 2px; }
+.tpl-documentation-technical__group { padding: var(--und-space-2) var(--und-space-2) 0; font-size: var(--und-font-size-xs); text-transform: uppercase; letter-spacing: 0.04em; color: var(--und-text-secondary); }
+.tpl-documentation-technical__article { display: flex; flex-direction: column; gap: var(--und-space-5); min-inline-size: 0; }
+.tpl-documentation-technical__article section { display: grid; gap: var(--und-space-3); scroll-margin-block-start: var(--und-space-6); }
+.tpl-documentation-technical__vote { display: flex; flex-wrap: wrap; align-items: center; gap: var(--und-space-3); }
+.tpl-documentation-technical__pager { display: flex; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-documentation-technical [hidden] { display: none; }
+@media (max-width: 64rem) { .tpl-documentation-technical { grid-template-columns: 12rem minmax(0, 1fr); } .tpl-documentation-technical__toc { display: none; } }
+@media (max-width: 44rem) { .tpl-documentation-technical { grid-template-columns: 1fr; padding: var(--und-space-4); } .tpl-documentation-technical__nav { position: static; max-block-size: none; } }
+.tpl-documentation-technical__article section, .tpl-documentation-technical__article section > * { min-inline-size: 0; max-inline-size: 100%; }

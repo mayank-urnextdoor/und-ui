@@ -187,6 +187,16 @@ describe('describeTemplate', () => {
       components: ['und-button', 'und-card'],
     });
   });
+  it('reads the optional needs list and ignores unknown packages', () => {
+    const t = describeTemplate(
+      '<!-- template: {"title":"Stats","description":"Charts.","needs":["charts","nope"]} --><und-chart></und-chart>',
+      'stats',
+    );
+    expect(t.needs).toEqual(['charts']);
+    expect(
+      describeTemplate('<!-- template: {"title":"A","description":"B"} -->', 'a').needs,
+    ).toBeUndefined();
+  });
   it('falls back to the leading comment and the slug', () => {
     const t = describeTemplate(
       '<!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->\n<!--\n  A settings page.\n-->',

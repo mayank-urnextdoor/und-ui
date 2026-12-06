@@ -1,39 +1,64 @@
-<!-- template: {"title":"IDE","category":"Tools","description":"A dense multi-pane workspace of resizable regions: a file tree, a read-only code pane, a docked bottom drawer and an inspector."} -->
+<!-- template: {"title": "IDE", "category": "Tools", "description": "A dense multi-pane workspace of resizable regions: an explorer with file search, tabbed code panes opened from the tree, a docked drawer with a working terminal, problems, output and debug tabs, a right panel for file properties and history, a context menu, and a status bar."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-ide">
-  <aside id="tpl-ide-tree" class="tpl-ide__tree" aria-label="Files">
-    <und-text size="sm" weight="semibold" tone="muted" block>EXPLORER</und-text>
-    <und-tree-list label="Project files" selection="single">
-      <und-tree-item value="src" expanded>src
-        <und-tree-item value="app" slot="children">app.js</und-tree-item>
-        <und-tree-item value="cart" slot="children" selected>cart.js</und-tree-item>
-        <und-tree-item value="util" slot="children">format.js</und-tree-item>
-      </und-tree-item>
-      <und-tree-item value="tests">tests
-        <und-tree-item value="cart-test" slot="children">cart.test.js</und-tree-item>
-      </und-tree-item>
-      <und-tree-item value="pkg">package.json</und-tree-item>
-    </und-tree-list>
-  </aside>
-  <und-resize-handle orientation="horizontal" for="tpl-ide-tree" label="Resize file tree" value="220" min="140" max="360" step="10"></und-resize-handle>
-  <section class="tpl-ide__center">
-    <und-tabs value="cart" label="Open files"><und-tab value="cart">cart.js</und-tab><und-tab value="app">app.js</und-tab>
-      <und-tab-panel value="cart"><und-code-block language="js" line-numbers label="cart.js" code="export function total(items) {&#10;  return items.reduce((sum, item) =&gt; sum + item.price * item.qty, 0);&#10;}&#10;&#10;export function withGst(amount) {&#10;  return Math.round(amount * 1.05);&#10;}"></und-code-block></und-tab-panel>
-      <und-tab-panel value="app"><und-code-block language="js" line-numbers label="app.js" code="import { total, withGst } from './cart.js';&#10;&#10;console.log(withGst(total([{ price: 1899, qty: 1 }])));"></und-code-block></und-tab-panel>
-    </und-tabs>
-    <und-resize-handle orientation="vertical" for="tpl-ide-drawer" label="Resize terminal" value="160" min="80" max="360" step="10"></und-resize-handle>
-    <section id="tpl-ide-drawer" class="tpl-ide__drawer" aria-label="Terminal">
-      <und-text size="sm" weight="semibold" tone="muted" block>TERMINAL</und-text>
-      <pre class="tpl-ide__term">$ npm test
+  <header class="tpl-ide__title">
+    <und-icon name="code" aria-hidden="true"></und-icon>
+    <und-text weight="semibold">kaveri-shop</und-text>
+    <und-badge variant="soft" tone="neutral" size="sm">main</und-badge>
+    <span class="tpl-ide__grow"></span>
+    <und-button variant="outline" tone="neutral" size="sm" data-run><und-icon slot="start" name="play"></und-icon>Run tests</und-button>
+  </header>
+  <div class="tpl-ide__body">
+    <aside id="tpl-ide-tree" class="tpl-ide__tree" aria-label="Files">
+      <und-text size="xs" weight="semibold" tone="muted" block>EXPLORER</und-text>
+      <und-text-field type="search" label="Search files" label-hidden placeholder="Search files" size="sm" data-search></und-text-field>
+      <und-tree-list label="Project files" selection="single" data-tree>
+        <und-tree-item value="src" expanded><und-icon slot="icon" name="folder"></und-icon><span>src</span>
+          <und-tree-item value="src/app.js"><und-icon slot="icon" name="file-code"></und-icon><span>app.js</span></und-tree-item><und-tree-item value="src/cart.js" selected><und-icon slot="icon" name="file-code"></und-icon><span>cart.js</span></und-tree-item><und-tree-item value="src/format.js"><und-icon slot="icon" name="file-code"></und-icon><span>format.js</span></und-tree-item><und-tree-item value="src/summary.js"><und-icon slot="icon" name="file-code"></und-icon><span>summary.js</span></und-tree-item>
+        </und-tree-item>
+        <und-tree-item value="tests" expanded><und-icon slot="icon" name="folder"></und-icon><span>tests</span><und-tree-item value="tests/cart.test.js"><und-icon slot="icon" name="file-code"></und-icon><span>cart.test.js</span></und-tree-item></und-tree-item>
+        <und-tree-item value="package.json"><und-icon slot="icon" name="file-json"></und-icon><span>package.json</span></und-tree-item><und-tree-item value="README.md"><und-icon slot="icon" name="file-text"></und-icon><span>README.md</span></und-tree-item>
+      </und-tree-list>
+    </aside>
+    <und-resize-handle for="tpl-ide-tree" label="Resize file tree" value="17" min="10" max="35" step="1"></und-resize-handle>
+    <section class="tpl-ide__center">
+      <und-context-menu for="tpl-ide-editor"><und-menu-item value="format">Format document</und-menu-item><und-menu-item value="definition">Go to definition</und-menu-item><und-menu-item value="references">Find references</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item value="rename">Rename symbol</und-menu-item></und-context-menu>
+      <div id="tpl-ide-editor" class="tpl-ide__editor">
+        <und-tabs value="src/cart.js" label="Open files" data-files>
+          <und-tab value="src/cart.js">cart.js</und-tab>
+          <und-tab-panel value="src/cart.js"><und-code-block language="js" line-numbers label="cart.js" code="export function total(items) {&#10;  return items.reduce((sum, item) =&gt; sum + item.price * item.qty, 0);&#10;}&#10;&#10;export function withGst(amount, rate = 0.12) {&#10;  return Math.round(amount * (1 + rate));&#10;}&#10;&#10;export function applyCoupon(amount, code) {&#10;  const discounts = { DIWALI10: 0.1, FIRST200: 200 / amount };&#10;  const discount = discounts[code] ?? 0;&#10;  return Math.round(amount * (1 - discount));&#10;}&#10;"></und-code-block></und-tab-panel>
+        </und-tabs>
+      </div>
+      <und-resize-handle orientation="horizontal" for="tpl-ide-drawer" label="Resize drawer" value="30" min="12" max="60" step="2"></und-resize-handle>
+      <section id="tpl-ide-drawer" class="tpl-ide__drawer" aria-label="Panel">
+        <und-tabs value="terminal" label="Panel tabs">
+          <und-tab value="terminal">Terminal</und-tab><und-tab value="problems">Problems <und-badge variant="soft" tone="warning" size="sm">3</und-badge></und-tab><und-tab value="output">Output</und-tab><und-tab value="debug">Debug</und-tab>
+          <und-tab-panel value="terminal">
+            <pre class="tpl-ide__term" data-term>$ npm test
  PASS  tests/cart.test.js
-  total adds line items
-  withGst rounds to the nearest rupee
+  cart
+    total adds line items
+    withGst rounds to the nearest rupee
 
-Tests: 2 passed</pre>
+Tests: 2 passed, 2 total</pre>
+            <label class="tpl-ide__prompt"><span aria-hidden="true">$</span><input type="text" class="tpl-ide__input" aria-label="Terminal command" placeholder="Try help, ls, git status or npm test" data-cmd autocomplete="off" spellcheck="false"></label>
+          </und-tab-panel>
+          <und-tab-panel value="problems"><ul class="tpl-ide__problems"><li><button type="button" class="tpl-ide__problem" data-problem="src/app.js"><und-badge tone="danger" variant="soft" size="sm">Error</und-badge><span>Cannot find module './tax.js'</span><und-text size="xs" tone="muted">src/app.js:3</und-text></button></li><li><button type="button" class="tpl-ide__problem" data-problem="src/cart.js"><und-badge tone="warning" variant="soft" size="sm">Warning</und-badge><span>'discounts' can use a plain object literal</span><und-text size="xs" tone="muted">src/cart.js:10</und-text></button></li><li><button type="button" class="tpl-ide__problem" data-problem="src/summary.js"><und-badge tone="warning" variant="soft" size="sm">Warning</und-badge><span>Missing JSDoc for exported function summary</span><und-text size="xs" tone="muted">src/summary.js:3</und-text></button></li></ul></und-tab-panel>
+          <und-tab-panel value="output"><pre class="tpl-ide__term">[vite] dev server running at http://localhost:5173
+[vite] page reload src/cart.js
+[vite] hmr update /src/format.js</pre></und-tab-panel>
+          <und-tab-panel value="debug"><und-empty-state heading="No debug session"><und-text tone="muted">Start the app with the debugger to inspect variables and call stacks.</und-text></und-empty-state></und-tab-panel>
+        </und-tabs>
+      </section>
     </section>
-  </section>
-  <aside class="tpl-ide__inspector" aria-label="Inspector">
-    <und-text size="sm" weight="semibold" tone="muted" block>INSPECTOR</und-text>
-    <und-metadata-list divided><und-metadata-item label="File">src/cart.js</und-metadata-item><und-metadata-item label="Lines">7</und-metadata-item><und-metadata-item label="Exports">total, withGst</und-metadata-item><und-metadata-item label="Modified">Today, 10:12</und-metadata-item></und-metadata-list>
-  </aside>
+    <aside id="tpl-ide-inspector" class="tpl-ide__inspector" aria-label="Properties">
+      <und-tabs value="properties" label="Properties panel sections">
+        <und-tab value="properties">Properties</und-tab><und-tab value="history">History</und-tab>
+        <und-tab-panel value="properties"><und-metadata-list divided><und-metadata-item label="File"><span data-p="file">src/cart.js</span></und-metadata-item><und-metadata-item label="Language"><span data-p="language">JavaScript</span></und-metadata-item><und-metadata-item label="Lines"><span data-p="lines">0</span></und-metadata-item><und-metadata-item label="Size"><span data-p="size">0</span></und-metadata-item><und-metadata-item label="Exports"><span data-p="exports">-</span></und-metadata-item><und-metadata-item label="Last modified">Today, 10:42</und-metadata-item></und-metadata-list></und-tab-panel>
+        <und-tab-panel value="history"><ul class="tpl-ide__history" data-history><li><und-text size="sm" block>Opened cart.js</und-text><und-text size="xs" tone="muted">Just now</und-text></li></ul></und-tab-panel>
+      </und-tabs>
+    </aside>
+  </div>
+  <footer class="tpl-ide__status"><span>main</span><span data-pos>Ln 1, Col 1</span><span data-lang>JavaScript</span><span>UTF-8</span><span>3 problems</span></footer>
+  <und-toaster></und-toaster>
 </main>

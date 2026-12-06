@@ -2,5 +2,9 @@
 .tpl-form-wizard-inline { box-sizing: border-box; min-block-size: 100dvh; padding: var(--und-space-10) var(--und-space-6); background: var(--und-bg-surface); }
 .tpl-form-wizard-inline__col { display: flex; flex-direction: column; gap: var(--und-space-6); max-inline-size: 40rem; margin-inline: auto; }
 .tpl-form-wizard-inline__body { padding-block: var(--und-space-3) var(--und-space-5); }
-.tpl-form-wizard-inline__checks { display: flex; flex-direction: column; gap: var(--und-space-2); margin: 0; padding-inline-start: 0; list-style: none; }
-.tpl-form-wizard-inline__foot { display: flex; justify-content: flex-end; }
+.tpl-form-wizard-inline__sum { margin-inline-start: var(--und-space-3); font-weight: var(--und-font-weight-regular); font-size: var(--und-text-body-sm-size); color: var(--und-fg-muted); }
+.tpl-form-wizard-inline__tasks { display: flex; flex-direction: column; gap: var(--und-space-3); margin: 0; padding-inline-start: 0; list-style: none; }
+.tpl-form-wizard-inline__tasks li { display: flex; align-items: center; gap: var(--und-space-3); }
+.tpl-form-wizard-inline__tasks li[data-state='running'] { color: var(--und-fg-default); font-weight: var(--und-font-weight-semibold); }
+.tpl-form-wizard-inline__foot { display: flex; justify-content: space-between; }
+.tpl-form-wizard-inline [hidden] { display: none; }

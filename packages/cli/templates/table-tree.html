@@ -1,30 +1,48 @@
-<!-- template: {"title": "Tree table", "category": "Tables", "description": "Hierarchical file table with expandable folders, search that prunes to matching branches, and a details sidebar."} -->
+<!-- template: {"title": "Tree table", "category": "Tables", "description": "A repository browser: folder rows that expand in place, a path bar, branch menu, go-to-file search that prunes to matching branches, a latest-commit bar, repository stats, an about panel and readme, licence and security tabs."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-table-tree">
   <section class="tpl-table-tree__main">
     <header class="tpl-table-tree__head">
-      <und-heading level="1" size="lg">ui-kit</und-heading>
-      <und-text-field type="search" aria-label="Search files" placeholder="Search files" data-search></und-text-field>
+      <und-stack direction="row" align-items="center" gap="3" wrap>
+        <und-heading level="1" size="lg">und-ledger</und-heading>
+        <und-badge tone="neutral" variant="soft" size="sm">Public</und-badge>
+      </und-stack>
+      <und-stack direction="row" align-items="center" gap="2" wrap class="tpl-table-tree__stats" data-stats></und-stack>
     </header>
+    <und-breadcrumb label="Selected path" data-crumbs></und-breadcrumb>
+    <div class="tpl-table-tree__bar">
+      <und-menu><und-button slot="trigger" variant="outline" tone="neutral" size="sm" data-branch><und-icon slot="icon" name="git-branch"></und-icon>main</und-button><und-menu-item value="main">main</und-menu-item><und-menu-item value="release/2.4">release/2.4</und-menu-item><und-menu-item value="dev">dev</und-menu-item></und-menu>
+      <und-text-field type="search" label="Go to file" label-hidden placeholder="Go to file" size="sm" data-search></und-text-field>
+      <und-menu><und-button slot="trigger" variant="primary" size="sm"><und-icon slot="icon" name="code"></und-icon>Code</und-button><und-menu-item value="https">Copy HTTPS URL</und-menu-item><und-menu-item value="ssh">Copy SSH URL</und-menu-item><und-menu-item value="zip">Download ZIP</und-menu-item></und-menu>
+    </div>
+    <div class="tpl-table-tree__commit"><und-avatar name="Asha Rao" size="sm"></und-avatar><strong>Asha Rao</strong><span class="tpl-table-tree__msg">Refactor build scripts and pin the Node version</span><span class="tpl-table-tree__when">2 days ago</span><und-badge tone="neutral" variant="soft" size="sm">a3f9c21</und-badge></div>
     <und-table label="Repository files" resizable>
       <table>
-        <thead><tr><th scope="col">Name</th><th scope="col">Latest commit</th><th scope="col">Updated</th></tr></thead>
-        <tbody data-body>
-        <tr id="tpl-tt-r1" data-name="src" data-kind="folder" data-msg="Refactor build scripts" data-who="Asha Rao" data-when="2 days ago"><th scope="row" data-tree-cell><button type="button" data-expand aria-expanded="false" aria-label="Expand src"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></button><und-icon name="folder" aria-hidden="true"></und-icon> <button type="button" class="tpl-table-tree__link" data-open>src</button></th><td>Refactor build scripts</td><td>2 days ago</td></tr>
-        <tr id="tpl-tt-r2" data-parent="tpl-tt-r1" data-level="2" data-name="components" data-kind="folder" data-msg="Add table sorting" data-who="Ravi Menon" data-when="3 days ago"><th scope="row" data-tree-cell><button type="button" data-expand aria-expanded="false" aria-label="Expand components"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></button><und-icon name="folder" aria-hidden="true"></und-icon> <button type="button" class="tpl-table-tree__link" data-open>components</button></th><td>Add table sorting</td><td>3 days ago</td></tr>
-        <tr id="tpl-tt-r3" data-parent="tpl-tt-r2" data-level="3" data-name="Button.tsx" data-kind="file" data-msg="Fix focus ring colour" data-who="Meera Iyer" data-when="5 days ago"><th scope="row" data-tree-cell><und-icon name="file-text" aria-hidden="true"></und-icon> <button type="button" class="tpl-table-tree__link" data-open>Button.tsx</button></th><td>Fix focus ring colour</td><td>5 days ago</td></tr>
-        <tr id="tpl-tt-r4" data-parent="tpl-tt-r2" data-level="3" data-name="Table.tsx" data-kind="file" data-msg="Add table sorting" data-who="Ravi Menon" data-when="3 days ago"><th scope="row" data-tree-cell><und-icon name="file-text" aria-hidden="true"></und-icon> <button type="button" class="tpl-table-tree__link" data-open>Table.tsx</button></th><td>Add table sorting</td><td>3 days ago</td></tr>
-        <tr id="tpl-tt-r5" data-parent="tpl-tt-r1" data-level="2" data-name="index.ts" data-kind="file" data-msg="Export new components" data-who="Asha Rao" data-when="2 days ago"><th scope="row" data-tree-cell><und-icon name="file-text" aria-hidden="true"></und-icon> <button type="button" class="tpl-table-tree__link" data-open>index.ts</button></th><td>Export new components</td><td>2 days ago</td></tr>
-        <tr id="tpl-tt-r6" data-name="docs" data-kind="folder" data-msg="Update install guide" data-who="Sana Qureshi" data-when="1 week ago"><th scope="row" data-tree-cell><button type="button" data-expand aria-expanded="false" aria-label="Expand docs"><und-icon name="chevron-right" flip-rtl aria-hidden="true"></und-icon></button><und-icon name="folder" aria-hidden="true"></und-icon> <button type="button" class="tpl-table-tree__link" data-open>docs</button></th><td>Update install guide</td><td>1 week ago</td></tr>
-        <tr id="tpl-tt-r7" data-parent="tpl-tt-r6" data-level="2" data-name="install.md" data-kind="file" data-msg="Update install guide" data-who="Sana Qureshi" data-when="1 week ago"><th scope="row" data-tree-cell><und-icon name="file-text" aria-hidden="true"></und-icon> <button type="button" class="tpl-table-tree__link" data-open>install.md</button></th><td>Update install guide</td><td>1 week ago</td></tr>
-        <tr id="tpl-tt-r8" data-name="README.md" data-kind="file" data-msg="Add badges" data-who="Dev Malhotra" data-when="2 weeks ago"><th scope="row" data-tree-cell><und-icon name="file-text" aria-hidden="true"></und-icon> <button type="button" class="tpl-table-tree__link" data-open>README.md</button></th><td>Add badges</td><td>2 weeks ago</td></tr>
-        <tr id="tpl-tt-r9" data-name="package.json" data-kind="file" data-msg="Bump dependencies" data-who="Asha Rao" data-when="4 days ago"><th scope="row" data-tree-cell><und-icon name="file-text" aria-hidden="true"></und-icon> <button type="button" class="tpl-table-tree__link" data-open>package.json</button></th><td>Bump dependencies</td><td>4 days ago</td></tr>
-        </tbody>
+        <thead><tr><th scope="col">Name</th><th scope="col">Latest commit</th><th scope="col" data-numeric>Size</th><th scope="col">Updated</th></tr></thead>
+        <tbody data-body></tbody>
       </table>
     </und-table>
-    <und-text size="sm" tone="muted" role="status" data-status></und-text>
+    <und-empty-state heading="No matching files" hidden data-empty>No file or folder name contains that text.<und-button slot="actions" variant="outline" tone="neutral" size="sm" data-clear>Clear search</und-button></und-empty-state>
+    <und-text size="sm" tone="muted" role="status" data-live></und-text>
+    <section class="tpl-table-tree__docs" aria-label="Repository documents">
+      <und-tabs label="Repository documents" value="readme" data-tabs>
+        <und-tab value="readme">Readme</und-tab><und-tab value="license">MIT licence</und-tab><und-tab value="security">Security</und-tab>
+        <und-tab-panel value="readme"><und-markdown data-doc="readme"></und-markdown></und-tab-panel>
+        <und-tab-panel value="license"><und-markdown data-doc="license"></und-markdown></und-tab-panel>
+        <und-tab-panel value="security"><und-markdown data-doc="security"></und-markdown></und-tab-panel>
+      </und-tabs>
+    </section>
   </section>
-  <aside class="tpl-table-tree__side" aria-label="Details">
+  <aside class="tpl-table-tree__side" aria-label="About and details">
+    <und-heading level="2" size="sm">About</und-heading>
+    <und-text size="sm">A small double-entry ledger library for Indian businesses, with GST and TDS helpers.</und-text>
+    <und-stack direction="row" gap="1" wrap data-topics></und-stack>
+    <und-metadata-list divided>
+      <und-metadata-item label="Licence">MIT</und-metadata-item>
+      <und-metadata-item label="Language">TypeScript</und-metadata-item>
+      <und-metadata-item label="Last release">v2.4.1, 11 days ago</und-metadata-item>
+    </und-metadata-list>
+    <und-divider></und-divider>
     <und-heading level="2" size="sm" data-title>Select a file</und-heading>
     <und-metadata-list divided>
       <und-metadata-item label="Type" data-f-kind>None</und-metadata-item>
@@ -32,4 +50,5 @@
       <und-metadata-item label="Message" data-f-msg>None</und-metadata-item>
     </und-metadata-list>
   </aside>
+  <und-toaster></und-toaster>
 </main>

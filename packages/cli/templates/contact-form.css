@@ -2,3 +2,4 @@
 .tpl-contact-form { box-sizing: border-box; min-block-size: 100dvh; padding: var(--und-space-10) var(--und-space-6); background: var(--und-bg-surface); }
 .tpl-contact-form__body { display: flex; flex-direction: column; gap: var(--und-space-6); max-inline-size: 50rem; margin-inline: auto; }
 .tpl-contact-form__intro { display: flex; flex-direction: column; gap: var(--und-space-2); text-align: center; }
+.tpl-contact-form [hidden] { display: none; }
