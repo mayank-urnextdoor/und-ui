@@ -7,9 +7,12 @@
  * contents). The pass is deliberately conservative:
  *
  * - comments become whitespace, and every whitespace run becomes one space,
- *   or nothing next to `{`, `}`, `;` and `,` and after a declaration's `:`;
- * - line breaks are kept (one per original line), so the source maps written
- *   by tsc still line up and `${}` interpolations keep their spacing;
+ *   or nothing next to `{`, `}`, `;` and `,` and after a declaration's `:`,
+ *   and a block's last `;` goes;
+ * - line breaks are moved to the end of each literal chunk (one per original
+ *   line), so the lines after a template, and the source maps written by tsc
+ *   for them, still line up, while the rules themselves sit on one line
+ *   (a long run of line breaks gzips to almost nothing);
  * - quoted strings and `${}` interpolations are copied verbatim.
  *
  *   node scripts/minify-css.mjs   # rewrites dist/ in place (runs in `build`)
@@ -30,6 +33,7 @@ const isSpace = (/** @type {string | undefined} */ ch) =>
  */
 export function minifyCss(text) {
   let out = '';
+  let breaks = 0;
   let i = 0;
   while (i < text.length) {
     const ch = text[i];
@@ -57,20 +61,22 @@ export function minifyCss(text) {
       }
       const before = out[out.length - 1];
       const after = text[j];
-      if (lines > 0) out += '\n'.repeat(lines);
+      breaks += lines;
       // After a declaration's `:` too (selectors never put a space there).
-      else if (!(TIGHT.has(before ?? '') || before === ':' || TIGHT.has(after ?? ''))) out += ' ';
+      if (!(TIGHT.has(before ?? '') || before === ':' || TIGHT.has(after ?? ''))) out += ' ';
       i = j;
       continue;
     }
     if (TIGHT.has(ch)) {
       // Drop a space emitted just before `{ } ; ,`.
       if (out.endsWith(' ')) out = out.slice(0, -1);
+      // A block's last declaration needs no `;`.
+      if (ch === '}' && out.endsWith(';')) out = out.slice(0, -1);
     }
     out += ch;
     i += 1;
   }
-  return out;
+  return out + '\n'.repeat(breaks);
 }
 
 /**

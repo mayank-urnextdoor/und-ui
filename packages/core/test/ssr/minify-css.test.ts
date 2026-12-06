@@ -1,6 +1,7 @@
 /**
  * The build minifies the CSS inside `css` templates in dist/. These tests pin
- * the conservative rules: strings, interpolations and line breaks survive.
+ * the conservative rules: strings and interpolations survive, and line breaks
+ * move to the end of each literal chunk so the line count holds.
  */
 import { describe, expect, it } from 'vitest';
 import { minifyCss, minifyCssTemplates } from '../../scripts/minify-css.mjs';
@@ -8,7 +9,7 @@ import { minifyCss, minifyCssTemplates } from '../../scripts/minify-css.mjs';
 describe('minifyCss', () => {
   it('drops indentation, comments and spaces around punctuation', () => {
     expect(minifyCss('.a ,  .b {\n    color: red ;\n    /* note */ margin: 0 auto;\n  }\n')).toBe(
-      '.a,.b{\ncolor:red;\nmargin:0 auto;\n}\n',
+      '.a,.b{color:red;margin:0 auto}\n\n\n\n',
     );
   });
 
@@ -17,9 +18,7 @@ describe('minifyCss', () => {
   });
 
   it('copies quoted strings verbatim', () => {
-    expect(minifyCss(".a::before { content: ' ,  ; { '; }")).toBe(
-      ".a::before{content:' ,  ; { ';}",
-    );
+    expect(minifyCss(".a::before { content: ' ,  ; { '; }")).toBe(".a::before{content:' ,  ; { '}");
   });
 
   it('keeps one line break per original line', () => {
@@ -32,7 +31,7 @@ describe('minifyCssTemplates', () => {
   it('rewrites tagged templates and leaves interpolations alone', () => {
     const source = 'export const s = css `\n  .a {\n    ${box}\n    color: red;\n  }\n`;';
     expect(minifyCssTemplates(source)).toBe(
-      'export const s = css `\n.a{\n${box}\ncolor:red;\n}\n`;',
+      'export const s = css ` .a{\n\n${box} color:red}\n\n\n`;',
     );
   });
 
