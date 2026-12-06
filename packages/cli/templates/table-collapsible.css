@@ -1,14 +1,18 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-.tpl-table-collapsible { max-inline-size: 56rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; display: grid; gap: var(--und-space-4); color: var(--und-fg-default); }
-.tpl-table-collapsible__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--und-space-3); }
-.tpl-table-collapsible__card { border: 1px solid var(--und-border-subtle); border-radius: var(--und-radius-lg); background: var(--und-bg-surface); }
-.tpl-table-collapsible__num { text-align: end; font-variant-numeric: tabular-nums; }
-.tpl-table-collapsible__spark { display: inline-flex; align-items: end; gap: 2px; block-size: 1.5rem; margin-inline-end: var(--und-space-2); vertical-align: middle; }
-.tpl-table-collapsible__spark span { inline-size: 6px; border-radius: 2px; background: var(--und-status-info-solid); }
-.tpl-table-collapsible__spark span:nth-child(1) { block-size: 40%; }
-.tpl-table-collapsible__spark span:nth-child(2) { block-size: 65%; }
-.tpl-table-collapsible__spark span:nth-child(3) { block-size: 50%; }
-.tpl-table-collapsible__spark span:nth-child(4) { block-size: 85%; }
-.tpl-table-collapsible__spark span:nth-child(5) { block-size: 70%; }
-.tpl-table-collapsible__spark span:nth-child(6) { block-size: 100%; }
-.tpl-table-collapsible__spark span:nth-child(7) { block-size: 80%; }
+.tpl-table-collapsible { display: grid; gap: var(--und-space-4); max-inline-size: 72rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; }
+.tpl-table-collapsible__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-table-collapsible__sections { display: grid; gap: var(--und-space-3); }
+.tpl-table-collapsible__sec { border: var(--und-border-width) solid var(--und-border-subtle); border-radius: var(--und-radius-lg); overflow: hidden; }
+.tpl-table-collapsible__bar { all: unset; box-sizing: border-box; inline-size: 100%; cursor: pointer; display: flex; align-items: center; gap: var(--und-space-3); padding: var(--und-space-3) var(--und-space-4); background: var(--und-bg-subtle); }
+.tpl-table-collapsible__bar:focus-visible { outline: 2px solid var(--und-focus-ring); outline-offset: -2px; }
+.tpl-table-collapsible__bar und-icon { transition: transform 0.15s; }
+.tpl-table-collapsible__bar[aria-expanded="false"] und-icon { transform: rotate(-90deg); }
+.tpl-table-collapsible__title { font-weight: var(--und-font-weight-semibold); }
+.tpl-table-collapsible__total { margin-inline-start: auto; font-variant-numeric: tabular-nums; font-weight: var(--und-font-weight-semibold); }
+.tpl-table-collapsible__acct { display: flex; align-items: center; gap: var(--und-space-3); }
+.tpl-table-collapsible__acct small { display: block; color: var(--und-text-secondary); font-weight: var(--und-font-weight-regular); }
+.tpl-table-collapsible [data-numeric] { text-align: end; font-variant-numeric: tabular-nums; }
+.tpl-table-collapsible [data-delta="up"] { color: var(--und-text-success, var(--und-color-success-text, inherit)); }
+.tpl-table-collapsible [data-delta="down"] { color: var(--und-text-danger, var(--und-color-danger-text, inherit)); }
+.tpl-table-collapsible [hidden] { display: none; }
+@media (max-width: 40rem) { .tpl-table-collapsible { padding: var(--und-space-4); } }

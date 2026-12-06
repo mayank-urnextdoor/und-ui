@@ -1,38 +1,42 @@
-<!-- template: {"title": "Grouped table", "category": "Tables", "description": "Rows bundled into collapsible sections with per-group counts, a text filter, and an inspector for the opened row."} -->
+<!-- template: {"title": "Grouped table", "category": "Tables", "description": "An issue tracker table grouped by status, priority or assignee with collapsible sections and counts, a text filter, a create-issue dialog, and a details panel that edits the opened issue in place."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-table-grouped">
   <section class="tpl-table-grouped__main">
     <header class="tpl-table-grouped__head">
-      <und-heading level="1" size="lg">Roadmap</und-heading>
-      <und-text-field type="search" aria-label="Filter roadmap" placeholder="Filter items" data-search></und-text-field>
+      <und-stack gap="1"><und-heading level="1" size="lg">All issues</und-heading><und-text size="sm" tone="muted" role="status" data-count></und-text></und-stack>
+      <und-button variant="primary" size="sm" data-create><und-icon slot="icon" name="plus"></und-icon>Create issue</und-button>
     </header>
-    <und-table label="Roadmap items grouped by stage">
+    <div class="tpl-table-grouped__tools">
+      <und-text-field type="search" label="Filter issues" label-hidden placeholder="Filter issues" size="sm" data-search></und-text-field>
+      <und-select label="Group by" size="sm" data-group><select><option value="status">Status</option><option value="priority">Priority</option><option value="assignee">Assignee</option><option value="none">No grouping</option></select></und-select>
+    </div>
+    <und-table label="Issues" sticky-header>
       <table>
-        <thead><tr><th scope="col"><input type="checkbox" data-select-all aria-label="Select all items"></th><th scope="col">Item</th><th scope="col">Owner</th><th scope="col">Priority</th></tr></thead>
-        <tbody>
-        <tr class="tpl-table-grouped__group" id="tpl-tg-g0"><th scope="row" colspan="4"><button type="button" data-expand aria-expanded="true" aria-label="Backlog, 3 items"><und-icon name="chevron-down" aria-hidden="true"></und-icon></button> Backlog <und-badge size="sm" variant="soft" tone="neutral">3</und-badge></th></tr>
-        <tr data-parent="tpl-tg-g0" data-row data-title="Add UPI autopay" data-who="Asha Rao" data-pri="Medium" data-group="Backlog"><td><input type="checkbox" data-select-row value="t1" aria-label="Select Add UPI autopay"></td><td><button type="button" class="tpl-table-grouped__link" data-open>Add UPI autopay</button></td><td>Asha Rao</td><td>Medium</td></tr>
-        <tr data-parent="tpl-tg-g0" data-row data-title="Dark mode for dashboards" data-who="Ravi Menon" data-pri="Low" data-group="Backlog"><td><input type="checkbox" data-select-row value="t2" aria-label="Select Dark mode for dashboards"></td><td><button type="button" class="tpl-table-grouped__link" data-open>Dark mode for dashboards</button></td><td>Ravi Menon</td><td>Low</td></tr>
-        <tr data-parent="tpl-tg-g0" data-row data-title="Bulk invoice import" data-who="Meera Iyer" data-pri="High" data-group="Backlog"><td><input type="checkbox" data-select-row value="t3" aria-label="Select Bulk invoice import"></td><td><button type="button" class="tpl-table-grouped__link" data-open>Bulk invoice import</button></td><td>Meera Iyer</td><td>High</td></tr>
-        <tr class="tpl-table-grouped__group" id="tpl-tg-g1"><th scope="row" colspan="4"><button type="button" data-expand aria-expanded="true" aria-label="In progress, 2 items"><und-icon name="chevron-down" aria-hidden="true"></und-icon></button> In progress <und-badge size="sm" variant="soft" tone="info">2</und-badge></th></tr>
-        <tr data-parent="tpl-tg-g1" data-row data-title="Rework onboarding checklist" data-who="Dev Malhotra" data-pri="High" data-group="In progress"><td><input type="checkbox" data-select-row value="t4" aria-label="Select Rework onboarding checklist"></td><td><button type="button" class="tpl-table-grouped__link" data-open>Rework onboarding checklist</button></td><td>Dev Malhotra</td><td>High</td></tr>
-        <tr data-parent="tpl-tg-g1" data-row data-title="GST report export" data-who="Sana Qureshi" data-pri="Medium" data-group="In progress"><td><input type="checkbox" data-select-row value="t5" aria-label="Select GST report export"></td><td><button type="button" class="tpl-table-grouped__link" data-open>GST report export</button></td><td>Sana Qureshi</td><td>Medium</td></tr>
-        <tr class="tpl-table-grouped__group" id="tpl-tg-g2"><th scope="row" colspan="4"><button type="button" data-expand aria-expanded="true" aria-label="Done, 2 items"><und-icon name="chevron-down" aria-hidden="true"></und-icon></button> Done <und-badge size="sm" variant="soft" tone="success">2</und-badge></th></tr>
-        <tr data-parent="tpl-tg-g2" data-row data-title="Fix PIN code validation" data-who="Asha Rao" data-pri="Low" data-group="Done"><td><input type="checkbox" data-select-row value="t6" aria-label="Select Fix PIN code validation"></td><td><button type="button" class="tpl-table-grouped__link" data-open>Fix PIN code validation</button></td><td>Asha Rao</td><td>Low</td></tr>
-        <tr data-parent="tpl-tg-g2" data-row data-title="Hindi and Tamil translations" data-who="Kabir Shah" data-pri="Medium" data-group="Done"><td><input type="checkbox" data-select-row value="t7" aria-label="Select Hindi and Tamil translations"></td><td><button type="button" class="tpl-table-grouped__link" data-open>Hindi and Tamil translations</button></td><td>Kabir Shah</td><td>Medium</td></tr>
-        </tbody>
+        <thead><tr><th scope="col">Issue</th><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Priority</th><th scope="col">Assignee</th><th scope="col">Updated</th></tr></thead>
+        <tbody data-body></tbody>
       </table>
     </und-table>
+    <und-empty-state heading="No matching issues" hidden data-empty>Try a different search.</und-empty-state>
   </section>
-  <aside class="tpl-table-grouped__inspector" aria-label="Item details">
-    <und-empty-state heading="No item open" data-none>Select an item title to see its details.</und-empty-state>
-    <div hidden data-detail>
-      <und-heading level="2" size="sm" data-title></und-heading>
-      <und-metadata-list divided>
-        <und-metadata-item label="Stage" data-f-group></und-metadata-item>
-        <und-metadata-item label="Owner" data-f-who></und-metadata-item>
-        <und-metadata-item label="Priority" data-f-pri></und-metadata-item>
-      </und-metadata-list>
-    </div>
+  <aside class="tpl-table-grouped__side" aria-label="Issue details" hidden data-panel>
+    <header class="tpl-table-grouped__sidehead"><und-heading level="2" size="sm" data-title></und-heading><und-button variant="ghost" tone="neutral" size="sm" icon-only label="Close panel" data-close><und-icon name="x"></und-icon></und-button></header>
+    <und-text size="sm" tone="muted" data-key></und-text>
+    <und-form-layout>
+      <und-select label="Status" data-edit="status"><select><option>Backlog</option><option>In progress</option><option>In review</option><option>Done</option></select></und-select>
+      <und-select label="Priority" data-edit="priority"><select><option>Urgent</option><option>High</option><option>Medium</option><option>Low</option></select></und-select>
+      <und-select label="Assignee" data-edit="assignee"><select><option>Asha Rao</option><option>Ravi Menon</option><option>Meera Iyer</option><option>Dev Malhotra</option><option>Unassigned</option></select></und-select>
+    </und-form-layout>
+    <und-text size="sm" data-desc></und-text>
   </aside>
+
+  <und-dialog label="Create issue" size="sm" data-dialog>
+    <und-form-layout>
+      <und-text-field label="Title" placeholder="Issue title" data-f="title" required></und-text-field>
+      <und-select label="Priority" data-f="priority"><select><option>Medium</option><option>Urgent</option><option>High</option><option>Low</option></select></und-select>
+      <und-select label="Assignee" data-f="assignee"><select><option>Unassigned</option><option>Asha Rao</option><option>Ravi Menon</option><option>Meera Iyer</option><option>Dev Malhotra</option></select></und-select>
+    </und-form-layout>
+    <und-button slot="footer" variant="ghost" tone="neutral" data-cancel>Cancel</und-button>
+    <und-button slot="footer" variant="primary" data-submit>Create</und-button>
+  </und-dialog>
+  <und-toaster></und-toaster>
 </main>
