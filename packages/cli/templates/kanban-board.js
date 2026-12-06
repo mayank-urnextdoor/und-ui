@@ -2,20 +2,30 @@
 const root = document.querySelector('.tpl-kanban-board');
 if (root) {
   const lanes = [...root.querySelectorAll('[data-lane]')];
-  const status = root.querySelector('[data-status]');
+  const status = root.querySelector('[data-live]');
   let dragging = null;
-  const count = () => {
-    for (const lane of lanes) lane.querySelector('[data-count]').textContent = String(lane.querySelectorAll('[data-card]').length);
+  const title = (card) => card.querySelector('.tpl-kanban-board__card-title').textContent;
+  const laneName = (lane) => lane.querySelector('h2').textContent;
+  const paint = () => {
+    for (const lane of lanes) {
+      const n = lane.querySelectorAll('[data-card]').length;
+      lane.querySelector('[data-count]').textContent = String(n);
+      lane.querySelector('[data-empty]').hidden = n > 0;
+    }
   };
-  const move = (card, lane) => {
-    lane.querySelector('[data-cards]').append(card);
-    count();
-    status.textContent = `Moved "${card.querySelector('.tpl-kanban-board__card-title').textContent}" to ${lane.querySelector('h2').textContent}.`;
+  // Place a card in a lane before the card at `index` (end when omitted).
+  const place = (card, lane, index = Infinity) => {
+    const list = lane.querySelector('[data-cards]');
+    const sibs = [...list.children].filter((c) => c !== card);
+    list.insertBefore(card, sibs[index] ?? null);
+    paint();
+    status.textContent = `Moved "${title(card)}" to ${laneName(lane)}, position ${[...list.children].indexOf(card) + 1} of ${list.children.length}.`;
   };
   const wire = (card) => {
-    card.addEventListener('dragstart', () => {
+    card.addEventListener('dragstart', (event) => {
       dragging = card;
       card.dataset.dragging = '';
+      event.dataTransfer?.setData('text/plain', title(card));
     });
     card.addEventListener('dragend', () => {
       delete card.dataset.dragging;
@@ -24,10 +34,26 @@ if (root) {
     });
     for (const button of card.querySelectorAll('[data-move]')) {
       button.addEventListener('click', () => {
-        const index = lanes.indexOf(card.closest('[data-lane]')) + Number(button.dataset.move);
-        if (lanes[index]) move(card, lanes[index]);
+        const next = lanes[lanes.indexOf(card.closest('[data-lane]')) + Number(button.dataset.move)];
+        if (next) place(card, next);
       });
     }
+    card.addEventListener('keydown', (event) => {
+      if (!event.altKey || event.target !== card) return;
+      const lane = card.closest('[data-lane]');
+      const list = card.parentElement;
+      const at = [...list.children].indexOf(card);
+      const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      if (step[0]) {
+        const next = lanes[lanes.indexOf(lane) + step[0]];
+        if (next) place(card, next, Math.min(at, next.querySelectorAll('[data-card]').length));
+      } else if (at + step[1] >= 0 && at + step[1] < list.children.length) {
+        place(card, lane, at + step[1]);
+      }
+      card.focus();
+    });
   };
   for (const card of root.querySelectorAll('[data-card]')) wire(card);
   for (const lane of lanes) {
@@ -35,11 +61,16 @@ if (root) {
       event.preventDefault();
       lane.dataset.over = '';
     });
-    lane.addEventListener('dragleave', () => delete lane.dataset.over);
+    lane.addEventListener('dragleave', (event) => {
+      if (!lane.contains(event.relatedTarget)) delete lane.dataset.over;
+    });
     lane.addEventListener('drop', (event) => {
       event.preventDefault();
       delete lane.dataset.over;
-      if (dragging) move(dragging, lane);
+      if (!dragging) return;
+      const others = [...lane.querySelectorAll('[data-card]')].filter((c) => c !== dragging);
+      const index = others.findIndex((c) => event.clientY < c.getBoundingClientRect().top + c.offsetHeight / 2);
+      place(dragging, lane, index < 0 ? Infinity : index);
     });
   }
   let added = 0;
@@ -49,6 +80,11 @@ if (root) {
     card.querySelector('.tpl-kanban-board__card-title').textContent = `New task ${added}`;
     delete card.dataset.dragging;
     wire(card);
-    move(card, lanes[0]);
+    place(card, lanes[0], 0);
+    card.focus();
   });
+  root.querySelector('[data-sprint]').addEventListener('change', (event) => {
+    status.textContent = `Showing sprint ${event.currentTarget.value} (demo: the same cards are shown).`;
+  });
+  paint();
 }
