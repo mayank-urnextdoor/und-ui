@@ -2561,8 +2561,8 @@ declare module '@solidjs/web/jsx-runtime' {
         /** The current value: the `value` of the selected option. */
         value?: UndSelectElement['value'];
         'prop:value'?: UndSelectElement['value'];
-        'onInput'?: (event: Event) => void;
         'onChange'?: (event: Event) => void;
+        'onInput'?: (event: Event) => void;
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-selectable-card': SolidJSX.HTMLAttributes<UndSelectableCardElement> & {
@@ -3009,6 +3009,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
         'sticky-header'?: boolean;
         'prop:stickyHeader'?: UndTableElement['stickyHeader'];
+        /** Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card. */
+        bare?: boolean;
+        'prop:bare'?: UndTableElement['bare'];
         /** Keeps the first column visible while the region scrolls horizontally. */
         'sticky-first-column'?: boolean;
         'prop:stickyFirstColumn'?: UndTableElement['stickyFirstColumn'];

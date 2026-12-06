@@ -210,9 +210,10 @@ describe('und-table', () => {
     await vi.waitFor(() => expect(scroll(el).getAttribute('tabindex')).toBe('0'));
     scroll(el).scrollTop = 40;
     await nextFrame();
-    // The caption scrolls away; the header row stays pinned to the region's top edge.
+    // The caption scrolls away; the header row stays pinned to the region's top edge
+    // (inside the card border).
     expect(Math.round(th.getBoundingClientRect().top)).toBe(
-      Math.round(scroll(el).getBoundingClientRect().top),
+      Math.round(scroll(el).getBoundingClientRect().top + scroll(el).clientTop),
     );
     expect(Math.round(el.querySelector('caption')!.getBoundingClientRect().bottom)).toBeLessThan(
       Math.round(scroll(el).getBoundingClientRect().top) + 1,

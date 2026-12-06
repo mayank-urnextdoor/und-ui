@@ -116,7 +116,7 @@ export const tabStyles = css`
     }
 
     :host([selected]) {
-      --_indicator: var(--und-tabs-indicator-color, var(--und-accent-solid, #504bf2));
+      --_indicator: var(--und-tabs-indicator-color, var(--und-fg-default, #1b1d22));
 
       color: var(--und-fg-default, #1b1d22);
       font-weight: var(--und-tabs-selected-font-weight, 600);

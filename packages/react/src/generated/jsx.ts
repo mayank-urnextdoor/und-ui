@@ -404,8 +404,8 @@ export interface UndIntrinsicElements {
   'und-segmented-control': Omit<UndSegmentedControlProps, 'onInput' | 'onChange'> &
     Pick<HTMLAttributes<UndSegmentedControlElement>, 'onInput' | 'onChange'>;
   'und-segmented-control-item': UndSegmentedControlItemProps;
-  'und-select': Omit<UndSelectProps, 'onInput' | 'onChange' | 'onUndOpenChange'> &
-    Pick<HTMLAttributes<UndSelectElement>, 'onInput' | 'onChange'> & {
+  'und-select': Omit<UndSelectProps, 'onChange' | 'onInput' | 'onUndOpenChange'> &
+    Pick<HTMLAttributes<UndSelectElement>, 'onChange' | 'onInput'> & {
     /** The custom listbox opened or closed. */
     'onund-open-change'?: (event: UndEvent<CustomEvent<unknown>, UndSelectElement>) => void;
   };

@@ -68,6 +68,15 @@ export class UndTable {
     return this.#el.stickyHeader;
   }
 
+  /** Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card. */
+  @Input({ transform: booleanAttribute })
+  set bare(value: boolean) {
+    this.#el.bare = value;
+  }
+  get bare(): UndTableElement['bare'] {
+    return this.#el.bare;
+  }
+
   /** Keeps the first column visible while the region scrolls horizontally. */
   @Input({ transform: booleanAttribute })
   set stickyFirstColumn(value: boolean) {

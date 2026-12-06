@@ -8,7 +8,7 @@ import type { UndTable as UndTableElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndTableProps
-  extends Omit<HTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'stickyHeader' | 'stickyFirstColumn' | 'resizable' | 'hiddenColumns' | 'selectionMessage' | 'resizeLabel' | 'sortMessage' | 'ascendingLabel' | 'descendingLabel' | 'onUndSort' | 'onUndSelectionChange' | 'onUndColumnResize' | 'onUndExpandChange' | 'onUndColumnsChange'> {
+  extends Omit<HTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'stickyHeader' | 'bare' | 'stickyFirstColumn' | 'resizable' | 'hiddenColumns' | 'selectionMessage' | 'resizeLabel' | 'sortMessage' | 'ascendingLabel' | 'descendingLabel' | 'onUndSort' | 'onUndSelectionChange' | 'onUndColumnResize' | 'onUndExpandChange' | 'onUndColumnsChange'> {
   /** Accessible name of the scroll region. Defaults to the caption text. */
   label?: UndTableElement['label'];
   /** Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the default) and `spacious` (12/16 px). */
@@ -21,6 +21,8 @@ export interface UndTableProps
   columnDividers?: UndTableElement['columnDividers'];
   /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
   stickyHeader?: UndTableElement['stickyHeader'];
+  /** Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card. */
+  bare?: UndTableElement['bare'];
   /** Keeps the first column visible while the region scrolls horizontally. */
   stickyFirstColumn?: UndTableElement['stickyFirstColumn'];
   /** Adds a keyboard- and pointer-operable resize handle to each header cell (cells with `data-resize="false"` or a column span are skipped). */

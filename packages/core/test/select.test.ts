@@ -117,6 +117,31 @@ describe('und-select (custom mode)', () => {
     expect(onChange).toHaveBeenCalledTimes(2);
   });
 
+  it.each(['custom', 'native'])(
+    'fires input and change once on the host and the inner select in %s mode',
+    async (mode) => {
+      const { el } = await mount(mode);
+      const host = { change: vi.fn(), input: vi.fn() };
+      const inner = { change: vi.fn(), input: vi.fn() };
+      el.addEventListener('change', host.change);
+      el.addEventListener('input', host.input);
+      el.select!.addEventListener('change', inner.change);
+      el.select!.addEventListener('input', inner.input);
+      if (mode === 'native') {
+        await userEvent.selectOptions(el.select!, 'delhi');
+      } else {
+        trigger(el).focus();
+        await press(el, '{Enter}');
+        await press(el, '{ArrowDown}');
+        await press(el, '{Enter}');
+      }
+      expect(el.value).toBe('delhi');
+      for (const spy of [host.change, host.input, inner.change, inner.input]) {
+        expect(spy).toHaveBeenCalledTimes(1);
+      }
+    },
+  );
+
   it('closes with Escape without changing the value and keeps focus', async () => {
     const { el } = await mount();
     const onChange = vi.fn();

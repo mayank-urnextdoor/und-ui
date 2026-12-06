@@ -113,7 +113,7 @@ export const markdownStyles = css`
 
     .und-markdown__link {
       border-radius: var(--und-radius-xs, 2px);
-      color: var(--und-link-default, #3f3ac0);
+      color: var(--und-markdown-link-color, inherit);
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 0.15em;

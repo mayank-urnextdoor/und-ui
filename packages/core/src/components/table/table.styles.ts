@@ -22,6 +22,16 @@ export const tableStyles = css`
       max-block-size: var(--und-table-max-height, none);
       overflow: auto;
       overscroll-behavior-inline: contain;
+      border: var(--und-border-width, 1px) solid
+        var(--und-table-border-color, var(--und-border-subtle, #d9dce1));
+      border-radius: var(--und-table-radius, var(--und-radius-container, 0.75rem));
+      background: var(--und-bg-surface, #fff);
+    }
+
+    :host([bare]) .scroll {
+      border-color: transparent;
+      border-radius: 0;
+      background: transparent;
     }
 
     .selection {

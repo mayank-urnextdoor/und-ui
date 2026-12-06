@@ -2000,8 +2000,8 @@ declare module 'svelte/elements' {
       open?: UndSelectElement['open'];
       /** The current value: the `value` of the selected option. */
       value?: UndSelectElement['value'];
-      'oninput'?: (event: Event) => void;
       'onchange'?: (event: Event) => void;
+      'oninput'?: (event: Event) => void;
       'onund-open-change'?: (event: CustomEvent<unknown>) => void;
     };
     'und-selectable-card': Omit<SvelteHTMLAttributes<UndSelectableCardElement>, 'type' | 'hideIndicator' | 'hide-indicator' | 'checked' | 'defaultChecked' | 'default-checked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
@@ -2335,7 +2335,7 @@ declare module 'svelte/elements' {
       /** Matches the `value` of the tab that controls this panel. Defaults to the panel's position. */
       value?: UndTabPanelElement['value'];
     };
-    'und-table': Omit<SvelteHTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'column-dividers' | 'stickyHeader' | 'sticky-header' | 'stickyFirstColumn' | 'sticky-first-column' | 'resizable' | 'hiddenColumns' | 'hidden-columns' | 'selectionMessage' | 'selection-message' | 'resizeLabel' | 'resize-label' | 'sortMessage' | 'sort-message' | 'ascendingLabel' | 'ascending-label' | 'descendingLabel' | 'descending-label'> & {
+    'und-table': Omit<SvelteHTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'column-dividers' | 'stickyHeader' | 'sticky-header' | 'bare' | 'stickyFirstColumn' | 'sticky-first-column' | 'resizable' | 'hiddenColumns' | 'hidden-columns' | 'selectionMessage' | 'selection-message' | 'resizeLabel' | 'resize-label' | 'sortMessage' | 'sort-message' | 'ascendingLabel' | 'ascending-label' | 'descendingLabel' | 'descending-label'> & {
       /** Accessible name of the scroll region. Defaults to the caption text. */
       label?: UndTableElement['label'];
       /** Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the default) and `spacious` (12/16 px). */
@@ -2348,6 +2348,8 @@ declare module 'svelte/elements' {
       columnDividers?: UndTableElement['columnDividers'];
       /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
       stickyHeader?: UndTableElement['stickyHeader'];
+      /** Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card. */
+      bare?: UndTableElement['bare'];
       /** Keeps the first column visible while the region scrolls horizontally. */
       stickyFirstColumn?: UndTableElement['stickyFirstColumn'];
       /** Adds a keyboard- and pointer-operable resize handle to each header cell (cells with `data-resize="false"` or a column span are skipped). */

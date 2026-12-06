@@ -139,6 +139,24 @@ export const treeItemStyles = css`
       color: var(--und-fg-muted, #4a5059);
     }
 
+    /* A hairline guide under the parent's chevron, as the nested items' rail. */
+    .group {
+      position: relative;
+    }
+
+    .group:not([hidden])::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(
+        var(--und-space-2, 0.5rem) + (var(--_level, 1) - 1) * var(--und-tree-list-indent, 1rem) +
+          0.625rem
+      );
+      border-inline-start: var(--und-border-width, 1px) solid
+        var(--und-tree-list-guide-color, var(--und-border-subtle, #d9dce1));
+      pointer-events: none;
+    }
+
     .group[hidden] {
       display: none;
     }

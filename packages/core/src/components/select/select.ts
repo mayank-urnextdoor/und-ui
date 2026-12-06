@@ -84,8 +84,8 @@ export interface SelectOpenChangeDetail {
  * @cssprop [--und-listbox-radius] - Corner radius of the popup.
  * @cssprop [--und-focus-ring-color] - Focus ring color.
  *
- * @fires change - The user picked a different option (custom mode; in native mode the native `change` bubbles from the select).
- * @fires input - The user picked a different option (custom mode).
+ * @fires {Event} change - The user picked a different option. Fired on the inner `<select>` and bubbles to the host in both modes.
+ * @fires {Event} input - The user picked a different option. Fired on the inner `<select>` and bubbles (composed) to the host in both modes.
  * @fires {CustomEvent<SelectOpenChangeDetail>} und-open-change - The custom listbox opened or closed.
  *
  * @cssstate open - The custom listbox is open.
@@ -573,8 +573,10 @@ export class UndSelect extends UndElement {
     select.selectedIndex = index;
     this.#pendingValue = null;
     this.#sync();
-    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    this.dispatchEvent(new Event('change', { bubbles: true }));
+    // Fire on the inner <select> (as native mode does) so both modes reach
+    // host listeners identically, with the same target, on every engine.
+    select.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    select.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
   #openAt(index: number): void {

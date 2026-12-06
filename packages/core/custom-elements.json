@@ -44832,18 +44832,18 @@
           ],
           "events": [
             {
-              "name": "input",
               "type": {
                 "text": "Event"
               },
-              "description": "The user picked a different option (custom mode)."
+              "description": "The user picked a different option. Fired on the inner `<select>` and bubbles to the host in both modes.",
+              "name": "change"
             },
             {
-              "name": "change",
               "type": {
                 "text": "Event"
               },
-              "description": "The user picked a different option (custom mode; in native mode the native `change` bubbles from the select)."
+              "description": "The user picked a different option. Fired on the inner `<select>` and bubbles (composed) to the host in both modes.",
+              "name": "input"
             },
             {
               "type": {
@@ -53532,6 +53532,14 @@
               "name": "--und-table-cell-padding-inline-spacious"
             },
             {
+              "description": "Corner radius of the card around the table.",
+              "name": "--und-table-radius"
+            },
+            {
+              "description": "Border of the card around the table.",
+              "name": "--und-table-border-color"
+            },
+            {
               "description": "Background of the row under the pointer (hoverable).",
               "name": "--und-table-row-hover-bg"
             },
@@ -53669,6 +53677,18 @@
               },
               "description": "Keeps the header row visible while the region scrolls vertically. Set a\nmaximum height with `--und-table-max-height`.",
               "attribute": "sticky-header",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "bare",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card.",
+              "attribute": "bare",
               "default": "false",
               "reflects": true
             },
@@ -54319,6 +54339,16 @@
               "description": "Keeps the header row visible while the region scrolls vertically. Set a\nmaximum height with `--und-table-max-height`.",
               "fieldName": "stickyHeader",
               "attribute": "sticky-header",
+              "default": "false"
+            },
+            {
+              "name": "bare",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card.",
+              "fieldName": "bare",
+              "attribute": "bare",
               "default": "false"
             },
             {

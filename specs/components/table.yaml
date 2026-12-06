@@ -41,6 +41,11 @@ props:
     default: comfortable
     attribute: density
     description: Cell spacing.
+  bare:
+    type: boolean
+    default: false
+    attribute: bare
+    description: Drops the rounded card (border, radius, surface) around the table.
   striped:
     type: boolean
     default: false

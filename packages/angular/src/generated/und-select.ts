@@ -7,8 +7,8 @@ import type { UndSelect as UndSelectElement } from '@und-ui/core';
 
 /** Chooses one option from a list.
  *
- * Native events (`input`, `change`) are not outputs: bind them on the
- * element as usual, for example `(input)="..."`. */
+ * Native events (`change`, `input`) are not outputs: bind them on the
+ * element as usual, for example `(change)="..."`. */
 @Component({
   selector: 'und-select',
   template: '<ng-content></ng-content>',

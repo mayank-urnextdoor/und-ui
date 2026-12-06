@@ -8,7 +8,7 @@ import { css } from 'lit';
 export const commandPaletteStyles = css`
   @layer und.components {
     :host {
-      --und-dialog-width: var(--und-command-palette-width, 36rem);
+      --und-dialog-width: var(--und-command-palette-width, 40rem);
     }
 
     .dialog {
@@ -40,8 +40,8 @@ export const commandPaletteStyles = css`
 
     .search svg {
       flex: none;
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
     }
 
     .input {
@@ -52,8 +52,8 @@ export const commandPaletteStyles = css`
       background: transparent;
       color: var(--und-fg-default, #1b1d26);
       font: inherit;
-      font-size: var(--und-text-body-md-size, 1rem);
-      line-height: var(--und-text-body-md-lh, 1.5);
+      font-size: var(--und-text-body-sm-size, 0.875rem);
+      line-height: var(--und-text-body-sm-lh, 1.45);
       outline: none;
     }
 
@@ -144,6 +144,8 @@ export const commandPaletteStyles = css`
       padding-inline: var(--und-space-1, 0.25rem);
       border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
       border-radius: var(--und-radius-sm, 0.25rem);
+      background: var(--und-bg-muted, rgb(0 0 0 / 6%));
+      color: var(--und-fg-default, #1b1d26);
       font-family: inherit;
     }
 

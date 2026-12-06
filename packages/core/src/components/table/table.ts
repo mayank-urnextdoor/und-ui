@@ -132,6 +132,8 @@ const sortValue = (cell: HTMLTableCellElement | undefined): string =>
  * @cssprop [--und-table-cell-padding-inline] - Inline padding of cells.
  * @cssprop [--und-table-cell-padding-block-spacious] - Block padding of cells (spacious).
  * @cssprop [--und-table-cell-padding-inline-spacious] - Inline padding of cells (spacious).
+ * @cssprop [--und-table-radius] - Corner radius of the card around the table.
+ * @cssprop [--und-table-border-color] - Border of the card around the table.
  * @cssprop [--und-table-row-hover-bg] - Background of the row under the pointer (hoverable).
  * @cssprop [--und-table-group-bg] - Background of group header rows (`data-group`).
  * @cssprop [--und-table-cell-padding-block-compact] - Block padding of cells (compact).
@@ -150,6 +152,7 @@ export class UndTable extends UndElement {
   static override properties = {
     label: {},
     density: { reflect: true },
+    bare: { type: Boolean, reflect: true },
     striped: { type: Boolean, reflect: true },
     hoverable: { type: Boolean, reflect: true },
     columnDividers: { type: Boolean, reflect: true, attribute: 'column-dividers' },
@@ -201,6 +204,12 @@ export class UndTable extends UndElement {
    * @attr sticky-header
    */
   declare stickyHeader: boolean;
+
+  /**
+   * Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card.
+   * @attr bare
+   */
+  declare bare: boolean;
 
   /**
    * Keeps the first column visible while the region scrolls horizontally.
@@ -265,6 +274,7 @@ export class UndTable extends UndElement {
   constructor() {
     super();
     this.density = 'comfortable';
+    this.bare = false;
     this.striped = false;
     this.hoverable = false;
     this.columnDividers = false;

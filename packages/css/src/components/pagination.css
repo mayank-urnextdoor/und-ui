@@ -12,6 +12,13 @@
  *     </ul>
  *   </nav>
  *
+ * Variants (modifier on the nav, same as <und-pagination variant="...">):
+ *   dots     - add .und-pagination--dots; each page link holds
+ *              <span class="und-pagination__dot"></span> and keeps its aria-label.
+ *   compact  - replace the page links with
+ *              <li class="und-pagination__status">Page 5 of 10</li> between previous and next.
+ *   count    - same status item with the range text: "21-40 of 200".
+ *
  * At the first or last page, render previous/next as
  * <a class="und-pagination__item" role="link" aria-disabled="true"> without href.
  */

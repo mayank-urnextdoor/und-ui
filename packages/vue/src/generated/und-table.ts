@@ -23,6 +23,8 @@ export const UndTable = defineComponent({
     columnDividers: { type: Boolean as PropType<UndTableElement['columnDividers']>, default: undefined },
     /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
     stickyHeader: { type: Boolean as PropType<UndTableElement['stickyHeader']>, default: undefined },
+    /** Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card. */
+    bare: { type: Boolean as PropType<UndTableElement['bare']>, default: undefined },
     /** Keeps the first column visible while the region scrolls horizontally. */
     stickyFirstColumn: { type: Boolean as PropType<UndTableElement['stickyFirstColumn']>, default: undefined },
     /** Adds a keyboard- and pointer-operable resize handle to each header cell (cells with `data-resize="false"` or a column span are skipped). */
