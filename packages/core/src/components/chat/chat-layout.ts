@@ -154,6 +154,23 @@ export class UndChatLayout extends UndElement {
     scroller.scrollTo({ top: scroller.scrollHeight, behavior: smooth ? 'smooth' : 'instant' });
     this.#lastTop = scroller.scrollTop;
     this.#setPinned(true);
+    if (!smooth) this.#settle();
+  }
+
+  /**
+   * WebKit can lay out the scroller (and its composited blur layer) a frame
+   * after the first scroll, so the first jump lands short. Re-pin next frame.
+   */
+  #settle(): void {
+    if (isServer) return;
+    requestAnimationFrame(() => {
+      const scroller = this.#scroller;
+      if (!scroller || !this.pinned) return;
+      if (scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight > 1) {
+        scroller.scrollTop = scroller.scrollHeight;
+        this.#lastTop = scroller.scrollTop;
+      }
+    });
   }
 
   #prefersReducedMotion(): boolean {
