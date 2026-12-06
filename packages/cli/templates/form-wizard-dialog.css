@@ -1,5 +1,11 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-.tpl-form-wizard-dialog { box-sizing: border-box; display: grid; place-items: center; min-block-size: 100dvh; padding: var(--und-space-6); background: var(--und-bg-surface); }
+.tpl-form-wizard-dialog { box-sizing: border-box; display: flex; flex-direction: column; min-block-size: 100dvh; padding: var(--und-space-6); background: var(--und-bg-surface); }
+.tpl-form-wizard-dialog__page { display: flex; flex-direction: column; gap: var(--und-space-5); inline-size: 100%; max-inline-size: 48rem; margin-inline: auto; }
+.tpl-form-wizard-dialog__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--und-space-4); }
+.tpl-form-wizard-dialog__list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.tpl-form-wizard-dialog__list li { display: flex; align-items: center; justify-content: space-between; gap: var(--und-space-3); padding: var(--und-space-3) var(--und-space-4); border-block-end: 1px solid var(--und-border-subtle); }
+.tpl-form-wizard-dialog__list li:last-child { border-block-end: 0; }
 .tpl-form-wizard-dialog__panels { display: flex; flex-direction: column; gap: var(--und-space-4); min-block-size: 11rem; padding-block: var(--und-space-4); }
-.tpl-form-wizard-dialog__panels [data-step][hidden] { display: none; }
+.tpl-form-wizard-dialog__panels [data-step] { display: flex; flex-direction: column; gap: var(--und-space-4); }
+.tpl-form-wizard-dialog__panels [hidden] { display: none; }
 .tpl-form-wizard-dialog__foot { display: flex; justify-content: flex-end; gap: var(--und-space-2); }

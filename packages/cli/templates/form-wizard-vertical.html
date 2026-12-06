@@ -1,55 +1,77 @@
-<!-- template: {"title":"Vertical Wizard","category":"Form","description":"A multi-step wizard with the steps in a fixed left rail beside the form and a side panel of guidance, suited to long or unequal steps."} -->
+<!-- template: {"title": "Vertical Wizard", "category": "Form", "description": "A five-step vendor onboarding wizard with the steps in a left rail beside the form and a guidance panel on the right. Fields check the formats Indian vendors know (GSTIN, PAN, PIN code, IFSC, account numbers), cross-check each other, and flag the rail step when something is wrong."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-form-wizard-vertical">
   <aside class="tpl-form-wizard-vertical__rail">
     <und-heading level="1" size="md">Vendor onboarding</und-heading>
     <und-stepper orientation="vertical" label="Onboarding progress" current="0" clickable>
       <und-step label="Company" description="Legal and tax details"></und-step>
+      <und-step label="Contact" description="Who we write to"></und-step>
       <und-step label="Documents" description="Uploads for verification"></und-step>
       <und-step label="Bank account" description="Where we pay you"></und-step>
       <und-step label="Review" description="Check and submit"></und-step>
     </und-stepper>
   </aside>
-  <div class="tpl-form-wizard-vertical__main">
+  <form class="tpl-form-wizard-vertical__main" novalidate>
     <section data-step aria-labelledby="tpl-form-wizard-vertical-s1">
       <und-heading level="2" size="lg" id="tpl-form-wizard-vertical-s1">Company details</und-heading>
       <und-form-layout>
-        <und-text-field label="Registered name" value="Iyer Handlooms Pvt Ltd" required></und-text-field>
-        <und-text-field label="GSTIN" placeholder="29ABCDE1234F1Z5" required></und-text-field>
-        <und-text-field label="PAN" placeholder="ABCDE1234F" required></und-text-field>
-        <und-select label="Business type"><select><option>Private limited</option><option>Partnership</option><option>Sole proprietor</option></select></und-select>
+        <und-text-field label="Registered name" data-field="name" value="Iyer Handlooms Pvt Ltd" required></und-text-field>
+        <und-text-field label="GSTIN" data-field="gstin" placeholder="29ABCDE1234F1Z5" description="15 characters" required></und-text-field>
+        <und-text-field label="PAN" data-field="pan" placeholder="ABCDE1234F" description="10 characters: 5 letters, 4 digits, 1 letter" required></und-text-field>
+        <und-select label="Business type" data-field="type" ><select><option>Private limited company</option><option>Partnership firm</option><option>Sole proprietorship</option><option>LLP</option></select></und-select>
+        <und-text-field label="Year of incorporation" data-field="year" value="2016" inputmode="numeric" description="Four digits, for example 2016"></und-text-field>
       </und-form-layout>
     </section>
     <section data-step aria-labelledby="tpl-form-wizard-vertical-s2" hidden>
-      <und-heading level="2" size="lg" id="tpl-form-wizard-vertical-s2">Documents</und-heading>
-      <und-file-input label="GST certificate" accept=".pdf,image/*" description="PDF or image, up to 5 MB."></und-file-input>
-      <und-file-input label="Cancelled cheque" accept=".pdf,image/*" description="PDF or image, up to 5 MB."></und-file-input>
-    </section>
-    <section data-step aria-labelledby="tpl-form-wizard-vertical-s3" hidden>
-      <und-heading level="2" size="lg" id="tpl-form-wizard-vertical-s3">Bank account</und-heading>
+      <und-heading level="2" size="lg" id="tpl-form-wizard-vertical-s2">Contact and address</und-heading>
       <und-form-layout>
-        <und-text-field label="Account holder" value="Iyer Handlooms Pvt Ltd"></und-text-field>
-        <und-text-field label="Account number" inputmode="numeric"></und-text-field>
-        <und-text-field label="IFSC" placeholder="HDFC0001234"></und-text-field>
+        <und-text-field label="Contact person" data-field="contact" value="Meera Iyer" required autocomplete="name"></und-text-field>
+        <und-text-field label="Mobile number" data-field="phone" type="tel" placeholder="98765 43210" description="10 digits, starting with 6, 7, 8 or 9" required autocomplete="tel-national"></und-text-field>
+        <und-text-field label="Work email" data-field="email" type="email" value="meera@iyerhandlooms.example.in" required autocomplete="email"></und-text-field>
+        <und-textarea label="Registered address" data-field="address" rows="3" placeholder="Building, street, area" required></und-textarea>
+        <und-text-field label="City" data-field="city" value="Kochi" required></und-text-field>
+        <und-select label="State" data-field="state"><select><option value="">Choose a state</option><option>Karnataka</option><option>Kerala</option><option>Maharashtra</option><option>Tamil Nadu</option><option>Telangana</option><option>Gujarat</option><option>Delhi</option><option>West Bengal</option></select></und-select>
+        <und-text-field label="PIN code" data-field="pin" inputmode="numeric" placeholder="682001" description="6 digits" required></und-text-field>
       </und-form-layout>
     </section>
-    <section data-step aria-labelledby="tpl-form-wizard-vertical-s4" hidden>
-      <und-heading level="2" size="lg" id="tpl-form-wizard-vertical-s4">Review</und-heading>
-      <und-metadata-list divided>
-        <und-metadata-item label="Company">Iyer Handlooms Pvt Ltd</und-metadata-item>
-        <und-metadata-item label="Documents">2 uploaded</und-metadata-item>
-        <und-metadata-item label="Payout cycle">Weekly, every Tuesday</und-metadata-item>
-      </und-metadata-list>
-      <und-checkbox label="The details above are correct" required></und-checkbox>
+    <section data-step aria-labelledby="tpl-form-wizard-vertical-s3" hidden>
+      <und-heading level="2" size="lg" id="tpl-form-wizard-vertical-s3">Documents</und-heading>
+      <und-file-input label="GST registration certificate" data-field="gstdoc" accept=".pdf,image/*" description="PDF or image, up to 5 MB." required></und-file-input>
+      <und-text tone="danger" size="sm" role="alert" data-error-for="gstdoc" hidden></und-text>
+      <und-file-input label="PAN card" data-field="pandoc" accept=".pdf,image/*" description="PDF or image, up to 5 MB." required></und-file-input>
+      <und-text tone="danger" size="sm" role="alert" data-error-for="pandoc" hidden></und-text>
+      <und-file-input label="MSME certificate (optional)" data-field="msme" accept=".pdf,image/*" description="PDF or image, up to 5 MB."></und-file-input>
+      <und-checkbox label="These documents are current and belong to the company" data-field="current"></und-checkbox>
+      <und-text tone="danger" size="sm" role="alert" data-error-for="current" hidden></und-text>
     </section>
-    <div class="tpl-form-wizard-vertical__foot">
+    <section data-step aria-labelledby="tpl-form-wizard-vertical-s4" hidden>
+      <und-heading level="2" size="lg" id="tpl-form-wizard-vertical-s4">Bank account</und-heading>
+      <und-form-layout>
+        <und-text-field label="Account holder name" data-field="holder" value="Iyer Handlooms Pvt Ltd" required></und-text-field>
+        <und-text-field label="Account number" data-field="account" inputmode="numeric" description="9 to 18 digits" required></und-text-field>
+        <und-text-field label="Confirm account number" data-field="account2" inputmode="numeric" required></und-text-field>
+        <und-text-field label="IFSC" data-field="ifsc" placeholder="HDFC0001234" description="11 characters" required></und-text-field>
+        <und-radio-group label="Account type" data-field="kind" value="current">
+          <und-radio value="current" label="Current account"></und-radio>
+          <und-radio value="savings" label="Savings account"></und-radio>
+        </und-radio-group>
+      </und-form-layout>
+    </section>
+    <section data-step aria-labelledby="tpl-form-wizard-vertical-s5" hidden>
+      <und-heading level="2" size="lg" id="tpl-form-wizard-vertical-s5">Review and submit</und-heading>
+      <und-card variant="outlined">
+        <und-metadata-list divided>
+          <und-metadata-item label="Company"><span data-sum="name"></span></und-metadata-item><und-metadata-item label="GSTIN"><span data-sum="gstin"></span></und-metadata-item><und-metadata-item label="PAN"><span data-sum="pan"></span></und-metadata-item><und-metadata-item label="Contact"><span data-sum="contact"></span></und-metadata-item><und-metadata-item label="Mobile"><span data-sum="phone"></span></und-metadata-item><und-metadata-item label="Email"><span data-sum="email"></span></und-metadata-item><und-metadata-item label="City and PIN"><span><span data-sum="city"></span> <span data-sum="pin"></span></span></und-metadata-item><und-metadata-item label="IFSC"><span data-sum="ifsc"></span></und-metadata-item><und-metadata-item label="Account type"><span data-sum="kind"></span></und-metadata-item>
+        </und-metadata-list>
+      </und-card>
+      <und-checkbox label="I confirm the details are correct and agree to the vendor terms" data-field="terms"></und-checkbox>
+      <und-text tone="danger" size="sm" role="alert" data-error-for="terms" hidden></und-text>
+    </section>
+    <section data-done hidden aria-live="polite"><und-alert tone="success" heading="Application submitted"><span data-done-text></span></und-alert></section>
+    <footer class="tpl-form-wizard-vertical__foot" data-foot>
       <und-button variant="outline" tone="neutral" data-back>Back</und-button>
       <und-button variant="solid" tone="primary" data-next>Continue</und-button>
-    </div>
-  </div>
-  <aside class="tpl-form-wizard-vertical__guide" aria-label="Guidance">
-    <und-heading level="2" size="sm">Why we ask</und-heading>
-    <und-text size="sm" tone="muted" block>Your GSTIN and PAN let us issue compliant invoices and release payouts without holds.</und-text>
-    <und-alert tone="info">Verification usually takes one working day.</und-alert>
-  </aside>
+    </footer>
+  </form>
+  <aside class="tpl-form-wizard-vertical__guide" data-guide><und-heading level="2" size="sm">Company</und-heading><und-text tone="muted" size="sm" block>Use the legal name exactly as on your GST certificate. Your PAN is the ten characters inside positions 3 to 12 of the GSTIN, and we check that they match.</und-text></aside><aside class="tpl-form-wizard-vertical__guide" data-guide hidden><und-heading level="2" size="sm">Contact</und-heading><und-text tone="muted" size="sm" block>We send purchase orders and payout advice to the contact below. Use a monitored shared inbox if you can.</und-text></aside><aside class="tpl-form-wizard-vertical__guide" data-guide hidden><und-heading level="2" size="sm">Documents</und-heading><und-text tone="muted" size="sm" block>Upload clear PDF or image scans, up to 5 MB each. The MSME certificate is optional but unlocks faster payments.</und-text></aside><aside class="tpl-form-wizard-vertical__guide" data-guide hidden><und-heading level="2" size="sm">Bank account</und-heading><und-text tone="muted" size="sm" block>Payouts go only to a business current or savings account in the registered name. The IFSC is 11 characters, for example HDFC0001234.</und-text></aside><aside class="tpl-form-wizard-vertical__guide" data-guide hidden><und-heading level="2" size="sm">Review</und-heading><und-text tone="muted" size="sm" block>Check everything once more. After you submit, the verification team replies within two working days.</und-text></aside>
 </main>

@@ -1,38 +1,46 @@
-<!-- template: {"title":"Inline Wizard","category":"Form","description":"An accordion wizard stacking every step in one column: the active step expands in place and finished steps collapse to one line with a way back in."} -->
+<!-- template: {"title": "Inline Wizard", "category": "Form", "description": "An accordion wizard stacking six steps in one column: the active step expands in place, finished steps collapse to a one-line summary of what was chosen, three automatic steps run on their own, and re-entering an earlier step resets the results after it."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-form-wizard-inline">
   <div class="tpl-form-wizard-inline__col">
-    <und-heading level="1" size="xl">Set up your store</und-heading>
+    <und-stack gap="1"><und-heading level="1" size="xl">Connect a CI pipeline</und-heading><und-text tone="muted" block data-progress>Step 1 of 6</und-text></und-stack>
     <und-accordion type="single">
-      <details open><summary>1. Store details</summary>
+      <details open data-step><summary>1. Repository <span class="tpl-form-wizard-inline__sum" data-summary>Choose where the code lives</span></summary>
+        <div class="tpl-form-wizard-inline__body"><und-radio-group label="Repository" data-field="repo"><und-radio value="web" label="northwind/web" description="Marketing site and the signed-in dashboard."></und-radio><und-radio value="api" label="northwind/api" description="GraphQL gateway and the billing workers."></und-radio><und-radio value="ui" label="northwind/ui-kit" description="Component library published to the internal registry."></und-radio></und-radio-group></div>
+      </details>
+      <details data-step><summary>2. Pipeline <span class="tpl-form-wizard-inline__sum" data-summary>Triggers, checks and runner</span></summary>
         <und-form-layout class="tpl-form-wizard-inline__body">
-          <und-text-field label="Store name" value="Menon Spices" required></und-text-field>
-          <und-text-field label="Support email" type="email" value="care@menonspices.example.in"></und-text-field>
-          <und-select label="Currency"><select><option>Indian rupee (INR)</option><option>US dollar (USD)</option></select></und-select>
+          <und-checkbox-list label="Run on" data-field="triggers"><und-checkbox value="pr" label="Pull requests" description="Every push to a branch with an open pull request." checked></und-checkbox><und-checkbox value="main" label="Pushes to the default branch" description="Direct commits and merges, after the fact."></und-checkbox><und-checkbox value="tag" label="Release tags" description="Tags matching v*, so a release is verified before it ships."></und-checkbox></und-checkbox-list>
+          <und-checkbox-list label="Checks" data-field="checks"><und-checkbox value="lint" label="Lint" description="ESLint and Prettier over the changed files. Needs 1 GB." checked></und-checkbox><und-checkbox value="unit" label="Unit tests" description="Vitest across all packages. Needs 2 GB." checked></und-checkbox><und-checkbox value="build" label="Production build" description="A full build, to catch type and bundling errors. Needs 3 GB."></und-checkbox><und-checkbox value="e2e" label="End-to-end tests" description="Playwright against a preview deployment. Needs 4 GB."></und-checkbox></und-checkbox-list>
+          <und-radio-group label="Runner size" data-field="runner" value="medium"><und-radio value="small" label="Small, 2 GB" description="2 cores, 0.5 rupees a minute."></und-radio><und-radio value="medium" label="Medium, 4 GB" description="4 cores, 1.3 rupees a minute."></und-radio><und-radio value="large" label="Large, 8 GB" description="8 cores, 2.6 rupees a minute."></und-radio></und-radio-group>
+          <und-select label="Node version" data-field="node"><select><option>Node 22, Active LTS</option><option>Node 20, Maintenance</option><option>Node 24, Current</option></select></und-select>
         </und-form-layout>
       </details>
-      <details><summary>2. Shipping</summary>
-        <und-form-layout class="tpl-form-wizard-inline__body">
-          <und-text-field label="Dispatch city" value="Kochi"></und-text-field>
-          <und-number-input label="Free shipping above (INR)" value="999" min="0"></und-number-input>
-          <und-switch label="Offer cash on delivery" checked></und-switch>
-        </und-form-layout>
+      <details data-step data-auto><summary>3. Connect <span class="tpl-form-wizard-inline__sum" data-summary>Runs automatically</span></summary>
+        <div class="tpl-form-wizard-inline__body"><ul class="tpl-form-wizard-inline__tasks" data-tasks><li data-task><und-status-dot tone="neutral"></und-status-dot><span>Authenticating as the CI app</span></li><li data-task><und-status-dot tone="neutral"></und-status-dot><span>Granting read access to the repository</span></li><li data-task><und-status-dot tone="neutral"></und-status-dot><span>Registering the webhook</span></li></ul></div>
       </details>
-      <details><summary>3. Payments</summary>
-        <und-radio-group label="Payment methods" value="upi" class="tpl-form-wizard-inline__body">
-          <und-radio value="upi" label="UPI and cards"></und-radio>
-          <und-radio value="cod" label="Cash on delivery only"></und-radio>
-        </und-radio-group>
+      <details data-step data-auto><summary>4. Inspect the project <span class="tpl-form-wizard-inline__sum" data-summary>Runs automatically</span></summary>
+        <div class="tpl-form-wizard-inline__body"><ul class="tpl-form-wizard-inline__tasks" data-tasks><li data-task><und-status-dot tone="neutral"></und-status-dot><span>Reading package.json</span></li><li data-task><und-status-dot tone="neutral"></und-status-dot><span>Detecting the package manager</span></li><li data-task><und-status-dot tone="neutral"></und-status-dot><span>Locating the test runner</span></li></ul></div>
       </details>
-      <details><summary>4. Launch checks</summary>
-        <ul class="tpl-form-wizard-inline__checks tpl-form-wizard-inline__body">
-          <li><und-status-dot tone="success"></und-status-dot> Domain connected</li>
-          <li><und-status-dot tone="success"></und-status-dot> Tax details verified</li>
-          <li><und-status-dot tone="warning"></und-status-dot> Payment test pending</li>
-        </ul>
+      <details data-step data-auto><summary>5. Trial run <span class="tpl-form-wizard-inline__sum" data-summary>Runs automatically</span></summary>
+        <div class="tpl-form-wizard-inline__body"><ul class="tpl-form-wizard-inline__tasks" data-tasks><li data-task><und-status-dot tone="neutral"></und-status-dot><span>Restoring the cache and installing</span></li><li data-task><und-status-dot tone="neutral"></und-status-dot><span>Running the selected checks</span></li><li data-task><und-status-dot tone="neutral"></und-status-dot><span>Collecting the report</span></li></ul></div>
+      </details>
+      <details data-step><summary>6. Review and enable <span class="tpl-form-wizard-inline__sum" data-summary>Confirm and turn it on</span></summary>
+        <div class="tpl-form-wizard-inline__body">
+          <und-metadata-list divided>
+            <und-metadata-item label="Repository"><span data-sum="repo"></span></und-metadata-item>
+            <und-metadata-item label="Runs on"><span data-sum="triggers"></span></und-metadata-item>
+            <und-metadata-item label="Checks"><span data-sum="checks"></span></und-metadata-item>
+            <und-metadata-item label="Runner"><span data-sum="runner"></span></und-metadata-item>
+            <und-metadata-item label="Trial run"><span>Passed in <span data-trial>0</span> seconds</span></und-metadata-item>
+          </und-metadata-list>
+          <und-switch label="Block merges when a check fails" data-field="block" checked></und-switch>
+        </div>
       </details>
     </und-accordion>
-    <div class="tpl-form-wizard-inline__foot">
+    <und-alert tone="danger" heading="Fix this to continue" data-alert hidden><span data-alert-text></span></und-alert>
+    <und-alert tone="success" heading="Pipeline enabled" data-done hidden>Checks now run on every selected trigger.</und-alert>
+    <div class="tpl-form-wizard-inline__foot" data-foot>
+      <und-button variant="outline" tone="neutral" data-back>Back</und-button>
       <und-button variant="solid" tone="primary" data-next>Continue</und-button>
     </div>
   </div>
