@@ -18,8 +18,8 @@ Each platform versions independently and has its own release tag, so tags never 
 | ----------------- | -------------------------------------------- | ------------------------ | ------------------------------------------------- |
 | Swift (SwiftPM)   | `X.Y.Z` **and** `X.Y.Z@swift-6`, same commit | `0.1.0`, `0.1.0@swift-6` | `0.1.0`                                           |
 | Flutter           | `flutter-vX.Y.Z`                             | `flutter-v0.1.0`         | `^0.1.0` (pub.dev or git `tag_pattern`)           |
-| Android           | `android-vX.Y.Z`                             | `android-v0.2.0`         | JitPack: `android-v0.2.0`; Maven Central: `0.2.0` |
-| npm, React Native | `npm-vX.Y.Z` (managed by the npm release)    | `npm-v0.2.0`             | see the npm docs                                  |
+| Android           | `android-vX.Y.Z`                             | `android-v0.3.1`         | JitPack: `android-v0.3.1`; Maven Central: `0.3.1` |
+| npm, React Native | `npm-vX.Y.Z` (managed by the npm release)    | `npm-v0.3.1`             | see the npm docs                                  |
 
 Why the Swift tags look different:
 
@@ -151,7 +151,7 @@ root. For this multi-module build in a subdirectory, the coordinates are:
 
 - group: `com.github.mayank-urnextdoor.und-ui` (`com.github.<user>.<repo>`)
 - artifacts: `und-ui-compose`, `und-ui-tokens` (the module names)
-- version: the git tag, for example `android-v0.2.0` (a commit SHA or `main-SNAPSHOT` also works)
+- version: the git tag, for example `android-v0.3.1` (a commit SHA or `main-SNAPSHOT` also works)
 
 The first request for a new tag can time out while JitPack builds; retry after a few minutes.
 Build logs are at `https://jitpack.io/com/github/mayank-urnextdoor/und-ui/<tag>/build.log`.
@@ -177,7 +177,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.github.mayank-urnextdoor.und-ui:und-ui-compose:android-v0.2.0")
+    implementation("com.github.mayank-urnextdoor.und-ui:und-ui-compose:android-v0.3.1")
 }
 ```
 
@@ -185,7 +185,7 @@ Version catalog, `gradle/libs.versions.toml`:
 
 ```toml
 [versions]
-undUi = "android-v0.2.0"
+undUi = "android-v0.3.1"
 
 [libraries]
 und-ui-compose = { module = "com.github.mayank-urnextdoor.und-ui:und-ui-compose", version.ref = "undUi" }
@@ -203,13 +203,13 @@ Once published, drop the JitPack repository and use:
 
 ```kotlin
 dependencies {
-    implementation("io.github.mayank-urnextdoor:und-ui-compose:0.2.0")
+    implementation("io.github.mayank-urnextdoor:und-ui-compose:0.3.1")
 }
 ```
 
 ```toml
 [versions]
-undUi = "0.2.0"
+undUi = "0.3.1"
 
 [libraries]
 und-ui-compose = { module = "io.github.mayank-urnextdoor:und-ui-compose", version.ref = "undUi" }
@@ -224,7 +224,7 @@ two channels in one build, because the group IDs differ and Gradle would see two
 // settings.gradle.kts
 includeBuild("path/to/und-ui/native/compose")
 // build.gradle.kts
-dependencies { implementation("io.github.mayank-urnextdoor:und-ui-compose:0.2.0") }
+dependencies { implementation("io.github.mayank-urnextdoor:und-ui-compose:0.3.1") }
 ```
 
 ## React Native

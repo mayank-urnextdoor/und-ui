@@ -1,15 +1,15 @@
 # UND UI
 
-**One design system for every stack.** 118 accessible web components, a CSS-only layer for plain HTML, wrappers for five frameworks, and native packages for Flutter, SwiftUI, Jetpack Compose and React Native. All of it is built from one set of design tokens and component specs. Open source, MIT.
+**One design system for every stack.** 130 accessible web components, a CSS-only layer for plain HTML, wrappers for five frameworks, and native packages for Flutter, SwiftUI, Jetpack Compose and React Native. All of it is built from one set of design tokens and component specs. Open source, MIT.
 
-[![CI](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@und-ui/core?label=%40und-ui%2Fcore)](https://www.npmjs.com/package/@und-ui/core) [![pub.dev](https://img.shields.io/pub/v/und_ui?label=pub.dev%20und_ui)](https://pub.dev/packages/und_ui) [![Release](https://img.shields.io/github/v/release/mayank-urnextdoor/und-ui?filter=npm-v*&label=release)](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![CI](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/mayank-urnextdoor/und-ui/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@und-ui/core?label=%40und-ui%2Fcore)](https://www.npmjs.com/package/@und-ui/core) [![pub.dev](https://img.shields.io/pub/v/und_ui?label=pub.dev%20und_ui)](https://pub.dev/packages/und_ui) [![Release](https://img.shields.io/github/v/release/mayank-urnextdoor/und-ui?filter=npm-v*&label=release)](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.3.1) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 ![Fourteen UND UI theme cards (Nabh, Neutral, Stone, Butter, Chocolate, Gothic, Matcha, Y2K, Ujala, Raat, Kesar, Neem, Mitti, Sutra), each with its page colour, accent and a Save button, above a panel of components in the default Nabh theme: text field, switch, checkbox, tabs, slider, progress bar, badges and buttons.](docs/assets/hero.svg)
 
 UND UI is for teams that ship one product on several stacks: a React or Vue app, a PHP, Django or Rails site, an email, and a mobile app, all of which should look and behave alike. It is also built for Indian languages. Devanagari and the other Indic scripts get their own fonts and line heights.
 
 > [!NOTE]
-> **Status: v0.2.0, experimental** ([release notes](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0)). It adds 77 elements to the 41 of v0.1.0 and a way to load only the components a page uses. It is still an early 0.x release. APIs, class names and token names may still change between minor versions. Test it before you rely on it in production.
+> **Status: v0.3.1, experimental** ([release notes](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.3.1)). v0.3 adds a new look (Nabh is the default theme, 14 themes in all), 130 elements, charts, a rich text editor, the `und` CLI with 58 page templates, and a Claude Code plugin. It is still an early 0.x release. APIs, class names and token names may still change between minor versions. Test it before you rely on it in production.
 
 **Contents:** [Install](#install-in-30-seconds) · [Why UND UI](#why-und-ui) · [How it compares](#how-it-compares) · [What you get](#what-you-get-today) · [Platform support](#platform-support) · [Quick start](#quick-start-web) · [Components](#components) · [Theming](#theming) · [Accessibility](#accessibility) · [Browser support](#browser-support) · [Project status](#project-status) · [Development](#development) · [Contributing](#contributing)
 
@@ -17,8 +17,8 @@ UND UI is for teams that ship one product on several stacks: a React or Vue app,
 
 | What                        | Count                                                                                                 |
 | --------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Web components              | 118 `und-*` custom elements (the public API is `packages/core/custom-elements.json`)                  |
-| npm packages                | 13, under [`@und-ui`](https://www.npmjs.com/org/und-ui), including the `und` CLI                      |
+| Web components              | 130 `und-*` custom elements (the public API is `packages/core/custom-elements.json`)                  |
+| npm packages                | 15, under [`@und-ui`](https://www.npmjs.com/org/und-ui), including the `und` CLI                      |
 | Native platforms            | 4: Flutter, SwiftUI, Jetpack Compose and React Native (previews)                                      |
 | Themes                      | 14, with light and dark modes (Raat and Gothic are dark only) and a "more contrast" variant           |
 | Colour contexts tested      | 22 theme, mode and contrast combinations; every documented colour pair is checked against WCAG 2.2 AA |
@@ -52,11 +52,11 @@ bun add @und-ui/core @und-ui/css @und-ui/tokens
 **CDN, no build step** (one HTML file). The autoloader (under 2 kB) finds the `<und-*>` tags on the page, including ones added later, and loads only those elements:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/tokens@0.2.0/dist/css/base.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/css@0.2.0/dist/undefined.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/tokens@0.3.1/dist/css/base.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@und-ui/css@0.3.1/dist/undefined.css" />
 <script
   type="module"
-  src="https://cdn.jsdelivr.net/npm/@und-ui/core@0.2.0/dist/cdn/autoloader.js"
+  src="https://cdn.jsdelivr.net/npm/@und-ui/core@0.3.1/dist/cdn/autoloader.js"
 ></script>
 
 <und-button variant="solid" tone="primary">Hello</und-button>
@@ -80,7 +80,7 @@ Everything in one file instead: `dist/cdn/all.js` (core), `dist/und.css` (CSS) a
 **SwiftUI** (Swift 6; iOS 17, macOS 14, visionOS 1). In Xcode, use **Add Package Dependencies** with the repository URL, or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/mayank-urnextdoor/und-ui", from: "0.1.0"),
+.package(url: "https://github.com/mayank-urnextdoor/und-ui", from: "0.3.1"),
 // in your target's dependencies:
 .product(name: "UndUI", package: "und-ui")
 ```
@@ -95,7 +95,7 @@ exclusiveContent {
 }
 
 // app/build.gradle.kts
-implementation("com.github.mayank-urnextdoor.und-ui:und-ui-compose:android-v0.2.0")
+implementation("com.github.mayank-urnextdoor.und-ui:und-ui-compose:android-v0.3.1")
 ```
 
 **Flutter** (Flutter 3.47+, Dart 3.9+), from [pub.dev](https://pub.dev/packages/und_ui):
@@ -127,7 +127,7 @@ Most UI libraries pick one platform and one framework. UND UI starts from a shar
 
 ## How it compares
 
-UND UI is new (v0.2.0). The libraries below are mature and widely used, so read this table as "what UND UI is designed to do differently", not "which one is better today". Y = yes, P = partial, N = no. UND UI cells describe the repository today.
+UND UI is new (v0.3.1). The libraries below are mature and widely used, so read this table as "what UND UI is designed to do differently", not "which one is better today". Y = yes, P = partial, N = no. UND UI cells describe the repository today.
 
 | Capability                                                            | UND UI           | shadcn/ui | Radix / Base UI | React Aria | MUI       | Web Awesome | Ionic     | Fluent UI WC | Spectrum WC | Flutter   | Tamagui     |
 | --------------------------------------------------------------------- | ---------------- | --------- | --------------- | ---------- | --------- | ----------- | --------- | ------------ | ----------- | --------- | ----------- |
@@ -144,7 +144,7 @@ UND UI is new (v0.2.0). The libraries below are mature and widely used, so read 
 | Bundled translations for built-in strings                             | N                | N         | N               | Y          | Y         | Y           | P         | P            | P           | Y         | N           |
 | Server rendering tested                                               | Y                | Y         | Y               | Y          | Y         | P           | P         | P            | P           | n/a       | Y           |
 | Docs site with live examples                                          | **N**            | Y         | Y               | Y          | Y         | Y           | Y         | Y            | Y           | Y         | Y           |
-| Production maturity                                                   | **New (v0.2.0)** | High      | High            | High       | Very high | High        | Very high | High         | High        | Very high | Medium-high |
+| Production maturity                                                   | **New (v0.3.1)** | High      | High            | High       | Very high | High        | Very high | High         | High        | Very high | Medium-high |
 
 1. All five are generated from one manifest. React, Vue and Angular have runtime tests; Svelte and Solid are type-checked.
 2. Covers most components. Overlays and menus, the chat kit, the tokenizer and the typeahead need JavaScript.
@@ -157,7 +157,7 @@ Competitor cells are our reading of each project's documentation in December 202
 
 ## What you get today
 
-- **118 web components** (`und-*` custom elements) built with Lit 3. They work in any framework or with none, and render on the server through Lit SSR. They cover layout, content, form inputs, overlays and menus, date and time, navigation, data tables and an AI chat kit ([list](#components)).
+- **130 web components** (`und-*` custom elements) built with Lit 3. They work in any framework or with none, and render on the server through Lit SSR. They cover layout, content, form inputs, overlays and menus, date and time, navigation, data tables and an AI chat kit ([list](#components)).
 - **Loading only what a page uses.** One import per element, per-component wrapper subpaths, a CDN autoloader under 2 kB, one CSS file per component and one tokens file per theme. CI checks that importing one component does not pull in the others ([docs/performance.md](docs/performance.md)).
 - **Form controls that behave like native ones.** The real `<input>`, `<label>`, hint and error live in the light DOM, so autofill, password managers, form reset, constraint validation and IME input work as usual ([ADR 0002](docs/adr/0002-light-dom-first-forms.md)).
 - **A CSS-only layer** (`@und-ui/css`) with `.und-*` classes for pages without JavaScript, plus styles that keep the layout and text of the web components readable before they load. Fields with a nested native `<input>` stay usable; most other elements are text only until they upgrade ([per-component table](docs/no-js.md)).
@@ -171,7 +171,7 @@ Competitor cells are our reading of each project's documentation in December 202
 
 | Stack                           | Package                             | Status                                                                                                       |
 | ------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Web components (any framework)  | `@und-ui/core`                      | Experimental. 118 elements, tested in Chromium, Firefox and WebKit, plus SSR. CDN autoloader                 |
+| Web components (any framework)  | `@und-ui/core`                      | Experimental. 130 elements, tested in Chromium, Firefox and WebKit, plus SSR. CDN autoloader                 |
 | React 19                        | `@und-ui/react`                     | Experimental. Generated components and per-component subpaths, with runtime and type tests                   |
 | Vue 3                           | `@und-ui/vue`                       | Experimental. Generated, with `v-model`. Runtime and strict template type tests                              |
 | Angular 21+                     | `@und-ui/angular`                   | Experimental. Standalone directives, `ControlValueAccessor` forms and `undControlError`. Runtime tests       |
@@ -314,12 +314,14 @@ There has been no manual screen reader pass and no independent review yet. [docs
 
 ## Project status
 
-**v0.2.0** shipped on 2 December 2026:
+**v0.3.1** shipped on 6 December 2026 (v0.3.0 came earlier the same week):
 
-- 77 new elements, from 41 to 118: layout, content, form inputs, overlays and menus, date and time, navigation, data entry and table features, and an AI chat kit. See [Components](#components).
-- Load only what you use: a CDN autoloader, per-component wrapper subpaths, one CSS file per component, one tokens file per theme, and CI checks that keep a one-component import to one component ([docs/performance.md](docs/performance.md)).
-- The same test bar as v0.1.0 for the new elements: axe and keyboard tests in Chromium, Firefox and WebKit, server rendering, and the strict CSP and Trusted Types suite.
-- The web packages are on npm and jsDelivr, with tarballs and a `SHA256SUMS` file on the [GitHub Release](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0). Native packages: Jetpack Compose 0.2.0 on JitPack (tag `android-v0.2.0`; it now needs compileSdk 37.1, Compose 1.13 and Kotlin 2.3, see the [changelog](native/compose/CHANGELOG.md)), React Native 0.1.1 on npm (built on tokens 0.2.0), and Flutter 0.1.0 on pub.dev and SwiftUI 0.1.0 (Swift Package Manager tag `0.1.0`) unchanged. The native components themselves are the same as in v0.1.0.
+- A new look: every component is restyled with visual design ported from Astryx (MIT, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), and **Nabh** is now the default theme. There are 14 themes. See [Theming](#theming).
+- 130 `und-*` elements, up from 118 in v0.2.0.
+- New packages: `@und-ui/charts` (SVG charts), `@und-ui/richtext` (a rich text editor with a sanitizer) and `@und-ui/cli` (the `und` command with 58 page templates, theme generation and offline docs), plus a Claude Code plugin.
+- The web packages are on npm and jsDelivr, with tarballs and a `SHA256SUMS` file on the [GitHub Release](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.3.1). Native packages: Flutter `und_ui` 0.3.1 on pub.dev, Jetpack Compose 0.3.1 on JitPack (tag `android-v0.3.1`, see the [changelog](native/compose/CHANGELOG.md)), SwiftUI through Swift Package Manager (tag `0.3.1`) and React Native on npm.
+
+v0.2.0 (2 December 2026) grew the library from 41 to 118 elements and added the load-only-what-you-use tooling ([release notes](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.2.0)).
 
 v0.1.0, the first public release, shipped earlier the same day with 41 elements ([release notes](https://github.com/mayank-urnextdoor/und-ui/releases/tag/npm-v0.1.0)).
 

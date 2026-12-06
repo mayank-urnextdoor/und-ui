@@ -133,7 +133,7 @@ Every command takes `--json` and then prints one JSON document on stdout:
 {
   "ok": true,
   "command": "add",
-  "version": "0.2.0",
+  "version": "0.3.1",
   "imports": ["import '@und-ui/core/dialog.js';"]
 }
 ```
@@ -142,7 +142,7 @@ Every command takes `--json` and then prints one JSON document on stdout:
 {
   "ok": false,
   "command": "docs",
-  "version": "0.2.0",
+  "version": "0.3.1",
   "error": {
     "code": "unknown-component",
     "message": "No UND UI component is called \"buton\".",
