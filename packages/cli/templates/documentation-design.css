@@ -9,3 +9,5 @@
 .tpl-documentation-design__sw--1 { background: var(--und-color-blue-7); } .tpl-documentation-design__sw--2 { background: var(--und-color-saffron-6); } .tpl-documentation-design__sw--3 { background: var(--und-color-sage-8); } .tpl-documentation-design__sw--4 { background: var(--und-color-terracotta-8); } .tpl-documentation-design__sw--5 { background: var(--und-color-sand-5); }
 .tpl-documentation-design__do, .tpl-documentation-design__dont { display: flex; flex-direction: column; align-items: start; gap: var(--und-space-3); padding: var(--und-space-4); border-radius: var(--und-radius-xl); border: var(--und-border-width) solid var(--und-border-subtle); }
 @media (max-width: 56rem) { .tpl-documentation-design { grid-template-columns: minmax(0, 1fr); } .tpl-documentation-design__outline { display: none; } }
+.tpl-documentation-design__copy { all: unset; display: inline-flex; flex-direction: column; gap: var(--und-space-1); cursor: pointer; border-radius: var(--und-radius-md); }
+.tpl-documentation-design__copy:focus-visible { outline: 2px solid var(--und-focus-ring); outline-offset: 2px; }

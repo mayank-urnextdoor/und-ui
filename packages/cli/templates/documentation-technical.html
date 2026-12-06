@@ -1,16 +1,37 @@
-<!-- template: {"title":"Documentation Technical","category":"Docs","description":"A reference article ordered as numbered steps with code at each stage, plus callouts for prerequisites and onward links."} -->
+<!-- template: {"title":"Documentation Technical","category":"Documentation","description":"A developer guide: a filterable guide list, numbered steps with language tabs for code samples, an events reference you can search, a callout, a was-this-helpful vote, previous and next links, and an on-this-page outline that follows the scroll."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
-<main class="tpl-documentation-technical">
-  <article class="tpl-documentation-technical__article">
+<div class="tpl-documentation-technical">
+  <nav class="tpl-documentation-technical__nav" aria-label="Guides">
+    <und-text-field type="search" label="Filter guides" label-hidden placeholder="Filter guides" size="sm" data-filter></und-text-field>
+    <ul class="tpl-documentation-technical__links" data-links></ul>
+    <und-text size="sm" tone="muted" hidden data-none>No guide matches.</und-text>
+  </nav>
+  <main class="tpl-documentation-technical__article" id="tpl-dt-article">
     <und-breadcrumb label="Breadcrumb"><und-breadcrumb-item href="#">Guides</und-breadcrumb-item><und-breadcrumb-item current>Set up webhooks</und-breadcrumb-item></und-breadcrumb>
     <und-heading level="1" size="2xl">Set up webhooks</und-heading>
     <und-text tone="muted" block>Receive order events at your own endpoint in about ten minutes.</und-text>
     <und-alert tone="info"><span slot="title">Before you begin</span>You need an API key and a public HTTPS endpoint.</und-alert>
-    <ol class="tpl-documentation-technical__steps">
-      <li><und-heading level="2" size="md">Create an endpoint</und-heading><und-text block>Add a route that accepts POST requests and returns a 200 status.</und-text><und-code-block language="js" copyable code="app.post('/hooks/orders', (req, res) => res.sendStatus(200));"></und-code-block></li>
-      <li><und-heading level="2" size="md">Register the endpoint</und-heading><und-text block>Send the URL and the events you want to the registration API.</und-text><und-code-block language="bash" copyable code="curl -X POST https://api.example.in/v1/webhooks -d url=https://shop.example.in/hooks/orders"></und-code-block></li>
-      <li><und-heading level="2" size="md">Verify the signature</und-heading><und-text block>Compare the signature header with an HMAC of the raw body before trusting an event.</und-text><und-code-block language="js" copyable code="const ok = crypto.timingSafeEqual(sig, expected);"></und-code-block></li>
-    </ol>
-    <und-grid min="md" gap="4"><und-clickable-card href="#"><span slot="heading">Event reference</span>Every event and its payload.</und-clickable-card><und-clickable-card href="#"><span slot="heading">Retries and failures</span>How delivery is retried.</und-clickable-card></und-grid>
-  </article>
-</main>
+    <section aria-labelledby="tpl-dt-1"><und-heading level="2" size="md" id="tpl-dt-1">1. Create an endpoint</und-heading><und-text block>Add a route that accepts POST requests and returns a 200 status within five seconds. Do the slow work after you reply.</und-text>
+      <und-tabs label="Language" value="node" data-code-tabs>
+        <und-tab value="node">Node</und-tab><und-tab value="python">Python</und-tab><und-tab value="curl">curl</und-tab>
+        <und-tab-panel value="node"><und-code-block language="js" copyable code="app.post('/hooks/orders', express.raw({ type: 'application/json' }), (req, res) => {&#10;  res.sendStatus(200);&#10;  queue.add(JSON.parse(req.body));&#10;});"></und-code-block></und-tab-panel>
+        <und-tab-panel value="python"><und-code-block language="python" copyable code="@app.post('/hooks/orders')&#10;def orders():&#10;    queue.add(request.get_json())&#10;    return '', 200"></und-code-block></und-tab-panel>
+        <und-tab-panel value="curl"><und-code-block language="bash" copyable code="curl -X POST https://api.example.in/v1/webhooks \&#10;  -H &quot;Authorization: Bearer $API_KEY&quot; \&#10;  -d url=https://shop.example.in/hooks/orders"></und-code-block></und-tab-panel>
+      </und-tabs>
+    </section>
+    <section aria-labelledby="tpl-dt-2"><und-heading level="2" size="md" id="tpl-dt-2">2. Choose the events</und-heading><und-text block>Subscribe only to what you handle. Search the list below.</und-text>
+      <und-text-field type="search" label="Search events" label-hidden placeholder="Search events" size="sm" data-event-search></und-text-field>
+      <und-table label="Events"><table><thead><tr><th scope="col">Event</th><th scope="col">Sent when</th><th scope="col">Retries</th></tr></thead><tbody data-events></tbody></table></und-table>
+    </section>
+    <section aria-labelledby="tpl-dt-3"><und-heading level="2" size="md" id="tpl-dt-3">3. Verify the signature</und-heading><und-text block>Every request carries an <und-code>X-Signature</und-code> header, an HMAC of the raw body using your signing secret. Reject anything that does not match.</und-text>
+      <und-code-block language="js" copyable code="const expected = crypto&#10;  .createHmac('sha256', process.env.WEBHOOK_SECRET)&#10;  .update(req.body)&#10;  .digest('hex');&#10;if (!crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(sig))) return res.sendStatus(401);"></und-code-block>
+      <und-alert tone="warning"><span slot="title">Use the raw body</span>Parsing the JSON first changes the bytes and the signature will never match.</und-alert>
+    </section>
+    <section aria-labelledby="tpl-dt-4"><und-heading level="2" size="md" id="tpl-dt-4">4. Test and go live</und-heading><und-text block>Send a test event from the dashboard, check your logs, then switch the endpoint from test to live mode.</und-text></section>
+    <und-divider></und-divider>
+    <div class="tpl-documentation-technical__vote"><und-text weight="medium">Was this page helpful?</und-text><und-button-group label="Was this page helpful" data-vote><und-button variant="outline" tone="neutral" size="sm" data-v="yes">Yes</und-button><und-button variant="outline" tone="neutral" size="sm" data-v="no">No</und-button></und-button-group><und-text size="sm" tone="muted" role="status" data-vote-note></und-text></div>
+    <div class="tpl-documentation-technical__pager"><und-button variant="ghost" tone="neutral" size="sm" data-go="Authentication">Previous: Authentication</und-button><und-button variant="ghost" tone="neutral" size="sm" data-go="Retries and logs">Next: Retries and logs</und-button></div>
+  </main>
+  <aside class="tpl-documentation-technical__toc"><und-outline label="On this page" target="#tpl-dt-article" min-level="2" max-level="2"></und-outline></aside>
+  <und-toaster></und-toaster>
+</div>

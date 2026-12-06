@@ -58,7 +58,7 @@ if (root) {
   };
   root.addEventListener('click', (e) => {
     const t = e.target.closest('[data-toggle]');
-    if (t) { const n = t.dataset.toggle; collapsed.has(n) ? collapsed.delete(n) : collapsed.add(n); render(); return; }
+    if (t) { const n = t.dataset.toggle; if (collapsed.has(n)) collapsed.delete(n); else collapsed.add(n); render(); return; }
     const o = e.target.closest('[data-open]'); if (o) { openPanel(Number(o.dataset.open)); return; }
     if (e.target.closest('[data-close]')) { selected = null; $('[data-panel]').hidden = true; render(); }
   });

@@ -41,7 +41,7 @@ if (root) {
   const toast = (t) => { const n = document.createElement('und-toast'); n.textContent = t; toaster.append(n); };
   const el = (tag, attrs = {}, ...kids) => {
     const n = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs)) v === true ? n.setAttribute(k, '') : n.setAttribute(k, v);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v === true ? '' : v);
     n.append(...kids);
     return n;
   };

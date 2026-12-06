@@ -67,7 +67,7 @@ if (root) {
   };
   root.addEventListener('click', (e) => {
     const t = e.target.closest('[data-toggle]');
-    if (t) { const n = Number(t.dataset.toggle); open.has(n) ? open.delete(n) : open.add(n); render(); t.isConnected || $(`[data-toggle="${n}"]`)?.focus(); return; }
+    if (t) { const n = Number(t.dataset.toggle); if (open.has(n)) open.delete(n); else open.add(n); render(); return; }
     const d = e.target.closest('[data-disconnect]');
     if (d) { const a = accounts.get(d.dataset.disconnect); a.connected = false; render(); toast('Account disconnected', () => { a.connected = true; render(); }); }
   });

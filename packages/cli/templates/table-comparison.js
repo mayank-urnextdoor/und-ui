@@ -85,7 +85,7 @@ if (root) {
   };
   root.addEventListener('click', (e) => {
     const g = e.target.closest('[data-group-toggle]');
-    if (g) { const n = g.dataset.groupToggle; collapsed.has(n) ? collapsed.delete(n) : collapsed.add(n); render(); return; }
+    if (g) { const n = g.dataset.groupToggle; if (collapsed.has(n)) collapsed.delete(n); else collapsed.add(n); render(); return; }
     const r = e.target.closest('[data-remove]');
     if (r) { cols = cols.filter((c) => c !== Number(r.dataset.remove)); render(); }
   });
