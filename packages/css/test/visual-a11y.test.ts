@@ -77,7 +77,7 @@ describe('forced colors', () => {
       html`<div>
         ${['', 'neutral', 'danger', 'success', 'warning'].map(
           (tone) =>
-            html`<button type="button" class="und-button ${tone && `und-button--${tone}`}">
+            html`<button type="button" class="und-button und-button--solid ${tone && `und-button--${tone}`}">
               Save
             </button>`,
         )}

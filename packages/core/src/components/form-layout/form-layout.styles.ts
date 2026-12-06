@@ -26,7 +26,7 @@ export const formLayoutStyles = css`
     :is(.und-form-layout, und-form-layout:not([direction='vertical']))
       > :is(.und-form-layout__row, und-form-field)
       > :is(.und-field__label, label) {
-      padding-block-start: max(0px, calc((var(--und-control-height-md, 2.5rem) - 1lh) / 2));
+      padding-block-start: max(0px, calc((var(--und-size-element-md, 2rem) - 1lh) / 2));
     }
 
     :is(.und-form-layout, und-form-layout)

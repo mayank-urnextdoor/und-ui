@@ -12,7 +12,7 @@ export const textareaStyles = css`
       box-sizing: border-box;
       display: block;
       inline-size: 100%;
-      min-block-size: var(--und-control-height-md, 2.5rem);
+      min-block-size: var(--und-size-element-md, 2rem);
       max-block-size: var(--und-textarea-max-height, none);
       margin: 0;
       padding-block: var(--und-space-1, 0.25rem);

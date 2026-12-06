@@ -71,7 +71,7 @@ ${iconButtonSource}`),
     'matches <und-button variant=$variant tone=$tone size=$size>',
     async ({ variant, tone, size }) => {
       const modifiers = [variant, tone, size]
-        .filter((value) => !['solid', 'primary', 'md'].includes(value))
+        .filter((value) => !['primary', 'md'].includes(value))
         .map((value) => `und-button--${value}`)
         .join(' ');
       const wrapper = await fixture<HTMLDivElement>(
@@ -134,7 +134,7 @@ ${iconButtonSource}`),
       component: html`<und-icon-button size="sm" variant="solid" label="Close">x</und-icon-button>`,
       plain: html`<button
         type="button"
-        class="und-button und-button--neutral und-button--icon und-button--sm"
+        class="und-button und-button--solid und-button--neutral und-button--icon und-button--sm"
         aria-label="Close"
       >
         x

@@ -92,7 +92,7 @@ export const fileInputStyles = css`
 
     .und-file-input__input::file-selector-button {
       box-sizing: border-box;
-      min-block-size: var(--und-control-height-md, 2.5rem);
+      min-block-size: var(--und-size-element-md, 2rem);
       margin-inline-end: var(--und-control-gap, 0.5rem);
       padding-inline: var(--und-control-padding-x, 0.75rem);
       border: var(--und-border-width, 1px) solid var(--und-border-control, #898c96);

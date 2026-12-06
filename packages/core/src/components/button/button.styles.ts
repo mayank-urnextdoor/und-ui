@@ -55,7 +55,7 @@ export const buttonStyles = css`
       box-sizing: border-box;
       display: inline-flex;
       flex: 1 1 auto;
-      gap: var(--und-button-gap, 0.5em);
+      gap: var(--und-button-gap, var(--und-space-2, 0.5rem));
       align-items: center;
       justify-content: center;
       min-block-size: var(--_height);
@@ -73,7 +73,7 @@ export const buttonStyles = css`
       font: inherit;
       font-size: var(--und-button-font-size, 0.875rem);
       font-weight: var(--und-button-font-weight, var(--und-font-weight-medium, 500));
-      line-height: 1.5;
+      line-height: 1.4286;
       text-align: center;
       text-decoration: none;
       cursor: pointer;

@@ -35,17 +35,17 @@ export const selectStyles = [
       }
 
       :host([size='sm']) .trigger {
-        --_height: var(--und-input-height-sm, var(--und-control-height-sm, 2rem));
+        --_height: var(--und-input-height-sm, var(--und-size-element-sm, 1.75rem));
         --_pad: var(--und-input-padding-inline-sm, 0.5rem);
 
-        font-size: var(--und-input-font-size-sm, 0.875rem);
+        font-size: var(--und-input-font-size-sm, 0.8125rem);
       }
 
       :host([size='lg']) .trigger {
-        --_height: var(--und-input-height-lg, var(--und-control-height-lg, 3rem));
+        --_height: var(--und-input-height-lg, var(--und-size-element-lg, 2.25rem));
         --_pad: var(--und-input-padding-inline-lg, 1rem);
 
-        font-size: var(--und-input-font-size-lg, 1.125rem);
+        font-size: var(--und-input-font-size-lg, 1rem);
       }
 
       .trigger:hover {
@@ -169,17 +169,17 @@ export const selectLightStyles = css`
     }
 
     :where(und-select[size='sm']) > select {
-      --_height: var(--und-input-height-sm, var(--und-control-height-sm, 2rem));
+      --_height: var(--und-input-height-sm, var(--und-size-element-sm, 1.75rem));
       --_pad: var(--und-input-padding-inline-sm, 0.5rem);
 
-      font-size: var(--und-input-font-size-sm, 0.875rem);
+      font-size: var(--und-input-font-size-sm, 0.8125rem);
     }
 
     :where(und-select[size='lg']) > select {
-      --_height: var(--und-input-height-lg, var(--und-control-height-lg, 3rem));
+      --_height: var(--und-input-height-lg, var(--und-size-element-lg, 2.25rem));
       --_pad: var(--und-input-padding-inline-lg, 1rem);
 
-      font-size: var(--und-input-font-size-lg, 1.125rem);
+      font-size: var(--und-input-font-size-lg, 1rem);
     }
 
     :where(und-select) > select:hover {

@@ -388,7 +388,7 @@ describe('und-select (native mode)', () => {
     expect(el.shadowRoot!.querySelector('#trigger')).toBeNull();
     expect(el.shadowRoot!.querySelector('slot')).not.toBeNull();
     const style = getComputedStyle(select);
-    expect(style.minHeight).toBe('40px');
+    expect(style.minHeight).toBe('32px');
     expect(style.borderTopWidth).toBe('1px');
     await expectRoleAndName(form, 'combobox', 'City');
     expect(new FormData(form).getAll('city')).toEqual(['bhopal']);

@@ -51,7 +51,7 @@ describe('forced colors', () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div>
         ${['primary', 'neutral', 'danger', 'success', 'warning'].map(
-          (tone) => html`<und-button tone=${tone}>Save</und-button>`,
+          (tone) => html`<und-button variant="solid" tone=${tone}>Save</und-button>`,
         )}
         <und-button variant="soft">Soft</und-button>
       </div>`,
