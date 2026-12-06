@@ -8,6 +8,8 @@
       "@und-ui/core",
       "@und-ui/css",
       "@und-ui/tailwind",
+      "@und-ui/charts",
+      "@und-ui/richtext",
       "@und-ui/react",
       "@und-ui/vue",
       "@und-ui/angular",

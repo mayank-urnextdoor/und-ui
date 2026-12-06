@@ -2,9 +2,9 @@
 // Checks a release tag against the package versions before anything is
 // packed or published. JS tags are `npm-vX.Y.Z` (never bare `vX.Y.Z`: SwiftPM
 // reads those as Swift package versions). X.Y.Z must equal the version of the
-// Changesets "fixed" group (tokens, core, css, tailwind and the wrappers);
-// fonts, email and react-native version on their own and ship at whatever
-// version they are at.
+// Changesets "fixed" group (tokens, core, css, tailwind, charts, richtext,
+// the framework wrappers and the cli); fonts, email and react-native version
+// on their own and ship at whatever version they are at.
 //
 //   node tools/release/check-tag.mjs npm-v0.1.0
 //
