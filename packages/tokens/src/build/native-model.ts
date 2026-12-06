@@ -30,6 +30,40 @@ export function stepName(key: string, numericPrefix = 's'): string {
   return camel(key);
 }
 
+/** One colour role inside a role group: `bg.surface` -> group `bg`, member `surface`, flat `bgSurface`. */
+export interface GroupedRole {
+  flat: string;
+  member: string;
+  path: string;
+}
+
+/**
+ * Most roles one group may hold. Kotlin `Color` is a `long` (2 JVM parameter slots) and a JVM method
+ * takes at most 255 slots, so a data class constructor must stay well below 127 colour parameters.
+ */
+export const MAX_ROLES_PER_GROUP = 100;
+
+/**
+ * Colour roles grouped by the first token path segment (bg, fg, status, data, ...). Native outputs
+ * store roles per group so no generated class or method grows with the total role count.
+ */
+export function colorRoleGroups(roles: [string, string][]): [string, GroupedRole[]][] {
+  const groups = new Map<string, GroupedRole[]>();
+  for (const [flat, path] of roles) {
+    const [head, ...rest] = path.split('.');
+    if (!head || rest.length === 0) throw new Error(`Colour role ${path} needs a group segment`);
+    const member = camel(rest.join('.'));
+    const list = groups.get(head) ?? [];
+    if (list.some((r) => r.member === member)) throw new Error(`Duplicate colour member ${path}`);
+    list.push({ flat, member, path });
+    groups.set(head, list);
+  }
+  for (const [g, list] of groups)
+    if (list.length > MAX_ROLES_PER_GROUP)
+      throw new Error(`Colour group ${g} has ${list.length} roles (max ${MAX_ROLES_PER_GROUP})`);
+  return [...groups];
+}
+
 export interface NativeTheme {
   def: ThemeDefinition;
   colors: Record<Variant, Map<string, MatColor>>;

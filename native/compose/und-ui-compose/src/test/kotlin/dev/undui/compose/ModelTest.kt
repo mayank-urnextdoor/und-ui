@@ -74,6 +74,18 @@ class ModelTest {
     }
 
     @Test
+    fun groupedRolesMatchFlatAccessors() {
+        for (name in UndThemeName.entries) {
+            val colors = UndColors.of(name, dark = true, highContrast = true)
+            assertEquals(colors.bg.canvas, colors.bgCanvas)
+            assertEquals(colors.fg.default, colors.fgDefault)
+            assertEquals(colors.status.dangerSolid, colors.statusDangerSolid)
+            assertEquals(colors.dataviz.n8, colors.dataviz8)
+        }
+        assertEquals(UndColors.nabhLight, UndColors.of(UndThemeName.Nabh, dark = false))
+    }
+
+    @Test
     fun bodyTextClearsAaInEveryTheme() {
         for (name in UndThemeName.entries) {
             for (dark in modes(name)) {

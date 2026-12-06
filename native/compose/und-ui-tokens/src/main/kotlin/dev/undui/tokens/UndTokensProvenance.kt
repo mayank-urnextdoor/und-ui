@@ -13,5 +13,5 @@ object UndTokensProvenance {
 
     /** SHA-256 of the vendored UndTokens.kt. */
     const val GENERATED_FILE_SHA256: String =
-        "f62a34190d8f8d9986376e20d81d14e4a693f2c572a3280d5f0b0f34c6279f80"
+        "41b4b099cb0b1641802b7e61095def7db28a81b04ce8029e4eda396b0a3e92a1"
 }

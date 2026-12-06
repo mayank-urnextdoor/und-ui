@@ -28,6 +28,23 @@ struct ThemeTests {
         #expect(palette[\.bgCanvas] == UndTheme.raat.colors.bgCanvas.dark)
     }
 
+    @Test("Grouped colour roles match the flat accessors")
+    func groupedRoles() {
+        for theme in allThemes {
+            let roles = theme.colors
+            #expect(roles.bg.canvas == roles.bgCanvas)
+            #expect(roles.fg.default == roles.fgDefault)
+            #expect(roles.status.dangerSolid == roles.statusDangerSolid)
+            #expect(roles.dataviz.n8 == roles.dataviz8)
+            #expect(roles == UndColorRoles(
+                accent: roles.accent, bg: roles.bg, border: roles.border, data: roles.data,
+                dataviz: roles.dataviz, elevation: roles.elevation, fg: roles.fg, focus: roles.focus,
+                icon: roles.icon, link: roles.link, material: roles.material, selection: roles.selection,
+                status: roles.status, syntax: roles.syntax, tint: roles.tint, tone: roles.tone))
+        }
+        #expect(UndTheme.nabh.colors != UndTheme.raat.colors)
+    }
+
     @Test("Mode overrides the system scheme; system follows it")
     func modeOverride() {
         let light = UndAppearance.resolve(

@@ -6,13 +6,22 @@
  */
 import { DEFAULT_THEME } from '../../themes/definitions.js';
 import type { MatColor, NativeModel } from '../native-model.js';
-import { VARIANTS, camel, stepName } from '../native-model.js';
+import { VARIANTS, camel, colorRoleGroups, stepName } from '../native-model.js';
 
 const n = (v: number): string => {
   const r = Math.round(v * 10000) / 10000;
   return Number.isInteger(r) ? `${r}` : `${r}`;
 };
 const str = (s: string) => JSON.stringify(s);
+const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Swift keywords need backticks when declared as identifiers (argument labels do not).
+const SWIFT_KEYWORDS = new Set(
+  'as associatedtype break case catch class continue default defer deinit do else enum extension fallthrough false fileprivate for func guard if import in init inout internal is let nil operator private protocol public repeat rethrows return self Self static struct subscript super switch throw throws true try typealias var where while'.split(
+    ' ',
+  ),
+);
+const sid = (name: string): string => (SWIFT_KEYWORDS.has(name) ? `\`${name}\`` : name);
 
 function rgba(c: MatColor): string {
   if (c.p3)
@@ -106,23 +115,80 @@ public enum UndDensity: String, Sendable { case comfortable, compact, touch }
 public enum UndGlass: String, Sendable { case chrome, on, off }
 `);
 
-  // Colour roles struct
-  L.push(`/// Semantic colour roles (names generated from token paths, for example bg.surface -> bgSurface).
+  // Colour roles: one nested struct per group, stored behind a single reference so UndColorRoles
+  // (and UndTheme, which embeds it) stays pointer-sized. A flat struct with hundreds of roles made a
+  // memberwise initialiser with hundreds of parameters and multi-kilobyte value copies.
+  const groups = colorRoleGroups(model.colorRoles);
+  const groupType = (g: string) => `${cap(g)}Roles`;
+  const groupLines: string[] = [];
+  for (const [g, rs] of groups) {
+    groupLines.push(`    /// Colour roles in the ${g} group.
+    public struct ${groupType(g)}: Sendable, Equatable {
+${rs.map((r) => `        public let ${sid(r.member)}: UndDynamicColor`).join('\n')}
+
+        public init(
+${rs.map((r, i) => `            ${sid(r.member)}: UndDynamicColor${i === rs.length - 1 ? '' : ','}`).join('\n')}
+        ) {
+${rs.map((r) => `            self.${sid(r.member)} = ${sid(r.member)}`).join('\n')}
+        }
+    }
+`);
+  }
+  L.push(`/// Semantic colour roles, grouped by token path (bg.surface -> colors.bg.surface, also colors.bgSurface).
 public struct UndColorRoles: Sendable, Equatable {
-${roles.map((r) => `    public let ${r}: UndDynamicColor`).join('\n')}
+${groupLines.join('\n')}
+    private final class Storage: Sendable {
+${groups.map(([g]) => `        let ${sid(g)}: ${groupType(g)}`).join('\n')}
+
+        init(${groups.map(([g]) => `${sid(g)}: ${groupType(g)}`).join(', ')}) {
+${groups.map(([g]) => `            self.${sid(g)} = ${sid(g)}`).join('\n')}
+        }
+    }
+
+    private let storage: Storage
+
+    public init(${groups.map(([g]) => `${sid(g)}: ${groupType(g)}`).join(', ')}) {
+        storage = Storage(${groups.map(([g]) => `${sid(g)}: ${sid(g)}`).join(', ')})
+    }
+
+${groups.map(([g]) => `    public var ${sid(g)}: ${groupType(g)} { storage.${sid(g)} }`).join('\n')}
+
+    public static func == (lhs: UndColorRoles, rhs: UndColorRoles) -> Bool {
+        if lhs.storage === rhs.storage { return true }
+${groups.map(([g]) => `        guard lhs.${sid(g)} == rhs.${sid(g)} else { return false }`).join('\n')}
+        return true
+    }
+}
+
+/// Flat role accessors: bgSurface == bg.surface.
+extension UndColorRoles {
+${groups.flatMap(([g, rs]) => rs.map((r) => `    public var ${sid(r.flat)}: UndDynamicColor { storage.${sid(g)}.${sid(r.member)} }`)).join('\n')}
 }
 `);
-  L.push('extension UndColorRoles {');
   for (const t of model.themes) {
-    L.push(`    public static let ${t.def.name}: UndColorRoles = {`);
-    for (const r of roles) {
-      const parts = VARIANTS.map((v) => `${v}: ${rgba(t.colors[v].get(r)!)}`).join(', ');
-      L.push(`        let ${r}: UndDynamicColor = UndDynamicColor(${parts})`);
+    const ns = `Und${cap(t.def.name)}ColorRoles`;
+    L.push(`extension UndColorRoles {
+    public static let ${t.def.name}: UndColorRoles = ${ns}.roles
+}
+
+/// ${t.def.label} roles: one lazily initialised static per group keeps every initialiser small.
+private enum ${ns} {`);
+    for (const [g, rs] of groups) {
+      L.push(`    static let ${sid(g)}: UndColorRoles.${groupType(g)} = {`);
+      rs.forEach((r, i) => {
+        const parts = VARIANTS.map((v) => `${v}: ${rgba(t.colors[v].get(r.flat)!)}`).join(', ');
+        L.push(`        let c${i}: UndDynamicColor = UndDynamicColor(${parts})`);
+      });
+      L.push(
+        `        return UndColorRoles.${groupType(g)}(${rs.map((r, i) => `${r.member}: c${i}`).join(', ')})`,
+      );
+      L.push('    }()');
     }
-    L.push(`        return UndColorRoles(${roles.map((r) => `${r}: ${r}`).join(', ')})`);
-    L.push('    }()');
+    L.push(
+      `    static let roles: UndColorRoles = UndColorRoles(${groups.map(([g]) => `${g}: ${sid(g)}`).join(', ')})`,
+    );
+    L.push('}\n');
   }
-  L.push('}\n');
 
   // Spacing / sizes
   const cg = (name: string, entries: Map<string, number>, doc: string, prefix = 's') =>
