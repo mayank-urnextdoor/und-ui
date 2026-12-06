@@ -87,7 +87,10 @@ struct ThemeTests {
     func bodyContrast(theme: UndTheme, dark: Bool) {
         for more in [false, true] {
             let p = UndPalette(theme: theme, appearance: .init(dark: dark, increasedContrast: more))
-            for surface in [p[\.bgCanvas], p[\.bgSurface], p[\.bgSubtle]] {
+            // Some surfaces are translucent overlays (Nabh bg.subtle): measure them over the canvas.
+            let canvas = p[\.bgCanvas]
+            for layer in [p[\.bgCanvas], p[\.bgSurface], p[\.bgSubtle]] {
+                let surface = canvas.mixed(with: layer.withAlpha(1), by: layer.alpha)
                 #expect(UndRGBA.contrastRatio(p[\.fgDefault], surface) >= 4.5)
                 #expect(UndRGBA.contrastRatio(p[\.fgMuted], surface) >= 4.5)
             }
@@ -96,7 +99,8 @@ struct ThemeTests {
 
     @Test("Package metadata and provenance")
     func metadata() {
-        #expect(UndUI.tokensVersion == "0.1.0")
+        #expect(UndUI.tokensVersion == UndTokens.version)
+        #expect(UndTokens.provenance.contains("@und-ui/tokens \(UndTokens.version)"))
         #expect(UndTokens.generatedFileSHA256.count == 64)
         #expect(UndTokens.provenance.contains("dist/swift/UndTokens.swift"))
     }

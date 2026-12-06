@@ -4,6 +4,7 @@ import androidx.compose.animation.core.SnapSpec
 import androidx.compose.animation.core.SpringSpec
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.colorspace.ColorSpaces
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import dev.undui.compose.components.UndBadgeColors
@@ -91,7 +92,9 @@ class ModelTest {
             for (dark in modes(name)) {
                 for (more in listOf(false, true)) {
                     val colors = UndColors.of(name, dark, more)
-                    for (surface in listOf(colors.bgCanvas, colors.bgSurface, colors.bgSubtle)) {
+                    // Some surfaces are translucent overlays (Nabh bg.subtle): measure them over the canvas.
+                    for (layer in listOf(colors.bgCanvas, colors.bgSurface, colors.bgSubtle)) {
+                        val surface = layer.compositeOver(colors.bgCanvas)
                         assertTrue("$name dark=$dark more=$more", contrast(colors.fgDefault, surface) >= 4.5f)
                         assertTrue("$name dark=$dark more=$more", contrast(colors.fgMuted, surface) >= 4.5f)
                     }
