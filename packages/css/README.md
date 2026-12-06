@@ -30,7 +30,7 @@ import '@und-ui/css'; // the bundled stylesheet, all layers
 ```
 
 ```html
-<button class="und-button">Save</button>
+<button class="und-button und-button--solid">Save</button>
 <a class="und-button und-button--outline und-button--neutral" href="/start">Get started</a>
 ```
 

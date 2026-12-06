@@ -529,7 +529,16 @@ export class UndCalendar extends UndElement {
     const isToday = sameDate(day, context.today);
     const tabStop = !outside && sameDate(day, this._focus);
     const selected = isEdge || (between && !preview);
-    return html`<td role="gridcell" aria-selected=${selected ? 'true' : 'false'}>
+    // Continuous range band: painted on the cell so it runs unbroken from edge to edge.
+    const hasSpan = Boolean(from && to && compareDates(from, to) < 0);
+    const band = between || previewEnd || (hasSpan && isEdge);
+    const bandStart = hasSpan && !previewEnd && sameDate(day, from);
+    const bandEnd = hasSpan && !preview && sameDate(day, to);
+    return html`<td
+      role="gridcell"
+      class=${classMap({ band, 'band-start': bandStart, 'band-end': bandEnd })}
+      aria-selected=${selected ? 'true' : 'false'}
+    >
       <button
         type="button"
         class=${classMap({

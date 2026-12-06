@@ -18,8 +18,8 @@ anatomy: [container, label, startIcon, endIcon, spinner, focusRing]
 props:
   variant:
     type: enum
-    values: [solid, soft, outline, ghost, link]
-    default: solid
+    values: [secondary, solid, primary, destructive, soft, outline, ghost, link]
+    default: secondary
     attribute: variant
     description: Visual style.
   tone:

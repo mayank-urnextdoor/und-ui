@@ -13,7 +13,7 @@ export const textFieldStyles = css`
         --und-field-focus-ring,
         color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
       );
-      --_height: var(--und-text-field-height, var(--und-control-height-md, 2.5rem));
+      --_height: var(--und-text-field-height, var(--und-size-element-md, 2rem));
 
       position: relative;
       box-sizing: border-box;
@@ -81,7 +81,7 @@ export const textFieldStyles = css`
       background: transparent;
       color: inherit;
       font: inherit;
-      font-size: var(--und-text-field-font-size, var(--und-text-body-md-size, 1rem));
+      font-size: var(--und-text-field-font-size, var(--und-text-body-sm-size, 0.875rem));
       line-height: var(--und-text-body-md-lh, 1.5);
       text-overflow: ellipsis;
     }
@@ -179,19 +179,19 @@ export const textFieldStyles = css`
     }
 
     .und-text-field--sm {
-      --_height: var(--und-text-field-height-sm, var(--und-control-height-sm, 2rem));
+      --_height: var(--und-text-field-height-sm, var(--und-size-element-sm, 1.75rem));
     }
 
     .und-text-field--sm .und-text-field__input {
-      font-size: var(--und-text-body-sm-size, 0.875rem);
+      font-size: 0.8125rem;
     }
 
     .und-text-field--lg {
-      --_height: var(--und-text-field-height-lg, var(--und-control-height-lg, 3rem));
+      --_height: var(--und-text-field-height-lg, var(--und-size-element-lg, 2.25rem));
     }
 
     .und-text-field--lg .und-text-field__input {
-      font-size: var(--und-text-body-lg-size, 1.125rem);
+      font-size: var(--und-text-body-md-size, 1rem);
     }
 
     @keyframes und-text-field-spin {
@@ -204,6 +204,11 @@ export const textFieldStyles = css`
       .und-text-field {
         min-block-size: max(var(--_height), var(--und-target-min-coarse, 44px));
         transition-duration: 0s;
+      }
+
+      /* 16px stops iOS focus zoom */
+      .und-text-field .und-text-field__input {
+        font-size: 1rem;
       }
     }
 

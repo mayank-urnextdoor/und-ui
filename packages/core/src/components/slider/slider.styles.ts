@@ -49,7 +49,10 @@ export const sliderStyles = css`
     }
 
     .und-slider::after {
-      inset-inline: calc(var(--_thumb) / 2 + (100% - var(--_thumb)) * var(--und-slider-start, 0))
+      inset-inline: calc(
+          (var(--_thumb) / 2) * min(1, var(--und-slider-start, 0) * 1000) + (100% - var(--_thumb)) *
+            var(--und-slider-start, 0)
+        )
         calc(var(--_thumb) / 2 + (100% - var(--_thumb)) * (1 - var(--und-slider-end, 0)));
       background: var(--und-accent-solid, #504bf2);
     }

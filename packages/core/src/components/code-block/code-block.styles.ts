@@ -32,8 +32,8 @@ export const codeBlockStyles = css`
       overflow: hidden;
       border: var(--und-border-width-thin, 1px) solid
         var(--und-code-block-border, var(--und-border-subtle, #05365919));
-      border-radius: var(--und-code-block-radius, var(--und-radius-lg, 8px));
-      background-color: var(--und-code-block-bg, var(--und-bg-muted, #0536590c));
+      border-radius: var(--und-code-block-radius, var(--und-radius-container, 12px));
+      background-color: var(--und-code-block-bg, var(--und-bg-card, #fff));
       color: var(--und-code-block-fg, var(--und-fg-default, #0a1317));
     }
 
@@ -68,7 +68,7 @@ export const codeBlockStyles = css`
       display: none;
     }
 
-    .numbered .toolbar {
+    .titled .toolbar {
       border-block-end: var(--und-border-width-thin, 1px) solid
         var(--und-code-block-border, var(--und-border-subtle, #05365919));
     }
@@ -195,10 +195,6 @@ export const codeBlockStyles = css`
       padding-block: var(--_pad-block);
       padding-inline: var(--_pad-inline);
       font: inherit;
-    }
-
-    .titled:not(.numbered) .code {
-      padding-block-start: calc(var(--_pad-block) - var(--und-space-2, 0.5rem));
     }
 
     :host([wrap]) .code {

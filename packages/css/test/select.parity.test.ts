@@ -59,7 +59,7 @@ describe('@und-ui/css .und-select', () => {
     try {
       expect(pending.matches(':not(:defined)')).toBe(true);
       expect(getComputedStyle(pending).display).toBe('inline-block');
-      expect(getComputedStyle(select).minHeight).toBe('40px');
+      expect(getComputedStyle(select).minHeight).toBe('32px');
     } finally {
       pending.remove();
     }

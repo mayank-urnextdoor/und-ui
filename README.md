@@ -74,7 +74,7 @@ Everything in one file instead: `dist/cdn/all.js` (core), `dist/und.css` (CSS) a
 | Angular 21+        | `npm install @und-ui/angular`                   | `import { UndButton } from '@und-ui/angular'`, add it to `imports` |
 | Svelte 5, Solid 2  | `npm install @und-ui/svelte` or `@und-ui/solid` | Typings only: write `<und-button>` directly                        |
 | Tailwind CSS v4    | `npm install @und-ui/tailwind`                  | `@import '@und-ui/tailwind';` in your CSS                          |
-| PHP, Django, Rails | `npm install @und-ui/css` or the CDN link above | `<button class="und-button">Save</button>`                         |
+| PHP, Django, Rails | `npm install @und-ui/css` or the CDN link above | `<button class="und-button und-button--solid">Save</button>`       |
 | React Native       | `npm install @und-ui/react-native`              | Needs Reanimated 4 and react-native-worklets                       |
 
 **SwiftUI** (Swift 6; iOS 17, macOS 14, visionOS 1). In Xcode, use **Add Package Dependencies** with the repository URL, or in `Package.swift`:
@@ -246,7 +246,7 @@ export function Save() {
 **Without JavaScript** (PHP, Django, Rails, static HTML), use the classes from `@und-ui/css` on native elements. `<und-*>` elements do not work without scripts ([what does and does not](docs/no-js.md)):
 
 ```html
-<button class="und-button">Save</button>
+<button class="und-button und-button--solid">Save</button>
 <a class="und-button und-button--outline und-button--neutral" href="/start">Get started</a>
 ```
 

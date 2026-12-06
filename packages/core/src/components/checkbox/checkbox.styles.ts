@@ -28,8 +28,8 @@ export const checkboxStyles = css`
       gap: 0.125rem var(--und-control-gap, 0.5rem);
       align-items: start;
       color: var(--und-fg-default, #23252c);
-      font-size: var(--und-text-body-md-size, 1rem);
-      line-height: var(--und-text-body-md-lh, 1.5);
+      font-size: var(--und-text-label-md-size, 0.875rem);
+      line-height: 1.4286;
     }
 
     .und-checkbox > :not(.und-checkbox__control) {
@@ -113,12 +113,19 @@ export const checkboxStyles = css`
       visibility: hidden;
     }
 
+    /* Astryx indeterminate bar: half the box wide, 2px thick, fully rounded. */
+    .und-checkbox__dash {
+      stroke-width: 2px;
+      vector-effect: non-scaling-stroke;
+    }
+
     .und-checkbox__input:checked:not(:indeterminate) + .und-checkbox__icon .und-checkbox__check,
     .und-checkbox__input:indeterminate + .und-checkbox__icon .und-checkbox__dash {
       visibility: visible;
     }
 
     .und-checkbox__label {
+      font-weight: var(--und-font-weight-semibold, 600);
       cursor: pointer;
       overflow-wrap: anywhere;
     }

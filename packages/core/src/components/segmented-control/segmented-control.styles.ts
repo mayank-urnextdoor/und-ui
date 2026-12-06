@@ -73,9 +73,9 @@ export const segmentedControlStyles = css`
       padding-inline: var(--und-segmented-control-padding-inline, var(--und-space-3, 0.75rem));
       border-radius: max(0px, calc(var(--_radius) - var(--_inset)));
       color: var(--und-fg-muted, #62646e);
-      font-size: var(--und-text-label-size, 0.875rem);
+      font-size: var(--und-text-label-md-size, 0.875rem);
       font-weight: var(--und-font-weight-medium, 500);
-      line-height: var(--und-text-label-leading, 1.25rem);
+      line-height: var(--und-text-label-md-lh, 1.25);
       white-space: nowrap;
       text-align: center;
       pointer-events: none;

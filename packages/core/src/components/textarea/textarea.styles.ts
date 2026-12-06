@@ -12,7 +12,7 @@ export const textareaStyles = css`
       box-sizing: border-box;
       display: block;
       inline-size: 100%;
-      min-block-size: var(--und-control-height-md, 2.5rem);
+      min-block-size: var(--und-size-element-md, 2rem);
       max-block-size: var(--und-textarea-max-height, none);
       margin: 0;
       padding-block: var(--und-space-1, 0.25rem);
@@ -22,8 +22,8 @@ export const textareaStyles = css`
       background: var(--und-bg-surface, #fff);
       color: var(--und-fg-default, #23252c);
       font: inherit;
-      font-size: var(--und-text-body-md-size, 1rem);
-      line-height: var(--und-text-body-md-lh, 1.5);
+      font-size: var(--und-text-body-sm-size, 0.875rem);
+      line-height: 1.4286;
       resize: vertical;
       transition-duration: var(--und-duration-fast, 175ms);
       transition-property: border-color, box-shadow;
@@ -142,6 +142,7 @@ export const textareaStyles = css`
     @media (pointer: coarse) {
       .und-textarea {
         transition-duration: 0s;
+        font-size: 1rem; /* 16px stops iOS focus zoom */
       }
     }
 

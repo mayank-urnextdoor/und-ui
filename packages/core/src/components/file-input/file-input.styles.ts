@@ -32,16 +32,15 @@ export const fileInputStyles = css`
     .und-file-input {
       box-sizing: border-box;
       display: flex;
-      flex-direction: column;
-      gap: var(--und-space-2, 0.5rem);
+      flex-flow: row wrap;
+      gap: var(--und-space-1, 0.25rem) var(--und-space-2, 0.5rem);
       align-items: center;
-      padding: var(--und-file-input-padding-block, var(--und-space-6, 1.5rem))
-        var(--und-file-input-padding-inline, var(--und-space-4, 1rem));
-      border: var(--und-border-width, 1px) dashed var(--und-border-control, #898c96);
+      padding: var(--und-file-input-padding-block, 0.1875rem)
+        var(--und-file-input-padding-inline, var(--und-space-2, 0.5rem));
+      border: var(--und-border-width, 1px) solid var(--und-border-control, #898c96);
       border-radius: var(--und-shape-control, 0.375rem);
       background: var(--und-bg-surface, #fff);
       color: var(--und-fg-default, #23252c);
-      text-align: center;
       transition:
         border-color var(--und-motion-hover, 130ms) ease,
         background-color var(--und-motion-hover, 130ms) ease;
@@ -82,7 +81,7 @@ export const fileInputStyles = css`
       max-inline-size: 100%;
       color: inherit;
       font: inherit;
-      font-size: var(--und-text-body-md-size, 1rem);
+      font-size: var(--und-text-body-sm-size, 0.875rem);
       cursor: pointer;
     }
 
@@ -92,7 +91,7 @@ export const fileInputStyles = css`
 
     .und-file-input__input::file-selector-button {
       box-sizing: border-box;
-      min-block-size: var(--und-control-height-md, 2.5rem);
+      min-block-size: calc(var(--und-size-element-md, 2rem) - 0.5rem);
       margin-inline-end: var(--und-control-gap, 0.5rem);
       padding-inline: var(--und-control-padding-x, 0.75rem);
       border: var(--und-border-width, 1px) solid var(--und-border-control, #898c96);
@@ -116,6 +115,7 @@ export const fileInputStyles = css`
     }
 
     .und-file-input__list {
+      flex: 1 1 100%;
       display: flex;
       flex-direction: column;
       gap: var(--und-space-1, 0.25rem);

@@ -6,7 +6,7 @@ import { css } from 'lit';
 export const fieldStyles = css`
   @layer und.components {
     .und-field {
-      --_status-overlap: calc(var(--und-control-height-md, 2.5rem) / 2);
+      --_status-overlap: calc(var(--und-size-element-md, 2rem) / 2);
 
       display: flex;
       flex-direction: column;
@@ -124,12 +124,12 @@ export const fieldStyles = css`
       margin-block-start: calc(
         -1 *
           (
-            var(--_status-overlap, calc(var(--und-control-height-md, 2.5rem) / 2)) +
+            var(--_status-overlap, calc(var(--und-size-element-md, 2rem) / 2)) +
               var(--und-field-gap, var(--und-space-1, 0.25rem))
           )
       );
       padding-block: calc(
-          var(--_status-overlap, calc(var(--und-control-height-md, 2.5rem) / 2)) +
+          var(--_status-overlap, calc(var(--und-size-element-md, 2rem) / 2)) +
             var(--und-space-2, 0.5rem)
         )
         var(--und-space-2, 0.5rem);
@@ -169,11 +169,11 @@ export const fieldStyles = css`
     }
 
     .und-field:has(> .und-text-field--sm, > .und-number-input--sm, > .und-date-field--sm) {
-      --_status-overlap: calc(var(--und-control-height-sm, 2rem) / 2);
+      --_status-overlap: calc(var(--und-size-element-sm, 1.75rem) / 2);
     }
 
     .und-field:has(> .und-text-field--lg, > .und-number-input--lg, > .und-date-field--lg) {
-      --_status-overlap: calc(var(--und-control-height-lg, 3rem) / 2);
+      --_status-overlap: calc(var(--und-size-element-lg, 2.25rem) / 2);
     }
 
     .und-field:has(> .und-textarea) {

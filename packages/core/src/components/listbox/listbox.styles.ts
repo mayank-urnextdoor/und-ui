@@ -8,7 +8,7 @@ import { css } from 'lit';
  * `--und-input-height`, `--und-input-font-size` and the padding.
  */
 export const controlBox = css`
-  --_height: var(--und-input-height, var(--und-control-height-md, 2.5rem));
+  --_height: var(--und-input-height, var(--und-size-element-md, 2rem));
   --_pad: var(--und-input-padding-inline, var(--und-control-padding-x, 0.75rem));
 
   box-sizing: border-box;
@@ -27,7 +27,7 @@ export const controlBox = css`
   background-color: var(--und-input-bg, var(--und-bg-surface, #fff));
   color: var(--und-fg-default, #1c2024);
   font: inherit;
-  font-size: var(--und-input-font-size, 1rem);
+  font-size: var(--und-input-font-size, 0.875rem);
   line-height: 1.5;
   text-align: start;
   transition:

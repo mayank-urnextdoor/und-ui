@@ -35,17 +35,17 @@ export const selectStyles = [
       }
 
       :host([size='sm']) .trigger {
-        --_height: var(--und-input-height-sm, var(--und-control-height-sm, 2rem));
+        --_height: var(--und-input-height-sm, var(--und-size-element-sm, 1.75rem));
         --_pad: var(--und-input-padding-inline-sm, 0.5rem);
 
-        font-size: var(--und-input-font-size-sm, 0.875rem);
+        font-size: var(--und-input-font-size-sm, 0.8125rem);
       }
 
       :host([size='lg']) .trigger {
-        --_height: var(--und-input-height-lg, var(--und-control-height-lg, 3rem));
+        --_height: var(--und-input-height-lg, var(--und-size-element-lg, 2.25rem));
         --_pad: var(--und-input-padding-inline-lg, 1rem);
 
-        font-size: var(--und-input-font-size-lg, 1.125rem);
+        font-size: var(--und-input-font-size-lg, 1rem);
       }
 
       .trigger:hover {
@@ -169,17 +169,17 @@ export const selectLightStyles = css`
     }
 
     :where(und-select[size='sm']) > select {
-      --_height: var(--und-input-height-sm, var(--und-control-height-sm, 2rem));
+      --_height: var(--und-input-height-sm, var(--und-size-element-sm, 1.75rem));
       --_pad: var(--und-input-padding-inline-sm, 0.5rem);
 
-      font-size: var(--und-input-font-size-sm, 0.875rem);
+      font-size: var(--und-input-font-size-sm, 0.8125rem);
     }
 
     :where(und-select[size='lg']) > select {
-      --_height: var(--und-input-height-lg, var(--und-control-height-lg, 3rem));
+      --_height: var(--und-input-height-lg, var(--und-size-element-lg, 2.25rem));
       --_pad: var(--und-input-padding-inline-lg, 1rem);
 
-      font-size: var(--und-input-font-size-lg, 1.125rem);
+      font-size: var(--und-input-font-size-lg, 1rem);
     }
 
     :where(und-select) > select:hover {
@@ -214,7 +214,23 @@ export const selectLightStyles = css`
 
       :where(und-select) > select {
         padding-inline-end: var(--_pad);
+        align-items: center;
         background-image: none;
+      }
+
+      :where(und-select) > select::picker-icon {
+        content: '';
+        box-sizing: border-box;
+        inline-size: 0.5em;
+        block-size: 0.5em;
+        margin-inline-start: auto;
+        border-block-end: 2px solid currentcolor;
+        border-inline-end: 2px solid currentcolor;
+        transform: translateY(-20%) rotate(45deg);
+      }
+
+      :where(und-select) > select::picker-icon:dir(rtl) {
+        transform: translateY(-20%) rotate(-45deg);
       }
 
       :where(und-select) > select::picker(select) {
@@ -255,6 +271,7 @@ export const selectLightStyles = css`
     @media (pointer: coarse) {
       :where(und-select) > select {
         min-block-size: max(var(--_height), var(--und-target-min-coarse, 44px));
+        font-size: 1rem;
       }
     }
 

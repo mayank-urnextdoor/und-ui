@@ -3812,7 +3812,7 @@
               },
               "description": "Visual style.",
               "attribute": "variant",
-              "default": "'solid'",
+              "default": "'secondary'",
               "reflects": true
             },
             {
@@ -4036,6 +4036,14 @@
             },
             {
               "kind": "field",
+              "name": "#releasePress",
+              "privacy": "private",
+              "type": {
+                "text": "(() => void) | undefined"
+              }
+            },
+            {
+              "kind": "field",
               "name": "form",
               "type": {
                 "text": "HTMLFormElement | null"
@@ -4165,7 +4173,7 @@
               "description": "Visual style.",
               "fieldName": "variant",
               "attribute": "variant",
-              "default": "'solid'"
+              "default": "'secondary'"
             },
             {
               "name": "tone",
@@ -25382,6 +25390,18 @@
             },
             {
               "kind": "field",
+              "name": "#releasePress",
+              "privacy": "private",
+              "type": {
+                "text": "(() => void) | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "form",
               "type": {
                 "text": "HTMLFormElement | null"
@@ -25570,7 +25590,7 @@
               "description": "Visual style.",
               "fieldName": "variant",
               "attribute": "variant",
-              "default": "'solid'",
+              "default": "'secondary'",
               "inheritedFrom": {
                 "name": "UndButton",
                 "module": "src/components/button/button.ts"
@@ -61285,6 +61305,18 @@
             },
             {
               "kind": "field",
+              "name": "#releasePress",
+              "privacy": "private",
+              "type": {
+                "text": "(() => void) | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndButton",
+                "module": "src/components/button/button.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "form",
               "type": {
                 "text": "HTMLFormElement | null"
@@ -61597,7 +61629,7 @@
               "description": "Visual style.",
               "fieldName": "variant",
               "attribute": "variant",
-              "default": "'solid'",
+              "default": "'secondary'",
               "inheritedFrom": {
                 "name": "UndButton",
                 "module": "src/components/button/button.ts"

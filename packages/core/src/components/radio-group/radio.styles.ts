@@ -31,8 +31,8 @@ export const radioStyles = css`
       padding: 0;
       border: 0;
       color: var(--und-fg-default, #23252c);
-      font-size: var(--und-text-body-md-size, 1rem);
-      line-height: var(--und-text-body-md-lh, 1.5);
+      font-size: var(--und-text-label-md-size, 0.875rem);
+      line-height: 1.4286;
     }
 
     .und-radio-group__items {
@@ -120,6 +120,7 @@ export const radioStyles = css`
     }
 
     .und-radio__label {
+      font-weight: var(--und-font-weight-regular, 400);
       cursor: pointer;
       overflow-wrap: anywhere;
     }

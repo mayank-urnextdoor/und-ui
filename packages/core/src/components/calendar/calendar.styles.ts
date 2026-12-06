@@ -43,9 +43,9 @@ export const calendarStyles = css`
     .heading {
       flex: 1 1 auto;
       margin: 0;
-      font-size: var(--und-text-label-size, 0.875rem);
+      font-size: var(--und-text-label-md-size, 0.875rem);
       font-weight: var(--und-font-weight-semibold, 600);
-      line-height: var(--und-text-label-leading, 1.25rem);
+      line-height: var(--und-text-label-md-lh, 1.25);
       text-align: center;
     }
 
@@ -104,9 +104,9 @@ export const calendarStyles = css`
       inline-size: var(--_day);
       padding: 0;
       color: var(--und-fg-muted, #62646e);
-      font-size: var(--und-text-supporting-size, 0.75rem);
+      font-size: var(--und-text-label-sm-size, 0.75rem);
       font-weight: var(--und-font-weight-normal, 400);
-      line-height: var(--und-text-supporting-leading, 1rem);
+      line-height: var(--und-text-label-sm-lh, 1.25);
       text-align: center;
     }
 
@@ -128,6 +128,7 @@ export const calendarStyles = css`
       background: transparent;
       color: inherit;
       font: inherit;
+      font-size: var(--und-text-label-md-size, 0.875rem);
       font-variant-numeric: tabular-nums;
       cursor: pointer;
     }
@@ -153,9 +154,47 @@ export const calendarStyles = css`
       box-shadow: inset 0 0 0 1px var(--und-fg-default, #23252c);
     }
 
-    .in-range {
-      border-radius: 0;
+    /* The band is on the cell (td.band) so it is continuous; the day keeps its circle. */
+    td.band {
       background: var(--und-accent-bg, #eceefc);
+    }
+
+    td.band-start {
+      background: linear-gradient(to right, transparent 50%, var(--und-accent-bg, #eceefc) 50%);
+    }
+
+    td.band-end {
+      background: linear-gradient(to left, transparent 50%, var(--und-accent-bg, #eceefc) 50%);
+    }
+
+    td.band-start.band-end {
+      background: transparent;
+    }
+
+    :host(:dir(rtl)) td.band-start {
+      background: linear-gradient(to left, transparent 50%, var(--und-accent-bg, #eceefc) 50%);
+    }
+
+    :host(:dir(rtl)) td.band-end {
+      background: linear-gradient(to right, transparent 50%, var(--und-accent-bg, #eceefc) 50%);
+    }
+
+    td.band:first-child {
+      border-start-start-radius: 999px;
+      border-end-start-radius: 999px;
+    }
+
+    td.band:last-child {
+      border-start-end-radius: 999px;
+      border-end-end-radius: 999px;
+    }
+
+    .in-range:not(.selected) {
+      background: transparent;
+    }
+
+    .in-range:not(.selected):hover {
+      background: color-mix(in srgb, var(--und-accent-bg, #eceefc), currentcolor 8%);
     }
 
     .selected,
@@ -202,8 +241,8 @@ export const calendarStyles = css`
         color: HighlightText;
       }
 
-      .in-range {
-        border-block-color: Highlight;
+      td.band {
+        border-block: 1px solid Highlight;
         background: Canvas;
       }
 
