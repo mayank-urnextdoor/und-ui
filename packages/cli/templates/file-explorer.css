@@ -23,4 +23,3 @@
 .tpl-file-explorer__group { margin-block: var(--und-space-3) var(--und-space-1); font-size: var(--und-font-size-xs); text-transform: uppercase; letter-spacing: 0.04em; color: var(--und-text-secondary); }
 .tpl-file-explorer [hidden] { display: none; }
 @media (max-width: 48rem) { .tpl-file-explorer__body { grid-template-columns: minmax(0, 1fr); } .tpl-file-explorer__info { border-inline-start: 0; } }
-.tpl-file-explorer [data-off] { opacity: 0.4; }

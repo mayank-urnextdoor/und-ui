@@ -67,4 +67,13 @@ export class UndIcon {
   get flipRtl(): UndIconElement['flipRtl'] {
     return this.#el.flipRtl;
   }
+
+  /** Fills the shapes with the icon color as well as stroking them, for solid glyphs (a filled star in a rating, a filled heart). */
+  @Input({ transform: booleanAttribute })
+  set filled(value: boolean) {
+    this.#el.filled = value;
+  }
+  get filled(): UndIconElement['filled'] {
+    return this.#el.filled;
+  }
 }

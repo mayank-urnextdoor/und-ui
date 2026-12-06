@@ -86,7 +86,7 @@ if (root) {
     main.replaceChildren(!list.length && mode !== 'column' ? el('und-empty-state', { heading: 'Nothing here' }, 'No files match the search or tag.') : mode === 'list' ? listView(list) : mode === 'grid' ? gridView(list) : mode === 'column' ? columnView() : galleryView(list));
     const crumbs = $('[data-crumbs]');
     crumbs.replaceChildren(...pathOf(here).map((p, i, a) => (i === a.length - 1 ? el('und-breadcrumb-item', { current: true }, p.name) : el('und-breadcrumb-item', { href: '#', 'data-crumb': idOf(p) }, p.name))));
-    $('[data-back]').toggleAttribute('data-off', back.length === 0); $('[data-forward]').toggleAttribute('data-off', fwd.length === 0);
+    $('[data-back]').disabled = back.length === 0; $('[data-forward]').disabled = fwd.length === 0;
     info();
   };
   const info = () => {

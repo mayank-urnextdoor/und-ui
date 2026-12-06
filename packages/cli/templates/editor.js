@@ -40,7 +40,7 @@ if (root) {
       canvas.append(box);
     });
     $('[data-empty]').hidden = blocks.length > 0;
-    $('[data-undo]').toggleAttribute('data-off', past.length === 0); $('[data-redo]').toggleAttribute('data-off', future.length === 0);
+    $('[data-undo]').disabled = past.length === 0; $('[data-redo]').disabled = future.length === 0;
   };
   const render = () => { renderCanvas(); renderProps(); };
   const renderProps = () => {

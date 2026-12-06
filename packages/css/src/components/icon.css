@@ -12,7 +12,8 @@
  * the default is 1em. Tones: --primary, --secondary, --tertiary, --disabled,
  * --accent, --info, --success, --warning, --danger (--error), and the hues
  * --blue, --red, --green, --gray, --cyan, --teal, --yellow, --orange, --pink,
- * --purple. --flip-rtl mirrors it in right-to-left text.
+ * --purple. --filled fills the shapes too (solid glyphs such as a rating
+ * star). --flip-rtl mirrors it in right-to-left text.
  */
 @layer und.components {
   .und-icon {
@@ -129,6 +130,10 @@
 
   .und-icon--purple {
     --_color: var(--und-color-indigo-9, #5b08d8);
+  }
+
+  .und-icon--filled {
+    fill: currentcolor;
   }
 
   .und-icon--flip-rtl:dir(rtl) {

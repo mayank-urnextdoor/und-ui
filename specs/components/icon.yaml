@@ -37,6 +37,11 @@ props:
     default: false
     attribute: flip-rtl
     description: 'Mirrors the icon in right-to-left text.'
+  filled:
+    type: boolean
+    default: false
+    attribute: filled
+    description: 'Fills the shapes with the icon color as well as stroking them (solid glyphs such as a rating star).'
   tone:
     type: enum
     values:

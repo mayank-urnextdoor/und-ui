@@ -1425,6 +1425,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Mirrors the icon in right-to-left text (arrows, chevrons, "back"). */
         'flip-rtl'?: boolean;
         'prop:flipRtl'?: UndIconElement['flipRtl'];
+        /** Fills the shapes with the icon color as well as stroking them, for solid glyphs (a filled star in a rating, a filled heart). */
+        filled?: boolean;
+        'prop:filled'?: UndIconElement['filled'];
       };
       'und-icon-button': SolidJSX.HTMLAttributes<UndIconButtonElement> & {
         /** Visual style. */

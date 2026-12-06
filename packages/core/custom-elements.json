@@ -26267,6 +26267,18 @@
             },
             {
               "kind": "field",
+              "name": "filled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Fills the shapes with the icon color as well as stroking them, for solid\nglyphs (a filled star in a rating, a filled heart).",
+              "attribute": "filled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#unsubscribe",
               "privacy": "private",
               "type": {
@@ -26319,6 +26331,16 @@
               "description": "Mirrors the icon in right-to-left text (arrows, chevrons, \"back\").",
               "fieldName": "flipRtl",
               "attribute": "flip-rtl",
+              "default": "false"
+            },
+            {
+              "name": "filled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Fills the shapes with the icon color as well as stroking them, for solid\nglyphs (a filled star in a rating, a filled heart).",
+              "fieldName": "filled",
+              "attribute": "filled",
               "default": "false"
             }
           ],

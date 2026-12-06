@@ -1105,7 +1105,7 @@ declare module 'svelte/elements' {
       'close-delay'?: UndHoverCardElement['closeDelay'];
       'onund-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
     };
-    'und-icon': Omit<SvelteHTMLAttributes<UndIconElement>, 'name' | 'definition' | 'label' | 'size' | 'tone' | 'flipRtl' | 'flip-rtl'> & {
+    'und-icon': Omit<SvelteHTMLAttributes<UndIconElement>, 'name' | 'definition' | 'label' | 'size' | 'tone' | 'flipRtl' | 'flip-rtl' | 'filled'> & {
       /** Name of a registered icon. */
       name?: UndIconElement['name'];
       /** An icon given directly (property only): path data, an array of `[tag, attributes]` nodes or `{ viewBox, nodes }`. Wins over `name`. */
@@ -1118,6 +1118,8 @@ declare module 'svelte/elements' {
       tone?: UndIconElement['tone'];
       /** Mirrors the icon in right-to-left text (arrows, chevrons, "back"). */
       flipRtl?: UndIconElement['flipRtl'];
+      /** Fills the shapes with the icon color as well as stroking them, for solid glyphs (a filled star in a rating, a filled heart). */
+      filled?: UndIconElement['filled'];
       'flip-rtl'?: boolean;
     };
     'und-icon-button': Omit<SvelteHTMLAttributes<UndIconButtonElement>, 'variant' | 'tone' | 'size' | 'type' | 'disabled' | 'disabledFocusable' | 'disabled-focusable' | 'loading' | 'loadingLabel' | 'loading-label' | 'label' | 'name' | 'value' | 'fullWidth' | 'full-width' | 'toggle' | 'pressed' | 'href' | 'target' | 'rel' | 'download' | 'command' | 'commandFor' | 'commandfor'> & {

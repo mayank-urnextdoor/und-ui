@@ -109,6 +109,25 @@ describe('und-icon', () => {
     expect(getComputedStyle(svg(plain!)).transform).toBe('none');
   });
 
+  it('fills solid glyphs with the icon color when filled', async () => {
+    registerIcons({ star: 'M12 2l3 7h7l-6 5 2 8-6-5-6 5 2-8-6-5h7z' });
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div style="color: rgb(200, 10, 20)">
+        <und-icon name="star" filled></und-icon>
+        <und-icon name="star"></und-icon>
+      </div>`,
+    );
+    const [filled, outline] = [...wrapper.querySelectorAll<UndIcon>('und-icon')];
+    expect(filled!.filled).toBe(true);
+    expect(outline!.filled).toBe(false);
+    expect(getComputedStyle(svg(filled!)).fill).toBe('rgb(200, 10, 20)');
+    expect(getComputedStyle(svg(outline!)).fill).toBe('none');
+    outline!.filled = true;
+    await outline!.updateComplete;
+    expect(outline!.hasAttribute('filled')).toBe(true);
+    expect(getComputedStyle(svg(outline!)).fill).toBe('rgb(200, 10, 20)');
+  });
+
   it('has no axe violations (decorative and labelled)', async () => {
     registerIcons({ check: LUCIDE_CHECK });
     const wrapper = await fixture<HTMLDivElement>(

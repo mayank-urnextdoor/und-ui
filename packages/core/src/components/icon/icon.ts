@@ -66,6 +66,7 @@ export class UndIcon extends UndElement {
     size: { reflect: true },
     tone: { reflect: true },
     flipRtl: { type: Boolean, reflect: true, attribute: 'flip-rtl' },
+    filled: { type: Boolean, reflect: true },
   };
 
   static override styles = css`
@@ -194,6 +195,10 @@ export class UndIcon extends UndElement {
         --_color: var(--und-color-indigo-9, #5b08d8);
       }
 
+      :host([filled]) .svg {
+        fill: currentcolor;
+      }
+
       :host([flip-rtl]:dir(rtl)) .svg {
         transform: scaleX(-1);
       }
@@ -241,11 +246,19 @@ export class UndIcon extends UndElement {
    */
   declare flipRtl: boolean;
 
+  /**
+   * Fills the shapes with the icon color as well as stroking them, for solid
+   * glyphs (a filled star in a rating, a filled heart).
+   * @attr filled
+   */
+  declare filled: boolean;
+
   #unsubscribe: (() => void) | undefined;
 
   constructor() {
     super();
     this.flipRtl = false;
+    this.filled = false;
   }
 
   override connectedCallback(): void {

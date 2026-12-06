@@ -23,6 +23,8 @@ export const UndIcon = defineComponent({
     tone: { type: String as PropType<UndIconElement['tone']>, default: undefined },
     /** Mirrors the icon in right-to-left text (arrows, chevrons, "back"). */
     flipRtl: { type: Boolean as PropType<UndIconElement['flipRtl']>, default: undefined },
+    /** Fills the shapes with the icon color as well as stroking them, for solid glyphs (a filled star in a rating, a filled heart). */
+    filled: { type: Boolean as PropType<UndIconElement['filled']>, default: undefined },
   },
   emits: {
   },

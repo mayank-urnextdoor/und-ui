@@ -7,7 +7,7 @@ import '@und-ui/core/icon.js';
 import type { UndIcon as UndIconElement } from '@und-ui/core';
 
 export interface UndIconProps
-  extends Omit<HTMLAttributes<UndIconElement>, 'name' | 'definition' | 'label' | 'size' | 'tone' | 'flipRtl'> {
+  extends Omit<HTMLAttributes<UndIconElement>, 'name' | 'definition' | 'label' | 'size' | 'tone' | 'flipRtl' | 'filled'> {
   /** Name of a registered icon. */
   name?: UndIconElement['name'];
   /** An icon given directly (property only): path data, an array of `[tag, attributes]` nodes or `{ viewBox, nodes }`. Wins over `name`. */
@@ -20,6 +20,8 @@ export interface UndIconProps
   tone?: UndIconElement['tone'];
   /** Mirrors the icon in right-to-left text (arrows, chevrons, "back"). */
   flipRtl?: UndIconElement['flipRtl'];
+  /** Fills the shapes with the icon color as well as stroking them, for solid glyphs (a filled star in a rating, a filled heart). */
+  filled?: UndIconElement['filled'];
   ref?: Ref<UndIconElement>;
 }
 
