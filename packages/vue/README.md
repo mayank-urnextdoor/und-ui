@@ -42,6 +42,35 @@ import App from './App.vue';
 createApp(App).use(UndUi).mount('#app');
 ```
 
+## Charts and rich text (optional)
+
+`@und-ui/charts` and `@und-ui/richtext` are optional peer dependencies: install the one you use and
+import its subpath. The main `@und-ui/vue` entry never loads them.
+
+```sh
+npm install @und-ui/charts      # for @und-ui/vue/charts
+npm install @und-ui/richtext    # for @und-ui/vue/richtext
+```
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import { UndChart } from '@und-ui/vue/charts';
+import { UndRichTextEditor } from '@und-ui/vue/richtext';
+
+const notes = ref('');
+const data = { labels: ['Jan', 'Feb'], series: [{ name: 'Visits', data: [3, 5] }] };
+</script>
+
+<template>
+  <UndChart type="bar" label="Visits" :data="data" />
+  <UndRichTextEditor v-model="notes" label="Notes" />
+</template>
+```
+
+To register them globally: `app.use(UndUiCharts)` and `app.use(UndUiRichtext)` from the same
+subpaths.
+
 ## License
 
 [MIT](LICENSE)
