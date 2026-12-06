@@ -25,9 +25,9 @@ UND UI is for teams that ship one product on several stacks: a React or Vue app,
 | Tokens per context          | 754 resolved tokens, validated in all 352 resolver contexts                                           |
 | Token output formats        | 10: CSS, SCSS, JS/TS, JSON, Tailwind v4, Swift, Kotlin, Dart, React Native and Android XML            |
 | Browser engines tested      | 3: Chromium, Firefox and WebKit, plus server rendering                                                |
-| Shared runtime (min + gzip) | 10.45 kB (budget 10.65 kB), loaded once however many elements a page uses                             |
-| CDN autoloader (min + gzip) | Under 2 kB (CI budget 1.85 kB); it then loads only the elements on the page                           |
-| Every element at once       | Within a 138 kB CI budget for `all.js`, the CDN bundle with all 118 elements                          |
+| Shared runtime (min + gzip) | 10.44 kB (budget 10.76 kB), loaded once however many elements a page uses                             |
+| CDN autoloader (min + gzip) | Under 2 kB (CI budget 1.9 kB); it then loads only the elements on the page                            |
+| Every element at once       | Within a 178.75 kB CI budget for `all.js`, the CDN bundle with all 130 elements                       |
 
 ## Install in 30 seconds
 
@@ -123,7 +123,7 @@ Most UI libraries pick one platform and one framework. UND UI starts from a shar
 - **Accessibility checked by tests.** axe and keyboard tests run in three browser engines. Every documented text and UI colour pair, in all 22 theme, mode and contrast combinations, is checked against WCAG 2.2 AA in CI. There has been no manual screen reader pass yet.
 - **Indic scripts are first-class.** Self-hosted Noto fonts cover nine Indic scripts. Taller line heights and zero letter spacing apply automatically from the `lang` attribute.
 - **Built for strict CSP.** UND UI's own code has no `eval` and no HTML-string sinks (ESLint bans them). Styles use constructable stylesheets, and URLs pass a scheme allowlist before they reach `href` or `src`. A browser suite loads every component, then renders and opens most of them, under a strict CSP with Trusted Types enforced, in Chromium, Firefox and WebKit. See [SECURITY.md](SECURITY.md).
-- **Size budgets.** The shared runtime (Lit, the base class and controllers) stays under a 10.65 kB gzip budget, and each component has its own budget. `pnpm size` fails CI when one is exceeded.
+- **Size budgets.** The shared runtime (Lit, the base class and controllers) stays under a 10.76 kB gzip budget, and each component has its own budget. `pnpm size` fails CI when one is exceeded.
 
 ## How it compares
 

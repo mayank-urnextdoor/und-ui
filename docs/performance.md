@@ -7,16 +7,16 @@ Sizes are minified and gzipped (framework code not counted). The one-button rows
 v0.1; the other rows are v0.2.0 figures (118 elements) or CI budgets from
 `packages/core/.size-limit.js` and `packages/css/package.json`.
 
-| What you load                                           | Size                           |
-| ------------------------------------------------------- | ------------------------------ |
-| One button with the shared runtime, any framework       | 11 to 12 kB                    |
-| Every element (`all.js`, 118 elements)                  | under 138 kB (CI budget)       |
-| The autoloader itself                                   | under 2 kB (CI budget 1.85 kB) |
-| `@und-ui/css/base.css` + `@und-ui/css/button.css`       | about 3 kB                     |
-| All of `@und-ui/css`                                    | about 42 kB                    |
-| `@und-ui/tokens/css/base.css` (default theme, Nabh)     | about 19 kB                    |
-| One more theme (`@und-ui/tokens/css/themes/<name>.css`) | 0.6 to 6 kB                    |
-| All 14 themes (`@und-ui/tokens/css`)                    | about 40 kB                    |
+| What you load                                           | Size                          |
+| ------------------------------------------------------- | ----------------------------- |
+| One button with the shared runtime, any framework       | 11 to 12 kB                   |
+| Every element (`all.js`, 130 elements)                  | under 179 kB (CI budget)      |
+| The autoloader itself                                   | under 2 kB (CI budget 1.9 kB) |
+| `@und-ui/css/base.css` + `@und-ui/css/button.css`       | about 2.5 kB                  |
+| All of `@und-ui/css` (minified)                         | about 35 kB                   |
+| `@und-ui/tokens/css/base.css` (default theme, Nabh)     | about 19 kB                   |
+| One more theme (`@und-ui/tokens/css/themes/<name>.css`) | 0.6 to 6 kB                   |
+| All 14 themes (`@und-ui/tokens/css`)                    | about 40 kB                   |
 
 ## npm and a bundler (Vite, webpack, Rollup, esbuild, Parcel)
 
@@ -92,7 +92,7 @@ loads only their modules:
   discover(this.shadowRoot);
   ```
 
-- Want everything in one request? Use `dist/cdn/all.js` instead of the autoloader (under 138 kB, the CI budget).
+- Want everything in one request? Use `dist/cdn/all.js` instead of the autoloader (under 179 kB, the CI budget).
   Use one or the other on a page, not both.
 
 Do not use jsDelivr's `/+esm` form for more than one element file. `/+esm` bundles each file on its
@@ -139,5 +139,5 @@ themes you use:
   it is generated from `custom-elements.json`, so new components are covered without edits.
 - `tests/autoload/run.mjs` loads a page with only `<und-button>` under a strict CSP in Chromium,
   Firefox and WebKit, and fails if any other element module is requested.
-- `pnpm size` budgets: the autoloader (1.85 kB), every element, `all.js`, `base.css` and
+- `pnpm size` budgets: the autoloader (1.9 kB), every element, `all.js`, `base.css` and
   `button.css`.
