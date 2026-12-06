@@ -7583,6 +7583,17 @@
             },
             {
               "kind": "method",
+              "name": "#settle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "WebKit can lay out the scroller (and its composited blur layer) a frame\nafter the first scroll, so the first jump lands short. Re-pin next frame."
+            },
+            {
+              "kind": "method",
               "name": "#prefersReducedMotion",
               "privacy": "private",
               "return": {
