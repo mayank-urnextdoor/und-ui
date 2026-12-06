@@ -14,11 +14,21 @@ import { gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { getComponents, readManifest } from '../codegen/manifest.mjs';
+import { MANIFESTS } from '../codegen/wrappers.mjs';
 
 const tools = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const packages = join(tools, '../packages');
 const components = getComponents(readManifest(join(packages, 'core/custom-elements.json')));
-const allTags = components.map((c) => c.tagName);
+/** The optional element packages, wrapped by the `@und-ui/<framework>/<entry>` subpaths. */
+const extras = MANIFESTS.filter((m) => m.entry).map((m) => ({
+  entry: /** @type {string} */ m.entry,
+  components: getComponents(readManifest(join(tools, '..', m.manifest)), {
+    packageName: m.packageName,
+  }),
+}));
+const extraComponents = extras.flatMap((e) => e.components);
+// Every UND element, so a stray chart or editor in a core bundle is caught too.
+const allTags = [...components, ...extraComponents].map((c) => c.tagName);
 
 /** Framework peers stay external: we measure UND UI, not React. */
 const external = ['react', 'react/*', 'react-dom', 'vue', '@angular/*', 'rxjs', 'rxjs/*', 'tslib'];
@@ -160,8 +170,62 @@ describe('one-component imports tree-shake', () => {
         }
       }
       expect(failures).toEqual([]);
-    });
+    }, 60_000);
   }
+});
+
+describe('optional packages (charts, richtext) load only through their subpaths', () => {
+  /** consumer key -> bundle */
+  let outputs: Map<string, Output>;
+  const key = (...parts: string[]) => parts.join('__').replace(/\W+/g, '_');
+  const frameworks = ['react', 'vue', 'angular'] as const;
+
+  beforeAll(async () => {
+    const entries: Record<string, string> = {};
+    for (const { entry, components: list } of extras) {
+      for (const c of list) {
+        entries[key('core', c.tagName)] = `import '${c.entry}';`;
+        for (const fw of frameworks)
+          entries[key(fw, c.tagName)] =
+            `import { ${c.className} } from '@und-ui/${fw}/${entry}'; export { ${c.className} };`;
+        // Svelte and Solid ship types only: the entry adds nothing at runtime.
+        for (const fw of ['svelte', 'solid'])
+          entries[key(fw, c.tagName)] = `import '@und-ui/${fw}/${entry}'; import '${c.entry}';`;
+      }
+    }
+    // The main wrapper entries never pull an optional package.
+    for (const fw of [...frameworks, 'svelte', 'solid'])
+      entries[key('main', fw)] = `export * from '@und-ui/${fw}';`;
+    outputs = await bundleAll(entries);
+  }, 300_000);
+
+  const get = (k: string): Output => {
+    const found = outputs.get(k);
+    if (!found) throw new Error(`no bundle for ${k}`);
+    return found;
+  };
+
+  it('finds the optional components', () => {
+    expect(extraComponents.map((c) => c.tagName)).toEqual(['und-chart', 'und-rich-text-editor']);
+  });
+
+  for (const c of extraComponents)
+    it(`${c.tagName}: every framework subpath brings only its element, within budget`, () => {
+      const core = get(key('core', c.tagName));
+      expect(tagsIn(core.text)).toEqual([c.tagName]);
+      for (const fw of [...frameworks, 'svelte', 'solid']) {
+        const wrapped = get(key(fw, c.tagName));
+        expect(tagsIn(wrapped.text), fw).toEqual([c.tagName]);
+        expect(wrapped.gzip, fw).toBeLessThan(core.gzip + 1_600);
+      }
+    });
+
+  it('the main framework entries contain no optional element', () => {
+    for (const fw of [...frameworks, 'svelte', 'solid']) {
+      const tags = tagsIn(get(key('main', fw)).text);
+      for (const c of extraComponents) expect(tags, fw).not.toContain(c.tagName);
+    }
+  });
 });
 
 describe('autoloader', () => {
@@ -174,7 +238,7 @@ describe('autoloader', () => {
         (m) => [m[1] ?? '', m[2] ?? ''],
       ),
     );
-    expect([...map.keys()].sort()).toEqual([...allTags].sort());
+    expect([...map.keys()].sort()).toEqual(components.map((c) => c.tagName).sort());
     for (const [, file] of map) {
       expect(existsSync(join(dist, file)), file).toBe(true);
       expect(existsSync(join(dist, 'cdn', file)), `cdn/${file}`).toBe(true);

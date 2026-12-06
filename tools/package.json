@@ -13,8 +13,10 @@
   "devDependencies": {
     "@types/node": "^22.20.7",
     "@und-ui/angular": "workspace:*",
+    "@und-ui/charts": "workspace:*",
     "@und-ui/core": "workspace:*",
     "@und-ui/react": "workspace:*",
+    "@und-ui/richtext": "workspace:*",
     "@und-ui/solid": "workspace:*",
     "@und-ui/svelte": "workspace:*",
     "@und-ui/vue": "workspace:*",

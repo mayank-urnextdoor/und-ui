@@ -26,6 +26,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "default": "./dist/charts.js"
+    },
+    "./richtext": {
+      "types": "./dist/richtext.d.ts",
+      "default": "./dist/richtext.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -43,9 +51,21 @@
     "@und-ui/core": "workspace:*"
   },
   "peerDependencies": {
-    "svelte": "^5.0.0"
+    "svelte": "^5.0.0",
+    "@und-ui/charts": "workspace:^",
+    "@und-ui/richtext": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "@und-ui/charts": {
+      "optional": true
+    },
+    "@und-ui/richtext": {
+      "optional": true
+    }
   },
   "devDependencies": {
+    "@und-ui/charts": "workspace:*",
+    "@und-ui/richtext": "workspace:*",
     "svelte": "^5.59.2"
   },
   "publishConfig": {
