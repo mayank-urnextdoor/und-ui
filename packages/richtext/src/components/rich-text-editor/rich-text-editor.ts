@@ -285,7 +285,9 @@ export class UndRichTextEditor extends UndElement {
     // The first value (attribute or property) is what form reset restores.
     this.#default ??= value;
     this.#value = value;
-    if (this.#editor) this.#load(value);
+    // A framework writing back the value it just read (v-model, controlled React)
+    // must not reload the content, or the caret jumps to the start.
+    if (this.#editor && value !== this.#serialize().html) this.#load(value);
   }
 
   /** The content as Markdown (CommonMark plus `~~strikethrough~~`). */
