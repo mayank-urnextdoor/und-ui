@@ -37,7 +37,7 @@ import org.junit.Test
 
 /** Plain JVM tests of the theme and component models (no Android runtime needed). */
 class ModelTest {
-    private val light = UndThemeData.of(UndThemeName.Ujala)
+    private val light = UndThemeData.of(UndThemeName.Nabh)
     private val c = light.colors
 
     private fun contrast(a: Color, b: Color): Float {
@@ -51,10 +51,11 @@ class ModelTest {
         if (UndThemeSpec.of(name).darkOnly) listOf(true) else listOf(false, true)
 
     @Test
-    fun sixThemesAndOnlyRaatIsDarkOnly() {
-        assertEquals(6, UndThemeName.entries.size)
+    fun fourteenThemesAndOnlyRaatAndGothicAreDarkOnly() {
+        assertEquals(14, UndThemeName.entries.size)
+        assertEquals(UndThemeName.Nabh, UndThemeName.entries.first())
         val darkOnly = UndThemeName.entries.filter { UndThemeSpec.of(it).darkOnly }
-        assertEquals(listOf(UndThemeName.Raat), darkOnly)
+        assertEquals(listOf(UndThemeName.Raat, UndThemeName.Gothic), darkOnly)
     }
 
     @Test

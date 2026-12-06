@@ -28,7 +28,7 @@ enum class UndColorMode {
     /** Follow the system dark theme setting. */
     System,
 
-    /** Always light. Ignored by dark-only themes (Raat). */
+    /** Always light. Ignored by dark-only themes (Raat, Gothic). */
     Light,
 
     /** Always dark. */
@@ -58,7 +58,7 @@ data class UndThemeData(
 
     companion object {
         /**
-         * Resolves [name] for an appearance. Dark-only themes (Raat) are always dark.
+         * Resolves [name] for an appearance. Dark-only themes (Raat, Gothic) are always dark.
          */
         fun of(
             name: UndThemeName,
@@ -79,13 +79,13 @@ data class UndThemeData(
     }
 }
 
-/** The active UND theme. Defaults to Ujala light when no [UndTheme] is above. */
-val LocalUndTheme = staticCompositionLocalOf { UndThemeData.of(UndThemeName.Ujala) }
+/** The active UND theme. Defaults to Nabh light when no [UndTheme] is above. */
+val LocalUndTheme = staticCompositionLocalOf { UndThemeData.of(UndThemeName.Nabh) }
 
 /**
  * Provides an UND theme to [content].
  *
- * @param theme one of Ujala (default), Kesar, Neem, Mitti, Raat (dark only) and Sutra.
+ * @param theme one of the 14 themes: Nabh (default), Ujala, Kesar, Neem, Mitti, Raat (dark only), Sutra, Neutral, Stone, Butter, Chocolate, Gothic (dark only), Matcha and Y2k.
  * @param mode [UndColorMode.System] follows [isSystemInDarkTheme].
  * @param highContrast `null` follows the system contrast setting (Android 14+); `true` or
  *   `false` forces it.
@@ -94,7 +94,7 @@ val LocalUndTheme = staticCompositionLocalOf { UndThemeData.of(UndThemeName.Ujal
  */
 @Composable
 fun UndTheme(
-    theme: UndThemeName = UndThemeName.Ujala,
+    theme: UndThemeName = UndThemeName.Nabh,
     mode: UndColorMode = UndColorMode.System,
     highContrast: Boolean? = null,
     reducedMotion: Boolean? = null,
