@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Tokens from `@und-ui/tokens` 0.3.1 (no colour changes); version kept in step with the JS and Swift packages.
+
 ## 0.3.0
 
 - Seven new themes: Nabh, Neutral, Stone, Butter, Chocolate, Gothic (dark only), Matcha and Y2K.

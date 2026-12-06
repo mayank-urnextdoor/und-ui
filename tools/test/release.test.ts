@@ -61,4 +61,14 @@ describe('release plumbing', () => {
       expect(json.exports[`./${entry}`], `${fw} ./${entry}`).toBeDefined();
     }
   });
+
+  it('native packages carry the same version as the JS packages (Swift, Flutter, Compose)', () => {
+    const core = pkgs.find((p) => p.name === '@und-ui/core')!.version;
+    const read = (rel: string) => readFileSync(join(repoRoot, rel), 'utf8');
+    expect(read('native/swift/Sources/UndUI/UndUI.swift')).toContain(
+      `public static let version = "${core}"`,
+    );
+    expect(read('native/flutter/pubspec.yaml')).toMatch(new RegExp(`^version: ${core}$`, 'm'));
+    expect(read('native/compose/gradle.properties')).toMatch(new RegExp(`^version=${core}$`, 'm'));
+  });
 });

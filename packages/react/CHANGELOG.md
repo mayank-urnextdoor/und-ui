@@ -1,5 +1,14 @@
 # @und-ui/react
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @und-ui/core@0.3.1
+  - @und-ui/charts@0.3.1
+  - @und-ui/richtext@0.3.1
+
 ## 0.3.0
 
 ### Minor Changes

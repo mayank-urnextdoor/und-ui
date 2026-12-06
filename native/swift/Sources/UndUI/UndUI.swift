@@ -4,7 +4,7 @@
 /// Package metadata.
 public enum UndUI {
     /// Version of this Swift package.
-    public static let version = "0.1.0"
+    public static let version = "0.3.1"
 
     /// Component spec version this package implements (see specs/ in the monorepo).
     public static let specVersion = "0.1.0"

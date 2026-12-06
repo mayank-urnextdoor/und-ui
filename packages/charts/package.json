@@ -1,6 +1,6 @@
 {
   "name": "@und-ui/charts",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "UND UI charts: a lightweight, accessible SVG chart web component (line, area, bar, pie, donut, sparkline) themed by the --und-dataviz-* tokens.",
   "license": "MIT",
   "keywords": [

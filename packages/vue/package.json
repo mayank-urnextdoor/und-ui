@@ -1,6 +1,6 @@
 {
   "name": "@und-ui/vue",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Generated Vue 3 components, plugin and GlobalComponents types for UND UI web components.",
   "license": "MIT",
   "keywords": [

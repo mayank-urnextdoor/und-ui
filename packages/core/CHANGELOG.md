@@ -1,5 +1,11 @@
 # @und-ui/core
 
+## 0.3.1
+
+### Patch Changes
+
+- und-carousel (`layout="scroll"`): paging state (current slide, previous/next availability) updates right after render and on every next/previous call, without waiting for a rendered frame, so it is correct even when a cold WebKit delays its first frame. Native: the Swift package now reports its real version (`UndUI.version`).
+
 ## 0.3.0
 
 ### Minor Changes

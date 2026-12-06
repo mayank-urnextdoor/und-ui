@@ -1,5 +1,11 @@
 # @und-ui/cli
 
+## 0.3.1
+
+### Patch Changes
+
+- @und-ui/tokens@0.3.1
+
 ## 0.3.0
 
 ### Minor Changes
