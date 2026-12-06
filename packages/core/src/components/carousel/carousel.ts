@@ -297,7 +297,7 @@ export class UndCarousel extends UndElement {
     this.atStart = at <= 1;
     this.atEnd = at >= max - 1;
     if (this.#steering === undefined) {
-      const nearest = this.#nearestSlide(viewport);
+      const nearest = this.#slideAt(viewport, at, max);
       if (nearest !== this.index) {
         this.#fromScroll = true;
         this.index = nearest;
@@ -308,6 +308,16 @@ export class UndCarousel extends UndElement {
   #scheduleMeasure = (): void => {
     if (!this.#measureFrame) this.#measureFrame = requestAnimationFrame(this.#measure);
   };
+
+  /**
+   * Measures now instead of in the next frame. A cold Linux WebKit can hold
+   * back the first rendered frame for over a second, and requestAnimationFrame,
+   * ResizeObserver and scroll events all wait for it; paging state must not.
+   */
+  #measureNow(): void {
+    if (this.#measureFrame) cancelAnimationFrame(this.#measureFrame);
+    this.#measure();
+  }
 
   #startPadding(viewport: HTMLElement): number {
     return parseFloat(getComputedStyle(viewport).paddingInlineStart) || 0;
@@ -320,16 +330,18 @@ export class UndCarousel extends UndElement {
     return this.#locale.isRtl ? view.right - pad - box.right : box.left - view.left - pad;
   }
 
-  #nearestSlide(viewport: HTMLElement): number {
+  /** The slide whose start edge is nearest `target` (distance from the scroll origin), from layout offsets. */
+  #slideAt(viewport: HTMLElement, target: number, max: number): number {
     const slides = this.slides;
     if (slides.length === 0) return 0;
-    // At the end the last slides cannot reach the start edge: the last one counts.
-    if (this.overflowing && this.atEnd && !this.atStart) return slides.length - 1;
+    if (this.overflowing && target >= max - 1 && target > 1) return slides.length - 1;
     const pad = this.#startPadding(viewport);
+    const here = Math.abs(viewport.scrollLeft);
     let best = 0;
     let bestDistance = Infinity;
     slides.forEach((slide, i) => {
-      const distance = Math.abs(this.#distance(viewport, slide, pad));
+      // Where the slide sits once scrolled to `target`.
+      const distance = Math.abs(this.#distance(viewport, slide, pad) + here - target);
       if (distance < bestDistance) {
         bestDistance = distance;
         best = i;
@@ -361,20 +373,37 @@ export class UndCarousel extends UndElement {
     viewport.scrollBy({ left: this.#locale.isRtl ? -distance : distance });
   }
 
-  /** Scrolls about one view; wraps to the other end with `loop` or `autoplay`. */
+  /**
+   * Scrolls about one view; wraps to the other end with `loop` or `autoplay`.
+   * The paging state (edges, index) is set from the computed target right away,
+   * not from scroll events, which wait for a rendered frame.
+   */
   #page(direction: -1 | 1): void {
     const viewport = this.#viewport;
-    if (!viewport || !this.overflowing) return;
+    if (!viewport) return;
+    this.#measureNow();
+    if (!this.overflowing) return;
     const rtl = this.#locale.isRtl ? -1 : 1;
+    const max = viewport.scrollWidth - viewport.clientWidth;
+    const at = Math.abs(viewport.scrollLeft);
     const atEdge = direction === 1 ? this.atEnd : this.atStart;
+    let target: number;
     if (atEdge) {
       if (!this.loop && !this.autoplay) return;
-      const target = direction === 1 ? 0 : viewport.scrollWidth - viewport.clientWidth;
-      viewport.scrollTo({ left: target * rtl });
-      return;
+      target = direction === 1 ? 0 : max;
+    } else {
+      const step = Math.max(viewport.clientWidth - this.#startPadding(viewport) * 2, 1);
+      target = Math.min(Math.max(at + direction * step, 0), max);
     }
-    const step = viewport.clientWidth - this.#startPadding(viewport) * 2;
-    viewport.scrollBy({ left: direction * Math.max(step, 1) * rtl });
+    this.#steer(viewport);
+    viewport.scrollTo({ left: target * rtl });
+    this.atStart = target <= 1;
+    this.atEnd = target >= max - 1;
+    const nearest = this.#slideAt(viewport, target, max);
+    if (nearest !== this.index) {
+      this.#fromScroll = true;
+      this.index = nearest;
+    }
   }
 
   #reducedMotion(): boolean {
@@ -459,6 +488,9 @@ export class UndCarousel extends UndElement {
       // CSSOM, not a style attribute string: slides read it for their width.
       viewport.style.setProperty('--_und-per-view', String(perView));
     }
+    // Layout is available now; do not wait for a frame to know the edges. After
+    // this update: setting state inside `updated` would re-render in the same cycle.
+    if (this.#scrolling && !isServer) queueMicrotask(() => this.#measureNow());
     this.#syncSlides(false, changed.has('index') && changed.get('index') !== undefined);
     if (
       this.#scrolling &&
@@ -635,7 +667,12 @@ export class UndCarousel extends UndElement {
           @pointerup=${this.#onPointerUp}
           @pointercancel=${this.#onPointerCancel}
         >
-          <slot @slotchange=${() => this.#syncSlides(true)}></slot>
+          <slot
+            @slotchange=${() => {
+              this.#syncSlides(true);
+              if (this.#scrolling) this.#measureNow();
+            }}
+          ></slot>
         </div>
         ${total > 1 ? arrow(-1, this.previousLabel) : nothing}
         ${total > 1 ? arrow(1, this.nextLabel) : nothing}

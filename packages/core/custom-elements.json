@@ -5845,6 +5845,17 @@
             },
             {
               "kind": "method",
+              "name": "#measureNow",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Measures now instead of in the next frame. A cold Linux WebKit can hold\nback the first rendered frame for over a second, and requestAnimationFrame,\nResizeObserver and scroll events all wait for it; paging state must not."
+            },
+            {
+              "kind": "method",
               "name": "#startPadding",
               "privacy": "private",
               "return": {
@@ -5894,7 +5905,7 @@
             },
             {
               "kind": "method",
-              "name": "#nearestSlide",
+              "name": "#slideAt",
               "privacy": "private",
               "return": {
                 "type": {
@@ -5907,8 +5918,21 @@
                   "type": {
                     "text": "HTMLElement"
                   }
+                },
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "max",
+                  "type": {
+                    "text": "number"
+                  }
                 }
-              ]
+              ],
+              "description": "The slide whose start edge is nearest `target` (distance from the scroll origin), from layout offsets."
             },
             {
               "kind": "method",
@@ -5964,7 +5988,7 @@
                   }
                 }
               ],
-              "description": "Scrolls about one view; wraps to the other end with `loop` or `autoplay`."
+              "description": "Scrolls about one view; wraps to the other end with `loop` or `autoplay`.\nThe paging state (edges, index) is set from the computed target right away,\nnot from scroll events, which wait for a rendered frame."
             },
             {
               "kind": "method",
