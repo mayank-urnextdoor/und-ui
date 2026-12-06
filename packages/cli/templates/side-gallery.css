@@ -9,3 +9,8 @@
 .tpl-side-gallery__tile--b { background: linear-gradient(135deg, color-mix(in oklab, var(--und-status-warning-solid) 45%, var(--und-bg-surface)), var(--und-bg-muted)); }
 .tpl-side-gallery__tile--c { background: radial-gradient(circle at 60% 40%, color-mix(in oklab, var(--und-status-info-solid) 40%, var(--und-bg-surface)), var(--und-bg-subtle) 75%); }
 .tpl-side-gallery__tile--d { grid-column: span 2; background: linear-gradient(100deg, color-mix(in oklab, var(--und-status-danger-solid) 30%, var(--und-bg-surface)), var(--und-bg-muted)); }
+.tpl-side-gallery__rule { align-self: stretch; }
+.tpl-side-gallery__stats { display: flex; flex-wrap: wrap; gap: var(--und-space-3) var(--und-space-7); margin: 0; }
+.tpl-side-gallery__stats div { display: grid; gap: var(--und-space-1); }
+.tpl-side-gallery__stats dd { margin: 0; order: -1; font-size: var(--und-text-heading-lg-size); font-weight: var(--und-font-weight-semibold); }
+.tpl-side-gallery__stats dt { color: var(--und-fg-muted); font-size: var(--und-text-sm); }

@@ -102,7 +102,7 @@ if (root) {
 
   const search = $('[data-search]');
   const empty = $('[data-empty]');
-  const status = $('[data-status]');
+  const status = $('[data-live]');
   const table = $('und-table');
   const filter = () => {
     const q = (search.value ?? '').trim().toLowerCase();

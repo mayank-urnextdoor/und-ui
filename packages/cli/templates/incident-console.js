@@ -9,7 +9,7 @@ if (root) {
   const groups = root.querySelectorAll('[data-group]');
   const empty = root.querySelector('[data-empty]');
   const search = root.querySelector('[data-search]');
-  const filter = root.querySelector('[data-status]');
+  const filter = root.querySelector('[data-filter]');
   const pane = root.querySelector('.tpl-incident-console__inspector');
   const advance = pane.querySelector('[data-advance]');
   let selected = rows[0];
@@ -48,6 +48,15 @@ if (root) {
     if (!next) return;
     selected.dataset.status = next;
     root.querySelector(`[data-group="${next}"] ul`).append(selected.parentElement);
+    const li = document.createElement('li');
+    const a = document.createElement('und-text');
+    a.setAttribute('size', 'sm'); a.setAttribute('weight', 'medium'); a.setAttribute('block', '');
+    a.textContent = `Marked as ${LABEL[next].toLowerCase()}`;
+    const b = document.createElement('und-text');
+    b.setAttribute('size', 'xs'); b.setAttribute('tone', 'muted');
+    b.textContent = `${new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false })} · ${selected.dataset.service}`;
+    li.append(a, b);
+    pane.querySelector('.tpl-incident-console__timeline').append(li);
     show(selected);
     apply();
   });

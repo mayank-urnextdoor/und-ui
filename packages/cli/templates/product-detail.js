@@ -14,11 +14,19 @@ if (root) {
     root.dataset.glaze = event.target.value;
   });
   const toaster = root.querySelector('und-toaster');
+  const say = (text) => {
+    const note = document.createElement('und-toast');
+    note.textContent = text;
+    toaster.append(note);
+  };
+  root.querySelector('[data-add]').addEventListener('click', () => {
+    const qty = Math.max(1, Number(root.querySelector('.tpl-product-detail__qty').value) || 1);
+    const label = (control) => control.querySelector(`und-segmented-control-item[value="${control.value}"]`)?.getAttribute('label') ?? control.value;
+    say(`Added ${qty} x Khurja Mug & Plate Set (${label(root.querySelector('[data-glaze]'))}, ${label(root.querySelector('[data-finish]'))}) to your cart (demo)`);
+  });
   for (const button of root.querySelectorAll('[data-toast]')) {
     button.addEventListener('click', () => {
-      const note = document.createElement('und-toast');
-      note.textContent = button.dataset.toast;
-      toaster.append(note);
+      say(button.dataset.toast);
     });
   }
 }
