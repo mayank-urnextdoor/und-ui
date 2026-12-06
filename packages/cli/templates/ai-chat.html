@@ -1,33 +1,48 @@
-<!-- template: {"title":"AI Chat Conversation","category":"AI Chat","description":"A transcript of alternating turns with markdown, code and collapsible tool output, beside a resizable artifact panel that holds generated output."} -->
+<!-- template: {"title":"AI Chat Conversation","category":"AI Chat","description":"A transcript with markdown, tool calls and an artifact card, beside a resizable document panel with versions, copy, share and close, and a composer that streams a reply."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-ai-chat">
   <div class="tpl-ai-chat__thread">
-    <und-chat-layout label="Conversation">
-      <header slot="header" class="tpl-ai-chat__bar"><und-heading level="1" size="md">Plan a Kochi launch</und-heading><und-badge tone="neutral" variant="soft" size="sm">Draft</und-badge></header>
-      <und-chat-message variant="user" author="Asha Rao" time="2026-12-06T09:30:00+05:30"><und-avatar slot="avatar" name="Asha Rao" size="sm"></und-avatar>Can you draft a launch checklist for our Kochi store and total the budget?</und-chat-message>
-      <und-chat-message variant="assistant" author="Assistant" time="2026-12-06T09:30:20+05:30">
+    <und-chat-layout label="Conversation" density="spacious">
+      <header slot="header" class="tpl-ai-chat__bar">
+        <und-heading level="1" size="md">Refund flow for failed UPI payments</und-heading>
+        <und-badge tone="neutral" variant="soft" size="sm">Draft</und-badge>
+        <span class="tpl-ai-chat__grow"></span>
+        <und-button variant="ghost" tone="neutral" size="sm" data-reopen hidden><und-icon slot="icon" name="file-text"></und-icon>Document</und-button>
+        <und-more-menu trigger-label="Conversation actions"><und-menu-item value="rename">Rename</und-menu-item><und-menu-item value="share">Share</und-menu-item><und-menu-separator></und-menu-separator><und-menu-item value="clear">Clear conversation</und-menu-item></und-more-menu>
+      </header>
+      <und-chat-message variant="system" divider>Today, 9:30 am</und-chat-message>
+      <und-chat-message variant="user" author="Asha Rao" time="2026-12-06T09:30:00+05:30"><und-avatar slot="avatar" name="Asha Rao" size="sm"></und-avatar>Customers whose UPI payment fails still see the money leave their account. Can you write a design note for an automatic refund flow?</und-chat-message>
+      <und-chat-message variant="assistant" author="Assistant" time="2026-12-06T09:30:25+05:30">
         <und-avatar slot="avatar" name="Assistant" size="sm" shape="square"></und-avatar>
-        <und-markdown value="Here is a first pass. I **checked the numbers** with the calculator tool first."></und-markdown>
-        <details class="tpl-ai-chat__tool"><summary>Tool call: calculator</summary><und-code-block language="json" code='{"expression": "450000 + 120000 + 85000", "result": 655000}'></und-code-block></details>
-        <und-markdown value="The total comes to **6,55,000 INR**. I put the full list in the panel on the right."></und-markdown>
+        <und-markdown value="Let me check how many orders are affected before I write anything. I will look at last week's payment log first."></und-markdown>
+        <und-stack gap="2" class="tpl-ai-chat__tools" data-tools></und-stack>
+        <und-markdown value="**212 orders** were debited without a confirmation in the last 7 days, and **187** were reversed by the bank on their own within 3 days. The other **25** are the ones that need a manual refund, about **61,400 INR** in total. I wrote this up as a document."></und-markdown>
+        <und-clickable-card class="tpl-ai-chat__card" data-open-doc><span slot="heading">UPI refund flow: design and rollout</span><span class="tpl-ai-chat__card-meta"><und-icon name="file-text" size="sm"></und-icon>Document, version 2</span></und-clickable-card>
       </und-chat-message>
-      <und-chat-message variant="user" author="Asha Rao" time="2026-12-06T09:32:00+05:30"><und-avatar slot="avatar" name="Asha Rao" size="sm"></und-avatar>Great. Can you also give me a sketch of the budget as code so Ravi can import it?</und-chat-message>
-      <und-chat-message variant="assistant" author="Assistant" time="2026-12-06T09:32:25+05:30">
+      <und-chat-message variant="user" author="Asha Rao" time="2026-12-06T09:33:10+05:30"><und-avatar slot="avatar" name="Asha Rao" size="sm"></und-avatar>Good. Can you add the rollout plan and what Ravi needs to monitor?</und-chat-message>
+      <und-chat-message variant="assistant" author="Assistant" time="2026-12-06T09:33:40+05:30">
         <und-avatar slot="avatar" name="Assistant" size="sm" shape="square"></und-avatar>
-        <und-markdown value="Sure. This is a plain object with the three line items."></und-markdown>
-        <und-code-block language="js" copyable code="const budget = { fitout: 450000, stock: 120000, marketing: 85000 };"></und-code-block>
+        <und-markdown value="Done. Rollout is now section 5 and the alert thresholds are in a table. Ravi only needs to watch two counters."></und-markdown>
+        <und-code-block language="sql" copyable code="SELECT status, COUNT(*), SUM(amount_inr)&#10;FROM payments&#10;WHERE created_at &gt; NOW() - INTERVAL '7 days'&#10;  AND status = 'debited_unconfirmed'&#10;GROUP BY status;"></und-code-block>
       </und-chat-message>
-      <und-chat-composer slot="composer" label="Message" placeholder="Reply to the assistant"></und-chat-composer>
+      <und-chat-composer slot="composer" label="Message" placeholder="Ask anything" send-key="enter">
+        <und-button slot="leading" variant="ghost" tone="neutral" size="sm" icon-only label="Attach a file" data-note="Attachments are not available in this demo."><und-icon name="paperclip"></und-icon></und-button>
+        <und-button slot="leading" variant="ghost" tone="neutral" size="sm" icon-only label="Mention someone" data-mention><und-icon name="at-sign"></und-icon></und-button>
+        <und-segmented-control slot="trailing" label="Mode" label-hidden value="ask" size="sm" data-mode><und-segmented-control-item value="ask" label="Ask"></und-segmented-control-item><und-segmented-control-item value="edit" label="Edit"></und-segmented-control-item></und-segmented-control>
+      </und-chat-composer>
     </und-chat-layout>
   </div>
-  <und-resize-handle orientation="horizontal" for="tpl-ai-chat-artifact" label="Resize artifact panel" value="40" min="25" max="60"></und-resize-handle>
-  <aside id="tpl-ai-chat-artifact" class="tpl-ai-chat__artifact" aria-label="Artifact">
-    <und-stack direction="row" justify-content="space-between" align-items="center"><und-heading level="2" size="sm">Launch checklist</und-heading><und-badge tone="success" variant="soft" size="sm">Generated</und-badge></und-stack>
-    <und-card variant="outlined"><und-stack gap="3">
-      <und-checkbox label="Sign shop lease in Marine Drive" checked></und-checkbox>
-      <und-checkbox label="Order opening stock, 1,20,000 INR"></und-checkbox>
-      <und-checkbox label="Hire two sales associates"></und-checkbox>
-      <und-checkbox label="Book local press, 85,000 INR"></und-checkbox>
-    </und-stack></und-card>
+  <und-resize-handle orientation="horizontal" for="tpl-ai-chat-artifact" label="Resize document panel" value="46" min="30" max="65"></und-resize-handle>
+  <aside id="tpl-ai-chat-artifact" class="tpl-ai-chat__artifact" aria-label="Document" data-panel>
+    <header class="tpl-ai-chat__abar">
+      <und-heading level="2" size="sm">UPI refund flow</und-heading>
+      <span class="tpl-ai-chat__grow"></span>
+      <und-menu><und-button slot="trigger" variant="ghost" tone="neutral" size="sm" data-version-label>v2</und-button><und-menu-item value="v2">v2 (current)</und-menu-item><und-menu-item value="v1">v1</und-menu-item></und-menu>
+      <und-button variant="ghost" tone="neutral" size="sm" icon-only label="Copy document" data-copy><und-icon name="clipboard"></und-icon></und-button>
+      <und-button variant="ghost" tone="neutral" size="sm" icon-only label="Share document" data-share><und-icon name="share-2"></und-icon></und-button>
+      <und-button variant="ghost" tone="neutral" size="sm" icon-only label="Close document" data-close><und-icon name="x"></und-icon></und-button>
+    </header>
+    <div class="tpl-ai-chat__doc"><und-markdown data-doc></und-markdown></div>
   </aside>
+  <und-toaster></und-toaster>
 </main>

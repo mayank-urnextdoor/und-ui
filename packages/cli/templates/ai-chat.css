@@ -1,7 +1,15 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 .tpl-ai-chat { box-sizing: border-box; display: flex; min-block-size: 100dvh; block-size: 100dvh; background: var(--und-bg-surface); }
-.tpl-ai-chat__thread { flex: 1; min-inline-size: 0; }
-.tpl-ai-chat__bar { display: flex; align-items: center; gap: var(--und-space-3); padding: var(--und-space-3) var(--und-space-4); border-block-end: var(--und-border-width) solid var(--und-border-subtle); }
-.tpl-ai-chat__tool { margin-block: var(--und-space-2); }
-.tpl-ai-chat__artifact { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--und-space-4); flex-basis: 40%; min-inline-size: 16rem; padding: var(--und-space-4); background: var(--und-bg-subtle); overflow: auto; }
-@media (max-width: 48rem) { .tpl-ai-chat { flex-direction: column; block-size: auto; } .tpl-ai-chat__artifact { flex-basis: auto; } }
+.tpl-ai-chat__thread { flex: 1; min-inline-size: 0; min-block-size: 0; display: flex; flex-direction: column; }
+.tpl-ai-chat__thread > und-chat-layout { flex: 1; min-block-size: 0; }
+.tpl-ai-chat__bar, .tpl-ai-chat__abar { display: flex; align-items: center; gap: var(--und-space-2); padding: var(--und-space-3) var(--und-space-4); border-block-end: var(--und-border-width) solid var(--und-border-subtle); }
+.tpl-ai-chat__grow { flex: 1; }
+.tpl-ai-chat__tools { margin-block: var(--und-space-2); }
+.tpl-ai-chat__card { max-inline-size: 22rem; margin-block-start: var(--und-space-2); }
+.tpl-ai-chat__card-meta { display: inline-flex; align-items: center; gap: var(--und-space-1); color: var(--und-text-secondary); font-size: var(--und-font-size-sm); }
+.tpl-ai-chat__artifact { box-sizing: border-box; display: flex; flex-direction: column; flex-basis: 46%; min-inline-size: 18rem; min-block-size: 0; background: var(--und-bg-surface); border-inline-start: var(--und-border-width) solid var(--und-border-subtle); }
+.tpl-ai-chat__artifact[hidden], .tpl-ai-chat > und-resize-handle[hidden] { display: none; }
+.tpl-ai-chat__abar { padding-block: var(--und-space-2); }
+.tpl-ai-chat__doc { flex: 1; overflow: auto; padding: var(--und-space-5); }
+.tpl-ai-chat__doc > und-markdown { display: block; max-inline-size: 45rem; margin-inline: auto; }
+@media (max-width: 48rem) { .tpl-ai-chat { flex-direction: column; block-size: auto; } .tpl-ai-chat > und-resize-handle { display: none; } .tpl-ai-chat__artifact { flex-basis: auto; min-block-size: 24rem; border-inline-start: 0; border-block-start: var(--und-border-width) solid var(--und-border-subtle); } .tpl-ai-chat__thread { min-block-size: 80dvh; } }
