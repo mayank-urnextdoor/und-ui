@@ -14,17 +14,36 @@
       <und-segmented-control-item value="Money" label="Money"></und-segmented-control-item>
       <und-segmented-control-item value="Fitness" label="Fitness"></und-segmented-control-item>
     </und-segmented-control>
+    <und-select label="Sort" label-hidden data-sort><select><option value="az">A-Z</option><option value="za">Z-A</option><option value="new">Newest</option></select></und-select>
   </div>
-  <ul class="tpl-library__grid" aria-label="Library topics">
-    <li data-item data-topic="Cooking" data-name="Quick dinners"><und-clickable-card href="#"><span slot="heading">Quick dinners</span><span class="tpl-library__art tpl-library__art--1" slot="media" aria-hidden="true"><und-icon name="utensils"></und-icon></span>48 recipes in cooking</und-clickable-card></li>
-    <li data-item data-topic="Cooking" data-name="Festival sweets"><und-clickable-card href="#"><span slot="heading">Festival sweets</span><span class="tpl-library__art tpl-library__art--2" slot="media" aria-hidden="true"><und-icon name="cake"></und-icon></span>21 recipes in cooking</und-clickable-card></li>
-    <li data-item data-topic="Travel" data-name="Weekend in Coorg"><und-clickable-card href="#"><span slot="heading">Weekend in Coorg</span><span class="tpl-library__art tpl-library__art--3" slot="media" aria-hidden="true"><und-icon name="map"></und-icon></span>12 guides in travel</und-clickable-card></li>
-    <li data-item data-topic="Travel" data-name="Rail journeys"><und-clickable-card href="#"><span slot="heading">Rail journeys</span><span class="tpl-library__art tpl-library__art--4" slot="media" aria-hidden="true"><und-icon name="train-front"></und-icon></span>17 guides in travel</und-clickable-card></li>
-    <li data-item data-topic="Money" data-name="Starting a SIP"><und-clickable-card href="#"><span slot="heading">Starting a SIP</span><span class="tpl-library__art tpl-library__art--1" slot="media" aria-hidden="true"><und-icon name="indian-rupee"></und-icon></span>9 articles in money</und-clickable-card></li>
-    <li data-item data-topic="Money" data-name="Filing taxes"><und-clickable-card href="#"><span slot="heading">Filing taxes</span><span class="tpl-library__art tpl-library__art--2" slot="media" aria-hidden="true"><und-icon name="file-text"></und-icon></span>14 articles in money</und-clickable-card></li>
-    <li data-item data-topic="Fitness" data-name="Morning yoga"><und-clickable-card href="#"><span slot="heading">Morning yoga</span><span class="tpl-library__art tpl-library__art--3" slot="media" aria-hidden="true"><und-icon name="activity"></und-icon></span>30 routines in fitness</und-clickable-card></li>
-    <li data-item data-topic="Fitness" data-name="Beginner running"><und-clickable-card href="#"><span slot="heading">Beginner running</span><span class="tpl-library__art tpl-library__art--4" slot="media" aria-hidden="true"><und-icon name="footprints"></und-icon></span>16 routines in fitness</und-clickable-card></li>
-  </ul>
+  <section class="tpl-library__group" data-group aria-labelledby="tpl-lib-cooking">
+    <und-heading level="2" size="md" id="tpl-lib-cooking" data-title>Cooking</und-heading>
+    <ul class="tpl-library__grid" aria-label="Cooking topics">
+      <li data-item data-topic="Cooking" data-name="Quick dinners" data-id="1"><und-clickable-card href="#"><span slot="heading">Quick dinners</span><span class="tpl-library__art tpl-library__art--1" slot="media" aria-hidden="true"><und-icon name="utensils"></und-icon></span>48 recipes in cooking</und-clickable-card></li>
+      <li data-item data-topic="Cooking" data-name="Festival sweets" data-id="2"><und-clickable-card href="#"><span slot="heading">Festival sweets</span><span class="tpl-library__art tpl-library__art--2" slot="media" aria-hidden="true"><und-icon name="cake"></und-icon></span>21 recipes in cooking</und-clickable-card></li>
+    </ul>
+  </section>
+  <section class="tpl-library__group" data-group aria-labelledby="tpl-lib-travel">
+    <und-heading level="2" size="md" id="tpl-lib-travel" data-title>Travel</und-heading>
+    <ul class="tpl-library__grid" aria-label="Travel topics">
+      <li data-item data-topic="Travel" data-name="Weekend in Coorg" data-id="3"><und-clickable-card href="#"><span slot="heading">Weekend in Coorg</span><span class="tpl-library__art tpl-library__art--3" slot="media" aria-hidden="true"><und-icon name="map"></und-icon></span>12 guides in travel</und-clickable-card></li>
+      <li data-item data-topic="Travel" data-name="Rail journeys" data-id="4"><und-clickable-card href="#"><span slot="heading">Rail journeys</span><span class="tpl-library__art tpl-library__art--4" slot="media" aria-hidden="true"><und-icon name="train-front"></und-icon></span>17 guides in travel</und-clickable-card></li>
+    </ul>
+  </section>
+  <section class="tpl-library__group" data-group aria-labelledby="tpl-lib-money">
+    <und-heading level="2" size="md" id="tpl-lib-money" data-title>Money</und-heading>
+    <ul class="tpl-library__grid" aria-label="Money topics">
+      <li data-item data-topic="Money" data-name="Starting a SIP" data-id="5"><und-clickable-card href="#"><span slot="heading">Starting a SIP</span><span class="tpl-library__art tpl-library__art--1" slot="media" aria-hidden="true"><und-icon name="indian-rupee"></und-icon></span>9 articles in money</und-clickable-card></li>
+      <li data-item data-topic="Money" data-name="Filing taxes" data-id="6"><und-clickable-card href="#"><span slot="heading">Filing taxes</span><span class="tpl-library__art tpl-library__art--2" slot="media" aria-hidden="true"><und-icon name="file-text"></und-icon></span>14 articles in money</und-clickable-card></li>
+    </ul>
+  </section>
+  <section class="tpl-library__group" data-group aria-labelledby="tpl-lib-fitness">
+    <und-heading level="2" size="md" id="tpl-lib-fitness" data-title>Fitness</und-heading>
+    <ul class="tpl-library__grid" aria-label="Fitness topics">
+      <li data-item data-topic="Fitness" data-name="Morning yoga" data-id="7"><und-clickable-card href="#"><span slot="heading">Morning yoga</span><span class="tpl-library__art tpl-library__art--3" slot="media" aria-hidden="true"><und-icon name="activity"></und-icon></span>30 routines in fitness</und-clickable-card></li>
+      <li data-item data-topic="Fitness" data-name="Beginner running" data-id="8"><und-clickable-card href="#"><span slot="heading">Beginner running</span><span class="tpl-library__art tpl-library__art--4" slot="media" aria-hidden="true"><und-icon name="footprints"></und-icon></span>16 routines in fitness</und-clickable-card></li>
+    </ul>
+  </section>
   <und-empty-state heading="Nothing matches" hidden data-empty>Try a different topic or clear the search.<und-button slot="actions" variant="soft" tone="neutral" data-clear>Clear filters</und-button></und-empty-state>
   <p class="tpl-library__live" role="status" data-live></p>
 </main>
