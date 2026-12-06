@@ -36,6 +36,11 @@ und theme create forest --accent "#2f6f5e" --neutral sage
 und doctor
 ```
 
+Page templates start with a metadata line, `<!-- template: {"title","category","description","needs"} -->`.
+`needs` is optional: `["charts"]` marks a page that draws `<und-chart>`, so it also needs
+`import '@und-ui/charts/chart.js'` (from `@und-ui/charts`). `und template list --json` reports it and
+`und template add` prints the import. Pages without it load nothing from the charts package.
+
 ## For coding agents
 
 - `und docs` (no name) prints `llms.txt`: what UND UI is and how to work with it.

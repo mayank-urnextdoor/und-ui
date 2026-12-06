@@ -460,6 +460,7 @@ export async function template(ctx) {
       tpl.description,
       '',
       `Elements: ${tpl.components.join(', ') || 'none (CSS classes only)'}`,
+      ...(tpl.needs ? [`Needs: ${tpl.needs.map((n) => `@und-ui/${n}`).join(', ')}`] : []),
       `Files: ${tpl.files.join(', ')}`,
       '',
       '```html',
@@ -487,6 +488,15 @@ export async function template(ctx) {
       ? 'It uses these elements; import them once:'
       : 'Elements load through the CDN autoloader.',
     ...(snippet.imports.length ? ['```js', ...snippet.imports, '```'] : []),
+    ...(tpl.needs?.includes('charts')
+      ? [
+          '',
+          'It draws <und-chart>; install @und-ui/charts and import it once:',
+          '```js',
+          "import '@und-ui/charts/chart.js';",
+          '```',
+        ]
+      : []),
     '',
     'Keep the layout (frame, gaps, padding) and replace the content.',
   ].join('\n');
@@ -495,6 +505,7 @@ export async function template(ctx) {
       template: tpl,
       files: written,
       imports: snippet.imports,
+      needs: tpl.needs ?? [],
       dryRun: args['dry-run'] === true,
     },
     text,

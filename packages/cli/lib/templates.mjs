@@ -1,7 +1,9 @@
 // @ts-check
 /**
  * Page templates: `<slug>.html` plus an optional `<slug>.css` (scoped under `.tpl-<slug>`) and
- * `<slug>.js`. The first line of the HTML is `<!-- template: {"title","category","description"} -->`.
+ * `<slug>.js`. The first line of the HTML is `<!-- template: {"title","category","description"} -->`,
+ * plus an optional `"needs":["charts"]` naming the extra packages the page imports (`charts` is
+ * `@und-ui/charts`, which provides `<und-chart>`).
  * Files starting with "_" are shared helpers (`_icons.js` draws the Lucide icons the templates
  * name). They are read from the first source that exists:
  *
@@ -62,6 +64,18 @@ function tagsOf(html) {
   ].sort();
 }
 
+const KNOWN_NEEDS = ['charts'];
+
+/**
+ * @param {unknown} v
+ * @returns {string[] | undefined}
+ */
+function needsOf(v) {
+  if (!Array.isArray(v)) return undefined;
+  const out = v.filter((x) => typeof x === 'string' && KNOWN_NEEDS.includes(x));
+  return out.length ? out : undefined;
+}
+
 /**
  * Reads a template's title, description and the elements it uses.
  * @param {string} html
@@ -78,6 +92,7 @@ export function describeTemplate(html, slug) {
           description: m.description.trim(),
           category: typeof m.category === 'string' ? m.category.trim() : undefined,
           components: tagsOf(html),
+          needs: needsOf(m.needs),
         };
       }
     } catch {
@@ -102,6 +117,7 @@ export function describeTemplate(html, slug) {
     description: meta ? decodeEntities(meta) : '',
     category,
     components: tags,
+    needs: undefined,
   };
 }
 
@@ -112,6 +128,7 @@ export function describeTemplate(html, slug) {
  * @property {string} description
  * @property {string | undefined} category
  * @property {string[]} components   <und-*> tags used
+ * @property {string[] | undefined} needs   extra packages the page imports (`charts`), when any
  * @property {string[]} files        file names in the source folder
  */
 

@@ -75,6 +75,7 @@ export interface TemplateInfo {
   description: string;
   category: string | undefined;
   components: string[];
+  needs: string[] | undefined;
   files: string[];
 }
 
@@ -153,7 +154,13 @@ export declare function copyTemplate(
 export declare function describeTemplate(
   html: string,
   slug: string,
-): { title: string; description: string; category: string | undefined; components: string[] };
+): {
+  title: string;
+  description: string;
+  category: string | undefined;
+  components: string[];
+  needs: string[] | undefined;
+};
 
 export declare function loadGenerator(
   cwd: string,

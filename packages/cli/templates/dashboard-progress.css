@@ -1,36 +1,44 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 .tpl-dashboard-progress { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--und-space-6); min-block-size: 100dvh; padding: var(--und-space-6); background: var(--und-bg-canvas); }
 .tpl-dashboard-progress__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--und-space-4); }
-.tpl-dashboard-progress__filters { display: flex; flex-wrap: wrap; gap: var(--und-space-3); }
-.tpl-dashboard-progress__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--und-space-4); }
-.tpl-dashboard-progress__tile { position: relative; overflow: hidden; }
+.tpl-dashboard-progress__filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--und-space-3); }
+.tpl-dashboard-progress__band { display: flex; flex-direction: column; gap: var(--und-space-4); }
+.tpl-dashboard-progress__band-head { display: flex; align-items: center; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-dashboard-progress__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--und-space-4); }
+.tpl-dashboard-progress__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--und-space-4); }
+.tpl-dashboard-progress__panel { display: flex; flex-direction: column; gap: var(--und-space-3); min-inline-size: 0; }
+.tpl-dashboard-progress__panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--und-space-3); }
 .tpl-dashboard-progress__value { display: block; font-size: var(--und-text-heading-xl-size); line-height: var(--und-text-heading-xl-lh); font-weight: var(--und-font-weight-semibold); font-variant-numeric: tabular-nums; }
-.tpl-dashboard-progress__spark { display: block; inline-size: 100%; block-size: 2.5rem; margin-block-start: var(--und-space-3); }
-.tpl-dashboard-progress__spark-line { fill: none; stroke: var(--und-accent-solid); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.tpl-dashboard-progress__spark-area { fill: var(--und-accent-bg); stroke: none; }
-.tpl-dashboard-progress__spark--danger .tpl-dashboard-progress__spark-line { stroke: var(--und-color-terracotta-9); }
-.tpl-dashboard-progress__spark--danger .tpl-dashboard-progress__spark-area { fill: var(--und-color-terracotta-4); }
-.tpl-dashboard-progress__spark--success .tpl-dashboard-progress__spark-line { stroke: var(--und-color-sage-9); }
-.tpl-dashboard-progress__spark--success .tpl-dashboard-progress__spark-area { fill: var(--und-color-sage-4); }
-.tpl-dashboard-progress__spark--warning .tpl-dashboard-progress__spark-line { stroke: var(--und-color-saffron-9); }
-.tpl-dashboard-progress__spark--warning .tpl-dashboard-progress__spark-area { fill: var(--und-color-saffron-4); }
-.tpl-dashboard-progress__panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: var(--und-space-4); }
-.tpl-dashboard-progress__panel { display: flex; flex-direction: column; gap: var(--und-space-3); }
-.tpl-dashboard-progress__chart { display: block; inline-size: 100%; block-size: 14rem; }
-.tpl-dashboard-progress__grid path { fill: none; stroke: var(--und-border-subtle); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.tpl-dashboard-progress__series { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.tpl-dashboard-progress__series--1 { stroke: var(--und-accent-solid); }
-.tpl-dashboard-progress__series--2 { stroke: var(--und-color-saffron-8); }
-.tpl-dashboard-progress__series--3 { stroke: var(--und-color-sage-8); }
-.tpl-dashboard-progress__bars { display: block; inline-size: 100%; block-size: 9rem; }
-.tpl-dashboard-progress__bars rect { fill: var(--und-accent-solid); }
-.tpl-dashboard-progress__legend { display: flex; flex-wrap: wrap; gap: var(--und-space-4); margin: 0; padding: 0; list-style: none; font-size: var(--und-text-body-sm-size); color: var(--und-fg-muted); }
+.tpl-dashboard-progress__tile-top { display: flex; align-items: center; justify-content: space-between; gap: var(--und-space-2); }
+.tpl-dashboard-progress und-chart { --und-chart-height: 15rem; display: block; }
+.tpl-dashboard-progress und-chart[type='sparkline'] { --und-sparkline-width: 100%; --und-sparkline-height: 2.5rem; margin-block-start: var(--und-space-2); }
+.tpl-dashboard-progress und-chart[data-tall] { --und-chart-height: 20rem; }
+.tpl-dashboard-progress und-chart[data-short] { --und-chart-height: 12rem; }
+.tpl-dashboard-progress und-chart[type='donut'], .tpl-dashboard-progress und-chart[type='pie'] { --und-chart-height: 14rem; }
+.tpl-dashboard-progress__cell { display: flex; flex-direction: column; gap: var(--und-space-1); min-inline-size: 8rem; }
+.tpl-dashboard-progress__bar { inline-size: 100%; }
+.tpl-dashboard-progress__num { font-variant-numeric: tabular-nums; text-align: end; }
+.tpl-dashboard-progress__span--1-1 { grid-column: 2 / span 1; }
+.tpl-dashboard-progress__span--2-2 { grid-column: 3 / span 2; }
+.tpl-dashboard-progress__span--3-4 { grid-column: 4 / span 4; }
+.tpl-dashboard-progress__span--6-2 { grid-column: 7 / span 2; }
+.tpl-dashboard-progress__span--8-2 { grid-column: 9 / span 2; }
+.tpl-dashboard-progress__span--10-1 { grid-column: 11 / span 1; }
+.tpl-dashboard-progress__span--11-2 { grid-column: 12 / span 2; }
 
-.tpl-dashboard-progress__donut-wrap { align-items: center; text-align: center; }
-.tpl-dashboard-progress__timeline { display: flex; flex-direction: column; gap: var(--und-space-3); margin: 0; padding: 0; list-style: none; }
-.tpl-dashboard-progress__row { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: var(--und-space-3); }
-.tpl-dashboard-progress__track { position: relative; block-size: 0.75rem; border-radius: var(--und-radius-full); background: var(--und-bg-muted); }
-.tpl-dashboard-progress__span { position: absolute; inset-block: 0; border-radius: var(--und-radius-full); background: var(--und-color-sage-8); }
-.tpl-dashboard-progress__span--now { background: var(--und-accent-solid); } .tpl-dashboard-progress__span--next { background: var(--und-color-sand-6); }
-.tpl-dashboard-progress__span--s0 { inset-inline-start: 0; } .tpl-dashboard-progress__span--s15 { inset-inline-start: 15%; } .tpl-dashboard-progress__span--s30 { inset-inline-start: 30%; } .tpl-dashboard-progress__span--s60 { inset-inline-start: 60%; } .tpl-dashboard-progress__span--s85 { inset-inline-start: 85%; }
-.tpl-dashboard-progress__span--w10 { inline-size: 10%; } .tpl-dashboard-progress__span--w20 { inline-size: 20%; } .tpl-dashboard-progress__span--w35 { inline-size: 35%; } .tpl-dashboard-progress__span--w40 { inline-size: 40%; }
+.tpl-dashboard-progress__pair--wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
+.tpl-dashboard-progress__gantt { position: relative; overflow-x: auto; padding-block-end: var(--und-space-2); }
+.tpl-dashboard-progress__gscale, .tpl-dashboard-progress__grow { display: grid; grid-template-columns: 12rem repeat(12, minmax(1.75rem, 1fr)); align-items: center; }
+.tpl-dashboard-progress__gscale { border-block-end: 1px solid var(--und-border-subtle); }
+.tpl-dashboard-progress__week { text-align: center; font-size: var(--und-text-body-xs-size); color: var(--und-fg-muted); padding-block: var(--und-space-1); }
+.tpl-dashboard-progress__grows { margin: 0; padding: 0; list-style: none; }
+.tpl-dashboard-progress__grow { padding-block: var(--und-space-2); border-block-end: 1px solid var(--und-border-subtle); }
+.tpl-dashboard-progress__gname { padding-inline-end: var(--und-space-3); font-size: var(--und-text-body-sm-size); }
+.tpl-dashboard-progress__gbar { block-size: 1.25rem; border-radius: var(--und-radius-sm); background: var(--und-bg-subtle); border: 1px solid var(--und-border-default); }
+.tpl-dashboard-progress__gbar--done { background: var(--und-color-sage-9); border-color: transparent; }
+.tpl-dashboard-progress__gbar--active { background: var(--und-accent-solid); border-color: transparent; }
+.tpl-dashboard-progress__today { position: absolute; inset-block: 0; inset-inline-start: calc(12rem + (100% - 12rem) * 10 / 12); inline-size: 2px; background: var(--und-color-terracotta-9); pointer-events: none; }
+.tpl-dashboard-progress__who { display: inline-flex; align-items: center; gap: var(--und-space-2); }
+.tpl-dashboard-progress__risks { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.tpl-dashboard-progress__risk { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--und-space-3); padding-block: var(--und-space-3); border-block-end: 1px solid var(--und-border-subtle); }
+.tpl-dashboard-progress__risk:last-child { border-block-end: 0; }

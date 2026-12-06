@@ -1,27 +1,20 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 .tpl-dashboard { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--und-space-6); min-block-size: 100dvh; padding: var(--und-space-6); background: var(--und-bg-canvas); }
 .tpl-dashboard__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--und-space-4); }
-.tpl-dashboard__filters { display: flex; flex-wrap: wrap; gap: var(--und-space-3); }
-.tpl-dashboard__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--und-space-4); }
-.tpl-dashboard__tile { position: relative; overflow: hidden; }
+.tpl-dashboard__filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--und-space-3); }
+.tpl-dashboard__band { display: flex; flex-direction: column; gap: var(--und-space-4); }
+.tpl-dashboard__band-head { display: flex; align-items: center; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-dashboard__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--und-space-4); }
+.tpl-dashboard__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--und-space-4); }
+.tpl-dashboard__panel { display: flex; flex-direction: column; gap: var(--und-space-3); min-inline-size: 0; }
+.tpl-dashboard__panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--und-space-3); }
 .tpl-dashboard__value { display: block; font-size: var(--und-text-heading-xl-size); line-height: var(--und-text-heading-xl-lh); font-weight: var(--und-font-weight-semibold); font-variant-numeric: tabular-nums; }
-.tpl-dashboard__spark { display: block; inline-size: 100%; block-size: 2.5rem; margin-block-start: var(--und-space-3); }
-.tpl-dashboard__spark-line { fill: none; stroke: var(--und-accent-solid); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.tpl-dashboard__spark-area { fill: var(--und-accent-bg); stroke: none; }
-.tpl-dashboard__spark--danger .tpl-dashboard__spark-line { stroke: var(--und-color-terracotta-9); }
-.tpl-dashboard__spark--danger .tpl-dashboard__spark-area { fill: var(--und-color-terracotta-4); }
-.tpl-dashboard__spark--success .tpl-dashboard__spark-line { stroke: var(--und-color-sage-9); }
-.tpl-dashboard__spark--success .tpl-dashboard__spark-area { fill: var(--und-color-sage-4); }
-.tpl-dashboard__spark--warning .tpl-dashboard__spark-line { stroke: var(--und-color-saffron-9); }
-.tpl-dashboard__spark--warning .tpl-dashboard__spark-area { fill: var(--und-color-saffron-4); }
-.tpl-dashboard__panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: var(--und-space-4); }
-.tpl-dashboard__panel { display: flex; flex-direction: column; gap: var(--und-space-3); }
-.tpl-dashboard__chart { display: block; inline-size: 100%; block-size: 14rem; }
-.tpl-dashboard__grid path { fill: none; stroke: var(--und-border-subtle); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.tpl-dashboard__series { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.tpl-dashboard__series--1 { stroke: var(--und-accent-solid); }
-.tpl-dashboard__series--2 { stroke: var(--und-color-saffron-8); }
-.tpl-dashboard__series--3 { stroke: var(--und-color-sage-8); }
-.tpl-dashboard__bars { display: block; inline-size: 100%; block-size: 9rem; }
-.tpl-dashboard__bars rect { fill: var(--und-accent-solid); }
-.tpl-dashboard__legend { display: flex; flex-wrap: wrap; gap: var(--und-space-4); margin: 0; padding: 0; list-style: none; font-size: var(--und-text-body-sm-size); color: var(--und-fg-muted); }
+.tpl-dashboard__tile-top { display: flex; align-items: center; justify-content: space-between; gap: var(--und-space-2); }
+.tpl-dashboard und-chart { --und-chart-height: 15rem; display: block; }
+.tpl-dashboard und-chart[type='sparkline'] { --und-sparkline-width: 100%; --und-sparkline-height: 2.5rem; margin-block-start: var(--und-space-2); }
+.tpl-dashboard und-chart[data-tall] { --und-chart-height: 20rem; }
+.tpl-dashboard und-chart[data-short] { --und-chart-height: 12rem; }
+.tpl-dashboard und-chart[type='donut'], .tpl-dashboard und-chart[type='pie'] { --und-chart-height: 14rem; }
+.tpl-dashboard__cell { display: flex; flex-direction: column; gap: var(--und-space-1); min-inline-size: 8rem; }
+.tpl-dashboard__bar { inline-size: 100%; }
+.tpl-dashboard__num { font-variant-numeric: tabular-nums; text-align: end; }

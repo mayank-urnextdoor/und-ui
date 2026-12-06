@@ -231,8 +231,15 @@ describe('und template', () => {
     expect(login.files).toEqual(
       expect.arrayContaining(['login-card.html', 'login-card.css', 'login-card.js', '_icons.js']),
     );
+    expect(login.needs).toBeUndefined();
+    const dash = r.templates.find((t) => t.slug === 'dashboard');
+    expect(dash.needs).toEqual(['charts']);
+    expect(dash.components).toContain('und-chart');
     const cwd = project({ 'package.json': '{}' });
     await und(['template', 'add', 'login-card', 'pages', '--json'], { cwd });
+    const added = (await und(['template', 'add', 'dashboard', 'dash', '--json'], { cwd })).json();
+    expect(added.needs).toEqual(['charts']);
+    expect((await und(['template', 'add', 'dashboard', 'dash2'], { cwd })).stdout).toContain('@und-ui/charts/chart.js');
     expect(existsSync(join(cwd, 'pages/login-card.js'))).toBe(true);
     expect(existsSync(join(cwd, 'pages/_icons.js'))).toBe(true);
   });

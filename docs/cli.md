@@ -88,6 +88,13 @@ the template uses. Templates are read from the first of: `--from <dir>`, the `UN
 environment variable, then the templates shipped in the package (`packages/cli/templates` in
 the repository).
 
+The first line of a template's HTML is its metadata:
+`<!-- template: {"title":"...","category":"...","description":"...","needs":["charts"]} -->`.
+`needs` is optional and names extra packages the page imports beyond the core elements. The one
+value today is `charts` (`@und-ui/charts`, the `<und-chart>` element): `template list --json`
+and `show` report it, and `add` prints the extra `import '@und-ui/charts/chart.js'` line.
+Pages without charts load nothing from that package.
+
 ### `und theme list | create`
 
 ```sh
