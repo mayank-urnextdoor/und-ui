@@ -12,7 +12,7 @@ const names = pkgs.map((p) => p.name);
 const config = JSON.parse(readFileSync(join(repoRoot, '.changeset/config.json'), 'utf8'));
 const fixed: string[] = config.fixed?.[0] ?? [];
 /** Packages that version on their own, outside the fixed group. */
-const INDEPENDENT = ['@und-ui/fonts', '@und-ui/email', '@und-ui/react-native'];
+const INDEPENDENT = ['@und-ui/fonts', '@und-ui/email'];
 
 describe('release plumbing', () => {
   it('lists all 15 published packages', () => {
@@ -20,14 +20,16 @@ describe('release plumbing', () => {
     expect(new Set(names).size).toBe(15);
   });
 
-  it('puts every package except fonts, email and react-native in one fixed group', () => {
+  it('puts every package except fonts and email in one fixed group', () => {
     expect(config.fixed).toHaveLength(1);
     expect([...fixed].sort()).toEqual(names.filter((n) => !INDEPENDENT.includes(n)).sort());
   });
 
-  it('the fixed group starts on one version (charts and richtext join it at the next release)', () => {
+  it('the fixed group is on one version (charts, richtext and react-native join it at 0.3.0)', () => {
     const versions = new Set(
-      pkgs.filter((p) => fixed.includes(p.name) && p.version !== '0.0.0').map((p) => p.version),
+      pkgs
+        .filter((p) => fixed.includes(p.name) && !['0.0.0', '0.1.1'].includes(p.version))
+        .map((p) => p.version),
     );
     expect(versions.size).toBe(1);
   });

@@ -15,7 +15,8 @@
       "@und-ui/angular",
       "@und-ui/svelte",
       "@und-ui/solid",
-      "@und-ui/cli"
+      "@und-ui/cli",
+      "@und-ui/react-native"
     ]
   ],
   "linked": [],

@@ -187,7 +187,7 @@ If a no-build CDN is needed earlier, the release-only-commit option is the fallb
    `SHA256SUMS`.
 4. If the repository variable `NPM_PUBLISH` is `true`, its `npm` job publishes the same tarballs
    to npm with trusted publishing (OIDC) and provenance, in the `npm` environment. Versions that
-   are already on npm are skipped, so fonts, email and react-native (which version on their own)
+   are already on npm are skipped, so fonts and email (which version on their own)
    only publish when they changed. A pre-release version (`npm-v0.2.0-beta.1`) is published
    under the `next` dist-tag.
 
