@@ -1,37 +1,28 @@
-<!-- template: {"title":"Page Editor","category":"Tools","description":"A two-pane authoring workspace: a side panel with Blocks and Properties tabs beside a live canvas, with add, select, edit and reorder."} -->
+<!-- template: {"title":"Editor","category":"Tools","description":"A page builder: a block palette, a canvas of hero, features, cards, call-to-action and text blocks you can select, reorder and delete, a properties panel that edits the selected block live, viewport sizes, preview, undo and redo, and publish."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
 <main class="tpl-editor">
-  <aside class="tpl-editor__side" aria-label="Editor panel">
-    <und-tabs value="blocks" label="Editor panel">
-      <und-tab value="blocks">Blocks</und-tab>
-      <und-tab value="props">Properties</und-tab>
-      <und-tab-panel value="blocks">
-        <ul class="tpl-editor__palette">
-          <li><und-button variant="outline" tone="neutral" size="sm" data-add="heading">Add heading</und-button></li>
-          <li><und-button variant="outline" tone="neutral" size="sm" data-add="text">Add text</und-button></li>
-          <li><und-button variant="outline" tone="neutral" size="sm" data-add="button">Add button</und-button></li>
-        </ul>
-      </und-tab-panel>
-      <und-tab-panel value="props">
-        <und-form-layout>
-          <und-text-field label="Content" data-prop="text" value="Welcome to Kaveri Stores"></und-text-field>
-          <und-stack direction="row" gap="2">
-            <und-button variant="outline" tone="neutral" size="sm" data-move="up">Move up</und-button>
-            <und-button variant="outline" tone="neutral" size="sm" data-move="down">Move down</und-button>
-            <und-button variant="ghost" tone="danger" size="sm" data-remove>Remove</und-button>
-          </und-stack>
-        </und-form-layout>
-      </und-tab-panel>
-    </und-tabs>
-  </aside>
-  <section class="tpl-editor__canvas" aria-label="Page preview">
-    <div class="tpl-editor__page" data-canvas>
-      <div class="tpl-editor__block" data-kind="heading" tabindex="0" data-selected><h2>Welcome to Kaveri Stores</h2></div>
-      <div class="tpl-editor__block" data-kind="text" tabindex="0"><p>Fresh spices, delivered across India.</p></div>
-      <div class="tpl-editor__block" data-kind="button" tabindex="0"><span class="tpl-editor__btn">Shop now</span></div>
-    </div>
-  </section>
-  <template data-tpl="heading"><div class="tpl-editor__block" data-kind="heading" tabindex="0"><h2>New heading</h2></div></template>
-  <template data-tpl="text"><div class="tpl-editor__block" data-kind="text" tabindex="0"><p>New paragraph</p></div></template>
-  <template data-tpl="button"><div class="tpl-editor__block" data-kind="button" tabindex="0"><span class="tpl-editor__btn">New button</span></div></template>
+  <header class="tpl-editor__bar">
+    <und-text-field label="Page title" label-hidden size="sm" value="Diwali sale landing page" data-page-title></und-text-field>
+    <und-badge tone="neutral" variant="soft" size="sm" data-pubstate>Draft</und-badge>
+    <span class="tpl-editor__grow"></span>
+    <und-button variant="ghost" tone="neutral" size="sm" icon-only label="Undo" data-undo><und-icon name="undo-2"></und-icon></und-button>
+    <und-button variant="ghost" tone="neutral" size="sm" icon-only label="Redo" data-redo><und-icon name="redo-2"></und-icon></und-button>
+    <und-toggle-button-group label="Viewport size" value="desktop" data-viewport><und-button value="desktop" size="sm" label="Desktop"><und-icon name="monitor"></und-icon></und-button><und-button value="tablet" size="sm" label="Tablet"><und-icon name="tablet"></und-icon></und-button><und-button value="phone" size="sm" label="Phone"><und-icon name="smartphone"></und-icon></und-button></und-toggle-button-group>
+    <und-switch label="Preview" data-preview></und-switch>
+    <und-button variant="primary" size="sm" data-publish>Publish</und-button>
+  </header>
+  <div class="tpl-editor__body">
+    <aside class="tpl-editor__side" aria-label="Editor panel">
+      <und-tabs value="blocks" label="Editor panel" data-tabs>
+        <und-tab value="blocks">Blocks</und-tab><und-tab value="props">Properties</und-tab>
+        <und-tab-panel value="blocks"><ul class="tpl-editor__palette" data-palette></ul></und-tab-panel>
+        <und-tab-panel value="props"><und-empty-state heading="No block selected" data-none>Select a block on the canvas to edit it.</und-empty-state><und-form-layout data-props hidden></und-form-layout></und-tab-panel>
+      </und-tabs>
+    </aside>
+    <section class="tpl-editor__stage" aria-label="Canvas">
+      <div class="tpl-editor__canvas" data-canvas data-viewport-size="desktop"></div>
+      <und-empty-state heading="No blocks yet" hidden data-empty>Add a block from the palette to start.</und-empty-state>
+    </section>
+  </div>
+  <und-toaster></und-toaster>
 </main>

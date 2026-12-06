@@ -107,6 +107,13 @@ const ICONS = {
   'git-branch': [["path",{ d:"M15 6a9 9 0 0 0-9 9V3" }], ["circle",{ cx:"18", cy:"6", r:"3" }], ["circle",{ cx:"6", cy:"18", r:"3" }]],
   'eye': [["path",{ d:"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" }], ["circle",{ cx:"12", cy:"12", r:"3" }]],
   'git-fork': [["circle",{ cx:"12", cy:"18", r:"3" }], ["circle",{ cx:"6", cy:"6", r:"3" }], ["circle",{ cx:"18", cy:"6", r:"3" }], ["path",{ d:"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" }], ["path",{ d:"M12 12v3" }]],
+  'tablet': [["rect",{ width:"16", height:"20", x:"4", y:"2", rx:"2", ry:"2" }], ["line",{ x1:"12", x2:"12.01", y1:"18", y2:"18" }]],
+  'arrow-down': [["path",{ d:"M12 5v14" }], ["path",{ d:"m19 12-7 7-7-7" }]],
+  'arrow-up': [["path",{ d:"m5 12 7-7 7 7" }], ["path",{ d:"M12 19V5" }]],
+  'layout-template': [["rect",{ width:"18", height:"7", x:"3", y:"3", rx:"1" }], ["rect",{ width:"9", height:"7", x:"3", y:"14", rx:"1" }], ["rect",{ width:"5", height:"7", x:"16", y:"14", rx:"1" }]],
+  'megaphone': [["path",{ d:"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" }], ["path",{ d:"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" }], ["path",{ d:"M8 6v8" }]],
+  'text': [["path",{ d:"M21 5H3" }], ["path",{ d:"M15 12H3" }], ["path",{ d:"M17 19H3" }]],
+  'trash-2': [["path",{ d:"M10 11v6" }], ["path",{ d:"M14 11v6" }], ["path",{ d:"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" }], ["path",{ d:"M3 6h18" }], ["path",{ d:"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" }]],
 };
 
 function paint(el) {
