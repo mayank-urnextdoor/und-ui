@@ -77,7 +77,7 @@ if (root) {
     const { value, checked } = e.detail;
     for (const cell of root.querySelectorAll(`[data-col="${value}"]`)) cell.toggleAttribute('data-col-hidden', !checked);
   });
-  const group = root.querySelector('[data-group] select');
+  const group = root.querySelector('[data-group]');
   group.addEventListener('change', () => {
     for (const g of body.querySelectorAll('tr[data-group-row]')) g.remove();
     const key = group.value;

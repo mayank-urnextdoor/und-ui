@@ -13,7 +13,7 @@ if (root) {
   const SIZE = { '1h': 8, '1d': 24, '7d': 48 };
   const FACTOR = { Production: 1, Staging: 0.35, Development: 0.1 };
   const windowCtl = root.querySelector('[data-window]');
-  const env = root.querySelector('[data-env] select');
+  const env = root.querySelector('[data-env]');
   const apply = () => {
     const n = SIZE[windowCtl.value] ?? 48;
     const k = FACTOR[env.value] ?? 1;

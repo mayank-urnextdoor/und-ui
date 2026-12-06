@@ -84,7 +84,7 @@ if (root) {
     field('locked').checked = o.locked;
     for (const p of ['x', 'y', 'w']) field(p).value = Math.round(o.props[p] * 10) / 10;
     for (const p of ['rot', 'opacity', 'blur', 'radius', 'size']) field(p).value = o.props[p];
-    field('weight').querySelector('select').value = String(o.props.weight);
+    field('weight').value = String(o.props.weight);
     field('align').value = o.props.align;
     field('text').value = o.text;
     tree.querySelectorAll('und-tree-item').forEach((i) => {
@@ -153,7 +153,7 @@ if (root) {
   field('name').addEventListener('change', () => edit((o) => { o.name = field('name').value || o.name; }, 'Renamed layer'));
   field('text').addEventListener('change', () => edit((o) => { o.text = field('text').value; }, 'Edited text'));
   field('text').addEventListener('input', () => { const o = selected && model.get(selected); if (o) { o.text = field('text').value; render(o); } });
-  field('weight').addEventListener('change', () => edit((o) => { o.props.weight = Number(field('weight').querySelector('select').value); }, 'Changed weight'));
+  field('weight').addEventListener('change', () => edit((o) => { o.props.weight = Number(field('weight').value); }, 'Changed weight'));
   field('align').addEventListener('change', () => edit((o) => { o.props.align = field('align').value; }, 'Changed alignment'));
   field('visible').addEventListener('change', () => edit((o) => { o.visible = field('visible').checked; }, 'Toggled visibility'));
   field('locked').addEventListener('change', () => edit((o) => { o.locked = field('locked').checked; }, 'Toggled lock'));
@@ -235,7 +235,7 @@ if (root) {
     undo, redo, duplicate, delete: remove, forward: () => order(1), backward: () => order(-1),
     'add-text': () => add(...PRESETS.heading), 'add-shape': () => add(...PRESETS.rect),
     'zoom-in': () => setZoom(zoom + 0.1), 'zoom-out': () => setZoom(zoom - 0.1), fit: () => setZoom(1), 'zoom-100': () => setZoom(1),
-    export: () => toast(`Demo: exporting ${field('format').querySelector('select').value} at ${field('scale').querySelector('select').value}`),
+    export: () => toast(`Demo: exporting ${field('format').value} at ${field('scale').value}`),
     save: () => toast('Demo: a copy would be saved'), new: () => toast('Demo: a new poster would open'), 'dup-doc': () => toast('Demo: the document would be duplicated'),
     help: () => toast('Arrow keys nudge, Delete removes, Ctrl+Z undoes'), about: () => toast('Studio, a UND UI canvas template'),
   };
