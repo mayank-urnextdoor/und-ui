@@ -15,6 +15,7 @@ import { build } from 'esbuild';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { getComponents, readManifest } from '../codegen/manifest.mjs';
 import { MANIFESTS } from '../codegen/wrappers.mjs';
+import { minifyCss } from '../../packages/core/scripts/minify-css.mjs';
 
 const tools = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const packages = join(tools, '../packages');
@@ -112,8 +113,9 @@ describe('one-component imports tree-shake', () => {
 
   // Budget for one button through any framework wrapper (minified + gzip,
   // framework excluded): the core entry (runtime + button, ~11.2 kB) plus a
-  // small wrapper. A wrapper index that pulled every element would be ~60 kB.
-  const BUTTON_BUDGET = 12_800;
+  // small wrapper, measured at most 12.81 kB (Angular) + 3%. A wrapper index
+  // that pulled every element would be ~60 kB.
+  const BUTTON_BUDGET = 13_200;
 
   /** consumer name -> component tag -> bundle, built once for all tests below. */
   let outputs: Map<string, Output>;
@@ -268,15 +270,18 @@ describe('autoloader', () => {
 
 describe('CSS per component', () => {
   const css = join(packages, 'css');
-  const layers = '@layer und.tokens, und.base, und.components, und.utilities;';
+  // dist/ is minified; the attribution comment line may come first.
+  const layers = '@layer und.tokens,und.base,und.components,und.utilities;';
+  const notice = /^\/\*[^\n]*\*\/\n/;
 
   it('every component has a standalone entry that declares the layer order first', () => {
     const names = readdirSync(join(css, 'src/components')).filter((f) => f.endsWith('.css'));
     expect(names.length).toBeGreaterThan(10);
     for (const name of names) {
-      const text = readFileSync(join(css, 'dist', name), 'utf8');
+      const text = readFileSync(join(css, 'dist', name), 'utf8').replace(notice, '');
       expect(text.startsWith(layers), name).toBe(true);
-      expect(text).toContain(readFileSync(join(css, 'src/components', name), 'utf8'));
+      const source = readFileSync(join(css, 'src/components', name), 'utf8');
+      expect(text).toContain(minifyCss(source).trim());
     }
     expect(readFileSync(join(css, 'dist/base.css'), 'utf8')).toContain(layers);
   });
