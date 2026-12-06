@@ -120,7 +120,7 @@ export const radioStyles = css`
     }
 
     .und-radio__label {
-      font-weight: var(--und-font-weight-semibold, 600);
+      font-weight: var(--und-font-weight-regular, 400);
       cursor: pointer;
       overflow-wrap: anywhere;
     }

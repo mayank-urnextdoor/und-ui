@@ -214,7 +214,23 @@ export const selectLightStyles = css`
 
       :where(und-select) > select {
         padding-inline-end: var(--_pad);
+        align-items: center;
         background-image: none;
+      }
+
+      :where(und-select) > select::picker-icon {
+        content: '';
+        box-sizing: border-box;
+        inline-size: 0.5em;
+        block-size: 0.5em;
+        margin-inline-start: auto;
+        border-block-end: 2px solid currentcolor;
+        border-inline-end: 2px solid currentcolor;
+        transform: translateY(-20%) rotate(45deg);
+      }
+
+      :where(und-select) > select::picker-icon:dir(rtl) {
+        transform: translateY(-20%) rotate(-45deg);
       }
 
       :where(und-select) > select::picker(select) {
@@ -255,6 +271,7 @@ export const selectLightStyles = css`
     @media (pointer: coarse) {
       :where(und-select) > select {
         min-block-size: max(var(--_height), var(--und-target-min-coarse, 44px));
+        font-size: 1rem;
       }
     }
 

@@ -205,6 +205,11 @@ export const textFieldStyles = css`
         min-block-size: max(var(--_height), var(--und-target-min-coarse, 44px));
         transition-duration: 0s;
       }
+
+      /* 16px stops iOS focus zoom */
+      .und-text-field .und-text-field__input {
+        font-size: 1rem;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {

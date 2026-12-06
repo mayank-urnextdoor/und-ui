@@ -150,6 +150,10 @@ export const comboboxStyles = [
         .field {
           min-block-size: max(var(--_height), var(--und-target-min-coarse, 44px));
         }
+
+        .input {
+          font-size: 1rem;
+        }
       }
 
       @media (forced-colors: active) {
