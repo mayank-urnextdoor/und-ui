@@ -357,18 +357,24 @@ describe('und-carousel layout="scroll"', () => {
     expect(el.slides.some((slide) => slide.hasAttribute('inert'))).toBe(false);
     expect(el.slides[0]!.getAttribute('role')).toBe('tabpanel');
     expect(viewport.getAttribute('aria-live')).toBe('off');
-    await vi.waitFor(() => expect(viewport.getAttribute('tabindex')).toBe('0'));
+    // A cold Linux WebKit can hold back the first frame for over a second, so
+    // wait on observable state with a generous timeout, never on a fixed delay.
+    const slow = { timeout: 10_000 };
+    await vi.waitFor(() => expect(viewport.getAttribute('tabindex')).toBe('0'), slow);
     expect(viewport.getAttribute('role')).toBe('group');
     expect(viewport.getAttribute('aria-label')).toBe('Team');
     expect(step(el, 'previous').getAttribute('aria-disabled')).toBe('true');
     expect(step(el, 'next').hasAttribute('aria-disabled')).toBe(false);
-    await vi.waitFor(() => expect(viewport.classList.contains('fade-end')).toBe(true));
+    await vi.waitFor(() => expect(viewport.classList.contains('fade-end')).toBe(true), slow);
     expect(viewport.classList.contains('fade-start')).toBe(false);
     step(el, 'next').click();
-    await vi.waitFor(() => expect(viewport.scrollLeft).toBeGreaterThan(100));
-    await vi.waitFor(() => expect(step(el, 'previous').hasAttribute('aria-disabled')).toBe(false));
-    await vi.waitFor(() => expect(viewport.classList.contains('fade-start')).toBe(true));
-    await vi.waitFor(() => expect(el.index).toBeGreaterThan(0));
+    // The paging state follows the command at once; only the smooth scroll animation needs frames.
+    await el.updateComplete;
+    expect(el.index).toBeGreaterThan(0);
+    expect(step(el, 'previous').hasAttribute('aria-disabled')).toBe(false);
+    await vi.waitFor(() => expect(viewport.scrollLeft).toBeGreaterThan(100), slow);
+    await vi.waitFor(() => expect(viewport.classList.contains('fade-start')).toBe(true), slow);
+    await vi.waitFor(() => expect(el.index).toBeGreaterThan(0), slow);
     await expectNoAxeViolations(el);
   });
 
