@@ -22,7 +22,7 @@ exports[`output snapshots > hash manifest of all outputs matches 1`] = `
   "css/themes/ujala.css": "1644b13e5a63e2f5",
   "css/themes/y2k.css": "c917be17908e8049",
   "css/tokens.css": "5cb374dd47166583",
-  "dart/und_tokens.dart": "3555d6669c158d0f",
+  "dart/und_tokens.dart": "6461436c7a24aa43",
   "js/contexts.d.ts": "40de92f3edfeb3c8",
   "js/contexts.js": "c139439f9ebb42ba",
   "js/index.d.ts": "8105f97bff37b280",
@@ -131,7 +131,7 @@ exports[`output snapshots > hash manifest of all outputs matches 1`] = `
   "json/nested/y2k.darkMore.json": "84825cb3bba82711",
   "json/nested/y2k.light.json": "a0cc0645dc2a2c43",
   "json/nested/y2k.lightMore.json": "9af3a9882da9d39c",
-  "kotlin/UndTokens.kt": "9c692e3431873593",
+  "kotlin/UndTokens.kt": "41b4b099cb0b1641",
   "react-native/index.d.ts": "91333ad4bfa4b276",
   "react-native/index.js": "36005480ee56798e",
   "react-native/tokens.d.ts": "242b242369d7f977",
@@ -190,7 +190,7 @@ exports[`output snapshots > hash manifest of all outputs matches 1`] = `
   "scss/y2k.darkMore.scss": "9ce269adc8e04b3e",
   "scss/y2k.light.scss": "8a3c7e41e1d9526e",
   "scss/y2k.lightMore.scss": "7f83e84035508016",
-  "swift/UndTokens.swift": "02632e36c78e8b53",
+  "swift/UndTokens.swift": "6b8bb7c0756d2e5b",
   "tailwind/und.css": "a1fdfb87e1bffc43",
 }
 `;

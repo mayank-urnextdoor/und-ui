@@ -19,10 +19,10 @@
         /// Applies an UND theme to this view hierarchy with an explicit colour mode.
         ///
         /// Unlike the generated `.undTheme(_:)`, this sets `colorScheme` for the subtree only,
-        /// so a dark island can sit inside a light screen. Dark-only themes (Raat) are always dark.
+        /// so a dark island can sit inside a light screen. Dark-only themes (Raat, Gothic) are always dark.
         ///
         /// - Parameters:
-        ///   - theme: One of `UndTheme.ujala`, `.kesar`, `.neem`, `.mitti`, `.raat`, `.sutra`.
+        ///   - theme: Any of the 14 themes, e.g. `UndTheme.nabh` (the default), `.ujala`, `.kesar`, `.raat` or `.gothic`.
         ///   - mode: `.system` follows the surrounding colour scheme.
         ///   - highContrast: `nil` follows Increase Contrast; `true` or `false` forces it.
         public func undTheme(

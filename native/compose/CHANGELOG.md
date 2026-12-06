@@ -3,6 +3,15 @@
 Releases are tagged `android-vX.Y.Z` and install through JitPack. See
 [docs/install-native.md](../../docs/install-native.md).
 
+## 0.3.0 (unreleased)
+
+- Seven new themes: Nabh, Neutral, Stone, Butter, Chocolate, Gothic (dark only), Matcha and Y2k.
+  `UndThemeName` now has 14 entries.
+- **Breaking:** the default theme of `UndTheme` and `LocalUndTheme` is now Nabh (was Ujala). Pass
+  `theme = UndThemeName.Ujala` to keep the old look.
+- `und-ui-tokens` regenerated from `@und-ui/tokens` 0.2.0 (new colour roles and radii; the focus
+  ring offset is 3 dp).
+
 ## 0.2.0 (2026-12-02)
 
 ### Changed requirements for apps

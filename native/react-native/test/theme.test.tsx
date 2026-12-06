@@ -36,29 +36,35 @@ afterEach(() => {
 });
 
 describe('UndThemeProvider', () => {
-  test('ships the six UND themes and the wave 3 themes', () => {
-    expect(themeNames).toEqual(
-      expect.arrayContaining([
+  test('ships all 14 UND themes', () => {
+    expect([...themeNames].sort()).toEqual(
+      [
+        'butter',
+        'chocolate',
+        'gothic',
         'kesar',
+        'matcha',
         'mitti',
+        'nabh',
         'neem',
+        'neutral',
         'raat',
+        'stone',
         'sutra',
         'ujala',
-        'nabh',
-        'gothic',
-      ]),
+        'y2k',
+      ].sort(),
     );
   });
 
-  test('defaults to Ujala and follows the OS colour scheme', async () => {
+  test('defaults to Nabh and follows the OS colour scheme', async () => {
     jest.spyOn(RN, 'useColorScheme').mockReturnValue('dark');
     const t = await themeFor({});
-    expect(t.name).toBe('ujala');
+    expect(t.name).toBe('nabh');
     expect(t.mode).toBe('system');
     expect(t.scheme).toBe('dark');
     expect(t.dark).toBe(true);
-    expect(screen.getByText('ujala:dark')).toBeTruthy();
+    expect(screen.getByText('nabh:dark')).toBeTruthy();
   });
 
   test('an explicit mode wins over the OS', async () => {
@@ -68,10 +74,18 @@ describe('UndThemeProvider', () => {
     expect(t.dark).toBe(false);
   });
 
-  test('Raat is dark-only', async () => {
-    const t = await themeFor({ theme: 'raat', mode: 'light' });
-    expect(t.scheme).toBe('dark');
-    expect(t.dark).toBe(true);
+  test('Raat and Gothic are dark-only', async () => {
+    for (const theme of ['raat', 'gothic'] as const) {
+      const t = await themeFor({ theme, mode: 'light' });
+      expect(t.scheme).toBe('dark');
+      expect(t.dark).toBe(true);
+    }
+  });
+
+  test('Ujala stays selectable', async () => {
+    const t = await themeFor({ theme: 'ujala', mode: 'light' });
+    expect(t.name).toBe('ujala');
+    expect(t.scheme).toBe('light');
   });
 
   test('every theme gives different light and dark canvases', async () => {
@@ -122,10 +136,10 @@ describe('UndThemeProvider', () => {
     expect(t.isRTL).toBe(true);
   });
 
-  test('useUndTheme works without a provider (Ujala light)', async () => {
+  test('useUndTheme works without a provider (Nabh light)', async () => {
     let seen: UndThemeValue | undefined;
     await render(<Probe onTheme={(t) => (seen = t)} />);
-    expect(seen?.name).toBe('ujala');
+    expect(seen?.name).toBe('nabh');
     expect(seen?.scheme).toBe('light');
   });
 });

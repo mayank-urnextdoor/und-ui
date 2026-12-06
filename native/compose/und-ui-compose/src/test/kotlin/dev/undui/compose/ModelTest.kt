@@ -4,6 +4,7 @@ import androidx.compose.animation.core.SnapSpec
 import androidx.compose.animation.core.SpringSpec
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.colorspace.ColorSpaces
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import dev.undui.compose.components.UndBadgeColors
@@ -37,7 +38,7 @@ import org.junit.Test
 
 /** Plain JVM tests of the theme and component models (no Android runtime needed). */
 class ModelTest {
-    private val light = UndThemeData.of(UndThemeName.Ujala)
+    private val light = UndThemeData.of(UndThemeName.Nabh)
     private val c = light.colors
 
     private fun contrast(a: Color, b: Color): Float {
@@ -51,10 +52,11 @@ class ModelTest {
         if (UndThemeSpec.of(name).darkOnly) listOf(true) else listOf(false, true)
 
     @Test
-    fun sixThemesAndOnlyRaatIsDarkOnly() {
-        assertEquals(6, UndThemeName.entries.size)
+    fun fourteenThemesAndOnlyRaatAndGothicAreDarkOnly() {
+        assertEquals(14, UndThemeName.entries.size)
+        assertEquals(UndThemeName.Nabh, UndThemeName.entries.first())
         val darkOnly = UndThemeName.entries.filter { UndThemeSpec.of(it).darkOnly }
-        assertEquals(listOf(UndThemeName.Raat), darkOnly)
+        assertEquals(listOf(UndThemeName.Raat, UndThemeName.Gothic), darkOnly)
     }
 
     @Test
@@ -73,12 +75,26 @@ class ModelTest {
     }
 
     @Test
+    fun groupedRolesMatchFlatAccessors() {
+        for (name in UndThemeName.entries) {
+            val colors = UndColors.of(name, dark = true, highContrast = true)
+            assertEquals(colors.bg.canvas, colors.bgCanvas)
+            assertEquals(colors.fg.default, colors.fgDefault)
+            assertEquals(colors.status.dangerSolid, colors.statusDangerSolid)
+            assertEquals(colors.dataviz.n8, colors.dataviz8)
+        }
+        assertEquals(UndColors.nabhLight, UndColors.of(UndThemeName.Nabh, dark = false))
+    }
+
+    @Test
     fun bodyTextClearsAaInEveryTheme() {
         for (name in UndThemeName.entries) {
             for (dark in modes(name)) {
                 for (more in listOf(false, true)) {
                     val colors = UndColors.of(name, dark, more)
-                    for (surface in listOf(colors.bgCanvas, colors.bgSurface, colors.bgSubtle)) {
+                    // Some surfaces are translucent overlays (Nabh bg.subtle): measure them over the canvas.
+                    for (layer in listOf(colors.bgCanvas, colors.bgSurface, colors.bgSubtle)) {
+                        val surface = layer.compositeOver(colors.bgCanvas)
                         assertTrue("$name dark=$dark more=$more", contrast(colors.fgDefault, surface) >= 4.5f)
                         assertTrue("$name dark=$dark more=$more", contrast(colors.fgMuted, surface) >= 4.5f)
                     }

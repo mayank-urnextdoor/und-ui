@@ -12982,7 +12982,7 @@ class UndRadii {
   final double chat;
 
   /// Concentric inner radius: outer - padding, at least 2.
-  double inner(double outer, double padding) => (outer - padding) < 2 ? 2 : outer - padding;
+  double concentricInner(double outer, double padding) => (outer - padding) < 2 ? 2 : outer - padding;
 
   UndRadii lerp(UndRadii other, double t) => UndRadii(
         factor: lerpDouble(factor, other.factor, t)!,
@@ -14054,64 +14054,48 @@ abstract final class UndTypography {
 abstract final class UndShadows {
   static const List<BoxShadow> light1 = <BoxShadow>[BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 1.0), blurRadius: 1.0, spreadRadius: 0.0), BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 2.0), blurRadius: 8.0, spreadRadius: 0.0)];
   static const List<BoxShadow> dark1 = <BoxShadow>[BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 1.0), blurRadius: 1.0, spreadRadius: 0.0), BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 2.0), blurRadius: 8.0, spreadRadius: 0.0)];
-  static const List<BoxShadow> lightlow = <BoxShadow>[BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 1.0), blurRadius: 1.0, spreadRadius: 0.0), BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 2.0), blurRadius: 8.0, spreadRadius: 0.0)];
-  static const List<BoxShadow> darklow = <BoxShadow>[BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 1.0), blurRadius: 1.0, spreadRadius: 0.0), BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 2.0), blurRadius: 8.0, spreadRadius: 0.0)];
+  static const List<BoxShadow> lightLow = <BoxShadow>[BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 1.0), blurRadius: 1.0, spreadRadius: 0.0), BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 2.0), blurRadius: 8.0, spreadRadius: 0.0)];
+  static const List<BoxShadow> darkLow = <BoxShadow>[BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 1.0), blurRadius: 1.0, spreadRadius: 0.0), BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 2.0), blurRadius: 8.0, spreadRadius: 0.0)];
   static const List<BoxShadow> light2 = <BoxShadow>[BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 1.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 2.0), blurRadius: 12.0, spreadRadius: 0.0)];
   static const List<BoxShadow> dark2 = <BoxShadow>[BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 1.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 2.0), blurRadius: 12.0, spreadRadius: 0.0)];
-  static const List<BoxShadow> lightmed = <BoxShadow>[BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 1.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 2.0), blurRadius: 12.0, spreadRadius: 0.0)];
-  static const List<BoxShadow> darkmed = <BoxShadow>[BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 1.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 2.0), blurRadius: 12.0, spreadRadius: 0.0)];
+  static const List<BoxShadow> lightMed = <BoxShadow>[BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 1.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 2.0), blurRadius: 12.0, spreadRadius: 0.0)];
+  static const List<BoxShadow> darkMed = <BoxShadow>[BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 1.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 2.0), blurRadius: 12.0, spreadRadius: 0.0)];
   static const List<BoxShadow> light3 = <BoxShadow>[BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 2.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 8.0), blurRadius: 24.0, spreadRadius: 0.0)];
   static const List<BoxShadow> dark3 = <BoxShadow>[BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 2.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x4D000000), offset: Offset(0.0, 8.0), blurRadius: 24.0, spreadRadius: 0.0)];
-  static const List<BoxShadow> lighthigh = <BoxShadow>[BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 2.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 8.0), blurRadius: 24.0, spreadRadius: 0.0)];
-  static const List<BoxShadow> darkhigh = <BoxShadow>[BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 2.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x4D000000), offset: Offset(0.0, 8.0), blurRadius: 24.0, spreadRadius: 0.0)];
+  static const List<BoxShadow> lightHigh = <BoxShadow>[BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 2.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 8.0), blurRadius: 24.0, spreadRadius: 0.0)];
+  static const List<BoxShadow> darkHigh = <BoxShadow>[BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 2.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x4D000000), offset: Offset(0.0, 8.0), blurRadius: 24.0, spreadRadius: 0.0)];
   static const List<BoxShadow> light0 = <BoxShadow>[];
   static const List<BoxShadow> dark0 = <BoxShadow>[];
   static const List<BoxShadow> light4 = <BoxShadow>[BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 2.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 8.0), blurRadius: 24.0, spreadRadius: 0.0)];
   static const List<BoxShadow> dark4 = <BoxShadow>[BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 2.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x4D000000), offset: Offset(0.0, 8.0), blurRadius: 24.0, spreadRadius: 0.0)];
   static const List<BoxShadow> light5 = <BoxShadow>[BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 2.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x1A000000), offset: Offset(0.0, 8.0), blurRadius: 24.0, spreadRadius: 0.0)];
   static const List<BoxShadow> dark5 = <BoxShadow>[BoxShadow(color: Color(0x33000000), offset: Offset(0.0, 2.0), blurRadius: 2.0, spreadRadius: 0.0), BoxShadow(color: Color(0x4D000000), offset: Offset(0.0, 8.0), blurRadius: 24.0, spreadRadius: 0.0)];
-  static const List<BoxShadow> lightinset-hover = <BoxShadow>[];
-  static const List<BoxShadow> darkinset-hover = <BoxShadow>[];
-  static const List<BoxShadow> lightinset-selected = <BoxShadow>[];
-  static const List<BoxShadow> darkinset-selected = <BoxShadow>[];
-  static const List<BoxShadow> lightinset-success = <BoxShadow>[];
-  static const List<BoxShadow> darkinset-success = <BoxShadow>[];
-  static const List<BoxShadow> lightinset-warning = <BoxShadow>[];
-  static const List<BoxShadow> darkinset-warning = <BoxShadow>[];
-  static const List<BoxShadow> lightinset-error = <BoxShadow>[];
-  static const List<BoxShadow> darkinset-error = <BoxShadow>[];
+  static const List<BoxShadow> lightInsetHover = <BoxShadow>[];
+  static const List<BoxShadow> darkInsetHover = <BoxShadow>[];
+  static const List<BoxShadow> lightInsetSelected = <BoxShadow>[];
+  static const List<BoxShadow> darkInsetSelected = <BoxShadow>[];
+  static const List<BoxShadow> lightInsetSuccess = <BoxShadow>[];
+  static const List<BoxShadow> darkInsetSuccess = <BoxShadow>[];
+  static const List<BoxShadow> lightInsetWarning = <BoxShadow>[];
+  static const List<BoxShadow> darkInsetWarning = <BoxShadow>[];
+  static const List<BoxShadow> lightInsetError = <BoxShadow>[];
+  static const List<BoxShadow> darkInsetError = <BoxShadow>[];
 
   static List<BoxShadow> of(int level, Brightness brightness) {
     final dark = brightness == Brightness.dark;
     switch (level) {
       case 1:
         return dark ? dark1 : light1;
-      case low:
-        return dark ? darklow : lightlow;
       case 2:
         return dark ? dark2 : light2;
-      case med:
-        return dark ? darkmed : lightmed;
       case 3:
         return dark ? dark3 : light3;
-      case high:
-        return dark ? darkhigh : lighthigh;
       case 0:
         return dark ? dark0 : light0;
       case 4:
         return dark ? dark4 : light4;
       case 5:
         return dark ? dark5 : light5;
-      case inset-hover:
-        return dark ? darkinset-hover : lightinset-hover;
-      case inset-selected:
-        return dark ? darkinset-selected : lightinset-selected;
-      case inset-success:
-        return dark ? darkinset-success : lightinset-success;
-      case inset-warning:
-        return dark ? darkinset-warning : lightinset-warning;
-      case inset-error:
-        return dark ? darkinset-error : lightinset-error;
       default:
         return const <BoxShadow>[];
     }

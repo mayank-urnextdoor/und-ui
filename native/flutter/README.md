@@ -7,7 +7,7 @@ Material or Cupertino dependency. That keeps it clear of the Material/Cupertino 
 SDK and keeps the UND look the same on Android, iOS, web, Windows, macOS and Linux.
 
 - **Theme:** a custom `UndTheme` InheritedWidget built from the UND design tokens. It ships all
-  six themes (Ujala, Kesar, Neem, Mitti, Raat, Sutra) in light and dark, plus the "contrast more"
+  14 themes (Nabh, Ujala, Kesar, Neem, Mitti, Raat, Sutra, Neutral, Stone, Butter, Chocolate, Gothic, Matcha, Y2k) in light and dark (Raat and Gothic are dark only), plus the "contrast more"
   colours. Theme changes cross-fade.
 - **Motion:** UND spring presets (`snap`, `snappy`, `smooth` and others). Reduced motion
   (`MediaQuery.disableAnimationsOf`) removes scale, makes value changes instant and slows the
@@ -63,7 +63,7 @@ void main() => runApp(
     pageRouteBuilder: <T>(RouteSettings s, WidgetBuilder b) =>
         PageRouteBuilder<T>(settings: s, pageBuilder: (c, _, _) => b(c)),
     home: UndThemeScope(
-      theme: UndThemeName.neem,     // ujala (default), kesar, neem, mitti, raat, sutra
+      theme: UndThemeName.neem,     // nabh (default), ujala, kesar, neem, mitti, raat, sutra, neutral, stone, butter, chocolate, gothic, matcha, y2k
       mode: UndThemeMode.system,    // or light / dark
       child: const MyScreen(),
     ),
@@ -123,7 +123,7 @@ Shared building blocks are exported too:
   canvas-coloured gap so it shows on solid fills. Focus is never animated. Disabled controls leave
   the tab order. A loading button keeps focus.
 - **Contrast:** colours come from the token roles. Tests run `textContrastGuideline` on a mixed
-  screen in all six themes, light and dark.
+  screen in every theme, light and dark.
 - **RTL:** layouts use `EdgeInsetsDirectional` and `AlignmentDirectional`. Start icons, switch
   thumbs and checkbox boxes mirror.
 - **Text scaling:** sizes come from `MediaQuery.textScalerOf`. Controls grow with the text instead

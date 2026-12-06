@@ -2,19 +2,20 @@ import Testing
 import UndUI
 import UndUITokens
 
-private let allThemes: [UndTheme] = [.ujala, .kesar, .neem, .mitti, .raat, .sutra]
+private let allThemes: [UndTheme] = [.nabh, .ujala, .kesar, .neem, .mitti, .raat, .sutra, .neutral, .stone, .butter, .chocolate, .gothic, .matcha, .y2k]
 
 @Suite("Themes and palettes")
 struct ThemeTests {
-    @Test("Six themes, names match the token enum")
-    func sixThemes() {
+    @Test("14 themes, Nabh first, names match the token enum")
+    func fourteenThemes() {
         #expect(allThemes.map(\.name) == UndThemeName.allCases)
-        #expect(Set(allThemes.map(\.label)).count == 6)
+        #expect(Set(allThemes.map(\.label)).count == 14)
+        #expect(allThemes.first?.name == .nabh)
     }
 
-    @Test("Only Raat is dark-only")
+    @Test("Only Raat and Gothic are dark-only")
     func darkOnly() {
-        #expect(allThemes.filter(\.darkOnly).map(\.name) == [.raat])
+        #expect(allThemes.filter(\.darkOnly).map(\.name) == [.raat, .gothic])
     }
 
     @Test("Dark-only themes resolve dark even when light is asked for")
@@ -25,6 +26,23 @@ struct ThemeTests {
         let palette = UndPalette(theme: .raat, appearance: UndAppearance(dark: false))
         #expect(palette.appearance.dark)
         #expect(palette[\.bgCanvas] == UndTheme.raat.colors.bgCanvas.dark)
+    }
+
+    @Test("Grouped colour roles match the flat accessors")
+    func groupedRoles() {
+        for theme in allThemes {
+            let roles = theme.colors
+            #expect(roles.bg.canvas == roles.bgCanvas)
+            #expect(roles.fg.default == roles.fgDefault)
+            #expect(roles.status.dangerSolid == roles.statusDangerSolid)
+            #expect(roles.dataviz.n8 == roles.dataviz8)
+            #expect(roles == UndColorRoles(
+                accent: roles.accent, bg: roles.bg, border: roles.border, data: roles.data,
+                dataviz: roles.dataviz, elevation: roles.elevation, fg: roles.fg, focus: roles.focus,
+                icon: roles.icon, link: roles.link, material: roles.material, selection: roles.selection,
+                status: roles.status, syntax: roles.syntax, tint: roles.tint, tone: roles.tone))
+        }
+        #expect(UndTheme.nabh.colors != UndTheme.raat.colors)
     }
 
     @Test("Mode overrides the system scheme; system follows it")
@@ -69,7 +87,10 @@ struct ThemeTests {
     func bodyContrast(theme: UndTheme, dark: Bool) {
         for more in [false, true] {
             let p = UndPalette(theme: theme, appearance: .init(dark: dark, increasedContrast: more))
-            for surface in [p[\.bgCanvas], p[\.bgSurface], p[\.bgSubtle]] {
+            // Some surfaces are translucent overlays (Nabh bg.subtle): measure them over the canvas.
+            let canvas = p[\.bgCanvas]
+            for layer in [p[\.bgCanvas], p[\.bgSurface], p[\.bgSubtle]] {
+                let surface = canvas.mixed(with: layer.withAlpha(1), by: layer.alpha)
                 #expect(UndRGBA.contrastRatio(p[\.fgDefault], surface) >= 4.5)
                 #expect(UndRGBA.contrastRatio(p[\.fgMuted], surface) >= 4.5)
             }
@@ -78,7 +99,8 @@ struct ThemeTests {
 
     @Test("Package metadata and provenance")
     func metadata() {
-        #expect(UndUI.tokensVersion == "0.1.0")
+        #expect(UndUI.tokensVersion == UndTokens.version)
+        #expect(UndTokens.provenance.contains("@und-ui/tokens \(UndTokens.version)"))
         #expect(UndTokens.generatedFileSHA256.count == 64)
         #expect(UndTokens.provenance.contains("dist/swift/UndTokens.swift"))
     }

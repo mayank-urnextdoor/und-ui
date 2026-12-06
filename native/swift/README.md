@@ -14,8 +14,9 @@ traits, Dynamic Type and macOS default-button behaviour come from the platform.
 
 ## Theme
 
-Six themes from `@und-ui/tokens`: `UndTheme.ujala` (default), `.kesar`, `.neem`, `.mitti`, `.raat`
-(dark only) and `.sutra` (compact density). Each has light, dark and increased-contrast colours.
+14 themes from `@und-ui/tokens`: `UndTheme.nabh` (default), `.ujala`, `.kesar`, `.neem`, `.mitti`,
+`.raat` (dark only), `.sutra` (compact density), `.neutral`, `.stone`, `.butter`, `.chocolate`,
+`.gothic` (dark only), `.matcha` and `.y2k`. Each has light, dark and increased-contrast colours.
 
 ```swift
 import SwiftUI
@@ -90,7 +91,7 @@ UndSwitch("Notifications", isOn: $notify)
 
 `swift test` runs swift-testing suites: theme and palette resolution, contrast checks, colour
 maths, each component's colour and size model (parity with the Flutter package), Indic text rules,
-the reduced-motion policy, and an offscreen render of every component in all six themes, light and
+the reduced-motion policy, and an offscreen render of every component in all 14 themes, light and
 dark, LTR and RTL, at the default and AX5 Dynamic Type sizes.
 
 CI (`.github/workflows/swift.yml`) runs `swift build` and `swift test` on macOS, then builds and

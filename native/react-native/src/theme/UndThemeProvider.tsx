@@ -10,7 +10,7 @@ import { UndThemeContext } from './context';
 import type { UndColorMode, UndThemeValue } from './context';
 
 export interface UndThemeProviderProps {
-  /** Theme name. Default `ujala`. `raat` is dark-only and ignores `mode`. */
+  /** Theme name. Default `nabh`. `raat` and `gothic` are dark-only and ignore `mode`. */
   theme?: UndThemeName;
   /** `system` (default) follows `useColorScheme()`. */
   mode?: UndColorMode;
@@ -29,12 +29,12 @@ export interface UndThemeProviderProps {
 }
 
 /**
- * Provides the UND theme to a subtree: one of the six themes, light or dark (or the OS
+ * Provides the UND theme to a subtree: one of the 14 themes, light or dark (or the OS
  * setting), the OS high-contrast, reduce-motion and font-scale settings, and the layout
  * direction. Nest providers to theme part of a screen differently.
  */
 export function UndThemeProvider({
-  theme = 'ujala',
+  theme = 'nabh',
   mode = 'system',
   highContrast,
   reduceMotion,
@@ -47,16 +47,18 @@ export function UndThemeProvider({
   const osReduceMotion = useSystemReduceMotion();
   const { fontScale } = useWindowDimensions();
 
-  const scheme: 'light' | 'dark' =
-    theme === 'raat' ? 'dark' : mode === 'system' ? (osScheme === 'dark' ? 'dark' : 'light') : mode;
+  const requested: 'light' | 'dark' =
+    mode === 'system' ? (osScheme === 'dark' ? 'dark' : 'light') : mode;
   const contrast = highContrast ?? osHighContrast;
   const motionReduced = reduceMotion ?? osReduceMotion;
   const isRTL = direction ? direction === 'rtl' : I18nManager.isRTL;
 
   const tokens = useMemo(
-    () => getTheme({ theme, scheme, highContrast: contrast }),
-    [theme, scheme, contrast],
+    () => getTheme({ theme, scheme: requested, highContrast: contrast }),
+    [theme, requested, contrast],
   );
+  // Dark-only themes (Raat, Gothic) resolve dark whatever was asked for.
+  const scheme: 'light' | 'dark' = tokens.dark ? 'dark' : 'light';
 
   const value = useMemo<UndThemeValue>(
     () => ({

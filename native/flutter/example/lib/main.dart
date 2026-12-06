@@ -16,7 +16,7 @@ class GalleryApp extends StatefulWidget {
 }
 
 class _GalleryAppState extends State<GalleryApp> {
-  UndThemeName _theme = UndThemeName.ujala;
+  UndThemeName _theme = UndThemeName.nabh;
   UndThemeMode _mode = UndThemeMode.system;
   bool _rtl = false;
 
@@ -147,7 +147,7 @@ class _GalleryPageState extends State<GalleryPage> {
                   ),
                   const SizedBox(height: UndSpacing.s1),
                   const UndText(
-                    'Widgets only. Six themes, light and dark, RTL, text '
+                    'Widgets only. 14 themes, light and dark, RTL, text '
                     'scaling and reduced motion.',
                     tone: UndTextTone.muted,
                   ),
@@ -175,7 +175,7 @@ class _GalleryPageState extends State<GalleryPage> {
                     UndSwitch(
                       value: theme.brightness == Brightness.dark,
                       label: 'Dark mode',
-                      onChanged: widget.theme == UndThemeName.raat
+                      onChanged: UndThemeData.of(widget.theme).darkOnly
                           ? null
                           : (bool dark) => widget.onMode(
                               dark ? UndThemeMode.dark : UndThemeMode.light,

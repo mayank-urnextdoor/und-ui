@@ -33,7 +33,7 @@ class UndTheme extends InheritedWidget {
 
   /// The nearest theme.
   ///
-  /// Without an ancestor [UndTheme] this falls back to Ujala, resolved for
+  /// Without an ancestor [UndTheme] this falls back to Nabh, resolved for
   /// the current platform brightness and contrast settings, so widgets always
   /// render with valid tokens.
   static UndThemeData of(BuildContext context) {
@@ -42,7 +42,7 @@ class UndTheme extends InheritedWidget {
       return data;
     }
     return UndThemeData.of(
-      UndThemeName.ujala,
+      UndThemeName.nabh,
       brightness:
           MediaQuery.maybePlatformBrightnessOf(context) ?? Brightness.light,
       highContrast: MediaQuery.maybeHighContrastOf(context) ?? false,
@@ -53,7 +53,7 @@ class UndTheme extends InheritedWidget {
   bool updateShouldNotify(UndTheme oldWidget) => data != oldWidget.data;
 }
 
-/// The recommended root for UND UI: picks one of the six themes, resolves
+/// The recommended root for UND UI: picks one of the 14 themes, resolves
 /// light or dark and high contrast, and animates between themes.
 ///
 /// It also sets [DefaultTextStyle], [IconTheme] and [DefaultSelectionStyle]
@@ -70,7 +70,7 @@ class UndThemeScope extends StatelessWidget {
   /// Creates a themed subtree.
   const UndThemeScope({
     super.key,
-    this.theme = UndThemeName.ujala,
+    this.theme = UndThemeName.nabh,
     this.mode = UndThemeMode.system,
     this.highContrast,
     this.density,
@@ -78,7 +78,7 @@ class UndThemeScope extends StatelessWidget {
     required this.child,
   });
 
-  /// Which of the six UND themes to use. Defaults to Ujala.
+  /// Which of the 14 UND themes to use. Defaults to Nabh.
   final UndThemeName theme;
 
   /// Light, dark or follow the platform.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0
+
+- Seven new themes: Nabh, Neutral, Stone, Butter, Chocolate, Gothic (dark only), Matcha and Y2K.
+  `UndThemeName` now has 14 values, in the order of `@und-ui/tokens` 0.2.0.
+- **Breaking:** the default theme is now Nabh (was Ujala), in `UndThemeScope` and without a scope.
+  Pass `theme: UndThemeName.ujala` to keep the old look.
+- Vendored tokens regenerated from `@und-ui/tokens` 0.2.0. New colour roles (`bgCard`, `icon*`,
+  `tone*`, `data*`, `syntax*`) and radii (`element`, `container`, `page`, `chat`).
+  `UndRadii.inner(outer, padding)` is renamed `concentricInner` because `inner` is now a radius value.
+  Shadow sets gain named inset entries.
+- The example app starts on Nabh and locks the dark-mode switch for every dark-only theme.
+
 ## 0.1.0
 
 - First version of `und_ui`, built on widgets only (no Material or Cupertino).

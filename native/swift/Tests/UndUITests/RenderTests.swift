@@ -3,7 +3,7 @@
     import Testing
     import UndUI
 
-    private let renderThemes: [UndTheme] = [.ujala, .kesar, .neem, .mitti, .raat, .sutra]
+    private let renderThemes: [UndTheme] = [.nabh, .ujala, .kesar, .neem, .mitti, .raat, .sutra, .neutral, .stone, .butter, .chocolate, .gothic, .matcha, .y2k]
 
     /// Renders every component offscreen in every theme, both modes and both layout directions,
     /// at the default and the largest accessibility Dynamic Type size. This catches layout
