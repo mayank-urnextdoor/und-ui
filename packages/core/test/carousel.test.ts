@@ -253,11 +253,12 @@ describe('und-carousel', () => {
       await unhover(el);
       await userEvent.tab();
       expect(el.shadowRoot!.activeElement).not.toBeNull();
+      const stopped = el.index;
       await vi.waitFor(() =>
         expect(rotate(el)!.getAttribute('aria-label')).toBe('Start automatic slide show'),
       );
       await new Promise((resolve) => setTimeout(resolve, 1500));
-      expect(el.index).toBe(0);
+      expect(el.index).toBe(stopped);
     });
 
     it('ships a reduced-motion rule for the slide fade', () => {

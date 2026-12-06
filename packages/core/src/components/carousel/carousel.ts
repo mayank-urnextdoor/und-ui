@@ -425,6 +425,8 @@ export class UndCarousel extends UndElement {
     const origin = event.composedPath()[0];
     if (this.playing && origin instanceof Element && origin.matches(':focus-visible')) {
       this.playing = false;
+      // Cancel now: the pending tick must not fire before the update re-schedules.
+      clearTimeout(this.#timer);
     }
   };
 
@@ -434,7 +436,7 @@ export class UndCarousel extends UndElement {
     if (this.slides.length < 2) return;
     this.#timer = setTimeout(
       () => {
-        this.next();
+        if (this.playing && !this.#hovering) this.next();
       },
       Math.max(1000, this.interval),
     );

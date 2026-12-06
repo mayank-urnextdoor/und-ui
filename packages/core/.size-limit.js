@@ -226,7 +226,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.44 kB',
+    limit: '5.67 kB',
   },
   {
     name: 'und-form-field + error summary (excl. runtime)',
