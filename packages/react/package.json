@@ -1,6 +1,6 @@
 {
   "name": "@und-ui/react",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Generated React 19 wrappers for UND UI web components (typed props and events, 'use client').",
   "license": "MIT",
   "keywords": [

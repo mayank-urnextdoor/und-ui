@@ -1,6 +1,6 @@
 {
   "name": "@und-ui/fonts",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Self-hosted fonts for UND UI: Inter, Noto Sans for nine Indic scripts plus Arabic and Hebrew, Anek and Geist Mono as subset variable WOFF2 with unicode-range @font-face CSS and metric-matched fallbacks. Fonts are SIL OFL 1.1; scripts and CSS are MIT.",
   "license": "(OFL-1.1 AND MIT)",
   "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/fonts#readme",

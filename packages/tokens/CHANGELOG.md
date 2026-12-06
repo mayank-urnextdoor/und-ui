@@ -1,5 +1,41 @@
 # @und-ui/tokens
 
+## 0.3.0
+
+### Minor Changes
+
+- 9eace7c: UND UI 0.3.0: a new look, 14 themes, charts, rich text and a CLI.
+  
+  - **Restyle.** Every component is restyled with visual design ported from Astryx (MIT, (c) Meta
+    Platforms, Inc.): sizes, radii, type scale, state layers and focus rings, all through tokens and
+    repaired to WCAG 2.2 AA in every theme, mode and contrast setting.
+  - **Nabh is the default theme.** `base.css` and `tokens.css` now carry Nabh; the original Ujala look
+    is still available as `data-und-theme="ujala"`.
+  - **14 themes:** Nabh, Neutral, Stone, Butter, Chocolate, Gothic, Matcha, Y2K and the original
+    Ujala, Raat, Kesar, Neem, Mitti and Sutra, each a lazy CSS file with optional OFL fonts.
+  - **New components:** indicator, item, layout, nav icon, nav item, nav menu, toggle button, snap
+    paging, swipe and power search, plus new button sizes and the `secondary` and `destructive`
+    variants.
+  - **New packages in the fixed version group:** `@und-ui/charts` (`und-chart`, SVG line, area, bar,
+    pie, donut and sparkline charts), `@und-ui/richtext` (`und-rich-text-editor` with a sanitizer)
+    and `@und-ui/cli` (the `und` command with 58 page templates, theme generation and offline docs
+    for people and coding agents).
+  - **Framework wrappers for charts and rich text** as optional subpaths: `@und-ui/react/charts`,
+    `@und-ui/vue/richtext`, `@und-ui/angular/richtext/forms`, `@und-ui/svelte/charts` ... The two
+    packages are optional peer dependencies; the main wrapper entries never load them.
+  - **`@und-ui/tokens/generate`** now derives tone, data (categorical and sequential) and syntax
+    colours from the seeds too, AA-checked like the other roles, instead of falling back to Nabh.
+  
+  **Breaking (pre-1.0):** the default `und-button` variant is now `secondary` (was `solid`). Set
+  `variant="solid"` where you relied on the old default.
+  The default theme is Nabh instead of Ujala: add `data-und-theme="ujala"` to keep the old look.
+- a2bf279: New default theme Nabh and seven palette themes (Neutral, Stone, Butter, Chocolate, Gothic, Matcha, Y2K) with visual design ported from Astryx (MIT), all repaired to WCAG 2.2 AA in every mode and contrast setting. Ujala and the other original themes keep working; old token names are unchanged and new roles (bg-card, icon-*, tone-*, data-*, syntax-*, type-*, radius-element ...) are added. New `@und-ui/tokens/generate` builds a complete theme from a few seeds. `@und-ui/fonts` adds the OFL fonts these themes use, loadable per theme from `@und-ui/fonts/themes/<name>.css`.
+- fd510a3: Lighter and closer to Astryx. `@und-ui/css` now ships minified (all layers about 35 kB gzip, was 61 kB) and core's style templates drop their line breaks and last semicolons. Nabh's modal scrim is neutral black (50% light, 80% dark). `und-top-nav` paints a translucent surface bar with a backdrop blur (`--und-top-nav-bg`). `und-mobile-nav` opens a 320px panel with a 48px divided header and an 8px inset. `undConfirm()`/`undAlert()` keep the message right under the title. The lightbox caption band is two lines tall whatever the caption. The listbox and native select picker paint the popover surface instead of the scrim, the button press layer reads a declared motion token, and the `.und-metadata-list` twin matches the element's 400 label weight (`--und-metadata-list-label-weight`).
+
+### Patch Changes
+
+- 87d056a: Dart output: shadow sets with named keys (`inset-hover`, ...) now emit valid identifiers, and `UndRadii.inner(outer, padding)` is renamed `concentricInner` so it no longer collides with the `inner` radius.
+
 ## 0.2.0
 
 No changes in this release.
