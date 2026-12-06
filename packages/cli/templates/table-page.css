@@ -1,8 +1,12 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-.tpl-table-page { max-inline-size: 64rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; display: grid; gap: var(--und-space-4); color: var(--und-fg-default); }
-.tpl-table-page__head { display: grid; gap: var(--und-space-3); }
-.tpl-table-page__tools { display: flex; flex-wrap: wrap; gap: var(--und-space-3); align-items: center; }
-.tpl-table-page__tools und-text-field { flex: 1 1 14rem; }
-.tpl-table-page__num { text-align: end; font-variant-numeric: tabular-nums; }
-.tpl-table-page tr[data-hidden] { display: none; }
-.tpl-table-page tfoot th, .tpl-table-page tfoot td { font-weight: 600; }
+.tpl-table-page { display: grid; gap: var(--und-space-4); max-inline-size: 76rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; }
+.tpl-table-page__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-table-page__tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--und-space-3); }
+.tpl-table-page__tools und-text-field { flex: 1; min-inline-size: 12rem; max-inline-size: 20rem; }
+.tpl-table-page__share { display: inline-flex; align-items: center; gap: var(--und-space-2); min-inline-size: 6rem; }
+.tpl-table-page__share und-progress { flex: 1; }
+.tpl-table-page [data-numeric] { text-align: end; font-variant-numeric: tabular-nums; }
+.tpl-table-page tfoot th { text-align: end; }
+.tpl-table-page__due > * { font-weight: var(--und-font-weight-semibold); font-size: var(--und-font-size-md); }
+.tpl-table-page tr[data-hidden], .tpl-table-page [hidden] { display: none; }
+@media (max-width: 40rem) { .tpl-table-page { padding: var(--und-space-4); } }
