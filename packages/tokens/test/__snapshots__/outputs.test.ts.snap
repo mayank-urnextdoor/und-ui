@@ -22,7 +22,7 @@ exports[`output snapshots > hash manifest of all outputs matches 1`] = `
   "css/themes/ujala.css": "1644b13e5a63e2f5",
   "css/themes/y2k.css": "c917be17908e8049",
   "css/tokens.css": "5cb374dd47166583",
-  "dart/und_tokens.dart": "3555d6669c158d0f",
+  "dart/und_tokens.dart": "6461436c7a24aa43",
   "js/contexts.d.ts": "40de92f3edfeb3c8",
   "js/contexts.js": "c139439f9ebb42ba",
   "js/index.d.ts": "8105f97bff37b280",

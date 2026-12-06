@@ -25,6 +25,13 @@ function color(c: MatColor): string {
   return `Color(0x${a}${c.hex.slice(1).toUpperCase()})`;
 }
 
+/** Identifier part for a shadow key: numeric levels stay, `inset-hover` becomes `InsetHover`. */
+function shadowId(k: string): string {
+  if (/^[0-9]+$/.test(k)) return k;
+  const c = camel(k);
+  return c.charAt(0).toUpperCase() + c.slice(1);
+}
+
 function shadow(s: MatShadow): string {
   const layers = s.layers
     .filter((l) => !l.inset)
@@ -174,7 +181,7 @@ class UndRadii {
 ${radiusKeys.map((k) => `  final double ${stepName(k)};`).join('\n')}
 
   /// Concentric inner radius: outer - padding, at least 2.
-  double inner(double outer, double padding) => (outer - padding) < 2 ? 2 : outer - padding;
+  double concentricInner(double outer, double padding) => (outer - padding) < 2 ? 2 : outer - padding;
 
   UndRadii lerp(UndRadii other, double t) => UndRadii(
         factor: lerpDouble(factor, other.factor, t)!,
@@ -276,12 +283,15 @@ ${[...model.typography].map(([k, t]) => `    ${str(camel(k))}: ${d(t.lineHeightI
 
 /// Elevation shadows per brightness (BoxShadow lists).
 abstract final class UndShadows {
-${model.themes[0]!.shadows.light.size ? [...model.themes[0]!.shadows.light.keys()].map((k) => `  static const List<BoxShadow> light${k} = ${shadow(model.themes[0]!.shadows.light.get(k)!)};\n  static const List<BoxShadow> dark${k} = ${shadow(model.themes[0]!.shadows.dark.get(k)!)};`).join('\n') : ''}
+${model.themes[0]!.shadows.light.size ? [...model.themes[0]!.shadows.light.keys()].map((k) => `  static const List<BoxShadow> light${shadowId(k)} = ${shadow(model.themes[0]!.shadows.light.get(k)!)};\n  static const List<BoxShadow> dark${shadowId(k)} = ${shadow(model.themes[0]!.shadows.dark.get(k)!)};`).join('\n') : ''}
 
   static List<BoxShadow> of(int level, Brightness brightness) {
     final dark = brightness == Brightness.dark;
     switch (level) {
-${[...model.themes[0]!.shadows.light.keys()].map((k) => `      case ${k}:\n        return dark ? dark${k} : light${k};`).join('\n')}
+${[...model.themes[0]!.shadows.light.keys()]
+  .filter((k) => /^[0-9]+$/.test(k))
+  .map((k) => `      case ${k}:\n        return dark ? dark${k} : light${k};`)
+  .join('\n')}
       default:
         return const <BoxShadow>[];
     }
