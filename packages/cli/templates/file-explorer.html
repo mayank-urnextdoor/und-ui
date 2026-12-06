@@ -1,20 +1,25 @@
-<!-- template: {"title":"File Explorer","category":"Tools","description":"A hierarchical browser that drills through nested levels as adjacent columns, with breadcrumb history, list and grid density, and a metadata pane."} -->
+<!-- template: {"title":"File Explorer","category":"Tools","description":"A file browser with list, grid, column and gallery views, folder navigation with back, forward and a path bar, search, sorting and grouping by kind, tag filters, and an information panel for the selected item."} -->
 <!-- Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md -->
-<main class="tpl-file-explorer">
+<div class="tpl-file-explorer">
   <header class="tpl-file-explorer__bar">
-    <und-breadcrumb label="Location"><und-breadcrumb-item href="#">Home</und-breadcrumb-item><und-breadcrumb-item current data-crumb>Documents</und-breadcrumb-item></und-breadcrumb>
-    <und-segmented-control label="Density" value="list" data-density><und-segmented-control-item value="list" label="List"></und-segmented-control-item><und-segmented-control-item value="grid" label="Grid"></und-segmented-control-item></und-segmented-control>
+    <und-button variant="ghost" tone="neutral" size="sm" icon-only label="Go back" data-back><und-icon name="chevron-left"></und-icon></und-button>
+    <und-button variant="ghost" tone="neutral" size="sm" icon-only label="Go forward" data-forward><und-icon name="chevron-right"></und-icon></und-button>
+    <und-breadcrumb label="Location" data-crumbs></und-breadcrumb>
+    <span class="tpl-file-explorer__grow"></span>
+    <und-text-field type="search" label="Search" label-hidden placeholder="Search" size="sm" data-search></und-text-field>
+    <und-segmented-control label="View mode" label-hidden value="list" size="sm" data-view><und-segmented-control-item value="list" label="List"></und-segmented-control-item><und-segmented-control-item value="grid" label="Grid"></und-segmented-control-item><und-segmented-control-item value="column" label="Column"></und-segmented-control-item><und-segmented-control-item value="gallery" label="Gallery"></und-segmented-control-item></und-segmented-control>
+    <und-menu><und-button slot="trigger" variant="outline" tone="neutral" size="sm" data-sort-label>Sort: Name</und-button><und-menu-item value="name">Name</und-menu-item><und-menu-item value="kind">Kind</und-menu-item><und-menu-item value="modified">Modified</und-menu-item><und-menu-item value="size">Size</und-menu-item></und-menu>
+    <und-switch label="Group by kind" data-group></und-switch>
   </header>
+  <div class="tpl-file-explorer__tags" role="group" aria-label="Tags" data-tags></div>
   <div class="tpl-file-explorer__body">
-    <div class="tpl-file-explorer__cols" data-cols>
-      <ul class="tpl-file-explorer__col" id="tpl-file-explorer-Documents" role="listbox" aria-label="Documents"><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Invoices" data-meta="Folder, 3 items" data-children="tpl-file-explorer-Invoices" aria-selected="false"><und-icon name="folder" size="sm"></und-icon><span>Invoices</span></li><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Photos" data-meta="Folder, 2 items" data-children="tpl-file-explorer-Photos" aria-selected="false"><und-icon name="folder" size="sm"></und-icon><span>Photos</span></li><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Notes.txt" data-meta="Text file, 2 KB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>Notes.txt</span></li></ul>
-      <ul class="tpl-file-explorer__col" id="tpl-file-explorer-Invoices" role="listbox" aria-label="Invoices" hidden><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="2026" data-meta="Folder, 2 items" data-children="tpl-file-explorer-2026" aria-selected="false"><und-icon name="folder" size="sm"></und-icon><span>2026</span></li><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Template.xlsx" data-meta="Spreadsheet, 38 KB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>Template.xlsx</span></li><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Summary.pdf" data-meta="PDF, 214 KB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>Summary.pdf</span></li></ul>
-      <ul class="tpl-file-explorer__col" id="tpl-file-explorer-Photos" role="listbox" aria-label="Photos" hidden><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Diwali.png" data-meta="Image, 1.2 MB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>Diwali.png</span></li><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="Shop.png" data-meta="Image, 940 KB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>Shop.png</span></li></ul>
-      <ul class="tpl-file-explorer__col" id="tpl-file-explorer-2026" role="listbox" aria-label="2026" hidden><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="KT-20418.pdf" data-meta="PDF, 96 KB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>KT-20418.pdf</span></li><li role="option" tabindex="0" class="tpl-file-explorer__item" data-name="KT-20419.pdf" data-meta="PDF, 101 KB" aria-selected="false"><und-icon name="file" size="sm"></und-icon><span>KT-20419.pdf</span></li></ul>
-    </div>
-    <aside class="tpl-file-explorer__meta" aria-label="Details">
-      <und-heading level="2" size="sm" data-title>Documents</und-heading>
-      <und-text size="sm" tone="muted" block data-info>Select an item to see its details.</und-text>
+    <section class="tpl-file-explorer__main" aria-label="Files" data-main></section>
+    <aside class="tpl-file-explorer__info" aria-label="Information">
+      <und-heading level="2" size="sm" data-title>Information</und-heading>
+      <und-text size="sm" tone="muted" block data-info>Select a file or folder to see its details.</und-text>
+      <und-metadata-list divided hidden data-meta><und-metadata-item label="Kind" data-f="kind"></und-metadata-item><und-metadata-item label="Size" data-f="size"></und-metadata-item><und-metadata-item label="Modified" data-f="modified"></und-metadata-item><und-metadata-item label="Created" data-f="created"></und-metadata-item><und-metadata-item label="Tags" data-f="tags"></und-metadata-item></und-metadata-list>
+      <und-stack direction="row" gap="2" hidden data-actions><und-button variant="outline" tone="neutral" size="sm" data-open>Open</und-button><und-button variant="outline" tone="neutral" size="sm" data-share>Share</und-button></und-stack>
     </aside>
   </div>
-</main>
+  <und-toaster></und-toaster>
+</div>
