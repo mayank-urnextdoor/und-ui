@@ -209,7 +209,7 @@ describe('und-button styling', () => {
   it('reads the semantic accent tokens (accent.solid / fg.on-accent)', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div style="--und-accent-solid: rgb(1, 2, 3); --und-fg-on-accent: rgb(250, 250, 250)">
-        <und-button>Save</und-button>
+        <und-button variant="solid">Save</und-button>
         <und-button variant="outline" tone="danger" style="--und-status-danger-fg: rgb(9, 8, 7)"
           >Delete</und-button
         >
@@ -221,8 +221,8 @@ describe('und-button styling', () => {
     expect(getComputedStyle(control(outline!)).color).toBe('rgb(9, 8, 7)');
   });
 
-  it('falls back to the Ujala palette without tokens', async () => {
-    const el = await fixture<UndButton>(html`<und-button>Save</und-button>`);
+  it('solid falls back to the Ujala palette without tokens', async () => {
+    const el = await fixture<UndButton>(html`<und-button variant="solid">Save</und-button>`);
     expect(getComputedStyle(control(el)).backgroundColor).toBe('rgb(80, 75, 242)');
   });
 

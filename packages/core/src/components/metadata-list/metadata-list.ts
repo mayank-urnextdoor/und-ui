@@ -36,6 +36,7 @@ const ROW_SLOT = 'row-';
  * @cssprop [--und-metadata-list-column-min] - Narrowest a column gets with `columns="multi"`.
  * @cssprop [--und-metadata-list-label-width] - Widest the label column grows (inline layout).
  * @cssprop [--und-metadata-list-label-color] - Label color.
+ * @cssprop [--und-metadata-list-label-weight] - Label font weight (default 400).
  * @cssprop [--und-metadata-list-divider] - Color of the rules (with `divided`).
  */
 export class UndMetadataList extends UndElement {

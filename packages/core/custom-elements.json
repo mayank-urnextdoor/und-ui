@@ -32911,6 +32911,10 @@
               "name": "--und-metadata-list-label-color"
             },
             {
+              "description": "Label font weight (default 400).",
+              "name": "--und-metadata-list-label-weight"
+            },
+            {
               "description": "Color of the rules (with `divided`).",
               "name": "--und-metadata-list-divider"
             }

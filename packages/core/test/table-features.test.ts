@@ -366,7 +366,8 @@ describe('und-table sticky first column', () => {
     const cell = el.querySelector('tbody td')!;
     await vi.waitFor(() =>
       expect(Math.round(cell.getBoundingClientRect().left)).toBe(
-        Math.round(scroller.getBoundingClientRect().left),
+        // The sticky edge is the scrollport (inside the region's border).
+        Math.round(scroller.getBoundingClientRect().left + scroller.clientLeft),
       ),
     );
   });
