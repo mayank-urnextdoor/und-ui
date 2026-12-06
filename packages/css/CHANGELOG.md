@@ -1,5 +1,11 @@
 # @und-ui/css
 
+## 0.3.2
+
+### Patch Changes
+
+- e4edcdf: Fix `und-toast` so the `info`, `success` and `warning` tones render their status colours (background, border, icon and text), not only `danger`. Fix `und-switch` and `und-checkbox` (and `und-selectable-card`) so the `default-checked` attribute sets the initial checked state, and a form reset restores it.
+
 ## 0.3.1
 
 No changes in this release.

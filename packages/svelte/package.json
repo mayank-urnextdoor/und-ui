@@ -1,6 +1,6 @@
 {
   "name": "@und-ui/svelte",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Svelte 5 element typings for UND UI web components (generated from the Custom Elements Manifest).",
   "license": "MIT",
   "keywords": [

@@ -1,5 +1,12 @@
 # @und-ui/richtext
 
+## 0.3.2
+
+### Patch Changes
+
+- Updated dependencies [e4edcdf]
+  - @und-ui/core@0.3.2
+
 ## 0.3.1
 
 ### Patch Changes

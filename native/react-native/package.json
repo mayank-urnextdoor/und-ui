@@ -1,6 +1,6 @@
 {
   "name": "@und-ui/react-native",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "UND UI for React Native (New Architecture, Expo): theme provider, Text, Button, Badge, Card and Switch built on RN primitives, StyleSheet and Reanimated 4. Works on iOS, Android and react-native-web.",
   "license": "MIT",
   "keywords": [

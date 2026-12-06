@@ -3,6 +3,10 @@
 Releases are tagged `android-vX.Y.Z` and install through JitPack. See
 [docs/install-native.md](../../docs/install-native.md).
 
+## 0.3.2
+
+- Tokens from `@und-ui/tokens` 0.3.2 (no colour changes); version kept in step with the JS and Swift packages.
+
 ## 0.3.1
 
 - Tokens from `@und-ui/tokens` 0.3.1 (no colour changes); version kept in step with the JS and Swift packages.
