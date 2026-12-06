@@ -10,6 +10,8 @@ export default {
     '**/node_modules/**',
     '**/coverage/**',
     'packages/tokens/test/__snapshots__/**',
+    // Page templates use their own .tpl-<slug> scope (not und- BEM) and ship as authored.
+    'packages/cli/templates/**',
   ],
   rules: {
     // BEM-style .und-block__element--modifier classes.
