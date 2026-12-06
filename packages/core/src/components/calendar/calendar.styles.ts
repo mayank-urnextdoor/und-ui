@@ -128,6 +128,7 @@ export const calendarStyles = css`
       background: transparent;
       color: inherit;
       font: inherit;
+      font-size: var(--und-text-label-md-size, 0.875rem);
       font-variant-numeric: tabular-nums;
       cursor: pointer;
     }

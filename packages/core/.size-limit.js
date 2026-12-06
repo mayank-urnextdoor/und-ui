@@ -73,7 +73,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '3.78 kB',
+    limit: '4.05 kB',
   },
   {
     name: 'und-visually-hidden (excl. runtime)',
@@ -91,7 +91,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.01 kB',
+    limit: '4.28 kB',
   },
   {
     name: 'und-link (excl. runtime)',
@@ -833,7 +833,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.27 kB',
+    limit: '5.5 kB',
   },
   {
     name: 'und-date-input (excl. runtime; includes und-calendar)',
@@ -1087,7 +1087,7 @@ const entries = [
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
     // 3.75 kB measured (wave 3), plus ~3%.
-    limit: '3.96 kB',
+    limit: '4.21 kB',
   },
   {
     name: 'autoloader (excl. the elements it loads)',

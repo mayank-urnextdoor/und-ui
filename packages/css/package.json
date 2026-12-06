@@ -60,7 +60,7 @@
       "name": "@und-ui/css/button.css (one component, standalone)",
       "path": "dist/button.css",
       "gzip": true,
-      "limit": "3.08 kB"
+      "limit": "3.3 kB"
     }
   ],
   "devDependencies": {

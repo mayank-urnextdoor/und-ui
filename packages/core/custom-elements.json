@@ -3660,7 +3660,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A button with native `<button>` semantics. The real `<button>` lives in the\r\nshadow root (focus is delegated to it); the host is form-associated, so\r\n`type=\"submit\"` and `type=\"reset\"` act on the owning form through\r\n`ElementInternals`. With `href` it renders a native `<a>` instead and has\r\nlink semantics.",
+          "description": "A button with native `<button>` semantics. The real `<button>` lives in the\nshadow root (focus is delegated to it); the host is form-associated, so\n`type=\"submit\"` and `type=\"reset\"` act on the owning form through\n`ElementInternals`. With `href` it renders a native `<a>` instead and has\nlink semantics.",
           "name": "UndButton",
           "cssProperties": [
             {
@@ -3870,7 +3870,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
               "attribute": "disabled-focusable",
               "default": "false",
               "reflects": true
@@ -3882,7 +3882,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
               "attribute": "loading",
               "default": "false",
               "reflects": true
@@ -3904,7 +3904,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
               "attribute": "label"
             },
             {
@@ -3948,7 +3948,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
               "attribute": "toggle",
               "default": "false",
               "reflects": true
@@ -3972,7 +3972,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "attribute": "href"
             },
             {
@@ -3982,7 +3982,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "attribute": "target"
             },
             {
@@ -4012,7 +4012,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
               "attribute": "command"
             },
             {
@@ -4022,7 +4022,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
               "attribute": "commandfor"
             },
             {
@@ -4107,7 +4107,7 @@
                   "text": "void"
                 }
               },
-              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\r\nthe inner button gets its target element through `commandForElement`\r\n(native, or the fallback's own record where unsupported)."
+              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the fallback's own record where unsupported)."
             },
             {
               "kind": "field",
@@ -4220,7 +4220,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
               "fieldName": "disabledFocusable",
               "attribute": "disabled-focusable",
               "default": "false"
@@ -4230,7 +4230,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
               "fieldName": "loading",
               "attribute": "loading",
               "default": "false"
@@ -4249,7 +4249,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
               "fieldName": "label",
               "attribute": "label"
             },
@@ -4286,7 +4286,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
               "fieldName": "toggle",
               "attribute": "toggle",
               "default": "false"
@@ -4306,7 +4306,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "fieldName": "href",
               "attribute": "href"
             },
@@ -4315,7 +4315,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "fieldName": "target",
               "attribute": "target"
             },
@@ -4342,7 +4342,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
               "fieldName": "command",
               "attribute": "command"
             },
@@ -4351,7 +4351,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
               "fieldName": "commandFor",
               "attribute": "commandfor"
             }
@@ -4382,7 +4382,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A month grid for choosing a date or a date range, following the WAI-ARIA\r\ndate picker grid pattern: a `grid` of day buttons with one tab stop and a\r\nroving focus. Arrow keys move by day and week, Home and End jump to the\r\nstart and end of the week, Page Up and Page Down move by month (with Shift,\r\nby year), and Enter or Space selects. Day and month names and the first day\r\nof the week come from `Intl` for the current locale, and right-to-left\r\nlayouts mirror the arrow keys.\r\n\r\nDates are `YYYY-MM-DD` strings and are never converted between time zones.",
+          "description": "A month grid for choosing a date or a date range, following the WAI-ARIA\ndate picker grid pattern: a `grid` of day buttons with one tab stop and a\nroving focus. Arrow keys move by day and week, Home and End jump to the\nstart and end of the week, Page Up and Page Down move by month (with Shift,\nby year), and Enter or Space selects. Day and month names and the first day\nof the week come from `Intl` for the current locale, and right-to-left\nlayouts mirror the arrow keys.\n\nDates are `YYYY-MM-DD` strings and are never converted between time zones.",
           "name": "UndCalendar",
           "cssProperties": [
             {
@@ -4538,7 +4538,7 @@
               "type": {
                 "text": "((date: string) => boolean) | undefined"
               },
-              "description": "Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`.\r\nDisabled days stay reachable by keyboard and are exposed as `aria-disabled`."
+              "description": "Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`.\nDisabled days stay reachable by keyboard and are exposed as `aria-disabled`."
             },
             {
               "kind": "field",
@@ -25160,7 +25160,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
               "attribute": "disabled-focusable",
               "default": "false",
               "reflects": true,
@@ -25176,7 +25176,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
               "attribute": "loading",
               "default": "false",
               "reflects": true,
@@ -25206,7 +25206,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
               "attribute": "label",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -25266,7 +25266,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
               "attribute": "toggle",
               "default": "false",
               "reflects": true,
@@ -25298,7 +25298,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "attribute": "href",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -25312,7 +25312,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "attribute": "target",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -25354,7 +25354,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
               "attribute": "command",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -25368,7 +25368,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
               "attribute": "commandfor",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -25489,7 +25489,7 @@
                   "text": "void"
                 }
               },
-              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\r\nthe inner button gets its target element through `commandForElement`\r\n(native, or the fallback's own record where unsupported).",
+              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the fallback's own record where unsupported).",
               "inheritedFrom": {
                 "name": "UndButton",
                 "module": "src/components/button/button.ts"
@@ -25657,7 +25657,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
               "fieldName": "disabledFocusable",
               "attribute": "disabled-focusable",
               "default": "false",
@@ -25671,7 +25671,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
               "fieldName": "loading",
               "attribute": "loading",
               "default": "false",
@@ -25698,7 +25698,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
               "fieldName": "label",
               "attribute": "label",
               "inheritedFrom": {
@@ -25751,7 +25751,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
               "fieldName": "toggle",
               "attribute": "toggle",
               "default": "false",
@@ -25779,7 +25779,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "fieldName": "href",
               "attribute": "href",
               "inheritedFrom": {
@@ -25792,7 +25792,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "fieldName": "target",
               "attribute": "target",
               "inheritedFrom": {
@@ -25831,7 +25831,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
               "fieldName": "command",
               "attribute": "command",
               "inheritedFrom": {
@@ -25844,7 +25844,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
               "fieldName": "commandFor",
               "attribute": "commandfor",
               "inheritedFrom": {
@@ -60926,7 +60926,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
               "attribute": "toggle",
               "default": "true",
               "reflects": true,
@@ -61091,7 +61091,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
               "attribute": "disabled-focusable",
               "default": "false",
               "reflects": true,
@@ -61107,7 +61107,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
               "attribute": "loading",
               "default": "false",
               "reflects": true,
@@ -61137,7 +61137,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
               "attribute": "label",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -61213,7 +61213,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "attribute": "href",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -61227,7 +61227,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "attribute": "target",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -61269,7 +61269,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
               "attribute": "command",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -61283,7 +61283,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
               "attribute": "commandfor",
               "inheritedFrom": {
                 "name": "UndButton",
@@ -61404,7 +61404,7 @@
                   "text": "void"
                 }
               },
-              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\r\nthe inner button gets its target element through `commandForElement`\r\n(native, or the fallback's own record where unsupported).",
+              "description": "`commandfor` is an id reference and cannot cross into the shadow root, so\nthe inner button gets its target element through `commandForElement`\n(native, or the fallback's own record where unsupported).",
               "inheritedFrom": {
                 "name": "UndButton",
                 "module": "src/components/button/button.ts"
@@ -61696,7 +61696,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Blocks activation but keeps the button in the tab order\r\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\r\nunavailable.",
+              "description": "Blocks activation but keeps the button in the tab order\n(`aria-disabled=\"true\"`), so it can be found and explain why it is\nunavailable.",
               "fieldName": "disabledFocusable",
               "attribute": "disabled-focusable",
               "default": "false",
@@ -61710,7 +61710,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\r\nfocus on the button.",
+              "description": "Shows a spinner, sets `aria-busy` and blocks activation while keeping\nfocus on the button.",
               "fieldName": "loading",
               "attribute": "loading",
               "default": "false",
@@ -61737,7 +61737,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\r\ninner control). Prefer visible text when you can.",
+              "description": "Accessible name for icon-only buttons (forwarded as `aria-label` to the\ninner control). Prefer visible text when you can.",
               "fieldName": "label",
               "attribute": "label",
               "inheritedFrom": {
@@ -61790,7 +61790,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\r\non activation, after a cancelable `und-pressed-change`.",
+              "description": "Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`\non activation, after a cancelable `und-pressed-change`.",
               "fieldName": "toggle",
               "attribute": "toggle",
               "default": "false",
@@ -61818,7 +61818,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\r\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
+              "description": "Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and\nrelative URLs are linked (opt in to more with `setAllowedUrlSchemes()`).",
               "fieldName": "href",
               "attribute": "href",
               "inheritedFrom": {
@@ -61831,7 +61831,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\r\n`rel=\"noopener noreferrer\"`.",
+              "description": "Link target (link mode). Any target other than `_self`, `_parent` or `_top` adds\n`rel=\"noopener noreferrer\"`.",
               "fieldName": "target",
               "attribute": "target",
               "inheritedFrom": {
@@ -61870,7 +61870,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\r\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\r\n`--custom` command.",
+              "description": "Invoker command run on the `commandfor` element: `show-modal`, `close`,\n`request-close`, `toggle-popover`, `show-popover`, `hide-popover` or a\n`--custom` command.",
               "fieldName": "command",
               "attribute": "command",
               "inheritedFrom": {
@@ -61883,7 +61883,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Id of the element that `command` acts on, looked up in the button's own\r\ntree (document or shadow root).",
+              "description": "Id of the element that `command` acts on, looked up in the button's own\ntree (document or shadow root).",
               "fieldName": "commandFor",
               "attribute": "commandfor",
               "inheritedFrom": {

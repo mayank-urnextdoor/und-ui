@@ -335,10 +335,10 @@
     /* Solid fill: opt out of the forced-colors text backplate, which paints
        Canvas behind HighlightText and hides the label. */
     .und-button:is(.und-button--solid, .und-button--primary, .und-button--destructive):not(
-      :disabled,
-      [aria-disabled='true']:not([aria-busy='true']),
-      [aria-pressed='true']
-    ) {
+        :disabled,
+        [aria-disabled='true']:not([aria-busy='true']),
+        [aria-pressed='true']
+      ) {
       forced-color-adjust: none;
       border-color: ButtonText;
       background-color: ButtonText;
