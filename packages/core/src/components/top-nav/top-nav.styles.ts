@@ -17,7 +17,24 @@ export const topNavStyles = css`
       display: none;
     }
 
+    /* The bar surface: translucent surface color over a blur, like a sticky
+       app header. On a pseudo-element so the bar does not become a stacking
+       context or a containing block for its menus. */
+    :host::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(
+        --und-top-nav-bg,
+        color-mix(in srgb, var(--und-bg-surface, #fff) 80%, transparent)
+      );
+      backdrop-filter: blur(12px);
+      pointer-events: none;
+    }
+
     .list {
+      position: relative;
       display: flex;
       flex-wrap: wrap;
       gap: var(--und-top-nav-gap, 0.25rem);

@@ -40,6 +40,7 @@ const chevron = (): TemplateResult =>
  * @csspart list - The `<ul>` list.
  *
  * @cssprop [--und-top-nav-gap] - Gap between items.
+ * @cssprop [--und-top-nav-bg] - Bar background (default the surface color at 80% over a 12px backdrop blur).
  */
 export class UndTopNav extends UndElement {
   static override tagName = 'und-top-nav';
