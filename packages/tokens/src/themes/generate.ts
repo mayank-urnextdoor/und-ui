@@ -6,13 +6,26 @@
  *   // <style>{css}</style>, then <html data-und-theme="brand">
  *
  * The seeds (accent, optional neutral tint, canvas colours, radius, fonts) become
- * the full colour role set of a palette theme in both modes, repaired to WCAG 2.2 AA
+ * the full colour role set of a palette theme in both modes (including tones, data and syntax
+ * colours), repaired to WCAG 2.2 AA
  * (src/themes/aa.ts), and one CSS block whose colours use light-dark(), so the page's
  * data-und-mode (or the OS scheme) picks the side. Load it after @und-ui/tokens/css.
  * Pure functions: no DOM, no file system, safe in browsers, workers and build tools.
  */
 import { hexToOklch, oklchToHex } from '../color/convert.js';
-import { auditPalette, contrast, flat, hexOf, mix, over, repairPalette, rgba } from './aa.js';
+import {
+  auditPalette,
+  contrast,
+  flat,
+  hexOf,
+  minContrast,
+  mix,
+  nudge,
+  over,
+  repairPalette,
+  rgba,
+  soften,
+} from './aa.js';
 import type { RoleColors, Rgba } from './aa.js';
 
 export interface ThemeSeed {
@@ -52,6 +65,68 @@ const MONO_STACK = 'ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono"
 
 /** Status hues (OKLCH degrees): success green, warning amber, danger red, info blue. */
 const STATUS_HUES = { success: 150, warning: 75, danger: 27, info: 250 } as const;
+
+/** Categorical tones (badges, tags, avatars): OKLCH hue per name; gray (-1) follows the neutral tint. */
+const TONE_HUES = {
+  blue: 255,
+  cyan: 225,
+  gray: -1,
+  green: 150,
+  orange: 50,
+  pink: 350,
+  purple: 295,
+  red: 25,
+  teal: 190,
+  yellow: 85,
+} as const;
+
+/** Categorical data colours (chart series), in series order; brown is a low-chroma orange. */
+const DATA_HUES = {
+  blue: 255,
+  orange: 50,
+  purple: 295,
+  green: 145,
+  pink: 350,
+  cyan: 225,
+  red: 25,
+  teal: 190,
+  brown: 65,
+  indigo: 275,
+} as const;
+
+/** Sequential data ramps (heatmaps, choropleths): step 1 lightest, 5 darkest; gray follows the neutral. */
+const RAMP_HUES = {
+  blue: 255,
+  shamrock: 155,
+  orange: 50,
+  pink: 350,
+  purple: 295,
+  red: 25,
+  teal: 190,
+  yellow: 90,
+  gray: -1,
+} as const;
+const RAMP_L = [0.95, 0.86, 0.74, 0.56, 0.38] as const;
+const RAMP_C = [0.04, 0.1, 0.15, 0.15, 0.11] as const;
+
+/** Syntax highlighting roles and the role each one reads (text on syntax.background). */
+const SYNTAX = {
+  keyword: 'accent.fg',
+  string: 'tone.green.fg',
+  comment: 'fg.muted',
+  number: 'tone.orange.fg',
+  function: 'tone.blue.fg',
+  type: 'tone.purple.fg',
+  variable: 'fg.default',
+  operator: 'tone.cyan.fg',
+  constant: 'tone.orange.fg',
+  tag: 'tone.red.fg',
+  attribute: 'tone.teal.fg',
+  property: 'tone.cyan.fg',
+  punctuation: 'fg.muted',
+  'added-marker': 'tone.green.fg',
+  'removed-marker': 'tone.red.fg',
+} as const;
 
 const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 const NAME = /^[a-z][a-z0-9-]{0,39}$/;
@@ -144,7 +219,117 @@ function modeColors(
     c.set(`status.${s}.border`, mix(flat(c.get(`status.${s}.solid`)!, canvas), canvas, 0.35));
   }
   c.set('tint.hover', light ? BLACK : WHITE);
+  deriveExtendedRoles(c, mode, accent.c, tint.h, nc);
   return c;
+}
+
+/** Text surfaces (canvas, surface, subtle, raised) composited over the canvas. */
+const textSurfaces = (c: RoleColors): Rgba[] => {
+  const canvas = c.get('bg.canvas')!;
+  return ['bg.canvas', 'bg.surface', 'bg.subtle', 'bg.raised'].map((p) => flat(c.get(p)!, canvas));
+};
+
+/**
+ * Tones, data colours and syntax roles from the seeds: fixed hues (a blue tag stays blue),
+ * chroma scaled by the accent's (a muted brand gets muted tones), lightness placed for the
+ * repaired canvas and surfaces, then nudged until every pair passes (text 4.5:1 on every
+ * surface and on its own tint; borders, icons and chart marks 3:1).
+ */
+function deriveExtendedRoles(
+  c: RoleColors,
+  mode: 'light' | 'dark',
+  accentChroma: number,
+  tintHue: number,
+  nc: number,
+): void {
+  const light = mode === 'light';
+  const canvas = c.get('bg.canvas')!;
+  const surface = flat(c.get('bg.surface')!, canvas);
+  const S = textSurfaces(c);
+  const k = Math.min(0.6 + accentChroma * 2.5, 1.15);
+  /** [hue, chroma]; a negative hue means the neutral tint at grey chroma. */
+  const hc = (h: number, chroma: number): [number, number] =>
+    h < 0 ? [tintHue, Math.min(Math.max(nc, 0.01), 0.03)] : [h, chroma * k];
+
+  for (const [name, hue] of Object.entries(TONE_HUES)) {
+    const [h, ch] = hc(hue, 0.15);
+    const tint = alpha(ok(light ? 0.72 : 0.62, ch, h), light ? 0.2 : 0.28);
+    const tints = () => [
+      over(c.get(`tone.${name}.bg`)!, canvas),
+      over(c.get(`tone.${name}.bg`)!, surface),
+    ];
+    c.set(`tone.${name}.bg`, tint);
+    let fg = nudge(ok(light ? 0.38 : 0.88, ch * 0.85, h), [...S, ...tints()], 4.5);
+    if (minContrast(fg, [...S, ...tints()]) < 4.5) {
+      // The text cannot pass on both the page and the tint: fade the tint toward the page.
+      fg = nudge(fg, S, 4.5);
+      c.set(`tone.${name}.bg`, soften(tint, canvas, fg, 4.5));
+    }
+    c.set(`tone.${name}.fg`, fg);
+    c.set(`tone.${name}.icon`, fg);
+    c.set(`tone.${name}.border`, nudge(ok(light ? 0.6 : 0.58, ch, h), S, 3));
+  }
+
+  for (const [name, hue] of Object.entries(DATA_HUES)) {
+    const brown = name === 'brown';
+    const [h, ch] = hc(hue, brown ? 0.1 : 0.17);
+    const l = light ? (brown ? 0.5 : 0.58) : brown ? 0.64 : 0.7;
+    c.set(`data.categorical.${name}`, nudge(ok(l, ch, h), [canvas, surface], 3));
+  }
+  c.set(
+    'data.neutral',
+    nudge(
+      ok(light ? 0.6 : 0.62, Math.min(Math.max(nc, 0.01), 0.03), tintHue),
+      [canvas, surface],
+      3,
+    ),
+  );
+  for (const [name, hue] of Object.entries(RAMP_HUES))
+    RAMP_L.forEach((l, i) => {
+      const [h, ch] = hc(hue, RAMP_C[i]!);
+      c.set(`data.${name}.${i + 1}`, ok(l, ch, h));
+    });
+
+  for (const [role, source] of Object.entries(SYNTAX)) c.set(`syntax.${role}`, c.get(source)!);
+  c.set('syntax.background', c.get('bg.subtle')!);
+  c.set('syntax.diff-header', c.get('bg.subtle')!);
+}
+
+/**
+ * Audits the derived roles (tones, data, syntax) the way auditPalette audits the core
+ * ones; returns the failures.
+ */
+export function auditExtendedRoles(c: RoleColors): string[] {
+  const canvas = c.get('bg.canvas')!;
+  const surface = flat(c.get('bg.surface')!, canvas);
+  const S = textSurfaces(c);
+  const out: string[] = [];
+  const check = (fg: string, bgs: Rgba[], min: number, what: string) => {
+    const r = minContrast(c.get(fg)!, bgs);
+    if (r < min) out.push(`${fg} on ${what} = ${r.toFixed(2)} < ${min}`);
+  };
+  for (const name of Object.keys(TONE_HUES)) {
+    const bg = c.get(`tone.${name}.bg`)!;
+    check(`tone.${name}.fg`, S, 4.5, 'surfaces');
+    check(`tone.${name}.fg`, [over(bg, canvas), over(bg, surface)], 4.5, `tone.${name}.bg`);
+    check(`tone.${name}.icon`, S, 3, 'surfaces');
+    check(`tone.${name}.border`, S, 3, 'surfaces');
+  }
+  for (const name of Object.keys(DATA_HUES))
+    check(`data.categorical.${name}`, [canvas, surface], 3, 'canvas/surface');
+  check('data.neutral', [canvas, surface], 3, 'canvas/surface');
+  for (const name of Object.keys(RAMP_HUES))
+    for (let i = 1; i < RAMP_L.length; i++) {
+      const a = hexToOklch(hexOf(c.get(`data.${name}.${i}`)!)).l;
+      const b = hexToOklch(hexOf(c.get(`data.${name}.${i + 1}`)!)).l;
+      if (!(a > b)) out.push(`data.${name}.${i + 1} is not darker than step ${i}`);
+    }
+  const code = flat(c.get('syntax.background')!, canvas);
+  for (const role of Object.keys(SYNTAX))
+    if (!role.endsWith('-marker')) check(`syntax.${role}`, [code], 4.5, 'syntax.background');
+  for (const role of ['added-marker', 'removed-marker'])
+    check(`syntax.${role}`, [code], 3, 'syntax.background');
+  return out;
 }
 
 const hexA = (c: Rgba): string => {
@@ -200,6 +385,12 @@ export function generateTheme(seed: ThemeSeed): GeneratedTheme {
     '--und-scale-accent-contrast': 'var(--und-fg-on-accent)',
     '--und-link-visited': 'var(--und-link-default)',
     '--und-color-accent': 'var(--und-accent-fg)',
+    // The chart palette follows the derived categorical colours.
+    ...Object.fromEntries(
+      Object.keys(DATA_HUES)
+        .slice(0, 8)
+        .map((h, i) => [`--und-dataviz-${i + 1}`, `var(--und-data-categorical-${h})`]),
+    ),
   };
   const scheme = modes.length === 1 ? modes[0]! : 'light dark';
   const lines = [
@@ -218,6 +409,8 @@ export function generateTheme(seed: ThemeSeed): GeneratedTheme {
   const failures = [
     ...auditPalette(per.light).map((f) => `light: ${f}`),
     ...auditPalette(per.dark).map((f) => `dark: ${f}`),
+    ...auditExtendedRoles(per.light).map((f) => `light: ${f}`),
+    ...auditExtendedRoles(per.dark).map((f) => `dark: ${f}`),
   ];
   return { name: seed.name, colors, properties, css, failures };
 }

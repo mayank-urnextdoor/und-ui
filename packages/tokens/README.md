@@ -107,6 +107,14 @@ The result is one `:where([data-und-theme="brand"])` block with `light-dark()` c
 roles below; load it after `@und-ui/tokens/css`. Pure functions, no DOM or file system. Seeds are
 validated (hex colours, safe font lists), so a seed cannot break out of the CSS block.
 
+Tones (`tone-<hue>-bg/border/icon/fg` for blue, cyan, gray, green, orange, pink, purple, red,
+teal, yellow), data colours (`data-categorical-*`, `data-neutral`, the sequential
+`data-<ramp>-1..5` ramps and the `dataviz-1..8` series) and syntax colours (`syntax-*`) are derived
+from the seeds too, so nothing falls back to Nabh: hues stay fixed (a blue tag stays blue), chroma
+follows the accent, gray follows the neutral tint, and lightness is placed for your canvas. They
+are AA-checked like the rest (`auditExtendedRoles`): tone and syntax text 4.5:1 on every surface and
+on its own tint, borders, icons and chart colours 3:1, ramps strictly light to dark.
+
 ### Token map (new in 0.3)
 
 Old names keep working: palette themes write their colours into the existing roles (`bg-canvas`,
