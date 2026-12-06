@@ -8,7 +8,7 @@ import 'harness.dart';
 
 void main() {
   group('UndThemeData', () {
-    test('all six themes resolve light and dark from the tokens', () {
+    test('all 14 themes resolve light and dark from the tokens', () {
       for (final UndThemeName name in UndThemeName.values) {
         final UndThemeData light = UndThemeData.of(name);
         final UndThemeData dark = UndThemeData.of(
@@ -16,12 +16,12 @@ void main() {
           brightness: Brightness.dark,
         );
         expect(dark.brightness, Brightness.dark, reason: name.name);
-        if (name == UndThemeName.raat) {
-          expect(light.darkOnly, isTrue);
+        if (name == UndThemeName.raat || name == UndThemeName.gothic) {
+          expect(light.darkOnly, isTrue, reason: name.name);
           expect(
             light.brightness,
             Brightness.dark,
-            reason: 'Raat is dark-only',
+            reason: '${name.name} is dark-only',
           );
         } else {
           expect(light.brightness, Brightness.light, reason: name.name);
@@ -29,6 +29,34 @@ void main() {
         }
       }
     });
+
+    test(
+      'the 14 themes are all present, Nabh first, only Raat and Gothic dark-only',
+      () {
+        expect(UndThemeName.values.length, 14);
+        expect(UndThemeName.values.first, UndThemeName.nabh);
+        expect(
+          UndThemeName.values
+              .where((UndThemeName n) => UndThemeData.of(n).darkOnly)
+              .toSet(),
+          <UndThemeName>{UndThemeName.raat, UndThemeName.gothic},
+        );
+        for (final UndThemeName n in <UndThemeName>[
+          UndThemeName.neutral,
+          UndThemeName.stone,
+          UndThemeName.butter,
+          UndThemeName.chocolate,
+          UndThemeName.matcha,
+          UndThemeName.y2k,
+        ]) {
+          expect(
+            UndThemeData.of(n).colors,
+            isNot(UndThemeData.of(UndThemeName.nabh).colors),
+            reason: n.name,
+          );
+        }
+      },
+    );
 
     test('themes have distinct accents, radii and densities', () {
       final Set<Color> accents = <Color>{
@@ -113,7 +141,7 @@ void main() {
       expect(seen.control.md, 44);
     });
 
-    testWidgets('falls back to Ujala without a scope', (
+    testWidgets('falls back to Nabh without a scope', (
       WidgetTester tester,
     ) async {
       late UndThemeData seen;
@@ -125,7 +153,7 @@ void main() {
           },
         ),
       );
-      expect(seen.name, UndThemeName.ujala);
+      expect(seen.name, UndThemeName.nabh);
     });
 
     Future<void> pumpTheme(
