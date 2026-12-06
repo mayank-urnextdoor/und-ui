@@ -22,6 +22,7 @@ import { readFileSync } from 'node:fs';
  * @typedef {object} Component
  * @property {string} tagName
  * @property {string} className
+ * @property {string} packageName    Package that ships the element (`@und-ui/core`, `@und-ui/charts` ...)
  * @property {string} entry          Side-effect module that defines the element
  * @property {string} summary
  * @property {ComponentProp[]} props
@@ -151,6 +152,7 @@ export function getComponents(manifest, options = {}) {
       components.push({
         tagName,
         className: declaration.name,
+        packageName,
         entry: `${packageName}/${tagName.replace(/^und-/, '')}.js`,
         summary: declaration.summary ?? declaration.description ?? '',
         props,

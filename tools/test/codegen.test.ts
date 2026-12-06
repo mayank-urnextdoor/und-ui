@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { findModel, getComponents, pascalCase, safeEventType } from '../codegen/manifest.mjs';
 import { angular, react, solid, svelte, vue } from '../codegen/targets.mjs';
-import { run } from '../codegen/wrappers.mjs';
+import { MANIFESTS, run } from '../codegen/wrappers.mjs';
 import { validateSpecs } from '../validate-specs.mjs';
 
 /** A manifest with an event, so event mapping is covered before a real component emits one. */
@@ -133,6 +133,64 @@ describe('framework generators', () => {
   });
 });
 
+describe('optional packages (subpath entries)', () => {
+  const extra = getComponents(fixture, { packageName: '@und-ui/extra' });
+  const options = { entry: 'extra', packageName: '@und-ui/extra' };
+
+  it('imports the element and its types from the optional package', () => {
+    expect(extra[0]?.entry).toBe('@und-ui/extra/switch.js');
+    const file = react(extra, options)['und-switch.ts'];
+    expect(file).toContain("import '@und-ui/extra/switch.js';");
+    expect(file).toContain("from '@und-ui/extra';");
+    expect(file).toContain("from '../shared.js';");
+    expect(file).toContain('Source: @und-ui/extra custom-elements.json');
+  });
+
+  it('reuses the main entry shared files and names its exports per entry', () => {
+    const r = react(extra, options);
+    expect(r['shared.ts']).toBeUndefined();
+    expect(r['jsx.ts']).toContain('export interface UndExtraIntrinsicElements');
+    const v = vue(extra, options);
+    expect(v['native-listeners.ts']).toBeUndefined();
+    expect(v['und-switch.ts']).toContain("from '../native-listeners.js';");
+    expect(v['index.ts']).toContain('export const undExtraTagNames');
+    expect(v['index.ts']).toContain('export const UndUiExtra: Plugin');
+    expect(v['index.ts']).not.toContain('isUndCustomElement');
+    const a = angular(extra, options);
+    expect(a['index.ts']).toContain('export const UND_UI_EXTRA_COMPONENTS');
+    expect(svelte(extra, options)['elements.ts']).toContain('export const undExtraTagNames');
+    expect(solid(extra, options)['elements.ts']).toContain('export const undExtraTagNames');
+  });
+
+  it('writes each optional package to src/generated/<entry> and keeps it on cleanup', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'und-cem-'));
+    const core = join(dir, 'core.json');
+    const other = join(dir, 'extra.json');
+    writeFileSync(core, JSON.stringify(fixture));
+    writeFileSync(other, JSON.stringify(fixture));
+    const outRoot = mkdtempSync(join(tmpdir(), 'und-out-'));
+    const sources = [
+      { packageName: '@und-ui/core', manifest: core },
+      { packageName: '@und-ui/charts', manifest: other, entry: 'charts' },
+    ];
+    run({ targets: ['vue'], check: false, outRoot, sources });
+    expect(readFileSync(join(outRoot, 'vue/src/generated/charts/index.ts'), 'utf8')).toContain(
+      'UndUiCharts',
+    );
+    expect(run({ targets: ['vue'], check: true, outRoot, sources })).toEqual([]);
+  });
+
+  it('covers charts and richtext (with its Angular forms accessor)', () => {
+    expect(MANIFESTS.map((m) => m.entry)).toEqual([undefined, 'charts', 'richtext']);
+    const forms = readFileSync(
+      join(__dirname, '../../packages/angular/src/generated/richtext/forms.ts'),
+      'utf8',
+    );
+    expect(forms).toContain('export const UND_UI_RICHTEXT_FORMS');
+    expect(forms).toContain('UndRichTextEditorValueAccessor');
+  });
+});
+
 describe('repository state', () => {
   // Compiles the schema and parses every spec; slow on loaded hosts.
   it('specs validate and match the committed manifest', () => {
@@ -179,6 +237,7 @@ describe('two-way binding (form controls)', () => {
   const field = {
     tagName: 'und-text-field',
     className: 'UndTextField',
+    packageName: '@und-ui/core',
     entry: '@und-ui/core/text-field.js',
     summary: 'A text field.',
     props: [prop('value'), prop('disabled', 'boolean')],
