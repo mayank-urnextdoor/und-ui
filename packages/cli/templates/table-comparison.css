@@ -1,7 +1,14 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-.tpl-table-comparison { max-inline-size: 60rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; display: grid; gap: var(--und-space-4); color: var(--und-fg-default); }
-.tpl-table-comparison__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--und-space-3); }
-.tpl-table-comparison__cols { display: flex; flex-wrap: wrap; gap: var(--und-space-4); }
-.tpl-table-comparison__group th { background: var(--und-bg-subtle); text-align: start; font-weight: 600; }
-.tpl-table-comparison [data-plan][hidden] { display: none; }
-.tpl-table-comparison[data-marking] td[data-best] { background: color-mix(in oklab, var(--und-status-success-solid) 16%, transparent); font-weight: 600; }
+.tpl-table-comparison { display: grid; gap: var(--und-space-4); max-inline-size: 76rem; margin-inline: auto; padding: var(--und-space-6); box-sizing: border-box; }
+.tpl-table-comparison__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--und-space-3); }
+.tpl-table-comparison__group > th { background: var(--und-bg-subtle); }
+.tpl-table-comparison__gbtn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: var(--und-space-2); font-weight: var(--und-font-weight-semibold); }
+.tpl-table-comparison__gbtn:focus-visible { outline: 2px solid var(--und-focus-ring); outline-offset: 2px; }
+.tpl-table-comparison__gbtn und-icon { transition: transform 0.15s; }
+.tpl-table-comparison__gbtn[aria-expanded="false"] und-icon { transform: rotate(-90deg); }
+.tpl-table-comparison__colhead { display: inline-flex; align-items: center; gap: var(--und-space-1); }
+.tpl-table-comparison[data-best] td[data-best] { font-weight: var(--und-font-weight-semibold); background: var(--und-bg-success-subtle, var(--und-bg-subtle)); }
+.tpl-table-comparison__score { display: inline-flex; align-items: center; gap: var(--und-space-2); min-inline-size: 7rem; }
+.tpl-table-comparison__score und-progress { flex: 1; }
+.tpl-table-comparison [hidden] { display: none; }
+@media (max-width: 40rem) { .tpl-table-comparison { padding: var(--und-space-4); } }

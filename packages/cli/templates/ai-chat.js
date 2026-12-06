@@ -54,7 +54,7 @@ if (root) {
     else toast('Rename is not available in this demo.');
   });
   const mode = $('[data-mode]');
-  mode.addEventListener('und-change', () => composer.setAttribute('placeholder', mode.value === 'edit' ? 'Describe your edit' : 'Ask anything'));
+  mode.addEventListener('change', () => composer.setAttribute('placeholder', mode.value === 'edit' ? 'Describe your edit' : 'Ask anything'));
 
   const add = (variant, author, text, streaming) => {
     const m = document.createElement('und-chat-message');
