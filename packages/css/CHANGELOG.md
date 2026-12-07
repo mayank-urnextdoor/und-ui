@@ -1,5 +1,47 @@
 # @und-ui/css
 
+## 0.4.0
+
+### Minor Changes
+
+- 46812a8: **Buttons, basics, overlays and navigation match the Astryx docs.**
+  
+  - `und-button` has no border; the destructive variant is soft, ghost buttons use the text ink, a pressed toggle is a soft fill and grouped buttons are split by 1 px dividers. `und-toggle-button-group` now defaults to `variant="separated"` (4 px apart). Small buttons (`size="sm"`, `.und-button--sm`) use 14 px text and 12 px side padding.
+  - `und-badge` (`.und-badge`): `variant` is now unset by default, so status tones render solid; set `variant="soft"` or `variant="outline"` for the previous looks. Badges are 20 px high with no border.
+  - `und-heading` levels 1 to 6 map to `--und-type-heading-1` .. `--und-type-heading-6` (h4 is 14 px semibold). `und-divider` has no outer margin; space it with the layout around it.
+  - `und-token` is 24 px with the inner radius; `und-nav-icon` is 32 px; `und-spinner` sizes are 14/20/24/36; the circle `und-skeleton` fits its host; `und-citation` numbers have no brackets; `und-code` has no chrome; `und-link` inherits its weight; `und-blockquote` has a 2 px rule.
+  - `und-dialog` shows no focus ring when opened by pointer or script and has a 12 px header inset. `und-toaster` picks up toasts added before `und-toast` was defined. A ghost or link `und-button` slotted into a toast takes the toast's ink (white on the default inverted card).
+  - Tabs, tab menu, nav items, pagination and menus use 32 px rows with a 20 px line and medium labels; `und-stepper` fits five steps in one row.
+- 65c54f7: **Forms A match the Astryx docs.** `checkbox` and `checkbox-list`: 6 px box radius, a 14 px check (1.5 stroke on a 10 grid), no mark drawn while unchecked; list rows are square with a hairline divider and an 8 px gutter, and a description now centres the control across both lines. `radio`, `radio-group` and `radio-list`: 4 px gap under the label, 8 px between options, no gap between a label and its description, and `radio-list` rows are bare (padding, radius and hover are opt-in through `--und-radio-list-padding`, `--und-radio-list-radius`, `--und-radio-list-hover`). `segmented-control`: a 4 px track inset with 2 px between segments. `file-input` is one 32 px row with an upload icon and "Drag files here or click to browse" (the native input covers it invisibly, so keyboard, forms and drops are unchanged). `number-input` steppers use a 1.5 stroke in the muted icon colour. `selectable-card` padding is 12 px. `form-field` styles a bare native `input`, `select` or `textarea` placed straight inside it. `indicator` uses the inner radius.
+- 5177823: **Select, combobox, multi-select, typeahead, tokenizer, date and time fields, calendar and power search follow the Astryx look.** Field boxes are 32px high with a 20px line, a 16px chevron (a clip-path glyph, no image) and the Astryx hover and focus ring. The listbox, calendar popover and power-search tokens use 12px corners, the low shadow and no border; options are 32px rows with 10px corners, a `--und-bg-hover` active fill and a trailing check, and `und-multi-select` options lead with a 24px checkbox. The single select opens with its chosen row over the trigger when the list fits. The calendar button of `und-date-input` and `und-date-range-input` leads the field, `und-time-input` shows a clock, and `und-date-time-input` keeps one label for both parts. An empty `und-date-range-input` reads "Select date range" until focused (new `placeholder` property, default from the `selectRange` date string). An `<option hidden>` in `und-select` is a placeholder row that is not listed, and `<option selected>` children of `und-tokenizer` are its first tokens. `und-typeahead` drops the chevron.
+- 9fc6cde: **Data, content, chat and layout components match the Astryx docs.**
+  
+  - Cards (`und-card`, `und-clickable-card`, `.und-card`) have 12 px of padding (it was 16), border included, and a 17/24 bold heading. The `muted` variant fills with `--und-bg-subtle`. A table placed in a card runs to the card's edges.
+  - `und-accordion` and `und-collapsible` headers use the large type (17/24, semibold) trimmed to a 17 px chevron in the muted icon colour. Divided rows have 8 px of padding and hairlines between items only. New `variant="card"` on `und-accordion` (`.und-accordion--card`) draws every item as its own card, 8 px apart. New `--und-accordion-line-height`. `--und-accordion-trigger-height` no longer defaults to 48 px.
+  - `und-code-block` no longer repeats the language when the heading already ends with it (`heading="app.ts — ts"`), and shows no label for `plaintext`. It reads the `--und-syntax-*` colours (background, header title, code, line numbers and token colours) and has a 10 px radius.
+  - `und-chat-message` shows the author in the metadata row after the time, at regular weight (it was a semibold line above the bubble). The `header` part stays, empty.
+  - `und-chat-composer` uses `--und-radius-chat` and a 22 px text line.
+  - `und-list-item` and `und-item` descriptions use the supporting type (12/20); list-item descriptions stay on one line. List rows are square inside `dividers` lists.
+  - `und-metadata-list` labels are medium weight (500).
+  - `und-alert` and `und-banner` text uses the strong status inks (`--und-status-*-fg-strong`); alerts have a 12 px row gap.
+  - `und-table` header cells are semibold and the table itself paints no background.
+  - `und-layout` side panels hug their content with 16 px of padding (set `--und-layout-start-width` / `--und-layout-end-width` for a fixed width). `und-section` has 20 px of padding by default and its `muted` variant fills with `--und-bg-subtle`. `und-toolbar` is square by default.
+  - `und-tree-list` chevrons are 16 px with a 2 px stroke.
+  - `und-rich-text-editor` labels are semibold and toolbar icons are 16 px.
+- 6216287: **Neutral is the default theme** (it was Nabh). Un-themed pages now get the look of the Astryx docs: black and `#474747` text, a near-black `#1b1b1b` accent, 6, 10 and 12 px radii, the Astryx status colours and shadows, a 3 px focus offset, a 125 ms fast duration and Figtree. `@und-ui/tokens/css/base.css` and `css/tokens.css` carry Figtree's `@font-face` rules (`font-display: swap`); the font files ship in `@und-ui/tokens/fonts/`. Nabh stays available: load `css/themes/nabh.css` and set `data-und-theme="nabh"`. SwiftUI, Compose, Flutter and React Native default to Neutral too.
+  
+  In the palette themes the component-facing text roles read the element type scale: `--und-text-body-md-*` and `body-sm` 14/20, `label-md` 14/20, `caption` 12/20, `heading-sm` 17/24, `heading-md` 20/28, `heading-lg` 24/32. Component hosts (and the `@und-ui/css` component roots) now set the body face, size, line height and text colour themselves instead of inheriting the page's; inline text elements and layout primitives still inherit.
+- 988d810: **Parity round 2: app shell, navigation, tabs and pagination match the Astryx docs.**
+  
+  - `und-app-shell` takes `variant="elevated"` (`.und-app-shell--elevated`): the panel sits on the page wash at a side nav's width and the main area is a raised surface, rounded at its leading corner under a header. The wide layout's panel and main row now fills the shell height.
+  - `und-side-nav-heading` takes `variant="title"` (`.und-side-nav__heading--title`) and an `icon` slot for an app heading. Side nav icons are 16 px.
+  - `und-top-nav` has `start` and `end` slots (parts `start`, `end`; `.und-top-nav__start`, `.und-top-nav__end`) for the product name and trailing actions.
+  - `und-tabs` and `und-tab-menu`: the rail under a horizontal list is opt-in with the new `divider` attribute (`.und-tabs--divider`, `.und-tab-menu--divider`); the geometry is unchanged.
+  - `und-resize-handle` shows its grab pill at rest; `hover-pill` restores the hover, focus and drag only pill.
+  - `und-citation` has an `icon` slot for the label variant.
+  - `und-pagination`: 20 px chevrons in square previous and next buttons, 8 px dots in the accent color, unpadded status text and an en dash in the default count label.
+  - `und-nav-icon` glyphs are 16 px; the dialog close icon is 16 px; a table in a card bleeds under the card border; a bare table has no border width.
+
 ## 0.3.2
 
 ### Patch Changes

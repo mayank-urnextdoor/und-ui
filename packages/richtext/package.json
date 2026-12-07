@@ -1,6 +1,6 @@
 {
   "name": "@und-ui/richtext",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "UND UI rich text: a small, security-first rich text editor web component (und-rich-text-editor) with a toolbar, Markdown shortcuts, autolinks and an allowlist sanitizer; form value is sanitized HTML (and optionally Markdown).",
   "license": "MIT",
   "keywords": [

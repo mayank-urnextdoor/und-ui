@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Tokens from `@und-ui/tokens` 0.4.0: Neutral (the Astryx look, Figtree) is now the default theme and Nabh is optional; version kept in step with the JS and Swift packages.
+
 ## 0.3.2
 
 - Tokens from `@und-ui/tokens` 0.3.2 (no colour changes); version kept in step with the JS and Swift packages.

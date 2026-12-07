@@ -1,5 +1,12 @@
 # @und-ui/cli
 
+## 0.4.0
+
+### Patch Changes
+
+- Updated dependencies [6216287]
+  - @und-ui/tokens@0.4.0
+
 ## 0.3.2
 
 ### Patch Changes

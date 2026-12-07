@@ -1,6 +1,6 @@
 {
   "name": "@und-ui/cli",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "The UND UI command line: set up a project for any stack, add components, read component docs offline, list and copy page templates, create themes and check an install. JSON output for coding agents.",
   "license": "MIT",
   "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/cli#readme",

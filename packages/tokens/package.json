@@ -1,6 +1,6 @@
 {
   "name": "@und-ui/tokens",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "UND UI design tokens: DTCG 2025.10 source, OKLCH palette and spring generators, and generated CSS, SCSS, JS/TS, JSON, Tailwind v4, Swift, Kotlin (Compose), Dart (Flutter), React Native and Android outputs.",
   "license": "MIT",
   "homepage": "https://github.com/mayank-urnextdoor/und-ui/tree/main/packages/tokens#readme",

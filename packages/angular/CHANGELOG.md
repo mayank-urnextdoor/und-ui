@@ -1,5 +1,32 @@
 # @und-ui/angular
 
+## 0.4.0
+
+### Minor Changes
+
+- 988d810: **Parity round 2: app shell, navigation, tabs and pagination match the Astryx docs.**
+  
+  - `und-app-shell` takes `variant="elevated"` (`.und-app-shell--elevated`): the panel sits on the page wash at a side nav's width and the main area is a raised surface, rounded at its leading corner under a header. The wide layout's panel and main row now fills the shell height.
+  - `und-side-nav-heading` takes `variant="title"` (`.und-side-nav__heading--title`) and an `icon` slot for an app heading. Side nav icons are 16 px.
+  - `und-top-nav` has `start` and `end` slots (parts `start`, `end`; `.und-top-nav__start`, `.und-top-nav__end`) for the product name and trailing actions.
+  - `und-tabs` and `und-tab-menu`: the rail under a horizontal list is opt-in with the new `divider` attribute (`.und-tabs--divider`, `.und-tab-menu--divider`); the geometry is unchanged.
+  - `und-resize-handle` shows its grab pill at rest; `hover-pill` restores the hover, focus and drag only pill.
+  - `und-citation` has an `icon` slot for the label variant.
+  - `und-pagination`: 20 px chevrons in square previous and next buttons, 8 px dots in the accent color, unpadded status text and an en dash in the default count label.
+  - `und-nav-icon` glyphs are 16 px; the dialog close icon is 16 px; a table in a card bleeds under the card border; a bare table has no border width.
+
+### Patch Changes
+
+- Updated dependencies [46812a8]
+- Updated dependencies [65c54f7]
+- Updated dependencies [5177823]
+- Updated dependencies [9fc6cde]
+- Updated dependencies [6216287]
+- Updated dependencies [988d810]
+  - @und-ui/core@0.4.0
+  - @und-ui/richtext@0.4.0
+  - @und-ui/charts@0.4.0
+
 ## 0.3.2
 
 ### Patch Changes

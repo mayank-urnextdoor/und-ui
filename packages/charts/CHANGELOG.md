@@ -1,5 +1,17 @@
 # @und-ui/charts
 
+## 0.4.0
+
+### Patch Changes
+
+- Updated dependencies [46812a8]
+- Updated dependencies [65c54f7]
+- Updated dependencies [5177823]
+- Updated dependencies [9fc6cde]
+- Updated dependencies [6216287]
+- Updated dependencies [988d810]
+  - @und-ui/core@0.4.0
+
 ## 0.3.2
 
 ### Patch Changes
