@@ -9,7 +9,13 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import '@und-ui/core/collapsible.js';
 import type { UndCollapsible } from '@und-ui/core';
 import collapsibleCss from '../src/components/collapsible.css?raw';
-import componentStyles from '../../core/src/components/accordion/accordion.styles.ts?raw';
+import accordionStyles from '../../core/src/components/accordion/accordion.styles.ts?raw';
+
+/** The accordion styles without the accordion-only rules (divided rows, cards). */
+const componentStyles = accordionStyles.replace(
+  /\/\* Accordion only[\s\S]*?End accordion only\. \*\//,
+  '',
+);
 
 const sheet = new CSSStyleSheet();
 

@@ -54,7 +54,7 @@
   .und-metadata-list__label {
     color: var(--und-metadata-list-label-color, var(--und-fg-muted, #62646e));
     font-size: var(--und-text-body-sm-size, 0.875rem);
-    font-weight: var(--und-metadata-list-label-weight, 400);
+    font-weight: var(--und-metadata-list-label-weight, var(--und-font-weight-medium, 500));
     overflow-wrap: anywhere;
   }
 

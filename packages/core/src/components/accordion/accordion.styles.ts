@@ -11,6 +11,12 @@ export const accordionStyles = css`
     :host([hidden]) {
       display: none;
     }
+
+    :host([variant='card']) {
+      display: flex;
+      flex-direction: column;
+      gap: var(--und-space-2, 0.5rem);
+    }
   }
 `;
 
@@ -23,45 +29,73 @@ export const accordionStyles = css`
 export const accordionLightStyles = css`
   @layer und.components {
     :where(und-accordion) > details {
-      border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
-      color: var(--und-fg-default, #1b1d22);
+      color: var(--und-fg-default, #000);
     }
 
-    :where(und-accordion) > details[open] {
-      padding-block-end: var(--und-accordion-panel-padding, 1rem);
+    :where(und-accordion) > details + details {
+      border-block-start: var(--und-border-width, 1px) solid var(--und-border-subtle, #00000014);
     }
 
+    /* The header text sits on a line box taller than the chevron; negative
+       margins trim it to the chevron's height, as Astryx trims the label. */
     :where(und-accordion) > details > summary {
+      --_size: var(--und-accordion-font-size, var(--und-type-large-size, 1.0625rem));
+      /* The chevron keeps the large type size whatever the header size. */
+      --_chev: var(--und-type-large-size, 1.0625rem);
+      --_trim: calc(
+        (
+            var(--_chev) - var(--_size) *
+              var(--und-accordion-line-height, var(--und-type-large-leading, 1.4118))
+          ) /
+          2
+      );
+
       box-sizing: border-box;
       display: flex;
       gap: var(--und-space-2, 0.5rem);
       align-items: center;
       justify-content: space-between;
-      min-block-size: var(--und-accordion-trigger-height, 3rem);
-      padding-block: 0.5rem;
+      min-block-size: var(--und-accordion-trigger-height, 0);
+      margin-block: var(--_trim);
+      padding-block: 0;
       padding-inline: 0;
-      font-size: var(--und-accordion-font-size, var(--und-text-body-lg-size, 1.125rem));
-      font-weight: var(--und-accordion-font-weight, 600);
-      line-height: 1.5;
+      font-size: var(--_size);
+      font-weight: var(--und-accordion-font-weight, var(--und-type-large-weight, 600));
+      line-height: var(--und-accordion-line-height, var(--und-type-large-leading, 1.4118));
       list-style: none;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    :where(und-accordion) > details[open] > summary {
+      margin-block-end: calc(var(--und-space-1, 0.25rem) + var(--_trim));
+    }
+
+    :where(und-accordion) > details > summary + * {
+      margin-block-start: 0;
+    }
+
+    :where(und-accordion) > details > :last-child:not(summary) {
+      margin-block-end: 0;
     }
 
     :where(und-accordion) > details > summary::-webkit-details-marker {
       display: none;
     }
 
+    /* A chevron drawn at the Astryx icon's size (1em box, 2/24 stroke). */
     :where(und-accordion) > details > summary::after {
+      box-sizing: border-box;
       flex: none;
-      inline-size: 0.5em;
-      block-size: 0.5em;
-      margin-inline-end: 0.25em;
-      border-block-end: 2px solid currentcolor;
-      border-inline-end: 2px solid currentcolor;
+      inline-size: calc(var(--_chev) * 0.36);
+      block-size: calc(var(--_chev) * 0.36);
+      margin-inline: calc(var(--_chev) * 0.32);
+      border-block-end: calc(var(--_chev) / 12) solid var(--und-icon-muted, #6a6a6a);
+      border-inline-end: calc(var(--_chev) / 12) solid var(--und-icon-muted, #6a6a6a);
       content: '';
       transform: translateY(-25%) rotate(45deg);
-      transition: transform var(--und-duration-fast, 120ms) ease;
+      transition: transform var(--und-duration-fast, 125ms)
+        var(--und-ease-standard, cubic-bezier(0.24, 1, 0.4, 1));
     }
 
     :where(und-accordion) > details > summary:dir(rtl)::after {
@@ -77,13 +111,34 @@ export const accordionLightStyles = css`
     }
 
     :where(und-accordion) > details > summary:hover {
-      color: var(--und-fg-default, #1b1d22);
+      color: var(--und-fg-default, #000);
     }
 
     :where(und-accordion) > details > summary:focus-visible {
-      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-      outline-offset: var(--und-focus-ring-offset, 2px);
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1b1b1b);
+      outline-offset: var(--und-focus-ring-offset, 3px);
     }
+
+    /* Accordion only (und-collapsible leaves these out). */
+
+    /* Divided rows (the default accordion): balanced padding around headers. */
+    :where(und-accordion:not([variant='card'])) > details > summary {
+      padding-block: var(--und-space-2, 0.5rem);
+    }
+
+    :where(und-accordion:not([variant='card'])) > details[open] {
+      padding-block-end: var(--und-accordion-panel-padding, var(--und-space-2, 0.5rem));
+    }
+
+    /* Cards: every item is its own card, 8px apart. */
+    :where(und-accordion[variant='card']) > details {
+      padding: calc(var(--und-space-3, 0.75rem) - var(--und-border-width, 1px));
+      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #00000014);
+      border-radius: var(--und-radius-container, 12px);
+      background-color: var(--und-bg-surface, #fff);
+    }
+
+    /* End accordion only. */
 
     @media (prefers-reduced-motion: reduce) {
       :where(und-accordion) > details > summary::after {
@@ -94,7 +149,7 @@ export const accordionLightStyles = css`
     @media (pointer: coarse) {
       :where(und-accordion) > details > summary {
         min-block-size: max(
-          var(--und-accordion-trigger-height, 3rem),
+          var(--und-accordion-trigger-height, 0px),
           var(--und-target-min-coarse, 44px)
         );
       }
@@ -107,6 +162,10 @@ export const accordionLightStyles = css`
 
       :where(und-accordion) > details > summary {
         color: ButtonText;
+      }
+
+      :where(und-accordion) > details > summary::after {
+        border-color: ButtonText;
       }
 
       :where(und-accordion) > details > summary:focus-visible {

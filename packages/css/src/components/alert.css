@@ -21,12 +21,12 @@
 @layer und.components {
   .und-alert {
     --_bg: var(--und-status-info-bg, #0082fb33);
-    --_fg: var(--und-status-info-fg, #042f97);
+    --_fg: var(--und-status-info-fg-strong, var(--und-status-info-fg, #042f97));
     --_accent: var(--und-status-info-solid, #0064e0);
 
     box-sizing: border-box;
     display: flex;
-    gap: var(--und-alert-gap, var(--und-space-2, 0.5rem));
+    gap: var(--und-alert-gap, var(--und-space-3, 0.75rem) var(--und-space-2, 0.5rem));
     align-items: flex-start;
     padding-block: var(--und-alert-padding-block, var(--und-space-3, 0.75rem));
     padding-inline: var(--und-alert-padding-inline, var(--und-space-4, 1rem));
@@ -41,19 +41,19 @@
 
   .und-alert--success {
     --_bg: var(--und-status-success-bg, #0b991f33);
-    --_fg: var(--und-status-success-fg, #09441f);
+    --_fg: var(--und-status-success-fg-strong, var(--und-status-success-fg, #09441f));
     --_accent: var(--und-status-success-solid, #0d8626);
   }
 
   .und-alert--warning {
     --_bg: var(--und-status-warning-bg, #e2a40033);
-    --_fg: var(--und-status-warning-fg, #753f07);
+    --_fg: var(--und-status-warning-fg-strong, var(--und-status-warning-fg, #753f07));
     --_accent: var(--und-status-warning-solid, #e9af08);
   }
 
   .und-alert--danger {
     --_bg: var(--und-status-danger-bg, #e3193b33);
-    --_fg: var(--und-status-danger-fg, #7b0210);
+    --_fg: var(--und-status-danger-fg-strong, var(--und-status-danger-fg, #7b0210));
     --_accent: var(--und-status-danger-solid, #e3193b);
   }
 

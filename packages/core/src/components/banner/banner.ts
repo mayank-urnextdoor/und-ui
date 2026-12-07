@@ -87,7 +87,7 @@ export class UndBanner extends UndElement {
 
       .banner {
         --_bg: var(--und-status-info-bg, #0082fb33);
-        --_fg: var(--und-status-info-fg, #042f97);
+        --_fg: var(--und-status-info-fg-strong, var(--und-status-info-fg, #042f97));
 
         box-sizing: border-box;
         display: flex;
@@ -128,17 +128,17 @@ export class UndBanner extends UndElement {
 
       :host([tone='success']) .banner {
         --_bg: var(--und-status-success-bg, #0b991f33);
-        --_fg: var(--und-status-success-fg, #09441f);
+        --_fg: var(--und-status-success-fg-strong, var(--und-status-success-fg, #09441f));
       }
 
       :host([tone='warning']) .banner {
         --_bg: var(--und-status-warning-bg, #e2a40033);
-        --_fg: var(--und-status-warning-fg, #753f07);
+        --_fg: var(--und-status-warning-fg-strong, var(--und-status-warning-fg, #753f07));
       }
 
       :host([tone='danger']) .banner {
         --_bg: var(--und-status-danger-bg, #e3193b33);
-        --_fg: var(--und-status-danger-fg, #7b0210);
+        --_fg: var(--und-status-danger-fg-strong, var(--und-status-danger-fg, #7b0210));
       }
 
       :host([tone='neutral']) .banner {

@@ -10,9 +10,11 @@ import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, 
 
 declare module 'svelte/elements' {
   export interface SvelteHTMLElements {
-    'und-accordion': Omit<SvelteHTMLAttributes<UndAccordionElement>, 'type'> & {
+    'und-accordion': Omit<SvelteHTMLAttributes<UndAccordionElement>, 'type' | 'variant'> & {
       /** `single` keeps at most one item open; `multiple` lets items open independently. */
       type?: UndAccordionElement['type'];
+      /** `divided` separates items with hairlines; `card` draws every item as its own card, 8px apart. */
+      variant?: UndAccordionElement['variant'];
     };
     'und-alert': Omit<SvelteHTMLAttributes<UndAlertElement>, 'tone' | 'live' | 'dismissible' | 'dismissLabel' | 'dismiss-label'> & {
       /** Color intent and default icon. */
@@ -412,7 +414,7 @@ declare module 'svelte/elements' {
     'und-chat-message': Omit<SvelteHTMLAttributes<UndChatMessageElement>, 'variant' | 'author' | 'time' | 'status' | 'text' | 'format' | 'bubble' | 'group' | 'divider' | 'streaming' | 'citations' | 'toolCalls' | 'strings'> & {
       /** Who the message is from. System messages are centred and muted. */
       variant?: UndChatMessageElement['variant'];
-      /** Display name of the author, shown above the bubble. */
+      /** Display name of the author, shown in the metadata row after the time. */
       author?: UndChatMessageElement['author'];
       /** When the message was sent: an ISO 8601 string or epoch milliseconds. Formatted with `Intl.DateTimeFormat` in the page language. */
       time?: UndChatMessageElement['time'];
@@ -542,7 +544,7 @@ declare module 'svelte/elements' {
       code?: UndCodeBlockElement['code'];
       /** Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar, and exposed to styles and a future highlighter; it does not change how the code is rendered in v1. */
       language?: UndCodeBlockElement['language'];
-      /** Title shown in the header (a file name, "Example"), before the language. */
+      /** Title shown in the header (a file name, "Example"), before the language (which is not added again when the title already ends with it). */
       heading?: UndCodeBlockElement['heading'];
       /** Code size: `md` (default, 14 px) or `sm` (12 px). */
       size?: UndCodeBlockElement['size'];
@@ -1917,7 +1919,7 @@ declare module 'svelte/elements' {
     'und-section': Omit<SvelteHTMLAttributes<UndSectionElement>, 'label' | 'padding' | 'paddingInline' | 'padding-inline' | 'paddingBlock' | 'padding-block' | 'paddingInlineStart' | 'padding-inline-start' | 'paddingInlineEnd' | 'padding-inline-end' | 'paddingBlockStart' | 'padding-block-start' | 'paddingBlockEnd' | 'padding-block-end' | 'variant' | 'tone' | 'dividers'> & {
       /** Accessible name of the region. Takes precedence over the heading text. */
       label?: UndSectionElement['label'];
-      /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px). */
+      /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `5` (20 px). */
       padding?: UndSectionElement['padding'];
       /** Inline (start and end) padding, a space step. Wins over `padding`. */
       paddingInline?: UndSectionElement['paddingInline'];

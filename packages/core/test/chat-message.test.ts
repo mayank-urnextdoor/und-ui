@@ -352,9 +352,9 @@ describe('und-chat-message', () => {
     await expectNoAxeViolations(el);
   });
 
-  it('places the author above the bubble and the avatar beside it', async () => {
+  it('places the author in the metadata row below the bubble, the avatar beside it', async () => {
     const el = await mount(
-      html`<und-chat-message author="Ravi Menon" text="Hello"
+      html`<und-chat-message author="Ravi Menon" text="Hello" time="2026-04-15T14:31:00"
         ><und-avatar slot="avatar" name="Ravi Menon" decorative></und-avatar
       ></und-chat-message>`,
     );
@@ -362,9 +362,9 @@ describe('und-chat-message', () => {
     const author = part(el, '.author')!.getBoundingClientRect();
     const bubble = part(el, '.bubble')!.getBoundingClientRect();
     const avatar = part(el, '.avatar')!.getBoundingClientRect();
-    expect(author.bottom).toBeLessThanOrEqual(bubble.top + 2);
+    expect(author.top).toBeGreaterThanOrEqual(bubble.bottom - 2);
+    expect(part(el, '.meta')!.contains(part(el, '.author'))).toBe(true);
     expect(avatar.right).toBeLessThanOrEqual(bubble.left);
-    expect(avatar.top).toBeGreaterThanOrEqual(author.top);
   });
 
   it('draws a divider system message', async () => {

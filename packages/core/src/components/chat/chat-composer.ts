@@ -68,7 +68,7 @@ export interface ChatDictationDetail {
  *
  * @cssprop [--und-chat-composer-min-height] - Minimum block size of the textarea.
  * @cssprop [--und-chat-composer-max-height] - Block size at which the textarea scrolls.
- * @cssprop [--und-chat-composer-radius] - Corner radius (default `--und-radius-3xl`).
+ * @cssprop [--und-chat-composer-radius] - Corner radius (default `--und-radius-chat`).
  * @cssprop [--und-chat-composer-padding] - Inner padding (default `--und-space-3`).
  * @cssprop [--und-chat-composer-button-size] - Size of the round send, stop and dictation buttons (default 2rem).
  * @cssprop [--und-chat-composer-border] - Border color with `elevation="low"` (default transparent).

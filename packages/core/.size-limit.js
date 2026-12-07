@@ -326,7 +326,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '1.85 kB',
+    limit: '2.19 kB',
   },
   {
     name: 'und-tabs + und-tab + und-tab-panel (excl. runtime)',
@@ -528,7 +528,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.19 kB',
+    limit: '4.39 kB',
   },
   {
     name: 'und-empty-state (excl. runtime)',
@@ -708,7 +708,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '1.65 kB',
+    limit: '1.99 kB',
   },
   {
     name: 'und-timer (excl. runtime)',

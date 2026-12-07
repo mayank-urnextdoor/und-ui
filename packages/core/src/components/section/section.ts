@@ -18,7 +18,7 @@ export type SectionVariant = 'section' | 'transparent' | 'muted';
  * the landmark list noisy.
  *
  * As in the Astryx Section it paints a surface background (`variant`) with
- * 16 px of padding by default, takes the spacing scale per axis or side, and
+ * 20 px of padding by default (the Astryx docs theme), takes the spacing scale per axis or side, and
  * can draw `dividers` on any side.
  *
  * @summary A page section that becomes a named region landmark when labelled.
@@ -31,7 +31,7 @@ export type SectionVariant = 'section' | 'transparent' | 'muted';
  * @csspart heading - The heading wrapper.
  * @csspart content - The content wrapper.
  *
- * @cssprop [--und-section-padding] - Inner padding (overrides `padding`; default 16 px).
+ * @cssprop [--und-section-padding] - Inner padding (overrides `padding`; default 20 px).
  * @cssprop [--und-section-gap] - Space between heading and content.
  * @cssprop [--und-section-background] - Background colour (overrides `variant` and `tone`).
  */
@@ -72,7 +72,7 @@ export class UndSection extends UndElement {
         gap: var(--und-section-gap, var(--und-gap-stack-md, 1rem));
         box-sizing: border-box;
         block-size: 100%;
-        padding: var(--und-section-padding, var(--und-space-4, 1rem));
+        padding: var(--und-section-padding, var(--und-space-5, 1.25rem));
         background-color: var(--und-section-background, var(--_bg));
       }
 
@@ -81,7 +81,7 @@ export class UndSection extends UndElement {
       }
 
       :host([variant='muted']) .section {
-        --_bg: var(--und-bg-muted, #0536590c);
+        --_bg: var(--und-bg-subtle, #f1f1f1);
       }
 
       /* Legacy \`tone\` wins over \`variant\`. */
@@ -127,7 +127,7 @@ export class UndSection extends UndElement {
   declare label: string | undefined;
 
   /**
-   * Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px).
+   * Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `5` (20 px).
    * @attr padding
    */
   declare padding: string | undefined;

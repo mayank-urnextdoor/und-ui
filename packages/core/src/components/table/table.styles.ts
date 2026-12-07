@@ -87,7 +87,6 @@ export const tableLightStyles = css`
       inline-size: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      background: var(--und-bg-surface, #fff);
       color: var(--und-fg-default, #1b1d21);
       font-size: var(--und-table-font-size, var(--und-text-body-sm-size, 0.875rem));
       line-height: var(--und-text-body-sm-lh, 1.45);
@@ -115,7 +114,7 @@ export const tableLightStyles = css`
       background: var(--und-table-header-bg, transparent);
       color: var(--und-fg-muted, #4a5059);
       font-size: var(--und-text-label-md-size, 0.875rem);
-      font-weight: var(--und-text-label-md-weight, 600);
+      font-weight: var(--und-font-weight-semibold, 600);
       vertical-align: bottom;
     }
 

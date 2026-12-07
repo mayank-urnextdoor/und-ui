@@ -13,7 +13,7 @@ export interface UndCodeBlockProps
   code?: UndCodeBlockElement['code'];
   /** Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar, and exposed to styles and a future highlighter; it does not change how the code is rendered in v1. */
   language?: UndCodeBlockElement['language'];
-  /** Title shown in the header (a file name, "Example"), before the language. */
+  /** Title shown in the header (a file name, "Example"), before the language (which is not added again when the title already ends with it). */
   heading?: UndCodeBlockElement['heading'];
   /** Code size: `md` (default, 14 px) or `sm` (12 px). */
   size?: UndCodeBlockElement['size'];

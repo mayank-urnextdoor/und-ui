@@ -10,7 +10,7 @@ export interface UndSectionProps
   extends Omit<HTMLAttributes<UndSectionElement>, 'label' | 'padding' | 'paddingInline' | 'paddingBlock' | 'paddingInlineStart' | 'paddingInlineEnd' | 'paddingBlockStart' | 'paddingBlockEnd' | 'variant' | 'tone' | 'dividers'> {
   /** Accessible name of the region. Takes precedence over the heading text. */
   label?: UndSectionElement['label'];
-  /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px). */
+  /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `5` (20 px). */
   padding?: UndSectionElement['padding'];
   /** Inline (start and end) padding, a space step. Wins over `padding`. */
   paddingInline?: UndSectionElement['paddingInline'];

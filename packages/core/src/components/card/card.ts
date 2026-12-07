@@ -61,7 +61,7 @@ export class UndCard extends UndElement {
       }
 
       .card {
-        --_pad: var(--und-card-padding, var(--und-inset-card, var(--und-space-4, 1rem)));
+        --_pad: var(--und-card-padding, var(--und-space-3, 0.75rem));
         --_bw: var(--und-border-width-thin, 1px);
         /* The border is drawn inside the padding: border + padding = the padding token. */
         --_inset: calc(var(--_pad) - var(--_bw));
@@ -94,7 +94,7 @@ export class UndCard extends UndElement {
         --_border: transparent;
         --_border-hover: transparent;
 
-        background-color: var(--und-card-bg, var(--und-bg-muted, #0536590c));
+        background-color: var(--und-card-bg, var(--und-bg-subtle, #f1f1f1));
       }
 
       :host([variant='transparent']) .card {
@@ -130,6 +130,20 @@ export class UndCard extends UndElement {
         inline-size: 100%;
       }
 
+      /* A table runs to the card's edges, as Astryx tables bleed through
+         the card padding (block edges only when it is the first or last child). */
+      ::slotted(und-table) {
+        margin-inline: calc(-1 * var(--_inset));
+      }
+
+      ::slotted(und-table:first-child) {
+        margin-block-start: calc(-1 * var(--_inset));
+      }
+
+      ::slotted(und-table:last-child) {
+        margin-block-end: calc(-1 * var(--_inset));
+      }
+
       .body {
         flex: 1 1 auto;
         color: var(--und-fg-default, #0a1317);
@@ -147,9 +161,9 @@ export class UndCard extends UndElement {
 
       .heading {
         margin: 0;
-        font-size: var(--und-card-heading-size, 1.0625rem);
-        font-weight: var(--und-font-weight-semibold, 600);
-        line-height: 1.4118;
+        font-size: var(--und-card-heading-size, var(--und-text-heading-sm-size, 1.0625rem));
+        font-weight: var(--und-text-heading-sm-weight, 700);
+        line-height: var(--und-text-heading-sm-lh, 1.4118);
       }
 
       .link {

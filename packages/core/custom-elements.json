@@ -20,11 +20,15 @@
               "name": "--und-accordion-font-weight"
             },
             {
-              "description": "Font size of headers.",
+              "description": "Font size of headers (17px by default).",
               "name": "--und-accordion-font-size"
             },
             {
-              "description": "Space below open content.",
+              "description": "Line height of headers (unitless).",
+              "name": "--und-accordion-line-height"
+            },
+            {
+              "description": "Space below open content (divided rows).",
               "name": "--und-accordion-panel-padding"
             }
           ],
@@ -54,6 +58,18 @@
               "description": "`single` keeps at most one item open; `multiple` lets items open\nindependently.",
               "attribute": "type",
               "default": "'multiple'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'divided' | 'card'"
+              },
+              "description": "`divided` separates items with hairlines; `card` draws every item as its\nown card, 8px apart.",
+              "attribute": "variant",
+              "default": "'divided'",
               "reflects": true
             },
             {
@@ -98,6 +114,16 @@
               "fieldName": "type",
               "attribute": "type",
               "default": "'multiple'"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'divided' | 'card'"
+              },
+              "description": "`divided` separates items with hairlines; `card` draws every item as its\nown card, 8px apart.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'divided'"
             }
           ],
           "superclass": {
@@ -6656,7 +6682,7 @@
               "name": "--und-chat-composer-max-height"
             },
             {
-              "description": "Corner radius (default `--und-radius-3xl`).",
+              "description": "Corner radius (default `--und-radius-chat`).",
               "name": "--und-chat-composer-radius"
             },
             {
@@ -7835,7 +7861,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "One message in a conversation: avatar, author name above a bubble, a\nmetadata line (time and delivery status) below it, optional tool calls,\nsources and actions. Content is the `text` property (plain or safe\nMarkdown) and/or the default slot.\n\nUser and assistant bubbles share one neutral fill; user messages sit at\nthe inline end with their avatar mirrored. `bubble=\"ghost\"` drops the fill\nbut keeps the padding (for long assistant answers), `group` tightens the\nsender-side corners of consecutive messages, and the system variant is a\nsmall centred notice (`divider` adds rules on both sides, for dates).\n\nFor streaming, set `streaming`, call `appendText(chunk)` for every chunk and\n`finish()` (or clear `streaming`) at the end. While nothing has arrived the\nbubble shows a typing indicator, then a cursor (both still under reduced\nmotion). On completion the element fires `und-message-complete`, which\n`und-chat-layout` turns into one screen reader announcement instead of a\nstream of partial updates.",
+          "description": "One message in a conversation: avatar, a bubble, a metadata line (time,\nauthor and delivery status) below it, optional tool calls,\nsources and actions. Content is the `text` property (plain or safe\nMarkdown) and/or the default slot.\n\nUser and assistant bubbles share one neutral fill; user messages sit at\nthe inline end with their avatar mirrored. `bubble=\"ghost\"` drops the fill\nbut keeps the padding (for long assistant answers), `group` tightens the\nsender-side corners of consecutive messages, and the system variant is a\nsmall centred notice (`divider` adds rules on both sides, for dates).\n\nFor streaming, set `streaming`, call `appendText(chunk)` for every chunk and\n`finish()` (or clear `streaming`) at the end. While nothing has arrived the\nbubble shows a typing indicator, then a cursor (both still under reduced\nmotion). On completion the element fires `und-message-complete`, which\n`und-chat-layout` turns into one screen reader announcement instead of a\nstream of partial updates.",
           "name": "UndChatMessage",
           "cssProperties": [
             {
@@ -7889,7 +7915,7 @@
               "name": "bubble"
             },
             {
-              "description": "The author row above the bubble.",
+              "description": "Empty row above the bubble (kept for styling compatibility; the author is in the metadata row).",
               "name": "header"
             },
             {
@@ -7972,7 +7998,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Display name of the author, shown above the bubble.",
+              "description": "Display name of the author, shown in the metadata row after the time.",
               "attribute": "author",
               "default": "''"
             },
@@ -8370,7 +8396,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Display name of the author, shown above the bubble.",
+              "description": "Display name of the author, shown in the metadata row after the time.",
               "fieldName": "author",
               "attribute": "author",
               "default": "''"
@@ -11898,7 +11924,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Title shown in the header (a file name, \"Example\"), before the language.",
+              "description": "Title shown in the header (a file name, \"Example\"), before the language\n(which is not added again when the title already ends with it).",
               "attribute": "heading"
             },
             {
@@ -12177,7 +12203,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Title shown in the header (a file name, \"Example\"), before the language.",
+              "description": "Title shown in the header (a file name, \"Example\"), before the language\n(which is not added again when the title already ends with it).",
               "fieldName": "heading",
               "attribute": "heading"
             },
@@ -12486,8 +12512,12 @@
               "name": "--und-accordion-font-weight"
             },
             {
-              "description": "Space below open content.",
-              "name": "--und-accordion-panel-padding"
+              "description": "Font size of the header (17px by default).",
+              "name": "--und-accordion-font-size"
+            },
+            {
+              "description": "Line height of the header (unitless).",
+              "name": "--und-accordion-line-height"
             }
           ],
           "slots": [
@@ -28996,11 +29026,11 @@
               "name": "--und-layout-content-width"
             },
             {
-              "description": "Width of the start panel (default 16rem).",
+              "description": "Width of the start panel (default: fits its content).",
               "name": "--und-layout-start-width"
             },
             {
-              "description": "Width of the end panel (default 16rem).",
+              "description": "Width of the end panel (default: fits its content).",
               "name": "--und-layout-end-width"
             },
             {
@@ -30735,7 +30765,7 @@
           "name": "UndListItem",
           "cssProperties": [
             {
-              "description": "Corner radius of the row fill.",
+              "description": "Corner radius of the row fill (square in a list with `dividers`).",
               "name": "--und-list-item-radius"
             },
             {
@@ -33004,7 +33034,7 @@
               "name": "--und-metadata-list-label-color"
             },
             {
-              "description": "Label font weight (default 400).",
+              "description": "Label font weight (default 500).",
               "name": "--und-metadata-list-label-weight"
             },
             {
@@ -42931,11 +42961,11 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A page section. A `<section>` is only a landmark (role `region`) when it\nhas an accessible name, so this element names itself from `label`, or from\nthe text of its `heading` slot. Without either it is a plain grouping\nelement and adds nothing to the landmark list.\n\nName only the sections that matter for navigation: too many regions make\nthe landmark list noisy.\n\nAs in the Astryx Section it paints a surface background (`variant`) with\n16 px of padding by default, takes the spacing scale per axis or side, and\ncan draw `dividers` on any side.",
+          "description": "A page section. A `<section>` is only a landmark (role `region`) when it\nhas an accessible name, so this element names itself from `label`, or from\nthe text of its `heading` slot. Without either it is a plain grouping\nelement and adds nothing to the landmark list.\n\nName only the sections that matter for navigation: too many regions make\nthe landmark list noisy.\n\nAs in the Astryx Section it paints a surface background (`variant`) with\n20 px of padding by default (the Astryx docs theme), takes the spacing scale per axis or side, and\ncan draw `dividers` on any side.",
           "name": "UndSection",
           "cssProperties": [
             {
-              "description": "Inner padding (overrides `padding`; default 16 px).",
+              "description": "Inner padding (overrides `padding`; default 20 px).",
               "name": "--und-section-padding"
             },
             {
@@ -42998,7 +43028,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px).",
+              "description": "Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `5` (20 px).",
               "attribute": "padding",
               "reflects": true
             },
@@ -43131,7 +43161,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px).",
+              "description": "Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `5` (20 px).",
               "fieldName": "padding",
               "attribute": "padding"
             },
@@ -63902,7 +63932,7 @@
         {
           "kind": "variable",
           "name": "toolbarStyles",
-          "default": "css` @layer und.components { :host { box-sizing: border-box; display: flex; flex-flow: row wrap; gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem)); align-items: center; padding: var(--und-toolbar-padding, 0); border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd); border-radius: var(--und-toolbar-radius, var(--und-radius-element, 0.5rem)); background: var(--und-toolbar-bg, transparent); color: var(--und-fg-default, #23252c); } :host([orientation='vertical']) { flex-direction: column; align-items: stretch; inline-size: max-content; } :host([hidden]) { display: none; } ::slotted(und-divider) { align-self: stretch; margin: 0; } @media (forced-colors: active) { :host { border-color: CanvasText; } } } `"
+          "default": "css` @layer und.components { :host { box-sizing: border-box; display: flex; flex-flow: row wrap; gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem)); align-items: center; padding: var(--und-toolbar-padding, 0); border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd); border-radius: var(--und-toolbar-radius, 0); background: var(--und-toolbar-bg, transparent); color: var(--und-fg-default, #23252c); } :host([orientation='vertical']) { flex-direction: column; align-items: stretch; inline-size: max-content; } :host([hidden]) { display: none; } ::slotted(und-divider) { align-self: stretch; margin: 0; } @media (forced-colors: active) { :host { border-color: CanvasText; } } } `"
         },
         {
           "kind": "class",
@@ -63918,7 +63948,7 @@
               "name": "--und-toolbar-padding"
             },
             {
-              "description": "Corner radius.",
+              "description": "Corner radius (square by default).",
               "name": "--und-toolbar-radius"
             },
             {

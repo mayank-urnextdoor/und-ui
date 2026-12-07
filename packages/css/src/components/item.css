@@ -38,6 +38,8 @@
     border-radius: var(--und-item-radius, var(--und-radius-control, 6px));
     text-align: start;
     color: var(--und-fg-default, #1c2024);
+    transition: background-color var(--und-motion-hover, 95ms)
+      var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
   }
 
   .und-item--compact {
@@ -60,7 +62,6 @@
 
   .und-item--interactive {
     cursor: pointer;
-    transition: background-color var(--und-duration-fast, 175ms) var(--und-ease-move, ease);
   }
 
   .und-item--interactive:has(.und-item__action:focus-visible) {
@@ -162,8 +163,8 @@
 
   .und-item__description {
     color: var(--und-item-description-color, var(--und-fg-muted, #60646c));
-    font-size: var(--und-text-body-sm-size, 0.875rem);
-    line-height: var(--und-text-body-sm-lh, 1.45);
+    font-size: var(--und-text-caption-size, 0.75rem);
+    line-height: var(--und-text-caption-lh, 1.6667);
   }
 
   .und-item--inline .und-item__description {
@@ -201,7 +202,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .und-item--interactive {
+    .und-item {
       transition-duration: 0s;
     }
   }

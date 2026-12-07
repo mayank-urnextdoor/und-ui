@@ -20,7 +20,7 @@
  */
 @layer und.components {
   .und-card {
-    --_pad: var(--und-card-padding, var(--und-inset-card, var(--und-space-4, 1rem)));
+    --_pad: var(--und-card-padding, var(--und-space-3, 0.75rem));
     --_bw: var(--und-border-width-thin, 1px);
     --_inset: calc(var(--_pad) - var(--_bw));
     --_gap: var(--und-gap-stack-sm, var(--und-space-2, 0.5rem));
@@ -52,7 +52,7 @@
     --_border: transparent;
     --_border-hover: transparent;
 
-    background-color: var(--und-card-bg, var(--und-bg-muted, #0536590c));
+    background-color: var(--und-card-bg, var(--und-bg-subtle, #f1f1f1));
   }
 
   .und-card--transparent {
@@ -88,9 +88,22 @@
 
   .und-card__heading {
     margin: 0;
-    font-size: var(--und-card-heading-size, 1.0625rem);
-    font-weight: var(--und-font-weight-semibold, 600);
-    line-height: 1.4118;
+    font-size: var(--und-card-heading-size, var(--und-text-heading-sm-size, 1.0625rem));
+    font-weight: var(--und-text-heading-sm-weight, 700);
+    line-height: var(--und-text-heading-sm-lh, 1.4118);
+  }
+
+  /* A table runs to the card's edges (block edges only as first or last child). */
+  .und-card > :is(und-table, .und-table-scroll) {
+    margin-inline: calc(-1 * var(--_inset));
+  }
+
+  .und-card > :is(und-table, .und-table-scroll):first-child {
+    margin-block-start: calc(-1 * var(--_inset));
+  }
+
+  .und-card > :is(und-table, .und-table-scroll):last-child {
+    margin-block-end: calc(-1 * var(--_inset));
   }
 
   .und-card__body {

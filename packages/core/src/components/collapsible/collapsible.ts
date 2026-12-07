@@ -23,7 +23,8 @@ export interface CollapsibleToggleDetail {
  *
  * @cssprop [--und-accordion-trigger-height] - Minimum block size of the header.
  * @cssprop [--und-accordion-font-weight] - Font weight of the header.
- * @cssprop [--und-accordion-panel-padding] - Space below open content.
+ * @cssprop [--und-accordion-font-size] - Font size of the header (17px by default).
+ * @cssprop [--und-accordion-line-height] - Line height of the header (unitless).
  */
 export class UndCollapsible extends UndElement {
   static override tagName = 'und-collapsible';

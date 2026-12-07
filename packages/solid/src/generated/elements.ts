@@ -15,6 +15,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `single` keeps at most one item open; `multiple` lets items open independently. */
         type?: UndAccordionElement['type'];
         'prop:type'?: UndAccordionElement['type'];
+        /** `divided` separates items with hairlines; `card` draws every item as its own card, 8px apart. */
+        variant?: UndAccordionElement['variant'];
+        'prop:variant'?: UndAccordionElement['variant'];
       };
       'und-alert': SolidJSX.HTMLAttributes<UndAlertElement> & {
         /** Color intent and default icon. */
@@ -521,7 +524,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Who the message is from. System messages are centred and muted. */
         variant?: UndChatMessageElement['variant'];
         'prop:variant'?: UndChatMessageElement['variant'];
-        /** Display name of the author, shown above the bubble. */
+        /** Display name of the author, shown in the metadata row after the time. */
         author?: UndChatMessageElement['author'];
         'prop:author'?: UndChatMessageElement['author'];
         /** When the message was sent: an ISO 8601 string or epoch milliseconds. Formatted with `Intl.DateTimeFormat` in the page language. */
@@ -697,7 +700,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar, and exposed to styles and a future highlighter; it does not change how the code is rendered in v1. */
         language?: UndCodeBlockElement['language'];
         'prop:language'?: UndCodeBlockElement['language'];
-        /** Title shown in the header (a file name, "Example"), before the language. */
+        /** Title shown in the header (a file name, "Example"), before the language (which is not added again when the title already ends with it). */
         heading?: UndCodeBlockElement['heading'];
         'prop:heading'?: UndCodeBlockElement['heading'];
         /** Code size: `md` (default, 14 px) or `sm` (12 px). */
@@ -2451,7 +2454,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the region. Takes precedence over the heading text. */
         label?: UndSectionElement['label'];
         'prop:label'?: UndSectionElement['label'];
-        /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px). */
+        /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `5` (20 px). */
         padding?: UndSectionElement['padding'];
         'prop:padding'?: UndSectionElement['padding'];
         /** Inline (start and end) padding, a space step. Wins over `padding`. */

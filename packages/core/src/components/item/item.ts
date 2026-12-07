@@ -106,6 +106,8 @@ export class UndItem extends UndElement {
         padding-block: var(--und-space-2, 0.5rem);
         border-radius: var(--und-item-radius, var(--und-radius-control, 6px));
         text-align: start;
+        transition: background-color var(--und-motion-hover, 95ms)
+          var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
         color: var(--und-fg-default, #1c2024);
       }
 
@@ -127,7 +129,6 @@ export class UndItem extends UndElement {
 
       .base.interactive {
         cursor: pointer;
-        transition: background-color var(--und-duration-fast, 175ms) var(--und-ease-move, ease);
       }
 
       .base.interactive:has(.action:focus-visible) {
@@ -249,8 +250,8 @@ export class UndItem extends UndElement {
 
       .description {
         color: var(--und-item-description-color, var(--und-fg-muted, #60646c));
-        font-size: var(--und-text-body-sm-size, 0.875rem);
-        line-height: var(--und-text-body-sm-lh, 1.45);
+        font-size: var(--und-text-caption-size, 0.75rem);
+        line-height: var(--und-text-caption-lh, 1.6667);
       }
 
       :host([layout='inline']) .description {
@@ -279,7 +280,7 @@ export class UndItem extends UndElement {
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .base.interactive {
+        .base {
           transition-duration: 0s;
         }
       }

@@ -7,9 +7,11 @@ import '@und-ui/core/accordion.js';
 import type { UndAccordion as UndAccordionElement } from '@und-ui/core';
 
 export interface UndAccordionProps
-  extends Omit<HTMLAttributes<UndAccordionElement>, 'type'> {
+  extends Omit<HTMLAttributes<UndAccordionElement>, 'type' | 'variant'> {
   /** `single` keeps at most one item open; `multiple` lets items open independently. */
   type?: UndAccordionElement['type'];
+  /** `divided` separates items with hairlines; `card` draws every item as its own card, 8px apart. */
+  variant?: UndAccordionElement['variant'];
   ref?: Ref<UndAccordionElement>;
 }
 

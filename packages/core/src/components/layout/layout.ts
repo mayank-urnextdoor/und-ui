@@ -42,8 +42,8 @@ export type LayoutHeight = 'fill' | 'auto';
  * @csspart end-handle - The resize handle of the end panel (`end-resizable`).
  *
  * @cssprop [--und-layout-content-width] - Maximum aligned width (same as `content-width`).
- * @cssprop [--und-layout-start-width] - Width of the start panel (default 16rem).
- * @cssprop [--und-layout-end-width] - Width of the end panel (default 16rem).
+ * @cssprop [--und-layout-start-width] - Width of the start panel (default: fits its content).
+ * @cssprop [--und-layout-end-width] - Width of the end panel (default: fits its content).
  * @cssprop [--und-layout-divider-color] - Color of the dividers.
  */
 export class UndLayout extends UndElement {
@@ -156,14 +156,13 @@ export class UndLayout extends UndElement {
         padding: var(--_pad);
       }
 
+      /* Side panels hug their content unless a width is set (as in Astryx). */
       .start {
-        inline-size: var(--und-layout-start-width, 16rem);
-        padding-inline-end: calc(var(--_pad) / 2);
+        inline-size: var(--und-layout-start-width, auto);
       }
 
       .end {
-        inline-size: var(--und-layout-end-width, 16rem);
-        padding-inline-start: calc(var(--_pad) / 2);
+        inline-size: var(--und-layout-end-width, auto);
       }
 
       :host([dividers]) .start {
