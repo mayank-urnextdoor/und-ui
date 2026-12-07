@@ -21,11 +21,28 @@ export interface FileRejectDetail {
   rejections: FileRejection[];
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/** The Astryx upload mark: a tray with an arrow, drawn with DOM calls (no HTML strings). */
+function createUploadIcon(): SVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'und-file-input__icon');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  for (const d of ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'M17 8l-5-5-5 5', 'M12 3v12']) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
+  return svg;
+}
+
 const strings = createStrings({
   /** Text in the drop zone when several files are accepted. */
-  promptMultiple: 'or drop files here',
+  promptMultiple: 'Drag files here or click to browse',
   /** Text in the drop zone when one file is accepted. */
-  promptSingle: 'or drop a file here',
+  promptSingle: 'Drag a file here or click to browse',
   /** Accessible name of a remove button. Placeholder: {name}. */
   remove: 'Remove {name}',
   /** Visible text of a remove button. */
@@ -215,7 +232,7 @@ export class UndFileInput extends UndFieldElement {
     this.#zone = zone;
     this.#prompt = createPart('p', 'und-file-input__prompt', 'prompt');
     this.#prompt.setAttribute('aria-hidden', 'true');
-    zone.append(input, this.#prompt);
+    zone.append(input, createUploadIcon(), this.#prompt);
     this.#list = createPart('ul', 'und-file-input__list', 'list');
     field.append(parts.label, parts.description, zone, this.#list, parts.error);
     this.prepend(field);

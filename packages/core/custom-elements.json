@@ -41600,8 +41600,16 @@
           "name": "UndRadioList",
           "cssProperties": [
             {
-              "description": "Padding inside a row.",
+              "description": "Padding inside a row (none by default).",
               "name": "--und-radio-list-padding"
+            },
+            {
+              "description": "Corner radius of a row (square by default).",
+              "name": "--und-radio-list-radius"
+            },
+            {
+              "description": "Row background on hover (none by default).",
+              "name": "--und-radio-list-hover"
             },
             {
               "description": "Gap between rows.",

@@ -56,8 +56,8 @@ export class UndCheckbox extends UndCheckableElement {
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
     for (const [className, d] of [
-      ['und-checkbox__check', 'M3.5 8.5l3 3 6-7'],
-      ['und-checkbox__dash', 'M4 8h8'],
+      ['und-checkbox__check', 'M2.4 8l4 4 7.2-8'],
+      ['und-checkbox__dash', 'M2.3 8h11.4'],
     ] as const) {
       const path = document.createElementNS(SVG_NS, 'path');
       path.setAttribute('class', className);

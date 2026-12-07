@@ -22,7 +22,9 @@ import { radioListStyles } from './radio-list.styles.js';
  *
  * @csspart items - The wrapper around the options.
  *
- * @cssprop [--und-radio-list-padding] - Padding inside a row.
+ * @cssprop [--und-radio-list-padding] - Padding inside a row (none by default).
+ * @cssprop [--und-radio-list-radius] - Corner radius of a row (square by default).
+ * @cssprop [--und-radio-list-hover] - Row background on hover (none by default).
  * @cssprop [--und-radio-group-gap] - Gap between rows.
  * @cssprop [--und-field-gap] - Gap between label, description, rows and error.
  */

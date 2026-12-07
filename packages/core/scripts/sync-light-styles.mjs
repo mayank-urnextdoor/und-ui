@@ -38,6 +38,7 @@ export const LIGHT_STYLES = {
       exportName: 'errorSummaryStyles',
     },
   ],
+  'field-control.css': ['src/components/form-field/field-control.styles.ts', 'fieldControlStyles'],
   'text-field.css': ['src/components/text-field/text-field.styles.ts', 'textFieldStyles'],
   'textarea.css': ['src/components/textarea/textarea.styles.ts', 'textareaStyles'],
   'checkbox.css': ['src/components/checkbox/checkbox.styles.ts', 'checkboxStyles'],

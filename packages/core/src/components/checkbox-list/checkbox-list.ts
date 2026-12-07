@@ -49,7 +49,7 @@ export class UndCheckboxList extends UndElement {
     :host {
       display: flex;
       flex-direction: column;
-      gap: var(--und-field-gap, 0.375rem);
+      gap: var(--und-field-gap, var(--und-space-1, 0.25rem));
       min-inline-size: 0;
     }
 
@@ -60,7 +60,7 @@ export class UndCheckboxList extends UndElement {
     .items {
       display: flex;
       flex-direction: column;
-      gap: var(--und-checkbox-list-gap, 0.5rem);
+      gap: var(--und-checkbox-list-gap, 0);
     }
   `;
 

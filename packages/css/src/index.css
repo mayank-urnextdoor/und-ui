@@ -19,6 +19,7 @@
 @import url('./components/tooltip.css');
 @import url('./components/visually-hidden.css');
 @import url('./components/form-field.css');
+@import url('./components/field-control.css');
 @import url('./components/text-field.css');
 @import url('./components/textarea.css');
 @import url('./components/checkbox.css');

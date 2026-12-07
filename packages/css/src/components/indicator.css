@@ -43,7 +43,7 @@
     block-size: var(--_size);
     border: var(--_bw) solid
       color-mix(in srgb, var(--_border), currentcolor calc(var(--_hover) * 20%));
-    border-radius: var(--und-indicator-radius, var(--und-radius-sm, 4px));
+    border-radius: var(--und-indicator-radius, var(--und-radius-inner, 6px));
     background-color: color-mix(
       in srgb,
       var(--und-bg-surface, #fff),

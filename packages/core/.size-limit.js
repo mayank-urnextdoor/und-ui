@@ -236,7 +236,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.69 kB',
+    limit: '5.15 kB',
   },
   {
     name: 'und-text-field (excl. runtime)',

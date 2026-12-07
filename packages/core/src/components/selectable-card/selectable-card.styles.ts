@@ -15,11 +15,7 @@ export const selectableCardStyles = css`
       grid-template-columns: minmax(0, 1fr) auto;
       gap: var(--und-space-1, 0.25rem) var(--und-space-2, 0.5rem);
       align-items: start;
-      padding: calc(
-        var(--und-selectable-card-padding, var(--und-inset-card, var(--und-space-4, 1rem))) - var(
-            --_bw
-          )
-      );
+      padding: calc(var(--und-selectable-card-padding, var(--und-space-3, 0.75rem)) - var(--_bw));
       border: var(--_bw) solid var(--und-border-subtle, #05365919);
       border-radius: var(--und-selectable-card-radius, var(--und-shape-card, 12px));
       background: var(--und-bg-surface, #fff);
@@ -118,7 +114,7 @@ export const selectableCardStyles = css`
     .und-selectable-card .und-field__description {
       position: relative;
       margin: 0;
-      color: var(--und-fg-muted, #445564);
+      color: var(--und-fg-muted, #474747);
     }
 
     .und-selectable-card:has(.und-selectable-card__input:checked) {
