@@ -63,8 +63,9 @@ const entries = [
     gzip: true,
     // Research 03 asks for 10 kB. The security fixes (URL scheme allowlist,
     // invoker fallback loader) add about 0.6 kB; the positioner's Floating UI
-    // glue loads lazily with Floating UI. Measured 10.45 kB (wave 4), plus ~3%.
-    limit: '10.76 kB',
+    // glue loads lazily with Floating UI. The shared host type (body face, size, line height
+    // and colour on every host) adds about 0.1 kB. Measured 10.88 kB, plus ~3%.
+    limit: '11.21 kB',
   },
   {
     name: 'und-button (excl. runtime)',

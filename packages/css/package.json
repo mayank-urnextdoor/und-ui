@@ -51,10 +51,10 @@
       "limit": "36.12 kB"
     },
     {
-      "name": "@und-ui/css/base.css (layer order + base)",
+      "name": "@und-ui/css/base.css (layer order + base, component-root body type)",
       "path": "dist/base.css",
       "gzip": true,
-      "limit": "0.21 kB"
+      "limit": "0.56 kB"
     },
     {
       "name": "@und-ui/css/button.css (one component, standalone)",

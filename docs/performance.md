@@ -12,7 +12,7 @@ v0.1; the other rows are v0.2.0 figures (118 elements) or CI budgets from
 | One button with the shared runtime, any framework       | 11 to 12 kB                   |
 | Every element (`all.js`, 130 elements)                  | under 179 kB (CI budget)      |
 | The autoloader itself                                   | under 2 kB (CI budget 1.9 kB) |
-| `@und-ui/css/base.css` + `@und-ui/css/button.css`       | about 2.5 kB                  |
+| `@und-ui/css/base.css` + `@und-ui/css/button.css`       | about 2.8 kB                  |
 | All of `@und-ui/css` (minified)                         | about 35 kB                   |
 | `@und-ui/tokens/css/base.css` (default theme, Neutral)  | about 20 kB                   |
 | One more theme (`@und-ui/tokens/css/themes/<name>.css`) | 0.6 to 6 kB                   |
