@@ -3,10 +3,10 @@
  * the generator library (dist/lib) with tsc.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildAll } from '../src/build/index.js';
+import { buildAll, defaultFontSources } from '../src/build/index.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -19,6 +19,10 @@ for (const [rel, content] of Object.entries(files)) {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, content);
 }
+// The default theme's web font (referenced by css/base.css and css/tokens.css as ../fonts/*).
+mkdirSync(join(dist, 'fonts'), { recursive: true });
+for (const [name, src] of Object.entries(defaultFontSources(root)))
+  copyFileSync(src, join(dist, 'fonts', name));
 
 execFileSync(
   process.execPath,

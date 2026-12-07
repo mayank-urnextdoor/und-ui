@@ -22,6 +22,7 @@
     },
     "./css": "./dist/css/tokens.css",
     "./css/*": "./dist/css/*",
+    "./fonts/*": "./dist/fonts/*",
     "./scss/*": "./dist/scss/*",
     "./json/*": "./dist/json/*",
     "./tailwind": "./dist/tailwind/und.css",
@@ -72,6 +73,7 @@
   },
   "devDependencies": {
     "@types/culori": "^4.0.1",
+    "@und-ui/fonts": "workspace:*",
     "@types/node": "^22.20.7",
     "postcss": "^8.5.34",
     "sass": "^1.108.2",

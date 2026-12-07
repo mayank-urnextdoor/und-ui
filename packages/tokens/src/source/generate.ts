@@ -24,6 +24,7 @@ import {
   paletteEntries,
   portedThemeOverrides,
   rolesFile,
+  textRoleOverrides,
 } from '../themes/ported-map.js';
 
 type Obj = Record<string, unknown>;
@@ -429,6 +430,7 @@ function themeFile(theme: ThemeDefinition): Obj {
     setPath(doc, path, { $type: 'color', $value: value });
   if (theme.palette) {
     for (const [path, value] of portedThemeOverrides(theme.palette)) setPath(doc, path, value);
+    for (const [path, value] of textRoleOverrides()) setPath(doc, path, value);
     // The source's "move" curve is its standard decelerating curve.
     setPath(doc, 'motion.ease.move', { $type: 'cubicBezier', $value: '{ease.standard}' });
   }

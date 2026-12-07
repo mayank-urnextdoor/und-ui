@@ -4,7 +4,8 @@
  * paths to file contents (the build script writes them; tests snapshot them).
  */
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 import { TokenFiles, resolveContext } from '../dtcg/engine.js';
 import type { Context } from '../dtcg/engine.js';
 import { DEFAULT_THEME, THEMES } from '../themes/definitions.js';
@@ -38,6 +39,33 @@ function header(version: string, what: string): string {
  */`;
 }
 
+/** Web font files of the default theme, copied from @und-ui/fonts into dist/fonts/. */
+export const DEFAULT_FONT_FILES = ['figtree-latin.woff2', 'figtree-latin-ext.woff2'] as const;
+
+/** Absolute paths of the default theme's font files inside @und-ui/fonts. */
+export function defaultFontSources(root: string): Record<string, string> {
+  const css = createRequire(join(root, 'package.json')).resolve('@und-ui/fonts/figtree.css');
+  const files = join(dirname(css), '..', 'files');
+  return Object.fromEntries(DEFAULT_FONT_FILES.map((f) => [f, join(files, f)]));
+}
+
+/**
+ * The default theme's @font-face rules (Figtree, font-display: swap, unicode-range split, plus the
+ * metric-matched fallback face), taken from @und-ui/fonts with the URLs pointing at dist/fonts/.
+ * A face downloads only when the page renders text in it.
+ */
+export function defaultFontFaces(root: string): string {
+  const path = createRequire(join(root, 'package.json')).resolve('@und-ui/fonts/figtree.css');
+  const css = readFileSync(path, 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/url\('\.\.\/files\//g, "url('../fonts/")
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+  for (const f of DEFAULT_FONT_FILES)
+    if (!css.includes(`../fonts/${f}`)) throw new Error(`figtree.css no longer references ${f}`);
+  return `/* Default theme typeface: Figtree (SIL OFL 1.1, from @und-ui/fonts). */\n${css}\n`;
+}
+
 export async function buildAll(root: string): Promise<BuildResult> {
   const version = packageVersion(root);
   const files = new TokenFiles(join(root, 'tokens'));
@@ -49,18 +77,24 @@ export async function buildAll(root: string): Promise<BuildResult> {
   // ---------------------------------------------------------------- CSS
   const blocks = buildCssBlocks(files, resolver, typeOf);
   const cssHeader = (what: string) => header(version, what);
-  out['css/tokens.css'] = renderBlocks(
-    blocks,
-    cssHeader(
-      'All themes, modes, contrast, density, transparency and motion contexts. Attributes on <html> (or any scope element): data-und-theme, data-und-mode, data-und-contrast, data-und-density, data-und-transparency, data-und-motion.',
+  const faces = defaultFontFaces(root);
+  const withFaces = (css: string) => css.replace(/\*\/\n/, `*/\n\n${faces}`);
+  out['css/tokens.css'] = withFaces(
+    renderBlocks(
+      blocks,
+      cssHeader(
+        'All themes, modes, contrast, density, transparency and motion contexts. Attributes on <html> (or any scope element): data-und-theme, data-und-mode, data-und-contrast, data-und-density, data-und-transparency, data-und-motion.',
+      ),
     ),
   );
   const themeOf = (b: CssBlock) => (b.group === 'theme' ? b.id.split(':')[1] : undefined);
   const nonDefaultTheme = (b: CssBlock) => b.group === 'theme' && themeOf(b) !== DEFAULT_THEME;
-  out['css/base.css'] = renderBlocks(
-    blocks.filter((b) => !nonDefaultTheme(b)),
-    cssHeader(
-      'Everything except the non-default themes. Add css/themes/<name>.css for the themes you use.',
+  out['css/base.css'] = withFaces(
+    renderBlocks(
+      blocks.filter((b) => !nonDefaultTheme(b)),
+      cssHeader(
+        'Everything except the non-default themes (the default, Neutral, is included with its Figtree @font-face rules). Add css/themes/<name>.css for the themes you use.',
+      ),
     ),
   );
   for (const t of THEMES) {

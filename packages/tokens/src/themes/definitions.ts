@@ -1,7 +1,7 @@
 /**
- * The UND UI themes: the default (Nabh), the six original themes (report
- * section 7) and the seven ported themes (Neutral, Stone, Butter, Chocolate,
- * Gothic, Matcha, Y2K).
+ * The UND UI themes: the default (Neutral, the look of the Astryx docs), Nabh
+ * (the Astryx bare defaults), the six original themes (report section 7) and
+ * the other ported themes (Stone, Butter, Chocolate, Gothic, Matcha, Y2K).
  *
  * A theme is a small seed object; the generator turns it into a DTCG override
  * file (tokens/themes/<name>.tokens.json). Theme overrides are deliberately
@@ -10,7 +10,7 @@
  *   base -> mode -> theme -> palette -> contrast -> density -> transparency -> motion.
  * Raat and Gothic are dark-only: their theme context pulls in the dark mode sources itself.
  *
- * Palette themes (Nabh and the ported themes) also carry literal light and dark
+ * Palette themes (Neutral, Nabh and the other ported themes) also carry literal light and dark
  * colours, shadows and the like. Those live in tokens/palettes/<name>.<mode>.tokens.json
  * and are selected by the `palette` modifier, whose input is derived from theme and mode.
  */
@@ -130,7 +130,7 @@ export const THEMES: readonly ThemeDefinition[] = [
     name: 'nabh',
     label: 'Nabh',
     personality:
-      'Default. Clear sky blue on cool greys, system fonts and crisp radii: calm and familiar on every platform.',
+      'Clear sky blue on cool greys, system fonts and crisp radii: calm and familiar on every platform.',
     accent: 'blue',
     neutral: 'neutral',
     palette: 'default',
@@ -260,7 +260,8 @@ export const THEMES: readonly ThemeDefinition[] = [
   ported({
     name: 'neutral',
     label: 'Neutral',
-    personality: 'Restrained warm greys. Minimal and quiet, so the content stays the focus.',
+    personality:
+      'Default. Restrained greys, a near-black accent and Figtree. Minimal and quiet, so the content stays the focus.',
     accent: 'gray',
     neutral: 'gray',
     typeface: {
@@ -373,7 +374,7 @@ export const THEMES: readonly ThemeDefinition[] = [
 ];
 
 /** Un-themed pages get this theme. */
-export const DEFAULT_THEME: ThemeName = 'nabh';
+export const DEFAULT_THEME: ThemeName = 'neutral';
 
 export function themeByName(name: ThemeName): ThemeDefinition {
   const t = THEMES.find((x) => x.name === name);

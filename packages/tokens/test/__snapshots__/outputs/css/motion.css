@@ -106,13 +106,6 @@
   }
 }
 
-/* theme:nabh:default */
-:where(:is(:root, [data-und-theme], [data-und-mode], [data-und-contrast]):not([data-und-theme]:not([data-und-theme="nabh"])):not([data-und-theme]:not([data-und-theme="nabh"]) *)) {
-  --und-motion-tempo: 1;
-  --und-motion-ease-enter: var(--und-ease-enter);
-  --und-motion-ease-move: var(--und-ease-standard);
-}
-
 /* theme:nabh */
 :where([data-und-theme="nabh"], [data-und-theme="nabh"] :is([data-und-mode], [data-und-contrast]):not([data-und-theme])) {
   --und-motion-tempo: 1;
@@ -160,6 +153,22 @@
   --und-motion-tempo: 0.85;
   --und-motion-ease-enter: var(--und-ease-move);
   --und-motion-ease-move: var(--und-ease-move);
+}
+
+/* theme:neutral:default */
+:where(:is(:root, [data-und-theme], [data-und-mode], [data-und-contrast]):not([data-und-theme]:not([data-und-theme="neutral"])):not([data-und-theme]:not([data-und-theme="neutral"]) *)) {
+  --und-motion-tempo: 1;
+  --und-motion-ease-enter: var(--und-ease-enter);
+  --und-motion-ease-move: var(--und-ease-standard);
+  --und-duration-fast-min: calc(95ms * var(--_und-tempo));
+  --und-duration-fast: calc(125ms * var(--_und-tempo));
+  --und-duration-fast-max: calc(165ms * var(--_und-tempo));
+  --und-duration-medium-min: calc(225ms * var(--_und-tempo));
+  --und-duration-medium: calc(300ms * var(--_und-tempo));
+  --und-duration-medium-max: calc(400ms * var(--_und-tempo));
+  --und-duration-slow-min: calc(525ms * var(--_und-tempo));
+  --und-duration-slow: calc(700ms * var(--_und-tempo));
+  --und-duration-slow-max: calc(935ms * var(--_und-tempo));
 }
 
 /* theme:neutral */

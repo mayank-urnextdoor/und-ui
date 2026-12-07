@@ -664,4 +664,42 @@ export function portedThemeOverrides(theme: string): [string, Obj][] {
   return out;
 }
 
+/**
+ * The component-facing text roles (`text.*`, read by every component) that palette themes point
+ * at their element type scale (`type.*`), so components render the ported 14/20 scale. The Indic
+ * line heights keep the base values (taller, for matras and conjuncts).
+ */
+export const TEXT_ROLE_TYPE: readonly (readonly [
+  text: string,
+  type: (typeof TYPE_ROLES)[number],
+  family: 'body' | 'heading',
+  lineHeightIndic: number,
+])[] = [
+  ['body-md', 'body', 'body', 1.75],
+  ['body-sm', 'body', 'body', 1.7],
+  ['label-md', 'label', 'body', 1.5],
+  ['caption', 'supporting', 'body', 1.6],
+  ['heading-sm', 'heading-3', 'heading', 1.55],
+  ['heading-md', 'heading-2', 'heading', 1.5],
+  ['heading-lg', 'heading-1', 'heading', 1.45],
+];
+
+/** `text.*` overrides of a palette theme: typography composites that reference `type.*`. */
+export function textRoleOverrides(): [string, Obj][] {
+  return TEXT_ROLE_TYPE.map(([text, type, family, lineHeightIndic]) => [
+    `text.${text}`,
+    {
+      $type: 'typography',
+      $value: {
+        fontFamily: `{typeface.${family}}`,
+        fontSize: `{type.${type}.size}`,
+        fontWeight: `{type.${type}.weight}`,
+        letterSpacing: px(0),
+        lineHeight: `{type.${type}.leading}`,
+      },
+      $extensions: { 'com.urnextdoor.und': { letterSpacingEm: 0, lineHeightIndic } },
+    },
+  ]);
+}
+
 export { DURATIONS };

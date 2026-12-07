@@ -621,6 +621,9 @@ importers:
       '@types/node':
         specifier: ^22.20.7
         version: 22.20.7
+      '@und-ui/fonts':
+        specifier: workspace:*
+        version: link:../fonts
       postcss:
         specifier: ^8.5.34
         version: 8.5.34

@@ -184,6 +184,85 @@
   "focus": {
     "offset": { "$type": "dimension", "$value": { "value": 3, "unit": "px" } }
   },
+  "text": {
+    "body-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.body}",
+        "fontSize": "{type.body.size}",
+        "fontWeight": "{type.body.weight}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": "{type.body.leading}"
+      },
+      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.75 } }
+    },
+    "body-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.body}",
+        "fontSize": "{type.body.size}",
+        "fontWeight": "{type.body.weight}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": "{type.body.leading}"
+      },
+      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.7 } }
+    },
+    "label-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.body}",
+        "fontSize": "{type.label.size}",
+        "fontWeight": "{type.label.weight}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": "{type.label.leading}"
+      },
+      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.5 } }
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.body}",
+        "fontSize": "{type.supporting.size}",
+        "fontWeight": "{type.supporting.weight}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": "{type.supporting.leading}"
+      },
+      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.6 } }
+    },
+    "heading-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.heading}",
+        "fontSize": "{type.heading-3.size}",
+        "fontWeight": "{type.heading-3.weight}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": "{type.heading-3.leading}"
+      },
+      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.55 } }
+    },
+    "heading-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.heading}",
+        "fontSize": "{type.heading-2.size}",
+        "fontWeight": "{type.heading-2.weight}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": "{type.heading-2.leading}"
+      },
+      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.5 } }
+    },
+    "heading-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{typeface.heading}",
+        "fontSize": "{type.heading-1.size}",
+        "fontWeight": "{type.heading-1.weight}",
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": "{type.heading-1.leading}"
+      },
+      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.45 } }
+    }
+  },
   "material": {
     "thin": {
       "bg": { "$type": "color", "$value": "{bg.surface}" },

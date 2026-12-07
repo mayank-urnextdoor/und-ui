@@ -31,11 +31,11 @@
   <dimen name="und_inset_control_x">12dp</dimen>
   <dimen name="und_radius_2xl">16dp</dimen>
   <dimen name="und_radius_3xl">24dp</dimen>
-  <dimen name="und_radius_chat">12dp</dimen>
+  <dimen name="und_radius_chat">28dp</dimen>
   <dimen name="und_radius_container">12dp</dimen>
-  <dimen name="und_radius_element">8dp</dimen>
+  <dimen name="und_radius_element">10.08dp</dimen>
   <dimen name="und_radius_full">9999dp</dimen>
-  <dimen name="und_radius_inner">4dp</dimen>
+  <dimen name="und_radius_inner">6.08dp</dimen>
   <dimen name="und_radius_lg">8dp</dimen>
   <dimen name="und_radius_md">6dp</dimen>
   <dimen name="und_radius_none">0dp</dimen>
@@ -45,7 +45,7 @@
   <dimen name="und_radius_xs">2dp</dimen>
   <dimen name="und_shape_card">12dp</dimen>
   <dimen name="und_shape_chip">9999dp</dimen>
-  <dimen name="und_shape_control">8dp</dimen>
+  <dimen name="und_shape_control">10.08dp</dimen>
   <dimen name="und_shape_dialog">12dp</dimen>
   <dimen name="und_shape_popover">12dp</dimen>
   <dimen name="und_size_avatar_lg">40dp</dimen>

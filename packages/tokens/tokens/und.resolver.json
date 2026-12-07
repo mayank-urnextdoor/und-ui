@@ -56,7 +56,7 @@
         "matcha": [{ "$ref": "themes/matcha.tokens.json" }],
         "y2k": [{ "$ref": "themes/y2k.tokens.json" }]
       },
-      "default": "nabh"
+      "default": "neutral"
     },
     "palette": {
       "description": "Literal per-mode values of palette themes. Derived from theme and mode (see the resolver description).",

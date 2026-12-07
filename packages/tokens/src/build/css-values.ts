@@ -182,6 +182,7 @@ export function tokenDeclarations(token: FlatToken, type: DtcgType): [string, st
           ext.fluid.maxViewportPx,
         );
       else if (ext.fontSizeEm !== undefined) size = `${num(ext.fontSizeEm)}em`;
+      else if (isReference(t.fontSize)) size = cssVar(refPath(t.fontSize));
       else size = dimensionCss(t.fontSize);
       const tracking =
         ext.letterSpacingEm !== undefined

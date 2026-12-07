@@ -19215,7 +19215,7 @@ const MONO = { ios: 'Menlo', android: 'monospace', web: 'ui-monospace, monospace
  * @param {{ theme?: string, scheme?: 'light' | 'dark', highContrast?: boolean, hairlineWidth?: number }} [options]
  */
 export function createTheme(os, options = {}) {
-  const t = data.themes[options.theme ?? "nabh"];
+  const t = data.themes[options.theme ?? "neutral"];
   if (!t) throw new Error('Unknown UND theme: ' + options.theme);
   const dark = t.darkOnly || options.scheme === 'dark';
   const variant = (dark ? 'dark' : 'light') + (options.highContrast ? 'More' : '');

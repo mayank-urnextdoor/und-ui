@@ -231,10 +231,14 @@ export function buildNativeModel(files: TokenFiles, version: string): NativeMode
     m.set('targetMin', pxOf(c)('target.min'));
     return m;
   };
+  // Native text styles follow the platform type ramps (Dynamic Type, Material type scale), which
+  // the web element type scale of the palette themes (text.* -> type.*) does not change: they are
+  // read from the first theme without a palette, whose text roles are the base definitions.
+  const typeCtx = resolveContext(files, { theme: THEMES.find((t) => !t.palette)!.name });
   const typography = new Map<string, MatTypography>();
-  for (const t of base.tokens.values())
+  for (const t of typeCtx.tokens.values())
     if (t.type === 'typography')
-      typography.set(t.path.slice(5), materialize(base, t.path) as MatTypography);
+      typography.set(t.path.slice(5), materialize(typeCtx, t.path) as MatTypography);
   const reduced = resolveContext(files, { motion: 'reduced' });
   const reducedDurations = new Map<string, number>();
   for (const t of reduced.tokens.values())
