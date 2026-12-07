@@ -30,7 +30,7 @@ const CLOSE_COMMANDS = new Set(['--und-close', 'close', 'request-close']);
 
 /** True while the last user input was a key press (drives `:focus-visible` on open). */
 let lastInputWasKeyboard = false;
-if (typeof document !== 'undefined') {
+if (!isServer) {
   document.addEventListener('keydown', () => (lastInputWasKeyboard = true), true);
   document.addEventListener('pointerdown', () => (lastInputWasKeyboard = false), true);
 }

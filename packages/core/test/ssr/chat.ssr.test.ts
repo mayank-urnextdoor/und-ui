@@ -101,8 +101,10 @@ describe('SSR (@lit-labs/ssr): chat kit and companions', () => {
     );
     expect(output).toContain('href="https://example.com/a"');
     expect(output).toContain('rel="noopener noreferrer"');
-    expect(output).toContain('[2]');
-    expect(output).toContain('[3]');
+    // The number renders bare (no brackets), as in Astryx.
+    expect(output).not.toContain('[2]');
+    expect(output).toMatch(/>(?:<!--[^>]*-->)*2(?:<!--[^>]*-->)*</);
+    expect(output).toMatch(/>(?:<!--[^>]*-->)*3(?:<!--[^>]*-->)*</);
     // The attribute stays on the host, but no link carries it.
     expect(output).not.toMatch(/<a[^>]*javascript:/);
     expect(output.match(/<a[\s>]/g)).toHaveLength(1);
