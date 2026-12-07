@@ -22,7 +22,7 @@
         /// so a dark island can sit inside a light screen. Dark-only themes (Raat, Gothic) are always dark.
         ///
         /// - Parameters:
-        ///   - theme: Any of the 14 themes, e.g. `UndTheme.nabh` (the default), `.ujala`, `.kesar`, `.raat` or `.gothic`.
+        ///   - theme: Any of the 14 themes, e.g. `UndTheme.neutral` (the default), `.nabh`, `.ujala`, `.kesar`, `.raat` or `.gothic`.
         ///   - mode: `.system` follows the surrounding colour scheme.
         ///   - highContrast: `nil` follows Increase Contrast; `true` or `false` forces it.
         public func undTheme(

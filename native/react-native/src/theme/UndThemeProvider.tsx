@@ -10,7 +10,7 @@ import { UndThemeContext } from './context';
 import type { UndColorMode, UndThemeValue } from './context';
 
 export interface UndThemeProviderProps {
-  /** Theme name. Default `nabh`. `raat` and `gothic` are dark-only and ignore `mode`. */
+  /** Theme name. Default `neutral`. `raat` and `gothic` are dark-only and ignore `mode`. */
   theme?: UndThemeName;
   /** `system` (default) follows `useColorScheme()`. */
   mode?: UndColorMode;
@@ -34,7 +34,7 @@ export interface UndThemeProviderProps {
  * direction. Nest providers to theme part of a screen differently.
  */
 export function UndThemeProvider({
-  theme = 'nabh',
+  theme = 'neutral',
   mode = 'system',
   highContrast,
   reduceMotion,

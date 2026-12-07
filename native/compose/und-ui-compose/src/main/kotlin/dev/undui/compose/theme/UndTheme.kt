@@ -79,13 +79,13 @@ data class UndThemeData(
     }
 }
 
-/** The active UND theme. Defaults to Nabh light when no [UndTheme] is above. */
-val LocalUndTheme = staticCompositionLocalOf { UndThemeData.of(UndThemeName.Nabh) }
+/** The active UND theme. Defaults to Neutral light when no [UndTheme] is above. */
+val LocalUndTheme = staticCompositionLocalOf { UndThemeData.of(UndThemeName.Neutral) }
 
 /**
  * Provides an UND theme to [content].
  *
- * @param theme one of the 14 themes: Nabh (default), Ujala, Kesar, Neem, Mitti, Raat (dark only), Sutra, Neutral, Stone, Butter, Chocolate, Gothic (dark only), Matcha and Y2k.
+ * @param theme one of the 14 themes: Neutral (default), Nabh, Ujala, Kesar, Neem, Mitti, Raat (dark only), Sutra, Stone, Butter, Chocolate, Gothic (dark only), Matcha and Y2k.
  * @param mode [UndColorMode.System] follows [isSystemInDarkTheme].
  * @param highContrast `null` follows the system contrast setting (Android 14+); `true` or
  *   `false` forces it.
@@ -94,7 +94,7 @@ val LocalUndTheme = staticCompositionLocalOf { UndThemeData.of(UndThemeName.Nabh
  */
 @Composable
 fun UndTheme(
-    theme: UndThemeName = UndThemeName.Nabh,
+    theme: UndThemeName = UndThemeName.Neutral,
     mode: UndColorMode = UndColorMode.System,
     highContrast: Boolean? = null,
     reducedMotion: Boolean? = null,

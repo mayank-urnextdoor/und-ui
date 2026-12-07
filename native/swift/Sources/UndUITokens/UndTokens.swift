@@ -6725,7 +6725,7 @@ extension UndTextStyle {
 }
 
 private struct UndThemeKey: EnvironmentKey {
-    static let defaultValue: UndTheme = .nabh
+    static let defaultValue: UndTheme = .neutral
 }
 
 extension EnvironmentValues {

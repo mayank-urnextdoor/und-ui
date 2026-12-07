@@ -16,7 +16,7 @@ class GalleryApp extends StatefulWidget {
 }
 
 class _GalleryAppState extends State<GalleryApp> {
-  UndThemeName _theme = UndThemeName.nabh;
+  UndThemeName _theme = UndThemeName.neutral;
   UndThemeMode _mode = UndThemeMode.system;
   bool _rtl = false;
 

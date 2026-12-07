@@ -7,7 +7,7 @@ Material or Cupertino dependency. That keeps it clear of the Material/Cupertino 
 SDK and keeps the UND look the same on Android, iOS, web, Windows, macOS and Linux.
 
 - **Theme:** a custom `UndTheme` InheritedWidget built from the UND design tokens. It ships all
-  14 themes (Nabh, Ujala, Kesar, Neem, Mitti, Raat, Sutra, Neutral, Stone, Butter, Chocolate, Gothic, Matcha, Y2k) in light and dark (Raat and Gothic are dark only), plus the "contrast more"
+  14 themes (Neutral, the default, Nabh, Ujala, Kesar, Neem, Mitti, Raat, Sutra, Stone, Butter, Chocolate, Gothic, Matcha, Y2k) in light and dark (Raat and Gothic are dark only), plus the "contrast more"
   colours. Theme changes cross-fade.
 - **Motion:** UND spring presets (`snap`, `snappy`, `smooth` and others). Reduced motion
   (`MediaQuery.disableAnimationsOf`) removes scale, makes value changes instant and slows the
@@ -63,7 +63,7 @@ void main() => runApp(
     pageRouteBuilder: <T>(RouteSettings s, WidgetBuilder b) =>
         PageRouteBuilder<T>(settings: s, pageBuilder: (c, _, _) => b(c)),
     home: UndThemeScope(
-      theme: UndThemeName.neem,     // nabh (default), ujala, kesar, neem, mitti, raat, sutra, neutral, stone, butter, chocolate, gothic, matcha, y2k
+      theme: UndThemeName.neem,     // neutral (default), nabh, ujala, kesar, neem, mitti, raat, sutra, stone, butter, chocolate, gothic, matcha, y2k
       mode: UndThemeMode.system,    // or light / dark
       child: const MyScreen(),
     ),

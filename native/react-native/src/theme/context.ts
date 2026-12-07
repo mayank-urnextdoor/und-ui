@@ -8,7 +8,7 @@ export type UndColorMode = 'light' | 'dark' | 'system';
 
 /** The resolved UND theme for a subtree. Read it with `useUndTheme()`. */
 export interface UndThemeValue {
-  /** Theme name: nabh (default), ujala, kesar, neem, mitti, raat (dark-only), sutra, neutral, stone, butter, chocolate, gothic (dark-only), matcha or y2k. */
+  /** Theme name: neutral (default), nabh, ujala, kesar, neem, mitti, raat (dark-only), sutra, stone, butter, chocolate, gothic (dark-only), matcha or y2k. */
   readonly name: UndThemeName;
   /** The mode that was asked for. */
   readonly mode: UndColorMode;
@@ -39,12 +39,12 @@ export interface UndThemeValue {
 
 let fallback: UndThemeValue | undefined;
 
-/** The value used when no `UndThemeProvider` is mounted: Nabh, light, OS defaults. */
+/** The value used when no `UndThemeProvider` is mounted: Neutral, light, OS defaults. */
 export function defaultThemeValue(): UndThemeValue {
   if (!fallback) {
-    const tokens = getTheme({ theme: 'nabh', scheme: 'light', highContrast: false });
+    const tokens = getTheme({ theme: 'neutral', scheme: 'light', highContrast: false });
     fallback = {
-      name: 'nabh',
+      name: 'neutral',
       mode: 'light',
       scheme: 'light',
       dark: false,
@@ -63,7 +63,7 @@ export function defaultThemeValue(): UndThemeValue {
 
 export const UndThemeContext = createContext<UndThemeValue | null>(null);
 
-/** The nearest UND theme, or the Nabh light default when there is no provider. */
+/** The nearest UND theme, or the Neutral light default when there is no provider. */
 export function useUndTheme(): UndThemeValue {
   return useContext(UndThemeContext) ?? defaultThemeValue();
 }

@@ -14307,7 +14307,7 @@ class UndTheme extends InheritedWidget {
   final UndThemeData data;
 
   static UndThemeData of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<UndTheme>()?.data ?? UndThemeData.of(UndThemeName.nabh);
+      context.dependOnInheritedWidgetOfExactType<UndTheme>()?.data ?? UndThemeData.of(UndThemeName.neutral);
 
   @override
   bool updateShouldNotify(UndTheme oldWidget) => data != oldWidget.data;

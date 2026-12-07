@@ -6,7 +6,7 @@ UND UI for React Native. It is pure TypeScript on React Native primitives (`View
 `Pressable`), `StyleSheet` and Reanimated 4, with no native code of its own. It works in Expo Go,
 in bare React Native (New Architecture) and on the web through react-native-web.
 
-- **Theme:** `UndThemeProvider` with all 14 UND themes (Nabh, Ujala, Kesar, Neem, Mitti, Raat, Sutra, Neutral, Stone, Butter, Chocolate, Gothic, Matcha, Y2k),
+- **Theme:** `UndThemeProvider` with all 14 UND themes (Neutral, the default, Nabh, Ujala, Kesar, Neem, Mitti, Raat, Sutra, Stone, Butter, Chocolate, Gothic, Matcha, Y2k),
   light, dark or the OS setting, the "contrast more" colours and font scaling. Raat is dark-only.
   Colours, spacing, radius, type and springs come from `@und-ui/tokens`.
 - **Motion:** UND spring presets (`snap`, `snappy`, `smooth`, `gentle`, `bouncy`, `expressive`) on
@@ -63,7 +63,7 @@ function Home() {
 
 | Prop                    | Default             | What it does                                                          |
 | ----------------------- | ------------------- | --------------------------------------------------------------------- |
-| `theme`                 | `'nabh'`            | Any of the 14 names above; `raat` and `gothic` are dark-only.         |
+| `theme`                 | `'neutral'`         | Any of the 14 names above; `raat` and `gothic` are dark-only.         |
 | `mode`                  | `'system'`          | `light`, `dark` or `system` (`useColorScheme()`).                     |
 | `highContrast`          | OS setting          | Forces the "contrast more" colours on or off.                         |
 | `reduceMotion`          | OS setting          | Forces reduced motion on or off.                                      |
@@ -82,7 +82,7 @@ The OS settings it follows:
 `useUndTheme()` returns the resolved theme: `name`, `scheme`, `dark`, `highContrast`,
 `reduceMotion`, `fontScale`, `isRTL`, `colors` (the semantic colour roles) and `tokens`
 (everything else: `spacing`, `radius`, `typography`, `control`, `shadows`, `motion`,
-`minTarget`). Without a provider it returns Nabh light, so components still render.
+`minTarget`). Without a provider it returns Neutral light, so components still render.
 
 ## Components
 

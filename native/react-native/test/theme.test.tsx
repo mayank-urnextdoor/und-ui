@@ -57,14 +57,14 @@ describe('UndThemeProvider', () => {
     );
   });
 
-  test('defaults to Nabh and follows the OS colour scheme', async () => {
+  test('defaults to Neutral and follows the OS colour scheme', async () => {
     jest.spyOn(RN, 'useColorScheme').mockReturnValue('dark');
     const t = await themeFor({});
-    expect(t.name).toBe('nabh');
+    expect(t.name).toBe('neutral');
     expect(t.mode).toBe('system');
     expect(t.scheme).toBe('dark');
     expect(t.dark).toBe(true);
-    expect(screen.getByText('nabh:dark')).toBeTruthy();
+    expect(screen.getByText('neutral:dark')).toBeTruthy();
   });
 
   test('an explicit mode wins over the OS', async () => {
@@ -136,10 +136,10 @@ describe('UndThemeProvider', () => {
     expect(t.isRTL).toBe(true);
   });
 
-  test('useUndTheme works without a provider (Nabh light)', async () => {
+  test('useUndTheme works without a provider (Neutral light)', async () => {
     let seen: UndThemeValue | undefined;
     await render(<Probe onTheme={(t) => (seen = t)} />);
-    expect(seen?.name).toBe('nabh');
+    expect(seen?.name).toBe('neutral');
     expect(seen?.scheme).toBe('light');
   });
 });

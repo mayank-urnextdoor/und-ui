@@ -15,8 +15,8 @@ Material 3 dependency**, so Material defaults (colours, ripple, shapes) never le
 
 ## Theme
 
-14 themes: `Nabh` (default), `Ujala`, `Kesar`, `Neem`, `Mitti`, `Raat` (dark only), `Sutra` (compact
-density), `Neutral`, `Stone`, `Butter`, `Chocolate`, `Gothic` (dark only), `Matcha` and `Y2k`. Each has light, dark and high-contrast colours.
+14 themes: `Neutral` (default), `Nabh`, `Ujala`, `Kesar`, `Neem`, `Mitti`, `Raat` (dark only), `Sutra` (compact
+density), `Stone`, `Butter`, `Chocolate`, `Gothic` (dark only), `Matcha` and `Y2k`. Each has light, dark and high-contrast colours.
 
 ```kotlin
 setContent {

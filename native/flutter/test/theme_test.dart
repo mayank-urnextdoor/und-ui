@@ -141,7 +141,7 @@ void main() {
       expect(seen.control.md, 44);
     });
 
-    testWidgets('falls back to Nabh without a scope', (
+    testWidgets('falls back to Neutral without a scope', (
       WidgetTester tester,
     ) async {
       late UndThemeData seen;
@@ -153,7 +153,7 @@ void main() {
           },
         ),
       );
-      expect(seen.name, UndThemeName.nabh);
+      expect(seen.name, UndThemeName.neutral);
     });
 
     Future<void> pumpTheme(

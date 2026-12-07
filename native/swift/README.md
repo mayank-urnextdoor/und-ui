@@ -14,8 +14,8 @@ traits, Dynamic Type and macOS default-button behaviour come from the platform.
 
 ## Theme
 
-14 themes from `@und-ui/tokens`: `UndTheme.nabh` (default), `.ujala`, `.kesar`, `.neem`, `.mitti`,
-`.raat` (dark only), `.sutra` (compact density), `.neutral`, `.stone`, `.butter`, `.chocolate`,
+14 themes from `@und-ui/tokens`: `UndTheme.neutral` (default; Nabh is `.nabh`), `.ujala`, `.kesar`, `.neem`, `.mitti`,
+`.raat` (dark only), `.sutra` (compact density), `.stone`, `.butter`, `.chocolate`,
 `.gothic` (dark only), `.matcha` and `.y2k`. Each has light, dark and increased-contrast colours.
 
 ```swift
