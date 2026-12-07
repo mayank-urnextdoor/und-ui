@@ -92,7 +92,7 @@ describe('und-blockquote', () => {
     );
     const figure = wrapper.querySelector('und-blockquote')!.shadowRoot!.querySelector('figure')!;
     const style = getComputedStyle(figure);
-    expect(style.borderRightWidth).toBe('4px');
+    expect(style.borderRightWidth).toBe('2px');
     expect(style.borderLeftWidth).toBe('0px');
     const quote = wrapper.querySelector('#hi')!.shadowRoot!.querySelector('blockquote')!;
     const q = getComputedStyle(quote);

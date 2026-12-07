@@ -75,6 +75,8 @@ const wrapConverter = {
  */
 export class UndStack extends UndElement {
   static override tagName = 'und-stack';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     direction: { reflect: true },

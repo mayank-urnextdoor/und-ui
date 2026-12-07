@@ -33,6 +33,8 @@ const PIXELS = /^\d+(?:\.\d+)?$/;
  */
 export class UndGrid extends UndElement {
   static override tagName = 'und-grid';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     columns: { reflect: true },

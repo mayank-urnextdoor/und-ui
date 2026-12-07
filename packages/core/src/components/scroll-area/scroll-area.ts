@@ -29,6 +29,8 @@ const SLACK = 1;
  */
 export class UndScrollArea extends UndElement {
   static override tagName = 'und-scroll-area';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     orientation: { reflect: true },

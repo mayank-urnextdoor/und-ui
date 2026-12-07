@@ -31,6 +31,8 @@ const RATIO = /^(\d+(?:\.\d+)?)\s*(?:[/:]\s*(\d+(?:\.\d+)?))?$/;
  */
 export class UndAspectRatio extends UndElement {
   static override tagName = 'und-aspect-ratio';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     ratio: { reflect: true },

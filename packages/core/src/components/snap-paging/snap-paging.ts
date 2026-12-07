@@ -61,6 +61,8 @@ export function viewPages(stops: readonly number[], anchor: number, width: numbe
  */
 export class UndSnapPaging extends UndElement {
   static override tagName = 'und-snap-paging';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     pages: { reflect: true },

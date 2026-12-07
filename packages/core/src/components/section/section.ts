@@ -37,6 +37,8 @@ export type SectionVariant = 'section' | 'transparent' | 'muted';
  */
 export class UndSection extends UndElement {
   static override tagName = 'und-section';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     label: {},

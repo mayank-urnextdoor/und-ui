@@ -48,6 +48,8 @@ export type LayoutHeight = 'fill' | 'auto';
  */
 export class UndLayout extends UndElement {
   static override tagName = 'und-layout';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   /** Registers the element and `und-resize-handle`, which resizable panels use. */
   static override define(this: typeof UndElement, tagName?: string): void {

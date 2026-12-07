@@ -21,6 +21,8 @@ export type SwipeActionVariant = 'accent' | 'neutral' | 'danger' | 'success' | '
  */
 export class UndSwipeAction extends UndElement {
   static override tagName = 'und-swipe-action';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override shadowRootOptions: ShadowRootInit = {
     ...UndElement.shadowRootOptions,

@@ -50,6 +50,8 @@ const TYPES: readonly string[] = [
  */
 export class UndText extends UndElement {
   static override tagName = 'und-text';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
   static override styles = textStyles;
 
   static override properties = {

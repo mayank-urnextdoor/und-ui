@@ -26,6 +26,8 @@ export type SpinnerShade = 'default' | 'subtle' | 'on-media' | 'inherit';
  */
 export class UndSpinner extends UndElement {
   static override tagName = 'und-spinner';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     size: { reflect: true },

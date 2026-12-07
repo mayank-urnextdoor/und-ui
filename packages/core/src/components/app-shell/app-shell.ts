@@ -40,6 +40,8 @@ export type PanelRole = 'navigation' | 'complementary';
  */
 export class UndAppShell extends UndElement {
   static override tagName = 'und-app-shell';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     open: { type: Boolean, reflect: true },

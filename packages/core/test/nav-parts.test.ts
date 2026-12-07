@@ -79,15 +79,15 @@ describe('und-nav-item', () => {
     expect(onClick).toHaveBeenCalled();
   });
 
-  it('sizes set the minimum height 32, 40, 48', async () => {
+  it('sizes set the minimum height 28, 32, 36 (the element sizes)', async () => {
     const el = await fixture<UndNavItem>(html`<und-nav-item size="sm">A</und-nav-item>`);
-    expect(base(el).getBoundingClientRect().height).toBe(32);
+    expect(base(el).getBoundingClientRect().height).toBe(28);
     el.size = 'md';
     await el.updateComplete;
-    expect(base(el).getBoundingClientRect().height).toBe(40);
+    expect(base(el).getBoundingClientRect().height).toBe(32);
     el.size = 'lg';
     await el.updateComplete;
-    expect(base(el).getBoundingClientRect().height).toBe(48);
+    expect(base(el).getBoundingClientRect().height).toBe(36);
   });
 
   it('a disabled link has no destination; a disabled button is disabled', async () => {

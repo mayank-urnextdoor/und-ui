@@ -14,6 +14,8 @@ import { countRules } from '../shared/layout.js';
  */
 export class UndGridItem extends UndElement {
   static override tagName = 'und-grid-item';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     span: { reflect: true },

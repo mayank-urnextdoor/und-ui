@@ -63,6 +63,8 @@ function nextTickDelay(ageMs: number): number {
  */
 export class UndTimestamp extends UndElement {
   static override tagName = 'und-timestamp';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     datetime: {},

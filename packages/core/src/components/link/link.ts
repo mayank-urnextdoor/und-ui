@@ -29,6 +29,8 @@ export type LinkUnderline = 'always' | 'hover';
  */
 export class UndLink extends UndElement {
   static override tagName = 'und-link';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
   static override shadowRootOptions: ShadowRootInit = {
     ...UndElement.shadowRootOptions,
     delegatesFocus: true,

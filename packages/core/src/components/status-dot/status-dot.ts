@@ -46,6 +46,8 @@ const SHAPES: Record<StatusDotTone, ReturnType<typeof svg>> = {
  */
 export class UndStatusDot extends UndElement {
   static override tagName = 'und-status-dot';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     tone: { reflect: true },

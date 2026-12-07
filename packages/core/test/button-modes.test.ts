@@ -135,13 +135,13 @@ describe('und-button toggle (pressed)', () => {
     expect(control(el).getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('fills the pressed state with the tone and a non-color cue', async () => {
+  it('fills the pressed state softly and adds a non-color cue (semibold label)', async () => {
     const el = await fixture<UndButton>(
       html`<und-button toggle pressed variant="ghost">Pin</und-button>`,
     );
     const style = getComputedStyle(control(el));
     expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
-    expect(style.boxShadow).toContain('inset');
+    expect(style.fontWeight).toBe('600');
   });
 });
 

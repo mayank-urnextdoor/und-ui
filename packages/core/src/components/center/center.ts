@@ -26,6 +26,8 @@ export type CenterAxis = 'both' | 'horizontal' | 'vertical';
  */
 export class UndCenter extends UndElement {
   static override tagName = 'und-center';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     max: { reflect: true },

@@ -13,6 +13,8 @@ import { UndElement } from '../../base/UndElement.js';
  */
 export class UndVisuallyHidden extends UndElement {
   static override tagName = 'und-visually-hidden';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     focusable: { type: Boolean, reflect: true },

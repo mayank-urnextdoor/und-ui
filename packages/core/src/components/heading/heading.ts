@@ -44,6 +44,8 @@ const TYPES: readonly string[] = ['display-1', 'display-2', 'display-3'];
  */
 export class UndHeading extends UndElement {
   static override tagName = 'und-heading';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
   static override styles = headingStyles;
 
   static override properties = {

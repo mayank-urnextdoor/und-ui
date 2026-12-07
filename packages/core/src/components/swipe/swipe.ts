@@ -63,6 +63,8 @@ const MAX_TRACKPAD_DELTA = 80;
  */
 export class UndSwipe extends UndElement {
   static override tagName = 'und-swipe';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     behavior: { reflect: true },

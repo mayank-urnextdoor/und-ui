@@ -106,6 +106,8 @@ export function keyLabel(key: string, apple = isApple()): string {
  */
 export class UndKbd extends UndElement {
   static override tagName = 'und-kbd';
+  /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
+  protected static override inheritsType = true;
 
   static override properties = {
     keys: {},
