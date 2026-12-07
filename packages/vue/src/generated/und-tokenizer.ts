@@ -11,7 +11,7 @@ export const UndTokenizer = defineComponent({
   name: 'UndTokenizer',
   props: {
     ...nativeListenerProps,
-    /** The token values. Set it to replace the tokens; the form gets one entry per value. */
+    /** The token values. Set it to replace the tokens; the form gets one entry per value. Until it is set, `<option selected>` children are the first tokens. */
     value: { type: null as unknown as PropType<UndTokenizerElement['value']>, default: undefined },
     /** Suggestions as data. When set, light-DOM options are ignored. */
     options: { type: null as unknown as PropType<UndTokenizerElement['options']>, default: undefined },

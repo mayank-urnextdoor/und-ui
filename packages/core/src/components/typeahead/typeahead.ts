@@ -1,6 +1,7 @@
-import type { PropertyValues } from 'lit';
+import { css, type PropertyValues } from 'lit';
 import { announce } from '../../controllers/live-announcer.js';
 import { UndCombobox, type ComboboxSearchDetail } from '../combobox/combobox.js';
+import { comboboxStyles } from '../combobox/combobox.styles.js';
 
 export interface TypeaheadSearchDetail extends ComboboxSearchDetail {
   /**
@@ -30,6 +31,26 @@ export interface TypeaheadSearchDetail extends ComboboxSearchDetail {
  */
 export class UndTypeahead extends UndCombobox {
   static override tagName = 'und-typeahead';
+
+  // A search field, not a picker: no chevron, 8px inline padding (Astryx Typeahead).
+  static override styles = [
+    ...comboboxStyles,
+    css`
+      @layer und.components {
+        .field {
+          padding-inline: var(--und-space-2, 0.5rem);
+        }
+
+        .toggle {
+          display: none;
+        }
+
+        .spinner {
+          inset-inline-end: var(--und-space-2, 0.5rem);
+        }
+      }
+    `,
+  ];
 
   static override properties = {
     ...UndCombobox.properties,

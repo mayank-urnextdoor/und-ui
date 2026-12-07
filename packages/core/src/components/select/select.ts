@@ -217,13 +217,17 @@ export class UndSelect extends UndElement {
     },
   });
 
-  readonly #positioner = new PositionerController(this, {
+  // `offset` is rewritten on every open: the popup lies over the trigger with
+  // the chosen row on the trigger's text (as Astryx does), or sits below it.
+  readonly #positionerOptions = {
     getAnchor: () => this.#trigger(),
     getFloating: () => this.#listbox(),
-    placement: 'bottom-start',
+    placement: 'bottom-start' as const,
     offset: 4,
     getDirection: () => this.#locale.dir,
-  });
+  };
+
+  readonly #positioner = new PositionerController(this, this.#positionerOptions);
 
   readonly #typeahead = new TypeaheadController(this, {
     listen: false,
@@ -548,12 +552,31 @@ export class UndSelect extends UndElement {
     }
   }
 
+  /**
+   * Offset (px, negative) that puts the active row over the trigger's text, or
+   * `undefined` when the popup cannot fit that way (groups, long lists, near
+   * the viewport edge): the popup then opens below the trigger.
+   */
+  #overlayOffset(trigger: HTMLElement): number | undefined {
+    const rows = this.#options.filter((option) => !option.hidden);
+    if (rows.length === 0 || rows.some((option) => option.group !== undefined)) return undefined;
+    const activeOption = this.#options[this.active] ?? rows[0];
+    const row = Math.max(0, activeOption ? rows.indexOf(activeOption) : 0);
+    // 32px rows (6 + 20 + 6) in a popup with 4px padding.
+    const height = Math.min(rows.length * 32 + 8, 288);
+    const box = trigger.getBoundingClientRect();
+    const top = box.top - 5.5 - row * 32;
+    if (top < 8 || top + height > globalThis.innerHeight - 8) return undefined;
+    return top - box.bottom;
+  }
+
   #toggleListbox(notify: boolean): void {
     const listbox = this.#listbox();
     const trigger = this.#trigger();
     if (this.open && listbox && trigger) {
       listbox.style.minInlineSize = `${trigger.offsetWidth}px`;
       if (!listbox.matches(':popover-open')) listbox.showPopover();
+      this.#positionerOptions.offset = this.#overlayOffset(trigger) ?? 4;
       void this.#positioner.start();
       this.#layer.activate();
     } else {

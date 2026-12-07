@@ -47,7 +47,12 @@ describe('und-date-range-input', () => {
     );
     expect(nameOf(startOf(el))).toBe('Start date');
     expect(nameOf(endOf(el))).toBe('End date');
+    // An empty, unfocused range reads as one prompt; editing shows the format.
+    expect(startOf(el).placeholder).toBe('Select date range');
+    expect(el.querySelector('[role="group"]')!.hasAttribute('data-compact')).toBe(true);
+    startOf(el).focus();
     expect(startOf(el).placeholder).toBe('dd/mm/yyyy');
+    expect(el.querySelector('[role="group"]')!.hasAttribute('data-compact')).toBe(false);
     expect(endOf(el).getAttribute('aria-describedby')).toBe(
       startOf(el).getAttribute('aria-describedby'),
     );

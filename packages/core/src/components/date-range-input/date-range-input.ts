@@ -67,6 +67,7 @@ export class UndDateRangeInput extends UndFieldElement {
     format: { reflect: true },
     size: { reflect: true },
     readOnly: { type: Boolean, attribute: 'readonly', reflect: true },
+    placeholder: {},
     weekStart: { type: Number, attribute: 'week-start' },
     months: { type: Number },
     isDateDisabled: { attribute: false },
@@ -133,6 +134,13 @@ export class UndDateRangeInput extends UndFieldElement {
   declare readOnly: boolean;
 
   /**
+   * Prompt shown while the range is empty and the field is not being edited.
+   * Defaults to "Select date range".
+   * @attr placeholder
+   */
+  declare placeholder: string | undefined;
+
+  /**
    * First day of the week in the calendar, 0 (Sunday) to 6.
    * @attr week-start
    */
@@ -159,6 +167,7 @@ export class UndDateRangeInput extends UndFieldElement {
     },
   });
   #box: HTMLElement | undefined;
+  #group: HTMLElement | undefined;
   #endInput: HTMLInputElement | undefined;
   #hiddenStart: HTMLInputElement | undefined;
   #hiddenEnd: HTMLInputElement | undefined;
@@ -257,7 +266,10 @@ export class UndDateRangeInput extends UndFieldElement {
     this.#picker.presets.append(...presets);
     const adornment = createPart('span', 'und-text-field__adornment', 'end');
     adornment.append(button);
-    box.append(group, adornment);
+    box.append(adornment, group);
+    this.#group = group;
+    box.addEventListener('focusin', () => this.#syncCompact());
+    box.addEventListener('focusout', () => queueMicrotask(() => this.#syncCompact()));
     const hint = createPart('span', 'und-date-field__sr', 'format-hint');
     hint.id = `${this.baseId}-format`;
     this.#hint = hint;
@@ -298,6 +310,22 @@ export class UndDateRangeInput extends UndFieldElement {
       this.requestUpdate();
     });
     end.addEventListener('input', () => this.#refreshEndError());
+  }
+
+  /**
+   * An empty range that is not being edited reads as one prompt, "Select date
+   * range" (Astryx DateRangeInput): the end input and the dash step aside and
+   * the start input carries the prompt as its placeholder.
+   */
+  #syncCompact(): void {
+    const input = this.input;
+    const end = this.#endInput;
+    const group = this.#group;
+    if (!input || !end || !group) return;
+    const compact = !input.value && !end.value && !this.#box?.matches(':focus-within');
+    group.toggleAttribute('data-compact', compact);
+    const pattern = datePattern(this.#textFormat());
+    input.placeholder = compact ? (this.placeholder ?? getDateStrings().selectRange) : pattern;
   }
 
   #refreshEndError(): void {
@@ -476,6 +504,7 @@ export class UndDateRangeInput extends UndFieldElement {
     this.#picker.setDisabled(this.disabled || this.readOnly);
     this.#picker.refreshLabels();
     this.#validate();
+    this.#syncCompact();
     this.#box?.classList.toggle('und-text-field--sm', this.size === 'sm');
     this.#box?.classList.toggle('und-text-field--lg', this.size === 'lg');
   }

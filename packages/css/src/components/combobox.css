@@ -23,7 +23,7 @@
     max-inline-size: 100%;
     margin: 0;
     padding-block: 0;
-    padding-inline: var(--_pad) calc(var(--_pad) + 1.25em);
+    padding-inline: var(--_pad) calc(var(--_pad) + 1.5rem);
     border: var(--und-border-width, 1px) solid
       var(--und-input-border-color, var(--und-border-control, #80838d));
     border-radius: var(
@@ -33,8 +33,8 @@
     background-color: var(--und-input-bg, var(--und-bg-surface, #fff));
     color: var(--und-fg-default, #1c2024);
     font: inherit;
-    font-size: var(--und-input-font-size, 0.875rem);
-    line-height: 1.5;
+    font-size: var(--und-input-font-size, var(--und-text-body-md-size, 0.875rem));
+    line-height: var(--und-text-body-md-lh, 1.4286);
     text-align: start;
     transition:
       border-color var(--und-duration-fast, 175ms) ease,
@@ -62,20 +62,12 @@
 
   .und-combobox:hover {
     box-shadow: inset 0 0 0 2px
-      color-mix(
-        in srgb,
-        var(--und-input-border-color, var(--und-border-control, #80838d)) 30%,
-        transparent
-      );
+      color-mix(in srgb, var(--und-border-default, #d4d4d4) 30%, transparent);
   }
 
   .und-combobox:focus-visible {
     border-color: var(--und-accent-solid, #4b4dd5);
-    box-shadow: inset 0 0 0 2px
-      var(
-        --und-field-focus-ring,
-        color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
-      );
+    box-shadow: inset 0 0 0 2px var(--und-field-focus-ring, var(--und-accent-bg, #d4d4d4));
     outline: 2px solid transparent;
   }
 

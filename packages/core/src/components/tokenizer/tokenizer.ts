@@ -120,7 +120,10 @@ export class UndTokenizer extends UndElement {
     inputValue: { attribute: false },
   };
 
-  /** The token values. Set it to replace the tokens; the form gets one entry per value. */
+  /**
+   * The token values. Set it to replace the tokens; the form gets one entry
+   * per value. Until it is set, `<option selected>` children are the first tokens.
+   */
   declare value: string[];
 
   /** Suggestions as data. When set, light-DOM options are ignored. */
@@ -240,6 +243,7 @@ export class UndTokenizer extends UndElement {
 
   #active = -1;
   #lightOptions: ListboxOption[] = [];
+  #appliedSelected = false;
   #composing = false;
   #formDisabled = false;
   #labelText = '';
@@ -379,6 +383,15 @@ export class UndTokenizer extends UndElement {
         ':scope > option, :scope > optgroup > option, :scope > datalist > option, :scope > datalist > optgroup > option',
       ),
     );
+    if (!this.#appliedSelected && this.#lightOptions.length > 0) {
+      this.#appliedSelected = true;
+      const selected = [
+        ...this.querySelectorAll<HTMLOptionElement>(
+          ':scope > option[selected], :scope > optgroup > option[selected], :scope > datalist > option[selected]',
+        ),
+      ].map((option) => option.value);
+      if (selected.length > 0 && this.value.length === 0) this.value = selected;
+    }
     const labelledBy = idrefTargets(this, this.getAttribute('aria-labelledby'));
     this.#labelText =
       labelsText(labelledBy, this) ||

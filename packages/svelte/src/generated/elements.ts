@@ -766,7 +766,7 @@ declare module 'svelte/elements' {
       'oninput'?: (event: Event) => void;
       'onchange'?: (event: Event) => void;
     };
-    'und-date-range-input': Omit<SvelteHTMLAttributes<UndDateRangeInputElement>, 'start' | 'end' | 'defaultStart' | 'default-start' | 'defaultEnd' | 'default-end' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'readonly' | 'weekStart' | 'week-start' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
+    'und-date-range-input': Omit<SvelteHTMLAttributes<UndDateRangeInputElement>, 'start' | 'end' | 'defaultStart' | 'default-start' | 'defaultEnd' | 'default-end' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'readonly' | 'placeholder' | 'weekStart' | 'week-start' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'status-message' | 'statusVariant' | 'status-variant' | 'labelHidden' | 'label-hidden' | 'labelTooltip' | 'label-tooltip'> & {
       /** Range start, `YYYY-MM-DD`, or empty. */
       start?: UndDateRangeInputElement['start'];
       /** Range end, `YYYY-MM-DD`, or empty. */
@@ -787,6 +787,8 @@ declare module 'svelte/elements' {
       size?: UndDateRangeInputElement['size'];
       /** Makes the values read-only. */
       readOnly?: UndDateRangeInputElement['readOnly'];
+      /** Prompt shown while the range is empty and the field is not being edited. Defaults to "Select date range". */
+      placeholder?: UndDateRangeInputElement['placeholder'];
       /** First day of the week in the calendar, 0 (Sunday) to 6. */
       weekStart?: UndDateRangeInputElement['weekStart'];
       /** Months shown side by side in the calendar (1 to 3). Two is the default. */
@@ -2792,7 +2794,7 @@ declare module 'svelte/elements' {
       'onund-remove'?: (event: CustomEvent<unknown>) => void;
     };
     'und-tokenizer': Omit<SvelteHTMLAttributes<UndTokenizerElement>, 'value' | 'options' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'max' | 'allowCustom' | 'allow-custom' | 'allowDuplicates' | 'allow-duplicates' | 'addOnBlur' | 'add-on-blur' | 'separators' | 'removeLabel' | 'remove-label' | 'addedMessage' | 'added-message' | 'removedMessage' | 'removed-message' | 'maxMessage' | 'max-message' | 'inputValue'> & {
-      /** The token values. Set it to replace the tokens; the form gets one entry per value. */
+      /** The token values. Set it to replace the tokens; the form gets one entry per value. Until it is set, `<option selected>` children are the first tokens. */
       value?: UndTokenizerElement['value'];
       /** Suggestions as data. When set, light-DOM options are ignored. */
       options?: UndTokenizerElement['options'];

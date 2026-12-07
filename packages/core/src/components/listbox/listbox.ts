@@ -13,6 +13,11 @@ export interface ListboxOption {
   value: string;
   label: string;
   disabled?: boolean;
+  /**
+   * A placeholder row: kept as the empty value but not shown or reachable
+   * (the native `hidden` attribute on the `<option>`).
+   */
+  hidden?: boolean;
   /** Group label; consecutive options with the same group render in one `role="group"`. */
   group?: string;
 }
@@ -26,7 +31,8 @@ export function readOptions(options: Iterable<HTMLOptionElement>): ListboxOption
     result.push({
       value: option.value,
       label: option.label || option.value,
-      disabled: option.disabled || (group?.disabled ?? false),
+      disabled: option.disabled || option.hasAttribute('hidden') || (group?.disabled ?? false),
+      ...(option.hasAttribute('hidden') ? { hidden: true } : {}),
       ...(group ? { group: group.label } : {}),
     });
   }
@@ -92,20 +98,22 @@ export function renderOptions(
     ) {
       const index = indexOf(option, position);
       const selected = isSelected(option, index);
-      items.push(
-        html`<div
-          id=${optionId(index)}
-          part="option"
-          class="option"
-          role="option"
-          data-index=${index}
-          aria-selected=${selected ? 'true' : 'false'}
-          aria-disabled=${option.disabled ? 'true' : nothing}
-          ?data-active=${index === active}
-        >
-          <span class="check" aria-hidden="true"></span><span class="label">${option.label}</span>
-        </div>`,
-      );
+      if (!option.hidden) {
+        items.push(
+          html`<div
+            id=${optionId(index)}
+            part="option"
+            class="option"
+            role="option"
+            data-index=${index}
+            aria-selected=${selected ? 'true' : 'false'}
+            aria-disabled=${option.disabled ? 'true' : nothing}
+            ?data-active=${index === active}
+          >
+            <span class="check" aria-hidden="true"></span><span class="label">${option.label}</span>
+          </div>`,
+        );
+      }
       position += 1;
     }
     out.push(

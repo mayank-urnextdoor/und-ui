@@ -23,6 +23,8 @@ export interface DateStrings {
   day: string;
   month: string;
   year: string;
+  /** Placeholder of an empty range field that is not being edited. */
+  selectRange: string;
   /** Placeholder words of a time field. */
   hourMinute: string;
   /** Hidden hint read with the field. `{pattern}`: the expected format. */
@@ -56,6 +58,7 @@ const strings: DateStrings = {
   day: 'dd',
   month: 'mm',
   year: 'yyyy',
+  selectRange: 'Select date range',
   hourMinute: 'hh:mm',
   formatHint: 'Format: {pattern}',
   invalidDate: 'Enter a date as {pattern}.',
