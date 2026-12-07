@@ -315,7 +315,9 @@ describe('@und-ui/css wave 2 inputs', () => {
           <label class="und-field__label" for="cv">CV</label>
           <div class="und-file-input">
             <input class="und-file-input__input" type="file" id="cv" />
-            <p class="und-file-input__prompt" aria-hidden="true">or drop a file here</p>
+            <p class="und-file-input__prompt" aria-hidden="true">
+              Drag a file here or click to browse
+            </p>
           </div>
           <ul class="und-file-input__list">
             <li class="und-file-input__item">

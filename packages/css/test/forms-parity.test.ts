@@ -12,6 +12,7 @@ import '@und-ui/core/checkbox.js';
 import '@und-ui/core/slider.js';
 import type { UndCheckbox, UndSlider, UndTextField } from '@und-ui/core';
 import checkboxCss from '../src/components/checkbox.css?raw';
+import fieldControlCss from '../src/components/field-control.css?raw';
 import fieldCss from '../src/components/form-field.css?raw';
 import radioCss from '../src/components/radio.css?raw';
 import sliderCss from '../src/components/slider.css?raw';
@@ -19,6 +20,7 @@ import switchCss from '../src/components/switch.css?raw';
 import textareaCss from '../src/components/textarea.css?raw';
 import textFieldCss from '../src/components/text-field.css?raw';
 import checkboxTs from '../../core/src/components/checkbox/checkbox.styles.ts?raw';
+import fieldControlTs from '../../core/src/components/form-field/field-control.styles.ts?raw';
 import errorSummaryTs from '../../core/src/components/form-field/error-summary.styles.ts?raw';
 import fieldPartsTs from '../../core/src/components/form-field/form-field.styles.ts?raw';
 import radioTs from '../../core/src/components/radio-group/radio.styles.ts?raw';
@@ -35,6 +37,7 @@ const fromModule = (ts: string): string => /= css`([\s\S]*)`;/.exec(ts)?.[1] ?? 
 const PAIRS = {
   // form-field.css is generated into two modules (field parts, error summary).
   'form-field': [fieldCss, `${fromModule(fieldPartsTs)}\n${fromModule(errorSummaryTs)}`],
+  'field-control': [fieldControlCss, fromModule(fieldControlTs)],
   'text-field': [textFieldCss, fromModule(textFieldTs)],
   textarea: [textareaCss, fromModule(textareaTs)],
   checkbox: [checkboxCss, fromModule(checkboxTs)],
@@ -134,8 +137,8 @@ describe('@und-ui/css form controls', () => {
         <span class="und-checkbox__control">
           <input class="und-checkbox__input" type="checkbox" id="c" checked />
           <svg class="und-checkbox__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path class="und-checkbox__check" d="M3.5 8.5l3 3 6-7" />
-            <path class="und-checkbox__dash" d="M4 8h8" />
+            <path class="und-checkbox__check" d="M2.4 8l4 4 7.2-8" />
+            <path class="und-checkbox__dash" d="M2.3 8h11.4" />
           </svg>
         </span>
         <label class="und-checkbox__label" for="c">Accept</label>

@@ -47,7 +47,7 @@ export const numberInputStyles = css`
       padding: 0;
       border: 0;
       background: var(--und-bg-surface, #fff);
-      color: var(--und-fg-muted, #62646e);
+      color: var(--und-icon-muted, var(--und-fg-muted, #62646e));
       cursor: pointer;
       user-select: none;
       transition: background-color var(--und-duration-fast, 175ms) var(--und-ease-enter, ease);

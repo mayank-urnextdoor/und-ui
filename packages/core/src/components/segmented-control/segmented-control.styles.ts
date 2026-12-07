@@ -24,13 +24,13 @@ export const segmentedControlStyles = css`
   @layer und.components {
     .und-segmented-control {
       --_radius: var(--und-segmented-control-radius, var(--und-shape-control, 0.375rem));
-      --_inset: var(--und-segmented-control-inset, 0.125rem);
+      --_inset: var(--und-segmented-control-inset, 0.25rem);
 
       position: relative;
       box-sizing: border-box;
       display: inline-flex;
       max-inline-size: 100%;
-      gap: var(--_inset);
+      gap: var(--und-segmented-control-gap, 0.125rem);
       padding: var(--_inset);
       border: 0;
       border-radius: var(--_radius);
@@ -75,13 +75,13 @@ export const segmentedControlStyles = css`
       color: var(--und-fg-muted, #62646e);
       font-size: var(--und-text-label-md-size, 0.875rem);
       font-weight: var(--und-font-weight-medium, 500);
-      line-height: var(--und-text-label-md-lh, 1.25);
+      line-height: var(--und-text-label-md-lh, 1.4286);
       white-space: nowrap;
       text-align: center;
       pointer-events: none;
-      transition:
-        color var(--und-motion-hover, 130ms) ease,
-        background-color var(--und-motion-hover, 130ms) ease;
+      transition-duration: var(--und-duration-fast, 125ms);
+      transition-property: color, background-color, box-shadow;
+      transition-timing-function: var(--und-ease-enter, ease);
     }
 
     @media (hover: hover) and (forced-colors: none) {

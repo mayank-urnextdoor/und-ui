@@ -14,6 +14,7 @@ import {
 
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { errorSummaryStyles } from './error-summary.styles.js';
+import { fieldControlStyles } from './field-control.styles.js';
 import { fieldStyles } from './form-field.styles.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
 
@@ -156,7 +157,7 @@ export class UndFormField extends UndElement {
   override connectedCallback(): void {
     super.connectedCallback();
     if (isServer) return;
-    adoptLightStyles(this, [fieldStyles, errorSummaryStyles]);
+    adoptLightStyles(this, [fieldStyles, errorSummaryStyles, fieldControlStyles]);
     if (this.#description) return;
     this.#description = createPart('p', 'und-field__description', 'description');
     this.#description.id = `${this.#id}-description`;

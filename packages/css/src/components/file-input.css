@@ -1,17 +1,19 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 
 /*
- * .und-file-input: the CSS-only twin of <und-file-input>. A native
- * <input type="file"> sits in a drop zone; its own "Choose files" button
- * stays the keyboard and screen reader control. Dropping needs the component
- * (or a few lines of script); without JS the zone is simply a styled input.
+ * .und-file-input: the CSS-only twin of <und-file-input>. One 32px row (Astryx
+ * "input" mode): an upload icon and a prompt. A native <input type="file">
+ * covers the row invisibly, so a click opens the picker and the input stays
+ * the keyboard and screen reader control. Dropping needs the component (or a
+ * few lines of script); without JS the row is simply a styled input.
  *
  *   <div class="und-field">
  *     <label class="und-field__label" for="cv">CV</label>
  *     <p class="und-field__description" id="cv-hint">PDF, up to 2 MB.</p>
  *     <div class="und-file-input">
  *       <input class="und-file-input__input" type="file" id="cv" name="cv" accept=".pdf" aria-describedby="cv-hint" />
- *       <p class="und-file-input__prompt">or drop a file here</p>
+ *       <svg class="und-file-input__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">...</svg>
+ *       <p class="und-file-input__prompt">Drag a file here or click to browse</p>
  *     </div>
  *     <ul class="und-file-input__list">
  *       <li class="und-file-input__item">
@@ -26,20 +28,22 @@
  */
 @layer und.components {
   .und-file-input {
+    position: relative;
     box-sizing: border-box;
     display: flex;
-    flex-flow: row wrap;
-    gap: var(--und-space-1, 0.25rem) var(--und-space-2, 0.5rem);
+    gap: var(--und-space-2, 0.5rem);
     align-items: center;
-    padding: var(--und-file-input-padding-block, 0.1875rem)
+    min-block-size: var(--und-size-element-md, 2rem);
+    padding: var(--und-file-input-padding-block, var(--und-space-1, 0.25rem))
       var(--und-file-input-padding-inline, var(--und-space-2, 0.5rem));
     border: var(--und-border-width, 1px) solid var(--und-border-control, #898c96);
     border-radius: var(--und-shape-control, 0.375rem);
     background: var(--und-bg-surface, #fff);
     color: var(--und-fg-default, #23252c);
-    transition:
-      border-color var(--und-motion-hover, 130ms) ease,
-      background-color var(--und-motion-hover, 130ms) ease;
+    cursor: pointer;
+    transition-duration: var(--und-duration-fast, 125ms);
+    transition-property: border-color, box-shadow, background-color;
+    transition-timing-function: var(--und-ease-enter, ease);
   }
 
   @media (hover: hover) and (forced-colors: none) {
@@ -74,10 +78,12 @@
   }
 
   .und-file-input__input {
-    max-inline-size: 100%;
-    color: inherit;
-    font: inherit;
-    font-size: var(--und-text-body-sm-size, 0.875rem);
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
     cursor: pointer;
   }
 
@@ -85,29 +91,29 @@
     outline: 2px solid transparent;
   }
 
-  .und-file-input__input::file-selector-button {
-    box-sizing: border-box;
-    min-block-size: calc(var(--und-size-element-md, 2rem) - 0.5rem);
-    margin-inline-end: var(--und-control-gap, 0.5rem);
-    padding-inline: var(--und-control-padding-x, 0.75rem);
-    border: var(--und-border-width, 1px) solid var(--und-border-control, #898c96);
-    border-radius: var(--und-shape-control, 0.375rem);
-    background: var(--und-bg-surface, #fff);
-    color: var(--und-fg-default, #23252c);
-    font: inherit;
-    font-weight: var(--und-font-weight-medium, 500);
-    cursor: pointer;
-  }
-
   .und-file-input__input:disabled,
   .und-file-input__input:disabled::file-selector-button {
     cursor: not-allowed;
   }
 
+  .und-file-input__icon {
+    flex: none;
+    inline-size: var(--und-size-icon-sm, 1rem);
+    block-size: var(--und-size-icon-sm, 1rem);
+    fill: none;
+    stroke: var(--und-icon-muted, var(--und-fg-muted, #62646e));
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
   .und-file-input__prompt {
+    min-inline-size: 0;
     margin: 0;
     color: var(--und-fg-muted, #62646e);
-    font-size: var(--und-text-body-sm-size, 0.875rem);
+    overflow-wrap: anywhere;
+    pointer-events: none;
   }
 
   .und-file-input__list {

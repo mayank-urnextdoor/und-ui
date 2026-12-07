@@ -25,7 +25,7 @@ export const radioStyles = css`
     .und-radio-group {
       display: flex;
       flex-direction: column;
-      gap: var(--und-field-gap, 0.375rem);
+      gap: var(--und-field-gap, var(--und-space-1, 0.25rem));
       min-inline-size: 0;
       margin: 0;
       padding: 0;
@@ -49,7 +49,7 @@ export const radioStyles = css`
     .und-radio {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.125rem var(--und-control-gap, 0.5rem);
+      gap: 0 var(--und-control-gap, 0.5rem);
       align-items: start;
     }
 
@@ -90,15 +90,15 @@ export const radioStyles = css`
       }
     }
 
-    /* Checked: accent disc with an on-accent dot, 10/24 of the circle. */
+    /* Checked: accent disc with an on-accent dot, 10/24 of the circle (5px radius inside the 11px padding box). */
     .und-radio__input:checked {
       --_fill: var(--und-accent-solid, #504bf2);
 
       border-color: var(--_fill);
       background: radial-gradient(
         circle closest-side,
-        var(--und-fg-on-accent, #fff) 0 41%,
-        var(--_fill) 43%
+        var(--und-fg-on-accent, #fff) 0 44.5%,
+        var(--_fill) 46.5%
       );
     }
 
@@ -120,9 +120,23 @@ export const radioStyles = css`
     }
 
     .und-radio__label {
+      padding-block: max(0px, calc((var(--und-target-min, 24px) - 1lh) / 2));
       font-weight: var(--und-font-weight-regular, 400);
       cursor: pointer;
       overflow-wrap: anywhere;
+    }
+
+    /* With a description the control centres across both lines (Astryx align=center). */
+    .und-radio:has(.und-field__description:not([hidden])) {
+      align-items: center;
+    }
+
+    .und-radio:has(.und-field__description:not([hidden])) > .und-radio__control {
+      grid-row: 1 / span 2;
+    }
+
+    .und-radio:has(.und-field__description:not([hidden])) > .und-radio__label {
+      padding-block: 0;
     }
 
     .und-radio:has(.und-radio__input:disabled) {
@@ -150,7 +164,7 @@ export const radioStyles = css`
 
       .und-radio__input:checked {
         border-color: Highlight;
-        background: radial-gradient(circle closest-side, HighlightText 0 41%, Highlight 43%);
+        background: radial-gradient(circle closest-side, HighlightText 0 44.5%, Highlight 46.5%);
       }
 
       .und-radio__input:focus-visible {

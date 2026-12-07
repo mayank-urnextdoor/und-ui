@@ -23,7 +23,7 @@
   .und-checkbox-list {
     display: flex;
     flex-direction: column;
-    gap: var(--und-field-gap, 0.375rem);
+    gap: var(--und-field-gap, var(--und-space-1, 0.25rem));
     min-inline-size: 0;
     margin: 0;
     padding: 0;
@@ -46,15 +46,24 @@
       var(--und-space-2, 0.5rem) var(--und-space-2, 0.5rem)
     );
     border: 0;
-    border-radius: var(--und-shape-control, 0.375rem);
+    border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d2d4dc);
+    border-radius: var(--und-checkbox-list-radius, 0);
     background: transparent;
-    transition: background-color var(--und-motion-hover, 130ms) ease;
+    transition: background-color var(--und-motion-hover, 95ms) var(--und-ease-enter, ease);
+  }
+
+  /* Rows divide with a hairline; the last row has none (Astryx ListItem). */
+  :is(
+    .und-checkbox-list__items > .und-checkbox:last-child,
+    und-checkbox:last-of-type > .und-checkbox
+  ) {
+    border-block-end-width: 0;
   }
 
   @media (hover: hover) and (forced-colors: none) {
     :is(.und-checkbox-list, und-checkbox-list)
       .und-checkbox:hover:not(:has(.und-checkbox__input:disabled)) {
-      background: var(--und-bg-muted, #f1f2f6);
+      background: var(--und-bg-hover, #0000000d);
     }
   }
 

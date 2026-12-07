@@ -67,14 +67,14 @@ export class UndSegmentedControl extends UndRadioGroup {
 
     .items {
       --_radius: var(--und-segmented-control-radius, var(--und-shape-control, 0.375rem));
-      --_inset: var(--und-segmented-control-inset, 0.125rem);
+      --_inset: var(--und-segmented-control-inset, 0.25rem);
 
       position: relative;
       box-sizing: border-box;
       display: inline-flex;
       align-self: flex-start;
       max-inline-size: 100%;
-      gap: var(--_inset);
+      gap: var(--und-segmented-control-gap, 0.125rem);
       padding: var(--_inset);
       border: 0;
       border-radius: var(--_radius);

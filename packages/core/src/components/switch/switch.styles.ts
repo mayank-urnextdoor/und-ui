@@ -21,7 +21,7 @@ export const switchStyles = css`
     .und-switch {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.125rem var(--und-control-gap, 0.5rem);
+      gap: 0 var(--und-control-gap, 0.5rem);
       align-items: start;
       color: var(--und-fg-default, #23252c);
       font-size: var(--und-text-label-md-size, 0.875rem);
@@ -111,9 +111,23 @@ export const switchStyles = css`
     }
 
     .und-switch__label {
+      padding-block: max(0px, calc((var(--und-target-min, 24px) - 1lh) / 2));
       font-weight: var(--und-font-weight-semibold, 600);
       cursor: pointer;
       overflow-wrap: anywhere;
+    }
+
+    /* With a description the control centres across both lines (Astryx align=center). */
+    .und-switch:has(.und-field__description:not([hidden])) {
+      align-items: center;
+    }
+
+    .und-switch:has(.und-field__description:not([hidden])) > .und-switch__control {
+      grid-row: 1 / span 2;
+    }
+
+    .und-switch:has(.und-field__description:not([hidden])) > .und-switch__label {
+      padding-block: 0;
     }
 
     .und-switch:has(.und-switch__input:disabled) {
