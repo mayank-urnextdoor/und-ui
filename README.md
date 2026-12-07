@@ -286,7 +286,7 @@ Not built yet: voice dictation and table virtualization.
 
 The design language is "quiet precision, warm motion, every script": neutral surfaces, one accent colour, motion from springs, and real support for Indic scripts. Colours are generated as 12-step OKLCH scales.
 
-There are 14 themes. **Nabh** (clear blue, the default) plus **Neutral**, **Stone**, **Butter**, **Chocolate**, **Gothic** (dark only), **Matcha** and **Y2K**, whose visual design is ported from Astryx (MIT, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), and the original six: **Ujala** (indigo), **Kesar** (saffron), **Neem** (green), **Mitti** (terracotta, serif headings), **Raat** (dark only) and **Sutra** (monochrome and compact). Each extra theme is one small CSS file that loads only when used, and `@und-ui/tokens/generate` builds your own from a few seed colours. Pick one with attributes on `<html>` or on any element:
+There are 14 themes. **Neutral** (the default: the Astryx docs look, with near-black accents, a 14/20 px body and Figtree, whose `@font-face` rules ship in the base tokens) plus **Nabh** (clear blue, optional), **Stone**, **Butter**, **Chocolate**, **Gothic** (dark only), **Matcha** and **Y2K**, whose visual design is ported from Astryx (MIT, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)), and the original six: **Ujala** (indigo), **Kesar** (saffron), **Neem** (green), **Mitti** (terracotta, serif headings), **Raat** (dark only) and **Sutra** (monochrome and compact). Each extra theme is one small CSS file that loads only when used, and `@und-ui/tokens/generate` builds your own from a few seed colours. Pick one with attributes on `<html>` or on any element:
 
 ```html
 <html

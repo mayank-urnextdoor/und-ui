@@ -1,6 +1,6 @@
 ---
 name: und-ui-theming
-description: 'Theme an UND UI app: pick a built-in theme (Nabh, Neutral, Stone, Butter, Chocolate, Gothic, Matcha, Y2K, Ujala, Kesar, Neem, Mitti, Raat, Sutra), set light or dark mode, contrast and density, create a brand theme from a colour with und theme create, and style custom CSS with --und-* tokens. Use when changing colours, fonts, radius, dark mode or the brand look of an UND UI project.'
+description: 'Theme an UND UI app: pick a built-in theme (Neutral, Nabh, Stone, Butter, Chocolate, Gothic, Matcha, Y2K, Ujala, Kesar, Neem, Mitti, Raat, Sutra), set light or dark mode, contrast and density, create a brand theme from a colour with und theme create, and style custom CSS with --und-* tokens. Use when changing colours, fonts, radius, dark mode or the brand look of an UND UI project.'
 ---
 
 # Theme UND UI
@@ -10,7 +10,8 @@ switched by attributes on `<html>` (or any element, for a scoped island).
 
 ## Built-in themes
 
-`und theme list` prints them. Nabh is the default (built into the base tokens, no file needed); for another, load its
+`und theme list` prints them. Neutral is the default (built into the base tokens with its Figtree faces, no file
+needed); Nabh (blue) is optional. For another, load its
 file after the base tokens and set the attribute (Raat and Gothic are dark only; the palette
 themes also have fonts in `@und-ui/fonts/themes/<name>.css`):
 
@@ -25,7 +26,7 @@ themes also have fonts in `@und-ui/fonts/themes/<name>.css`):
 
 | Attribute           | Values                                                                                                      |
 | ------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `data-und-theme`    | nabh, neutral, stone, butter, chocolate, gothic, matcha, y2k, ujala, kesar, neem, mitti, raat, sutra, yours |
+| `data-und-theme`    | neutral, nabh, stone, butter, chocolate, gothic, matcha, y2k, ujala, kesar, neem, mitti, raat, sutra, yours |
 | `data-und-mode`     | light, dark, system                                                                                         |
 | `data-und-contrast` | more, auto                                                                                                  |
 | `data-und-density`  | comfortable, compact, touch, auto                                                                           |

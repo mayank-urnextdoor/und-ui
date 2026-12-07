@@ -63,24 +63,34 @@ The colour palettes and spring curves come from a generator in `src/`, so anyone
 | `raat`  | Indigo, step-11 glow                                | midnight (L1 0.13)        | 1.25   | 1.0 / expressive  | comfortable / on     | **dark only** |
 | `sutra` | Neutral-12 solid, blue links                        | pure grey                 | 0.5    | 0.85 / crisp      | **compact** / off    | light, dark   |
 
-The default theme is now `nabh` (0.3). Un-themed pages get it; `ujala`, the default before 0.3,
-stays available unchanged as `data-und-theme="ujala"`.
+The default theme is `neutral` (0.4): the look of the Astryx docs, with black and `#474747` text,
+a `#1b1b1b` accent, 6, 10 and 12 px radii, a 14/20 px body and Figtree. Un-themed pages get it.
+`css/base.css` and `css/tokens.css` carry Figtree's `@font-face` rules (`font-display: swap`,
+unicode-range split, a metric-matched fallback); the two WOFF2 files ship in `dist/fonts/` and download
+only when text renders in Figtree. `nabh`, the default in 0.3, is optional: load
+`css/themes/nabh.css` and set `data-und-theme="nabh"`. `ujala`, the default before 0.3, stays
+available as `data-und-theme="ujala"`.
+
+In the palette themes the component-facing text roles read the element type scale (`--und-type-*`):
+`body-md` and `body-sm` 14/20, `label-md` 14/20 (500), `caption` 12/20, `heading-sm` 17/24,
+`heading-md` 20/28 and `heading-lg` 24/32. The original six themes keep their fluid scale. Native
+text styles keep the platform type ramps.
 
 Palette themes carry literal light and dark colours, radii, type scale and motion ported from
 Astryx (MIT, (c) Meta Platforms, Inc.; see THIRD_PARTY_NOTICES.md), repaired to WCAG 2.2 AA where
 the source falls short (`src/themes/aa.ts` moves only the failing colour's OKLCH lightness, or
 softens a pastel status tint toward the page when no text colour can read on both):
 
-| Theme            | Look                                                        | Fonts (`@und-ui/fonts/themes/<name>.css`)           | Modes         |
-| ---------------- | ----------------------------------------------------------- | --------------------------------------------------- | ------------- |
-| `nabh` (default) | Sky blue `#0064e0` on cool greys, system fonts, crisp radii | system stack (nothing to download)                  | light, dark   |
-| `neutral`        | Restrained warm greys, near-black accent                    | Figtree                                             | light, dark   |
-| `stone`          | Warm stone and slate                                        | Figtree, Montserrat headings, JetBrains Mono        | light, dark   |
-| `butter`         | Creamy yellows, friendly blue accent                        | Outfit, Sarina display, JetBrains Mono              | light, dark   |
-| `chocolate`      | Rich browns, editorial                                      | Albert Sans, Fraunces headings, JetBrains Mono      | light, dark   |
-| `gothic`         | Deep blue-greys, blackletter display                        | Fustat, Manufacturing Consent, JetBrains Mono       | **dark only** |
-| `matcha`         | Earthy greens, roomy spacing                                | DM Sans, Playwrite US Trad headings, JetBrains Mono | light, dark   |
-| `y2k`            | Periwinkle, hot pink and lime, square corners               | Poppins, Crimson Text display, JetBrains Mono       | light, dark   |
+| Theme               | Look                                                        | Fonts (`@und-ui/fonts/themes/<name>.css`)           | Modes         |
+| ------------------- | ----------------------------------------------------------- | --------------------------------------------------- | ------------- |
+| `neutral` (default) | Restrained greys, near-black accent                         | Figtree (built into `css/base.css`)                 | light, dark   |
+| `nabh`              | Sky blue `#0064e0` on cool greys, system fonts, crisp radii | system stack (nothing to download)                  | light, dark   |
+| `stone`             | Warm stone and slate                                        | Figtree, Montserrat headings, JetBrains Mono        | light, dark   |
+| `butter`            | Creamy yellows, friendly blue accent                        | Outfit, Sarina display, JetBrains Mono              | light, dark   |
+| `chocolate`         | Rich browns, editorial                                      | Albert Sans, Fraunces headings, JetBrains Mono      | light, dark   |
+| `gothic`            | Deep blue-greys, blackletter display                        | Fustat, Manufacturing Consent, JetBrains Mono       | **dark only** |
+| `matcha`            | Earthy greens, roomy spacing                                | DM Sans, Playwrite US Trad headings, JetBrains Mono | light, dark   |
+| `y2k`               | Periwinkle, hot pink and lime, square corners               | Poppins, Crimson Text display, JetBrains Mono       | light, dark   |
 
 Each theme is its own lazy file: load `@und-ui/tokens/css/base.css` plus only the theme you use,
 `@und-ui/tokens/css/themes/<name>.css`, and its fonts `@und-ui/fonts/themes/<name>.css` (SIL OFL 1.1

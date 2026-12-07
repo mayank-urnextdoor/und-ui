@@ -24,7 +24,7 @@ package files or guessing an API.
 5. **Style with tokens.** Colours, radii, spacing, shadows, type and motion come from `--und-*`
    custom properties (`--und-bg-surface`, `--und-fg-muted`, `--und-accent-solid`, `--und-space-4`,
    `--und-shape-card`, `--und-shadow-1`). No raw hex, no hard-coded radii or spacing.
-6. **Theme with attributes.** `data-und-theme` on `<html>` (nabh by default; neutral, stone, butter,
+6. **Theme with attributes.** `data-und-theme` on `<html>` (neutral by default; nabh, stone, butter,
    chocolate, gothic, matcha, y2k, ujala, kesar, neem, mitti, raat, sutra) plus `data-und-mode`. A brand theme: `und theme create <name> --accent <#hex>`.
 7. **Keep it accessible (WCAG 2.2 AA).** Every control has a visible label or `label`; icon-only
    buttons need `label`; dialogs and popovers open from real buttons (`commandfor` and `command`).

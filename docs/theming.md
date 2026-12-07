@@ -66,24 +66,24 @@ Some common semantic tokens:
 
 ## The 14 themes
 
-Nabh is the default. Nabh, Neutral, Stone, Butter, Chocolate, Gothic, Matcha and Y2K are palette themes whose visual design is ported from Astryx (MIT; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)). The other six are the original UND UI themes.
+Neutral is the default (since 0.4; it was Nabh in 0.3). It is the look of the Astryx docs: black and `#474747` text, a near-black `#1b1b1b` accent, 6, 10 and 12 px radii, a 14/20 px body and Figtree. `base.css` carries it, including Figtree's `@font-face` rules (`font-display: swap`; the font files ship in `@und-ui/tokens/fonts/`). Nabh, the blue Astryx defaults, is an optional theme: load `css/themes/nabh.css` and set `data-und-theme="nabh"`. Neutral, Nabh, Stone, Butter, Chocolate, Gothic, Matcha and Y2K are palette themes whose visual design is ported from Astryx (MIT; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)). The other six are the original UND UI themes.
 
-| Theme     | Attribute value  | Accent                                                          | Character                                                                          | Modes       |
-| --------- | ---------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------- |
-| Nabh      | `nabh` (default) | Sky blue `#0064e0` (dark `#0171e3`)                             | Clear and familiar; cool greys, system fonts, crisp corners. Built into `base.css` | light, dark |
-| Neutral   | `neutral`        | Near-black `#1b1b1b` (dark `#f1f1f1`)                           | Restrained warm greys; Figtree                                                     | light, dark |
-| Stone     | `stone`          | Slate `#25252a` (dark `#f0f0f9`)                                | Warm stone and slate; Figtree body, Montserrat headings                            | light, dark |
-| Butter    | `butter`         | Blue `#225bff` (dark yellow `#fdee8c`)                          | Creamy yellows; Outfit, Sarina display                                             | light, dark |
-| Chocolate | `chocolate`      | Brown `#8c5927` (dark `#d4a06a`)                                | Rich browns, editorial; Fraunces headings                                          | light, dark |
-| Gothic    | `gothic`         | Pale blue-white `#e8f1f6`                                       | Deep blue-greys; blackletter display, Fustat body                                  | dark only   |
-| Matcha    | `matcha`         | Olive green `#3e481d` (dark `#c0cba9`)                          | Earthy greens, roomy spacing; Playwrite headings                                   | light, dark |
-| Y2K       | `y2k`            | Dark brown `#2d241b` (dark `#edeffc`), pink and lime highlights | Periwinkle, hot pink and lime; square corners, Poppins                             | light, dark |
-| Ujala     | `ujala`          | UND Indigo `#504bf2`, white text                                | Friendly and modern. The original UND brand theme                                  | light, dark |
-| Kesar     | `kesar`          | Saffron `#f68001`, dark text                                    | Warm and festive; rounder corners; Anek headings                                   | light, dark |
-| Neem      | `neem`           | Green `#018241`                                                 | Calm and steady                                                                    | light, dark |
-| Mitti     | `mitti`          | Terracotta `#bb4d2a`                                            | Editorial; serif headings, cream canvas, softest corners, slower motion            | light, dark |
-| Raat      | `raat`           | Indigo with a brighter glow                                     | Night and media; glass materials on                                                | dark only   |
-| Sutra     | `sutra`          | Near-black (or near-white in dark) solid, blue links            | Monochrome and precise; Geist type, sharp corners, compact density, quicker motion | light, dark |
+| Theme     | Attribute value     | Accent                                                          | Character                                                                          | Modes       |
+| --------- | ------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------- |
+| Neutral   | `neutral` (default) | Near-black `#1b1b1b` (dark `#f1f1f1`)                           | Restrained greys; Figtree. Built into `base.css`                                   | light, dark |
+| Nabh      | `nabh`              | Sky blue `#0064e0` (dark `#0171e3`)                             | Clear and familiar; cool greys, system fonts, crisp corners                        | light, dark |
+| Stone     | `stone`             | Slate `#25252a` (dark `#f0f0f9`)                                | Warm stone and slate; Figtree body, Montserrat headings                            | light, dark |
+| Butter    | `butter`            | Blue `#225bff` (dark yellow `#fdee8c`)                          | Creamy yellows; Outfit, Sarina display                                             | light, dark |
+| Chocolate | `chocolate`         | Brown `#8c5927` (dark `#d4a06a`)                                | Rich browns, editorial; Fraunces headings                                          | light, dark |
+| Gothic    | `gothic`            | Pale blue-white `#e8f1f6`                                       | Deep blue-greys; blackletter display, Fustat body                                  | dark only   |
+| Matcha    | `matcha`            | Olive green `#3e481d` (dark `#c0cba9`)                          | Earthy greens, roomy spacing; Playwrite headings                                   | light, dark |
+| Y2K       | `y2k`               | Dark brown `#2d241b` (dark `#edeffc`), pink and lime highlights | Periwinkle, hot pink and lime; square corners, Poppins                             | light, dark |
+| Ujala     | `ujala`             | UND Indigo `#504bf2`, white text                                | Friendly and modern. The original UND brand theme                                  | light, dark |
+| Kesar     | `kesar`             | Saffron `#f68001`, dark text                                    | Warm and festive; rounder corners; Anek headings                                   | light, dark |
+| Neem      | `neem`              | Green `#018241`                                                 | Calm and steady                                                                    | light, dark |
+| Mitti     | `mitti`             | Terracotta `#bb4d2a`                                            | Editorial; serif headings, cream canvas, softest corners, slower motion            | light, dark |
+| Raat      | `raat`              | Indigo with a brighter glow                                     | Night and media; glass materials on                                                | dark only   |
+| Sutra     | `sutra`             | Near-black (or near-white in dark) solid, blue links            | Monochrome and precise; Geist type, sharp corners, compact density, quicker motion | light, dark |
 
 A theme sets more than colour. It also sets the radius factor, the motion tempo and character, the default density, whether glass materials are on, and the heading fonts.
 
@@ -149,10 +149,10 @@ Store the user's choice yourself (for example in `localStorage`) and set the att
 /* Everything: all 14 themes and every mode */
 @import '@und-ui/tokens/css';
 
-/* Or the base (Nabh plus every mode) and only the themes you use */
+/* Or the base (Neutral, its Figtree faces and every mode) and only the themes you use */
 @import '@und-ui/tokens/css/base.css';
 @import '@und-ui/tokens/css/themes/kesar.css';
-/* The palette themes (not Nabh) also load their fonts, for example: */
+/* Themes with their own web fonts also load them, for example: */
 @import '@und-ui/fonts/themes/butter.css';
 ```
 

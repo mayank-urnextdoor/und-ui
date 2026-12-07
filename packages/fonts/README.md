@@ -59,7 +59,9 @@ page loads only the faces of the theme it uses (Latin and Latin Extended subsets
 | `matcha`    | DM Sans, Playwrite US Trad, JetBrains Mono    |
 | `y2k`       | Poppins, Crimson Text, JetBrains Mono         |
 
-The default theme (`nabh`) uses system fonts and needs no file. Static families (Poppins, Crimson
+The default theme (`neutral`) uses Figtree, whose `@font-face` rules and files already ship with
+`@und-ui/tokens/css/base.css`; `themes/neutral.css` is only needed without the tokens CSS. Nabh uses
+system fonts and needs no file. Static families (Poppins, Crimson
 Text) ship one face per weight in one CSS file.
 
 ### Font stack
