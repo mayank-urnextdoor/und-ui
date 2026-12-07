@@ -4,6 +4,8 @@
  * contained migration rather than a library-wide rewrite.
  */
 import { LitElement } from 'lit';
+import type { CSSResultGroup, CSSResultOrNative } from 'lit';
+import { INHERITS_TYPE, hostTypeStyles } from '../components/shared/host-type.js';
 import { isServer } from '../utils/ssr-safe.js';
 
 /** Custom events emitted by UND UI components are always `und-` prefixed. */
@@ -34,6 +36,16 @@ export class UndElement extends LitElement {
   static referenceTarget: string | undefined = undefined;
 
   #internals: ElementInternals | undefined;
+
+  /**
+   * Prepends the shared host type (body face, size, line height and text colour, in
+   * `@layer und.base`) to every component's styles, except inline text elements and layout
+   * primitives, which inherit the type around them (see `shared/host-type.ts`).
+   */
+  protected static override finalizeStyles(styles?: CSSResultGroup): CSSResultOrNative[] {
+    const list = super.finalizeStyles(styles);
+    return INHERITS_TYPE.has(this.tagName) ? list : [hostTypeStyles, ...list];
+  }
 
   /**
    * Registers the element. Safe to call more than once: a second call with the

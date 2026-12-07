@@ -1,6 +1,6 @@
 /*
- * Opt-in classless styles, scoped to .und-prose so they never leak into an
- * application by accident. Placeholder: real typography comes with tokens.
+ * Base layer: the body type of component roots, and opt-in classless styles
+ * scoped to .und-prose so they never leak into an application by accident.
  *
  * The layer order comes first, so this file can be the first one a page loads
  * when it picks single components (`@und-ui/css/base.css` + `button.css`).
@@ -8,6 +8,76 @@
 @layer und.tokens, und.base, und.components, und.utilities;
 
 @layer und.base {
+  /*
+   * Component roots take the body type and text colour of the theme (14/20 in the default theme),
+   * like the web component hosts, instead of whatever the page sets. Inline text classes and layout
+   * primitives keep inheriting. No literal fallbacks: without @und-ui/tokens nothing changes.
+   */
+  :where(
+    .und-accordion,
+    .und-alert,
+    .und-avatar,
+    .und-badge,
+    .und-banner,
+    .und-blockquote,
+    .und-breadcrumb,
+    .und-button,
+    .und-button-group,
+    .und-card,
+    .und-checkbox,
+    .und-checkbox-list,
+    .und-clickable-card,
+    .und-code-block,
+    .und-collapsible,
+    .und-combobox,
+    .und-date-field,
+    .und-dialog,
+    .und-divider,
+    .und-empty-state,
+    .und-field,
+    .und-file-input,
+    .und-form-layout,
+    .und-indicator,
+    .und-input-group,
+    .und-item,
+    .und-list,
+    .und-metadata-list,
+    .und-multi-select,
+    .und-nav-icon,
+    .und-nav-item,
+    .und-number-input,
+    .und-outline,
+    .und-pagination,
+    .und-popover,
+    .und-progress,
+    .und-radio,
+    .und-radio-list,
+    .und-segmented-control,
+    .und-select,
+    .und-selectable-card,
+    .und-side-nav,
+    .und-skeleton,
+    .und-slider,
+    .und-stepper,
+    .und-switch,
+    .und-tab-menu,
+    .und-table,
+    .und-tabs,
+    .und-text-field,
+    .und-textarea,
+    .und-thumbnail,
+    .und-toggle-button,
+    .und-token,
+    .und-toolbar,
+    .und-tooltip,
+    .und-top-nav
+  ) {
+    font-family: var(--und-text-body-md-family);
+    font-size: var(--und-text-body-md-size);
+    line-height: var(--und-text-body-md-lh);
+    color: var(--und-fg-default);
+  }
+
   .und-prose {
     line-height: var(--und-line-height-body, 1.5);
     overflow-wrap: break-word;
@@ -15,6 +85,6 @@
 
   .und-prose :focus-visible {
     outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-    outline-offset: var(--und-focus-ring-offset, 2px);
+    outline-offset: var(--und-focus-ring-offset, 3px);
   }
 }

@@ -47721,6 +47721,45 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/shared/host-type.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "hostTypeStyles",
+          "default": "css` @layer und.base, und.components; @layer und.base { :host { font-family: var(--und-text-body-md-family); font-size: var(--und-text-body-md-size); line-height: var(--und-text-body-md-lh); color: var(--und-fg-default); } } `",
+          "description": "Base type for component hosts, like the theme root of the Astryx docs: the body face, the\nbody size and line height (14/20 in the palette themes) and the default text colour. Without\nit a component inherits whatever the page sets (often 16px and `line-height: normal`).\n\nThe rule sits in `@layer und.base`, below every component's own `und.components` rules, and\npage styles on the element still win. It has no literal fallbacks on purpose: before\n`@und-ui/tokens` loads, the declarations are invalid and the host inherits as before."
+        },
+        {
+          "kind": "variable",
+          "name": "INHERITS_TYPE",
+          "type": {
+            "text": "ReadonlySet<string>"
+          },
+          "default": "new Set([ // Inline text 'und-citation', 'und-code', 'und-heading', 'und-icon', 'und-kbd', 'und-link', 'und-spinner', 'und-status-dot', 'und-text', 'und-timestamp', 'und-visually-hidden', // Layout primitives 'und-app-shell', 'und-aspect-ratio', 'und-center', 'und-grid', 'und-grid-item', 'und-layout', 'und-scroll-area', 'und-section', 'und-snap-paging', 'und-stack', 'und-swipe', 'und-swipe-action', ])",
+          "description": "Hosts that keep inheriting the surrounding type: inline text elements that flow inside prose\n(they must match the paragraph around them) and layout primitives that wrap page content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "hostTypeStyles",
+          "declaration": {
+            "name": "hostTypeStyles",
+            "module": "src/components/shared/host-type.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "INHERITS_TYPE",
+          "declaration": {
+            "name": "INHERITS_TYPE",
+            "module": "src/components/shared/host-type.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/shared/indic.ts",
       "declarations": [
         {
