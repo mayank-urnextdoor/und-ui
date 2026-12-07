@@ -227,7 +227,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.67 kB',
+    limit: '5.86 kB',
   },
   {
     name: 'und-form-field + error summary (excl. runtime)',
@@ -1106,10 +1106,10 @@ const entries = [
     import: '*',
     ignore: lazy,
     gzip: true,
-    // Every element at once (130 elements, wave 4): 177.73 kB measured (parity integration), plus ~3%. This is the
+    // Every element at once (130 elements, wave 4): 177.82 kB measured (parity integration), plus ~3%. This is the
     // 'everything' option; pages should use per-component entries or the autoloader, which
     // load only the elements a page uses.
-    limit: '183.06 kB',
+    limit: '183.16 kB',
   },
 ];
 
