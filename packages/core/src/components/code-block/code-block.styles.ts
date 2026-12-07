@@ -25,6 +25,7 @@ export const codeBlockStyles = css`
       --_pad-inline: var(--und-space-4, 1rem);
       --_font-size: var(--und-code-block-font-size, var(--und-text-body-sm-size, 0.875rem));
       --_lh: var(--und-code-block-line-height, 1.4286);
+      --_bg: var(--und-code-block-bg, var(--und-syntax-background, var(--und-bg-card, #fff)));
 
       box-sizing: border-box;
       display: flex;
@@ -32,9 +33,9 @@ export const codeBlockStyles = css`
       overflow: hidden;
       border: var(--und-border-width-thin, 1px) solid
         var(--und-code-block-border, var(--und-border-subtle, #05365919));
-      border-radius: var(--und-code-block-radius, var(--und-radius-container, 12px));
-      background-color: var(--und-code-block-bg, var(--und-bg-card, #fff));
-      color: var(--und-code-block-fg, var(--und-fg-default, #0a1317));
+      border-radius: var(--und-code-block-radius, var(--und-radius-element, 10px));
+      background-color: var(--_bg);
+      color: var(--und-code-block-fg, var(--und-syntax-variable, var(--und-fg-default, #111)));
     }
 
     :host([size='sm']) .block {
@@ -45,7 +46,7 @@ export const codeBlockStyles = css`
     :host([container='section']) .block {
       border-width: 0;
       border-radius: 0;
-      background-color: transparent;
+      --_bg: transparent;
     }
 
     /* Copy and wrap with no header sit in their own column beside the code. */
@@ -57,6 +58,8 @@ export const codeBlockStyles = css`
 
     .toolbar {
       display: flex;
+
+      background-color: var(--_bg);
       gap: var(--und-space-2, 0.5rem);
       align-items: center;
       justify-content: space-between;
@@ -85,7 +88,7 @@ export const codeBlockStyles = css`
     .language {
       min-inline-size: 0;
       margin: 0;
-      color: var(--und-fg-muted, #445564);
+      color: var(--und-syntax-comment, var(--und-fg-muted, #525252));
       font-family: var(--und-typeface-code, 'SF Mono', Monaco, Consolas, monospace);
       font-size: var(--und-text-caption-size, 0.75rem);
       font-weight: var(--und-font-weight-medium, 500);
@@ -232,7 +235,7 @@ export const codeBlockStyles = css`
 
     .ln {
       align-self: start;
-      color: var(--und-fg-muted, #445564);
+      color: var(--und-syntax-comment, var(--und-fg-muted, #525252));
       text-align: end;
       user-select: none;
     }
@@ -277,42 +280,42 @@ export const codeBlockStyles = css`
     }
 
     .tok-keyword {
-      color: var(--und-code-token-keyword, #0064e0);
+      color: var(--und-code-token-keyword, var(--und-syntax-keyword, #0064e0));
     }
 
     .tok-string {
-      color: var(--und-code-token-string, #09441f);
+      color: var(--und-code-token-string, var(--und-syntax-string, #09441f));
     }
 
     .tok-number,
     .tok-constant {
-      color: var(--und-code-token-number, #6b2203);
+      color: var(--und-code-token-number, var(--und-syntax-number, #6b2203));
     }
 
     .tok-comment,
     .tok-punctuation {
-      color: var(--und-code-token-comment, #445564);
+      color: var(--und-code-token-comment, var(--und-syntax-comment, #445564));
     }
 
     .tok-function {
-      color: var(--und-code-token-function, #042f97);
+      color: var(--und-code-token-function, var(--und-syntax-function, #042f97));
     }
 
     .tok-type {
-      color: var(--und-code-token-type, #3e0697);
+      color: var(--und-code-token-type, var(--und-syntax-type, #3e0697));
     }
 
     .tok-tag {
-      color: var(--und-code-token-tag, #7b0210);
+      color: var(--und-code-token-tag, var(--und-syntax-tag, #7b0210));
     }
 
     .tok-attribute {
-      color: var(--und-code-token-attribute, #083943);
+      color: var(--und-code-token-attribute, var(--und-syntax-attribute, #083943));
     }
 
     .tok-property,
     .tok-operator {
-      color: var(--und-code-token-property, #014975);
+      color: var(--und-code-token-property, var(--und-syntax-property, #014975));
     }
 
     @media (pointer: coarse) {

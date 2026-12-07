@@ -80,14 +80,13 @@
     padding: var(--_pad);
   }
 
+  /* Side panels hug their content unless a width is set (as in Astryx). */
   .und-layout__start {
-    inline-size: var(--und-layout-start-width, 16rem);
-    padding-inline-end: calc(var(--_pad) / 2);
+    inline-size: var(--und-layout-start-width, auto);
   }
 
   .und-layout__end {
-    inline-size: var(--und-layout-end-width, 16rem);
-    padding-inline-start: calc(var(--_pad) / 2);
+    inline-size: var(--und-layout-end-width, auto);
   }
 
   .und-layout--dividers .und-layout__start {

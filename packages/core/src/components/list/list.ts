@@ -81,6 +81,8 @@ export class UndList extends UndElement {
       }
 
       :host([dividers]) {
+        --_list-radius: 0;
+
         gap: 0;
       }
 

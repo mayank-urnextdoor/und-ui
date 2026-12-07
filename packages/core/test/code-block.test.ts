@@ -170,10 +170,35 @@ describe('und-code-block', () => {
     expect(text).not.toContain('animation');
   });
 
-  it('uses the card surface and separates a titled header with a border', () => {
+  it('uses the syntax surface and separates a titled header with a border', () => {
     const text = codeBlockStyles.cssText;
-    expect(text).toContain('--und-bg-card');
-    expect(text).toContain('--und-radius-container');
+    expect(text).toContain('--und-syntax-background');
+    expect(text).toContain('--und-radius-element');
     expect(text).toContain('.titled .toolbar');
+  });
+
+  it('shows the language after the heading once, and never for plain text', async () => {
+    const title = async (attributes: { heading?: string; language?: string }): Promise<string> => {
+      const el = await fixture<UndCodeBlock>(
+        html`<und-code-block
+          heading=${attributes.heading ?? ''}
+          language=${attributes.language ?? ''}
+          >x</und-code-block
+        >`,
+      );
+      return part(el, 'language').textContent ?? '';
+    };
+    expect(await title({ heading: 'useUser.ts', language: 'typescript' })).toBe(
+      'useUser.ts — typescript',
+    );
+    expect(await title({ heading: 'useUser.ts — typescript', language: 'typescript' })).toBe(
+      'useUser.ts — typescript',
+    );
+    expect(await title({ heading: 'app.ts - TypeScript', language: 'typescript' })).toBe(
+      'app.ts - TypeScript',
+    );
+    expect(await title({ heading: 'app.ts', language: 'ts' })).toBe('app.ts — ts');
+    expect(await title({ heading: 'notes.txt', language: 'plaintext' })).toBe('notes.txt');
+    expect(await title({ language: 'js' })).toBe('js');
   });
 });

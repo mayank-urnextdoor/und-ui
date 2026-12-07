@@ -78,7 +78,9 @@ describe('und-layout', () => {
     const start = part(el, 'start').getBoundingClientRect();
     const end = part(el, 'end').getBoundingClientRect();
     expect(start.left).toBeGreaterThan(end.left);
-    expect(start.width).toBe(256);
+    // Panels hug their content: one letter plus 16px padding on each side.
+    expect(start.width).toBeGreaterThan(32);
+    expect(start.width).toBeLessThan(64);
   });
 
   it('content-width aligns the content lane and keeps the scroll port full width', async () => {

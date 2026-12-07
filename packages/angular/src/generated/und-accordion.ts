@@ -22,4 +22,13 @@ export class UndAccordion {
   get type(): UndAccordionElement['type'] {
     return this.#el.type;
   }
+
+  /** `divided` separates items with hairlines; `card` draws every item as its own card, 8px apart. */
+  @Input()
+  set variant(value: UndAccordionElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndAccordionElement['variant'] {
+    return this.#el.variant;
+  }
 }

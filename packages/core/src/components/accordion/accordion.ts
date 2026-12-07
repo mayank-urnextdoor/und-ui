@@ -6,6 +6,7 @@ import { adoptLightStyles } from '../shared/light-styles.js';
 import { accordionLightStyles, accordionStyles } from './accordion.styles.js';
 
 export type AccordionType = 'single' | 'multiple';
+export type AccordionVariant = 'divided' | 'card';
 
 const NAVIGATION_KEYS = new Set(['ArrowDown', 'ArrowUp', 'Home', 'End']);
 
@@ -23,8 +24,9 @@ const NAVIGATION_KEYS = new Set(['ArrowDown', 'ArrowUp', 'Home', 'End']);
  *
  * @cssprop [--und-accordion-trigger-height] - Minimum block size of a header.
  * @cssprop [--und-accordion-font-weight] - Font weight of headers.
- * @cssprop [--und-accordion-font-size] - Font size of headers.
- * @cssprop [--und-accordion-panel-padding] - Space below open content.
+ * @cssprop [--und-accordion-font-size] - Font size of headers (17px by default).
+ * @cssprop [--und-accordion-line-height] - Line height of headers (unitless).
+ * @cssprop [--und-accordion-panel-padding] - Space below open content (divided rows).
  */
 export class UndAccordion extends UndElement {
   static override tagName = 'und-accordion';
@@ -32,6 +34,7 @@ export class UndAccordion extends UndElement {
 
   static override properties = {
     type: { reflect: true },
+    variant: { reflect: true },
   };
 
   /**
@@ -41,11 +44,19 @@ export class UndAccordion extends UndElement {
    */
   declare type: AccordionType;
 
+  /**
+   * `divided` separates items with hairlines; `card` draws every item as its
+   * own card, 8px apart.
+   * @attr variant
+   */
+  declare variant: AccordionVariant;
+
   readonly #name = createId('und-accordion');
 
   constructor() {
     super();
     this.type = 'multiple';
+    this.variant = 'divided';
     // Fallback for engines without `<details name>` exclusivity. `toggle`
     // does not bubble, so listen in the capture phase.
     if (!isServer && !('name' in HTMLDetailsElement.prototype)) {

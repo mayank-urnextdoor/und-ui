@@ -154,10 +154,26 @@ describe('und-accordion', () => {
     const summary = summaries(el)[0]!;
     const style = getComputedStyle(summary);
     expect(style.display).toBe('flex');
-    expect(parseFloat(style.minHeight)).toBeGreaterThanOrEqual(44);
-    expect(getComputedStyle(items(el)[0]!).borderBottomStyle).toBe('solid');
+    if (matchMedia('(pointer: coarse)').matches) {
+      expect(parseFloat(style.minHeight)).toBeGreaterThanOrEqual(44);
+    }
+    // Hairlines between items (Astryx divided group): none above the first.
+    expect(getComputedStyle(items(el)[0]!).borderTopStyle).toBe('none');
+    expect(getComputedStyle(items(el)[1]!).borderTopStyle).toBe('solid');
     // Native disclosure marker hidden; our chevron is drawn by ::after.
     expect(getComputedStyle(summary, '::after').borderBottomStyle).toBe('solid');
+  });
+
+  it('variant="card" draws every item as its own card, 8px apart', async () => {
+    const el = await mount('single');
+    el.variant = 'card';
+    await el.updateComplete;
+    const [first, second] = items(el);
+    const style = getComputedStyle(first!);
+    expect(style.borderTopStyle).toBe('solid');
+    expect(style.borderTopLeftRadius).toBe('12px');
+    expect(style.paddingTop).toBe('11px');
+    expect(second!.getBoundingClientRect().top - first!.getBoundingClientRect().bottom).toBe(8);
   });
 
   it('shows a 2px focus ring on keyboard focus', async () => {

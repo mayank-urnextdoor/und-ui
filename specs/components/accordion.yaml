@@ -22,6 +22,12 @@ props:
     default: multiple
     attribute: type
     description: single keeps at most one item open (shared details name); multiple lets items open independently.
+  variant:
+    type: enum
+    values: [divided, card]
+    default: divided
+    attribute: variant
+    description: divided separates items with hairlines; card draws every item as its own card, 8px apart (Astryx CollapsibleGroup in cards).
 
 slots:
   default: Native details elements, each starting with a summary.

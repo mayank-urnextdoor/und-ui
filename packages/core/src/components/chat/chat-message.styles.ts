@@ -50,10 +50,6 @@ export const chatMessageStyles = css`
     }
 
     /* The avatar lines up with the bubble, below the name row. */
-    .base.has-author .avatar {
-      margin-block-start: var(--und-space-5, 1.25rem);
-    }
-
     .main {
       display: flex;
       flex-direction: column;
@@ -74,7 +70,7 @@ export const chatMessageStyles = css`
     }
 
     .author {
-      font-weight: var(--und-font-weight-semibold, 600);
+      font-weight: var(--und-font-weight-regular, 400);
     }
 
     .header.empty,

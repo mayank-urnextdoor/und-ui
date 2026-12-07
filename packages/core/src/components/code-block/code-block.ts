@@ -59,6 +59,20 @@ const toLanguageClass = (language: string | undefined): string | undefined => {
   return clean ? clean : undefined;
 };
 
+/**
+ * The header text: the heading, then the language after an em dash. The
+ * language is left out when the heading already ends with it ("app.ts — ts"),
+ * so it is never shown twice, and for plain text.
+ */
+const headerTitle = (heading: string, language: string | undefined): string => {
+  const label = language === 'plaintext' ? undefined : language;
+  if (!heading) return label ?? '';
+  if (!label) return heading;
+  const escaped = label.replace(/[+#-]/g, '\\$&');
+  const named = new RegExp(`(^|[\\s(\\u2014\\u2013:|\\u00b7-])${escaped}\\)?$`, 'i');
+  return named.test(heading) ? heading : `${heading} — ${label}`;
+};
+
 const COPY_ICON = svg`<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>`;
 const CHECK_ICON = svg`<path d="m5 12.5 4.5 4.5L19 7.5"/>`;
 const WRAP_ICON = svg`<path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4m0 0 2-2m-2 2 2 2M4 18h5"/>`;
@@ -176,7 +190,8 @@ export class UndCodeBlock extends UndElement {
   declare language: string | undefined;
 
   /**
-   * Title shown in the header (a file name, "Example"), before the language.
+   * Title shown in the header (a file name, "Example"), before the language
+   * (which is not added again when the title already ends with it).
    * @attr heading
    */
   declare heading: string | undefined;
@@ -389,7 +404,7 @@ export class UndCodeBlock extends UndElement {
   protected override render(): TemplateResult {
     const language = toLanguageClass(this.language);
     const heading = this.heading?.trim() ?? '';
-    const title = heading && language ? `${heading} \u2014 ${language}` : heading || language || '';
+    const title = headerTitle(heading, language);
     const hasControls = this.copyable || this.wrapToggle;
     const copied = this.#copyState === 'copied';
     const classes = `block${title ? ' titled' : hasControls ? ' corner' : ''}${

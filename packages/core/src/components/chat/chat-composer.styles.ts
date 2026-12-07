@@ -5,7 +5,7 @@ import { css } from 'lit';
 export const chatComposerStyles = css`
   @layer und.components {
     :host {
-      --_radius: var(--und-chat-composer-radius, var(--und-radius-3xl, 1.5rem));
+      --_radius: var(--und-chat-composer-radius, var(--und-radius-chat, 1.75rem));
       --_pad: var(--und-chat-composer-padding, var(--und-space-3, 0.75rem));
       --_button: var(--und-chat-composer-button-size, 2rem);
 
@@ -302,10 +302,10 @@ export const chatComposerLightStyles = css`
       box-sizing: border-box;
       display: block;
       inline-size: 100%;
-      min-block-size: var(--und-chat-composer-min-height, 1.5rem);
+      min-block-size: var(--und-chat-composer-min-height, 1.375rem);
       max-block-size: var(--und-chat-composer-max-height, 11rem);
       margin: 0;
-      padding: 0.125rem var(--und-space-1, 0.25rem);
+      padding: 0 var(--und-space-1, 0.25rem);
       overflow-y: auto;
       border: 0;
       background: transparent;
@@ -313,7 +313,8 @@ export const chatComposerLightStyles = css`
       caret-color: var(--und-accent-solid, #4a45d1);
       field-sizing: content;
       font: inherit;
-      line-height: var(--und-space-5, 1.25rem);
+      /* Astryx sets the composer line at 22px. */
+      line-height: 1.375rem;
       outline: none;
       resize: none;
     }

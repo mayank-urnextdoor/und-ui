@@ -13,7 +13,7 @@ export const UndSection = defineComponent({
     ...nativeListenerProps,
     /** Accessible name of the region. Takes precedence over the heading text. */
     label: { type: String as PropType<UndSectionElement['label']>, default: undefined },
-    /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px). */
+    /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `5` (20 px). */
     padding: { type: String as PropType<UndSectionElement['padding']>, default: undefined },
     /** Inline (start and end) padding, a space step. Wins over `padding`. */
     paddingInline: { type: String as PropType<UndSectionElement['paddingInline']>, default: undefined },

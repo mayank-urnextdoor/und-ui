@@ -96,8 +96,8 @@ export const treeItemStyles = css`
     }
 
     .toggle svg {
-      inline-size: 1em;
-      block-size: 1em;
+      inline-size: var(--und-size-icon-sm, 1rem);
+      block-size: var(--und-size-icon-sm, 1rem);
       transition: transform var(--und-duration-fast, 120ms) ease;
     }
 

@@ -75,8 +75,8 @@ export interface ChatMessageCompleteDetail {
 }
 
 /**
- * One message in a conversation: avatar, author name above a bubble, a
- * metadata line (time and delivery status) below it, optional tool calls,
+ * One message in a conversation: avatar, a bubble, a metadata line (time,
+ * author and delivery status) below it, optional tool calls,
  * sources and actions. Content is the `text` property (plain or safe
  * Markdown) and/or the default slot.
  *
@@ -107,7 +107,7 @@ export interface ChatMessageCompleteDetail {
  * @csspart base - The message layout.
  * @csspart avatar - The avatar column.
  * @csspart bubble - The bubble.
- * @csspart header - The author row above the bubble.
+ * @csspart header - Empty row above the bubble (kept for styling compatibility; the author is in the metadata row).
  * @csspart author - The author name.
  * @csspart metadata - The time and status line below the bubble.
  * @csspart time - The time.
@@ -158,7 +158,7 @@ export class UndChatMessage extends UndElement {
   declare variant: ChatMessageVariant;
 
   /**
-   * Display name of the author, shown above the bubble.
+   * Display name of the author, shown in the metadata row after the time.
    * @attr author
    */
   declare author: string;
@@ -446,9 +446,16 @@ export class UndChatMessage extends UndElement {
       ? html`<span class="status" part="status" data-status="streaming">${strings.streaming}</span>`
       : nothing;
     const status = this.#renderStatus(strings);
+    // The author sits in the metadata row after the time, as in Astryx.
+    const author = this.author
+      ? html`<span class="author" part="author" dir="auto">${this.author}</span>`
+      : nothing;
     // User metadata reads from the bubble edge inward: status first, then time.
-    const items = this.variant === 'user' ? [status, streaming, time] : [time, status, streaming];
-    const empty = !date && !this.status && !this.streaming && !this.hasMeta;
+    const items =
+      this.variant === 'user'
+        ? [status, streaming, time, author]
+        : [time, author, status, streaming];
+    const empty = !date && !this.status && !this.streaming && !this.hasMeta && !this.author;
     return html`<div class="meta ${empty ? 'empty' : ''}" part="metadata">
       ${items}<span class="meta-extra ${this.hasMeta ? '' : 'empty'}"
         ><slot name="metadata" @slotchange=${this.#slotFlag('hasMeta')}></slot
@@ -459,23 +466,13 @@ export class UndChatMessage extends UndElement {
   protected override render(): TemplateResult {
     const strings = this.#t();
     const empty = this.text === '' && !this.streaming && !this.hasSlotted;
-    const classes = [
-      'base',
-      this.hasAvatar ? '' : 'no-avatar',
-      this.author ? 'has-author' : '',
-    ].join(' ');
+    const classes = ['base', this.hasAvatar ? '' : 'no-avatar'].join(' ');
     return html`<div class=${classes} part="base">
       <div class="avatar ${this.hasAvatar ? 'has-avatar' : ''}" part="avatar">
         <slot name="avatar" @slotchange=${this.#slotFlag('hasAvatar')}></slot>
       </div>
       <div class="main">
-        <div class="header ${this.author ? '' : 'empty'}" part="header">
-          ${
-            this.author
-              ? html`<span class="author" part="author" dir="auto">${this.author}</span>`
-              : nothing
-          }
-        </div>
+        <div class="header empty" part="header"></div>
         <div
           class="bubble ${empty ? 'empty' : ''}"
           part="bubble"

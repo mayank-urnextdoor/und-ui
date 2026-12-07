@@ -32,7 +32,7 @@ export class UndCodeBlock {
     return this.#el.language;
   }
 
-  /** Title shown in the header (a file name, "Example"), before the language. */
+  /** Title shown in the header (a file name, "Example"), before the language (which is not added again when the title already ends with it). */
   @Input()
   set heading(value: UndCodeBlockElement['heading']) {
     this.#el.heading = value;

@@ -34,7 +34,7 @@ export const toolbarStyles = css`
       align-items: center;
       padding: var(--und-toolbar-padding, 0);
       border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd);
-      border-radius: var(--und-toolbar-radius, var(--und-radius-element, 0.5rem));
+      border-radius: var(--und-toolbar-radius, 0);
       background: var(--und-toolbar-bg, transparent);
       color: var(--und-fg-default, #23252c);
     }
@@ -78,7 +78,7 @@ export const toolbarStyles = css`
  *
  * @cssprop [--und-toolbar-gap] - Gap between controls.
  * @cssprop [--und-toolbar-padding] - Inner padding.
- * @cssprop [--und-toolbar-radius] - Corner radius.
+ * @cssprop [--und-toolbar-radius] - Corner radius (square by default).
  * @cssprop [--und-toolbar-border-width] - Border width (default `0`).
  * @cssprop [--und-toolbar-bg] - Background (default transparent).
  */

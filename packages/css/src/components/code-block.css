@@ -23,6 +23,7 @@
     --_pad-inline: var(--und-space-4, 1rem);
     --_font-size: var(--und-code-block-font-size, var(--und-text-body-sm-size, 0.875rem));
     --_lh: var(--und-code-block-line-height, 1.4286);
+    --_bg: var(--und-code-block-bg, var(--und-syntax-background, var(--und-bg-card, #fff)));
 
     box-sizing: border-box;
     display: flex;
@@ -30,9 +31,9 @@
     overflow: hidden;
     border: var(--und-border-width-thin, 1px) solid
       var(--und-code-block-border, var(--und-border-subtle, #05365919));
-    border-radius: var(--und-code-block-radius, var(--und-radius-container, 12px));
-    background-color: var(--und-code-block-bg, var(--und-bg-card, #fff));
-    color: var(--und-code-block-fg, var(--und-fg-default, #0a1317));
+    border-radius: var(--und-code-block-radius, var(--und-radius-element, 10px));
+    background-color: var(--_bg);
+    color: var(--und-code-block-fg, var(--und-syntax-variable, var(--und-fg-default, #111)));
   }
 
   .und-code-block--sm {
@@ -43,11 +44,13 @@
   .und-code-block--section {
     border-width: 0;
     border-radius: 0;
-    background-color: transparent;
+
+    --_bg: transparent;
   }
 
   .und-code-block__header {
     display: flex;
+    background-color: var(--_bg);
     gap: var(--und-space-2, 0.5rem);
     align-items: center;
     padding-block: var(--und-space-2, 0.5rem);
@@ -59,7 +62,7 @@
   .und-code-block__title {
     min-inline-size: 0;
     margin: 0;
-    color: var(--und-fg-muted, #445564);
+    color: var(--und-syntax-comment, var(--und-fg-muted, #525252));
     font-family: var(--und-typeface-code, 'SF Mono', Monaco, Consolas, monospace);
     font-size: var(--und-text-caption-size, 0.75rem);
     font-weight: var(--und-font-weight-medium, 500);
@@ -140,39 +143,39 @@
   }
 
   .und-code-block__tok--keyword {
-    color: var(--und-code-token-keyword, #0064e0);
+    color: var(--und-code-token-keyword, var(--und-syntax-keyword, #0064e0));
   }
 
   .und-code-block__tok--string {
-    color: var(--und-code-token-string, #09441f);
+    color: var(--und-code-token-string, var(--und-syntax-string, #09441f));
   }
 
   .und-code-block__tok--number {
-    color: var(--und-code-token-number, #6b2203);
+    color: var(--und-code-token-number, var(--und-syntax-number, #6b2203));
   }
 
   .und-code-block__tok--comment {
-    color: var(--und-code-token-comment, #445564);
+    color: var(--und-code-token-comment, var(--und-syntax-comment, #445564));
   }
 
   .und-code-block__tok--function {
-    color: var(--und-code-token-function, #042f97);
+    color: var(--und-code-token-function, var(--und-syntax-function, #042f97));
   }
 
   .und-code-block__tok--type {
-    color: var(--und-code-token-type, #3e0697);
+    color: var(--und-code-token-type, var(--und-syntax-type, #3e0697));
   }
 
   .und-code-block__tok--tag {
-    color: var(--und-code-token-tag, #7b0210);
+    color: var(--und-code-token-tag, var(--und-syntax-tag, #7b0210));
   }
 
   .und-code-block__tok--attribute {
-    color: var(--und-code-token-attribute, #083943);
+    color: var(--und-code-token-attribute, var(--und-syntax-attribute, #083943));
   }
 
   .und-code-block__tok--property {
-    color: var(--und-code-token-property, #014975);
+    color: var(--und-code-token-property, var(--und-syntax-property, #014975));
   }
 
   @media (forced-colors: active) {

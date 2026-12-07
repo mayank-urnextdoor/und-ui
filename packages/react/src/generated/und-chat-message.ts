@@ -11,7 +11,7 @@ export interface UndChatMessageProps
   extends Omit<HTMLAttributes<UndChatMessageElement>, 'variant' | 'author' | 'time' | 'status' | 'text' | 'format' | 'bubble' | 'group' | 'divider' | 'streaming' | 'citations' | 'toolCalls' | 'strings' | 'onUndMessageStreaming' | 'onUndMessageComplete'> {
   /** Who the message is from. System messages are centred and muted. */
   variant?: UndChatMessageElement['variant'];
-  /** Display name of the author, shown above the bubble. */
+  /** Display name of the author, shown in the metadata row after the time. */
   author?: UndChatMessageElement['author'];
   /** When the message was sent: an ISO 8601 string or epoch milliseconds. Formatted with `Intl.DateTimeFormat` in the page language. */
   time?: UndChatMessageElement['time'];

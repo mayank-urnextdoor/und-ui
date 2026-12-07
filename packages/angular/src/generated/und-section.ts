@@ -23,7 +23,7 @@ export class UndSection {
     return this.#el.label;
   }
 
-  /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `4` (16 px). */
+  /** Inner padding on every side, a space step (`0`, `0.5`, `1`, `1.5`, `2` ... `32`). Default `5` (20 px). */
   @Input()
   set padding(value: UndSectionElement['padding']) {
     this.#el.padding = value;

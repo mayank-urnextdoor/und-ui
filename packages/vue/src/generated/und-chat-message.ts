@@ -13,7 +13,7 @@ export const UndChatMessage = defineComponent({
     ...nativeListenerProps,
     /** Who the message is from. System messages are centred and muted. */
     variant: { type: String as PropType<UndChatMessageElement['variant']>, default: undefined },
-    /** Display name of the author, shown above the bubble. */
+    /** Display name of the author, shown in the metadata row after the time. */
     author: { type: String as PropType<UndChatMessageElement['author']>, default: undefined },
     /** When the message was sent: an ISO 8601 string or epoch milliseconds. Formatted with `Intl.DateTimeFormat` in the page language. */
     time: { type: null as unknown as PropType<UndChatMessageElement['time']>, default: undefined },

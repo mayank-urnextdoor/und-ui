@@ -23,7 +23,7 @@ export class UndChatMessage {
     return this.#el.variant;
   }
 
-  /** Display name of the author, shown above the bubble. */
+  /** Display name of the author, shown in the metadata row after the time. */
   @Input()
   set author(value: UndChatMessageElement['author']) {
     this.#el.author = value;

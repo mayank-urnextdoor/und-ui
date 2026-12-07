@@ -82,8 +82,8 @@ export const editorStyles = css`
     }
 
     .tool svg {
-      inline-size: 1.125rem;
-      block-size: 1.125rem;
+      inline-size: var(--und-size-icon-sm, 1rem);
+      block-size: var(--und-size-icon-sm, 1rem);
       fill: none;
       stroke: currentColor;
       stroke-width: 2;
@@ -198,7 +198,7 @@ export const contentStyles = css`
       margin-block-end: var(--und-field-gap, 0.375rem);
       color: var(--und-fg-default, #23252c);
       font-size: var(--und-text-label-md-size, 0.875rem);
-      font-weight: var(--und-text-label-md-weight, 500);
+      font-weight: var(--und-font-weight-semibold, 600);
       line-height: var(--und-text-label-md-lh, 1.25rem);
     }
 

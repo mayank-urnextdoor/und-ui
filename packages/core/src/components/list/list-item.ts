@@ -92,7 +92,7 @@ const toAlpha = (n: number): string => {
  * @csspart action - The link or button of an `href` or `interactive` item.
  * @csspart trailing - Wrapper of the trailing slot.
  *
- * @cssprop [--und-list-item-radius] - Corner radius of the row fill.
+ * @cssprop [--und-list-item-radius] - Corner radius of the row fill (square in a list with `dividers`).
  * @cssprop [--und-list-item-hover-bg] - Row fill on hover (link and button rows).
  * @cssprop [--und-list-item-active-bg] - Row fill while pressed.
  * @cssprop [--und-list-item-selected-bg] - Row fill when `selected`.
@@ -114,7 +114,12 @@ export class UndListItem extends UndElement {
     @layer und.components {
       :host {
         display: block;
-        border-radius: var(--und-list-item-radius, var(--und-radius-element, 8px));
+        transition: background-color var(--und-motion-hover, 95ms)
+          var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+        border-radius: var(
+          --und-list-item-radius,
+          var(--_list-radius, var(--und-radius-element, 10px))
+        );
       }
 
       :host([hidden]) {
@@ -131,7 +136,10 @@ export class UndListItem extends UndElement {
         align-items: center;
         padding-block: var(--_list-pad-block, var(--und-space-2, 0.5rem));
         padding-inline: var(--_list-inset, var(--und-space-2, 0.5rem));
-        border-radius: var(--und-list-item-radius, var(--und-radius-element, 8px));
+        border-radius: var(
+          --und-list-item-radius,
+          var(--_list-radius, var(--und-radius-element, 10px))
+        );
         color: var(--und-fg-default, #23252c);
         font-size: var(--und-text-body-sm-size, 0.875rem);
         line-height: var(--und-text-body-sm-lh, 1.45);
@@ -208,9 +216,13 @@ export class UndListItem extends UndElement {
       }
 
       .description {
-        color: var(--und-fg-muted, #62646e);
-        font-size: var(--und-text-label-sm-size, 0.75rem);
-        line-height: var(--und-text-body-sm-lh, 1.45);
+        color: var(--und-fg-muted, #474747);
+        font-size: var(--und-text-caption-size, 0.75rem);
+        line-height: var(--und-text-caption-lh, 1.6667);
+        /* One line, as in Astryx: a long description ends in an ellipsis. */
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .description.empty {
@@ -231,7 +243,10 @@ export class UndListItem extends UndElement {
       .action::after {
         position: absolute;
         inset: 0;
-        border-radius: var(--und-list-item-radius, var(--und-radius-element, 8px));
+        border-radius: var(
+          --und-list-item-radius,
+          var(--_list-radius, var(--und-radius-element, 10px))
+        );
         content: '';
       }
 

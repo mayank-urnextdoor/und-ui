@@ -2,7 +2,7 @@
 
 /*
  * .und-section: the CSS-only twin of <und-section>. A surface background and
- * 16 px of padding by default (Astryx Section).
+ * 20 px of padding by default (the Astryx docs theme).
  *
  *   <section class="und-section und-section--padding-6" aria-labelledby="news-title">
  *     <h2 id="news-title">News</h2>
@@ -27,7 +27,7 @@
     gap: var(--und-section-gap, var(--und-gap-stack-md, 1rem));
     box-sizing: border-box;
     min-inline-size: 0;
-    padding: var(--und-section-padding, var(--und-space-4, 1rem));
+    padding: var(--und-section-padding, var(--und-space-5, 1.25rem));
     background-color: var(--und-section-background, var(--_bg));
   }
 
@@ -36,7 +36,7 @@
   }
 
   .und-section--muted {
-    --_bg: var(--und-bg-muted, #0536590c);
+    --_bg: var(--und-bg-subtle, #f1f1f1);
   }
 
   .und-section--subtle {
@@ -86,7 +86,7 @@
   }
 
   .und-section--padding-4 {
-    padding: var(--und-section-padding, var(--und-space-4, 1rem));
+    padding: var(--und-section-padding, var(--und-space-5, 1.25rem));
   }
 
   .und-section--padding-5 {

@@ -13,6 +13,8 @@ export const UndAccordion = defineComponent({
     ...nativeListenerProps,
     /** `single` keeps at most one item open; `multiple` lets items open independently. */
     type: { type: String as PropType<UndAccordionElement['type']>, default: undefined },
+    /** `divided` separates items with hairlines; `card` draws every item as its own card, 8px apart. */
+    variant: { type: String as PropType<UndAccordionElement['variant']>, default: undefined },
   },
   emits: {
   },

@@ -48,7 +48,11 @@ describe('und-collapsible', () => {
     expect(document.adoptedStyleSheets).toContain(collapsibleLightStyles.styleSheet);
     const summary = el.querySelector('summary')!;
     expect(getComputedStyle(summary).display).toBe('flex');
-    expect(parseFloat(getComputedStyle(summary).minHeight)).toBeGreaterThanOrEqual(44);
+    // Astryx header: 17px type on a 24px line, trimmed to the 17px chevron.
+    expect(getComputedStyle(summary).fontSize).toBe('17px');
+    if (matchMedia('(pointer: coarse)').matches) {
+      expect(parseFloat(getComputedStyle(summary).minHeight)).toBeGreaterThanOrEqual(44);
+    }
   });
 
   it('syncs open both ways and emits und-toggle', async () => {
