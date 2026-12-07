@@ -113,7 +113,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Color intent. */
         tone?: UndBadgeElement['tone'];
         'prop:tone'?: UndBadgeElement['tone'];
-        /** Visual style. */
+        /** Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are solid and every other badge is a soft tint (the Astryx look). */
         variant?: UndBadgeElement['variant'];
         'prop:variant'?: UndBadgeElement['variant'];
         /** Size of the badge. */
@@ -3546,12 +3546,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Disables every item. */
         disabled?: boolean;
         'prop:disabled'?: UndToggleButtonGroupElement['disabled'];
-        /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
-        label?: UndToggleButtonGroupElement['label'];
-        'prop:label'?: UndToggleButtonGroupElement['label'];
         /** `attached` joins the buttons into one strip; `separated` spaces them. */
         variant?: UndToggleButtonGroupElement['variant'];
         'prop:variant'?: UndToggleButtonGroupElement['variant'];
+        /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
+        label?: UndToggleButtonGroupElement['label'];
+        'prop:label'?: UndToggleButtonGroupElement['label'];
         /** Direction the buttons are laid out in. */
         orientation?: UndToggleButtonGroupElement['orientation'];
         'prop:orientation'?: UndToggleButtonGroupElement['orientation'];

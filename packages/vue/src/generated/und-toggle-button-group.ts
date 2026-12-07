@@ -21,10 +21,10 @@ export const UndToggleButtonGroup = defineComponent({
     required: { type: Boolean as PropType<UndToggleButtonGroupElement['required']>, default: undefined },
     /** Disables every item. */
     disabled: { type: Boolean as PropType<UndToggleButtonGroupElement['disabled']>, default: undefined },
-    /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
-    label: { type: String as PropType<UndToggleButtonGroupElement['label']>, default: undefined },
     /** `attached` joins the buttons into one strip; `separated` spaces them. */
     variant: { type: String as PropType<UndToggleButtonGroupElement['variant']>, default: undefined },
+    /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
+    label: { type: String as PropType<UndToggleButtonGroupElement['label']>, default: undefined },
     /** Direction the buttons are laid out in. */
     orientation: { type: String as PropType<UndToggleButtonGroupElement['orientation']>, default: undefined },
   },

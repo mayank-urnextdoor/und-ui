@@ -91,7 +91,7 @@ declare module 'svelte/elements' {
     'und-badge': Omit<SvelteHTMLAttributes<UndBadgeElement>, 'tone' | 'variant' | 'size' | 'dot' | 'color'> & {
       /** Color intent. */
       tone?: UndBadgeElement['tone'];
-      /** Visual style. */
+      /** Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are solid and every other badge is a soft tint (the Astryx look). */
       variant?: UndBadgeElement['variant'];
       /** Size of the badge. */
       size?: UndBadgeElement['size'];
@@ -2760,7 +2760,7 @@ declare module 'svelte/elements' {
       commandfor?: UndToggleButtonElement['commandFor'];
       'onund-pressed-change'?: (event: CustomEvent<{ pressed: boolean }>) => void;
     };
-    'und-toggle-button-group': Omit<SvelteHTMLAttributes<UndToggleButtonGroupElement>, 'multiple' | 'value' | 'name' | 'required' | 'disabled' | 'label' | 'variant' | 'orientation'> & {
+    'und-toggle-button-group': Omit<SvelteHTMLAttributes<UndToggleButtonGroupElement>, 'multiple' | 'value' | 'name' | 'required' | 'disabled' | 'variant' | 'label' | 'orientation'> & {
       /** Allows more than one pressed item. */
       multiple?: UndToggleButtonGroupElement['multiple'];
       /** Values of the pressed items. As an attribute: space-separated values (use the property for values that contain spaces). The initial value is what a form reset restores. */
@@ -2771,10 +2771,10 @@ declare module 'svelte/elements' {
       required?: UndToggleButtonGroupElement['required'];
       /** Disables every item. */
       disabled?: UndToggleButtonGroupElement['disabled'];
-      /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
-      label?: UndToggleButtonGroupElement['label'];
       /** `attached` joins the buttons into one strip; `separated` spaces them. */
       variant?: UndToggleButtonGroupElement['variant'];
+      /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
+      label?: UndToggleButtonGroupElement['label'];
       /** Direction the buttons are laid out in. */
       orientation?: UndToggleButtonGroupElement['orientation'];
       'onund-change'?: (event: CustomEvent<unknown>) => void;

@@ -76,6 +76,10 @@ props:
     default: False
     attribute: readonly
     description: Read-only values.
+  placeholder:
+    type: string
+    attribute: placeholder
+    description: Prompt shown while the range is empty and the field is not being edited; defaults to the localized "Select date range".
   weekStart:
     type: number
     attribute: week-start

@@ -59,15 +59,6 @@ export class UndToggleButtonGroup {
     return this.#el.disabled;
   }
 
-  /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
-  @Input()
-  set label(value: UndToggleButtonGroupElement['label']) {
-    this.#el.label = value;
-  }
-  get label(): UndToggleButtonGroupElement['label'] {
-    return this.#el.label;
-  }
-
   /** `attached` joins the buttons into one strip; `separated` spaces them. */
   @Input()
   set variant(value: UndToggleButtonGroupElement['variant']) {
@@ -75,6 +66,15 @@ export class UndToggleButtonGroup {
   }
   get variant(): UndToggleButtonGroupElement['variant'] {
     return this.#el.variant;
+  }
+
+  /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
+  @Input()
+  set label(value: UndToggleButtonGroupElement['label']) {
+    this.#el.label = value;
+  }
+  get label(): UndToggleButtonGroupElement['label'] {
+    return this.#el.label;
   }
 
   /** Direction the buttons are laid out in. */

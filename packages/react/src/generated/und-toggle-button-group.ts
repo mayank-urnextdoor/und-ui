@@ -8,7 +8,7 @@ import type { UndToggleButtonGroup as UndToggleButtonGroupElement } from '@und-u
 import { type UndEvent } from './shared.js';
 
 export interface UndToggleButtonGroupProps
-  extends Omit<HTMLAttributes<UndToggleButtonGroupElement>, 'multiple' | 'value' | 'name' | 'required' | 'disabled' | 'label' | 'variant' | 'orientation' | 'onUndChange'> {
+  extends Omit<HTMLAttributes<UndToggleButtonGroupElement>, 'multiple' | 'value' | 'name' | 'required' | 'disabled' | 'variant' | 'label' | 'orientation' | 'onUndChange'> {
   /** Allows more than one pressed item. */
   multiple?: UndToggleButtonGroupElement['multiple'];
   /** Values of the pressed items. As an attribute: space-separated values (use the property for values that contain spaces). The initial value is what a form reset restores. */
@@ -19,10 +19,10 @@ export interface UndToggleButtonGroupProps
   required?: UndToggleButtonGroupElement['required'];
   /** Disables every item. */
   disabled?: UndToggleButtonGroupElement['disabled'];
-  /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
-  label?: UndToggleButtonGroupElement['label'];
   /** `attached` joins the buttons into one strip; `separated` spaces them. */
   variant?: UndToggleButtonGroupElement['variant'];
+  /** Accessible name of the group (`aria-label`), for example "Text style". Prefer `aria-labelledby` on the host when a visible label exists. */
+  label?: UndToggleButtonGroupElement['label'];
   /** Direction the buttons are laid out in. */
   orientation?: UndToggleButtonGroupElement['orientation'];
   /** The user changed the selection. */

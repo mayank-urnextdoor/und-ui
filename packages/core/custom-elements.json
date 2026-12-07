@@ -1538,11 +1538,10 @@
               "name": "variant",
               "privacy": "public",
               "type": {
-                "text": "'solid' | 'soft' | 'outline'"
+                "text": "'solid' | 'soft' | 'outline' | undefined"
               },
-              "description": "Visual style.",
+              "description": "Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are\nsolid and every other badge is a soft tint (the Astryx look).",
               "attribute": "variant",
-              "default": "'soft'",
               "reflects": true
             },
             {
@@ -1595,12 +1594,11 @@
             {
               "name": "variant",
               "type": {
-                "text": "'solid' | 'soft' | 'outline'"
+                "text": "'solid' | 'soft' | 'outline' | undefined"
               },
-              "description": "Visual style.",
+              "description": "Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are\nsolid and every other badge is a soft tint (the Astryx look).",
               "fieldName": "variant",
-              "attribute": "variant",
-              "default": "'soft'"
+              "attribute": "variant"
             },
             {
               "name": "size",
@@ -2039,7 +2037,7 @@
               "name": "--und-blockquote-accent"
             },
             {
-              "description": "Width of the inline-start rule (default 4px).",
+              "description": "Width of the inline-start rule (default 2px).",
               "name": "--und-blockquote-accent-width"
             },
             {
@@ -3576,7 +3574,7 @@
         {
           "kind": "variable",
           "name": "buttonGroupStyles",
-          "default": "css` @layer und.components { :host { --_r: var(--und-button-group-radius, var(--und-shape-control, 0.375rem)); display: inline-flex; flex-direction: row; max-inline-size: 100%; vertical-align: middle; } :host([orientation='vertical']) { flex-direction: column; } :host([hidden]) { display: none; } :host([variant='separated']) { flex-wrap: wrap; gap: var(--und-button-group-gap, var(--und-space-2, 0.5rem)); } /* Attached: neighbours share one border line and only the outer corners are round. */ :host(:not([variant='separated'])) ::slotted(*) { --und-button-radius: 0; } :host(:not([variant='separated'])) ::slotted(:first-child) { --und-button-radius: var(--_r) 0 0 var(--_r); } :host(:not([variant='separated'])) ::slotted(:last-child) { --und-button-radius: 0 var(--_r) var(--_r) 0; } :host(:not([variant='separated'])) ::slotted(:only-child) { --und-button-radius: var(--_r); } :host(:not([variant='separated']):dir(rtl)) ::slotted(:first-child) { --und-button-radius: 0 var(--_r) var(--_r) 0; } :host(:not([variant='separated']):dir(rtl)) ::slotted(:last-child) { --und-button-radius: var(--_r) 0 0 var(--_r); } :host(:not([variant='separated'])) ::slotted(:not(:first-child)) { margin-inline-start: calc(-1 * var(--und-border-width, 1px)); } :host(:not([variant='separated'])) ::slotted(:hover), :host(:not([variant='separated'])) ::slotted(:focus-within) { position: relative; z-index: 1; } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:first-child) { --und-button-radius: var(--_r) var(--_r) 0 0; } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:last-child) { --und-button-radius: 0 0 var(--_r) var(--_r); } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:only-child) { --und-button-radius: var(--_r); } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:not(:first-child)) { margin-block-start: calc(-1 * var(--und-border-width, 1px)); margin-inline-start: 0; } } `"
+          "default": "css` @layer und.components { :host { --_r: var(--und-button-group-radius, var(--und-shape-control, 0.375rem)); display: inline-flex; flex-direction: row; max-inline-size: 100%; vertical-align: middle; } :host([orientation='vertical']) { flex-direction: column; } :host([hidden]) { display: none; } :host([variant='separated']) { flex-wrap: wrap; gap: var(--und-button-group-gap, var(--und-space-2, 0.5rem)); } /* Astryx spaces toggle buttons 4px apart, each with its own rounded corners. */ :host(und-toggle-button-group[variant='separated']) { gap: var(--und-button-group-gap, var(--und-space-1, 0.25rem)); } /* Attached: neighbours share one border line and only the outer corners are round. */ :host(:not([variant='separated'])) ::slotted(*) { --und-button-radius: 0; } :host(:not([variant='separated'])) ::slotted(:first-child) { --und-button-radius: var(--_r) 0 0 var(--_r); } :host(:not([variant='separated'])) ::slotted(:last-child) { --und-button-radius: 0 var(--_r) var(--_r) 0; } :host(:not([variant='separated'])) ::slotted(:only-child) { --und-button-radius: var(--_r); } :host(:not([variant='separated']):dir(rtl)) ::slotted(:first-child) { --und-button-radius: 0 var(--_r) var(--_r) 0; } :host(:not([variant='separated']):dir(rtl)) ::slotted(:last-child) { --und-button-radius: var(--_r) 0 0 var(--_r); } :host(:not([variant='separated'])) ::slotted(:not(:first-child)) { --und-button-divider-inline: var(--und-border-width-thin, 1px); --und-button-divider-color: var(--und-border-subtle, #00000014); } :host(:not([variant='separated'])) ::slotted(:hover), :host(:not([variant='separated'])) ::slotted(:focus-within) { position: relative; z-index: 1; } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:first-child) { --und-button-radius: var(--_r) var(--_r) 0 0; } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:last-child) { --und-button-radius: 0 0 var(--_r) var(--_r); } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:only-child) { --und-button-radius: var(--_r); } :host([orientation='vertical']:not([variant='separated'])) ::slotted(:not(:first-child)) { --und-button-divider-inline: 0; --und-button-divider-block: var(--und-border-width-thin, 1px); } } `"
         },
         {
           "kind": "class",
@@ -19886,7 +19884,7 @@
               "name": "--und-divider-thickness"
             },
             {
-              "description": "Space before and after the divider.",
+              "description": "Space before and after the divider (default 0, as in Astryx; the parent's gap spaces it).",
               "name": "--und-divider-spacing"
             },
             {
@@ -35263,7 +35261,7 @@
         {
           "kind": "variable",
           "name": "navItemStyles",
-          "default": "css` @layer und.components { .item { --_height: var(--und-control-height-md, 2.5rem); box-sizing: border-box; display: flex; align-items: center; gap: var(--und-space-2, 0.5rem); inline-size: 100%; /* A minimum, so the row grows with a larger text size. */ min-block-size: var(--_height); padding-block: 0; padding-inline: var(--und-space-2, 0.5rem); border: 0; border-radius: var(--und-nav-item-radius, var(--und-radius-control, 6px)); background-color: transparent; color: var(--und-fg-default, #1c2024); cursor: pointer; font: inherit; font-size: var(--und-text-body-sm-size, 0.875rem); font-weight: var(--und-font-weight-normal, 400); line-height: var(--und-text-body-sm-lh, 1.45); text-align: start; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color var(--und-duration-fast, 175ms) var(--und-ease-move, ease); } :host([size='sm']) .item { --_height: var(--und-control-height-sm, 2rem); padding-inline: var(--und-space-1, 0.25rem); } :host([size='lg']) .item { --_height: var(--und-control-height-lg, 3rem); } @media (hover: hover) { .item:hover:not(.disabled) { background-color: var(--und-bg-subtle, #f1f2f5); } } .item:active:not(.disabled) { background-color: var(--und-bg-muted, #e8e8ec); } .item:focus-visible { outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1); outline-offset: calc(-1 * var(--und-focus-ring-width, 2px)); } .item.disabled { color: var(--und-fg-disabled, #b9bbc6); cursor: default; } @media (prefers-reduced-motion: reduce) { .item { transition-duration: 0s; } } } `",
+          "default": "css` @layer und.components { .item { --_height: var(--und-size-element-md, 2rem); box-sizing: border-box; display: flex; align-items: center; gap: var(--und-space-2, 0.5rem); inline-size: 100%; /* A minimum, so the row grows with a larger text size. */ min-block-size: var(--_height); padding-block: 0; padding-inline: var(--und-space-2, 0.5rem); border: 0; border-radius: var(--und-nav-item-radius, var(--und-radius-control, 6px)); background-color: transparent; color: var(--und-fg-default, #1c2024); cursor: pointer; font: inherit; font-size: var(--und-text-body-sm-size, 0.875rem); font-weight: var(--und-font-weight-normal, 400); line-height: var(--und-text-body-sm-lh, 1.45); text-align: start; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color var(--und-duration-fast, 175ms) var(--und-ease-move, ease); } :host([size='sm']) .item { --_height: var(--und-size-element-sm, 1.75rem); padding-inline: var(--und-space-1, 0.25rem); } :host([size='lg']) .item { --_height: var(--und-size-element-lg, 2.25rem); } @media (hover: hover) { .item:hover:not(.disabled) { background-color: var(--und-bg-subtle, #f1f2f5); } } .item:active:not(.disabled) { background-color: var(--und-bg-muted, #e8e8ec); } .item:focus-visible { outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1); outline-offset: calc(-1 * var(--und-focus-ring-width, 2px)); } .item.disabled { color: var(--und-fg-disabled, #b9bbc6); cursor: default; } @media (prefers-reduced-motion: reduce) { .item { transition-duration: 0s; } } } `",
           "description": "The shared navigation row look; reused by `und-nav-menu-item`."
         },
         {
@@ -60957,6 +60955,26 @@
             },
             {
               "kind": "field",
+              "name": "#waitingForToast",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Resyncs once `und-toast` is defined, for toasts added before it upgraded."
+            },
+            {
+              "kind": "method",
+              "name": "#awaitToastDefinition",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
               "name": "#onSlotChange",
               "privacy": "private"
             },
@@ -61469,20 +61487,6 @@
             },
             {
               "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "Accessible name of the group (`aria-label`), for example \"Text style\".\nPrefer `aria-labelledby` on the host when a visible label exists.",
-              "attribute": "label",
-              "inheritedFrom": {
-                "name": "UndButtonGroup",
-                "module": "src/components/button-group/button-group.ts"
-              }
-            },
-            {
-              "kind": "field",
               "name": "variant",
               "privacy": "public",
               "type": {
@@ -61490,8 +61494,22 @@
               },
               "description": "`attached` joins the buttons into one strip; `separated` spaces them.",
               "attribute": "variant",
-              "default": "'attached'",
+              "default": "'separated'",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndButtonGroup",
+                "module": "src/components/button-group/button-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the group (`aria-label`), for example \"Text style\".\nPrefer `aria-labelledby` on the host when a visible label exists.",
+              "attribute": "label",
               "inheritedFrom": {
                 "name": "UndButtonGroup",
                 "module": "src/components/button-group/button-group.ts"

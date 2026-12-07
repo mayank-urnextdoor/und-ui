@@ -384,7 +384,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '9.96 kB',
+    limit: '10.31 kB',
   },
   {
     name: 'und-token (excl. runtime)',
@@ -861,7 +861,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '9.14 kB',
+    limit: '9.44 kB',
   },
   {
     name: 'und-date-time-input (excl. runtime; includes date input, time input and calendar)',
@@ -1106,10 +1106,10 @@ const entries = [
     import: '*',
     ignore: lazy,
     gzip: true,
-    // Every element at once (130 elements, wave 4): 171.08 kB measured, plus ~3%. This is the
+    // Every element at once (130 elements, wave 4): 177.80 kB measured (parity integration), plus ~3%. This is the
     // 'everything' option; pages should use per-component entries or the autoloader, which
     // load only the elements a page uses.
-    limit: '178.75 kB',
+    limit: '183.13 kB',
   },
 ];
 

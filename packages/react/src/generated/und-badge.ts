@@ -10,7 +10,7 @@ export interface UndBadgeProps
   extends Omit<HTMLAttributes<UndBadgeElement>, 'tone' | 'variant' | 'size' | 'dot' | 'color'> {
   /** Color intent. */
   tone?: UndBadgeElement['tone'];
-  /** Visual style. */
+  /** Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are solid and every other badge is a soft tint (the Astryx look). */
   variant?: UndBadgeElement['variant'];
   /** Size of the badge. */
   size?: UndBadgeElement['size'];

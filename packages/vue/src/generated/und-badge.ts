@@ -13,7 +13,7 @@ export const UndBadge = defineComponent({
     ...nativeListenerProps,
     /** Color intent. */
     tone: { type: String as PropType<UndBadgeElement['tone']>, default: undefined },
-    /** Visual style. */
+    /** Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are solid and every other badge is a soft tint (the Astryx look). */
     variant: { type: String as PropType<UndBadgeElement['variant']>, default: undefined },
     /** Size of the badge. */
     size: { type: String as PropType<UndBadgeElement['size']>, default: undefined },
