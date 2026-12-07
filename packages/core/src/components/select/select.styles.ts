@@ -1,6 +1,6 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
-import { controlBox, listboxStyles } from '../listbox/listbox.styles.js';
+import { chevronGlyph, controlBox, listboxStyles } from '../listbox/listbox.styles.js';
 
 /**
  * Shadow styles for `und-select`. In native mode the shadow root is a bare
@@ -15,7 +15,7 @@ export const selectStyles = [
       :host {
         display: inline-flex;
         flex-direction: column;
-        gap: var(--und-field-gap, 0.375rem);
+        gap: var(--und-field-gap, var(--und-space-1, 0.25rem));
         max-inline-size: 100%;
         vertical-align: middle;
       }
@@ -50,20 +50,12 @@ export const selectStyles = [
 
       .trigger:hover {
         box-shadow: inset 0 0 0 2px
-          color-mix(
-            in srgb,
-            var(--und-input-border-color, var(--und-border-control, #80838d)) 30%,
-            transparent
-          );
+          color-mix(in srgb, var(--und-border-default, #d4d4d4) 30%, transparent);
       }
 
       .trigger:focus-visible {
         border-color: var(--und-accent-solid, #4b4dd5);
-        box-shadow: inset 0 0 0 2px
-          var(
-            --und-field-focus-ring,
-            color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
-          );
+        box-shadow: inset 0 0 0 2px var(--und-field-focus-ring, var(--und-accent-bg, #d4d4d4));
         outline: 2px solid transparent;
       }
 
@@ -87,17 +79,10 @@ export const selectStyles = [
       .chevron {
         position: absolute;
         inset-block-start: 50%;
-        inset-inline-end: calc(var(--_pad) + 0.1em);
-        box-sizing: border-box;
-        inline-size: 0.5em;
-        block-size: 0.5em;
-        border-block-end: 2px solid currentcolor;
-        border-inline-end: 2px solid currentcolor;
-        transform: translateY(-70%) rotate(45deg);
-      }
-
-      .chevron:dir(rtl) {
-        transform: translateY(-70%) rotate(-45deg);
+        inset-inline-end: var(--_pad);
+        translate: 0 -50%;
+        color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
+        ${chevronGlyph}
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -119,6 +104,11 @@ export const selectStyles = [
 
         .trigger:focus-visible {
           outline-color: Highlight;
+        }
+
+        .chevron {
+          forced-color-adjust: none;
+          color: ButtonText;
         }
 
         .trigger[aria-disabled='true'] {
@@ -184,20 +174,12 @@ export const selectLightStyles = css`
 
     :where(und-select) > select:hover {
       box-shadow: inset 0 0 0 2px
-        color-mix(
-          in srgb,
-          var(--und-input-border-color, var(--und-border-control, #80838d)) 30%,
-          transparent
-        );
+        color-mix(in srgb, var(--und-border-default, #d4d4d4) 30%, transparent);
     }
 
     :where(und-select) > select:focus-visible {
       border-color: var(--und-accent-solid, #4b4dd5);
-      box-shadow: inset 0 0 0 2px
-        var(
-          --und-field-focus-ring,
-          color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
-        );
+      box-shadow: inset 0 0 0 2px var(--und-field-focus-ring, var(--und-accent-bg, #d4d4d4));
       outline: 2px solid transparent;
     }
 
@@ -220,45 +202,39 @@ export const selectLightStyles = css`
 
       :where(und-select) > select::picker-icon {
         content: '';
-        box-sizing: border-box;
-        inline-size: 0.5em;
-        block-size: 0.5em;
         margin-inline-start: auto;
-        border-block-end: 2px solid currentcolor;
-        border-inline-end: 2px solid currentcolor;
-        transform: translateY(-20%) rotate(45deg);
-      }
-
-      :where(und-select) > select::picker-icon:dir(rtl) {
-        transform: translateY(-20%) rotate(-45deg);
+        color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
+        ${chevronGlyph}
       }
 
       :where(und-select) > select::picker(select) {
         box-sizing: border-box;
         margin-block: 4px;
-        padding: 0.25rem;
-        border: var(--und-border-width, 1px) solid var(--und-border-subtle, #cdced6);
-        border-radius: var(--und-listbox-radius, var(--und-shape-popover, 0.5rem));
+        padding-block: var(--und-space-1, 0.25rem);
+        padding-inline: calc(var(--und-space-1, 0.25rem) + var(--und-border-width, 1px));
+        border: 0;
+        border-radius: var(
+          --und-listbox-radius,
+          var(--und-radius-container, var(--und-shape-popover, 0.75rem))
+        );
         background: var(--und-bg-raised, #fff);
         color: var(--und-fg-default, #1c2024);
-        box-shadow: var(--und-shadow-2, 0 4px 16px rgb(0 0 0 / 16%));
+        box-shadow: var(--und-shadow-1, 0 2px 4px #0000000d, 0 4px 8px #0000001a);
       }
 
       :where(und-select) > select option {
-        min-block-size: max(var(--und-target-min, 24px), 2rem);
-        padding-block: 0.25rem;
-        padding-inline: 0.5rem;
-        border-radius: 0.25rem;
+        padding-block: 0.375rem;
+        padding-inline: var(--und-space-2, 0.5rem);
+        border-radius: var(--und-radius-element, var(--und-shape-control, 0.625rem));
       }
 
       :where(und-select) > select option:hover,
       :where(und-select) > select option:focus-visible {
-        background: var(--und-accent-bg, #edf2fe);
-        color: var(--und-accent-fg-strong, #1f2d5c);
+        background: var(--und-bg-hover, #0000000d);
       }
 
       :where(und-select) > select option:checked {
-        font-weight: 600;
+        font-weight: var(--und-text-label-md-weight, 500);
       }
     }
 

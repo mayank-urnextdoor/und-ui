@@ -14,7 +14,7 @@ export const tokenizerStyles = [
       :host {
         display: inline-flex;
         flex-direction: column;
-        gap: var(--und-field-gap, 0.375rem);
+        gap: var(--und-field-gap, var(--und-space-1, 0.25rem));
         max-inline-size: 100%;
         vertical-align: middle;
       }
@@ -28,11 +28,15 @@ export const tokenizerStyles = [
 
         display: flex;
         flex-wrap: wrap;
-        gap: 0.25rem;
+        gap: 3px var(--und-space-1, 0.25rem);
         align-items: center;
-        padding-block: 0.25rem;
-        padding-inline: var(--_pad);
+        padding: 3px;
+        padding-inline-end: 25px;
         cursor: text;
+
+        /* 24px tokens with the nested radius, as in the Astryx field. */
+        --und-token-height: 1.5rem;
+        --und-token-radius: var(--und-radius-inner, 0.375rem);
       }
 
       :host([size='sm']) .field {
@@ -51,20 +55,12 @@ export const tokenizerStyles = [
 
       .field:hover {
         box-shadow: inset 0 0 0 2px
-          color-mix(
-            in srgb,
-            var(--und-input-border-color, var(--und-border-control, #80838d)) 30%,
-            transparent
-          );
+          color-mix(in srgb, var(--und-border-default, #d4d4d4) 30%, transparent);
       }
 
       .field:focus-within {
         border-color: var(--und-accent-solid, #4b4dd5);
-        box-shadow: inset 0 0 0 2px
-          var(
-            --und-field-focus-ring,
-            color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
-          );
+        box-shadow: inset 0 0 0 2px var(--und-field-focus-ring, var(--und-accent-bg, #d4d4d4));
         outline: 2px solid transparent;
       }
 
@@ -86,10 +82,11 @@ export const tokenizerStyles = [
       }
 
       .input {
-        flex: 1 1 6rem;
-        min-inline-size: 0;
+        flex: 1 1 2.5rem;
+        min-inline-size: 2.5rem;
         margin: 0;
         padding: 0;
+        padding-inline-start: calc(var(--und-space-2, 0.5rem) - var(--und-space-1, 0.25rem) + 1px);
         border: 0;
         outline: 0;
         background: transparent;

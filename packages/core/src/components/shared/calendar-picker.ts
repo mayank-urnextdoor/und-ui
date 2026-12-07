@@ -11,6 +11,7 @@ import { PositionerController } from '../../controllers/positioner.js';
 import { containsComposed, deepActiveElement } from '../../utils/ssr-safe.js';
 import { createPart } from '../form-field/field-helpers.js';
 import type { CalendarChangeDetail, UndCalendar } from '../calendar/calendar.js';
+import { createDateIcon } from './date-icons.js';
 import { getDateStrings } from './date-strings.js';
 
 type Host = ReactiveControllerHost & HTMLElement;
@@ -27,21 +28,6 @@ export interface CalendarPickerOptions {
   onChange: (detail: CalendarChangeDetail) => boolean;
   /** A preset with `data-start` and `data-end` was activated. */
   onPreset?: (start: string, end: string) => void;
-}
-
-const SVG = 'http://www.w3.org/2000/svg';
-const ICON =
-  'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z';
-
-function createIcon(): SVGElement {
-  const svg = document.createElementNS(SVG, 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('focusable', 'false');
-  const path = document.createElementNS(SVG, 'path');
-  path.setAttribute('d', ICON);
-  svg.append(path);
-  return svg;
 }
 
 export class CalendarPicker implements ReactiveController {
@@ -82,7 +68,7 @@ export class CalendarPicker implements ReactiveController {
     button.type = 'button';
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-expanded', 'false');
-    button.append(createIcon());
+    button.append(createDateIcon('calendar'));
     const popover = createPart('div', 'und-date-field__popover', 'popover');
     popover.popover = 'auto';
     popover.setAttribute('role', 'dialog');

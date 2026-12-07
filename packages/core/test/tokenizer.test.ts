@@ -51,6 +51,19 @@ async function typeText(el: UndTokenizer, keys: string): Promise<void> {
 }
 
 describe('und-tokenizer', () => {
+  it('starts with the options marked selected', async () => {
+    const { el } = await mount(
+      html`<und-tokenizer label="Skills" name="skill">
+        <option value="html" selected>HTML</option>
+        <option value="css">CSS</option>
+        <option value="lit" selected>Lit</option>
+      </und-tokenizer>`,
+    );
+    await el.updateComplete;
+    expect(el.value).toEqual(['html', 'lit']);
+    expect(tokens(el)).toEqual(['HTML', 'Lit']);
+  });
+
   it('adds a token on Enter and clears the input', async () => {
     const { el } = await mount();
     input(el).focus();

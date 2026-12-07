@@ -29,10 +29,9 @@ export const powerSearchStyles = [
 
         display: flex;
         flex-wrap: wrap;
-        gap: var(--und-space-1, 0.25rem);
+        gap: 3px var(--und-space-1, 0.25rem);
         align-items: center;
-        padding-block: var(--und-space-1, 0.25rem);
-        padding-inline: var(--_pad);
+        padding: 3px;
         cursor: text;
       }
 
@@ -51,12 +50,14 @@ export const powerSearchStyles = [
       }
 
       .field:hover {
-        border-color: var(--und-input-border-color-hover, var(--und-border-control-hover, #60646c));
+        box-shadow: inset 0 0 0 2px
+          color-mix(in srgb, var(--und-border-default, #d4d4d4) 30%, transparent);
       }
 
       .field:focus-within {
-        outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-        outline-offset: var(--und-focus-ring-offset, 2px);
+        border-color: var(--und-accent-solid, #1b1b1b);
+        box-shadow: inset 0 0 0 2px var(--und-field-focus-ring, var(--und-accent-bg, #d4d4d4));
+        outline: 2px solid transparent;
       }
 
       .field[data-invalid] {
@@ -74,13 +75,17 @@ export const powerSearchStyles = [
         flex: none;
         align-items: center;
         justify-content: center;
-        color: var(--und-fg-muted, #60646c);
+        color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
       }
 
-      .icon svg,
+      /* The Astryx field has no search glyph; show it with ::part(icon). */
+      .icon {
+        display: none;
+      }
+
       .clear svg {
-        inline-size: 1em;
-        block-size: 1em;
+        inline-size: 1rem;
+        block-size: 1rem;
       }
 
       .tokens {
@@ -95,14 +100,14 @@ export const powerSearchStyles = [
         display: inline-flex;
         align-items: center;
         max-inline-size: 100%;
-        min-block-size: 1.75rem;
-        border: var(--und-border-width-thin, 1px) solid
-          var(--und-power-search-token-border, var(--und-border-subtle, #cdced6));
-        border-radius: var(--und-power-search-token-radius, var(--und-radius-control, 0.375rem));
-        background-color: var(--und-power-search-token-bg, var(--und-bg-muted, #f1f2f6));
+        min-block-size: 1.5rem;
+        border: 0;
+        border-radius: var(--und-power-search-token-radius, var(--und-radius-inner, 0.375rem));
+        background-color: var(--und-power-search-token-bg, var(--und-bg-muted, #0000000f));
         color: var(--und-fg-default, #1c2024);
-        font-size: 0.875em;
-        line-height: 1.4;
+        font-size: var(--und-text-caption-size, 0.75rem);
+        font-weight: var(--und-text-label-md-weight, 500);
+        line-height: var(--und-text-caption-lh, 1.6667);
       }
 
       .token[data-editing] {
@@ -112,13 +117,12 @@ export const powerSearchStyles = [
 
       .token-edit {
         display: inline-flex;
-        gap: 0.3em;
         align-items: baseline;
         min-inline-size: 0;
         max-inline-size: var(--und-power-search-token-max, 24rem);
         margin: 0;
         padding-block: 0;
-        padding-inline: var(--und-space-2, 0.5rem) var(--und-space-1, 0.25rem);
+        padding-inline: var(--und-space-2, 0.5rem) 0;
         overflow: hidden;
         border: 0;
         border-radius: inherit;
@@ -141,12 +145,21 @@ export const powerSearchStyles = [
 
       .name,
       .op {
-        color: var(--und-fg-muted, #60646c);
+        color: inherit;
+      }
+
+      .name::after {
+        content: ':';
+      }
+
+      .op {
+        margin-inline-start: 0.25em;
       }
 
       .value {
         overflow: hidden;
-        font-weight: var(--und-font-weight-bold, 600);
+        padding-inline: 5px;
+        font-weight: var(--und-font-weight-bold, 700);
         text-overflow: ellipsis;
       }
 
@@ -158,14 +171,15 @@ export const powerSearchStyles = [
         margin: 0;
         padding: 0;
         border: 0;
-        border-radius: var(--und-radius-sm, 0.25rem);
+        border-radius: var(--und-radius-full, 9999px);
         background: transparent;
-        color: var(--und-fg-muted, #60646c);
+        color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
         font: inherit;
         cursor: pointer;
       }
 
       .token-remove {
+        margin-inline-start: -6px;
         display: inline-flex;
         flex: none;
         align-items: center;
@@ -173,8 +187,8 @@ export const powerSearchStyles = [
       }
 
       .token-remove svg {
-        inline-size: 0.875em;
-        block-size: 0.875em;
+        inline-size: 0.75rem;
+        block-size: 0.75rem;
       }
 
       .token-remove:hover,
@@ -192,7 +206,8 @@ export const powerSearchStyles = [
       }
 
       .clear {
-        margin-inline-start: auto;
+        margin-inline: auto 3px;
+        border-radius: var(--und-radius-element, 0.625rem);
       }
 
       .pending {
@@ -204,10 +219,11 @@ export const powerSearchStyles = [
       }
 
       .input {
-        flex: 1 1 6rem;
-        min-inline-size: 0;
+        flex: 1 1 2.5rem;
+        min-inline-size: 2.5rem;
         margin: 0;
         padding: 0;
+        padding-inline-start: calc(var(--und-space-2, 0.5rem) - var(--und-space-1, 0.25rem) + 1px);
         border: 0;
         outline: 0;
         background: transparent;

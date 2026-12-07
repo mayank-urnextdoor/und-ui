@@ -31,13 +31,19 @@ export const dateFieldStyles = css`
       inline-size: var(--und-date-input-button-size, 1.5rem);
       block-size: var(--und-date-input-button-size, 1.5rem);
       margin-block: -0.125rem;
+      margin-inline: -0.25rem;
       padding: 0;
       border: 0;
-      border-radius: var(--und-shape-control, 0.375rem);
+      border-radius: var(--und-radius-element, var(--und-shape-control, 0.625rem));
       background: transparent;
-      color: var(--und-fg-muted, #62646e);
-      transition: background-color var(--und-motion-hover, 130ms) ease;
+      color: var(--und-icon-muted, var(--und-fg-muted, #62646e));
+      transition: background-color var(--und-duration-fast, 125ms) ease;
       cursor: pointer;
+    }
+
+    /* The clock of a time field: the same 16px glyph, not a button. */
+    .und-text-field__adornment > svg {
+      color: var(--und-icon-muted, var(--und-fg-muted, #62646e));
     }
 
     @media (hover: hover) and (forced-colors: none) {
@@ -55,9 +61,10 @@ export const dateFieldStyles = css`
       cursor: not-allowed;
     }
 
-    .und-date-field__button svg {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
+    .und-date-field__button svg,
+    .und-text-field__adornment > svg {
+      inline-size: 1rem;
+      block-size: 1rem;
       fill: none;
       stroke: currentcolor;
       stroke-width: 2;
@@ -74,11 +81,11 @@ export const dateFieldStyles = css`
       margin: 0;
       padding: 0;
       overflow: auto;
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
-      border-radius: var(--und-popover-radius, var(--und-shape-popover, 0.5rem));
+      border: 0;
+      border-radius: var(--und-popover-radius, var(--und-radius-container, 0.75rem));
       background: var(--und-bg-raised, #fff);
       color: var(--und-fg-default, #23252c);
-      box-shadow: var(--und-shadow-2, 0 2px 4px #13151f0f, 0 4px 12px #13151f1a);
+      box-shadow: var(--und-shadow-1, 0 2px 4px #0000000d, 0 4px 8px #0000001a);
     }
 
     .und-date-field__popover:not([popover]) {
@@ -113,6 +120,12 @@ export const dateFieldStyles = css`
       color: var(--und-fg-muted, #62646e);
     }
 
+    /* An empty range that is not being edited: one prompt, no second input. */
+    .und-date-field__range[data-compact] .und-date-field__separator,
+    .und-date-field__range[data-compact] [data-und-part='control-end'] {
+      display: none;
+    }
+
     .und-date-field__sr {
       position: absolute;
       inline-size: 1px;
@@ -128,7 +141,20 @@ export const dateFieldStyles = css`
     .und-date-time-input__row {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--und-space-3, 0.75rem);
+      gap: var(--und-space-2, 0.5rem);
+    }
+
+    /* One group label for both parts: each part keeps its label for assistive technology. */
+    .und-date-time-input__row .und-field__label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     .und-date-time-input__row > * {
@@ -162,7 +188,7 @@ export const dateFieldStyles = css`
       }
 
       .und-date-field__popover {
-        border-color: CanvasText;
+        border: var(--und-border-width, 1px) solid CanvasText;
       }
     }
   }

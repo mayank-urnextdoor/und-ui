@@ -17,7 +17,7 @@ import type { UndTokenizer as UndTokenizerElement } from '@und-ui/core';
 export class UndTokenizer {
   readonly #el: UndTokenizerElement = inject<ElementRef<UndTokenizerElement>>(ElementRef).nativeElement;
 
-  /** The token values. Set it to replace the tokens; the form gets one entry per value. */
+  /** The token values. Set it to replace the tokens; the form gets one entry per value. Until it is set, `<option selected>` children are the first tokens. */
   @Input()
   set value(value: UndTokenizerElement['value']) {
     this.#el.value = value;

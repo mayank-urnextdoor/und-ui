@@ -372,7 +372,7 @@ describe('und-select (custom mode)', () => {
     await vi.waitFor(() => expect(trigger(inner).getAttribute('aria-label')).toBe('Fruit'));
   });
 
-  it('mirrors the chevron in RTL and keeps arrow semantics', async () => {
+  it('puts the chevron at the inline end in RTL and keeps arrow semantics', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div dir="rtl">
         <und-select mode="custom" label="مدينة">
@@ -386,15 +386,6 @@ describe('und-select (custom mode)', () => {
     const el = wrapper.querySelector<UndSelect>('und-select')!;
     await el.updateComplete;
     const chevron = el.shadowRoot!.querySelector('.chevron')!;
-    const ltr = await fixture<UndSelect>(
-      html`<und-select mode="custom" label="City"
-        ><select>
-          <option>A</option>
-        </select></und-select
-      >`,
-    );
-    const ltrChevron = ltr.shadowRoot!.querySelector('.chevron')!;
-    expect(getComputedStyle(chevron).transform).not.toBe(getComputedStyle(ltrChevron).transform);
     expect(chevron.getBoundingClientRect().left).toBeLessThan(
       trigger(el).getBoundingClientRect().left + trigger(el).offsetWidth / 2,
     );
@@ -402,6 +393,26 @@ describe('und-select (custom mode)', () => {
     await press(el, '{ArrowDown}');
     await press(el, '{ArrowDown}');
     expect(activeText(el)).toBe('ب');
+  });
+});
+
+describe('und-select placeholder option', () => {
+  it('keeps a hidden empty option out of the list and shows the placeholder', async () => {
+    const el = await fixture<UndSelect>(
+      html`<und-select mode="custom" label="Fruit" placeholder="Select a fruit...">
+        <select>
+          <option value="" hidden selected></option>
+          <option value="apple">Apple</option>
+          <option value="pear">Pear</option>
+        </select>
+      </und-select>`,
+    );
+    await el.updateComplete;
+    expect(el.shadowRoot!.querySelector('.value')!.textContent!.trim()).toBe('Select a fruit...');
+    expect(listbox(el).querySelectorAll('[role="option"]')).toHaveLength(2);
+    trigger(el).focus();
+    await press(el, '{ArrowDown}');
+    expect(activeText(el)).toBe('Apple');
   });
 });
 

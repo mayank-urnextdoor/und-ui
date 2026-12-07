@@ -6,6 +6,7 @@ import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { textFieldStyles } from '../text-field/text-field.styles.js';
 import { dateFieldStyles } from '../shared/date-field.styles.js';
+import { createDateIcon } from '../shared/date-icons.js';
 import { fillMessage, getDateStrings } from '../shared/date-strings.js';
 import { HOST_ARIA_ATTRIBUTES, HostAria } from '../shared/host-aria.js';
 import {
@@ -182,7 +183,9 @@ export class UndTimeInput extends UndFieldElement {
     const field = createPart('div', 'und-field', 'field');
     const box = createPart('div', 'und-text-field', 'box');
     this.#box = box;
-    box.append(input);
+    const icon = createPart('span', 'und-text-field__adornment', 'start');
+    icon.append(createDateIcon('clock'));
+    box.append(icon, input);
     const hidden = createPart('input', 'und-date-field__value', 'value');
     hidden.type = 'hidden';
     this.#hidden = hidden;

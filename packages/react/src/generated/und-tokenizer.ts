@@ -9,7 +9,7 @@ import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndTokenizerProps
   extends Omit<HTMLAttributes<UndTokenizerElement>, 'value' | 'options' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'max' | 'allowCustom' | 'allowDuplicates' | 'addOnBlur' | 'separators' | 'removeLabel' | 'addedMessage' | 'removedMessage' | 'maxMessage' | 'inputValue' | 'onInput' | 'onChange' | 'onUndChange' | 'onUndOpenChange'> {
-  /** The token values. Set it to replace the tokens; the form gets one entry per value. */
+  /** The token values. Set it to replace the tokens; the form gets one entry per value. Until it is set, `<option selected>` children are the first tokens. */
   value?: UndTokenizerElement['value'];
   /** Suggestions as data. When set, light-DOM options are ignored. */
   options?: UndTokenizerElement['options'];

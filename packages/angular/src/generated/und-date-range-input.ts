@@ -107,6 +107,15 @@ export class UndDateRangeInput {
     return this.#el.readOnly;
   }
 
+  /** Prompt shown while the range is empty and the field is not being edited. Defaults to "Select date range". */
+  @Input()
+  set placeholder(value: UndDateRangeInputElement['placeholder']) {
+    this.#el.placeholder = value;
+  }
+  get placeholder(): UndDateRangeInputElement['placeholder'] {
+    return this.#el.placeholder;
+  }
+
   /** First day of the week in the calendar, 0 (Sunday) to 6. */
   @Input()
   set weekStart(value: UndDateRangeInputElement['weekStart']) {

@@ -15,7 +15,6 @@ export const calendarStyles = css`
       max-inline-size: 100%;
       padding: var(--und-calendar-padding, var(--und-space-3, 0.75rem));
       color: var(--und-fg-default, #23252c);
-      font: inherit;
     }
 
     :host([hidden]) {
@@ -45,7 +44,7 @@ export const calendarStyles = css`
       margin: 0;
       font-size: var(--und-text-label-md-size, 0.875rem);
       font-weight: var(--und-font-weight-semibold, 600);
-      line-height: var(--und-text-label-md-lh, 1.25);
+      line-height: var(--und-text-label-md-lh, 1.4286);
       text-align: center;
     }
 
@@ -62,14 +61,14 @@ export const calendarStyles = css`
       place-items: center;
       padding: 0;
       border: 0;
-      border-radius: 999px;
+      border-radius: var(--und-radius-element, 0.625rem);
       background: transparent;
       color: inherit;
       cursor: pointer;
     }
 
     .nav:hover {
-      background: var(--und-bg-muted, #f1f2f6);
+      background: var(--und-bg-hover, #0000000d);
     }
 
     .nav[aria-disabled='true'] {
@@ -82,8 +81,8 @@ export const calendarStyles = css`
     }
 
     .nav svg {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
+      inline-size: 1rem;
+      block-size: 1rem;
       fill: none;
       stroke: currentcolor;
       stroke-width: 2;
@@ -101,17 +100,22 @@ export const calendarStyles = css`
     }
 
     th {
+      box-sizing: border-box;
       inline-size: var(--_day);
-      padding: 0;
+      block-size: calc(var(--_day) + var(--und-space-1, 0.25rem));
+      padding: 0 0 var(--und-space-1, 0.25rem);
       color: var(--und-fg-muted, #62646e);
-      font-size: var(--und-text-label-sm-size, 0.75rem);
+      font-size: var(--und-text-caption-size, 0.75rem);
       font-weight: var(--und-font-weight-normal, 400);
-      line-height: var(--und-text-label-sm-lh, 1.25);
+      line-height: var(--und-text-caption-lh, 1.6667);
       text-align: center;
     }
 
     td {
-      padding: 0;
+      box-sizing: border-box;
+      inline-size: var(--_day);
+      block-size: var(--_day);
+      padding: 2px;
       text-align: center;
     }
 
@@ -119,22 +123,23 @@ export const calendarStyles = css`
       box-sizing: border-box;
       display: grid;
       place-items: center;
-      inline-size: var(--_day);
-      block-size: var(--_day);
+      inline-size: calc(var(--_day) - 4px);
+      block-size: calc(var(--_day) - 4px);
       margin: 0;
       padding: 0;
       border: 0;
-      border-radius: 999px;
+      border-radius: var(--und-radius-full, 9999px);
       background: transparent;
       color: inherit;
       font: inherit;
-      font-size: var(--und-text-label-md-size, 0.875rem);
+      font-size: var(--und-text-body-md-size, 0.875rem);
+      line-height: var(--und-text-body-md-lh, 1.4286);
       font-variant-numeric: tabular-nums;
       cursor: pointer;
     }
 
     .day:hover {
-      background: var(--und-bg-muted, #f1f2f6);
+      background: var(--und-bg-hover, #0000000d);
     }
 
     .day:focus-visible {
@@ -142,12 +147,13 @@ export const calendarStyles = css`
       outline-offset: calc(var(--und-focus-width, 2px) * -1);
     }
 
+    /* Adjacent-month days stay selectable, so they keep full AA contrast (Astryx fades them). */
     .outside {
       color: var(--und-fg-muted, #62646e);
     }
 
     .today {
-      box-shadow: inset 0 0 0 1px var(--und-border-strong, #62646e);
+      box-shadow: inset 0 0 0 1px var(--und-border-default, #d4d4d4);
     }
 
     .today.in-range {
@@ -207,7 +213,7 @@ export const calendarStyles = css`
     .disabled,
     .disabled:hover {
       background: transparent;
-      color: var(--und-fg-default, #23252c);
+      color: var(--und-fg-muted, #62646e);
       cursor: not-allowed;
       opacity: 0.3;
     }

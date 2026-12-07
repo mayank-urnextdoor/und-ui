@@ -1011,6 +1011,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Makes the values read-only. */
         readonly?: boolean;
         'prop:readOnly'?: UndDateRangeInputElement['readOnly'];
+        /** Prompt shown while the range is empty and the field is not being edited. Defaults to "Select date range". */
+        placeholder?: UndDateRangeInputElement['placeholder'];
+        'prop:placeholder'?: UndDateRangeInputElement['placeholder'];
         /** First day of the week in the calendar, 0 (Sunday) to 6. */
         'week-start'?: UndDateRangeInputElement['weekStart'];
         'prop:weekStart'?: UndDateRangeInputElement['weekStart'];
@@ -3573,7 +3576,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-remove'?: (event: CustomEvent<unknown>) => void;
       };
       'und-tokenizer': SolidJSX.HTMLAttributes<UndTokenizerElement> & {
-        /** The token values. Set it to replace the tokens; the form gets one entry per value. */
+        /** The token values. Set it to replace the tokens; the form gets one entry per value. Until it is set, `<option selected>` children are the first tokens. */
         value?: UndTokenizerElement['value'];
         'prop:value'?: UndTokenizerElement['value'];
         /** Suggestions as data. When set, light-DOM options are ignored. */

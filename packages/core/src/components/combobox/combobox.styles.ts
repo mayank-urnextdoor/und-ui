@@ -1,6 +1,6 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
-import { controlBox, listboxStyles } from '../listbox/listbox.styles.js';
+import { chevronGlyph, controlBox, listboxStyles } from '../listbox/listbox.styles.js';
 
 /**
  * Shadow styles for `und-combobox`. The field box reads the same `--und-*`
@@ -14,7 +14,7 @@ export const comboboxStyles = [
       :host {
         display: inline-flex;
         flex-direction: column;
-        gap: var(--und-field-gap, 0.375rem);
+        gap: var(--und-field-gap, var(--und-space-1, 0.25rem));
         max-inline-size: 100%;
         vertical-align: middle;
       }
@@ -48,20 +48,12 @@ export const comboboxStyles = [
 
       .field:hover {
         box-shadow: inset 0 0 0 2px
-          color-mix(
-            in srgb,
-            var(--und-input-border-color, var(--und-border-control, #80838d)) 30%,
-            transparent
-          );
+          color-mix(in srgb, var(--und-border-default, #d4d4d4) 30%, transparent);
       }
 
       .field:focus-within {
         border-color: var(--und-accent-solid, #4b4dd5);
-        box-shadow: inset 0 0 0 2px
-          var(
-            --und-field-focus-ring,
-            color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
-          );
+        box-shadow: inset 0 0 0 2px var(--und-field-focus-ring, var(--und-accent-bg, #d4d4d4));
         outline: 2px solid transparent;
       }
 
@@ -95,32 +87,24 @@ export const comboboxStyles = [
       .toggle {
         position: absolute;
         inset-block: 0;
-        inset-inline-end: 0;
+        inset-inline-end: calc(var(--_pad) - 0.25rem);
         display: flex;
         align-items: center;
         justify-content: center;
-        inline-size: calc(var(--_pad) * 2 + 0.5em);
+        inline-size: 1.5rem;
+        color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
         cursor: pointer;
       }
 
       .toggle::before {
         content: '';
-        box-sizing: border-box;
-        inline-size: 0.5em;
-        block-size: 0.5em;
-        border-block-end: 2px solid currentcolor;
-        border-inline-end: 2px solid currentcolor;
-        transform: translateY(-25%) rotate(45deg);
-      }
-
-      .toggle:dir(rtl)::before {
-        transform: translateY(-25%) rotate(-45deg);
+        ${chevronGlyph}
       }
 
       .spinner {
         position: absolute;
         inset-block-start: calc(50% - 0.5em);
-        inset-inline-end: calc(var(--_pad) * 2 + 0.5em);
+        inset-inline-end: calc(var(--_pad) + 1.5rem);
         box-sizing: border-box;
         inline-size: 1em;
         block-size: 1em;
@@ -163,6 +147,11 @@ export const comboboxStyles = [
 
         .field:focus-within {
           outline-color: Highlight;
+        }
+
+        .toggle {
+          forced-color-adjust: none;
+          color: ButtonText;
         }
 
         .field[data-disabled] {

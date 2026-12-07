@@ -17364,6 +17364,16 @@
             },
             {
               "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Prompt shown while the range is empty and the field is not being edited.\nDefaults to \"Select date range\".",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
               "name": "weekStart",
               "privacy": "public",
               "type": {
@@ -17406,6 +17416,14 @@
             {
               "kind": "field",
               "name": "#box",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#group",
               "privacy": "private",
               "type": {
                 "text": "HTMLElement | undefined"
@@ -17619,6 +17637,17 @@
                 "name": "UndFieldElement",
                 "module": "src/components/form-field/field-base.ts"
               }
+            },
+            {
+              "kind": "method",
+              "name": "#syncCompact",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "An empty range that is not being edited reads as one prompt, \"Select date\nrange\" (Astryx DateRangeInput): the end input and the dash step aside and\nthe start input carries the prompt as its placeholder."
             },
             {
               "kind": "method",
@@ -18417,6 +18446,15 @@
               "fieldName": "readOnly",
               "attribute": "readonly",
               "default": "false"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Prompt shown while the range is empty and the field is not being edited.\nDefaults to \"Select date range\".",
+              "fieldName": "placeholder",
+              "attribute": "placeholder"
             },
             {
               "name": "week-start",
@@ -44710,10 +44748,20 @@
             },
             {
               "kind": "field",
+              "name": "#positionerOptions",
+              "privacy": "private",
+              "type": {
+                "text": "object"
+              },
+              "readonly": true,
+              "default": "{ getAnchor: () => this.#trigger(), getFloating: () => this.#listbox(), placement: 'bottom-start' as const, offset: 4, getDirection: () => this.#locale.dir, }"
+            },
+            {
+              "kind": "field",
               "name": "#positioner",
               "privacy": "private",
               "readonly": true,
-              "default": "new PositionerController(this, { getAnchor: () => this.#trigger(), getFloating: () => this.#listbox(), placement: 'bottom-start', offset: 4, getDirection: () => this.#locale.dir, })"
+              "default": "new PositionerController(this, this.#positionerOptions)"
             },
             {
               "kind": "field",
@@ -44890,6 +44938,25 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "#overlayOffset",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "trigger",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Offset (px, negative) that puts the active row over the trigger's text, or\n`undefined` when the popup cannot fit that way (groups, long lists, near\nthe viewport edge): the popup then opens below the trigger."
             },
             {
               "kind": "method",
@@ -46581,6 +46648,39 @@
           "declaration": {
             "name": "checkDateText",
             "module": "src/components/shared/date-check.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/shared/date-icons.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "createDateIcon",
+          "return": {
+            "type": {
+              "text": "SVGElement"
+            }
+          },
+          "parameters": [
+            {
+              "name": "kind",
+              "type": {
+                "text": "keyof typeof SHAPES"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "createDateIcon",
+          "declaration": {
+            "name": "createDateIcon",
+            "module": "src/components/shared/date-icons.ts"
           }
         }
       ]
@@ -62962,7 +63062,7 @@
               "type": {
                 "text": "string[]"
               },
-              "description": "The token values. Set it to replace the tokens; the form gets one entry per value.",
+              "description": "The token values. Set it to replace the tokens; the form gets one entry\nper value. Until it is set, `<option selected>` children are the first tokens.",
               "default": "[]"
             },
             {
@@ -63199,6 +63299,15 @@
                 "text": "ListboxOption[]"
               },
               "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#appliedSelected",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
             },
             {
               "kind": "field",

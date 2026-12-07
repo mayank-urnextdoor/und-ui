@@ -31,6 +31,8 @@ export const UndDateRangeInput = defineComponent({
     size: { type: String as PropType<UndDateRangeInputElement['size']>, default: undefined },
     /** Makes the values read-only. */
     readOnly: { type: Boolean as PropType<UndDateRangeInputElement['readOnly']>, default: undefined },
+    /** Prompt shown while the range is empty and the field is not being edited. Defaults to "Select date range". */
+    placeholder: { type: String as PropType<UndDateRangeInputElement['placeholder']>, default: undefined },
     /** First day of the week in the calendar, 0 (Sunday) to 6. */
     weekStart: { type: Number as PropType<UndDateRangeInputElement['weekStart']>, default: undefined },
     /** Months shown side by side in the calendar (1 to 3). Two is the default. */
