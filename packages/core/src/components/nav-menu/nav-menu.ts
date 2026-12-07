@@ -66,11 +66,11 @@ export class UndNavMenu extends UndElement {
       .heading {
         padding-block: var(--und-space-1, 0.25rem);
         padding-inline: var(--und-space-3, 0.75rem);
-        color: var(--und-fg-muted, #5c6068);
+        color: var(--und-fg-default, #1b1d26);
         font-family: var(--und-text-body-sm-family, inherit);
-        font-size: var(--und-text-caption-size, 0.75rem);
-        font-weight: var(--und-text-caption-weight, 600);
-        line-height: var(--und-text-caption-lh, 1rem);
+        font-size: var(--und-type-large-size, 1.0625rem);
+        font-weight: var(--und-type-large-weight, 600);
+        line-height: var(--und-type-large-leading, 1.4118);
         letter-spacing: var(--und-text-caption-tracking, normal);
         text-transform: none;
       }

@@ -118,6 +118,10 @@ export class UndToaster extends UndElement {
     window.addEventListener('blur', this.#onWindowBlur);
     window.addEventListener('focus', this.#onWindowFocus);
     this.#unsubscribeModal ??= onModalChange(this.#onModalChange);
+    // Toasts already in the markup when the element upgrades.
+    queueMicrotask(() => {
+      if (this.isConnected) this.#onSlotChange();
+    });
   }
 
   override disconnectedCallback(): void {
@@ -152,7 +156,24 @@ export class UndToaster extends UndElement {
     }
   }
 
+  /** Resyncs once `und-toast` is defined, for toasts added before it upgraded. */
+  #waitingForToast = false;
+
+  #awaitToastDefinition(): void {
+    if (this.#waitingForToast || isServer) return;
+    const pending = [...this.children].some(
+      (child) => child.localName === 'und-toast' && !(child instanceof UndToast),
+    );
+    if (!pending) return;
+    this.#waitingForToast = true;
+    void customElements.whenDefined('und-toast').then(() => {
+      this.#waitingForToast = false;
+      this.#onSlotChange();
+    });
+  }
+
   #onSlotChange = (): void => {
+    this.#awaitToastDefinition();
     const toasts = this.toasts;
     for (const toast of toasts) {
       if (this.#seen.has(toast)) continue;

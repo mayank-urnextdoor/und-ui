@@ -22,7 +22,7 @@ export const menuStyles = css`
 
       box-sizing: border-box;
       inset: auto;
-      min-inline-size: var(--und-menu-min-width, 10rem);
+      min-inline-size: var(--und-menu-min-width, 6rem);
       max-inline-size: calc(100vw - 1rem);
       max-block-size: calc(100dvh - 1rem);
       margin: 0;
@@ -88,7 +88,7 @@ export const menuItemStyles = css`
       display: flex;
       gap: var(--und-space-2, 0.5rem);
       align-items: center;
-      min-block-size: max(2.125rem, var(--und-target-min, 24px));
+      min-block-size: max(var(--und-size-element-md, 2rem), var(--und-target-min, 24px));
       padding-block: var(--und-space-1, 0.25rem);
       padding-inline: var(--und-space-2, 0.5rem);
       border-radius: var(--und-menu-item-radius, var(--und-radius-element, 0.5rem));
@@ -103,7 +103,7 @@ export const menuItemStyles = css`
     }
 
     :host(:hover),
-    :host(:focus) {
+    :host(:focus-visible) {
       background: var(--und-bg-hover, #e4e6ee);
     }
 

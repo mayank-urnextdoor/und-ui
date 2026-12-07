@@ -26,7 +26,7 @@ export const breadcrumbStyles = css`
       list-style: none;
       color: var(--und-fg-muted, #4a5059);
       font-size: var(--und-breadcrumb-font-size, 0.875rem);
-      line-height: 1.5;
+      line-height: var(--und-text-body-md-lh, 1.4286);
     }
   }
 `;

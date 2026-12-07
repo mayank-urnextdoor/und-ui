@@ -24,7 +24,7 @@
     list-style: none;
     color: var(--und-fg-muted, #4a5059);
     font-size: var(--und-breadcrumb-font-size, 0.875rem);
-    line-height: 1.5;
+    line-height: var(--und-text-body-md-lh, 1.4286);
   }
 
   .und-breadcrumb__item {
@@ -104,7 +104,7 @@
     gap: 0.25rem;
     align-items: center;
     font-size: 0.875rem;
-    line-height: 1.5;
+    line-height: var(--und-text-body-md-lh, 1.4286);
   }
 
   und-breadcrumb-item:not(:defined) {

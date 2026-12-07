@@ -149,7 +149,7 @@ export const sideNavItemStyles = css`
       font: inherit;
       font-size: var(--und-text-label-md-size, 0.875rem);
       font-weight: var(--und-side-nav-font-weight, 400);
-      line-height: 1.5;
+      line-height: var(--und-text-body-md-lh, 1.4286);
       text-align: start;
       text-decoration: none;
       cursor: pointer;
@@ -167,7 +167,7 @@ export const sideNavItemStyles = css`
     :host([current]) .link {
       background: var(--und-side-nav-selected-bg, var(--und-bg-muted, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1a1d21);
-      font-weight: var(--und-side-nav-selected-font-weight, 400);
+      font-weight: var(--und-side-nav-selected-font-weight, 500);
     }
 
     .link:focus-visible {
@@ -317,7 +317,7 @@ export const sideNavSectionStyles = css`
       font: inherit;
       font-size: var(--und-text-label-md-size, 0.875rem);
       font-weight: var(--und-side-nav-font-weight, 400);
-      line-height: 1.5;
+      line-height: var(--und-text-body-md-lh, 1.4286);
       text-align: start;
       cursor: pointer;
     }
@@ -423,7 +423,7 @@ export const sideNavHeadingStyles = css`
       color: var(--und-fg-muted, #4a5059);
       font-size: var(--und-text-label-sm-size, 0.75rem);
       font-weight: 600;
-      line-height: 1.5;
+      line-height: var(--und-text-caption-lh, 1.6667);
     }
 
     :host([hidden]),

@@ -40,7 +40,7 @@ export const tabMenuStyles = css`
       gap: 0.5em;
       align-items: center;
       justify-content: center;
-      min-block-size: var(--und-tab-menu-height, var(--und-size-element-lg, 2.25rem));
+      min-block-size: var(--und-tab-menu-height, var(--und-size-element-md, 2rem));
       min-inline-size: var(--und-target-min, 24px);
       margin-block-end: calc(-1 * var(--und-border-width, 1px));
       padding-block: 0;
@@ -58,7 +58,7 @@ export const tabMenuStyles = css`
       color: var(--und-fg-muted, #5b616e);
       font-size: var(--und-text-body-sm-size, 0.875rem);
       font-weight: var(--und-tab-menu-font-weight, 400);
-      line-height: 1.5;
+      line-height: var(--und-text-body-md-lh, 1.4286);
       text-decoration: none;
       white-space: nowrap;
       -webkit-tap-highlight-color: transparent;
@@ -108,7 +108,7 @@ export const tabMenuStyles = css`
     @media (pointer: coarse) {
       ::slotted(a) {
         min-block-size: max(
-          var(--und-tab-menu-height, var(--und-size-element-lg, 2.25rem)),
+          var(--und-tab-menu-height, var(--und-size-element-md, 2rem)),
           var(--und-target-min-coarse, 44px)
         );
       }
