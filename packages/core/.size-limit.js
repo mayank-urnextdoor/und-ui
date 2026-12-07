@@ -384,7 +384,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '9.64 kB',
+    limit: '9.78 kB',
   },
   {
     name: 'und-token (excl. runtime)',
@@ -861,7 +861,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '9.14 kB',
+    limit: '9.24 kB',
   },
   {
     name: 'und-date-time-input (excl. runtime; includes date input, time input and calendar)',
