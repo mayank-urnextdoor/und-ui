@@ -65,6 +65,11 @@ props:
     default: false
     attribute: reverse
     description: The element to resize sits after the handle (an end panel), so dragging toward it shrinks it.
+  hoverPill:
+    type: boolean
+    default: false
+    attribute: hover-pill
+    description: Shows the grab pill only on hover, keyboard focus and drag instead of at rest.
 
 events:
   - name: und-resize

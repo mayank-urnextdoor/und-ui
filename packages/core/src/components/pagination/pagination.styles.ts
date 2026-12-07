@@ -76,7 +76,7 @@ export const paginationStyles = css`
     }
 
     .status {
-      padding-inline: var(--und-space-2, 0.5rem);
+      padding-inline: 0;
       color: var(--und-fg-muted, #4a5059);
       font-size: var(--und-text-caption-size, 0.75rem);
       line-height: var(--und-text-body-md-lh, 1.4286);
@@ -89,21 +89,21 @@ export const paginationStyles = css`
       gap: 0;
     }
 
-    :host([variant='dots']) .item {
+    :host([variant='dots']) .item[part='dot'] {
       min-inline-size: var(--und-target-min, 24px);
       min-block-size: var(--und-target-min, 24px);
       padding: 0;
       border-radius: var(--und-radius-full, 9999px);
     }
 
-    :host([variant='dots']) .item:hover,
-    :host([variant='dots']) .item[aria-current='page'] {
+    :host([variant='dots']) .item[part='dot']:hover,
+    :host([variant='dots']) .item[part='dot'][aria-current='page'] {
       background: transparent;
     }
 
     .dot {
-      inline-size: var(--und-pagination-dot-size, 0.375rem);
-      block-size: var(--und-pagination-dot-size, 0.375rem);
+      inline-size: var(--und-pagination-dot-size, var(--und-space-2, 0.5rem));
+      block-size: var(--und-pagination-dot-size, var(--und-space-2, 0.5rem));
       border-radius: var(--und-radius-full, 9999px);
       background: var(--und-border-strong, #8b8f98);
       transition: background-color var(--und-duration-fast, 120ms) ease;
@@ -114,7 +114,7 @@ export const paginationStyles = css`
     }
 
     .item[aria-current='page'] .dot {
-      background: var(--und-fg-default, #1a1d21);
+      background: var(--und-accent-solid, #1b1b1b);
     }
 
     .gap {
@@ -124,9 +124,14 @@ export const paginationStyles = css`
       font-weight: var(--und-text-body-md-weight, 400);
     }
 
+    /* Previous and next are square icon buttons. */
+    .item:has(> svg) {
+      padding-inline: 0;
+    }
+
     .item svg {
-      inline-size: 1em;
-      block-size: 1em;
+      inline-size: var(--und-size-icon-md, 1.25rem);
+      block-size: var(--und-size-icon-md, 1.25rem);
     }
 
     :host(:dir(rtl)) .item svg {

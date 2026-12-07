@@ -7,11 +7,13 @@ import '@und-ui/core/tab-menu.js';
 import type { UndTabMenu as UndTabMenuElement } from '@und-ui/core';
 
 export interface UndTabMenuProps
-  extends Omit<HTMLAttributes<UndTabMenuElement>, 'label' | 'orientation'> {
+  extends Omit<HTMLAttributes<UndTabMenuElement>, 'label' | 'orientation' | 'divider'> {
   /** Accessible name of the navigation landmark (localise it). */
   label?: UndTabMenuElement['label'];
   /** Layout of the links. */
   orientation?: UndTabMenuElement['orientation'];
+  /** Draws a rail under horizontal links (vertical links always have one). */
+  divider?: UndTabMenuElement['divider'];
   ref?: Ref<UndTabMenuElement>;
 }
 

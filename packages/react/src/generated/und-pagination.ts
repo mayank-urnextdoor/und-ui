@@ -27,7 +27,7 @@ export interface UndPaginationProps
   nextLabel?: UndPaginationElement['nextLabel'];
   /** Accessible name of each page; `{page}` is replaced by the formatted number. */
   pageLabel?: UndPaginationElement['pageLabel'];
-  /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21-40 of 200" (needs `page-size` and `item-count`). */
+  /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21–40 of 200" (needs `page-size` and `item-count`). */
   variant?: UndPaginationElement['variant'];
   /** Items per page, for the `count` variant. */
   pageSize?: UndPaginationElement['pageSize'];

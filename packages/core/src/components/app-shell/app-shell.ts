@@ -45,6 +45,7 @@ export class UndAppShell extends UndElement {
 
   static override properties = {
     open: { type: Boolean, reflect: true },
+    variant: { reflect: true },
     panelRole: { reflect: true, attribute: 'panel-role' },
     panelLabel: { attribute: 'panel-label' },
     skipLabel: { attribute: 'skip-label' },
@@ -167,8 +168,10 @@ export class UndAppShell extends UndElement {
       /* Wide: the panel becomes a permanent column. 48em is the md breakpoint (media and container queries cannot read tokens). */
       @container (min-inline-size: 48em) {
         .shell.with-panel {
-          grid-template-columns: var(--und-app-shell-panel-size, 16rem) minmax(0, 1fr);
-          grid-template-areas: 'header header' 'panel main' 'footer footer';
+          grid-template:
+            'header header' auto
+            'panel main' minmax(0, 1fr)
+            'footer footer' auto / var(--und-app-shell-panel-size, 16rem) minmax(0, 1fr);
         }
 
         .toggle {
@@ -187,6 +190,37 @@ export class UndAppShell extends UndElement {
         }
       }
 
+      /* Elevated: the panel sits on the page wash without a divider and the
+         main area is a raised surface; with a header bar above a panel column
+         the surface rounds its leading corner. */
+      :host([variant='elevated']) .panel {
+        padding: 0;
+        border-color: transparent;
+        background-color: transparent;
+      }
+
+      :host([variant='elevated']) .main {
+        padding: var(--und-space-6, 1.5rem);
+        background-color: var(--und-bg-surface, #fff);
+      }
+
+      :host([variant='elevated']) .header {
+        border-color: transparent;
+      }
+
+      @container (min-inline-size: 48em) {
+        /* The column takes a side nav's own width; the nav brings its padding. */
+        :host([variant='elevated']) .shell.with-panel {
+          grid-template-columns:
+            var(--und-app-shell-panel-size, var(--und-side-nav-width, 16.25rem))
+            minmax(0, 1fr);
+        }
+
+        :host([variant='elevated']) .with-panel > .header.has-header ~ .main {
+          border-start-start-radius: var(--und-radius-page, 1.75rem);
+        }
+      }
+
       @media (forced-colors: active) {
         .toggle:focus-visible,
         .skip:focus {
@@ -201,6 +235,14 @@ export class UndAppShell extends UndElement {
    * @attr open
    */
   declare open: boolean;
+
+  /**
+   * Surface treatment: unset keeps the divided panel; `elevated` puts the panel
+   * on the page wash and raises the main area as a surface (rounded at its
+   * leading corner under a header bar on wide layouts).
+   * @attr variant
+   */
+  declare variant: 'elevated' | undefined;
 
   /**
    * Role of the side panel: `navigation` (default) or `complementary`.

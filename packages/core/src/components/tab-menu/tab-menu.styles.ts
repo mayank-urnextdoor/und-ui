@@ -20,8 +20,14 @@ export const tabMenuStyles = css`
     .list {
       display: flex;
       gap: var(--und-tab-menu-gap, 0.25rem);
-      border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
+      /* The horizontal rail is drawn only with the divider attribute; the transparent
+         border keeps the geometry the same. */
+      border-block-end: var(--und-border-width, 1px) solid transparent;
       overflow-x: auto;
+    }
+
+    :host([divider]) .list {
+      border-block-end-color: var(--und-border-subtle, #d4d6dd);
     }
 
     :host([orientation='vertical']) .list {

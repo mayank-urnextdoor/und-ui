@@ -237,7 +237,7 @@ describe('und-pagination variants', () => {
       ></und-pagination>`,
     );
     await count.updateComplete;
-    expect(count.shadowRoot!.querySelector('.status')!.textContent).toBe('21-40 of 200');
+    expect(count.shadowRoot!.querySelector('.status')!.textContent).toBe('21–40 of 200');
   });
 
   it('dots has one named control per page and marks the current one', async () => {

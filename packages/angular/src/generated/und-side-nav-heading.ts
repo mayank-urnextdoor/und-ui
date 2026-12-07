@@ -22,4 +22,13 @@ export class UndSideNavHeading {
   get rail(): UndSideNavHeadingElement['rail'] {
     return this.#el.rail;
   }
+
+  /** `group` (default) is a small group label; `title` is the app heading. */
+  @Input()
+  set variant(value: UndSideNavHeadingElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndSideNavHeadingElement['variant'] {
+    return this.#el.variant;
+  }
 }

@@ -160,6 +160,7 @@ export class UndTabs extends UndElement {
     orientation: { reflect: true },
     activation: { reflect: true },
     label: {},
+    divider: { type: Boolean, reflect: true },
   };
 
   /**
@@ -188,6 +189,12 @@ export class UndTabs extends UndElement {
    */
   declare label: string | undefined;
 
+  /**
+   * Draws a rail under a horizontal tab list (a vertical list always has one).
+   * @attr divider
+   */
+  declare divider: boolean;
+
   readonly #dir = new LocaleDirController(this);
   /** True while the current keydown did not come from one of this element's tabs. */
   #foreignKey = false;
@@ -204,6 +211,7 @@ export class UndTabs extends UndElement {
     this.value = '';
     this.orientation = 'horizontal';
     this.activation = 'automatic';
+    this.divider = false;
     // Registered before the roving controller's listener, so it runs first.
     this.addEventListener('keydown', this.#onKeydown);
     this.addEventListener('click', this.#onClick);

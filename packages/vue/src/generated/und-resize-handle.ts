@@ -29,6 +29,8 @@ export const UndResizeHandle = defineComponent({
     for: { type: String as PropType<UndResizeHandleElement['for']>, default: undefined },
     /** The element to resize sits after the handle (an end panel), so dragging toward it shrinks it. */
     reverse: { type: Boolean as PropType<UndResizeHandleElement['reverse']>, default: undefined },
+    /** Shows the grab pill only on hover, keyboard focus and drag instead of at rest. */
+    hoverPill: { type: Boolean as PropType<UndResizeHandleElement['hoverPill']>, default: undefined },
     /** Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins. */
     label: { type: String as PropType<UndResizeHandleElement['label']>, default: undefined },
   },

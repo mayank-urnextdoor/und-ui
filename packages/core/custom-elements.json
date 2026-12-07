@@ -558,6 +558,17 @@
             },
             {
               "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'elevated' | undefined"
+              },
+              "description": "Surface treatment: unset keeps the divided panel; `elevated` puts the panel\non the page wash and raises the main area as a surface (rounded at its\nleading corner under a header bar on wide layouts).",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "panelRole",
               "privacy": "public",
               "type": {
@@ -711,6 +722,15 @@
               "fieldName": "open",
               "attribute": "open",
               "default": "false"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'elevated' | undefined"
+              },
+              "description": "Surface treatment: unset keeps the divided panel; `elevated` puts the panel\non the page wash and raises the main area as a surface (rounded at its\nleading corner under a header bar on wide layouts).",
+              "fieldName": "variant",
+              "attribute": "variant"
             },
             {
               "name": "panel-role",
@@ -10969,6 +10989,10 @@
             {
               "description": "Optional preview text shown on hover or focus (title, snippet).",
               "name": "preview"
+            },
+            {
+              "description": "Source icon before the title in the `label` variant (an `und-icon` or SVG); `src` is the image alternative.",
+              "name": "icon"
             }
           ],
           "members": [
@@ -11068,6 +11092,15 @@
             },
             {
               "kind": "field",
+              "name": "hasIcon",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
               "name": "dismissed",
               "privacy": "private",
               "type": {
@@ -11101,6 +11134,11 @@
             {
               "kind": "field",
               "name": "#onSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onIconSlot",
               "privacy": "private"
             },
             {
@@ -38552,7 +38590,7 @@
               "type": {
                 "text": "'pages' | 'dots' | 'compact' | 'count'"
               },
-              "description": "What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as \"Page 5 of 10\", or `count` text such as \"21-40 of 200\" (needs `page-size` and `item-count`).",
+              "description": "What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as \"Page 5 of 10\", or `count` text such as \"21–40 of 200\" (needs `page-size` and `item-count`).",
               "attribute": "variant",
               "default": "'pages'",
               "reflects": true
@@ -38597,7 +38635,7 @@
               },
               "description": "Text of the `count` variant; `{start}`, `{end}` and `{count}` are replaced.",
               "attribute": "count-label",
-              "default": "'{start}-{end} of {count}'"
+              "default": "'{start}–{end} of {count}'"
             },
             {
               "kind": "field",
@@ -38818,7 +38856,7 @@
               "type": {
                 "text": "'pages' | 'dots' | 'compact' | 'count'"
               },
-              "description": "What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as \"Page 5 of 10\", or `count` text such as \"21-40 of 200\" (needs `page-size` and `item-count`).",
+              "description": "What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as \"Page 5 of 10\", or `count` text such as \"21–40 of 200\" (needs `page-size` and `item-count`).",
               "fieldName": "variant",
               "attribute": "variant",
               "default": "'pages'"
@@ -38859,7 +38897,7 @@
               "description": "Text of the `count` variant; `{start}`, `{end}` and `{count}` are replaced.",
               "fieldName": "countLabel",
               "attribute": "count-label",
-              "default": "'{start}-{end} of {count}'"
+              "default": "'{start}–{end} of {count}'"
             }
           ],
           "superclass": {
@@ -42378,7 +42416,7 @@
               "name": "line"
             },
             {
-              "description": "The grab pill shown beside the line on hover, focus and drag.",
+              "description": "The grab pill beside the line (on hover, focus and drag only with `hover-pill`).",
               "name": "pill"
             }
           ],
@@ -42491,6 +42529,18 @@
               },
               "description": "The element to resize sits after the handle (an end panel), so dragging toward it shrinks it.",
               "attribute": "reverse",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hoverPill",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the grab pill only on hover, keyboard focus and drag instead of at rest.",
+              "attribute": "hover-pill",
               "default": "false",
               "reflects": true
             },
@@ -42792,6 +42842,16 @@
               "description": "The element to resize sits after the handle (an end panel), so dragging toward it shrinks it.",
               "fieldName": "reverse",
               "attribute": "reverse",
+              "default": "false"
+            },
+            {
+              "name": "hover-pill",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the grab pill only on hover, keyboard focus and drag instead of at rest.",
+              "fieldName": "hoverPill",
+              "attribute": "hover-pill",
               "default": "false"
             },
             {
@@ -48922,12 +48982,16 @@
         },
         {
           "kind": "class",
-          "description": "A text heading that groups items in an `und-side-nav`. It is hidden in the\ncollapsed rail.",
+          "description": "A text heading that groups items in an `und-side-nav`. It is hidden in the\ncollapsed rail. `variant=\"title\"` turns it into the app heading at the top\nof the nav: larger primary text with an optional leading icon (an\n`und-nav-icon`, for example).",
           "name": "UndSideNavHeading",
           "slots": [
             {
               "description": "The heading text.",
               "name": ""
+            },
+            {
+              "description": "Leading icon or logo (shown with `variant=\"title\"`).",
+              "name": "icon"
             }
           ],
           "members": [
@@ -48951,6 +49015,17 @@
               "attribute": "rail",
               "default": "false",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'group' | 'title' | undefined"
+              },
+              "description": "`group` (default) is a small group label; `title` is the app heading.",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -48963,6 +49038,15 @@
               "fieldName": "rail",
               "attribute": "rail",
               "default": "false"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'group' | 'title' | undefined"
+              },
+              "description": "`group` (default) is a small group label; `title` is the app heading.",
+              "fieldName": "variant",
+              "attribute": "variant"
             }
           ],
           "superclass": {
@@ -53652,6 +53736,18 @@
               "attribute": "orientation",
               "default": "'horizontal'",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "divider",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a rail under horizontal links (vertical links always have one).",
+              "attribute": "divider",
+              "default": "false",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -53674,6 +53770,16 @@
               "fieldName": "orientation",
               "attribute": "orientation",
               "default": "'horizontal'"
+            },
+            {
+              "name": "divider",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a rail under horizontal links (vertical links always have one).",
+              "fieldName": "divider",
+              "attribute": "divider",
+              "default": "false"
             }
           ],
           "superclass": {
@@ -55037,6 +55143,18 @@
             },
             {
               "kind": "field",
+              "name": "divider",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a rail under a horizontal tab list (a vertical list always has one).",
+              "attribute": "divider",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#dir",
               "privacy": "private",
               "readonly": true,
@@ -55197,6 +55315,16 @@
               "description": "Accessible name of the tab list.",
               "fieldName": "label",
               "attribute": "label"
+            },
+            {
+              "name": "divider",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Draws a rail under a horizontal tab list (a vertical list always has one).",
+              "fieldName": "divider",
+              "attribute": "divider",
+              "default": "false"
             }
           ],
           "superclass": {
@@ -64615,6 +64743,10 @@
               "name": "--und-top-nav-gap"
             },
             {
+              "description": "Bar padding when a `start` or `end` region is filled.",
+              "name": "--und-top-nav-padding"
+            },
+            {
               "description": "Bar background (default the surface color at 80% over a 12px backdrop blur).",
               "name": "--und-top-nav-bg"
             }
@@ -64627,12 +64759,28 @@
             {
               "description": "The `<ul>` list.",
               "name": "list"
+            },
+            {
+              "description": "The wrapper around the `start` slot.",
+              "name": "start"
+            },
+            {
+              "description": "The wrapper around the `end` slot.",
+              "name": "end"
             }
           ],
           "slots": [
             {
               "description": "`und-top-nav-item` and `und-top-nav-menu` elements.",
               "name": ""
+            },
+            {
+              "description": "Content before the links, such as the product name and logo.",
+              "name": "start"
+            },
+            {
+              "description": "Content after the links, pushed to the end of the bar (search, account).",
+              "name": "end"
             }
           ],
           "members": [
@@ -64661,6 +64809,12 @@
               "name": "#onOpenChange",
               "privacy": "private",
               "description": "Closes every other menu when one opens."
+            },
+            {
+              "kind": "field",
+              "name": "#onRegionChange",
+              "privacy": "private",
+              "description": "Shows a region wrapper only while its slot has content."
             }
           ],
           "attributes": [

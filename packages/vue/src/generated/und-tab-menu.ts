@@ -15,6 +15,8 @@ export const UndTabMenu = defineComponent({
     label: { type: String as PropType<UndTabMenuElement['label']>, default: undefined },
     /** Layout of the links. */
     orientation: { type: String as PropType<UndTabMenuElement['orientation']>, default: undefined },
+    /** Draws a rail under horizontal links (vertical links always have one). */
+    divider: { type: Boolean as PropType<UndTabMenuElement['divider']>, default: undefined },
   },
   emits: {
   },

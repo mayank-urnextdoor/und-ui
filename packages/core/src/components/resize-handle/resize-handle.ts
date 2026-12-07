@@ -36,7 +36,7 @@ export interface ResizeDetail {
  * @fires {CustomEvent<ResizeDetail>} und-resize - The user changed the size, by keys or by dragging.
  *
  * @csspart line - The visible line.
- * @csspart pill - The grab pill shown beside the line on hover, focus and drag.
+ * @csspart pill - The grab pill beside the line (on hover, focus and drag only with `hover-pill`).
  *
  * @cssprop [--und-resize-handle-size] - Hit area thickness (24 px, the WCAG minimum, by default).
  * @cssprop [--und-resize-handle-line] - Visible line thickness.
@@ -56,6 +56,7 @@ export class UndResizeHandle extends UndElement {
     collapsed: { type: Boolean, reflect: true },
     for: { reflect: true },
     reverse: { type: Boolean, reflect: true },
+    hoverPill: { type: Boolean, reflect: true, attribute: 'hover-pill' },
     label: {},
     _dragging: { state: true, attribute: false },
   };
@@ -118,7 +119,8 @@ export class UndResizeHandle extends UndElement {
         inset-inline: 0;
       }
 
-      /* The grab pill: a short rounded bar beside the line, shown on hover, focus and drag. */
+      /* The grab pill: a short rounded bar beside the line, shown at rest
+         (or only on hover, focus and drag with hover-pill). */
       .pill {
         position: absolute;
         inset-block-start: 50%;
@@ -127,8 +129,6 @@ export class UndResizeHandle extends UndElement {
         block-size: var(--und-resize-handle-pill-length, var(--und-space-8, 2rem));
         border-radius: var(--und-radius-full, 9999px);
         background-color: var(--und-resize-handle-color, var(--und-border-default, #c8c9d1));
-        opacity: 0;
-        pointer-events: none;
         transform: translateY(-50%);
         transition:
           opacity var(--und-duration-fast, 120ms) ease,
@@ -147,9 +147,14 @@ export class UndResizeHandle extends UndElement {
         transform: translateX(50%);
       }
 
-      :host(:hover) .pill,
-      :host(:focus-visible) .pill,
-      .pill.dragging {
+      :host([hover-pill]) .pill {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      :host([hover-pill]:hover) .pill,
+      :host([hover-pill]:focus-visible) .pill,
+      :host([hover-pill]) .pill.dragging {
         opacity: 1;
         pointer-events: auto;
       }
@@ -170,8 +175,9 @@ export class UndResizeHandle extends UndElement {
           --_hit: var(--und-resize-handle-size, var(--und-space-8, 2rem));
         }
 
-        .pill {
+        :host([hover-pill]) .pill {
           opacity: 1;
+          pointer-events: auto;
         }
       }
 
@@ -258,6 +264,12 @@ export class UndResizeHandle extends UndElement {
   declare reverse: boolean;
 
   /**
+   * Shows the grab pill only on hover, keyboard focus and drag instead of at rest.
+   * @attr hover-pill
+   */
+  declare hoverPill: boolean;
+
+  /**
    * Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins.
    * @attr label
    */
@@ -278,6 +290,7 @@ export class UndResizeHandle extends UndElement {
     this.collapsible = false;
     this.collapsed = false;
     this.reverse = false;
+    this.hoverPill = false;
     this.label = 'Resize';
     this._dragging = false;
   }

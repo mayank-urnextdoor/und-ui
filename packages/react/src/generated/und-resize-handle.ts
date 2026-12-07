@@ -8,7 +8,7 @@ import type { UndResizeHandle as UndResizeHandleElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndResizeHandleProps
-  extends Omit<HTMLAttributes<UndResizeHandleElement>, 'orientation' | 'value' | 'min' | 'max' | 'step' | 'collapsible' | 'collapsed' | 'for' | 'reverse' | 'label' | 'onUndResize'> {
+  extends Omit<HTMLAttributes<UndResizeHandleElement>, 'orientation' | 'value' | 'min' | 'max' | 'step' | 'collapsible' | 'collapsed' | 'for' | 'reverse' | 'hoverPill' | 'label' | 'onUndResize'> {
   /** `vertical` (default): a vertical bar that resizes width. `horizontal`: a horizontal bar that resizes height. */
   orientation?: UndResizeHandleElement['orientation'];
   /** Size of the resized element as a percentage of its container. Unset: measured from the layout. */
@@ -27,6 +27,8 @@ export interface UndResizeHandleProps
   for?: UndResizeHandleElement['for'];
   /** The element to resize sits after the handle (an end panel), so dragging toward it shrinks it. */
   reverse?: UndResizeHandleElement['reverse'];
+  /** Shows the grab pill only on hover, keyboard focus and drag instead of at rest. */
+  hoverPill?: UndResizeHandleElement['hoverPill'];
   /** Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins. */
   label?: UndResizeHandleElement['label'];
   /** The user changed the size, by keys or by dragging. */

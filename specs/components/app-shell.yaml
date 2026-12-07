@@ -20,6 +20,11 @@ props:
     default: false
     attribute: open
     description: Whether the side panel is open on a narrow layout. Wide layouts always show it.
+  variant:
+    type: enum
+    values: [elevated]
+    attribute: variant
+    description: 'Surface treatment. Unset keeps the divided panel; elevated puts the panel on the page wash and raises the main area as a surface (rounded at its leading corner under a header on wide layouts).'
   panelRole:
     type: enum
     values: [navigation, complementary]

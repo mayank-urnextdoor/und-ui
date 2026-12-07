@@ -130,18 +130,20 @@ export class UndCard extends UndElement {
         inline-size: 100%;
       }
 
-      /* A table runs to the card's edges, as Astryx tables bleed through
-         the card padding (block edges only when it is the first or last child). */
+      /* A table runs to the card's edges, under the hairline border, as Astryx
+         tables bleed through the card padding (block edges only when it is the
+         first or last child). */
       ::slotted(und-table) {
-        margin-inline: calc(-1 * var(--_inset));
+        max-inline-size: calc(100% + 2 * var(--_pad));
+        margin-inline: calc(-1 * var(--_pad));
       }
 
       ::slotted(und-table:first-child) {
-        margin-block-start: calc(-1 * var(--_inset));
+        margin-block-start: calc(-1 * var(--_pad));
       }
 
       ::slotted(und-table:last-child) {
-        margin-block-end: calc(-1 * var(--_inset));
+        margin-block-end: calc(-1 * var(--_pad));
       }
 
       .body {

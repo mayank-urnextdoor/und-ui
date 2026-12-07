@@ -95,6 +95,15 @@ export class UndResizeHandle {
     return this.#el.reverse;
   }
 
+  /** Shows the grab pill only on hover, keyboard focus and drag instead of at rest. */
+  @Input({ transform: booleanAttribute })
+  set hoverPill(value: boolean) {
+    this.#el.hoverPill = value;
+  }
+  get hoverPill(): UndResizeHandleElement['hoverPill'] {
+    return this.#el.hoverPill;
+  }
+
   /** Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins. */
   @Input()
   set label(value: UndResizeHandleElement['label']) {

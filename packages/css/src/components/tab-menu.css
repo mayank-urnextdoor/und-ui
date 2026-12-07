@@ -9,15 +9,20 @@
  *     <a class="und-tab-menu__link" href="/billing">Billing</a>
  *   </nav>
  *
- * Modifier: .und-tab-menu--vertical. It reads the same --und-* custom
+ * Modifiers: .und-tab-menu--vertical; .und-tab-menu--divider draws a rail
+ * under horizontal links. It reads the same --und-* custom
  * properties as the component.
  */
 @layer und.components {
   .und-tab-menu {
     display: flex;
     gap: var(--und-tab-menu-gap, 0.25rem);
-    border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
+    border-block-end: var(--und-border-width, 1px) solid transparent;
     overflow-x: auto;
+  }
+
+  .und-tab-menu--divider {
+    border-block-end-color: var(--und-border-subtle, #d4d6dd);
   }
 
   .und-tab-menu--vertical {

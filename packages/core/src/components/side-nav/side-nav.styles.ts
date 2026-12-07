@@ -181,6 +181,8 @@ export const sideNavItemStyles = css`
     }
 
     .icon {
+      --und-icon-size: var(--und-size-icon-sm, 1rem);
+
       display: inline-flex;
       flex: none;
       align-items: center;
@@ -333,6 +335,8 @@ export const sideNavSectionStyles = css`
     }
 
     .icon {
+      --und-icon-size: var(--und-size-icon-sm, 1rem);
+
       display: inline-flex;
       flex: none;
       inline-size: 1.25em;
@@ -429,6 +433,19 @@ export const sideNavHeadingStyles = css`
     :host([hidden]),
     :host([rail]) {
       display: none;
+    }
+
+    :host([variant='title']) {
+      display: flex;
+      gap: var(--und-space-2, 0.5rem);
+      align-items: center;
+      min-block-size: var(--und-size-element-md, 2rem);
+      margin-block-end: var(--und-space-4, 1rem);
+      padding: 0;
+      color: var(--und-fg-default, #000);
+      font-size: var(--und-type-large-size, 1.0625rem);
+      font-weight: var(--und-type-large-weight, 600);
+      line-height: var(--und-type-large-leading, 1.4118);
     }
 
     @media (forced-colors: active) {

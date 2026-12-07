@@ -8,7 +8,7 @@ import type { UndTabs as UndTabsElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndTabsProps
-  extends Omit<HTMLAttributes<UndTabsElement>, 'value' | 'orientation' | 'activation' | 'label' | 'onUndChange'> {
+  extends Omit<HTMLAttributes<UndTabsElement>, 'value' | 'orientation' | 'activation' | 'label' | 'divider' | 'onUndChange'> {
   /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */
   value?: UndTabsElement['value'];
   /** Layout and arrow-key axis of the tab list. */
@@ -17,6 +17,8 @@ export interface UndTabsProps
   activation?: UndTabsElement['activation'];
   /** Accessible name of the tab list. */
   label?: UndTabsElement['label'];
+  /** Draws a rail under a horizontal tab list (a vertical list always has one). */
+  divider?: UndTabsElement['divider'];
   /** The user selected another tab. */
   onUndChange?: (event: UndEvent<CustomEvent<unknown>, UndTabsElement>) => void;
   ref?: Ref<UndTabsElement>;

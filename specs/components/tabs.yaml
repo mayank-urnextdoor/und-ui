@@ -36,6 +36,11 @@ props:
     type: string
     attribute: label
     description: Accessible name of the tab list.
+  divider:
+    type: boolean
+    default: false
+    attribute: divider
+    description: Draws a rail under a horizontal tab list (a vertical list always has one).
 
 events:
   - name: und-change

@@ -13,6 +13,8 @@ export const UndAppShell = defineComponent({
     ...nativeListenerProps,
     /** Whether the side panel is open on a narrow layout. Wide layouts always show it. */
     open: { type: Boolean as PropType<UndAppShellElement['open']>, default: undefined },
+    /** Surface treatment: unset keeps the divided panel; `elevated` puts the panel on the page wash and raises the main area as a surface (rounded at its leading corner under a header bar on wide layouts). */
+    variant: { type: String as PropType<UndAppShellElement['variant']>, default: undefined },
     /** Role of the side panel: `navigation` (default) or `complementary`. */
     panelRole: { type: String as PropType<UndAppShellElement['panelRole']>, default: undefined },
     /** Accessible name of the side panel landmark. */

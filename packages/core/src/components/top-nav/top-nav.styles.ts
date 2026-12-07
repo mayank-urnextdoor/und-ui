@@ -33,6 +33,39 @@ export const topNavStyles = css`
       pointer-events: none;
     }
 
+    /* With a start or end region the bar lays out like Astryx TopNav:
+       heading, links, then the end content pushed to the far edge. */
+    .has-regions {
+      position: relative;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--und-space-4, 1rem);
+      align-items: center;
+      padding: var(--und-top-nav-padding, var(--und-space-2, 0.5rem));
+    }
+
+    .region {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--und-space-1, 0.25rem);
+      align-items: center;
+    }
+
+    .region[hidden] {
+      display: none;
+    }
+
+    .start {
+      padding-inline-end: var(--und-space-2, 0.5rem);
+    }
+
+    .end {
+      justify-content: flex-end;
+      margin-inline-start: auto;
+    }
+
     .list {
       position: relative;
       display: flex;

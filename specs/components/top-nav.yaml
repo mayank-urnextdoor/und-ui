@@ -43,6 +43,8 @@ slots:
   default: 'und-top-nav-item and und-top-nav-menu elements (und-top-nav); links or columns of links (und-top-nav-menu); the label (und-top-nav-item).'
   label: 'und-top-nav-menu: button label (overrides the label attribute).'
   featured: 'und-top-nav-menu: optional featured card beside the columns of a mega panel.'
+  start: 'und-top-nav: content before the links, such as the product name and logo.'
+  end: 'und-top-nav: content after the links, pushed to the end of the bar (search, account).'
 
 states: [enabled, hovered, focused, selected, expanded, open]
 

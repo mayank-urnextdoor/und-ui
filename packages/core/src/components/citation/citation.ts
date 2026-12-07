@@ -18,6 +18,7 @@ import { linkRel, safeHref, safeImageSrc } from '../../utils/safe-url.js';
  * @tag und-citation
  *
  * @slot preview - Optional preview text shown on hover or focus (title, snippet).
+ * @slot icon - Source icon before the title in the `label` variant (an `und-icon` or SVG); `src` is the image alternative.
  *
  * @csspart link - The link (or the number when there is no safe link).
  * @csspart preview - The preview bubble.
@@ -39,6 +40,7 @@ export class UndCitation extends UndElement {
     variant: { reflect: true },
     src: {},
     hasPreview: { state: true, attribute: false },
+    hasIcon: { state: true, attribute: false },
     dismissed: { state: true, attribute: false },
   };
 
@@ -116,6 +118,15 @@ export class UndCitation extends UndElement {
         border: var(--und-border-width-thin, 1px) solid var(--und-border-subtle, #05365919);
         border-radius: var(--und-radius-full, 9999px);
         background-color: var(--und-bg-surface, #fff);
+      }
+
+      .icon[hidden] {
+        display: none;
+      }
+
+      .icon ::slotted(*) {
+        inline-size: var(--und-space-3, 0.75rem);
+        block-size: var(--und-space-3, 0.75rem);
       }
 
       .icon img {
@@ -236,6 +247,7 @@ export class UndCitation extends UndElement {
   declare src: string | undefined;
 
   declare private hasPreview: boolean;
+  declare private hasIcon: boolean;
   declare private dismissed: boolean;
 
   readonly #locale = new LocaleDirController(this);
@@ -248,6 +260,7 @@ export class UndCitation extends UndElement {
     this.target = '_blank';
     this.label = 'Source {n}';
     this.hasPreview = false;
+    this.hasIcon = false;
     this.dismissed = false;
     this.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && this.hasPreview && !this.dismissed) {
@@ -272,14 +285,20 @@ export class UndCitation extends UndElement {
     this.hasPreview = slot.assignedNodes({ flatten: true }).some((n) => n.textContent?.trim());
   };
 
+  #onIconSlot = (event: Event): void => {
+    const slot = event.target as HTMLSlotElement;
+    this.hasIcon = slot.assignedElements({ flatten: true }).length > 0;
+  };
+
   #content(number: string): TemplateResult {
     if (this.variant === 'label') {
       const src = safeImageSrc(this.src);
-      return html`${
-          src
-            ? html`<span class="icon" aria-hidden="true"><img src=${src} alt="" /></span>`
-            : nothing
-        }<span class="title">${this.sourceTitle || number}</span>`;
+      return html`<span class="icon" aria-hidden="true" ?hidden=${!src && !this.hasIcon}
+          >${src ? html`<img src=${src} alt="" />` : nothing}<slot
+            name="icon"
+            @slotchange=${this.#onIconSlot}
+          ></slot></span
+        ><span class="title">${this.sourceTitle || number}</span>`;
     }
     return html`${number}`;
   }
@@ -290,7 +309,7 @@ export class UndCitation extends UndElement {
     const name = this.label.replaceAll('{n}', number);
     const label = this.sourceTitle ? `${name}: ${this.sourceTitle}` : name;
     const isLabel = this.variant === 'label';
-    const icon = isLabel && safeImageSrc(this.src) ? ' with-icon' : '';
+    const icon = isLabel && (safeImageSrc(this.src) || this.hasIcon) ? ' with-icon' : '';
     const cls = isLabel ? `ref label${icon}` : 'ref';
     return html`${
         href === undefined

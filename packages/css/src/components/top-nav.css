@@ -19,6 +19,10 @@
  *     </ul>
  *   </nav>
  *
+ * Regions: put a <div class="und-top-nav__start"> (product name, logo)
+ * before the list and a <div class="und-top-nav__end"> (search, account)
+ * after it; the bar then lays out as heading, links, end content.
+ *
  * Mega menu: add `und-top-nav__item--mega` to the item and
  * `und-top-nav__panel--mega` to the panel, with `und-top-nav__columns` around
  * the columns and optionally `und-top-nav__featured` for the card.
@@ -43,6 +47,33 @@
     );
     backdrop-filter: blur(12px);
     pointer-events: none;
+  }
+
+  .und-top-nav:has(> .und-top-nav__start, > .und-top-nav__end) {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--und-space-4, 1rem);
+    align-items: center;
+    padding: var(--und-top-nav-padding, var(--und-space-2, 0.5rem));
+  }
+
+  .und-top-nav__start,
+  .und-top-nav__end {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--und-space-1, 0.25rem);
+    align-items: center;
+  }
+
+  .und-top-nav__start {
+    padding-inline-end: var(--und-space-2, 0.5rem);
+  }
+
+  .und-top-nav__end {
+    justify-content: flex-end;
+    margin-inline-start: auto;
   }
 
   .und-top-nav__list {

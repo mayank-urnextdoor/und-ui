@@ -27,6 +27,11 @@ props:
     default: horizontal
     attribute: orientation
     description: Layout of the links. Horizontal scrolls when the links do not fit.
+  divider:
+    type: boolean
+    default: false
+    attribute: divider
+    description: Draws a rail under horizontal links (vertical links always have one).
 
 slots:
   default: Plain a elements. Put aria-current="page" on the one for the current page.

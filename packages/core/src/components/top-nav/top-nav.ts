@@ -35,11 +35,16 @@ const chevron = (): TemplateResult =>
  * @tag und-top-nav
  *
  * @slot - `und-top-nav-item` and `und-top-nav-menu` elements.
+ * @slot start - Content before the links, such as the product name and logo.
+ * @slot end - Content after the links, pushed to the end of the bar (search, account).
  *
  * @csspart nav - The `<nav>` landmark.
  * @csspart list - The `<ul>` list.
+ * @csspart start - The wrapper around the `start` slot.
+ * @csspart end - The wrapper around the `end` slot.
  *
  * @cssprop [--und-top-nav-gap] - Gap between items.
+ * @cssprop [--und-top-nav-padding] - Bar padding when a `start` or `end` region is filled.
  * @cssprop [--und-top-nav-bg] - Bar background (default the surface color at 80% over a 12px backdrop blur).
  */
 export class UndTopNav extends UndElement {
@@ -71,11 +76,28 @@ export class UndTopNav extends UndElement {
     }
   };
 
+  /** Shows a region wrapper only while its slot has content. */
+  #onRegionChange = (event: Event): void => {
+    const slot = event.target as HTMLSlotElement;
+    const filled = slot.assignedNodes({ flatten: true }).length > 0;
+    (slot.parentElement as HTMLElement).hidden = !filled;
+    const nav = slot.closest('nav');
+    if (!nav) return;
+    const regions = [...nav.querySelectorAll<HTMLElement>('.region')].some((r) => !r.hidden);
+    nav.classList.toggle('has-regions', regions);
+  };
+
   protected override render(): TemplateResult {
     return html`<nav part="nav" aria-label=${this.label}>
+      <div part="start" class="region start" hidden>
+        <slot name="start" @slotchange=${this.#onRegionChange}></slot>
+      </div>
       <ul part="list" class="list">
         <slot></slot>
       </ul>
+      <div part="end" class="region end" hidden>
+        <slot name="end" @slotchange=${this.#onRegionChange}></slot>
+      </div>
     </nav>`;
   }
 }

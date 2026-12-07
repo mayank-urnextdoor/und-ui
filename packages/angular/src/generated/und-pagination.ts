@@ -95,7 +95,7 @@ export class UndPagination {
     return this.#el.pageLabel;
   }
 
-  /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21-40 of 200" (needs `page-size` and `item-count`). */
+  /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21–40 of 200" (needs `page-size` and `item-count`). */
   @Input()
   set variant(value: UndPaginationElement['variant']) {
     this.#el.variant = value;

@@ -208,8 +208,18 @@ describe('und-resize-handle', () => {
 });
 
 describe('und-resize-handle pill and reverse', () => {
-  it('shows a grab pill on hover and focus, hidden otherwise', async () => {
+  it('shows the grab pill at rest by default', async () => {
     const { handle } = await split();
+    const pill = handle.shadowRoot!.querySelector<HTMLElement>('.pill')!;
+    expect(getComputedStyle(pill).opacity).toBe('1');
+  });
+
+  it('hover-pill shows the grab pill on hover and focus, hidden otherwise', async () => {
+    const { handle } = await split();
+    handle.hoverPill = true;
+    await handle.updateComplete;
+    // Let the fade-out transition finish.
+    await new Promise((resolve) => setTimeout(resolve, 250));
     const pill = handle.shadowRoot!.querySelector<HTMLElement>('.pill')!;
     expect(getComputedStyle(pill).opacity).toBe('0');
     await userEvent.hover(handle);

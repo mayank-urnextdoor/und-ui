@@ -219,8 +219,8 @@ export const dialogStyles = css`
     }
 
     .close svg {
-      inline-size: 1.125rem;
-      block-size: 1.125rem;
+      inline-size: var(--und-size-icon-sm, 1rem);
+      block-size: var(--und-size-icon-sm, 1rem);
     }
 
     @media (pointer: coarse) {

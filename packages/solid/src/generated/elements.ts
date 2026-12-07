@@ -38,6 +38,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Whether the side panel is open on a narrow layout. Wide layouts always show it. */
         open?: boolean;
         'prop:open'?: UndAppShellElement['open'];
+        /** Surface treatment: unset keeps the divided panel; `elevated` puts the panel on the page wash and raises the main area as a surface (rounded at its leading corner under a header bar on wide layouts). */
+        variant?: UndAppShellElement['variant'];
+        'prop:variant'?: UndAppShellElement['variant'];
         /** Role of the side panel: `navigation` (default) or `complementary`. */
         'panel-role'?: UndAppShellElement['panelRole'];
         'prop:panelRole'?: UndAppShellElement['panelRole'];
@@ -2204,7 +2207,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of each page; `{page}` is replaced by the formatted number. */
         'page-label'?: UndPaginationElement['pageLabel'];
         'prop:pageLabel'?: UndPaginationElement['pageLabel'];
-        /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21-40 of 200" (needs `page-size` and `item-count`). */
+        /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21–40 of 200" (needs `page-size` and `item-count`). */
         variant?: UndPaginationElement['variant'];
         'prop:variant'?: UndPaginationElement['variant'];
         /** Items per page, for the `count` variant. */
@@ -2440,6 +2443,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** The element to resize sits after the handle (an end panel), so dragging toward it shrinks it. */
         reverse?: boolean;
         'prop:reverse'?: UndResizeHandleElement['reverse'];
+        /** Shows the grab pill only on hover, keyboard focus and drag instead of at rest. */
+        'hover-pill'?: boolean;
+        'prop:hoverPill'?: UndResizeHandleElement['hoverPill'];
         /** Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins. */
         label?: UndResizeHandleElement['label'];
         'prop:label'?: UndResizeHandleElement['label'];
@@ -2651,6 +2657,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
         rail?: boolean;
         'prop:rail'?: UndSideNavHeadingElement['rail'];
+        /** `group` (default) is a small group label; `title` is the app heading. */
+        variant?: UndSideNavHeadingElement['variant'];
+        'prop:variant'?: UndSideNavHeadingElement['variant'];
       };
       'und-side-nav-item': SolidJSX.HTMLAttributes<UndSideNavItemElement> & {
         /** Link target. Without it the item renders as a button. */
@@ -2993,6 +3002,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Layout of the links. */
         orientation?: UndTabMenuElement['orientation'];
         'prop:orientation'?: UndTabMenuElement['orientation'];
+        /** Draws a rail under horizontal links (vertical links always have one). */
+        divider?: boolean;
+        'prop:divider'?: UndTabMenuElement['divider'];
       };
       'und-tab-panel': SolidJSX.HTMLAttributes<UndTabPanelElement> & {
         /** Matches the `value` of the tab that controls this panel. Defaults to the panel's position. */
@@ -3064,6 +3076,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the tab list. */
         label?: UndTabsElement['label'];
         'prop:label'?: UndTabsElement['label'];
+        /** Draws a rail under a horizontal tab list (a vertical list always has one). */
+        divider?: boolean;
+        'prop:divider'?: UndTabsElement['divider'];
         'onUnd-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-text': SolidJSX.HTMLAttributes<UndTextElement> & {

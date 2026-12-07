@@ -45,6 +45,7 @@ export class UndTabMenu extends UndElement {
   static override properties = {
     label: {},
     orientation: { reflect: true },
+    divider: { type: Boolean, reflect: true },
   };
 
   /**
@@ -59,10 +60,17 @@ export class UndTabMenu extends UndElement {
    */
   declare orientation: TabMenuOrientation;
 
+  /**
+   * Draws a rail under horizontal links (vertical links always have one).
+   * @attr divider
+   */
+  declare divider: boolean;
+
   constructor() {
     super();
     this.label = 'Page sections';
     this.orientation = 'horizontal';
+    this.divider = false;
   }
 
   protected override render(): TemplateResult {

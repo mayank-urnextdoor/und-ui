@@ -1,7 +1,7 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, NgZone, Output, inject } from '@angular/core';
 import '@und-ui/core/tabs.js';
 import type { UndTabs as UndTabsElement } from '@und-ui/core';
 
@@ -48,6 +48,15 @@ export class UndTabs {
   }
   get label(): UndTabsElement['label'] {
     return this.#el.label;
+  }
+
+  /** Draws a rail under a horizontal tab list (a vertical list always has one). */
+  @Input({ transform: booleanAttribute })
+  set divider(value: boolean) {
+    this.#el.divider = value;
+  }
+  get divider(): UndTabsElement['divider'] {
+    return this.#el.divider;
   }
 
   /** The user selected another tab. */

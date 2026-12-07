@@ -20,6 +20,7 @@
  *     </ul>
  *   </nav>
  *
+ * Add .und-side-nav__heading--title to the first heading for an app title.
  * Modifier: .und-side-nav--collapsed (icon rail). Put each label in
  * .und-side-nav__label so it stays readable by assistive technology, and an
  * optional aria-hidden .und-side-nav__tip after the link for the hover hint.
@@ -64,8 +65,24 @@
     line-height: var(--und-text-caption-lh, 1.6667);
   }
 
+  /* The app heading at the top of the nav (optional leading icon). */
+  .und-side-nav__heading--title {
+    display: flex;
+    gap: var(--und-space-2, 0.5rem);
+    align-items: center;
+    min-block-size: var(--und-size-element-md, 2rem);
+    margin-block-end: var(--und-space-4, 1rem);
+    padding: 0;
+    color: var(--und-fg-default, #000);
+    font-size: var(--und-type-large-size, 1.0625rem);
+    font-weight: var(--und-type-large-weight, 600);
+    line-height: var(--und-type-large-leading, 1.4118);
+  }
+
   .und-side-nav__link,
   .und-side-nav__toggle {
+    --und-icon-size: var(--und-size-icon-sm, 1rem);
+
     box-sizing: border-box;
     display: flex;
     gap: var(--und-space-2, 0.5rem);

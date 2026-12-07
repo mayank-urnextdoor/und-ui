@@ -33,7 +33,7 @@
   }
 
   .und-table-scroll--bare {
-    border-color: transparent;
+    border-width: 0;
     border-radius: 0;
     background: transparent;
   }

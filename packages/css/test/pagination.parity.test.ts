@@ -46,8 +46,8 @@ const cssMarkup = html`<nav class="und-pagination" aria-label="Pagination CSS">
   <ul class="und-pagination__list">
     <li>
       <a class="und-pagination__item" role="link" aria-disabled="true" aria-label="Previous page"
-        >‹</a
-      >
+        ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg
+      ></a>
     </li>
     <li>
       <a class="und-pagination__item" href="#p1" aria-label="Page 1" aria-current="page">1</a>

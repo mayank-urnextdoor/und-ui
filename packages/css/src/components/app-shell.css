@@ -24,6 +24,9 @@
  * aria-expanded: a few lines of script). Wide containers (48em and up, the
  * md breakpoint) show the panel as a column; add .und-app-shell--panel when
  * there is one. The .und-app-shell-host wrapper is the size container.
+ * Add .und-app-shell--elevated for the elevated look (panel on the page
+ * wash, main area as a raised surface, rounded at its leading corner under
+ * a header on wide containers).
  */
 @layer und.components {
   .und-app-shell-host {
@@ -116,8 +119,10 @@
 
   @container (min-inline-size: 48em) {
     .und-app-shell--panel {
-      grid-template-columns: var(--und-app-shell-panel-size, 16rem) minmax(0, 1fr);
-      grid-template-areas: 'header header' 'panel main' 'footer footer';
+      grid-template:
+        'header header' auto
+        'panel main' minmax(0, 1fr)
+        'footer footer' auto / var(--und-app-shell-panel-size, 16rem) minmax(0, 1fr);
     }
 
     .und-app-shell--panel .und-app-shell__toggle {
@@ -128,6 +133,34 @@
       display: block;
       border-block-end: 0;
       border-inline-end: var(--und-border-width-thin, 1px) solid var(--und-border-subtle, #d6d8dd);
+    }
+  }
+
+  .und-app-shell--elevated .und-app-shell__panel {
+    padding: 0;
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  .und-app-shell--elevated .und-app-shell__main {
+    padding: var(--und-space-6, 1.5rem);
+    background-color: var(--und-bg-surface, #fff);
+  }
+
+  .und-app-shell--elevated .und-app-shell__header {
+    border-color: transparent;
+  }
+
+  @container (min-inline-size: 48em) {
+    /* The column takes a side nav's own width; the nav brings its padding. */
+    .und-app-shell--elevated.und-app-shell--panel {
+      grid-template-columns:
+        var(--und-app-shell-panel-size, var(--und-side-nav-width, 16.25rem))
+        minmax(0, 1fr);
+    }
+
+    .und-app-shell--elevated.und-app-shell--panel > .und-app-shell__header ~ .und-app-shell__main {
+      border-start-start-radius: var(--und-radius-page, 1.75rem);
     }
   }
 

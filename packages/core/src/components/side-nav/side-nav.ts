@@ -429,11 +429,14 @@ export class UndSideNavSection extends UndElement {
 
 /**
  * A text heading that groups items in an `und-side-nav`. It is hidden in the
- * collapsed rail.
+ * collapsed rail. `variant="title"` turns it into the app heading at the top
+ * of the nav: larger primary text with an optional leading icon (an
+ * `und-nav-icon`, for example).
  *
  * @summary A group heading.
  * @tag und-side-nav-heading
  * @slot - The heading text.
+ * @slot icon - Leading icon or logo (shown with `variant="title"`).
  */
 export class UndSideNavHeading extends UndElement {
   static override tagName = 'und-side-nav-heading';
@@ -441,6 +444,7 @@ export class UndSideNavHeading extends UndElement {
 
   static override properties = {
     rail: { type: Boolean, reflect: true },
+    variant: { reflect: true },
   };
 
   /**
@@ -448,6 +452,12 @@ export class UndSideNavHeading extends UndElement {
    * @attr rail
    */
   declare rail: boolean;
+
+  /**
+   * `group` (default) is a small group label; `title` is the app heading.
+   * @attr variant
+   */
+  declare variant: 'group' | 'title' | undefined;
 
   constructor() {
     super();
@@ -460,7 +470,7 @@ export class UndSideNavHeading extends UndElement {
   }
 
   protected override render(): TemplateResult {
-    return html`<slot></slot>`;
+    return html`<slot name="icon"></slot><slot></slot>`;
   }
 }
 

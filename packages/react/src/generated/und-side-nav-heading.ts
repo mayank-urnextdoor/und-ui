@@ -7,9 +7,11 @@ import '@und-ui/core/side-nav-heading.js';
 import type { UndSideNavHeading as UndSideNavHeadingElement } from '@und-ui/core';
 
 export interface UndSideNavHeadingProps
-  extends Omit<HTMLAttributes<UndSideNavHeadingElement>, 'rail'> {
+  extends Omit<HTMLAttributes<UndSideNavHeadingElement>, 'rail' | 'variant'> {
   /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
   rail?: UndSideNavHeadingElement['rail'];
+  /** `group` (default) is a small group label; `title` is the app heading. */
+  variant?: UndSideNavHeadingElement['variant'];
   ref?: Ref<UndSideNavHeadingElement>;
 }
 

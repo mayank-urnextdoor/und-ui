@@ -23,6 +23,15 @@ export class UndAppShell {
     return this.#el.open;
   }
 
+  /** Surface treatment: unset keeps the divided panel; `elevated` puts the panel on the page wash and raises the main area as a surface (rounded at its leading corner under a header bar on wide layouts). */
+  @Input()
+  set variant(value: UndAppShellElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndAppShellElement['variant'] {
+    return this.#el.variant;
+  }
+
   /** Role of the side panel: `navigation` (default) or `complementary`. */
   @Input()
   set panelRole(value: UndAppShellElement['panelRole']) {

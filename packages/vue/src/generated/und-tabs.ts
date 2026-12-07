@@ -19,6 +19,8 @@ export const UndTabs = defineComponent({
     activation: { type: String as PropType<UndTabsElement['activation']>, default: undefined },
     /** Accessible name of the tab list. */
     label: { type: String as PropType<UndTabsElement['label']>, default: undefined },
+    /** Draws a rail under a horizontal tab list (a vertical list always has one). */
+    divider: { type: Boolean as PropType<UndTabsElement['divider']>, default: undefined },
   },
   emits: {
     'und-change': (_event: CustomEvent<unknown>) => true,

@@ -47,10 +47,10 @@ export function paginationItems(
 
 const chevron = (d: string): TemplateResult =>
   html`<svg
-    viewBox="0 0 16 16"
+    viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="1.5"
+    stroke-width="2"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
@@ -170,7 +170,7 @@ export class UndPagination extends UndElement {
   declare pageLabel: string;
 
   /**
-   * What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21-40 of 200" (needs `page-size` and `item-count`).
+   * What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21–40 of 200" (needs `page-size` and `item-count`).
    * @attr variant
    */
   declare variant: 'pages' | 'dots' | 'compact' | 'count';
@@ -214,7 +214,7 @@ export class UndPagination extends UndElement {
     this.pageLabel = 'Page {page}';
     this.variant = 'pages';
     this.compactLabel = 'Page {page} of {total}';
-    this.countLabel = '{start}-{end} of {count}';
+    this.countLabel = '{start}–{end} of {count}';
   }
 
   protected override updated(): void {
@@ -293,7 +293,7 @@ export class UndPagination extends UndElement {
     return html`<nav part="nav" aria-label=${this.label}>
       <ul part="list" class="list">
         <li>
-          ${this.#control(page - 1, chevron('M10 3.5 5.5 8l4.5 4.5'), {
+          ${this.#control(page - 1, chevron('m15 18-6-6 6-6'), {
             part: 'previous',
             label: this.previousLabel,
             disabled: page <= 1,
@@ -301,7 +301,7 @@ export class UndPagination extends UndElement {
         </li>
         ${this.#middle(page, total, items)}
         <li>
-          ${this.#control(page + 1, chevron('m6 3.5 4.5 4.5L6 12.5'), {
+          ${this.#control(page + 1, chevron('m9 18 6-6-6-6'), {
             part: 'next',
             label: this.nextLabel,
             disabled: page >= total,

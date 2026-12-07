@@ -13,6 +13,8 @@ export const UndSideNavHeading = defineComponent({
     ...nativeListenerProps,
     /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
     rail: { type: Boolean as PropType<UndSideNavHeadingElement['rail']>, default: undefined },
+    /** `group` (default) is a small group label; `title` is the app heading. */
+    variant: { type: String as PropType<UndSideNavHeadingElement['variant']>, default: undefined },
   },
   emits: {
   },

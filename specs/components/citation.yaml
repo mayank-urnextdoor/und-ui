@@ -51,6 +51,7 @@ props:
 
 slots:
   preview: Optional preview content (title, snippet) shown on hover or keyboard focus.
+  icon: Source icon before the title in the label variant (an und-icon or SVG); src is the image alternative.
 
 states: [enabled, hovered, focused]
 

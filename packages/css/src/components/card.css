@@ -93,17 +93,19 @@
     line-height: var(--und-text-heading-sm-lh, 1.4118);
   }
 
-  /* A table runs to the card's edges (block edges only as first or last child). */
+  /* A table runs to the card's edges, under the hairline border (block edges
+     only as first or last child). */
   .und-card > :is(und-table, .und-table-scroll) {
-    margin-inline: calc(-1 * var(--_inset));
+    max-inline-size: calc(100% + 2 * var(--_pad));
+    margin-inline: calc(-1 * var(--_pad));
   }
 
   .und-card > :is(und-table, .und-table-scroll):first-child {
-    margin-block-start: calc(-1 * var(--_inset));
+    margin-block-start: calc(-1 * var(--_pad));
   }
 
   .und-card > :is(und-table, .und-table-scroll):last-child {
-    margin-block-end: calc(-1 * var(--_inset));
+    margin-block-end: calc(-1 * var(--_pad));
   }
 
   .und-card__body {

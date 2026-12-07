@@ -1,7 +1,7 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
 import '@und-ui/core/tab-menu.js';
 import type { UndTabMenu as UndTabMenuElement } from '@und-ui/core';
 
@@ -30,5 +30,14 @@ export class UndTabMenu {
   }
   get orientation(): UndTabMenuElement['orientation'] {
     return this.#el.orientation;
+  }
+
+  /** Draws a rail under horizontal links (vertical links always have one). */
+  @Input({ transform: booleanAttribute })
+  set divider(value: boolean) {
+    this.#el.divider = value;
+  }
+  get divider(): UndTabMenuElement['divider'] {
+    return this.#el.divider;
   }
 }

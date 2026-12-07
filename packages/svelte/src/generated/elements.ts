@@ -28,9 +28,11 @@ declare module 'svelte/elements' {
       'dismiss-label'?: UndAlertElement['dismissLabel'];
       'onund-dismiss'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-app-shell': Omit<SvelteHTMLAttributes<UndAppShellElement>, 'open' | 'panelRole' | 'panel-role' | 'panelLabel' | 'panel-label' | 'skipLabel' | 'skip-label' | 'toggleLabel' | 'toggle-label'> & {
+    'und-app-shell': Omit<SvelteHTMLAttributes<UndAppShellElement>, 'open' | 'variant' | 'panelRole' | 'panel-role' | 'panelLabel' | 'panel-label' | 'skipLabel' | 'skip-label' | 'toggleLabel' | 'toggle-label'> & {
       /** Whether the side panel is open on a narrow layout. Wide layouts always show it. */
       open?: UndAppShellElement['open'];
+      /** Surface treatment: unset keeps the divided panel; `elevated` puts the panel on the page wash and raises the main area as a surface (rounded at its leading corner under a header bar on wide layouts). */
+      variant?: UndAppShellElement['variant'];
       /** Role of the side panel: `navigation` (default) or `complementary`. */
       panelRole?: UndAppShellElement['panelRole'];
       /** Accessible name of the side panel landmark. */
@@ -1724,7 +1726,7 @@ declare module 'svelte/elements' {
       nextLabel?: UndPaginationElement['nextLabel'];
       /** Accessible name of each page; `{page}` is replaced by the formatted number. */
       pageLabel?: UndPaginationElement['pageLabel'];
-      /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21-40 of 200" (needs `page-size` and `item-count`). */
+      /** What sits between the previous and next controls: numbered `pages` (default), a row of `dots` (one per page), `compact` text such as "Page 5 of 10", or `count` text such as "21–40 of 200" (needs `page-size` and `item-count`). */
       variant?: UndPaginationElement['variant'];
       /** Items per page, for the `count` variant. */
       pageSize?: UndPaginationElement['pageSize'];
@@ -1889,7 +1891,7 @@ declare module 'svelte/elements' {
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
-    'und-resize-handle': Omit<SvelteHTMLAttributes<UndResizeHandleElement>, 'orientation' | 'value' | 'min' | 'max' | 'step' | 'collapsible' | 'collapsed' | 'for' | 'reverse' | 'label'> & {
+    'und-resize-handle': Omit<SvelteHTMLAttributes<UndResizeHandleElement>, 'orientation' | 'value' | 'min' | 'max' | 'step' | 'collapsible' | 'collapsed' | 'for' | 'reverse' | 'hoverPill' | 'hover-pill' | 'label'> & {
       /** `vertical` (default): a vertical bar that resizes width. `horizontal`: a horizontal bar that resizes height. */
       orientation?: UndResizeHandleElement['orientation'];
       /** Size of the resized element as a percentage of its container. Unset: measured from the layout. */
@@ -1908,8 +1910,11 @@ declare module 'svelte/elements' {
       for?: UndResizeHandleElement['for'];
       /** The element to resize sits after the handle (an end panel), so dragging toward it shrinks it. */
       reverse?: UndResizeHandleElement['reverse'];
+      /** Shows the grab pill only on hover, keyboard focus and drag instead of at rest. */
+      hoverPill?: UndResizeHandleElement['hoverPill'];
       /** Accessible name (English default; override per locale). An `aria-label` or `aria-labelledby` attribute wins. */
       label?: UndResizeHandleElement['label'];
+      'hover-pill'?: boolean;
       'onund-resize'?: (event: CustomEvent<unknown>) => void;
     };
     'und-scroll-area': Omit<SvelteHTMLAttributes<UndScrollAreaElement>, 'orientation' | 'label'> & {
@@ -2069,9 +2074,11 @@ declare module 'svelte/elements' {
       'expand-label'?: UndSideNavElement['expandLabel'];
       'onund-collapse-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-side-nav-heading': Omit<SvelteHTMLAttributes<UndSideNavHeadingElement>, 'rail'> & {
+    'und-side-nav-heading': Omit<SvelteHTMLAttributes<UndSideNavHeadingElement>, 'rail' | 'variant'> & {
       /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
       rail?: UndSideNavHeadingElement['rail'];
+      /** `group` (default) is a small group label; `title` is the app heading. */
+      variant?: UndSideNavHeadingElement['variant'];
     };
     'und-side-nav-item': Omit<SvelteHTMLAttributes<UndSideNavItemElement>, 'href' | 'current' | 'disabled' | 'label' | 'target' | 'rail'> & {
       /** Link target. Without it the item renders as a button. */
@@ -2331,11 +2338,13 @@ declare module 'svelte/elements' {
       /** Whether the tab is selected. Managed by `und-tabs`; set `value` on the parent instead. */
       selected?: UndTabElement['selected'];
     };
-    'und-tab-menu': Omit<SvelteHTMLAttributes<UndTabMenuElement>, 'label' | 'orientation'> & {
+    'und-tab-menu': Omit<SvelteHTMLAttributes<UndTabMenuElement>, 'label' | 'orientation' | 'divider'> & {
       /** Accessible name of the navigation landmark (localise it). */
       label?: UndTabMenuElement['label'];
       /** Layout of the links. */
       orientation?: UndTabMenuElement['orientation'];
+      /** Draws a rail under horizontal links (vertical links always have one). */
+      divider?: UndTabMenuElement['divider'];
     };
     'und-tab-panel': Omit<SvelteHTMLAttributes<UndTabPanelElement>, 'value'> & {
       /** Matches the `value` of the tab that controls this panel. Defaults to the panel's position. */
@@ -2387,7 +2396,7 @@ declare module 'svelte/elements' {
       'onund-expand-change'?: (event: CustomEvent<unknown>) => void;
       'onund-columns-change'?: (event: CustomEvent<{ hidden: number[] }>) => void;
     };
-    'und-tabs': Omit<SvelteHTMLAttributes<UndTabsElement>, 'value' | 'orientation' | 'activation' | 'label'> & {
+    'und-tabs': Omit<SvelteHTMLAttributes<UndTabsElement>, 'value' | 'orientation' | 'activation' | 'label' | 'divider'> & {
       /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */
       value?: UndTabsElement['value'];
       /** Layout and arrow-key axis of the tab list. */
@@ -2396,6 +2405,8 @@ declare module 'svelte/elements' {
       activation?: UndTabsElement['activation'];
       /** Accessible name of the tab list. */
       label?: UndTabsElement['label'];
+      /** Draws a rail under a horizontal tab list (a vertical list always has one). */
+      divider?: UndTabsElement['divider'];
       'onund-change'?: (event: CustomEvent<unknown>) => void;
     };
     'und-text': Omit<SvelteHTMLAttributes<UndTextElement>, 'size' | 'type' | 'weight' | 'tone' | 'align' | 'textWrap' | 'text-wrap' | 'strikethrough' | 'tabular' | 'lines' | 'block'> & {

@@ -62,6 +62,7 @@ events:
 
 slots:
   default: und-side-nav-item, und-side-nav-section and und-side-nav-heading elements.
+  icon: 'und-side-nav-heading: leading icon or logo, shown with variant="title".'
 
 states: [enabled, hovered, focused, disabled, expanded]
 

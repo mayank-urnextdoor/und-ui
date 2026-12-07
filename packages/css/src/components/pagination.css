@@ -5,7 +5,7 @@
  *
  *   <nav class="und-pagination" aria-label="Pagination">
  *     <ul class="und-pagination__list">
- *       <li><a class="und-pagination__item" href="?page=1" aria-label="Previous page">‹</a></li>
+ *       <li><a class="und-pagination__item" href="?page=1" aria-label="Previous page"><svg …></svg></a></li>
  *       <li><a class="und-pagination__item" href="?page=1" aria-label="Page 1">1</a></li>
  *       <li><a class="und-pagination__item" href="?page=2" aria-label="Page 2" aria-current="page">2</a></li>
  *       <li aria-hidden="true"><span class="und-pagination__item und-pagination__gap">…</span></li>
@@ -17,7 +17,7 @@
  *              <span class="und-pagination__dot"></span> and keeps its aria-label.
  *   compact  - replace the page links with
  *              <li class="und-pagination__status">Page 5 of 10</li> between previous and next.
- *   count    - same status item with the range text: "21-40 of 200".
+ *   count    - same status item with the range text: "21–40 of 200".
  *
  * At the first or last page, render previous/next as
  * <a class="und-pagination__item" role="link" aria-disabled="true"> without href.
@@ -57,6 +57,11 @@
     transition: background-color var(--und-duration-fast, 120ms) ease;
   }
 
+  /* Previous and next are square icon buttons. */
+  .und-pagination__item:has(> svg) {
+    padding-inline: 0;
+  }
+
   .und-pagination__item:hover {
     background: var(--und-pagination-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
   }
@@ -84,7 +89,7 @@
   }
 
   .und-pagination__status {
-    padding-inline: var(--und-space-2, 0.5rem);
+    padding-inline: 0;
     color: var(--und-fg-muted, #4a5059);
     font-size: var(--und-text-caption-size, 0.75rem);
     line-height: var(--und-text-body-md-lh, 1.4286);
@@ -98,21 +103,21 @@
     gap: 0;
   }
 
-  .und-pagination--dots .und-pagination__item {
+  .und-pagination--dots .und-pagination__item:has(.und-pagination__dot) {
     min-inline-size: var(--und-target-min, 24px);
     min-block-size: var(--und-target-min, 24px);
     padding: 0;
     border-radius: var(--und-radius-full, 9999px);
   }
 
-  .und-pagination--dots .und-pagination__item:hover,
-  .und-pagination--dots .und-pagination__item[aria-current='page'] {
+  .und-pagination--dots .und-pagination__item:has(.und-pagination__dot):hover,
+  .und-pagination--dots .und-pagination__item:has(.und-pagination__dot)[aria-current='page'] {
     background: transparent;
   }
 
   .und-pagination__dot {
-    inline-size: var(--und-pagination-dot-size, 0.375rem);
-    block-size: var(--und-pagination-dot-size, 0.375rem);
+    inline-size: var(--und-pagination-dot-size, var(--und-space-2, 0.5rem));
+    block-size: var(--und-pagination-dot-size, var(--und-space-2, 0.5rem));
     border-radius: var(--und-radius-full, 9999px);
     background: var(--und-border-strong, #8b8f98);
     transition: background-color var(--und-duration-fast, 120ms) ease;
@@ -123,7 +128,7 @@
   }
 
   .und-pagination__item[aria-current='page'] .und-pagination__dot {
-    background: var(--und-fg-default, #1a1d21);
+    background: var(--und-accent-solid, #1b1b1b);
   }
 
   /* stylelint-enable no-descending-specificity */
@@ -136,8 +141,8 @@
   }
 
   .und-pagination__item svg {
-    inline-size: 1em;
-    block-size: 1em;
+    inline-size: var(--und-size-icon-md, 1.25rem);
+    block-size: var(--und-size-icon-md, 1.25rem);
   }
 
   .und-pagination__item:dir(rtl) svg {

@@ -29,7 +29,7 @@ export const tableStyles = css`
     }
 
     :host([bare]) .scroll {
-      border-color: transparent;
+      border-width: 0;
       border-radius: 0;
       background: transparent;
     }
