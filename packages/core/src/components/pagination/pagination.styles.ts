@@ -30,8 +30,8 @@ export const paginationStyles = css`
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-inline-size: var(--und-pagination-item-size, var(--und-size-element-lg, 2.25rem));
-      min-block-size: var(--und-pagination-item-size, var(--und-size-element-lg, 2.25rem));
+      min-inline-size: var(--und-pagination-item-size, var(--und-size-element-md, 2rem));
+      min-block-size: var(--und-pagination-item-size, var(--und-size-element-md, 2rem));
       margin: 0;
       padding-block: 0;
       padding-inline: var(--und-space-2, 0.5rem);
@@ -42,7 +42,8 @@ export const paginationStyles = css`
       font: inherit;
       font-size: var(--und-pagination-font-size, var(--und-text-label-md-size, 0.875rem));
       font-variant-numeric: tabular-nums;
-      line-height: 1.5;
+      font-weight: var(--und-text-label-md-weight, 500);
+      line-height: var(--und-text-body-md-lh, 1.4286);
       text-decoration: none;
       cursor: pointer;
       transition: background-color var(--und-duration-fast, 120ms) ease;
@@ -77,7 +78,8 @@ export const paginationStyles = css`
     .status {
       padding-inline: var(--und-space-2, 0.5rem);
       color: var(--und-fg-muted, #4a5059);
-      font-size: var(--und-pagination-font-size, var(--und-text-label-md-size, 0.875rem));
+      font-size: var(--und-text-caption-size, 0.75rem);
+      line-height: var(--und-text-body-md-lh, 1.4286);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -119,6 +121,7 @@ export const paginationStyles = css`
       min-inline-size: 1.5rem;
       color: var(--und-fg-muted, #4a5059);
       cursor: default;
+      font-weight: var(--und-text-body-md-weight, 400);
     }
 
     .item svg {
@@ -139,11 +142,11 @@ export const paginationStyles = css`
     @media (pointer: coarse) {
       .item {
         min-inline-size: max(
-          var(--und-pagination-item-size, var(--und-size-element-lg, 2.25rem)),
+          var(--und-pagination-item-size, var(--und-size-element-md, 2rem)),
           var(--und-target-min-coarse, 44px)
         );
         min-block-size: max(
-          var(--und-pagination-item-size, var(--und-size-element-lg, 2.25rem)),
+          var(--und-pagination-item-size, var(--und-size-element-md, 2rem)),
           var(--und-target-min-coarse, 44px)
         );
       }

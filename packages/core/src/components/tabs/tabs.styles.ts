@@ -74,7 +74,7 @@ export const tabStyles = css`
       gap: 0.5em;
       align-items: center;
       justify-content: center;
-      min-block-size: var(--und-tabs-tab-height, var(--und-size-element-lg, 2.25rem));
+      min-block-size: var(--und-tabs-tab-height, var(--und-size-element-md, 2rem));
       min-inline-size: var(--und-target-min, 24px);
       margin-block-end: calc(-1 * var(--und-border-width, 1px));
       padding-block: 0;
@@ -92,7 +92,7 @@ export const tabStyles = css`
       color: var(--und-fg-muted, #5b616e);
       font-size: var(--und-text-body-sm-size, 0.875rem);
       font-weight: var(--und-tabs-font-weight, 400);
-      line-height: 1.5;
+      line-height: var(--und-text-body-md-lh, 1.4286);
       white-space: nowrap;
       cursor: pointer;
       user-select: none;
@@ -142,7 +142,7 @@ export const tabStyles = css`
     @media (pointer: coarse) {
       :host {
         min-block-size: max(
-          var(--und-tabs-tab-height, var(--und-size-element-lg, 2.25rem)),
+          var(--und-tabs-tab-height, var(--und-size-element-md, 2rem)),
           var(--und-target-min-coarse, 44px)
         );
       }

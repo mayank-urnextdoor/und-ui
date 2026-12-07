@@ -216,6 +216,20 @@ describe('und-dialog', () => {
     expect(native(el).open).toBe(true);
   });
 
+  it('shows no focus ring on the element focused by a pointer or programmatic open', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      page(html`<und-dialog id="dlg" label="Quiet open"><p>Body</p></und-dialog>`),
+    );
+    const el = wrapper.querySelector<UndDialog>('und-dialog')!;
+    const opened = settled(el, 'und-after-open');
+    await userEvent.click(wrapper.querySelector<HTMLButtonElement>('#opener')!);
+    await opened;
+    const focused = el.shadowRoot!.activeElement as HTMLElement | null;
+    expect(focused).not.toBeNull();
+    expect(focused!.matches(':focus-visible')).toBe(false);
+    expect(getComputedStyle(focused!).outlineStyle).toBe('none');
+  });
+
   it('honours initial-focus', async () => {
     const el = await fixture<UndDialog>(
       html`<und-dialog label="Focus" initial-focus="#second">

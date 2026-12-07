@@ -131,7 +131,7 @@ export const dialogStyles = css`
       display: flex;
       gap: var(--und-space-3, 0.75rem);
       align-items: start;
-      padding-block: calc(var(--und-space-3, 0.75rem) - 2px) 0;
+      padding-block: var(--und-space-3, 0.75rem) 0;
       padding-inline: var(--und-space-4, 1rem);
     }
 
@@ -146,6 +146,11 @@ export const dialogStyles = css`
       font-size: 1.25rem;
       font-weight: var(--und-font-weight-semibold, 600);
       line-height: 1.75rem;
+    }
+
+    /* Programmatic fallback target (tabindex -1), not an interactive control. */
+    .title:focus {
+      outline: none;
     }
 
     .description {

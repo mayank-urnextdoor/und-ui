@@ -9,7 +9,7 @@ export type NavItemSize = 'sm' | 'md' | 'lg';
 export const navItemStyles = css`
   @layer und.components {
     .item {
-      --_height: var(--und-control-height-md, 2.5rem);
+      --_height: var(--und-size-element-md, 2rem);
 
       box-sizing: border-box;
       display: flex;
@@ -36,13 +36,13 @@ export const navItemStyles = css`
     }
 
     :host([size='sm']) .item {
-      --_height: var(--und-control-height-sm, 2rem);
+      --_height: var(--und-size-element-sm, 1.75rem);
 
       padding-inline: var(--und-space-1, 0.25rem);
     }
 
     :host([size='lg']) .item {
-      --_height: var(--und-control-height-lg, 3rem);
+      --_height: var(--und-size-element-lg, 2.25rem);
     }
 
     @media (hover: hover) {

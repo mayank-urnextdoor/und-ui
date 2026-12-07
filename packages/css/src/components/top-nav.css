@@ -82,8 +82,8 @@
     color: var(--und-fg-muted, #4a5059);
     font: inherit;
     font-size: var(--und-text-label-md-size, 0.875rem);
-    font-weight: var(--und-top-nav-font-weight, 400);
-    line-height: 1.5;
+    font-weight: var(--und-top-nav-font-weight, 500);
+    line-height: var(--und-text-body-md-lh, 1.4286);
     text-decoration: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;

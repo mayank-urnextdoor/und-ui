@@ -10,7 +10,7 @@ export const stepperStyles = css`
     :host {
       display: flex;
       flex-flow: row wrap;
-      gap: var(--und-stepper-gap, var(--und-space-3, 0.75rem));
+      gap: var(--und-stepper-gap, var(--und-space-2, 0.5rem));
       margin: 0;
       padding: 0;
     }
@@ -34,7 +34,7 @@ export const stepStyles = css`
 
       box-sizing: border-box;
       display: block;
-      flex: 1 1 var(--und-step-min-inline-size, 9rem);
+      flex: 1 1 var(--und-step-min-inline-size, 6rem);
       min-inline-size: 0;
       position: relative;
       padding-block-start: calc(
@@ -141,7 +141,7 @@ export const stepStyles = css`
       font-size: var(--und-step-marker-font-size, 0.625rem);
       font-variant-numeric: tabular-nums;
       font-weight: var(--und-font-weight-semibold, 600);
-      line-height: 1;
+      line-height: 1.4286;
     }
 
     .icon {

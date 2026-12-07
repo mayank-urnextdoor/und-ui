@@ -28,6 +28,13 @@ export interface DialogOpenChangeDetail {
 const OPEN_COMMANDS = new Set(['--und-open', 'show-modal']);
 const CLOSE_COMMANDS = new Set(['--und-close', 'close', 'request-close']);
 
+/** True while the last user input was a key press (drives `:focus-visible` on open). */
+let lastInputWasKeyboard = false;
+if (typeof document !== 'undefined') {
+  document.addEventListener('keydown', () => (lastInputWasKeyboard = true), true);
+  document.addEventListener('pointerdown', () => (lastInputWasKeyboard = false), true);
+}
+
 /**
  * A dialog built on the native `<dialog>` element: `showModal()` puts it in the
  * top layer, makes the rest of the page inert and traps focus natively.
@@ -304,7 +311,11 @@ export class UndDialog extends UndElement {
       const tabbables = getTabbables(dialog);
       target = tabbables.find((el) => el !== close) ?? tabbables[0] ?? null;
     }
-    (target ?? this.renderRoot.querySelector<HTMLElement>('#title'))?.focus();
+    // A pointer or programmatic open must not draw a focus ring on the
+    // element that takes focus; a keyboard open keeps the native ring.
+    (target ?? this.renderRoot.querySelector<HTMLElement>('#title'))?.focus({
+      focusVisible: lastInputWasKeyboard,
+    } as FocusOptions);
   }
 
   #onCommand = (event: Event): void => {
