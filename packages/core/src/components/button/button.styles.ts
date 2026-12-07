@@ -280,8 +280,8 @@ export const buttonStyles = css`
     :host([size='sm']) .button {
       --_height: var(--und-button-height-sm, var(--und-size-element-sm, 1.75rem));
 
-      padding-inline: var(--und-button-padding-inline-sm, 0.625rem);
-      font-size: var(--und-button-font-size-sm, 0.8125rem);
+      padding-inline: var(--und-button-padding-inline-sm, 0.75rem);
+      font-size: var(--und-button-font-size-sm, 0.875rem);
     }
 
     :host([size='lg']) .button {

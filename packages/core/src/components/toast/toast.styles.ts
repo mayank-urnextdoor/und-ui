@@ -38,6 +38,13 @@ export const toastStyles = css`
           var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
     }
 
+    /* A slotted ghost or link und-button takes the card's ink: inverse on the inverted card,
+       the status ink on a tinted one (below); the surface card keeps the default ink. */
+    :host(:not([variant='surface'])) {
+      --und-button-tone-text: var(--und-fg-inverse, #fff);
+      --und-bg-hover: color-mix(in srgb, var(--und-fg-inverse, #fff) 12%, transparent);
+    }
+
     @starting-style {
       :host {
         opacity: 0;
@@ -70,6 +77,8 @@ export const toastStyles = css`
 
     :host([tone='info']:not([variant='surface'])) {
       --_tone: var(--und-status-info-icon, #042f97);
+      --und-button-tone-text: var(--und-status-info-fg, #042f97);
+      --und-bg-hover: color-mix(in srgb, var(--und-status-info-fg, #042f97) 12%, transparent);
 
       border: var(--und-border-width, 1px) solid var(--und-status-info-border, #042f97);
       /* The tinted status layer sits on an opaque surface so a floating toast stays legible. */
@@ -83,6 +92,8 @@ export const toastStyles = css`
 
     :host([tone='success']:not([variant='surface'])) {
       --_tone: var(--und-status-success-icon, #09441f);
+      --und-button-tone-text: var(--und-status-success-fg, #09441f);
+      --und-bg-hover: color-mix(in srgb, var(--und-status-success-fg, #09441f) 12%, transparent);
 
       border: var(--und-border-width, 1px) solid var(--und-status-success-border, #09441f);
       /* The tinted status layer sits on an opaque surface so a floating toast stays legible. */
@@ -96,6 +107,8 @@ export const toastStyles = css`
 
     :host([tone='warning']:not([variant='surface'])) {
       --_tone: var(--und-status-warning-icon, #753f07);
+      --und-button-tone-text: var(--und-status-warning-fg, #753f07);
+      --und-bg-hover: color-mix(in srgb, var(--und-status-warning-fg, #753f07) 12%, transparent);
 
       border: var(--und-border-width, 1px) solid var(--und-status-warning-border, #753f07);
       /* The tinted status layer sits on an opaque surface so a floating toast stays legible. */
@@ -109,6 +122,8 @@ export const toastStyles = css`
 
     :host([tone='danger']:not([variant='surface'])) {
       --_tone: var(--und-status-danger-icon, #7b0210);
+      --und-button-tone-text: var(--und-status-danger-fg, #7b0210);
+      --und-bg-hover: color-mix(in srgb, var(--und-status-danger-fg, #7b0210) 12%, transparent);
 
       border: var(--und-border-width, 1px) solid var(--und-status-danger-border, #7b0210);
       /* The tinted status layer sits on an opaque surface so a floating toast stays legible. */
