@@ -129,6 +129,12 @@ export interface UndExtension {
   fontSizeEm?: number;
   /** Indic (Devanagari etc.) line height. */
   lineHeightIndic?: number;
+  /**
+   * Typography overrides: CSS writes only the size, weight, tracking and line height. The family,
+   * Indic line height and `font` shorthand are already declared, with the same values, by the
+   * token this one overrides.
+   */
+  cssMetricsOnly?: boolean;
   ios?: { textStyle: string; size: number; weight: string };
   android?: { textStyle: string; size: number; lineHeight: number };
   /** Number tokens with a CSS unit that DTCG dimension cannot express (for example ch). */

@@ -697,7 +697,9 @@ export function textRoleOverrides(): [string, Obj][] {
         letterSpacing: px(0),
         lineHeight: `{type.${type}.leading}`,
       },
-      $extensions: { 'com.urnextdoor.und': { letterSpacingEm: 0, lineHeightIndic } },
+      $extensions: {
+        'com.urnextdoor.und': { letterSpacingEm: 0, lineHeightIndic, cssMetricsOnly: true },
+      },
     },
   ]);
 }

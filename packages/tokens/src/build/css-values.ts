@@ -203,6 +203,7 @@ export function tokenDeclarations(token: FlatToken, type: DtcgType): [string, st
         [`${name}-tracking`, tracking],
         [`${name}-lh`, lh],
       ];
+      if (ext.cssMetricsOnly) return out.filter(([k]) => !k.endsWith('-family'));
       if (ext.lineHeightIndic !== undefined)
         out.push([`${name}-lh-indic`, num(ext.lineHeightIndic)]);
       out.push([

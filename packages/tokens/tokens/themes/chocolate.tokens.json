@@ -194,7 +194,9 @@
         "letterSpacing": { "value": 0, "unit": "px" },
         "lineHeight": "{type.body.leading}"
       },
-      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.75 } }
+      "$extensions": {
+        "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.75, "cssMetricsOnly": true }
+      }
     },
     "body-sm": {
       "$type": "typography",
@@ -205,7 +207,9 @@
         "letterSpacing": { "value": 0, "unit": "px" },
         "lineHeight": "{type.body.leading}"
       },
-      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.7 } }
+      "$extensions": {
+        "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.7, "cssMetricsOnly": true }
+      }
     },
     "label-md": {
       "$type": "typography",
@@ -216,7 +220,9 @@
         "letterSpacing": { "value": 0, "unit": "px" },
         "lineHeight": "{type.label.leading}"
       },
-      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.5 } }
+      "$extensions": {
+        "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.5, "cssMetricsOnly": true }
+      }
     },
     "caption": {
       "$type": "typography",
@@ -227,7 +233,9 @@
         "letterSpacing": { "value": 0, "unit": "px" },
         "lineHeight": "{type.supporting.leading}"
       },
-      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.6 } }
+      "$extensions": {
+        "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.6, "cssMetricsOnly": true }
+      }
     },
     "heading-sm": {
       "$type": "typography",
@@ -238,7 +246,9 @@
         "letterSpacing": { "value": 0, "unit": "px" },
         "lineHeight": "{type.heading-3.leading}"
       },
-      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.55 } }
+      "$extensions": {
+        "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.55, "cssMetricsOnly": true }
+      }
     },
     "heading-md": {
       "$type": "typography",
@@ -249,7 +259,9 @@
         "letterSpacing": { "value": 0, "unit": "px" },
         "lineHeight": "{type.heading-2.leading}"
       },
-      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.5 } }
+      "$extensions": {
+        "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.5, "cssMetricsOnly": true }
+      }
     },
     "heading-lg": {
       "$type": "typography",
@@ -260,7 +272,9 @@
         "letterSpacing": { "value": 0, "unit": "px" },
         "lineHeight": "{type.heading-1.leading}"
       },
-      "$extensions": { "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.45 } }
+      "$extensions": {
+        "com.urnextdoor.und": { "letterSpacingEm": 0, "lineHeightIndic": 1.45, "cssMetricsOnly": true }
+      }
     }
   },
   "material": {
