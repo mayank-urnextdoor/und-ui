@@ -44,8 +44,8 @@ export class UndNavIcon extends UndElement {
         flex: none;
         align-items: center;
         justify-content: center;
-        inline-size: var(--und-nav-icon-size, var(--und-control-height-md, 2.5rem));
-        block-size: var(--und-nav-icon-size, var(--und-control-height-md, 2.5rem));
+        inline-size: var(--und-nav-icon-size, 2rem);
+        block-size: var(--und-nav-icon-size, 2rem);
         /* The mark stays a circle in every theme. */
         border-radius: 50%;
         background-color: var(--und-nav-icon-background, var(--und-accent-solid, #504bf2));
@@ -54,8 +54,8 @@ export class UndNavIcon extends UndElement {
 
       ::slotted(*) {
         flex: none;
-        inline-size: 1rem;
-        block-size: 1rem;
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
       }
 
       @media (forced-colors: active) {

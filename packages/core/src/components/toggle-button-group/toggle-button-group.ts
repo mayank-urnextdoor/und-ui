@@ -108,6 +108,7 @@ export class UndToggleButtonGroup extends UndButtonGroup {
 
   constructor() {
     super();
+    this.variant = 'separated';
     this.multiple = false;
     this.value = [];
     this.required = false;

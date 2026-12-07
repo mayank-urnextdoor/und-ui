@@ -37,10 +37,7 @@
     inline-size: var(--_size);
     block-size: var(--_size);
     border-radius: var(--_radius);
-    background-color: var(
-      --und-avatar-bg,
-      color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, var(--und-bg-surface, #fff))
-    );
+    background-color: var(--und-avatar-bg, var(--und-bg-muted, #0000000f));
     color: var(--und-avatar-fg, var(--und-fg-default, #0a1317));
     font-size: calc(var(--_size) * 0.4);
     font-weight: var(--und-font-weight-medium, 500);

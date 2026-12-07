@@ -20,7 +20,7 @@
  */
 @layer und.components {
   .und-skeleton {
-    --_base: var(--und-skeleton-color, var(--und-border-default, #ccd3db));
+    --_base: var(--und-skeleton-color, var(--und-bg-skeleton, #d4d4d4));
     --_shine: var(--und-skeleton-highlight, var(--und-bg-surface, #fff));
 
     display: block;
@@ -48,7 +48,7 @@
     display: inline-block;
     inline-size: var(--und-skeleton-width, 2.5rem);
     block-size: var(--und-skeleton-height, 2.5rem);
-    border-radius: 50%;
+    border-radius: var(--und-radius-full, 9999px);
     vertical-align: middle;
   }
 
@@ -107,7 +107,7 @@
     .und-skeleton {
       --_base: color-mix(
         in srgb,
-        var(--und-skeleton-color, var(--und-border-default, #ccd3db)),
+        var(--und-skeleton-color, var(--und-bg-skeleton, #d4d4d4)),
         var(--und-fg-default, #0a1317) 30%
       );
     }

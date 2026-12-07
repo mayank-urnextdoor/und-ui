@@ -122,7 +122,7 @@ export class UndLink extends UndElement {
       }
 
       :host([variant='standalone']) .link {
-        font-weight: var(--und-font-weight-medium, 500);
+        font-weight: inherit;
         text-decoration-line: none;
       }
 

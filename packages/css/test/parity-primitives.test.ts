@@ -120,9 +120,7 @@ const cases: Case[] = [
       name: `badge ${variant} ${tone}`,
       component: html`<und-badge tone=${tone} variant=${variant}>New</und-badge>`,
       plain: html`<span
-        class="und-badge ${tone === 'neutral' ? '' : `und-badge--${tone}`} ${
-          variant === 'soft' ? '' : `und-badge--${variant}`
-        }"
+        class="und-badge ${tone === 'neutral' ? '' : `und-badge--${tone}`} ${`und-badge--${variant}`}"
         >New</span
       >`,
       inner: '[part="base"]',

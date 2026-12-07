@@ -66,7 +66,7 @@ export class UndStatusDot extends UndElement {
       }
 
       .base {
-        --_color: var(--und-fg-subtle, #4e606f);
+        --_color: var(--und-icon-muted, #6a6a6a);
 
         display: inline-flex;
         gap: var(--und-space-2, 0.5rem);
@@ -75,23 +75,23 @@ export class UndStatusDot extends UndElement {
       }
 
       :host([tone='accent']) .base {
-        --_color: var(--und-accent-solid, #0064e0);
+        --_color: var(--und-accent-solid, #1b1b1b);
       }
 
       :host([tone='info']) .base {
-        --_color: var(--und-status-info-fg, #042f97);
+        --_color: var(--und-status-info-icon, #0067ce);
       }
 
       :host([tone='success']) .base {
-        --_color: var(--und-status-success-fg, #09441f);
+        --_color: var(--und-status-success-icon, #2f7d33);
       }
 
       :host([tone='warning']) .base {
-        --_color: var(--und-status-warning-fg, #753f07);
+        --_color: var(--und-status-warning-icon, #836700);
       }
 
       :host([tone='danger']) .base {
-        --_color: var(--und-status-danger-fg, #7b0210);
+        --_color: var(--und-status-danger-icon, #c0262c);
       }
 
       .dot {

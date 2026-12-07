@@ -78,10 +78,6 @@ export class UndCitation extends UndElement {
         transition-timing-function: var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
       }
 
-      .bracket {
-        display: none;
-      }
-
       .label {
         gap: var(--und-space-1, 0.25rem);
         max-inline-size: 15em;
@@ -89,8 +85,8 @@ export class UndCitation extends UndElement {
         margin-inline-start: 0.125rem;
         padding-inline: var(--und-space-2, 0.5rem);
         overflow: hidden;
-        border: var(--und-border-width-thin, 1px) solid var(--und-border-subtle, #05365919);
-        border-radius: var(--und-radius-lg, 8px);
+        border: var(--und-border-width-thin, 1px) solid var(--und-border-subtle, #00000014);
+        border-radius: var(--und-radius-element, 0.625rem);
         background-color: transparent;
         font-weight: var(--und-font-weight-regular, 400);
       }
@@ -283,7 +279,7 @@ export class UndCitation extends UndElement {
             : nothing
         }<span class="title">${this.sourceTitle || number}</span>`;
     }
-    return html`${`[${number}]`}`;
+    return html`${number}`;
   }
 
   protected override render(): TemplateResult {

@@ -20,11 +20,11 @@ export const headingStyles = css`
     }
 
     .heading {
-      --_size: var(--und-text-heading-md-size, 1.0625rem);
-      --_lh: 1.4118;
+      --_size: var(--und-type-heading-3-size, 1.0625rem);
+      --_lh: var(--und-type-heading-3-leading, 1.4118);
       --_lh-indic: var(--und-text-heading-md-lh-indic, 1.5);
       --_color: var(--und-fg-default, #0a1317);
-      --_weight: var(--und-font-weight-semibold, 600);
+      --_weight: var(--und-type-heading-3-weight, 700);
 
       margin: 0;
       color: var(--und-heading-color, var(--_color));
@@ -37,32 +37,37 @@ export const headingStyles = css`
     }
 
     .size-2xs {
-      --_size: 0.625rem;
-      --_lh: 1.6;
+      --_size: var(--und-type-heading-6-size, 0.625rem);
+      --_lh: var(--und-type-heading-6-leading, 1.6);
+      --_weight: var(--und-type-heading-6-weight, 600);
       --_lh-indic: 1.8;
     }
 
     .size-xs {
-      --_size: var(--und-text-caption-size, 0.75rem);
-      --_lh: 1.6667;
+      --_size: var(--und-type-heading-5-size, 0.75rem);
+      --_lh: var(--und-type-heading-5-leading, 1.6667);
+      --_weight: var(--und-type-heading-5-weight, 600);
       --_lh-indic: var(--und-text-caption-lh-indic, 1.8);
     }
 
     .size-sm {
-      --_size: var(--und-text-heading-sm-size, 0.875rem);
-      --_lh: 1.4286;
+      --_size: var(--und-type-heading-4-size, 0.875rem);
+      --_lh: var(--und-type-heading-4-leading, 1.4286);
+      --_weight: var(--und-type-heading-4-weight, 700);
       --_lh-indic: var(--und-text-heading-sm-lh-indic, 1.55);
     }
 
     .size-lg {
-      --_size: var(--und-text-heading-lg-size, 1.25rem);
-      --_lh: 1.4;
+      --_size: var(--und-type-heading-2-size, 1.25rem);
+      --_lh: var(--und-type-heading-2-leading, 1.4);
+      --_weight: var(--und-type-heading-2-weight, 600);
       --_lh-indic: var(--und-text-heading-lg-lh-indic, 1.45);
     }
 
     .size-xl {
-      --_size: var(--und-text-heading-xl-size, 1.5rem);
-      --_lh: 1.3333;
+      --_size: var(--und-type-heading-1-size, 1.5rem);
+      --_lh: var(--und-type-heading-1-leading, 1.3333);
+      --_weight: var(--und-type-heading-1-weight, 600);
       --_lh-indic: var(--und-text-heading-xl-lh-indic, 1.4);
     }
 
@@ -70,6 +75,7 @@ export const headingStyles = css`
       --_size: var(--und-text-display-lg-size, 2.75rem);
       --_lh: var(--und-text-display-lg-lh, 1.12);
       --_lh-indic: var(--und-text-display-lg-lh-indic, 1.35);
+      --_weight: var(--und-type-heading-1-weight, 600);
     }
 
     .type-display-1 {

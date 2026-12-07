@@ -47,9 +47,9 @@ describe('und-button-group', () => {
   it('joins attached buttons: shared edge, only outer corners round', async () => {
     const group = await fixture<UndButtonGroup>(
       html`<und-button-group label="View">
-        <und-button variant="outline">A</und-button>
-        <und-button variant="outline">B</und-button>
-        <und-button variant="outline">C</und-button>
+        <und-button variant="secondary">A</und-button>
+        <und-button variant="secondary">B</und-button>
+        <und-button variant="secondary">C</und-button>
       </und-button-group>`,
     );
     await group.updateComplete;
@@ -63,7 +63,12 @@ describe('und-button-group', () => {
     expect(ra).not.toBe(rb);
     expect(rc).not.toBe(rb);
     expect(ra.split(' ')[0]).not.toBe('0px');
-    expect(getComputedStyle(b).marginInlineStart).toBe('-1px');
+    // Neighbours are split by a 1px divider (the buttons themselves have no border).
+    const edge = (el: Element): string =>
+      getComputedStyle(el.shadowRoot!.querySelector('[part="base"]')!).borderInlineStartWidth;
+    expect(edge(a)).toBe('0px');
+    expect(edge(b)).toBe('1px');
+    expect(getComputedStyle(b).marginInlineStart).toBe('0px');
   });
 
   it('separates buttons with a gap', async () => {
