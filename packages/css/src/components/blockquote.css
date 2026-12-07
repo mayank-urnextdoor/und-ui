@@ -14,7 +14,7 @@
   .und-blockquote {
     margin: 0;
     padding-inline-start: var(--und-space-4, 1rem);
-    border-inline-start: var(--und-blockquote-accent-width, 4px) solid
+    border-inline-start: var(--und-blockquote-accent-width, 2px) solid
       var(--und-blockquote-accent, var(--und-border-default, #ccd3db));
     color: var(--und-blockquote-fg, var(--und-fg-muted, #445564));
     overflow-wrap: break-word;

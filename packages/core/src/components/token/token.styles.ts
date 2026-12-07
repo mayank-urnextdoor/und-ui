@@ -23,18 +23,76 @@ export const tokenStyles = css`
       gap: 0.25rem;
       align-items: center;
       max-inline-size: 100%;
-      min-block-size: var(--und-token-height, 1.25rem);
+      min-block-size: var(--und-token-height, var(--_h, 1.5rem));
       padding-block: 0;
       padding-inline: 0.5rem;
-      border: var(--und-border-width-thin, 1px) solid var(--und-token-border, transparent);
-      border-radius: var(--und-token-radius, 0.25rem);
-      background-color: var(--und-token-bg, var(--und-bg-muted, #f1f2f6));
-      color: var(--und-token-fg, var(--und-fg-default, #23252c));
+      border: var(--und-token-border-width, 0) solid var(--und-token-border, transparent);
+      border-radius: var(--und-token-radius, var(--und-radius-inner, 0.375rem));
+      background-color: var(--und-token-bg, var(--_tbg, var(--und-bg-muted, #0000000f)));
+      color: var(--und-token-fg, var(--_tfg, var(--und-fg-default, #000)));
       font: inherit;
-      font-size: var(--und-text-label-sm-size, 0.75rem);
+      font-size: var(--und-text-caption-size, 0.75rem);
       font-weight: var(--und-font-weight-medium, 500);
-      line-height: var(--und-text-label-sm-lh, 1.25);
+      line-height: var(--und-text-caption-lh, 1.6667);
       unicode-bidi: plaintext;
+    }
+
+    :host([size='sm']) .token {
+      --_h: 1.25rem;
+    }
+
+    :host([size='lg']) .token {
+      --_h: 1.75rem;
+    }
+
+    :host([color='blue']) .token {
+      --_tbg: var(--und-tone-blue-bg, #b9d7ff);
+      --_tfg: var(--und-tone-blue-fg, #003978);
+    }
+
+    :host([color='cyan']) .token {
+      --_tbg: var(--und-tone-cyan-bg, #9ae2f4);
+      --_tfg: var(--und-tone-cyan-fg, #004351);
+    }
+
+    :host([color='gray']) .token {
+      --_tbg: var(--und-tone-gray-bg, #e2e2e2);
+      --_tfg: var(--und-tone-gray-fg, #1b1b1b);
+    }
+
+    :host([color='green']) .token {
+      --_tbg: var(--und-tone-green-bg, #bce0bb);
+      --_tfg: var(--und-tone-green-fg, #00490b);
+    }
+
+    :host([color='orange']) .token {
+      --_tbg: var(--und-tone-orange-bg, #ffc7a1);
+      --_tfg: var(--und-tone-orange-fg, #622700);
+    }
+
+    :host([color='pink']) .token {
+      --_tbg: var(--und-tone-pink-bg, #ffc0d7);
+      --_tfg: var(--und-tone-pink-fg, #70003f);
+    }
+
+    :host([color='purple']) .token {
+      --_tbg: var(--und-tone-purple-bg, #f7d5ff);
+      --_tfg: var(--und-tone-purple-fg, #5c0e6c);
+    }
+
+    :host([color='red']) .token {
+      --_tbg: var(--und-tone-red-bg, #ffc4be);
+      --_tfg: var(--und-tone-red-fg, #76000c);
+    }
+
+    :host([color='teal']) .token {
+      --_tbg: var(--und-tone-teal-bg, #a9e2d6);
+      --_tfg: var(--und-tone-teal-fg, #00463d);
+    }
+
+    :host([color='yellow']) .token {
+      --_tbg: var(--und-tone-yellow-bg, #fae19e);
+      --_tfg: var(--und-tone-yellow-fg, #4b3900);
     }
     .label {
       min-inline-size: 0;

@@ -43,12 +43,12 @@ export class UndCode extends UndElement {
         --_color: var(--und-fg-default, #0a1317);
 
         padding-block: 0;
-        padding-inline: var(--und-space-1, 0.25rem);
+        padding-inline: 0;
         border-radius: var(--und-code-radius, var(--und-radius-sm, 4px));
-        background-color: var(--und-code-bg, var(--und-bg-muted, #0536590c));
+        background-color: var(--und-code-bg, transparent);
         color: var(--und-code-fg, var(--_color));
         font-family: var(--und-typeface-code, 'SF Mono', Monaco, Consolas, monospace);
-        font-size: var(--und-text-code-size, 0.875rem);
+        font-size: var(--und-type-code-size, 0.875rem);
         line-height: inherit;
         overflow-wrap: break-word;
       }

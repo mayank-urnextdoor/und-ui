@@ -22,7 +22,7 @@ import { indicLineHeight } from '../shared/indic.js';
  * @csspart caption - The `figcaption` element.
  *
  * @cssprop [--und-blockquote-accent] - Color of the inline-start rule.
- * @cssprop [--und-blockquote-accent-width] - Width of the inline-start rule (default 4px).
+ * @cssprop [--und-blockquote-accent-width] - Width of the inline-start rule (default 2px).
  * @cssprop [--und-blockquote-fg] - Text color of the quote and caption.
  */
 export class UndBlockquote extends UndElement {
@@ -45,7 +45,7 @@ export class UndBlockquote extends UndElement {
       .figure {
         margin: 0;
         padding-inline-start: var(--und-space-4, 1rem);
-        border-inline-start: var(--und-blockquote-accent-width, 4px) solid
+        border-inline-start: var(--und-blockquote-accent-width, 2px) solid
           var(--und-blockquote-accent, var(--und-border-default, #ccd3db));
         color: var(--und-blockquote-fg, var(--und-fg-muted, #445564));
         overflow-wrap: break-word;

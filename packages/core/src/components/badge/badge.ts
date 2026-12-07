@@ -57,17 +57,15 @@ export class UndBadge extends UndElement {
       }
 
       .badge {
-        --_solid: var(--und-bg-inverse, #0a1317);
+        --_solid: var(--und-bg-inverse, #1b1b1b);
         --_on: var(--und-fg-inverse, #fff);
-        --_text: var(--und-fg-default, #0a1317);
-        --_subtle: var(
-          --und-badge-neutral-bg,
-          color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, transparent)
-        );
-        --_line: var(--und-border-default, #ccd3db);
+        --_text: var(--und-tone-gray-fg, #1b1b1b);
+        --_subtle: var(--und-badge-neutral-bg, var(--und-tone-gray-bg, #e2e2e2));
+        --_line: var(--und-border-default, #d4d4d4);
         --_bg: var(--_subtle);
         --_fg: var(--_text);
         --_border: transparent;
+        --_bw: 0;
         --_height: var(--und-space-5, 1.25rem);
 
         box-sizing: border-box;
@@ -80,7 +78,7 @@ export class UndBadge extends UndElement {
         min-block-size: var(--und-badge-height, var(--_height));
         padding-block: 0;
         padding-inline: var(--und-space-2, 0.5rem);
-        border: var(--und-border-width-thin, 1px) solid var(--und-badge-border, var(--_border));
+        border: var(--_bw) solid var(--und-badge-border, var(--_border));
         border-radius: var(--und-badge-radius, var(--und-radius-full, 9999px));
         background-color: var(--und-badge-bg, var(--_bg));
         color: var(--und-badge-fg, var(--_fg));
@@ -93,123 +91,131 @@ export class UndBadge extends UndElement {
       }
 
       :host([tone='primary']) .badge {
-        --_solid: var(--und-accent-solid, #0064e0);
+        --_solid: var(--und-accent-solid, #1b1b1b);
         --_on: var(--und-fg-on-accent, #fff);
-        --_text: var(--und-accent-fg, #042f97);
-        --_subtle: var(--und-accent-bg, #0082fb33);
-        --_line: var(--und-accent-border, #0064e0);
+        --_text: var(--und-accent-fg, #1b1b1b);
+        --_subtle: var(--und-accent-bg, #d4d4d4);
+        --_line: var(--und-accent-border, #1b1b1b);
       }
 
       :host([tone='info']) .badge {
-        --_solid: var(--und-status-info-solid, #0064e0);
+        --_solid: var(--und-status-info-solid, #0074e2);
         --_on: var(--und-status-info-on-solid, #fff);
-        --_text: var(--und-status-info-fg, #042f97);
-        --_subtle: var(--und-status-info-bg, #0082fb33);
-        --_line: var(--und-status-info-border, #0064e0);
+        --_text: var(--und-status-info-fg-strong, #003978);
+        --_subtle: var(--und-status-info-bg, #b9d7ff);
+        --_line: var(--und-status-info-border, #0067ce);
       }
 
       :host([tone='success']) .badge {
-        --_solid: var(--und-status-success-solid, #0d8626);
+        --_solid: var(--und-status-success-solid, #198100);
         --_on: var(--und-status-success-on-solid, #fff);
-        --_text: var(--und-status-success-fg, #09441f);
-        --_subtle: var(--und-status-success-bg, #0b991f33);
-        --_line: var(--und-status-success-border, #0d8626);
+        --_text: var(--und-status-success-fg-strong, #00490b);
+        --_subtle: var(--und-status-success-bg, #bce0bb);
+        --_line: var(--und-status-success-border, #2f7d33);
       }
 
       :host([tone='warning']) .badge {
-        --_solid: var(--und-status-warning-solid, #e9af08);
-        --_on: var(--und-status-warning-on-solid, #0a1317);
-        --_text: var(--und-status-warning-fg, #753f07);
-        --_subtle: var(--und-status-warning-bg, #e2a40033);
-        --_line: var(--und-status-warning-border, #c58600);
+        --_solid: var(--und-status-warning-solid, #ffce2f);
+        --_on: var(--und-status-warning-on-solid, #111);
+        --_text: var(--und-status-warning-fg-strong, #4b3900);
+        --_subtle: var(--und-status-warning-bg, #fae19e);
+        --_line: var(--und-status-warning-border, #836700);
       }
 
       :host([tone='danger']) .badge {
-        --_solid: var(--und-status-danger-solid, #e3193b);
+        --_solid: var(--und-status-danger-solid, #c9303a);
         --_on: var(--und-status-danger-on-solid, #fff);
-        --_text: var(--und-status-danger-fg, #7b0210);
-        --_subtle: var(--und-status-danger-bg, #e3193b33);
-        --_line: var(--und-status-danger-border, #e3193b);
+        --_text: var(--und-status-danger-fg-strong, #76000c);
+        --_subtle: var(--und-status-danger-bg, #ffc4be);
+        --_line: var(--und-status-danger-border, #c0262c);
       }
 
       :host([color='blue']) .badge {
-        --_solid: var(--und-color-blue-12, #042f97);
+        --_solid: var(--und-tone-blue-fg, #003978);
         --_on: var(--und-fg-on-accent, #fff);
-        --_text: var(--und-color-blue-12, #042f97);
-        --_subtle: var(--und-color-blue-a5, #0171e333);
-        --_line: var(--und-color-blue-9, #0064e0);
+        --_text: var(--und-tone-blue-fg, #003978);
+        --_subtle: var(--und-tone-blue-bg, #b9d7ff);
+        --_line: var(--und-tone-blue-fg, #003978);
       }
 
       :host([color='cyan']) .badge {
-        --_solid: #014975;
+        --_solid: var(--und-tone-cyan-fg, #004351);
         --_on: var(--und-fg-on-accent, #fff);
-        --_text: #014975;
-        --_subtle: #03a7d733;
-        --_line: #089dd0;
+        --_text: var(--und-tone-cyan-fg, #004351);
+        --_subtle: var(--und-tone-cyan-bg, #9ae2f4);
+        --_line: var(--und-tone-cyan-fg, #004351);
       }
 
       :host([color='gray']) .badge {
-        --_solid: var(--und-color-gray-12, #0a1317);
+        --_solid: var(--und-tone-gray-fg, #1b1b1b);
         --_on: var(--und-fg-on-accent, #fff);
-        --_text: var(--und-color-gray-12, #0a1317);
-        --_subtle: var(--und-color-gray-a5, #0a131733);
-        --_line: var(--und-color-gray-9, #647685);
+        --_text: var(--und-tone-gray-fg, #1b1b1b);
+        --_subtle: var(--und-tone-gray-bg, #e2e2e2);
+        --_line: var(--und-tone-gray-fg, #1b1b1b);
       }
 
       :host([color='green']) .badge {
-        --_solid: var(--und-color-green-12, #09441f);
+        --_solid: var(--und-tone-green-fg, #00490b);
         --_on: var(--und-fg-on-accent, #fff);
-        --_text: var(--und-color-green-12, #09441f);
-        --_subtle: var(--und-color-green-a5, #24bb5e33);
-        --_line: var(--und-color-green-9, #0d8626);
+        --_text: var(--und-tone-green-fg, #00490b);
+        --_subtle: var(--und-tone-green-bg, #bce0bb);
+        --_line: var(--und-tone-green-fg, #00490b);
       }
 
       :host([color='orange']) .badge {
-        --_solid: var(--und-color-saffron-12, #6b2203);
+        --_solid: var(--und-tone-orange-fg, #622700);
         --_on: var(--und-fg-on-accent, #fff);
-        --_text: var(--und-color-saffron-12, #6b2203);
-        --_subtle: var(--und-color-saffron-a5, #f2790233);
-        --_line: var(--und-color-saffron-9, #eb6e00);
+        --_text: var(--und-tone-orange-fg, #622700);
+        --_subtle: var(--und-tone-orange-bg, #ffc7a1);
+        --_line: var(--und-tone-orange-fg, #622700);
       }
 
       :host([color='pink']) .badge {
-        --_solid: var(--und-color-pink-12, #650053);
+        --_solid: var(--und-tone-pink-fg, #70003f);
         --_on: var(--und-fg-on-accent, #fff);
-        --_text: var(--und-color-pink-12, #650053);
-        --_subtle: var(--und-color-pink-a5, #e638b333);
-        --_line: var(--und-color-pink-9, #f351c0);
+        --_text: var(--und-tone-pink-fg, #70003f);
+        --_subtle: var(--und-tone-pink-bg, #ffc0d7);
+        --_line: var(--und-tone-pink-fg, #70003f);
       }
 
       :host([color='purple']) .badge {
-        --_solid: var(--und-color-indigo-12, #3e0697);
+        --_solid: var(--und-tone-purple-fg, #5c0e6c);
         --_on: var(--und-fg-on-accent, #fff);
-        --_text: var(--und-color-indigo-12, #3e0697);
-        --_subtle: var(--und-color-indigo-a5, #7952ff33);
-        --_line: var(--und-color-indigo-9, #9081ff);
+        --_text: var(--und-tone-purple-fg, #5c0e6c);
+        --_subtle: var(--und-tone-purple-bg, #f7d5ff);
+        --_line: var(--und-tone-purple-fg, #5c0e6c);
       }
 
       :host([color='red']) .badge {
-        --_solid: var(--und-color-red-12, #7b0210);
+        --_solid: var(--und-tone-red-fg, #76000c);
         --_on: var(--und-fg-on-accent, #fff);
-        --_text: var(--und-color-red-12, #7b0210);
-        --_subtle: var(--und-color-red-a5, #e3193b33);
-        --_line: var(--und-color-red-9, #e3193b);
+        --_text: var(--und-tone-red-fg, #76000c);
+        --_subtle: var(--und-tone-red-bg, #ffc4be);
+        --_line: var(--und-tone-red-fg, #76000c);
       }
 
       :host([color='teal']) .badge {
-        --_solid: var(--und-color-teal-12, #083943);
+        --_solid: var(--und-tone-teal-fg, #00463d);
         --_on: var(--und-fg-on-accent, #fff);
-        --_text: var(--und-color-teal-12, #083943);
-        --_subtle: var(--und-color-teal-a5, #0db7af33);
-        --_line: var(--und-color-teal-9, #08a3a3);
+        --_text: var(--und-tone-teal-fg, #00463d);
+        --_subtle: var(--und-tone-teal-bg, #a9e2d6);
+        --_line: var(--und-tone-teal-fg, #00463d);
       }
 
       :host([color='yellow']) .badge {
-        --_solid: var(--und-color-amber-12, #753f07);
+        --_solid: var(--und-tone-yellow-fg, #4b3900);
         --_on: var(--und-fg-on-accent, #fff);
-        --_text: var(--und-color-amber-12, #753f07);
-        --_subtle: var(--und-color-amber-a5, #e2a40033);
-        --_line: var(--und-color-amber-9, #c58600);
+        --_text: var(--und-tone-yellow-fg, #4b3900);
+        --_subtle: var(--und-tone-yellow-bg, #fae19e);
+        --_line: var(--und-tone-yellow-fg, #4b3900);
+      }
+
+      :host([tone='info']:not([variant='soft'], [variant='outline'])) .badge,
+      :host([tone='success']:not([variant='soft'], [variant='outline'])) .badge,
+      :host([tone='warning']:not([variant='soft'], [variant='outline'])) .badge,
+      :host([tone='danger']:not([variant='soft'], [variant='outline'])) .badge {
+        --_bg: var(--_solid);
+        --_fg: var(--_on);
       }
 
       :host([variant='solid']) .badge {
@@ -219,6 +225,7 @@ export class UndBadge extends UndElement {
 
       :host([variant='outline']) .badge {
         --_bg: transparent;
+        --_bw: var(--und-border-width-thin, 1px);
         --_border: var(--_line);
       }
 
@@ -291,10 +298,11 @@ export class UndBadge extends UndElement {
   declare tone: BadgeTone;
 
   /**
-   * Visual style.
+   * Visual style. Unset: status tones (`info`, `success`, `warning`, `danger`) are
+   * solid and every other badge is a soft tint (the Astryx look).
    * @attr variant
    */
-  declare variant: BadgeVariant;
+  declare variant: BadgeVariant | undefined;
 
   /**
    * Size of the badge.
@@ -317,7 +325,6 @@ export class UndBadge extends UndElement {
   constructor() {
     super();
     this.tone = 'neutral';
-    this.variant = 'soft';
     this.size = 'md';
     this.dot = false;
   }

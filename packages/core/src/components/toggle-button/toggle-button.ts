@@ -35,11 +35,10 @@ export class UndToggleButton extends UndButton {
     css`
       @layer und.components {
         :host(und-toggle-button) .button[aria-pressed='true'] {
-          --_bg: color-mix(in srgb, currentcolor 12%, transparent);
-          --_bg-hover: color-mix(in srgb, currentcolor 16%, transparent);
+          --_bg: var(--und-bg-pressed, color-mix(in srgb, currentcolor 12%, transparent));
+          --_bg-hover: var(--und-bg-pressed, color-mix(in srgb, currentcolor 12%, transparent));
           --_fg: var(--und-fg-default, #1c2024);
           --_border: transparent;
-          --_border-hover: transparent;
 
           box-shadow: none;
           font-weight: var(--und-font-weight-semibold, 600);

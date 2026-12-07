@@ -12,9 +12,27 @@ describe('und-badge', () => {
   it('renders static text with defaults', async () => {
     const el = await fixture<UndBadge>(html`<und-badge>Beta</und-badge>`);
     expect(el.getAttribute('tone')).toBe('neutral');
-    expect(el.getAttribute('variant')).toBe('soft');
+    expect(el.hasAttribute('variant')).toBe(false);
     expect(await ariaSnapshot(el)).toContain('Beta');
     expect(el.shadowRoot!.querySelector('[tabindex], button, a')).toBeNull();
+  });
+
+  it('draws status tones solid by default and soft on request, without a border', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div
+        style="--und-status-danger-solid: rgb(1, 2, 3); --und-status-danger-on-solid: rgb(4, 5, 6); --und-status-danger-bg: rgb(7, 8, 9)"
+      >
+        <und-badge tone="danger">A</und-badge>
+        <und-badge tone="danger" variant="soft">B</und-badge>
+        <und-badge>C</und-badge>
+      </div>`,
+    );
+    const [solid, soft, neutral] = [...wrapper.querySelectorAll<UndBadge>('und-badge')].map(box);
+    expect(getComputedStyle(solid!).backgroundColor).toBe('rgb(1, 2, 3)');
+    expect(getComputedStyle(solid!).color).toBe('rgb(4, 5, 6)');
+    expect(getComputedStyle(soft!).backgroundColor).toBe('rgb(7, 8, 9)');
+    expect(getComputedStyle(neutral!).borderTopWidth).toBe('0px');
+    expect(neutral!.getBoundingClientRect().height).toBe(20);
   });
 
   it('has no axe violations (contrast) in every tone and variant', async () => {

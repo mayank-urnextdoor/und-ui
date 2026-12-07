@@ -74,7 +74,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.05 kB',
+    limit: '4.19 kB',
   },
   {
     name: 'und-visually-hidden (excl. runtime)',
@@ -92,7 +92,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.27 kB',
+    limit: '4.41 kB',
   },
   {
     name: 'und-link (excl. runtime)',
@@ -384,7 +384,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '9.64 kB',
+    limit: '9.96 kB',
   },
   {
     name: 'und-token (excl. runtime)',
@@ -393,7 +393,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '1.7 kB',
+    limit: '2.01 kB',
   },
   {
     name: 'und-tokenizer (excl. runtime; includes und-token)',
@@ -402,7 +402,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '9.5 kB',
+    limit: '9.81 kB',
   },
   {
     name: 'und-typeahead (excl. runtime; includes und-combobox)',
@@ -546,7 +546,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '1.76 kB',
+    limit: '1.82 kB',
   },
   {
     name: 'und-icon + registry (excl. runtime)',
@@ -879,7 +879,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '0.96 kB',
+    limit: '0.99 kB',
   },
   {
     name: 'und-checkbox-list + und-checkbox (excl. runtime)',

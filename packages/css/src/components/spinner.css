@@ -13,10 +13,10 @@
  */
 @layer und.components {
   .und-spinner {
-    --_size: var(--und-spinner-size, 17px);
+    --_size: var(--und-spinner-size, 20px);
     --_stroke: 3px;
     --_arc: var(--und-spinner-color, var(--und-accent-solid, #0064e0));
-    --_track: var(--und-spinner-track, var(--und-border-default, #ccd3db));
+    --_track: var(--und-spinner-track, var(--und-border-default, #d4d4d4));
     --_cap: calc(50% + (var(--_size) - var(--_stroke)) * 0.3536);
 
     position: relative;
@@ -58,16 +58,16 @@
   }
 
   .und-spinner--sm {
-    --_size: var(--und-spinner-size-sm, 12px);
+    --_size: var(--und-spinner-size-sm, 14px);
     --_stroke: 2px;
   }
 
   .und-spinner--lg {
-    --_size: var(--und-spinner-size-lg, 21px);
+    --_size: var(--und-spinner-size-lg, 24px);
   }
 
   .und-spinner--xl {
-    --_size: var(--und-spinner-size-xl, 32px);
+    --_size: var(--und-spinner-size-xl, 36px);
     --_stroke: 4px;
   }
 

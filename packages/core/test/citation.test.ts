@@ -25,7 +25,7 @@ describe('und-citation', () => {
     );
     await el.updateComplete;
     const a = link(el)!;
-    expect(a.textContent).toBe('[3]');
+    expect(a.textContent).toBe('3');
     expect(a.getAttribute('href')).toBe('https://example.com/report');
     expect(a.getAttribute('target')).toBe('_blank');
     expect(a.getAttribute('rel')).toBe('noopener noreferrer');
@@ -45,7 +45,7 @@ describe('und-citation', () => {
       el.href = href;
       await el.updateComplete;
       expect(link(el), String(href)).toBeNull();
-      expect(el.shadowRoot!.querySelector('span.ref')?.textContent).toBe('[1]');
+      expect(el.shadowRoot!.querySelector('span.ref')?.textContent).toBe('1');
     }
   });
 
@@ -98,7 +98,7 @@ describe('und-citation', () => {
     );
     const el = wrapper.querySelector<UndCitation>('und-citation')!;
     await el.updateComplete;
-    await vi.waitFor(() => expect(link(el)!.textContent).toBe('[१२]'));
+    await vi.waitFor(() => expect(link(el)!.textContent).toBe('१२'));
     expect(link(el)!.getAttribute('aria-label')).toBe('Source १२');
   });
 

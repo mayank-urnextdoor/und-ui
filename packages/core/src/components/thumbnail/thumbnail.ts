@@ -96,12 +96,9 @@ export class UndThumbnail extends UndElement {
         inline-size: 100%;
         aspect-ratio: var(--_ratio, 1 / 1);
         overflow: hidden;
-        border-radius: var(--und-thumbnail-radius, var(--und-radius-lg, 8px));
-        background-color: var(
-          --und-thumbnail-bg,
-          color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, transparent)
-        );
-        color: var(--und-fg-subtle, #4e606f);
+        border-radius: var(--und-thumbnail-radius, var(--und-radius-element, 0.625rem));
+        background-color: var(--und-thumbnail-bg, var(--und-bg-muted, #0000000f));
+        color: var(--und-icon-muted, #6a6a6a);
       }
 
       /* A hairline inside the edge, so a light image keeps its shape. */

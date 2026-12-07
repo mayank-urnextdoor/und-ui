@@ -58,8 +58,17 @@ describe('und-skeleton', () => {
     const [circle, rect] = [...wrapper.querySelectorAll<UndSkeleton>('und-skeleton')];
     const c = bones(circle!)[0]!;
     expect(c.getBoundingClientRect().width).toBe(40);
-    expect(getComputedStyle(c).borderTopLeftRadius).toBe('50%');
+    expect(c.getBoundingClientRect().height).toBe(40);
+    expect(parseFloat(getComputedStyle(c).borderTopLeftRadius)).toBeGreaterThanOrEqual(20);
     expect(bones(rect!)[0]!.getBoundingClientRect().height).toBe(120);
+  });
+
+  it('keeps the bone inside a host sized from outside', async () => {
+    const el = await fixture<UndSkeleton>(
+      html`<und-skeleton shape="circle" style="width: 64px; height: 64px"></und-skeleton>`,
+    );
+    const bone = bones(el)[0]!.getBoundingClientRect();
+    expect([bone.width, bone.height]).toEqual([64, 64]);
   });
 
   it('stops the shimmer under reduced motion', async () => {

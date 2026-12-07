@@ -47,7 +47,7 @@ describe('und-spinner', () => {
     const sizes = [...wrapper.querySelectorAll<UndSpinner>('und-spinner')].map(
       (el) => ring(el).getBoundingClientRect().width,
     );
-    expect(sizes).toEqual([12, 17, 21]);
+    expect(sizes).toEqual([14, 20, 24]);
   });
 
   it('pulses instead of turning under reduced motion', async () => {

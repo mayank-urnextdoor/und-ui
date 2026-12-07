@@ -48,8 +48,16 @@ export class UndSkeleton extends UndElement {
         display: block;
       }
 
+      /* The host owns the size (a width or height set on it wins); the bone fills it. */
+      :host([shape='rect']) {
+        inline-size: var(--und-skeleton-width, 100%);
+        block-size: var(--und-skeleton-height, 6rem);
+      }
+
       :host([shape='circle']) {
         display: inline-block;
+        inline-size: var(--und-skeleton-width, 2.5rem);
+        block-size: var(--und-skeleton-height, 2.5rem);
         vertical-align: middle;
       }
 
@@ -63,7 +71,7 @@ export class UndSkeleton extends UndElement {
       }
 
       .bone {
-        --_base: var(--und-skeleton-color, var(--und-border-default, #ccd3db));
+        --_base: var(--und-skeleton-color, var(--und-bg-skeleton, #d4d4d4));
         --_shine: var(--und-skeleton-highlight, var(--und-bg-surface, #fff));
 
         display: block;
@@ -80,17 +88,21 @@ export class UndSkeleton extends UndElement {
         inline-size: 60%;
       }
 
+      :host([shape='rect']) .skeleton,
+      :host([shape='circle']) .skeleton {
+        block-size: 100%;
+      }
+
       :host([shape='rect']) .bone,
       :host([shape='circle']) .bone {
-        inline-size: var(--und-skeleton-width, 100%);
-        block-size: var(--und-skeleton-height, 6rem);
+        flex: 1 1 auto;
+        inline-size: 100%;
+        block-size: auto;
         margin-block: 0;
       }
 
       :host([shape='circle']) .bone {
-        inline-size: var(--und-skeleton-width, 2.5rem);
-        block-size: var(--und-skeleton-height, 2.5rem);
-        border-radius: 50%;
+        border-radius: var(--und-radius-full, 9999px);
       }
 
       :host([radius='none']) .bone,
@@ -149,7 +161,7 @@ export class UndSkeleton extends UndElement {
         .bone {
           --_base: color-mix(
             in srgb,
-            var(--und-skeleton-color, var(--und-border-default, #ccd3db)),
+            var(--und-skeleton-color, var(--und-bg-skeleton, #d4d4d4)),
             var(--und-fg-default, #0a1317) 30%
           );
         }

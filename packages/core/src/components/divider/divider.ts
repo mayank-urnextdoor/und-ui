@@ -21,7 +21,7 @@ export type DividerVariant = 'subtle' | 'strong';
  *
  * @cssprop [--und-divider-color] - Line color (overrides `variant`).
  * @cssprop [--und-divider-thickness] - Line thickness.
- * @cssprop [--und-divider-spacing] - Space before and after the divider.
+ * @cssprop [--und-divider-spacing] - Space before and after the divider (default 0, as in Astryx; the parent's gap spaces it).
  * @cssprop [--und-divider-bleed] - How far a `full-bleed` divider reaches past its box on each side (default 1rem, the container padding).
  */
 export class UndDivider extends UndElement {
@@ -38,7 +38,7 @@ export class UndDivider extends UndElement {
     @layer und.components {
       :host {
         display: block;
-        margin-block: var(--und-divider-spacing, var(--und-space-4, 1rem));
+        margin-block: var(--und-divider-spacing, 0);
       }
 
       :host([orientation='vertical']) {
@@ -46,7 +46,7 @@ export class UndDivider extends UndElement {
         align-self: stretch;
         min-block-size: 1em;
         margin-block: 0;
-        margin-inline: var(--und-divider-spacing, var(--und-space-4, 1rem));
+        margin-inline: var(--und-divider-spacing, 0);
         vertical-align: middle;
       }
 

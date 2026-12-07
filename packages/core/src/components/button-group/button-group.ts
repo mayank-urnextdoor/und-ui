@@ -28,6 +28,11 @@ export const buttonGroupStyles = css`
       gap: var(--und-button-group-gap, var(--und-space-2, 0.5rem));
     }
 
+    /* Astryx spaces toggle buttons 4px apart, each with its own rounded corners. */
+    :host(und-toggle-button-group[variant='separated']) {
+      gap: var(--und-button-group-gap, var(--und-space-1, 0.25rem));
+    }
+
     /* Attached: neighbours share one border line and only the outer corners are round. */
     :host(:not([variant='separated'])) ::slotted(*) {
       --und-button-radius: 0;
@@ -54,7 +59,8 @@ export const buttonGroupStyles = css`
     }
 
     :host(:not([variant='separated'])) ::slotted(:not(:first-child)) {
-      margin-inline-start: calc(-1 * var(--und-border-width, 1px));
+      --und-button-divider-inline: var(--und-border-width-thin, 1px);
+      --und-button-divider-color: var(--und-border-subtle, #00000014);
     }
 
     :host(:not([variant='separated'])) ::slotted(:hover),
@@ -76,8 +82,8 @@ export const buttonGroupStyles = css`
     }
 
     :host([orientation='vertical']:not([variant='separated'])) ::slotted(:not(:first-child)) {
-      margin-block-start: calc(-1 * var(--und-border-width, 1px));
-      margin-inline-start: 0;
+      --und-button-divider-inline: 0;
+      --und-button-divider-block: var(--und-border-width-thin, 1px);
     }
   }
 `;

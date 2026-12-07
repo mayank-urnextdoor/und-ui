@@ -46,10 +46,10 @@ export class UndSpinner extends UndElement {
       }
 
       .spinner {
-        --_size: var(--und-spinner-size, 17px);
+        --_size: var(--und-spinner-size, 20px);
         --_stroke: 3px;
         --_arc: var(--und-spinner-color, var(--und-accent-solid, #0064e0));
-        --_track: var(--und-spinner-track, var(--und-border-default, #ccd3db));
+        --_track: var(--und-spinner-track, var(--und-border-default, #d4d4d4));
         --_cap: calc(50% + (var(--_size) - var(--_stroke)) * 0.3536);
 
         position: relative;
@@ -89,16 +89,16 @@ export class UndSpinner extends UndElement {
       }
 
       :host([size='sm']) .spinner {
-        --_size: var(--und-spinner-size-sm, 12px);
+        --_size: var(--und-spinner-size-sm, 14px);
         --_stroke: 2px;
       }
 
       :host([size='lg']) .spinner {
-        --_size: var(--und-spinner-size-lg, 21px);
+        --_size: var(--und-spinner-size-lg, 24px);
       }
 
       :host([size='xl']) .spinner {
-        --_size: var(--und-spinner-size-xl, 32px);
+        --_size: var(--und-spinner-size-xl, 36px);
         --_stroke: 4px;
       }
 

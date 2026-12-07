@@ -69,10 +69,10 @@ export const textStyles = css`
     }
 
     .type-large {
-      --_size: var(--und-text-body-lg-size, 1.0625rem);
-      --_lh: 1.4118;
+      --_size: var(--und-type-large-size, 1.0625rem);
+      --_lh: var(--und-type-large-leading, 1.4118);
       --_lh-indic: var(--und-text-body-lg-lh-indic, 1.8);
-      --_weight: var(--und-font-weight-semibold, 600);
+      --_weight: var(--und-type-large-weight, 600);
     }
 
     .type-label {
@@ -90,8 +90,8 @@ export const textStyles = css`
     }
 
     .type-code {
-      --_size: var(--und-text-body-sm-size, 0.875rem);
-      --_lh: 1.4286;
+      --_size: var(--und-type-code-size, 0.875rem);
+      --_lh: var(--und-type-code-leading, 1.4286);
       --_lh-indic: var(--und-text-code-lh-indic, 1.7);
       --_weight: var(--und-font-weight-regular, 400);
       --_family: var(--und-typeface-code, 'SF Mono', Monaco, Consolas, monospace);
