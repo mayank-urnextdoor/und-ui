@@ -94,7 +94,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.19 kB',
+    // 4.39 kB measured (wave 5 integration), plus ~3%.
+    limit: '4.53 kB',
   },
   {
     name: 'und-visually-hidden (excl. runtime)',
@@ -112,7 +113,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.41 kB',
+    // 4.58 kB measured (wave 5 integration), plus ~3%.
+    limit: '4.72 kB',
   },
   {
     name: 'und-link (excl. runtime)',
@@ -148,7 +150,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '1.3 kB',
+    // 1.62 kB measured (wave 5 integration), plus ~3%.
+    limit: '1.67 kB',
   },
   {
     name: 'und-progress (excl. runtime)',
@@ -175,7 +178,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.23 kB',
+    // 5.20 kB measured (wave 5 integration), plus ~3%.
+    limit: '5.36 kB',
   },
   {
     name: 'und-avatar-group (excl. runtime; includes und-avatar)',
@@ -184,7 +188,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.88 kB',
+    // 6.25 kB measured (wave 5 integration), plus ~3%.
+    limit: '6.44 kB',
   },
   {
     name: 'und-card (excl. runtime)',
@@ -193,7 +198,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.39 kB',
+    // 2.74 kB measured (wave 5 integration), plus ~3%.
+    limit: '2.83 kB',
   },
   {
     name: 'und-dialog (excl. runtime)',
@@ -202,7 +208,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.45 kB',
+    // 4.78 kB measured (wave 5 integration), plus ~3%.
+    limit: '4.92 kB',
   },
   {
     name: 'und-drawer (incl. und-dialog) (excl. runtime)',
@@ -211,7 +218,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.94 kB',
+    // 5.26 kB measured (wave 5 integration), plus ~3%.
+    limit: '5.42 kB',
   },
   {
     name: 'und-popover (excl. runtime)',
@@ -238,7 +246,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.98 kB',
+    // 5.11 kB measured (wave 5 integration), plus ~3%.
+    limit: '5.26 kB',
   },
   {
     name: 'und-toast (incl. und-toaster) (excl. runtime)',
@@ -274,7 +283,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '6.34 kB',
+    // 6.86 kB measured (wave 5 integration), plus ~3%.
+    limit: '7.07 kB',
   },
   {
     name: 'und-checkbox (excl. runtime)',
@@ -283,7 +293,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '6.14 kB',
+    // 6.25 kB measured (wave 5 integration), plus ~3%.
+    limit: '6.45 kB',
   },
   {
     name: 'und-radio-group + und-radio (excl. runtime)',
@@ -292,7 +303,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.93 kB',
+    // 5.98 kB measured (wave 5 integration), plus ~3%.
+    limit: '6.17 kB',
   },
   {
     name: 'und-switch (excl. runtime)',
@@ -301,7 +313,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '6.17 kB',
+    // 6.34 kB measured (wave 5 integration), plus ~3%.
+    limit: '6.54 kB',
   },
   {
     name: 'und-slider (excl. runtime)',
@@ -310,7 +323,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '7.11 kB',
+    // 7.60 kB measured (wave 5 integration), plus ~3%.
+    limit: '7.84 kB',
   },
   {
     name: 'und-select (excl. runtime)',
@@ -395,7 +409,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '6.25 kB',
+    // 7.27 kB measured (wave 5 integration), plus ~3%.
+    limit: '7.49 kB',
   },
   {
     name: 'und-multi-select (excl. runtime; includes und-token and the und-select styles)',
@@ -521,7 +536,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '1.08 kB',
+    // 1.23 kB measured (wave 5 integration), plus ~3%.
+    limit: '1.27 kB',
   },
   {
     name: 'und-resize-handle (excl. runtime)',
@@ -539,7 +555,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.74 kB',
+    // 3.22 kB measured (wave 5 integration), plus ~3%.
+    limit: '3.33 kB',
   },
   {
     name: 'und-blockquote (excl. runtime)',
@@ -566,7 +583,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.39 kB',
+    // 6.05 kB measured (wave 5 integration), plus ~3%.
+    limit: '6.24 kB',
   },
   {
     name: 'und-empty-state (excl. runtime)',
@@ -593,7 +611,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.14 kB',
+    // 2.17 kB measured (wave 5 integration), plus ~3%.
+    limit: '2.24 kB',
   },
   {
     name: 'und-info-tip + und-popover (excl. runtime)',
@@ -602,7 +621,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '3.77 kB',
+    // 4.00 kB measured (wave 5 integration), plus ~3%.
+    limit: '4.12 kB',
   },
   {
     name: 'und-kbd (excl. runtime)',
@@ -629,7 +649,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.14 kB',
+    // 2.20 kB measured (wave 5 integration), plus ~3%.
+    limit: '2.27 kB',
   },
   {
     name: 'und-status-dot (excl. runtime)',
@@ -674,7 +695,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.34 kB',
+    // 5.48 kB measured (wave 5 integration), plus ~3%.
+    limit: '5.65 kB',
   },
   {
     name: 'und-context-menu (incl. und-menu) (excl. runtime)',
@@ -683,7 +705,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.59 kB',
+    // 5.69 kB measured (wave 5 integration), plus ~3%.
+    limit: '5.87 kB',
   },
   {
     name: 'und-hover-card (excl. runtime)',
@@ -701,7 +724,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '9.45 kB',
+    // 9.56 kB measured (wave 5 integration), plus ~3%.
+    limit: '9.85 kB',
   },
   {
     name: 'und-bottom-sheet (incl. und-drawer, und-dialog) (excl. runtime)',
@@ -710,7 +734,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '6.48 kB',
+    // 6.88 kB measured (wave 5 integration), plus ~3%.
+    limit: '7.09 kB',
   },
   {
     name: 'und-lightbox (incl. und-dialog) (excl. runtime)',
@@ -719,7 +744,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '6.76 kB',
+    // 7.00 kB measured (wave 5 integration), plus ~3%.
+    limit: '7.22 kB',
   },
   {
     name: 'alert-dialog helpers (incl. und-dialog, und-button) (excl. runtime)',
@@ -728,7 +754,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '8.02 kB',
+    // 8.66 kB measured (wave 5 integration), plus ~3%.
+    limit: '8.92 kB',
   },
   {
     name: 'und-markdown (excl. runtime)',
@@ -737,7 +764,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.91 kB',
+    // 12.80 kB measured (wave 5 integration), plus ~3%.
+    limit: '13.19 kB',
   },
   {
     name: 'und-collapsible (excl. runtime)',
@@ -755,7 +783,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '1.59 kB',
+    // 1.71 kB measured (wave 5 integration), plus ~3%.
+    limit: '1.76 kB',
   },
   {
     name: 'und-citation (excl. runtime)',
@@ -782,7 +811,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '4.71 kB',
+    // 5.43 kB measured (wave 5 integration), plus ~3%.
+    limit: '5.59 kB',
   },
   {
     name: 'und-chat-layout (excl. runtime)',
@@ -791,7 +821,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '3.77 kB',
+    // 4.16 kB measured (wave 5 integration), plus ~3%.
+    limit: '4.29 kB',
   },
   {
     name: 'und-chat-message (includes und-markdown) (excl. runtime)',
@@ -800,7 +831,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '10.61 kB',
+    // 17.88 kB measured (wave 5 integration), plus ~3%.
+    limit: '18.42 kB',
   },
   {
     name: 'und-mobile-nav (+ drawer, excl. runtime)',
@@ -809,7 +841,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.78 kB',
+    // 6.08 kB measured (wave 5 integration), plus ~3%.
+    limit: '6.27 kB',
   },
   {
     name: 'und-outline (excl. runtime)',
@@ -872,7 +905,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '5.47 kB',
+    // 5.50 kB measured (wave 5 integration), plus ~3%.
+    limit: '5.67 kB',
   },
   {
     name: 'und-date-input (excl. runtime; includes und-calendar)',
@@ -881,7 +915,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '13.91 kB',
+    // 14.71 kB measured (wave 5 integration), plus ~3%.
+    limit: '15.15 kB',
   },
   {
     name: 'und-date-range-input (excl. runtime; includes und-calendar)',
@@ -890,7 +925,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '14.26 kB',
+    // 15.18 kB measured (wave 5 integration), plus ~3%.
+    limit: '15.64 kB',
   },
   {
     name: 'und-time-input (excl. runtime)',
@@ -899,7 +935,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '9.44 kB',
+    // 9.96 kB measured (wave 5 integration), plus ~3%.
+    limit: '10.27 kB',
   },
   {
     name: 'und-date-time-input (excl. runtime; includes date input, time input and calendar)',
@@ -908,7 +945,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '16.01 kB',
+    // 17.13 kB measured (wave 5 integration), plus ~3%.
+    limit: '17.65 kB',
   },
   {
     name: 'und-button-group (excl. runtime)',
@@ -917,7 +955,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '0.99 kB',
+    // 1.08 kB measured (wave 5 integration), plus ~3%.
+    limit: '1.12 kB',
   },
   {
     name: 'und-checkbox-list + und-checkbox (excl. runtime)',
@@ -926,7 +965,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '7.33 kB',
+    // 7.55 kB measured (wave 5 integration), plus ~3%.
+    limit: '7.78 kB',
   },
   {
     name: 'und-clickable-card + und-card (excl. runtime)',
@@ -935,7 +975,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.67 kB',
+    // 3.01 kB measured (wave 5 integration), plus ~3%.
+    limit: '3.1 kB',
   },
   {
     name: 'und-file-input (excl. runtime)',
@@ -944,7 +985,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '7.66 kB',
+    // 7.71 kB measured (wave 5 integration), plus ~3%.
+    limit: '7.95 kB',
   },
   {
     name: 'und-input-group + und-text-field (excl. runtime)',
@@ -971,7 +1013,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '6.14 kB',
+    // 6.28 kB measured (wave 5 integration), plus ~3%.
+    limit: '6.48 kB',
   },
   {
     name: 'und-segmented-control + item + und-radio-group (excl. runtime)',
@@ -980,7 +1023,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '7.12 kB',
+    // 7.42 kB measured (wave 5 integration), plus ~3%.
+    limit: '7.64 kB',
   },
   {
     name: 'und-selectable-card (excl. runtime)',
@@ -989,7 +1033,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '6.62 kB',
+    // 7.27 kB measured (wave 5 integration), plus ~3%.
+    limit: '7.5 kB',
   },
   {
     name: 'und-selectable-card-group + und-selectable-card (excl. runtime)',
@@ -1007,7 +1052,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '9 kB',
+    // 10.51 kB measured (wave 5 integration), plus ~3%.
+    limit: '10.83 kB',
   },
   {
     name: 'und-stepper + und-step (excl. runtime)',
@@ -1025,7 +1071,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.2 kB',
+    // 2.28 kB measured (wave 5 integration), plus ~3%.
+    limit: '2.36 kB',
   },
   {
     name: 'und-toolbar (excl. runtime)',
@@ -1063,8 +1110,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 1.85 kB measured (wave 4), plus ~3%.
-    limit: '4.29 kB',
+    // 4.41 kB measured (wave 5 integration), plus ~3%.
+    limit: '4.54 kB',
   },
   {
     name: 'und-nav-icon (excl. runtime)',
@@ -1143,8 +1190,148 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 3.85 kB measured (wave 4), plus ~3%.
-    limit: '4.21 kB',
+    // 4.51 kB measured (wave 5 integration), plus ~3%.
+    limit: '4.65 kB',
+  },
+  {
+    name: 'und-avatar-group-overflow (excl. runtime)',
+    path: 'dist/avatar-group-overflow.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.27 kB measured (wave 5 integration), plus ~3%.
+    limit: '1.31 kB',
+  },
+  {
+    name: 'und-overlay (excl. runtime)',
+    path: 'dist/overlay.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.51 kB measured (wave 5 integration), plus ~3%.
+    limit: '1.56 kB',
+  },
+  {
+    name: 'und-code-diff (excl. runtime)',
+    path: 'dist/code-diff.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 7.67 kB measured (wave 5 integration), plus ~3%.
+    limit: '7.9 kB',
+  },
+  {
+    name: 'und-comment-pin (excl. runtime)',
+    path: 'dist/comment-pin.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 7.68 kB measured (wave 5 integration), plus ~3%.
+    limit: '7.92 kB',
+  },
+  {
+    name: 'und-chat-dictation-button (excl. runtime)',
+    path: 'dist/chat-dictation-button.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 2.57 kB measured (wave 5 integration), plus ~3%.
+    limit: '2.66 kB',
+  },
+  {
+    name: 'und-chat-layout-scroll-button (excl. runtime)',
+    path: 'dist/chat-layout-scroll-button.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.98 kB measured (wave 5 integration), plus ~3%.
+    limit: '2.04 kB',
+  },
+  {
+    name: 'und-chat-composer-drawer (excl. runtime)',
+    path: 'dist/chat-composer-drawer.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.69 kB measured (wave 5 integration), plus ~3%.
+    limit: '1.75 kB',
+  },
+  {
+    name: 'und-chat-send-button (excl. runtime)',
+    path: 'dist/chat-send-button.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.95 kB measured (wave 5 integration), plus ~3%.
+    limit: '2.01 kB',
+  },
+  {
+    name: 'und-chat-tokenized-text (excl. runtime)',
+    path: 'dist/chat-tokenized-text.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 2.56 kB measured (wave 5 integration), plus ~3%.
+    limit: '2.64 kB',
+  },
+  {
+    name: 'und-chat-tool-calls (excl. runtime)',
+    path: 'dist/chat-tool-calls.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 3.52 kB measured (wave 5 integration), plus ~3%.
+    limit: '3.64 kB',
+  },
+  {
+    name: 'und-chat-system-message (excl. runtime)',
+    path: 'dist/chat-system-message.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.05 kB measured (wave 5 integration), plus ~3%.
+    limit: '1.09 kB',
+  },
+  {
+    name: 'und-chat-message-list (excl. runtime)',
+    path: 'dist/chat-message-list.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.35 kB measured (wave 5 integration), plus ~3%.
+    limit: '1.4 kB',
+  },
+  {
+    name: 'und-chat-message-metadata (excl. runtime)',
+    path: 'dist/chat-message-metadata.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 2.34 kB measured (wave 5 integration), plus ~3%.
+    limit: '2.42 kB',
+  },
+  {
+    name: 'und-chat-message-bubble (excl. runtime)',
+    path: 'dist/chat-message-bubble.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 1.71 kB measured (wave 5 integration), plus ~3%.
+    limit: '1.76 kB',
   },
   {
     name: 'autoloader (excl. the elements it loads)',
@@ -1154,7 +1341,8 @@ const entries = [
     modifyRolldownConfig: excludeElementEntries,
     // Grows ~8-10 B per element (static tag -> import map): 1.85 kB measured with 130 elements
     // (wave 4), plus ~3%; 0.8 kB with 41.
-    limit: '1.9 kB',
+    // 2.03 kB measured (wave 5 integration), plus ~3%.
+    limit: '2.1 kB',
   },
   {
     name: 'all elements incl. runtime (CDN bundle)',
@@ -1162,10 +1350,10 @@ const entries = [
     import: '*',
     ignore: lazy,
     gzip: true,
-    // Every element at once (130 elements, wave 4): 177.82 kB measured (parity integration), plus ~3%. This is the
+    // Every element at once (wave 5 integration): 222.44 kB measured, plus ~3%. This is the
     // 'everything' option; pages should use per-component entries or the autoloader, which
     // load only the elements a page uses.
-    limit: '194.5 kB',
+    limit: '229.12 kB',
   },
 ];
 

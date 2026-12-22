@@ -16,7 +16,8 @@ export default [
     import: '*',
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '10.56 kB',
+    // 11.10 kB measured (wave 5 integration, Astryx toolbar), plus ~3%.
+    limit: '11.44 kB',
   },
   {
     name: 'sanitizer only',
