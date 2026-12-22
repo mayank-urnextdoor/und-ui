@@ -1,5 +1,5 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-import { css, html, nothing, type TemplateResult } from 'lit';
+import { css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 
 export type SpinnerSize = 'sm' | 'md' | 'lg' | 'xl';
@@ -16,6 +16,9 @@ export type SpinnerShade = 'default' | 'subtle' | 'on-media' | 'inherit';
  * @tag und-spinner
  *
  * @csspart base - The spinning ring.
+ * @csspart label - The visible label (with `show-label` or slotted content).
+ *
+ * @slot - Rich visible label content, shown under the ring.
  *
  * @cssprop [--und-spinner-size] - Outer diameter at md (17px).
  * @cssprop [--und-spinner-size-sm] - Outer diameter at sm (12px).
@@ -34,6 +37,7 @@ export class UndSpinner extends UndElement {
     shade: { reflect: true },
     label: {},
     decorative: { type: Boolean, reflect: true },
+    showLabel: { type: Boolean, reflect: true, attribute: 'show-label' },
   };
 
   static override styles = css`
@@ -44,6 +48,25 @@ export class UndSpinner extends UndElement {
       }
 
       :host([hidden]) {
+        display: none;
+      }
+
+      /* A visible label (show-label or slotted content) sits under the ring. */
+      :host(:state(labelled)) {
+        flex-direction: column;
+        gap: var(--und-space-2, 0.5rem);
+        align-items: center;
+      }
+
+      .label {
+        color: var(--und-fg-default, #000);
+        font-size: var(--und-text-body-size, 0.875rem);
+        font-weight: var(--und-font-weight-bold, 700);
+        line-height: var(--und-text-body-lh, 1.4286);
+        text-align: center;
+      }
+
+      .label[hidden] {
         display: none;
       }
 
@@ -182,12 +205,38 @@ export class UndSpinner extends UndElement {
    */
   declare decorative: boolean;
 
+  /**
+   * Shows the `label` text under the ring. Rich content (a title and a
+   * hint) can be slotted instead; the `label` attribute stays the spoken name.
+   * @attr show-label
+   */
+  declare showLabel: boolean;
+
+  #slotted = false;
+
   constructor() {
     super();
     this.size = 'md';
     this.shade = 'default';
     this.label = 'Loading';
     this.decorative = false;
+    this.showLabel = false;
+  }
+
+  #onSlotChange = (event: Event): void => {
+    const slot = event.target as HTMLSlotElement;
+    const filled = slot
+      .assignedNodes({ flatten: true })
+      .some((node) => node.nodeType === 1 || node.textContent?.trim());
+    if (filled !== this.#slotted) {
+      this.#slotted = filled;
+      this.requestUpdate();
+    }
+  };
+
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated(changed);
+    this.setCustomState('labelled', this.showLabel || this.#slotted);
   }
 
   protected override render(): TemplateResult {
@@ -197,6 +246,11 @@ export class UndSpinner extends UndElement {
       role=${this.decorative ? nothing : 'status'}
       aria-label=${this.decorative ? nothing : this.label}
       aria-hidden=${this.decorative ? 'true' : nothing}
+    ></span
+    ><span part="label" class="label" aria-hidden="true" ?hidden=${!this.showLabel && !this.#slotted}
+      >${this.showLabel && !this.#slotted ? this.label : nothing}<slot
+        @slotchange=${this.#onSlotChange}
+      ></slot
     ></span>`;
   }
 }

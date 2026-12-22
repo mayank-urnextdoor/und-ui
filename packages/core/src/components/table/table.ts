@@ -49,8 +49,58 @@ export interface TableExpandDetail {
   expanded: boolean;
 }
 
-const SELECT_ROW = 'input[data-select-row]';
-const SELECT_ALL = 'input[data-select-all]';
+/** A native checkbox or an `und-checkbox` (anything with `checked`, `disabled` and `value`). */
+const SELECT_ROW = 'input[data-select-row], und-checkbox[data-select-row]';
+const SELECT_ALL = 'input[data-select-all], und-checkbox[data-select-all]';
+const SORT_ICON = '[data-und-sort-icon]';
+const SVG_NS = 'http://www.w3.org/2000/svg';
+/** Lucide arrow glyphs (ISC, (c) Lucide Contributors): sorted up, sorted down, sortable. */
+const SORT_GLYPHS: Record<string, string[]> = {
+  ascending: ['m5 12 7-7 7 7', 'M12 19V5'],
+  descending: ['M12 5v14', 'm19 12-7 7-7-7'],
+  none: ['m21 16-4 4-4-4', 'M17 20V4', 'm3 8 4-4 4 4', 'M7 4v16'],
+};
+
+const EXPANDERS = 'button[data-expand], button[data-expand-all]';
+
+/** A Lucide chevron-right (ISC), turned by CSS for the expanded state. */
+function chevron(): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  const attributes: Record<string, string> = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': '2',
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true',
+    focusable: 'false',
+  };
+  for (const [name, value] of Object.entries(attributes)) svg.setAttribute(name, value);
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.setAttribute('d', 'm9 18 6-6-6-6');
+  svg.append(path);
+  return svg;
+}
+
+interface SelectBox {
+  checked: boolean;
+  disabled: boolean;
+  value: string;
+  indeterminate?: boolean;
+}
+
+type WidthSpec = { px: number } | { fr: number } | { pct: number };
+
+/** Parses a `data-width` value: `80px` (fixed), `2fr` or `2` (a share of the rest), `25%`. */
+function parseWidth(value: string | undefined): WidthSpec | undefined {
+  const match = /^\s*(\d+(?:\.\d+)?)\s*(px|fr|%)?\s*$/.exec(value ?? '');
+  if (!match) return undefined;
+  const n = Number(match[1]);
+  if (match[2] === 'px') return { px: n };
+  if (match[2] === '%') return { pct: n };
+  return { fr: n };
+}
 const RESIZER = '[data-und-resizer]';
 /** Pixels per arrow key press on a resize handle (Shift multiplies it). */
 const RESIZE_STEP = 16;
@@ -103,7 +153,15 @@ const sortValue = (cell: HTMLTableCellElement | undefined): string =>
  * Expandable and tree rows: a `<button data-expand aria-expanded="false">` in
  * a row toggles the rows whose `data-parent` is that row's `id` (detail rows
  * and child rows, to any depth). Child rows carry `data-level` (2, 3, ...);
- * mark the cell to indent with `data-tree-cell`. This stays a plain table,
+ * mark the cell to indent with `data-tree-cell`, and give leaf rows a
+ * `<span data-tree-spacer>` so their text lines up. An empty button gets a
+ * chevron. A `<button data-expand-all>` in the header expands or collapses
+ * every row.
+ *
+ * Column widths: `data-width` on `<col>` elements (or header cells) takes
+ * `80px`, `2fr` (or `2`) or `25%`. Cells align with `data-align="end"` or
+ * `"center"`. Sortable headers get an arrow icon; selection checkboxes may be
+ * `und-checkbox` elements. This stays a plain table,
  * not a treegrid: `aria-level` is not allowed on rows of a table, so the level
  * is conveyed by indentation and by each button's `aria-expanded` state.
  *
@@ -153,6 +211,7 @@ export class UndTable extends UndElement {
     label: {},
     density: { reflect: true },
     bare: { type: Boolean, reflect: true },
+    framed: { type: Boolean, reflect: true },
     striped: { type: Boolean, reflect: true },
     hoverable: { type: Boolean, reflect: true },
     columnDividers: { type: Boolean, reflect: true, attribute: 'column-dividers' },
@@ -206,10 +265,17 @@ export class UndTable extends UndElement {
   declare stickyHeader: boolean;
 
   /**
-   * Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card.
+   * Keeps the table without a card even when `framed` is set (the default look since 0.5).
    * @attr bare
    */
   declare bare: boolean;
+
+  /**
+   * Draws a rounded card (border, radius, surface) around the table. Off by
+   * default, as in Astryx: the table sits on its container.
+   * @attr framed
+   */
+  declare framed: boolean;
 
   /**
    * Keeps the first column visible while the region scrolls horizontally.
@@ -275,6 +341,7 @@ export class UndTable extends UndElement {
     super();
     this.density = 'comfortable';
     this.bare = false;
+    this.framed = false;
     this.striped = false;
     this.hoverable = false;
     this.columnDividers = false;
@@ -380,13 +447,121 @@ export class UndTable extends UndElement {
     }
   }
 
-  /** Re-applies selection, expanded rows and resize handles to the table. */
+  /** Re-applies selection, expanded rows, sort icons, widths and resize handles to the table. */
   #syncFeatures(): void {
     if (isServer || !this.table) return;
     this.#syncRows();
     this.#syncColumns();
     this.#syncSelection();
+    this.#syncSortIcons();
+    this.#syncExpanders();
+    this.#syncWidths();
     this.#syncHandles();
+  }
+
+  /** Draws a chevron in each empty disclosure button (`data-expand`, `data-expand-all`). */
+  #syncExpanders(): void {
+    for (const button of this.querySelectorAll<HTMLElement>(EXPANDERS)) {
+      if (button.querySelector('svg')) continue;
+      if (button.textContent?.trim()) continue;
+      button.append(chevron());
+    }
+    const all = this.querySelector<HTMLElement>('button[data-expand-all]');
+    if (all) {
+      const toggles = [...this.querySelectorAll<HTMLElement>('button[data-expand]')];
+      const open = toggles.length > 0 && toggles.every((t) => t.getAttribute('aria-expanded') === 'true');
+      if (all.getAttribute('aria-expanded') !== String(open)) all.setAttribute('aria-expanded', String(open));
+    }
+  }
+
+  /** Expands every row when any is collapsed, otherwise collapses them all. */
+  #toggleAll(): void {
+    const toggles = [...this.querySelectorAll<HTMLElement>('button[data-expand]')];
+    const open = !toggles.every((t) => t.getAttribute('aria-expanded') === 'true');
+    for (const toggle of toggles) toggle.setAttribute('aria-expanded', String(open));
+    this.#syncRows();
+    this.#syncExpanders();
+    for (const toggle of toggles) {
+      this.emit<TableExpandDetail>('und-expand-change', {
+        id: toggle.closest('tr')?.id ?? '',
+        expanded: open,
+      });
+    }
+  }
+
+  /**
+   * Gives each sortable header button an arrow: up or down on the sorted
+   * column, a muted up-down pair on the others. Built with DOM APIs (no HTML
+   * strings) and hidden from assistive technology (`aria-sort` says it).
+   */
+  #syncSortIcons(): void {
+    const head = this.table?.tHead;
+    if (!head) return;
+    for (const th of head.querySelectorAll<HTMLTableCellElement>(':scope > tr > th[aria-sort]')) {
+      const button = th.querySelector<HTMLButtonElement>(':scope > button');
+      if (!button) continue;
+      const state = th.getAttribute('aria-sort') ?? 'none';
+      const key = state === 'ascending' || state === 'descending' ? state : 'none';
+      let icon = button.querySelector<HTMLElement>(`:scope > ${SORT_ICON}`);
+      if (icon?.dataset.undSortIcon === key) continue;
+      if (!icon) {
+        icon = document.createElement('span');
+        icon.setAttribute('aria-hidden', 'true');
+        button.append(icon);
+      }
+      icon.dataset.undSortIcon = key;
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      const attributes: Record<string, string> = {
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': '2',
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        focusable: 'false',
+      };
+      for (const [name, value] of Object.entries(attributes)) svg.setAttribute(name, value);
+      for (const d of SORT_GLYPHS[key] ?? []) {
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', d);
+        svg.append(path);
+      }
+      icon.replaceChildren(svg);
+    }
+  }
+
+  /**
+   * Column widths from `data-width` on `<col>` elements (or on the last
+   * header row's cells), as Astryx's column widths: `80px` is fixed, `2fr`
+   * (or `2`) is a share of the table, `25%` a percentage. Columns without one
+   * take `1fr`. Shares become percentages of a fixed table layout, so the
+   * table fills its container and the fixed columns keep their size.
+   * Resizing takes over once the user drags a column.
+   */
+  #syncWidths(): void {
+    const table = this.table;
+    if (!table || this.#fixed) return;
+    const head = table.tHead?.rows.item(table.tHead.rows.length - 1);
+    const cols = [...table.querySelectorAll<HTMLElement>(':scope > colgroup > col')];
+    const targets: HTMLElement[] = cols.length ? cols : [...(head?.cells ?? [])];
+    const specs = targets.map((el) => parseWidth(el.dataset.width));
+    if (!specs.some(Boolean)) return;
+    const hidden = this.#hidden;
+    let shares = 0;
+    specs.forEach((spec, index) => {
+      if (!hidden.has(index) && (!spec || 'fr' in spec)) shares += spec ? spec.fr : 1;
+    });
+    specs.forEach((spec, index) => {
+      const el = targets[index];
+      if (!el) return;
+      let value: string;
+      if (hidden.has(index)) value = '0px';
+      else if (spec && 'px' in spec) value = `${spec.px}px`;
+      else if (spec && 'pct' in spec) value = `${spec.pct}%`;
+      else value = `${(((spec?.fr ?? 1) / shares) * 100).toFixed(4)}%`;
+      if (el.style.inlineSize !== value) el.style.inlineSize = value;
+    });
+    if (table.style.tableLayout !== 'fixed') table.style.tableLayout = 'fixed';
   }
 
   /** The selected row values, in document order. */
@@ -396,21 +571,22 @@ export class UndTable extends UndElement {
 
   /** Unchecks every row and the select-all checkbox. */
   clearSelection(): void {
-    for (const box of this.querySelectorAll<HTMLInputElement>(`${SELECT_ROW}, ${SELECT_ALL}`)) {
+    for (const box of this.querySelectorAll<Element & SelectBox>(`${SELECT_ROW}, ${SELECT_ALL}`)) {
       box.checked = false;
     }
     this.#syncSelection();
   }
 
   #syncSelection(): void {
-    const boxes = [...this.querySelectorAll<HTMLInputElement>(SELECT_ROW)];
+    const boxes = [...this.querySelectorAll<Element & SelectBox>(SELECT_ROW)];
     const checked = boxes.filter((box) => box.checked);
     const enabled = boxes.filter((box) => !box.disabled);
     for (const box of boxes) box.closest('tr')?.toggleAttribute('data-selected', box.checked);
-    for (const all of this.querySelectorAll<HTMLInputElement>(SELECT_ALL)) {
+    for (const all of this.querySelectorAll<Element & SelectBox>(SELECT_ALL)) {
       const full = enabled.length > 0 && enabled.every((box) => box.checked);
-      all.checked = full;
-      all.indeterminate = checked.length > 0 && !full;
+      const mixed = checked.length > 0 && !full;
+      if (all.checked !== full) all.checked = full;
+      if (all.indeterminate !== mixed) all.indeterminate = mixed;
     }
     const values = checked.map((box) => box.value);
     const changed = values.join('\u0000') !== this.#selected.join('\u0000');
@@ -424,11 +600,13 @@ export class UndTable extends UndElement {
   #onChange = (event: Event): void => {
     const target = event.target;
     if (!(target instanceof HTMLInputElement)) return;
-    if (target.matches(SELECT_ALL)) {
-      for (const box of this.querySelectorAll<HTMLInputElement>(SELECT_ROW)) {
-        if (!box.disabled) box.checked = target.checked;
+    // The native box itself, or the und-checkbox that wraps it.
+    if (target.closest(SELECT_ALL)) {
+      const on = target.checked;
+      for (const box of this.querySelectorAll<Element & SelectBox>(SELECT_ROW)) {
+        if (!box.disabled) box.checked = on;
       }
-    } else if (!target.matches(SELECT_ROW)) {
+    } else if (!target.closest(SELECT_ROW)) {
       return;
     }
     this.#syncSelection();
@@ -668,6 +846,11 @@ export class UndTable extends UndElement {
     const expander = target.closest<HTMLElement>('button[data-expand]');
     if (expander) {
       this.#toggleRow(expander);
+      this.#syncExpanders();
+      return;
+    }
+    if (target.closest('button[data-expand-all]')) {
+      this.#toggleAll();
       return;
     }
     if (!table.tHead) return;
@@ -690,6 +873,7 @@ export class UndTable extends UndElement {
     header.setAttribute('aria-sort', direction);
     const column = columnOf(header);
     const label = button.textContent?.trim() ?? '';
+    this.#syncSortIcons();
     const detail: TableSortDetail = { key: button.dataset.sortKey ?? label, direction, column };
     if (this.emit('und-sort', detail, { cancelable: true })) {
       this.#sortRows(table, column, direction);

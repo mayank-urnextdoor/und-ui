@@ -264,7 +264,7 @@ export class UndListItem extends UndElement {
       }
 
       :host([selected]) .item {
-        background: var(--und-list-item-selected-bg, var(--und-accent-bg, #e6e5fd));
+        background: var(--und-list-item-selected-bg, var(--und-bg-hover, #0000000d));
       }
 
       :host([disabled]) .item {
