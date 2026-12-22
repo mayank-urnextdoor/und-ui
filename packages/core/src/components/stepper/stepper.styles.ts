@@ -10,7 +10,7 @@ export const stepperStyles = css`
     :host {
       display: flex;
       flex-flow: row wrap;
-      gap: var(--und-stepper-gap, var(--und-space-2, 0.5rem));
+      gap: var(--und-stepper-gap, var(--und-space-1, 0.25rem));
       margin: 0;
       padding: 0;
     }
@@ -19,8 +19,79 @@ export const stepperStyles = css`
       flex-direction: column;
     }
 
+    :host([indicator-position='on-track']) {
+      gap: 0;
+    }
+
     :host([hidden]) {
       display: none;
+    }
+
+    :host([collapsed]) {
+      position: relative;
+      flex-wrap: nowrap;
+      padding-block-start: calc(var(--und-stepper-rail-width, 0.25rem) + var(--und-space-2, 0.5rem));
+    }
+
+    .rails {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      display: flex;
+      gap: var(--und-space-1, 0.25rem);
+    }
+
+    .rail {
+      flex: 1;
+      block-size: var(--und-stepper-rail-width, 0.25rem);
+      border-radius: var(--und-radius-full, 9999px);
+      background: color-mix(in srgb, var(--und-fg-default, #000) 8%, transparent);
+    }
+
+    .rail.on {
+      background: var(--und-color-neutral, #1b1b1b);
+    }
+
+    .nav {
+      position: absolute;
+      inset-block-start: 50%;
+      display: grid;
+      place-items: center;
+      inline-size: var(--und-size-element-sm, 1.75rem);
+      block-size: var(--und-size-element-sm, 1.75rem);
+      padding: 0;
+      border: 0;
+      border-radius: var(--und-radius-element, 0.5rem);
+      background: transparent;
+      color: var(--und-fg-default, #1a1d21);
+      cursor: pointer;
+    }
+
+    .nav:disabled {
+      opacity: var(--und-disabled-opacity, 0.55);
+      cursor: default;
+    }
+
+    .nav.prev {
+      inset-inline-start: 0;
+    }
+
+    .nav.next {
+      inset-inline-end: 0;
+    }
+
+    .nav svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    :host(:dir(rtl)) .nav svg {
+      transform: scaleX(-1);
     }
   }
 `;
@@ -28,29 +99,29 @@ export const stepperStyles = css`
 export const stepStyles = css`
   @layer und.components {
     :host {
-      --_rail: var(--und-border-default, #c8c9d1);
-      --_marker-bg: var(--und-stepper-marker-bg, var(--und-bg-muted, #eceef2));
-      --_marker-fg: var(--und-fg-muted, #62646e);
+      --_rail: color-mix(in srgb, var(--und-fg-default, #000) 8%, transparent);
+      --_mark: var(--und-color-neutral, #1b1b1b);
 
       box-sizing: border-box;
       display: block;
-      flex: 1 1 var(--und-step-min-inline-size, 6rem);
+      flex: 1 1 var(--und-step-min-inline-size, 0);
       min-inline-size: 0;
       position: relative;
-      padding-block-start: calc(
-        var(--und-stepper-rail-width, 0.25rem) + var(--und-space-2, 0.5rem)
-      );
-      color: var(--und-fg-muted, #62646e);
-      font-size: var(--und-text-body-md-size, 1rem);
-      line-height: var(--und-text-body-md-lh, 1.5);
+      padding-block-start: calc(var(--und-stepper-rail-width, 0.25rem) + 2px);
+      color: var(--und-fg-muted, #474747);
+      font-size: var(--und-text-label-md-size, 0.875rem);
+      line-height: 1.4286;
+    }
+
+    :host([hidden]),
+    :host([hidden-step]) {
+      display: none;
     }
 
     :host([orientation='vertical']) {
       flex: none;
       padding-block: 0;
-      padding-inline-start: calc(
-        var(--und-stepper-rail-width, 0.25rem) + var(--und-space-2, 0.5rem)
-      );
+      padding-inline-start: calc(var(--und-stepper-rail-width, 0.25rem) + 2px);
     }
 
     :host::before {
@@ -70,44 +141,55 @@ export const stepStyles = css`
       block-size: auto;
     }
 
-    :host([hidden]) {
+    :host([collapsed-host])::before,
+    :host([on-track])::before {
       display: none;
     }
 
+    :host([on-track]) {
+      padding: 0;
+    }
+
+    :host([collapsed-host]) {
+      padding-block-start: calc(var(--und-stepper-rail-width, 0.25rem) + 2px);
+      padding-inline: var(--und-size-element-sm, 1.75rem);
+    }
+
+    :host([collapsed-host]) .control {
+      justify-content: center;
+      text-align: center;
+    }
+
+    :host([collapsed-host]) .text {
+      align-items: center;
+    }
+
     :host([state='complete']),
-    :host([state='current']) {
-      --_rail: var(--und-bg-inverse, #23252c);
-    }
-
-    :host([state='complete']) {
-      --_marker-bg: var(--und-bg-inverse, #23252c);
-      --_marker-fg: var(--und-fg-inverse, #fcfdfe);
-    }
-
-    :host([state='current']) {
-      --_marker-bg: var(--und-bg-inverse, #23252c);
-      --_marker-fg: var(--und-fg-inverse, #fcfdfe);
-
-      color: var(--und-fg-default, #23252c);
-    }
-
+    :host([state='current']),
     :host([state='error']) {
-      --_rail: var(--und-status-danger-fg, #b81e27);
-      --_marker-bg: var(--und-status-danger-fg, #b81e27);
-      --_marker-fg: var(--und-fg-inverse, #fcfdfe);
+      --_rail: var(--und-color-neutral, #1b1b1b);
+    }
 
-      color: var(--und-fg-default, #23252c);
+    :host([state='current']),
+    :host([state='error']) {
+      color: var(--und-fg-default, #000);
+    }
+
+    :host([status='success']),
+    :host([status='accent']) {
+      color: var(--und-fg-default, #000);
     }
 
     .control {
       box-sizing: border-box;
       display: flex;
-      gap: var(--und-gap-inline-sm, 0.5rem);
+      gap: var(--und-space-2, 0.5rem);
       align-items: flex-start;
       inline-size: 100%;
       margin: 0;
-      padding: 0;
+      padding: var(--und-space-2, 0.5rem);
       border: 0;
+      border-radius: var(--und-radius-element, 0.625rem);
       background: transparent;
       color: inherit;
       font: inherit;
@@ -118,13 +200,13 @@ export const stepStyles = css`
       cursor: pointer;
     }
 
-    button.control:hover .label {
-      text-decoration: underline;
+    button.control:hover {
+      background: var(--und-bg-hover, rgb(0 0 0 / 5%));
     }
 
     button.control:focus-visible {
-      outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
-      outline-offset: var(--und-focus-offset, 2px);
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #4b4dd5);
+      outline-offset: var(--und-focus-ring-offset, 2px);
     }
 
     .marker {
@@ -134,14 +216,32 @@ export const stepStyles = css`
       place-items: center;
       inline-size: var(--und-step-marker-size, 1rem);
       block-size: var(--und-step-marker-size, 1rem);
-      border: 0;
+      margin-block-start: 2px;
       border-radius: 50%;
-      background: var(--_marker-bg);
-      color: var(--_marker-fg);
-      font-size: var(--und-step-marker-font-size, 0.625rem);
+      background: var(--und-bg-canvas, #f1f1f1);
+      color: var(--und-fg-muted, #474747);
+      font-size: 0.625rem;
       font-variant-numeric: tabular-nums;
       font-weight: var(--und-font-weight-semibold, 600);
-      line-height: 1.4286;
+      line-height: 1;
+    }
+
+    :host([indicator='number'][state='complete']) .marker,
+    :host([indicator='number'][state='current']) .marker {
+      background: var(--und-color-neutral, #1b1b1b);
+      color: var(--und-color-on-neutral, #fff);
+    }
+
+    :host([indicator='auto']) .marker:has(.icon),
+    :host(:not([indicator])) .marker:has(.icon),
+    .marker:has(slot) {
+      background: transparent;
+      color: var(--_mark);
+    }
+
+    ::slotted([slot='indicator']) {
+      inline-size: 1rem;
+      block-size: 1rem;
     }
 
     .icon {
@@ -151,14 +251,44 @@ export const stepStyles = css`
       stroke: currentcolor;
       stroke-linecap: round;
       stroke-linejoin: round;
+    }
+
+    .icon .fill {
+      fill: currentcolor;
+      stroke: none;
+    }
+
+    .icon .stroke {
       stroke-width: 2;
+    }
+
+    .icon .check {
+      stroke: var(--und-bg-canvas, #f1f1f1);
+      stroke-width: 1.6;
+    }
+
+    .icon.ring {
+      stroke-width: 1.4;
+    }
+
+    :host([status='success']) .marker:has(.icon) {
+      color: var(--und-status-success-fg, #2f7d33);
+    }
+
+    :host([status='error']) .marker:has(.icon) {
+      color: var(--und-status-danger-fg, #c9303a);
     }
 
     .text {
       display: flex;
       flex-direction: column;
       min-inline-size: 0;
-      padding-block-start: 0;
+    }
+
+    .head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--und-space-2, 0.5rem);
     }
 
     .label {
@@ -166,19 +296,40 @@ export const stepStyles = css`
       overflow-wrap: anywhere;
     }
 
-    :host([state='current']) .label {
+    :host([state='current']) .label,
+    :host([status='accent']) .label {
       font-weight: var(--und-font-weight-semibold, 600);
     }
 
+    .optional {
+      display: inline-flex;
+      gap: var(--und-space-2, 0.5rem);
+      color: var(--und-fg-muted, #474747);
+    }
+
     .description {
-      color: var(--und-fg-muted, #62646e);
-      font-size: var(--und-text-body-sm-size, 0.875rem);
-      line-height: var(--und-text-body-sm-lh, 1.45);
+      color: var(--und-fg-muted, #474747);
+      font-size: var(--und-text-caption-size, 0.75rem);
+      line-height: 1.3333;
       overflow-wrap: anywhere;
     }
 
     .description:empty {
       display: none;
+    }
+
+    .content {
+      padding-inline: var(--und-space-2, 0.5rem);
+    }
+
+    .content:not(:has(::slotted(*))) {
+      display: none;
+    }
+
+    ::slotted([slot='content']) {
+      display: block;
+      padding-inline-start: calc(1rem + var(--und-space-2, 0.5rem));
+      padding-block-end: var(--und-space-2, 0.5rem);
     }
 
     .status {
@@ -193,8 +344,65 @@ export const stepStyles = css`
       white-space: nowrap;
     }
 
-    :host([orientation='vertical']) .control {
-      padding-block: var(--und-space-2, 0.5rem);
+    /* On-track: indicators joined by a connector line. */
+    .track {
+      display: flex;
+      flex: none;
+      align-items: center;
+    }
+
+    .seg {
+      flex: 1;
+      background: color-mix(in srgb, var(--und-fg-default, #000) 8%, transparent);
+    }
+
+    .seg[hidden] {
+      visibility: hidden;
+      display: block;
+    }
+
+    :host([state='complete']) .seg.before,
+    :host([state='current']) .seg.before,
+    :host([state='complete']) .seg.after {
+      background: var(--und-color-neutral, #1b1b1b);
+    }
+
+    :host([on-track][orientation='horizontal']) .control {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--und-space-2, 0.5rem);
+    }
+
+    :host([on-track][orientation='horizontal']) .track .seg {
+      block-size: var(--und-stepper-rail-width, 0.25rem);
+    }
+
+    :host([on-track][orientation='horizontal']) .marker {
+      margin: 0 0 0 0;
+    }
+
+    :host([on-track][orientation='horizontal']) .text {
+      align-items: center;
+      text-align: center;
+    }
+
+    :host([on-track][orientation='vertical']) .track {
+      flex-direction: column;
+      align-self: stretch;
+      margin-block: calc(-1 * var(--und-space-2, 0.5rem));
+    }
+
+    :host([on-track][orientation='vertical']) .track .seg {
+      inline-size: var(--und-stepper-rail-width, 0.25rem);
+    }
+
+    :host([on-track][orientation='vertical']) .seg.before {
+      flex: none;
+      block-size: var(--und-space-2, 0.5rem);
+    }
+
+    :host([on-track][orientation='vertical']) .marker {
+      margin: 0;
     }
 
     @media (pointer: coarse) {
@@ -204,7 +412,8 @@ export const stepStyles = css`
     }
 
     @media (forced-colors: active) {
-      :host::before {
+      :host::before,
+      .seg {
         background: CanvasText;
       }
 
@@ -214,21 +423,8 @@ export const stepStyles = css`
       }
 
       .marker {
-        outline: 1px solid CanvasText;
-        outline-offset: -1px;
-        background: Canvas;
-        color: CanvasText;
         forced-color-adjust: none;
-      }
-
-      :host([state='complete']) .marker {
-        background: Highlight;
-        color: HighlightText;
-      }
-
-      :host([state='current']) .marker {
-        outline: var(--und-border-width-thick, 2px) solid Highlight;
-        outline-offset: calc(-1 * var(--und-border-width-thick, 2px) * 2);
+        color: CanvasText;
       }
 
       button.control:focus-visible {
