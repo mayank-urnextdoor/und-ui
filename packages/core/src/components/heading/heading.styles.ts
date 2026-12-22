@@ -79,21 +79,21 @@ export const headingStyles = css`
     }
 
     .type-display-1 {
-      --_size: var(--und-text-display-2xl-size, 2.625rem);
+      --_size: var(--und-type-display-1-size, 2.625rem);
       --_lh: 1.2381;
       --_lh-indic: var(--und-text-display-2xl-lh-indic, 1.35);
       --_weight: var(--und-font-weight-regular, 400);
     }
 
     .type-display-2 {
-      --_size: var(--und-text-display-xl-size, 2.1875rem);
+      --_size: var(--und-type-display-2-size, 2.1875rem);
       --_lh: 1.2571;
       --_lh-indic: var(--und-text-display-xl-lh-indic, 1.35);
       --_weight: var(--und-font-weight-regular, 400);
     }
 
     .type-display-3 {
-      --_size: var(--und-text-display-lg-size, 1.8125rem);
+      --_size: var(--und-type-display-3-size, 1.8125rem);
       --_lh: 1.2414;
       --_lh-indic: var(--und-text-display-lg-lh-indic, 1.35);
       --_weight: var(--und-font-weight-regular, 400);
