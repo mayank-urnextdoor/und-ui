@@ -110,4 +110,17 @@ describe('und-radio-list', () => {
     }
     await expectNoAxeViolations(wrapper);
   });
+
+  it('marks an invalid list with its message only: no red row box', async () => {
+    const list = await fixture<UndRadioList>(
+      html`<und-radio-list label="Notify" required error="Pick one">
+        <und-radio label="Email" value="email"></und-radio>
+        <und-radio label="SMS" value="sms"></und-radio>
+      </und-radio-list>`,
+    );
+    await settle(list);
+    const row = list.radios[0]!.querySelector<HTMLElement>('.und-radio')!;
+    expect(getComputedStyle(row).boxShadow).toBe('none');
+    expect(list.querySelector<HTMLElement>('.und-field__error')!.hidden).toBe(false);
+  });
 });

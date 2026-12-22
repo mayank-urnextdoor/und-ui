@@ -398,4 +398,20 @@ describe('und-date-input', () => {
       expect(getComputedStyle(box).borderTopColor).toBe(systemColor('CanvasText'));
     }
   });
+
+  it('shows the value in the locale calendar when it is not Gregorian', async () => {
+    const el = await mount(
+      html`<und-date-input label="Start" value="2026-10-30" locale="en-US-u-ca-japanese"></und-date-input>`,
+    );
+    await el.updateComplete;
+    expect(inputOf(el).value).toBe(
+      new Intl.DateTimeFormat('en-US-u-ca-japanese', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }).format(new Date(Date.UTC(2026, 9, 30))),
+    );
+    expect(el.value).toBe('2026-10-30');
+  });
 });
