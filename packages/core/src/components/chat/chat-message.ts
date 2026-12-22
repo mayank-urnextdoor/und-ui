@@ -4,6 +4,7 @@ import { UndElement } from '../../base/UndElement.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
 import { linkRel, safeHref } from '../../utils/safe-url.js';
 import { formatString } from '../shared/strings.js';
+import { chatDensityVars, type ChatDensity } from './chat-context.js';
 import { CHAT_GLYPHS, chatIcon } from './chat-icons.js';
 import { chatMessageStyles } from './chat-message.styles.js';
 
@@ -86,6 +87,11 @@ export interface ChatMessageCompleteDetail {
  * sender-side corners of consecutive messages, and the system variant is a
  * small centred notice (`divider` adds rules on both sides, for dates).
  *
+ * Composed messages: put `und-chat-message-bubble` elements (and anything
+ * else, such as tokens or `und-chat-tool-calls`) in the default slot and the
+ * message only lays them out: avatar, an optional `name` above, the parts
+ * stacked with the density gap. `sender` is an alias of `variant`.
+ *
  * For streaming, set `streaming`, call `appendText(chunk)` for every chunk and
  * `finish()` (or clear `streaming`) at the end. While nothing has arrived the
  * bubble shows a typing indicator, then a cursor (both still under reduced
@@ -98,6 +104,7 @@ export interface ChatMessageCompleteDetail {
  *
  * @slot - Extra message content, after `text`.
  * @slot avatar - The author's avatar (for example `und-avatar`).
+ * @slot name - The name above a composed message (overrides `name`).
  * @slot metadata - Extra items on the metadata line (for example "Edited" or a model name).
  * @slot actions - Buttons below the message (copy, regenerate).
  *
@@ -129,10 +136,13 @@ export interface ChatMessageCompleteDetail {
  */
 export class UndChatMessage extends UndElement {
   static override tagName = 'und-chat-message';
-  static override styles = chatMessageStyles;
+  static override styles = [chatDensityVars, chatMessageStyles];
 
   static override properties = {
     variant: { reflect: true },
+    sender: { reflect: true },
+    name: {},
+    density: { reflect: true },
     author: {},
     time: {},
     status: { reflect: true },
@@ -149,6 +159,9 @@ export class UndChatMessage extends UndElement {
     hasSlotted: { state: true, attribute: false },
     hasMeta: { state: true, attribute: false },
     hasActions: { state: true, attribute: false },
+    composed: { state: true, attribute: false },
+    namedBubble: { state: true, attribute: false },
+    hasName: { state: true, attribute: false },
   };
 
   /**
@@ -156,6 +169,24 @@ export class UndChatMessage extends UndElement {
    * @attr variant
    */
   declare variant: ChatMessageVariant;
+
+  /**
+   * Alias of `variant` (the Astryx name): who the message is from.
+   * @attr sender
+   */
+  declare sender: ChatMessageVariant | undefined;
+
+  /**
+   * Name shown above a composed message.
+   * @attr name
+   */
+  declare name: string | undefined;
+
+  /**
+   * Spacing preset; inherits the list's when unset.
+   * @attr density
+   */
+  declare density: ChatDensity | undefined;
 
   /**
    * Display name of the author, shown in the metadata row after the time.
@@ -228,6 +259,9 @@ export class UndChatMessage extends UndElement {
   declare private hasSlotted: boolean;
   declare private hasMeta: boolean;
   declare private hasActions: boolean;
+  declare private composed: boolean;
+  declare private namedBubble: boolean;
+  declare private hasName: boolean;
 
   readonly #locale = new LocaleDirController(this);
 
@@ -247,6 +281,9 @@ export class UndChatMessage extends UndElement {
     this.hasSlotted = false;
     this.hasMeta = false;
     this.hasActions = false;
+    this.composed = false;
+    this.namedBubble = false;
+    this.hasName = false;
   }
 
   /** Appends a streamed chunk to `text`. */
@@ -287,7 +324,17 @@ export class UndChatMessage extends UndElement {
     }
   }
 
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('sender') && this.sender) this.variant = this.sender;
+  }
+
   protected override updated(changed: PropertyValues<this>): void {
+    if (changed.has('variant') && changed.get('variant') !== undefined) {
+      for (const part of this.querySelectorAll<Element & { syncSender?: () => void }>(
+        'und-chat-message-bubble, und-chat-message-metadata',
+      ))
+        part.syncSender?.();
+    }
     if (!changed.has('streaming')) return;
     const before = changed.get('streaming');
     if (before === undefined && !this.streaming) return;
@@ -308,10 +355,47 @@ export class UndChatMessage extends UndElement {
     };
 
   #onDefaultSlot = (event: Event): void => {
-    this.hasSlotted = (event.target as HTMLSlotElement)
+    const slot = event.target as HTMLSlotElement;
+    this.hasSlotted = slot
       .assignedNodes()
       .some((node) => node.nodeType === Node.ELEMENT_NODE || node.textContent?.trim());
+    const bubbles = slot
+      .assignedElements()
+      .filter((element) => element.localName === 'und-chat-message-bubble');
+    this.composed = bubbles.length > 0;
+    this.namedBubble = bubbles.some(
+      (bubble) => bubble.hasAttribute('name') || bubble.querySelector(':scope > [slot="name"]'),
+    );
   };
+
+  #onName = (event: Event): void => {
+    this.hasName = (event.target as HTMLSlotElement).assignedNodes().length > 0;
+  };
+
+  #renderComposed(strings: ChatMessageStrings): TemplateResult {
+    const showName = this.variant !== 'system' && (this.hasName || Boolean(this.name));
+    const classes = [
+      'base',
+      'composed',
+      this.hasAvatar && this.variant !== 'system' ? '' : 'no-avatar',
+      this.namedBubble || showName ? 'named' : '',
+    ].join(' ');
+    return html`<div class=${classes} part="base">
+      <div class="avatar ${this.hasAvatar ? 'has-avatar' : ''}" part="avatar">
+        <slot name="avatar" @slotchange=${this.#slotFlag('hasAvatar')}></slot>
+      </div>
+      <div class="main">
+        <div class="name ${showName ? '' : 'empty'}" part="name" dir="auto">
+          <slot name="name" @slotchange=${this.#onName}>${this.name ?? ''}</slot>
+        </div>
+        <div class="children" part="bubble"><slot @slotchange=${this.#onDefaultSlot}></slot></div>
+        ${this.#renderTools(strings)} ${this.#renderMeta(strings)}
+        <div class="actions ${this.hasActions ? '' : 'empty'}" part="actions">
+          <slot name="actions" @slotchange=${this.#slotFlag('hasActions')}></slot>
+        </div>
+      </div>
+    </div>`;
+  }
 
   #renderStatus(strings: ChatMessageStrings): TemplateResult | typeof nothing {
     const status = this.status;
@@ -465,6 +549,8 @@ export class UndChatMessage extends UndElement {
 
   protected override render(): TemplateResult {
     const strings = this.#t();
+    // Astryx composition: `sender` (or a bubble child) means the message only lays out its parts.
+    if (this.composed || this.sender) return this.#renderComposed(strings);
     const empty = this.text === '' && !this.streaming && !this.hasSlotted;
     const classes = ['base', this.hasAvatar ? '' : 'no-avatar'].join(' ');
     return html`<div class=${classes} part="base">

@@ -201,6 +201,76 @@ export const chatMessageStyles = css`
       content: '';
     }
 
+    /* Composed messages: the message lays out bubbles and other parts. */
+    .base.composed {
+      display: flex;
+      gap: var(--_und-chat-avatar-gap, var(--und-space-2, 0.5rem));
+      align-items: flex-start;
+      max-inline-size: 100%;
+      font-family: var(--und-typeface-body, inherit);
+      font-size: var(--und-type-body-size, 0.875rem);
+      line-height: var(--und-type-body-leading, 1.25rem);
+    }
+
+    .base.composed.no-avatar {
+      gap: 0;
+    }
+
+    :host([variant='user']) .base.composed {
+      flex-direction: row-reverse;
+    }
+
+    :host([variant='system']) .base.composed {
+      justify-content: center;
+    }
+
+    .base.composed .avatar {
+      flex-shrink: 0;
+    }
+
+    .base.composed.named .avatar {
+      margin-block-start: var(--und-space-5, 1.25rem);
+    }
+
+    .base.composed .main {
+      flex: 1;
+      gap: 0;
+    }
+
+    :host([variant='system']) .base.composed .main {
+      max-inline-size: 90%;
+      text-align: start;
+    }
+
+    .base.composed .name {
+      margin-block-end: var(--und-space-1, 0.25rem);
+      color: var(--und-fg-muted, #4a5059);
+      font-size: var(--und-type-supporting-size, 0.75rem);
+      font-weight: var(--und-font-weight-semibold, 600);
+      line-height: var(--und-type-supporting-leading, 1rem);
+    }
+
+    .base.composed .name.empty {
+      display: none;
+    }
+
+    .children {
+      display: flex;
+      flex-direction: column;
+      gap: var(--_und-chat-child-gap, var(--und-space-1, 0.25rem));
+      align-items: flex-start;
+      inline-size: 100%;
+      min-inline-size: 0;
+    }
+
+    :host([variant='user']) .children {
+      align-items: flex-end;
+    }
+
+    :host([variant='system']) .children {
+      align-items: center;
+    }
+
     .plain {
       white-space: pre-wrap;
     }

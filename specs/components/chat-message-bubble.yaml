@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-message-bubble
+name: Chat message bubble
+tag: und-chat-message-bubble
+specVersion: 0.1.0
+summary: 'A chat bubble with an optional name and metadata row.'
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [name, bubble, metadata]
+
+props:
+  variant:
+    type: enum
+    values: [filled, ghost]
+    default: 'filled'
+    attribute: variant
+    description: 'filled draws the neutral bubble; ghost keeps the padding without a fill.'
+  name:
+    type: string
+    attribute: name
+    description: 'Text of the name row above the bubble.'
+  group:
+    type: enum
+    values: [first, middle, last]
+    attribute: group
+    description: 'Position in a run of bubbles from one sender; tightens the sender-side corners.'
+  width:
+    type: string
+    attribute: width
+    description: 'A fixed bubble width (CSS length); lifts the width cap.'
+  sender:
+    type: enum
+    values: [user, assistant, system]
+    default: 'assistant'
+    attribute: data-sender
+    description: 'Read from the enclosing und-chat-message (set for you).'
+
+slots:
+  default: 'Bubble content.'
+  name: 'The name row.'
+  metadata: 'The row below the bubble.'
+
+states: [enabled]
+
+a11y:
+  role: 'none (content)'
+  name: 'Not named; the message article is.'
+  keyboard: []
+  notes:
+    - 'Sender and density come from the enclosing message and list.'
+
+platforms:
+  web:
+    element: und-chat-message-bubble
+    notes: Ported from the Astryx Chat message bubble (composition API, light-DOM children).
+  flutter:
+    mapping: 'A rounded container in the message column.'
+  swiftui:
+    mapping: 'A rounded container in the message column.'
+  compose:
+    mapping: 'A rounded container in the message column.'
+  react-native:
+    mapping: 'A rounded container in the message column.'

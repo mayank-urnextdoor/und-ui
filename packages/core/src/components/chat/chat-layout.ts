@@ -1,5 +1,5 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-import { html, type PropertyValues, type ReactiveElement, type TemplateResult } from 'lit';
+import { html, nothing, type PropertyValues, type ReactiveElement, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
 import { isServer } from '../../utils/ssr-safe.js';
@@ -23,6 +23,10 @@ const BOTTOM_THRESHOLD = 24;
  * message completes, the log announces it once (author and the start of the
  * text, through the shared live announcer). Messages that are not streamed
  * are announced by the log itself (`polite`).
+ *
+ * With an `und-chat-message-list` inside (the Astryx composition), the
+ * list is the log and sets the spacing: the layout adds no padding or
+ * background of its own, and the composer dock pads by `density`.
  *
  * Give the element a height (`--und-chat-layout-height`, or a sized parent):
  * the list scrolls inside it and the composer stays at the bottom.
@@ -68,6 +72,7 @@ export class UndChatLayout extends UndElement {
     hasMessages: { state: true, attribute: false },
     hasEmpty: { state: true, attribute: false },
     unseen: { state: true, attribute: false },
+    listMode: { state: true, attribute: false },
   };
 
   /**
@@ -113,6 +118,7 @@ export class UndChatLayout extends UndElement {
   declare private hasMessages: boolean;
   declare private hasEmpty: boolean;
   declare private unseen: boolean;
+  declare private listMode: boolean;
 
   readonly #streaming = new Set<Element>();
   #resize: ResizeObserver | undefined;
@@ -129,6 +135,7 @@ export class UndChatLayout extends UndElement {
     this.hasMessages = false;
     this.hasEmpty = false;
     this.unseen = false;
+    this.listMode = false;
     this.announceMaxLength = 400;
     this.noAnnounce = false;
     this.pinned = true;
@@ -204,7 +211,10 @@ export class UndChatLayout extends UndElement {
   #onJump = (): void => {
     this.scrollToBottom({ smooth: true });
     // The button hides itself; keep keyboard focus in the conversation.
-    this.#scroller?.focus({ preventScroll: true });
+    const list = this.listMode
+      ? this.querySelector<HTMLElement>(':scope > und-chat-message-list')
+      : null;
+    (list ?? this.#scroller)?.focus({ preventScroll: true });
   };
 
   #onStreaming = (event: CustomEvent<ChatMessageStreamingDetail>): void => {
@@ -282,6 +292,8 @@ export class UndChatLayout extends UndElement {
   #onDefaultSlot = (event: Event): void => {
     const elements = (event.target as HTMLSlotElement).assignedElements();
     this.hasMessages = elements.length > 0;
+    this.listMode = elements.some((element) => element.localName === 'und-chat-message-list');
+    this.setCustomState('list-mode', this.listMode);
     void Promise.allSettled(
       elements.map((element) => (element as Partial<ReactiveElement>).updateComplete),
     ).then(() => this.#follow());
@@ -298,14 +310,14 @@ export class UndChatLayout extends UndElement {
       </div>
       <div class="stage">
         <div
-          class="scroller"
+          class="scroller ${this.listMode ? 'list-mode' : ''}"
           part="scroller"
-          role="log"
-          tabindex="0"
-          aria-label=${this.label}
-          aria-live=${this.busy ? 'off' : 'polite'}
-          aria-busy=${this.busy ? 'true' : 'false'}
-          aria-relevant="additions"
+          role=${this.listMode ? nothing : 'log'}
+          tabindex=${this.listMode ? nothing : '0'}
+          aria-label=${this.listMode ? nothing : this.label}
+          aria-live=${this.listMode ? nothing : this.busy ? 'off' : 'polite'}
+          aria-busy=${this.listMode ? nothing : this.busy ? 'true' : 'false'}
+          aria-relevant=${this.listMode ? nothing : 'additions'}
           @scroll=${this.#onScroll}
         >
           <div class="empty ${showEmpty ? 'has-content' : ''}" part="empty">
@@ -326,12 +338,15 @@ export class UndChatLayout extends UndElement {
           ?hidden=${this.pinned}
           @click=${this.#onJump}
         >
-          ${chatIcon(CHAT_GLYPHS.arrowDown)}<span class="jump-label"
+          ${chatIcon(CHAT_GLYPHS.chevron)}<span class="jump-label"
             >${this.unseen ? this.newLabel : this.jumpLabel}</span
           >
         </button>
       </div>
-      <div class="composer ${this.hasComposer ? 'has-content' : ''}" part="composer">
+      <div
+        class="composer ${this.hasComposer ? 'has-content' : ''} ${this.listMode ? 'list-mode' : ''}"
+        part="composer"
+      >
         <div class="dock">
           <slot
             name="composer"

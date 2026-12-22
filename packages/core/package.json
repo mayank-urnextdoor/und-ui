@@ -484,6 +484,46 @@
       "types": "./dist/chat-message.d.ts",
       "default": "./dist/chat-message.js"
     },
+    "./chat-dictation-button.js": {
+      "types": "./dist/chat-dictation-button.d.ts",
+      "default": "./dist/chat-dictation-button.js"
+    },
+    "./chat-layout-scroll-button.js": {
+      "types": "./dist/chat-layout-scroll-button.d.ts",
+      "default": "./dist/chat-layout-scroll-button.js"
+    },
+    "./chat-composer-drawer.js": {
+      "types": "./dist/chat-composer-drawer.d.ts",
+      "default": "./dist/chat-composer-drawer.js"
+    },
+    "./chat-send-button.js": {
+      "types": "./dist/chat-send-button.d.ts",
+      "default": "./dist/chat-send-button.js"
+    },
+    "./chat-tokenized-text.js": {
+      "types": "./dist/chat-tokenized-text.d.ts",
+      "default": "./dist/chat-tokenized-text.js"
+    },
+    "./chat-tool-calls.js": {
+      "types": "./dist/chat-tool-calls.d.ts",
+      "default": "./dist/chat-tool-calls.js"
+    },
+    "./chat-system-message.js": {
+      "types": "./dist/chat-system-message.d.ts",
+      "default": "./dist/chat-system-message.js"
+    },
+    "./chat-message-list.js": {
+      "types": "./dist/chat-message-list.d.ts",
+      "default": "./dist/chat-message-list.js"
+    },
+    "./chat-message-metadata.js": {
+      "types": "./dist/chat-message-metadata.d.ts",
+      "default": "./dist/chat-message-metadata.js"
+    },
+    "./chat-message-bubble.js": {
+      "types": "./dist/chat-message-bubble.d.ts",
+      "default": "./dist/chat-message-bubble.js"
+    },
     "./citation.js": {
       "types": "./dist/citation.d.ts",
       "default": "./dist/citation.js"
@@ -691,6 +731,16 @@
     "./dist/chat-composer.js",
     "./dist/chat-layout.js",
     "./dist/chat-message.js",
+    "./dist/chat-dictation-button.js",
+    "./dist/chat-layout-scroll-button.js",
+    "./dist/chat-composer-drawer.js",
+    "./dist/chat-send-button.js",
+    "./dist/chat-tokenized-text.js",
+    "./dist/chat-tool-calls.js",
+    "./dist/chat-system-message.js",
+    "./dist/chat-message-list.js",
+    "./dist/chat-message-metadata.js",
+    "./dist/chat-message-bubble.js",
     "./dist/citation.js",
     "./dist/collapsible.js",
     "./dist/markdown.js",

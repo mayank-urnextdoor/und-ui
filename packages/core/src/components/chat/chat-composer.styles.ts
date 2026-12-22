@@ -9,7 +9,11 @@ export const chatComposerStyles = css`
       --_pad: var(--und-chat-composer-padding, var(--und-space-3, 0.75rem));
       --_button: var(--und-chat-composer-button-size, 2rem);
 
+      --_und-chat-composer-radius: var(--_radius);
+
       position: relative;
+      z-index: 0;
+      isolation: isolate;
       display: flex;
       flex-direction: column;
       color: var(--und-fg-default, #1b1d22);
@@ -23,7 +27,7 @@ export const chatComposerStyles = css`
 
     .base {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
@@ -90,6 +94,80 @@ export const chatComposerStyles = css`
       font-size: var(--und-text-caption-size, 0.75rem);
     }
 
+    .drawer.bare {
+      display: contents;
+    }
+
+    /* Header row: actions at the start, context (a meter) at the end. */
+    .header {
+      display: flex;
+      gap: var(--und-space-2, 0.5rem);
+      align-items: center;
+      justify-content: space-between;
+      min-block-size: 28px;
+    }
+
+    .header-actions,
+    .header-context {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-actions {
+      gap: var(--und-space-1, 0.25rem);
+    }
+
+    .header-context {
+      gap: var(--und-space-2, 0.5rem);
+      margin-inline-start: auto;
+      color: var(--und-fg-muted, #4a5059);
+      font-size: var(--und-type-supporting-size, 0.75rem);
+      line-height: var(--und-type-supporting-leading, 1rem);
+    }
+
+    /* Status bar tucked behind the top or bottom edge of the surface. */
+    .status {
+      position: relative;
+      z-index: 0;
+      display: flex;
+      gap: var(--und-space-2, 0.5rem);
+      align-items: center;
+      padding-inline: var(--und-space-4, 1rem);
+      font-size: var(--und-type-supporting-size, 0.75rem);
+      line-height: var(--und-type-supporting-leading, 1rem);
+    }
+
+    .status .icon {
+      flex: none;
+      inline-size: var(--und-size-icon-md, 20px);
+      block-size: var(--und-size-icon-md, 20px);
+    }
+
+    .status.top {
+      margin-block-end: calc(var(--_radius) * -1);
+      padding-block: var(--_pad) calc(var(--_pad) + var(--_radius));
+      border-start-start-radius: var(--_radius);
+      border-start-end-radius: var(--_radius);
+    }
+
+    .status.bottom {
+      margin-block-start: calc(var(--_radius) * -1);
+      padding-block: calc(var(--_pad) + var(--_radius)) var(--_pad);
+      border-end-start-radius: var(--_radius);
+      border-end-end-radius: var(--_radius);
+    }
+
+    .status[data-type='error'] {
+      background: var(--und-status-danger-bg, #ffc4be);
+      color: var(--und-status-danger-fg-strong, #76000c);
+    }
+
+    .status[data-type='warning'] {
+      background: var(--und-status-warning-bg, #fae19e);
+      color: var(--und-status-warning-fg-strong, #4a3a00);
+    }
+
+    .header:not(.has-content),
     .drawer:not(.has-content),
     .attachments:not(.has-content),
     .leading:not(.has-content),
@@ -181,15 +259,14 @@ export const chatComposerStyles = css`
 
     .action:disabled,
     .action[aria-disabled='true'] {
-      background: var(--und-fg-disabled, #b9bdc7);
-      color: var(--und-bg-canvas, #fff);
       cursor: not-allowed;
+      opacity: 0.5;
     }
 
     .action.stop,
     .action.stop:hover:not(:disabled) {
-      background: var(--und-bg-inverse, #1b1d22);
-      color: var(--und-fg-inverse, #fff);
+      background: var(--und-bg-muted, rgb(0 0 0 / 6%));
+      color: var(--und-fg-default, #000);
     }
 
     .action.dictation {

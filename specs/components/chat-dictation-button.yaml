@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-dictation-button
+name: Chat dictation button
+tag: und-chat-dictation-button
+specVersion: 0.1.0
+summary: 'Microphone toggle that dictates into the chat composer.'
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [button, icon, bars]
+
+props:
+  size:
+    type: enum
+    values: [sm, md]
+    default: 'md'
+    attribute: size
+    description: 'md (default) or sm.'
+  recognitionLang:
+    type: string
+    attribute: recognition-lang
+    description: 'Recognition language (BCP 47); defaults to the page language.'
+  label:
+    type: string
+    attribute: label
+    description: 'Fixed accessible name.'
+  startLabel:
+    type: string
+    default: 'Start dictation'
+    attribute: start-label
+    description: 'Accessible name while idle.'
+  stopLabel:
+    type: string
+    default: 'Stop dictation'
+    attribute: stop-label
+    description: 'Accessible name while listening.'
+  showUnsupported:
+    type: boolean
+    default: false
+    attribute: show-unsupported
+    description: 'Shows a disabled button where speech recognition is unsupported instead of hiding it.'
+  listening:
+    type: boolean
+    default: false
+    attribute: listening
+    description: 'Listening now.'
+
+events:
+  - name: und-dictation
+    description: 'Listening started or stopped; detail { listening }.'
+  - name: und-dictation-result
+    description: 'Speech was recognised; detail { text, final }.'
+
+states: [enabled, hovered, focused, pressed, disabled]
+
+a11y:
+  role: 'button (aria-pressed)'
+  name: 'start-label or stop-label'
+  keyboard:
+    - key: 'Enter / Space'
+      action: 'Starts or stops dictation.'
+  notes:
+    - 'Uses the Web Speech API; final results are appended to the enclosing und-chat-composer.'
+
+platforms:
+  web:
+    element: und-chat-dictation-button
+    notes: Ported from the Astryx Chat dictation button (composition API, light-DOM children).
+  flutter:
+    mapping: 'A microphone toggle button using the platform speech recogniser.'
+  swiftui:
+    mapping: 'A microphone toggle button using the platform speech recogniser.'
+  compose:
+    mapping: 'A microphone toggle button using the platform speech recogniser.'
+  react-native:
+    mapping: 'A microphone toggle button using the platform speech recogniser.'
