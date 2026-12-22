@@ -1,5 +1,4 @@
 import { html, nothing, type TemplateResult } from 'lit';
-import '../../menu.js';
 import { UndElement } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
@@ -9,6 +8,24 @@ import {
 } from '../../controllers/roving-tabindex.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { tabPanelStyles, tabStyles, tabsStyles } from './tabs.styles.js';
+
+type MenuItemLike = HTMLElement & { value?: string; labelText?: string };
+
+/** Label of a menu item, read before `und-menu-item` is defined too (it loads on first use). */
+const itemLabel = (item: MenuItemLike): string =>
+  item.labelText ??
+  [...item.childNodes]
+    .filter((node) => !(node instanceof Element && node.hasAttribute('slot')))
+    .map((node) => node.textContent ?? '')
+    .join('')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const itemValue = (item: MenuItemLike): string =>
+  item.value ?? item.getAttribute('value') ?? itemLabel(item);
+
+/** `und-menu` loads on first use: only `menu` tabs need it. */
+let menuLoad: Promise<unknown> | undefined;
 
 export type TabsOrientation = 'horizontal' | 'vertical';
 export type TabsActivation = 'automatic' | 'manual';
@@ -62,13 +79,13 @@ export class UndTab extends UndElement {
 
   /** Values of the items of a `menu` tab. */
   get menuValues(): string[] {
-    return this.#menuItems().map((item) => item.value ?? item.labelText);
+    return this.#menuItems().map(itemValue);
   }
 
-  #menuItems(): (HTMLElement & { value?: string; labelText: string })[] {
+  #menuItems(): MenuItemLike[] {
     const root = this.renderRoot as ParentNode | null;
     const menu = root?.querySelector?.('und-menu');
-    return [...(menu?.children ?? [])] as (HTMLElement & { value?: string; labelText: string })[];
+    return [...(menu?.children ?? [])] as MenuItemLike[];
   }
 
   /**
@@ -131,7 +148,7 @@ export class UndTab extends UndElement {
       (
         this.renderRoot.querySelector('und-menu') as
           (HTMLElement & { show(f?: string): void }) | null
-      )?.show('first');
+      )?.show?.('first');
     }
   };
 
@@ -147,12 +164,17 @@ export class UndTab extends UndElement {
    * @internal
    */
   syncMenuLabel(value: string): void {
-    const item = this.#menuItems().find((el) => (el.value ?? el.labelText) === value);
-    this.selectedLabel = item ? item.labelText : '';
+    const item = this.#menuItems().find((el) => itemValue(el) === value);
+    this.selectedLabel = item ? itemLabel(item) : '';
   }
 
   protected override updated(changed: Map<PropertyKey, unknown>): void {
-    if (changed.has('menu') && this.menu) this.#adoptMenuItems();
+    if (changed.has('menu') && this.menu) {
+      this.#adoptMenuItems();
+      // The parent re-reads the items' values and labels once they are defined.
+      menuLoad ??= import('../../menu.js');
+      void menuLoad.then(() => (this.parentElement as UndElement | null)?.requestUpdate?.());
+    }
     this.setAttribute('aria-selected', String(this.selected));
     if (this.disabled) this.setAttribute('aria-disabled', 'true');
     else this.removeAttribute('aria-disabled');

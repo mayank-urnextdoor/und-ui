@@ -153,6 +153,11 @@ export const tabStyles = css`
       display: contents;
     }
 
+    /* Until und-menu loads (on first use), its items stay hidden. */
+    .menu:not(:defined) > :not(.trigger) {
+      display: none;
+    }
+
     .indicator {
       position: absolute;
       inset-inline: var(--und-tabs-tab-padding-inline, var(--und-space-3, 0.75rem));

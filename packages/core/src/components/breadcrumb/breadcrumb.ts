@@ -5,6 +5,9 @@ import { safeHref } from '../../utils/safe-url.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { breadcrumbItemStyles, breadcrumbStyles } from './breadcrumb.styles.js';
 
+/** `und-menu` loads on first use: only `menu` items need it. */
+let menuLoad: Promise<unknown> | undefined;
+
 /**
  * A breadcrumb trail: a navigation landmark named by `label` around an
  * ordered list of `und-breadcrumb-item` children. The last item (or
@@ -151,7 +154,10 @@ export class UndBreadcrumbItem extends UndElement {
   }
 
   protected override updated(changed: PropertyValues<this>): void {
-    if (changed.has('menu') && this.menu) this.#adoptMenuItems();
+    if (changed.has('menu') && this.menu) {
+      this.#adoptMenuItems();
+      menuLoad ??= import('../../menu.js');
+    }
     // Another item's current page may now be implied (or no longer).
     if (changed.has('current') && changed.get('current') !== undefined) {
       for (const el of this.#siblings()) if (el !== this) (el as UndBreadcrumbItem).requestUpdate();

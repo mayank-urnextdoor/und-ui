@@ -116,6 +116,15 @@ export const breadcrumbItemStyles = css`
       flex: none;
     }
 
+    /* Until und-menu loads (on first use): its box, with the items hidden. */
+    und-menu:not(:defined) {
+      display: inline-block;
+    }
+
+    und-menu:not(:defined) > :not([slot='trigger']) {
+      display: none;
+    }
+
     ::slotted([slot='start']) {
       display: inline-flex;
       flex: none;
