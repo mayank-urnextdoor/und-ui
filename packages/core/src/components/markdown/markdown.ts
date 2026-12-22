@@ -1,8 +1,6 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
-import { UndCitation } from '../citation/citation.js';
-import { UndCodeBlock } from '../code-block/code-block.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { markdownStyles } from './markdown.styles.js';
 import { parseMarkdown } from './parser.js';
@@ -14,6 +12,12 @@ export type { MarkdownSource } from './render.js';
 const DEFAULT_MAX_LENGTH = 100_000;
 
 export type MarkdownDensity = 'default' | 'compact';
+
+/** `und-code-block` and `und-citation` load on first use: only when the text has them. */
+const upgrades: Record<string, () => Promise<unknown>> = {
+  'und-code-block': () => import('../../code-block.js'),
+  'und-citation': () => import('../../citation.js'),
+};
 
 /**
  * Renders a safe subset of Markdown (headings, paragraphs, emphasis, links,
@@ -54,13 +58,6 @@ export type MarkdownDensity = 'default' | 'compact';
 export class UndMarkdown extends UndElement {
   static override tagName = 'und-markdown';
   static override styles = markdownStyles;
-
-  /** Registers the element and `und-code-block`, which fenced code renders as. */
-  static override define(this: typeof UndElement, tagName?: string): void {
-    super.define(tagName);
-    UndCodeBlock.define();
-    UndCitation.define();
-  }
 
   static override properties = {
     value: {},
@@ -133,6 +130,8 @@ export class UndMarkdown extends UndElement {
 
   #frame = 0;
   #renderedKey = '';
+  /** Settles once the elements the last render used are defined. */
+  #upgraded: Promise<unknown> = Promise.resolve();
 
   constructor() {
     super();
@@ -201,6 +200,22 @@ export class UndMarkdown extends UndElement {
         this.ownerDocument,
       ),
     );
+    this.#upgrade(container);
+  }
+
+  /** Loads `und-code-block` / `und-citation` when the rendered text uses them. */
+  #upgrade(container: HTMLElement): void {
+    const loads = Object.entries(upgrades)
+      .filter(([tag]) => !customElements.get(tag) && container.querySelector(tag))
+      .map(([, load]) => load());
+    if (loads.length > 0) this.#upgraded = Promise.all(loads);
+  }
+
+  /** Also waits for the code blocks and source pills to be defined. */
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const result = await super.getUpdateComplete();
+    await this.#upgraded;
+    return result;
   }
 
   protected override render(): TemplateResult {
