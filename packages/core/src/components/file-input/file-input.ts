@@ -143,6 +143,7 @@ export class UndFileInput extends UndFieldElement {
     multiple: { type: Boolean, reflect: true },
     maxSize: { type: Number, attribute: 'max-size' },
     maxFiles: { type: Number, attribute: 'max-files' },
+    placeholder: {},
   };
 
   /**
@@ -169,6 +170,12 @@ export class UndFileInput extends UndFieldElement {
    * @attr max-files
    */
   declare maxFiles: number | undefined;
+
+  /**
+   * Prompt text in the drop zone, replacing the built-in "Drag a file here or click to browse".
+   * @attr placeholder
+   */
+  declare placeholder: string | undefined;
 
   readonly #locale = new LocaleDirController(this);
   #zone: HTMLElement | undefined;
@@ -261,7 +268,9 @@ export class UndFileInput extends UndFieldElement {
     super.updated(changed);
     if (this.#prompt) {
       const text = strings.get();
-      this.#prompt.textContent = this.multiple ? text.promptMultiple : text.promptSingle;
+      const prompt =
+        this.placeholder || (this.multiple ? text.promptMultiple : text.promptSingle);
+      if (this.#prompt.textContent !== prompt) this.#prompt.textContent = prompt;
     }
     if (changed.has('disabled') || changed.has('multiple')) this.#renderList();
   }

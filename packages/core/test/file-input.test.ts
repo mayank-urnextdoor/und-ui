@@ -245,4 +245,12 @@ describe('und-file-input', () => {
     }
     await expectNoAxeViolations(wrapper);
   });
+
+  it('uses placeholder as the drop zone prompt', async () => {
+    const form = await mount();
+    const el = form.querySelector<UndFileInput>('und-file-input')!;
+    el.placeholder = 'Click to browse';
+    await el.updateComplete;
+    expect(el.querySelector('.und-file-input__prompt')!.textContent).toBe('Click to browse');
+  });
 });
