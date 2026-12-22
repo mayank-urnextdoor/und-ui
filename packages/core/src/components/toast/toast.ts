@@ -22,6 +22,7 @@ function isDarkColor(value: string): boolean | undefined {
   const [r, g, b] = [rgb[1], rgb[2], rgb[3]].map(Number) as [number, number, number];
   return 0.2126 * r + 0.7152 * g + 0.0722 * b < 128;
 }
+
 /** A drag this far (as a share of the toast's width) dismisses it. */
 const SWIPE_THRESHOLD = 0.4;
 
