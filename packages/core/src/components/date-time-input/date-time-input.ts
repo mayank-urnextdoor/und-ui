@@ -99,7 +99,7 @@ export class UndDateTimeInput extends UndElement {
 
   /**
    * Validation status that does not block submission: `error`, `warning` or `success`.
-   * Both parts take the status colour and the message shows in a tab under the row.
+   * Both parts take the status colour and the message shows in a box under the row.
    * @attr status
    */
   declare status: 'error' | 'warning' | 'success' | undefined;
@@ -406,7 +406,7 @@ export class UndDateTimeInput extends UndElement {
     description.hidden = !this.description;
     const status = this.error ? 'error' : this.status;
     const message = this.error || (this.status ? (this.statusMessage ?? '') : '');
-    renderError(error, message, status ?? 'error', 'attached');
+    renderError(error, message, status ?? 'error', 'detached');
     group.setAttribute(
       'aria-describedby',
       idList(this.description ? description.id : '', message ? error.id : ''),

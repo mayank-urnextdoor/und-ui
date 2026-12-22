@@ -190,21 +190,9 @@
     white-space: nowrap;
   }
 
-  /* The row's status shows once, in the tab under both parts: the parts only take the colour. */
+  /* The row's status shows once, in the detached box under both parts: the parts only take the colour. */
   .und-date-time-input__row .und-text-field__status-icon {
     display: none;
-  }
-
-  /* The row is the bordered control of its field: it sits above the attached status tab, which keeps its icon. */
-  .und-field > .und-date-time-input__row {
-    position: relative;
-    z-index: 1;
-  }
-
-  .und-field:has(> .und-date-time-input__row)
-    > .und-field__error--attached
-    .und-field__status-icon {
-    display: inline-flex;
   }
 
   .und-date-time-input__row > * {
