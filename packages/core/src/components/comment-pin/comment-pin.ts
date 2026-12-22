@@ -16,6 +16,9 @@ export interface CommentPinParticipant {
 /** Grouped pins show at most this many circles, the overflow included. */
 const MAX_CIRCLES = 3;
 
+/** `und-avatar-group` loads on first use: only grouped pins (two or more threads) need it. */
+let groupLoad: Promise<unknown> | undefined;
+
 const ELLIPSIS = svg`<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>`;
 
 /**
@@ -168,6 +171,11 @@ export class UndCommentPin extends UndElement {
         margin-inline-start: calc(-1 * var(--_ring));
       }
 
+      /* Until the group loads (on first use). */
+      .rail und-avatar-group:not(:defined) {
+        visibility: hidden;
+      }
+
       .rail und-avatar-group-overflow::part(base) {
         padding-inline: 0;
       }
@@ -286,7 +294,17 @@ export class UndCommentPin extends UndElement {
     this.#observer = undefined;
   }
 
+  /** Resolves after the update and, for a grouped pin, once the group is defined. */
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const result = await super.getUpdateComplete();
+    if (groupLoad && this.threadCount > 1) await groupLoad;
+    return result;
+  }
+
   protected override willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('threadCount') && this.threadCount > 1 && !isServer) {
+      void (groupLoad ??= import('../../avatar-group.js'));
+    }
     if (changed.has('label') && this.label.trim() !== '' && !this.disabled && !isServer) {
       void import('../../tooltip.js');
     }
