@@ -90,6 +90,7 @@ export class UndCalendar extends UndElement {
     weekStart: { type: Number, attribute: 'week-start' },
     hideOutsideDays: { type: Boolean, attribute: 'hide-outside-days', reflect: true },
     today: {},
+    focusDate: { attribute: 'focus-date' },
     isDateDisabled: { attribute: false },
   };
 
@@ -148,7 +149,7 @@ export class UndCalendar extends UndElement {
   declare weekStart: number | undefined;
 
   /**
-   * Hides the days of neighbouring months (always hidden with more than one month).
+   * Hides the days of neighbouring months.
    * @attr hide-outside-days
    */
   declare hideOutsideDays: boolean;
@@ -158,6 +159,12 @@ export class UndCalendar extends UndElement {
    * @attr today
    */
   declare today: string | undefined;
+
+  /**
+   * Date (`YYYY-MM-DD`) whose month is shown, and which holds the focus, while nothing is selected. Defaults to today.
+   * @attr focus-date
+   */
+  declare focusDate: string | undefined;
 
   /**
    * Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`.
@@ -225,7 +232,7 @@ export class UndCalendar extends UndElement {
   resetView(): void {
     const selected = parseIso(this.mode === 'range' ? this.start : this.value);
     const [min, max] = this.#bounds();
-    this._focus = clampDate(selected ?? this.#today(), min, max);
+    this._focus = clampDate(selected ?? parseIso(this.focusDate) ?? this.#today(), min, max);
     this._view = firstOfMonth(this._focus);
   }
 
@@ -434,27 +441,31 @@ export class UndCalendar extends UndElement {
     >
       ${chevron('next')}
     </button>`;
-    const spacer = html`<span class="spacer"></span>`;
+    const multiple = count > 1;
+    const title = multiple
+      ? `${formatMonthYear(locale, view.y, view.m)} – ${formatMonthYear(locale, last.y, last.m)}`
+      : formatMonthYear(locale, view.y, view.m);
+    const heading = html`<div class="head">
+      ${previous}
+      <h2 class="heading" id="h0" aria-live="polite" aria-atomic="true">${title}</h2>
+      ${next}
+    </div>`;
     const months = Array.from({ length: count }, (_, index) => {
       const month = addMonths(view, index);
       return html`<div class="month">
-        <div class="head">
-          ${index === 0 ? previous : spacer}
-          <h2 class="heading" id="h${index}" aria-live="polite" aria-atomic="true">
-            ${formatMonthYear(locale, month.y, month.m)}
-          </h2>
-          ${index === count - 1 ? next : spacer}
-        </div>
-        ${this.#renderGrid(month, index, context, count > 1)}
+        ${multiple ? nothing : heading} ${this.#renderGrid(month, context, multiple, locale)}
       </div>`;
     });
-    return html`<div
-      class=${classMap({ months: true, rtl: this.#locale.isRtl })}
-      @click=${this.#onClick}
-      @keydown=${this.#onKeydown}
-      @pointerover=${this.#onPointerOver}
-    >
-      ${months}
+    return html`<div class=${classMap({ calendar: true, rtl: this.#locale.isRtl })}>
+      ${multiple ? heading : nothing}
+      <div
+        class=${classMap({ months: true, rtl: this.#locale.isRtl })}
+        @click=${this.#onClick}
+        @keydown=${this.#onKeydown}
+        @pointerover=${this.#onPointerOver}
+      >
+        ${months}
+      </div>
     </div>`;
   }
 
@@ -479,18 +490,23 @@ export class UndCalendar extends UndElement {
 
   #renderGrid(
     month: YMD,
-    index: number,
     context: RenderContext,
     multiple: boolean,
+    labelLocale: string,
   ): TemplateResult {
     const { locale } = context;
     const firstDay = this.weekStart ?? firstDayOfWeek(locale);
-    const hideOutside = this.hideOutsideDays || multiple;
+    const hideOutside = this.hideOutsideDays;
     const offset = (weekday(month) - firstDay + 7) % 7;
     const rows = hideOutside ? Math.ceil((offset + daysInMonth(month.y, month.m)) / 7) : 6;
     const first = addDays(month, -offset);
     const names = Array.from({ length: 7 }, (_, i) => (firstDay + i) % 7);
-    return html`<table role="grid" aria-labelledby="h${index}">
+    const label = multiple ? formatMonthYear(labelLocale, month.y, month.m) : undefined;
+    return html`<table
+      role="grid"
+      aria-labelledby=${label ? nothing : 'h0'}
+      aria-label=${label ?? nothing}
+    >
       <thead>
         <tr>
           ${names.map(

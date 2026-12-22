@@ -3,7 +3,7 @@ import { UndElement } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { UndCalendar } from '../calendar/calendar.js';
-import { UndDateInput } from '../date-input/date-input.js';
+import { UndDateInput, type DateInputFormat } from '../date-input/date-input.js';
 import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { createPart, idList, renderError, renderLabel } from '../form-field/field-helpers.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
@@ -79,6 +79,10 @@ export class UndDateTimeInput extends UndElement {
     size: { reflect: true },
     weekStart: { type: Number, attribute: 'week-start' },
     isDateDisabled: { attribute: false },
+    status: { reflect: true },
+    statusMessage: { attribute: 'status-message' },
+    clearable: { type: Boolean, reflect: true },
+    format: { reflect: true },
   };
 
   /**
@@ -92,6 +96,31 @@ export class UndDateTimeInput extends UndElement {
    * @attr default-value
    */
   declare defaultValue: string | undefined;
+
+  /**
+   * Validation status that does not block submission: `error`, `warning` or `success`.
+   * Both parts take the status colour and the message shows in a tab under the row.
+   * @attr status
+   */
+  declare status: 'error' | 'warning' | 'success' | undefined;
+
+  /**
+   * Message shown for `status`.
+   * @attr status-message
+   */
+  declare statusMessage: string | undefined;
+
+  /**
+   * Shows a clear button in the date part while there is a value; it clears both parts.
+   * @attr clearable
+   */
+  declare clearable: boolean;
+
+  /**
+   * Display format of the date part (`locale`, `iso`, `date`, `date_long`, `date_weekday`, `system_date`).
+   * @attr format
+   */
+  declare format: DateInputFormat | undefined;
 
   /**
    * Visible label of the group.
@@ -193,6 +222,7 @@ export class UndDateTimeInput extends UndElement {
     this.disabled = false;
     this.readOnly = false;
     this.size = 'md';
+    this.clearable = false;
   }
 
   /** The date part. */
@@ -279,6 +309,9 @@ export class UndDateTimeInput extends UndElement {
   #onPartChange = (event: Event): void => {
     // The parts' own `und-change` events are replaced by the combined one.
     event.stopPropagation();
+    if (this.clearable && this.#date && this.#time && !this.#date.value && this.#time.value) {
+      this.#time.value = '';
+    }
     this.#combine();
     if (this.value !== this.#committed) {
       this.#committed = this.value;
@@ -343,6 +376,11 @@ export class UndDateTimeInput extends UndElement {
       part.locale = this.locale;
     }
     date.weekStart = this.weekStart;
+    date.clearable = this.clearable;
+    date.format = this.format ?? 'locale';
+    const status = this.error ? 'error' : this.status;
+    date.status = status;
+    time.status = status;
     date.isDateDisabled = this.isDateDisabled;
     time.hourCycle = this.hourCycle ?? 'auto';
     this.#linkParts();
@@ -366,10 +404,12 @@ export class UndDateTimeInput extends UndElement {
     if (text) renderLabel(label, text, this.required ? 'required' : undefined);
     description.textContent = this.description ?? '';
     description.hidden = !this.description;
-    renderError(error, this.error ?? '');
+    const status = this.error ? 'error' : this.status;
+    const message = this.error || (this.status ? (this.statusMessage ?? '') : '');
+    renderError(error, message, status ?? 'error', 'attached');
     group.setAttribute(
       'aria-describedby',
-      idList(this.description ? description.id : '', this.error ? error.id : ''),
+      idList(this.description ? description.id : '', message ? error.id : ''),
     );
     if (!group.getAttribute('aria-describedby')) group.removeAttribute('aria-describedby');
     this.setCustomState('invalid', Boolean(this.error));

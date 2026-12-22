@@ -7,6 +7,7 @@ import { createPart, idList, PART_ATTRIBUTE } from '../form-field/field-helpers.
 import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { textFieldStyles } from '../text-field/text-field.styles.js';
+import { createFieldExtras, type FieldExtras } from './field-extras.js';
 import { CalendarPicker } from '../shared/calendar-picker.js';
 import { checkDateText, datePattern } from '../shared/date-check.js';
 import { dateFieldStyles } from '../shared/date-field.styles.js';
@@ -18,10 +19,19 @@ import {
   resolveLocale,
   toIso,
   type DateTextFormat,
+  type YMD,
 } from '../shared/date-utils.js';
 
 export type DateInputSize = 'sm' | 'md' | 'lg';
-export type DateInputFormat = 'locale' | 'iso';
+export type DateInputFormat =
+  'locale' | 'iso' | 'date' | 'date_long' | 'date_weekday' | 'system_date';
+
+/** Intl options of the display formats that read as words. */
+const DISPLAY_OPTIONS: Record<string, Intl.DateTimeFormatOptions> = {
+  date: { month: 'short', day: 'numeric', year: 'numeric' },
+  date_long: { month: 'long', day: 'numeric', year: 'numeric' },
+  date_weekday: { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' },
+};
 
 /**
  * A date field: a real text input with locale-aware typing, plus a button that
@@ -47,6 +57,7 @@ export type DateInputFormat = 'locale' | 'iso';
  */
 export class UndDateInput extends UndFieldElement {
   static override tagName = 'und-date-input';
+  static override defaultStatusVariant = 'attached' as const;
   static override lightStyles = [fieldStyles, errorSummaryStyles, textFieldStyles, dateFieldStyles];
 
   /** Registers the element and `und-calendar`, which its popover uses. */
@@ -69,6 +80,8 @@ export class UndDateInput extends UndFieldElement {
     weekStart: { type: Number, attribute: 'week-start' },
     months: { type: Number },
     isDateDisabled: { attribute: false },
+    formatDate: { attribute: false },
+    clearable: { type: Boolean, reflect: true },
   };
 
   /**
@@ -102,7 +115,22 @@ export class UndDateInput extends UndFieldElement {
   declare locale: string | undefined;
 
   /**
+   * Shows a clear button while the field has a value.
+   * @attr clearable
+   */
+  declare clearable: boolean;
+
+  /**
+   * Formats the date shown while the field is not focused. Receives `YYYY-MM-DD`.
+   * Typing still uses the locale text.
+   */
+  declare formatDate: ((iso: string) => string) | undefined;
+
+  /**
    * `locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`.
+   * `date` (`Mar 21, 2026`), `date_long` (`March 21, 2026`), `date_weekday` (`Sat, Mar 21, 2026`)
+   * and `system_date` (`2026-03-21`) are display formats: the field shows them while it is not
+   * focused and switches to the editable locale text on focus.
    * @attr format
    */
   declare format: DateInputFormat;
@@ -171,6 +199,7 @@ export class UndDateInput extends UndFieldElement {
     super();
     this.value = '';
     this.format = 'locale';
+    this.clearable = false;
     this.size = 'md';
     this.readOnly = false;
   }
@@ -190,12 +219,50 @@ export class UndDateInput extends UndFieldElement {
     this.#picker.close();
   }
 
+  #extras: FieldExtras | undefined;
+
+  #clearValue(): void {
+    const input = this.input;
+    if (!input) return;
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    input.focus();
+  }
+
+  #isDisplayFormat(): boolean {
+    return (
+      Boolean(this.formatDate) || this.format in DISPLAY_OPTIONS || this.format === 'system_date'
+    );
+  }
+
   #lang(): string {
     return resolveLocale(this.locale || this.#locale.lang);
   }
 
   #textFormat(): DateTextFormat {
     return dateTextFormat(this.#lang(), this.format === 'iso' ? 'iso' : 'locale');
+  }
+
+  /** The text for a date: the display format while the field is not focused, else the editable text. */
+  #text(date: YMD): string {
+    const input = this.input;
+    if (!input?.matches(':focus')) {
+      const iso = toIso(date);
+      try {
+        if (this.formatDate) return this.formatDate(iso);
+        if (this.format === 'system_date') return iso;
+        const options = DISPLAY_OPTIONS[this.format];
+        if (options) {
+          return new Intl.DateTimeFormat(this.#lang(), { ...options, timeZone: 'UTC' }).format(
+            new Date(Date.UTC(date.y, date.m - 1, date.d)),
+          );
+        }
+      } catch {
+        /* fall back to the editable text */
+      }
+    }
+    return this.#textFormat().format(date);
   }
 
   protected override findProvidedControl(): NativeControl | null {
@@ -224,6 +291,8 @@ export class UndDateInput extends UndFieldElement {
     const adornment = createPart('span', 'und-text-field__adornment', 'end');
     adornment.append(button);
     box.append(adornment, input);
+    this.#extras = createFieldExtras(() => this.#clearValue());
+    this.#extras.attach(box);
     const hidden = createPart('input', 'und-date-field__value', 'value');
     hidden.type = 'hidden';
     this.#hidden = hidden;
@@ -237,6 +306,15 @@ export class UndDateInput extends UndFieldElement {
     });
     input.addEventListener('input', () => this.#readText());
     input.addEventListener('change', () => this.#commit());
+    input.addEventListener('focus', () => {
+      const date = parseIso(this.value);
+      if (date && !input.readOnly && this.#isDisplayFormat())
+        input.value = this.#textFormat().format(date);
+    });
+    input.addEventListener('blur', () => {
+      const date = parseIso(this.value);
+      if (date && this.#isDisplayFormat()) input.value = this.#text(date);
+    });
     input.addEventListener('keydown', (event) => {
       if (event.altKey && event.key === 'ArrowDown') {
         event.preventDefault();
@@ -292,7 +370,7 @@ export class UndDateInput extends UndFieldElement {
     const input = this.input;
     if (!input) return;
     const date = parseIso(this.value);
-    if (date) input.value = this.#textFormat().format(date);
+    if (date) input.value = this.#text(date);
     if (this.value !== this.#committed) {
       this.#committed = this.value;
       this.emit('und-change', { value: this.value });
@@ -310,7 +388,7 @@ export class UndDateInput extends UndFieldElement {
     if (!input) return;
     const iso = this.defaultValue ?? '';
     const date = parseIso(iso);
-    input.value = date ? this.#textFormat().format(date) : '';
+    input.value = date ? this.#text(date) : '';
     this.#fromText = iso;
     this.value = iso;
     this.#committed = iso;
@@ -331,14 +409,19 @@ export class UndDateInput extends UndFieldElement {
     super.updated(changed);
     const input = this.input;
     if (!input) return;
+    this.#extras?.sync(
+      this.#box,
+      this.clearable && Boolean(this.value) && !this.disabled && !this.readOnly,
+      this.shownStatus,
+    );
     const format = this.#textFormat();
     const shape = `${this.#lang()}|${this.format}`;
     const date = parseIso(this.value);
     if (this.value !== this.#fromText) {
-      input.value = date ? format.format(date) : '';
+      input.value = date ? this.#text(date) : '';
       this.#fromText = this.value;
     } else if (shape !== this.#shape && date) {
-      input.value = format.format(date);
+      input.value = this.#text(date);
     }
     this.#shape = shape;
     input.type = 'text';
