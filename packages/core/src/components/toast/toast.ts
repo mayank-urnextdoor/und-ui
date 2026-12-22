@@ -12,6 +12,16 @@ export type ToastVariant = 'inverted' | 'surface';
 
 /** Default auto-dismiss time for toasts without an action (research 02: at least 5 s). */
 const DEFAULT_DURATION = 5000;
+
+/** Whether a computed colour (rgb(), or oklch()/oklab() lightness) is dark; undefined when unreadable. */
+function isDarkColor(value: string): boolean | undefined {
+  const lab = /^okl(?:ch|ab)\(\s*([\d.]+)(%?)/.exec(value);
+  if (lab) return Number(lab[1]) / (lab[2] ? 100 : 1) < 0.6;
+  const rgb = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?/.exec(value);
+  if (!rgb || rgb[4] === '0') return undefined;
+  const [r, g, b] = [rgb[1], rgb[2], rgb[3]].map(Number) as [number, number, number];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 128;
+}
 /** A drag this far (as a share of the toast's width) dismisses it. */
 const SWIPE_THRESHOLD = 0.4;
 
@@ -149,6 +159,8 @@ export class UndToast extends UndElement {
     this.addEventListener('pointerup', this.#onPointerUp);
     this.addEventListener('pointercancel', this.#onPointerUp);
     this.addEventListener('click', this.#onClickCapture, true);
+    this.#schemeQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
+    this.#schemeQuery?.addEventListener('change', this.#syncInk);
   }
 
   override disconnectedCallback(): void {
@@ -161,11 +173,28 @@ export class UndToast extends UndElement {
     this.removeEventListener('pointerup', this.#onPointerUp);
     this.removeEventListener('pointercancel', this.#onPointerUp);
     this.removeEventListener('click', this.#onClickCapture, true);
+    this.#schemeQuery?.removeEventListener('change', this.#syncInk);
   }
 
   protected override updated(changed: PropertyValues<this>): void {
     if (changed.has('label')) syncLabel(this, this.label, changed.get('label'));
+    if (changed.has('tone') || changed.has('variant')) this.#syncInk();
   }
+
+  /**
+   * Slotted controls follow the card's surface, not the page: a dark card gets
+   * dark-scheme tokens (light text, light link, white-tint secondary button), a
+   * light card light-scheme ones. The surface depends on tone, variant, theme
+   * and mode, so it is read from the painted background.
+   */
+  #syncInk = (): void => {
+    if (!this.isConnected) return;
+    const dark = isDarkColor(getComputedStyle(this).backgroundColor);
+    if (dark === undefined) this.removeAttribute('data-ink');
+    else this.setAttribute('data-ink', dark ? 'dark' : 'light');
+  };
+
+  #schemeQuery: MediaQueryList | undefined;
 
   /** The auto-dismiss time actually used. */
   get effectiveDuration(): number {

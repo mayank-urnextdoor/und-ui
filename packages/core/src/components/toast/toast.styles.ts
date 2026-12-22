@@ -4,10 +4,13 @@ import { css } from 'lit';
 /**
  * Shadow styles for `und-toast`. Surface: by default the inverted surface the
  * tooltip also paints (`variant="surface"` is a raised card with a tone
- * stripe), container radius, medium elevation, body text. Motion: enter at
- * `motion.toast-enter`, a short slide in from the toaster's edge (the toaster
- * sets `--und-toast-drift`), exit at `motion.toast-exit`. Reduced motion
- * removes the movement.
+ * stripe), container radius, medium elevation, body text. Slotted content
+ * reads the colour scheme of the card's own surface (`data-ink`, set by the
+ * element), so an und-button or und-link in a dark card takes dark-scheme
+ * colours (Astryx inverts the theme inside the toast). Motion (Astryx): enter
+ * and exit fade and drift over `duration-fast` on the enter curve (the toaster
+ * sets `--und-toast-drift`); a dismissed card folds its grid row to zero so
+ * the stack closes up in step. Reduced motion removes the movement.
  */
 export const toastStyles = css`
   @layer und.components {
@@ -16,8 +19,16 @@ export const toastStyles = css`
       --_tone: currentcolor;
       --_hover: color-mix(in srgb, currentcolor 12%, transparent);
 
+      /* duration-fast (Astryx), gated by motion.toast-enter: 0ms there (reduced-motion themes, tests) is instant. */
+      --_dur: min(
+        var(--und-duration-fast, 175ms),
+        calc(var(--und-motion-toast-enter, 310ms) * 100)
+      );
+      --_ease: var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+
       box-sizing: border-box;
-      display: block;
+      display: grid;
+      grid-template-rows: 1fr;
       inline-size: min(var(--und-toast-width, 25rem), calc(100vw - 2rem));
       border: 0;
       border-radius: var(--und-toast-radius, var(--und-radius-container, 0.75rem));
@@ -31,18 +42,19 @@ export const toastStyles = css`
       touch-action: pan-y;
       opacity: 1;
       translate: var(--_drag, 0) 0;
-      transition:
-        opacity var(--und-motion-toast-enter, 310ms)
-          var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1)),
-        translate var(--und-motion-toast-enter, 310ms)
-          var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+      transition-property: opacity, translate, grid-template-rows, margin-block-end;
+      transition-duration: var(--_dur);
+      transition-timing-function: var(--_ease);
     }
 
-    /* A slotted ghost or link und-button takes the card's ink: inverse on the inverted card,
-       the status ink on a tinted one (below); the surface card keeps the default ink. */
-    :host(:not([variant='surface'])) {
-      --und-button-tone-text: var(--und-fg-inverse, #fff);
-      --und-bg-hover: color-mix(in srgb, var(--und-fg-inverse, #fff) 12%, transparent);
+    /* Slotted controls read the scheme of the card's surface: dark ink on a light card,
+       light ink on a dark one (und-button, und-link and text tokens follow). */
+    :host([data-ink='dark']) .toast {
+      color-scheme: dark;
+    }
+
+    :host([data-ink='light']) .toast {
+      color-scheme: light;
     }
 
     @starting-style {
@@ -65,14 +77,20 @@ export const toastStyles = css`
       transition: none;
     }
 
+    /* Exit: fade and drift back to the edge while the row folds, so the cards
+       behind close up in step (Astryx grid-template-rows 1fr -> 0fr). The toaster
+       gap is taken back with a negative end margin. */
     :host([data-closing]) {
+      grid-template-rows: 0fr;
+      margin-block-end: calc(-1 * var(--und-toast-gap, 0px));
       opacity: 0;
-      translate: var(--_drag, 0) 0;
-      transition:
-        opacity var(--und-motion-toast-exit, 217ms)
-          var(--und-motion-ease-exit, cubic-bezier(0.3, 0, 0.6, 0.6)),
-        translate var(--und-motion-toast-exit, 217ms)
-          var(--und-motion-ease-exit, cubic-bezier(0.3, 0, 0.6, 0.6));
+      translate: var(--_drag, 0)
+        calc(var(--und-toast-drift, var(--und-space-2, 0.5rem)) * var(--_spatial));
+    }
+
+    :host([data-closing]) .toast {
+      padding-block: 0;
+      overflow: hidden;
     }
 
     :host([tone='info']:not([variant='surface'])) {
@@ -157,6 +175,8 @@ export const toastStyles = css`
     }
 
     .toast {
+      min-block-size: 0;
+      transition: padding-block var(--_dur) var(--_ease);
       display: flex;
       gap: var(--und-space-3, 0.75rem);
       align-items: start;
@@ -268,8 +288,7 @@ export const toastStyles = css`
       :host,
       :host([data-closing]) {
         --_spatial: 0;
-
-        transition-duration: var(--und-motion-crossfade, 0ms);
+        --_dur: var(--und-motion-crossfade, 0ms);
       }
     }
 
@@ -291,11 +310,12 @@ export const toasterStyles = css`
   @layer und.components {
     :host {
       --und-toast-drift: var(--und-space-2, 0.5rem);
+      --und-toast-gap: var(--und-space-2, 0.5rem);
 
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      gap: var(--und-space-2, 0.5rem);
+      gap: var(--und-toast-gap);
       inset: auto;
       inset-block-end: 0;
       inset-inline-end: 0;

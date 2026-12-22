@@ -246,5 +246,30 @@ describe('und-toaster and und-toast', () => {
       }
       expect(seen.size).toBe(5);
     });
+
+    it('gives slotted controls the scheme of the card surface (inverted card: dark scheme)', async () => {
+      const el = await fixture<UndToast>(
+        html`<und-toast label="Item deleted" duration="0"
+          ><button slot="action" class="probe">Undo</button></und-toast
+        >`,
+      );
+      await el.updateComplete;
+      expect(el.getAttribute('data-ink')).toBe('dark');
+      const base = el.shadowRoot?.querySelector('.toast') as HTMLElement;
+      expect(getComputedStyle(base).colorScheme).toBe('dark');
+      el.variant = 'surface';
+      await el.updateComplete;
+      expect(el.getAttribute('data-ink')).toBe('light');
+    });
+
+    it('folds its row and takes back the toaster gap while it closes', async () => {
+      const toaster = await fixture<UndToaster>(html`<und-toaster></und-toaster>`);
+      const el = toast({ label: 'Saved', duration: 0 }, toaster);
+      await el.updateComplete;
+      el.toggleAttribute('data-closing', true);
+      const style = getComputedStyle(el);
+      expect(style.gridTemplateRows).toBe('0px');
+      expect(style.marginBlockEnd).toBe('-8px');
+    });
   });
 });
