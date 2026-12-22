@@ -55,8 +55,10 @@ export const radioListStyles = css`
       border-block-end-width: 0;
     }
 
-    :is(.und-radio-list, und-radio-list) .und-radio:has(.und-radio__input[aria-invalid='true']) {
-      box-shadow: inset 0 0 0 var(--und-border-width, 1px) var(--und-status-danger-fg, #b81e27);
+    /* Astryx marks an invalid list with its status message only: rows and radios stay neutral. */
+    :is(.und-radio-list, und-radio-list)
+      .und-radio__input[aria-invalid='true']:not(:checked, :disabled, :hover) {
+      border-color: var(--und-border-control, #808080);
     }
 
     :is(.und-radio-list, und-radio-list) .und-radio__label {
