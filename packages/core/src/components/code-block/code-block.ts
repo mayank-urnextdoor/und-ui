@@ -4,7 +4,18 @@ import { UndElement } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { codeBlockStyles } from './code-block.styles.js';
-import { highlightLines, type TokenRun } from './highlight.js';
+import type { highlightLines, TokenRun } from './highlight.js';
+
+/**
+ * The highlighter loads on first use: only blocks with a `language` need it.
+ * Until then (and on the server) the code renders as plain text.
+ */
+let highlighter: { highlightLines: typeof highlightLines } | undefined;
+let highlighterLoad: Promise<unknown> | undefined;
+
+/** One plain run per line (what the highlighter returns for unknown languages). */
+const plainLines = (code: string): TokenRun[][] =>
+  code.split('\n').map((line): TokenRun[] => (line ? [['', line]] : []));
 
 /** Renders highlighter runs as text spans (Lit text bindings, never HTML). */
 export const renderRuns = (runs: readonly TokenRun[]): unknown[] =>
@@ -301,6 +312,7 @@ export class UndCodeBlock extends UndElement {
 
   #slotText = '';
   #copyState = 'idle' as 'idle' | 'copied';
+  #highlighting: Promise<unknown> | undefined;
 
   constructor() {
     super();
@@ -376,6 +388,26 @@ export class UndCodeBlock extends UndElement {
     this.emit<CodeBlockWrapDetail>('und-wrap-change', { wrap: this.wrap });
   };
 
+  #loadHighlighter(): void {
+    highlighterLoad ??= import('./highlight.js').then((module) => {
+      highlighter = module;
+    });
+    this.#highlighting ??= highlighterLoad.then(() => {
+      this.#highlighting = undefined;
+      this.requestUpdate();
+    });
+  }
+
+  /** Resolves after the update and, when it is loading, the highlighted render. */
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const result = await super.getUpdateComplete();
+    if (this.#highlighting) {
+      await this.#highlighting;
+      await super.getUpdateComplete();
+    }
+    return result;
+  }
+
   protected override updated(): void {
     const code = this.renderRoot.querySelector<HTMLElement>('.code');
     if (!code) return;
@@ -393,7 +425,12 @@ export class UndCodeBlock extends UndElement {
     const language = toLanguageClass(this.language);
     const cls = language ? `code language-${language}` : 'code';
     const highlighted = parseLineSet(this.highlightLines);
-    const tokens = highlightLines(this.text, this.diff ? undefined : language);
+    const wantsTokens = !this.diff && language !== undefined;
+    if (wantsTokens && !highlighter && !isServer) this.#loadHighlighter();
+    const tokens =
+      wantsTokens && highlighter
+        ? highlighter.highlightLines(this.text, language)
+        : plainLines(this.text);
     if (!this.lineNumbers && !this.diff && highlighted.size === 0) {
       return html`<code part="code" class=${cls} data-language=${language ?? nothing}
         >${tokens.map((runs, index) => html`${index > 0 ? '\n' : nothing}${renderRuns(runs)}`)}</code
