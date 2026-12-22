@@ -20,6 +20,10 @@ props:
     type: string
     attribute: label
     description: Visible label and accessible name of the editing area.
+  description:
+    type: string
+    attribute: description
+    description: Help text under the label, read as the editing area's description.
   value:
     type: string
     attribute: value

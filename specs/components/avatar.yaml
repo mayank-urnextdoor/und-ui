@@ -25,7 +25,7 @@ props:
     description: Name of the person or entity; the accessible name and the source of grapheme-safe initials (Intl.Segmenter).
   size:
     type: enum
-    values: [xs, sm, md, lg, xl]
+    values: [xs, xsm, sm, md, lg, xl]
     default: md
     attribute: size
     description: Diameter (20, 24, 32, 40 or 56 px).
@@ -61,6 +61,36 @@ props:
     attribute: referrerpolicy
     description: Referrer policy of the image request.
     platforms: [web, css]
+  fallbackSrc:
+    type: string
+    attribute: fallback-src
+    description: Image tried when src fails; the initials show when it fails too.
+  href:
+    type: string
+    attribute: href
+    description: Makes the avatar a link (named by name).
+    platforms: [web]
+  target:
+    type: string
+    attribute: target
+    description: Link target with href; a new-context target adds noopener noreferrer.
+    platforms: [web]
+  rel:
+    type: string
+    attribute: rel
+    description: Link rel with href.
+    platforms: [web]
+  interactive:
+    type: boolean
+    default: false
+    attribute: interactive
+    description: Makes the avatar a button (named by name); listen for click.
+    platforms: [web]
+  tooltip:
+    type: string
+    attribute: tooltip
+    description: Tooltip on hover and keyboard focus; empty shows the name. A static avatar with a tooltip is a Tab stop.
+    platforms: [web]
 
 states: [enabled]
 

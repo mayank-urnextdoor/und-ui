@@ -117,6 +117,16 @@
     display: inline-flex;
   }
 
+  und-avatar-group-overflow:not(:defined),
+  und-comment-pin:not(:defined) {
+    display: inline-flex;
+    visibility: hidden;
+  }
+
+  und-code-diff:not(:defined) {
+    display: block;
+  }
+
   und-card:not(:defined) {
     display: block;
   }

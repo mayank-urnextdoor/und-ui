@@ -72,8 +72,12 @@ describe('und-rich-text-editor', () => {
     await userEvent.keyboard('{Control>}i{/Control}');
     expect(el.value).toBe('<p><strong><em>bold me</em></strong></p>');
     selectAll(el);
-    tool(el, 'h2').click();
+    const block = el.shadowRoot!.querySelector<HTMLSelectElement>('select.block')!;
+    block.value = 'h2';
+    block.dispatchEvent(new Event('change'));
     expect(el.value).toBe('<h2><strong><em>bold me</em></strong></h2>');
+    await el.updateComplete;
+    expect(block.value).toBe('h2');
   });
 
   it('applies Markdown shortcuts and autolinks URLs as you type', async () => {
@@ -135,16 +139,19 @@ describe('und-rich-text-editor', () => {
 
   it('moves along the toolbar with arrow keys (one tab stop)', async () => {
     const el = await mount();
-    const bold = tool(el, 'bold');
-    expect(bold.tabIndex).toBe(0);
-    expect(tool(el, 'italic').tabIndex).toBe(-1);
-    bold.focus();
+    const undo = tool(el, 'undo');
+    expect(undo.tabIndex).toBe(0);
+    expect(tool(el, 'redo').tabIndex).toBe(-1);
+    expect(undo.getAttribute('aria-disabled')).toBe('true');
+    undo.focus();
     await userEvent.keyboard('{ArrowRight}');
-    expect(el.shadowRoot!.activeElement).toBe(tool(el, 'italic'));
+    expect(el.shadowRoot!.activeElement).toBe(tool(el, 'redo'));
+    await userEvent.keyboard('{ArrowRight}');
+    expect(el.shadowRoot!.activeElement).toBe(el.shadowRoot!.querySelector('select.block'));
     await userEvent.keyboard('{End}');
-    expect(el.shadowRoot!.activeElement).toBe(tool(el, 'ol'));
+    expect(el.shadowRoot!.activeElement).toBe(tool(el, 'link'));
     await userEvent.keyboard('{ArrowRight}');
-    expect(el.shadowRoot!.activeElement).toBe(bold);
+    expect(el.shadowRoot!.activeElement).toBe(undo);
   });
 
   it('participates in forms: HTML and Markdown values, required, reset, disabled', async () => {

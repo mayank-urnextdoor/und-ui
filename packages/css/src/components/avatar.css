@@ -141,6 +141,35 @@
     background-color: currentcolor;
   }
 
+  /* A link or button avatar: a reset box, a hover and press tint, the focus ring. */
+  a.und-avatar,
+  button.und-avatar {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    appearance: none;
+    transition: filter var(--und-motion-hover, 150ms) ease-out;
+  }
+
+  a.und-avatar:hover,
+  button.und-avatar:hover {
+    box-shadow: inset 0 0 0 999px var(--und-bg-hover, #0000000d);
+  }
+
+  a.und-avatar:active,
+  button.und-avatar:active {
+    box-shadow: inset 0 0 0 999px var(--und-bg-pressed, #0000001a);
+  }
+
+  a.und-avatar:focus-visible,
+  button.und-avatar:focus-visible {
+    outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #0064e0);
+    outline-offset: var(--und-focus-offset, 2px);
+  }
+
   .und-avatar-group {
     --_size: var(--und-avatar-size-md, 36px);
     --_radius: var(--und-radius-full, 9999px);

@@ -61,17 +61,40 @@ props:
     values: [none, low, med, high]
     attribute: elevation
     description: 'Shadow depth (`none`, `low`, `med`, `high`), for a floating banner.'
+  description:
+    type: string
+    attribute: description
+    description: Secondary text under the heading (the default slot adds to it).
+  collapsible:
+    type: boolean
+    default: false
+    attribute: collapsible
+    description: Adds a chevron button that shows and hides the content slot.
+  open:
+    type: boolean
+    default: false
+    attribute: open
+    description: Whether the content slot is shown when collapsible (it always shows otherwise).
+  expandLabel:
+    type: string
+    default: Show details
+    attribute: expand-label
+    description: Accessible name of the expand and collapse button. Localize it.
 
 events:
   - name: und-dismiss
     description: 'Fired before the banner hides after the dismiss button is pressed.'
     cancelable: true
     detail: '{ reason: "button" }'
+  - name: und-open-change
+    description: 'The collapsible content was shown or hidden with the toggle.'
+    detail: '{ open: boolean }'
 
 slots:
   default: 'The message.'
   icon: 'Replaces the default decorative tone icon.'
   actions: 'Buttons or links related to the message.'
+  content: 'Longer content in a panel under the bar; collapsible with the chevron when collapsible.'
 
 states: [enabled, focused]
 
