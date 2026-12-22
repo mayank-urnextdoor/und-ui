@@ -18,6 +18,10 @@ export type DialogVariant = 'default' | 'alert' | 'fullscreen';
 export type DialogPurpose = 'info' | 'form' | 'required';
 export type DialogSize = 'sm' | 'md' | 'lg' | 'full';
 export type DialogClosedBy = 'any' | 'closerequest' | 'none';
+export type DialogPresentation = 'dialog' | 'adaptive' | 'bottom-sheet';
+
+/** Touch-first screens up to lg, where `presentation="adaptive"` becomes a bottom sheet (Astryx). */
+const SHEET_QUERY = '(max-width: 1024px) and (pointer: coarse) and (hover: none)';
 export type DialogChangeReason =
   'escape' | 'backdrop' | 'outside' | 'close-button' | 'command' | 'form' | 'select' | 'swipe';
 
@@ -68,12 +72,16 @@ if (!isServer) {
  * @csspart body - The scrollable body.
  * @csspart footer - Wraps the footer slot.
  * @csspart close-button - The close button.
+ * @csspart grab - The handle zone of the bottom sheet presentation.
+ * @csspart handle - The handle bar of the bottom sheet presentation.
  *
  * @cssprop [--und-dialog-width] - Preferred inline size (overrides `size`; set by the `width` attribute).
  * @cssprop [--und-dialog-max-height] - Maximum block size (default 75dvh, never taller than the viewport less 2rem; set by the `max-height` attribute).
  * @cssprop [--und-dialog-radius] - Corner radius.
+ * @cssprop [--und-dialog-sheet-height] - Block size as a bottom sheet (default: fits the content, at most 92dvh).
  *
  * @cssstate open - The dialog is open.
+ * @cssstate sheet - The dialog shows as a bottom sheet (`presentation`).
  *
  * @fires {CustomEvent<{ open: boolean; reason: string }>} und-open-change - The user asked to open or close the dialog (Escape, backdrop, close button, invoker command, `method="dialog"` form). Cancelable: call `preventDefault()` to keep the current state.
  * @fires {CustomEvent<undefined>} und-after-open - The dialog opened and its entry animation finished.
@@ -105,6 +113,7 @@ export class UndDialog extends UndElement {
     headerDivider: { type: Boolean, reflect: true, attribute: 'header-divider' },
     width: {},
     maxHeight: { attribute: 'max-height' },
+    presentation: { reflect: true },
   };
 
   /**
@@ -152,6 +161,18 @@ export class UndDialog extends UndElement {
    * @attr header-divider
    */
   declare headerDivider: boolean;
+
+  /**
+   * `dialog` (default) is a centred window. `bottom-sheet` rises from the
+   * bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first
+   * screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere.
+   * As a sheet the close button is left out: Escape and, unless `purpose`
+   * blocks it, a press on the scrim close it.
+   * @attr presentation
+   */
+  declare presentation: DialogPresentation;
+
+  #sheetQuery: MediaQueryList | undefined;
 
   /**
    * Preferred width: a CSS length, or a number of pixels (`width="480"`).
@@ -260,7 +281,16 @@ export class UndDialog extends UndElement {
     this.purpose = 'info';
     this.inline = false;
     this.headerDivider = false;
+    this.presentation = 'dialog';
   }
+
+  /** Whether the dialog shows as a bottom sheet right now. */
+  protected get presentsAsSheet(): boolean {
+    if (this.presentation === 'bottom-sheet') return true;
+    return this.presentation === 'adaptive' && Boolean(this.#sheetQuery?.matches);
+  }
+
+  #onSheetQuery = (): void => this.requestUpdate();
 
   /** Whether the description slot or attribute has content. */
   get #describes(): boolean {
@@ -294,12 +324,15 @@ export class UndDialog extends UndElement {
     if (isServer) return;
     this.addEventListener('command', this.#onCommand);
     this.addEventListener('submit', this.#onSubmit);
+    this.#sheetQuery = globalThis.matchMedia?.(SHEET_QUERY);
+    this.#sheetQuery?.addEventListener('change', this.#onSheetQuery);
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.removeEventListener('command', this.#onCommand);
     this.removeEventListener('submit', this.#onSubmit);
+    this.#sheetQuery?.removeEventListener('change', this.#onSheetQuery);
     this.#unlockScroll?.();
     this.#unlockScroll = undefined;
     trackModal(this, false);
@@ -503,7 +536,12 @@ export class UndDialog extends UndElement {
 
   /** The close button; `variant="alert"` and `no-close-button` omit it. */
   protected renderCloseButton(): TemplateResult | typeof nothing {
-    if (this.noCloseButton || this.variant === 'alert' || this.purpose === 'required')
+    if (
+      this.noCloseButton ||
+      this.variant === 'alert' ||
+      this.purpose === 'required' ||
+      this.presentsAsSheet
+    )
       return nothing;
     return html`<button
       type="button"
@@ -547,9 +585,11 @@ export class UndDialog extends UndElement {
   }
 
   protected override render(): TemplateResult {
+    const sheet = this.presentsAsSheet;
+    this.setCustomState('sheet', sheet);
     return html`<dialog
       part="dialog"
-      class="dialog"
+      class="dialog ${sheet ? 'sheet' : ''}"
       role=${this.variant === 'alert' ? 'alertdialog' : nothing}
       aria-labelledby="title"
       aria-describedby=${this.#describes ? 'description' : nothing}
@@ -559,7 +599,13 @@ export class UndDialog extends UndElement {
       @pointerdown=${this.#onPointerDown}
       @click=${this.#onClick}
     >
-      ${this.renderContent()}
+      ${
+        sheet
+          ? html`<div part="grab" class="grab" aria-hidden="true">
+              <div part="handle" class="handle"></div>
+            </div>`
+          : nothing
+      }${this.renderContent()}
     </dialog>`;
   }
 }

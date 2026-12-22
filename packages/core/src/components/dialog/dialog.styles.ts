@@ -142,6 +142,51 @@ export const dialogStyles = css`
       border-radius: 0;
     }
 
+    /* Bottom sheet presentation (Astryx BottomSheet): full width up to 40rem at the
+       bottom edge, container-radius top corners, hairline top and side edges, a 24px
+       grab zone with a 36x4px handle, rising from below. */
+    .dialog.sheet {
+      --_shift: calc(100% * var(--_spatial));
+      --_scale: 1;
+
+      inline-size: 100%;
+      max-inline-size: min(100%, var(--und-bottom-sheet-max-width, 40rem));
+      block-size: var(--und-dialog-sheet-height, auto);
+      max-block-size: min(92dvh, 100dvh);
+      margin-block: auto 0;
+      margin-inline: auto;
+      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
+      border-block-end: 0;
+      border-start-start-radius: var(--und-bottom-sheet-radius, var(--und-radius-container, 12px));
+      border-start-end-radius: var(--und-bottom-sheet-radius, var(--und-radius-container, 12px));
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      padding-block-end: env(safe-area-inset-bottom, 0);
+    }
+
+    .grab {
+      display: grid;
+      flex: none;
+      place-items: center;
+      min-block-size: var(--und-space-6, 1.5rem);
+    }
+
+    .handle {
+      inline-size: 2.25rem;
+      block-size: var(--und-space-1, 0.25rem);
+      border-radius: var(--und-radius-full, 9999px);
+      background: var(--und-border-strong, #8b90a0);
+    }
+
+    .sheet .header {
+      padding-block-start: var(--und-space-1, 0.25rem);
+    }
+
+    /* The actions follow the content, as in a sheet's stack. */
+    .sheet .body {
+      flex: 0 1 auto;
+    }
+
     .header {
       display: flex;
       gap: var(--und-space-3, 0.75rem);
@@ -287,6 +332,10 @@ export const dialogStyles = css`
 
       .close:focus-visible {
         outline-color: Highlight;
+      }
+
+      .handle {
+        background: CanvasText;
       }
     }
   }
