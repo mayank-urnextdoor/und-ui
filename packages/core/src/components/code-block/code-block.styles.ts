@@ -60,7 +60,7 @@ export const codeBlockStyles = css`
       display: flex;
 
       background-color: var(--_bg);
-      gap: var(--und-space-2, 0.5rem);
+      gap: 0;
       align-items: center;
       justify-content: space-between;
       padding-block: var(--und-space-2, 0.5rem);
@@ -74,6 +74,15 @@ export const codeBlockStyles = css`
     .titled .toolbar {
       border-block-end: var(--und-border-width-thin, 1px) solid
         var(--und-code-block-border, var(--und-border-subtle, #05365919));
+    }
+
+    /* Only the language in the header: no divider, and the code rises into it (as in Astryx). */
+    .titled.lang-only .toolbar {
+      border-block-end: 0;
+    }
+
+    .lang-only .code {
+      padding-block-start: max(0px, calc(var(--_pad-block) - var(--und-space-2, 0.5rem)));
     }
 
     .corner .toolbar {
@@ -121,7 +130,7 @@ export const codeBlockStyles = css`
       border: 0;
       border-radius: var(--und-radius-lg, 8px);
       background: transparent;
-      color: var(--und-fg-muted, #445564);
+      color: var(--und-code-block-fg, var(--und-syntax-variable, var(--und-fg-default, #0a1317)));
       font: inherit;
       cursor: pointer;
       transition: background-color var(--und-duration-fast, 175ms)
@@ -249,7 +258,7 @@ export const codeBlockStyles = css`
     }
 
     .line.highlighted {
-      background-color: var(--und-code-block-highlight-bg, var(--und-accent-bg, #0082fb33));
+      background-color: var(--und-code-block-highlight-bg, var(--und-bg-hover, #0000000d));
     }
 
     .line.added {
@@ -287,14 +296,24 @@ export const codeBlockStyles = css`
       color: var(--und-code-token-string, var(--und-syntax-string, #09441f));
     }
 
-    .tok-number,
-    .tok-constant {
+    .tok-number {
       color: var(--und-code-token-number, var(--und-syntax-number, #6b2203));
     }
 
-    .tok-comment,
-    .tok-punctuation {
+    .tok-constant {
+      color: var(--und-code-token-number, var(--und-syntax-constant, #733100));
+    }
+
+    .tok-comment {
       color: var(--und-code-token-comment, var(--und-syntax-comment, #445564));
+    }
+
+    .tok-punctuation {
+      color: var(--und-syntax-punctuation, #525252);
+    }
+
+    .tok-variable {
+      color: var(--und-syntax-variable, inherit);
     }
 
     .tok-function {
@@ -313,9 +332,12 @@ export const codeBlockStyles = css`
       color: var(--und-code-token-attribute, var(--und-syntax-attribute, #083943));
     }
 
-    .tok-property,
-    .tok-operator {
+    .tok-property {
       color: var(--und-code-token-property, var(--und-syntax-property, #014975));
+    }
+
+    .tok-operator {
+      color: var(--und-code-token-property, var(--und-syntax-operator, #525252));
     }
 
     @media (pointer: coarse) {

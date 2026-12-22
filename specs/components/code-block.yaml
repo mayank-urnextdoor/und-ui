@@ -98,6 +98,11 @@ props:
     default: false
     attribute: diff
     description: 'Treats the code as a unified diff and tints added and removed lines.'
+  hideLanguage:
+    type: boolean
+    default: false
+    attribute: hide-language
+    description: 'Hides the language name in the header; the code is still highlighted.'
 
 events:
   - name: und-copy
@@ -137,7 +142,7 @@ a11y:
     - 'The code is rendered as text, never as HTML; markup in the code is shown, not run.'
     - 'The scrolling area is focusable so keyboard users can scroll it (WCAG 2.1.1).'
     - 'The wrap toggle is a button with aria-pressed.'
-    - 'No syntax highlighting engine in v1: language and the --und-code-token-* properties with .tok-* classes are the hook for one later.'
+    - 'A built-in highlighter (JS/TS, JSON, HTML, CSS, Python, shell) renders tokens as text spans (.tok-*), colored by the --und-syntax-* tokens; other languages stay plain.'
 
 platforms:
   web:

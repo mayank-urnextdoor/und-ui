@@ -4,6 +4,11 @@ import { UndElement } from '../../base/UndElement.js';
 import { announce } from '../../controllers/live-announcer.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { codeBlockStyles } from './code-block.styles.js';
+import { highlightLines, type TokenRun } from './highlight.js';
+
+/** Renders highlighter runs as text spans (Lit text bindings, never HTML). */
+export const renderRuns = (runs: readonly TokenRun[]): unknown[] =>
+  runs.map(([type, text]) => (type ? html`<span class=${`tok-${type}`}>${text}</span>` : text));
 
 /** Detail of the `und-copy` event. */
 export interface CodeBlockCopyDetail {
@@ -73,7 +78,7 @@ const headerTitle = (heading: string, language: string | undefined): string => {
   return named.test(heading) ? heading : `${heading} — ${label}`;
 };
 
-const COPY_ICON = svg`<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>`;
+const COPY_ICON = svg`<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`;
 const CHECK_ICON = svg`<path d="m5 12.5 4.5 4.5L19 7.5"/>`;
 const WRAP_ICON = svg`<path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4m0 0 2-2m-2 2 2 2M4 18h5"/>`;
 
@@ -97,10 +102,13 @@ const icon = (content: ReturnType<typeof svg>): TemplateResult =>
  * markup in the code is shown, not run. Give the code as the element's text
  * (a common indent and surrounding blank lines are removed) or in `code`.
  *
- * There is no syntax highlighting engine in v1. `language` is reflected, put
- * on the `code` element (`class="language-xx"`, `data-language`) and shown in
- * the header (after `heading`), and the `--und-code-token-*` properties with
- * the `.tok-*` classes are the hook a later highlighter plugs into.
+ * `language` turns on the built-in highlighter for JavaScript/TypeScript,
+ * JSON, HTML/XML, CSS, Python and shell (other languages render as plain
+ * text). Tokens are `<span class="tok-TYPE">` text, colored by the
+ * `--und-syntax-*` tokens (or the `--und-code-token-*` overrides). The
+ * language is also put on the `code` element (`class="language-xx"`,
+ * `data-language`) and shown in the header after `heading`, unless
+ * `hide-language` is set.
  *
  * `highlight-lines` tints chosen lines, `diff` tints added and removed lines
  * of a unified diff, `size="sm"` uses the smaller code size and
@@ -158,6 +166,7 @@ export class UndCodeBlock extends UndElement {
   static override properties = {
     code: {},
     language: { reflect: true },
+    hideLanguage: { type: Boolean, reflect: true, attribute: 'hide-language' },
     heading: {},
     size: { reflect: true },
     container: { reflect: true },
@@ -182,12 +191,17 @@ export class UndCodeBlock extends UndElement {
   declare code: string | undefined;
 
   /**
-   * Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar,
-   * and exposed to styles and a future highlighter; it does not change how the
-   * code is rendered in v1.
+   * Language name (`ts`, `json`, `bash`...). Reflected, shown in the toolbar
+   * and used by the built-in highlighter (unknown languages stay plain text).
    * @attr language
    */
   declare language: string | undefined;
+
+  /**
+   * Hides the language name in the header (the code is still highlighted).
+   * @attr hide-language
+   */
+  declare hideLanguage: boolean;
 
   /**
    * Title shown in the header (a file name, "Example"), before the language
@@ -291,6 +305,7 @@ export class UndCodeBlock extends UndElement {
   constructor() {
     super();
     this.lineNumbers = false;
+    this.hideLanguage = false;
     this.size = 'md';
     this.container = 'card';
     this.diff = false;
@@ -378,9 +393,10 @@ export class UndCodeBlock extends UndElement {
     const language = toLanguageClass(this.language);
     const cls = language ? `code language-${language}` : 'code';
     const highlighted = parseLineSet(this.highlightLines);
+    const tokens = highlightLines(this.text, this.diff ? undefined : language);
     if (!this.lineNumbers && !this.diff && highlighted.size === 0) {
       return html`<code part="code" class=${cls} data-language=${language ?? nothing}
-        >${this.text}</code
+        >${tokens.map((runs, index) => html`${index > 0 ? '\n' : nothing}${renderRuns(runs)}`)}</code
       >`;
     }
     const first = Math.trunc(Number(this.startLine)) || 1;
@@ -395,7 +411,7 @@ export class UndCodeBlock extends UndElement {
             this.lineNumbers
               ? html`<span part="line-number" class="ln" aria-hidden="true">${number}</span>`
               : nothing
-          }<span class="lc">${line}</span></span
+          }<span class="lc">${this.diff ? line : renderRuns(tokens[index] ?? [])}</span></span
         >`;
       })}</code
     >`;
@@ -404,12 +420,12 @@ export class UndCodeBlock extends UndElement {
   protected override render(): TemplateResult {
     const language = toLanguageClass(this.language);
     const heading = this.heading?.trim() ?? '';
-    const title = headerTitle(heading, language);
+    const title = headerTitle(heading, this.hideLanguage ? undefined : language);
     const hasControls = this.copyable || this.wrapToggle;
     const copied = this.#copyState === 'copied';
     const classes = `block${title ? ' titled' : hasControls ? ' corner' : ''}${
-      this.lineNumbers ? ' numbered' : ''
-    }`;
+      title && !heading ? ' lang-only' : ''
+    }${this.lineNumbers ? ' numbered' : ''}`;
     return html`<div part="base" class=${classes}>
       <div part="toolbar" class="toolbar" ?hidden=${!title && !hasControls}>
         <span part="language" class="language">${title}</span>

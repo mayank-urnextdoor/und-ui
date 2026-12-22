@@ -120,7 +120,7 @@
   }
 
   .und-code-block__line--highlighted {
-    background-color: var(--und-code-block-highlight-bg, var(--und-accent-bg, #0082fb33));
+    background-color: var(--und-code-block-highlight-bg, var(--und-bg-hover, #0000000d));
   }
 
   .und-code-block__line--added {

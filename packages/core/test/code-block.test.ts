@@ -37,7 +37,7 @@ describe('und-code-block', () => {
     expect(code.tagName).toBe('CODE');
     expect(code.parentElement!.tagName).toBe('PRE');
     // Markup is shown, never parsed into the shadow tree.
-    expect(code.children.length).toBe(0);
+    expect(code.querySelector('div, b')).toBeNull();
     expect(code.textContent).toBe('<div class="x"><b>bold</b></div>');
     expect(code.classList.contains('language-html')).toBe(true);
     expect(code.dataset.language).toBe('html');
