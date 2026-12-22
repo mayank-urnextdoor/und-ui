@@ -89,11 +89,6 @@
     order: -1;
   }
 
-  .und-segmented-item--label-hidden .und-segmented-item__label {
-    gap: 0;
-    font-size: 0;
-  }
-
   /* Small: 20px segments, 12px text, 14px icons. */
   :is(.und-segmented-control--sm, und-segmented-control[size='sm']) {
     --und-segmented-control-height: 1.75rem;
@@ -106,6 +101,12 @@
 
   :is(.und-segmented-control--sm, und-segmented-control[size='sm']) .und-segmented-item__icon {
     --und-icon-size: 0.875rem;
+  }
+
+  /* After the size rules, and specific enough (0,3,0) to beat the sm label size (0,2,1). */
+  .und-segmented-item.und-segmented-item--label-hidden .und-segmented-item__label {
+    gap: 0;
+    font-size: 0;
   }
 
   /* Fill: segments share the control's width. */
