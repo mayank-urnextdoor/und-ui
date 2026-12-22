@@ -559,6 +559,9 @@ export class UndDateRangeInput extends UndFieldElement {
       hidden.value = value;
       hidden.disabled = this.disabled;
     }
+    // The group label names disabled inputs too, so it is exempt from text contrast like theirs.
+    if (this.disabled) this.#group?.setAttribute('aria-disabled', 'true');
+    else this.#group?.removeAttribute('aria-disabled');
     this.#picker.setDisabled(this.disabled || this.readOnly);
     this.#picker.refreshLabels();
     this.#validate();
