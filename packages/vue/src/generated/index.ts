@@ -31,6 +31,7 @@ import { UndChatMessageBubble } from './und-chat-message-bubble.js';
 import { UndChatMessageList } from './und-chat-message-list.js';
 import { UndChatMessageMetadata } from './und-chat-message-metadata.js';
 import { UndChatSendButton } from './und-chat-send-button.js';
+import { UndChatSuggestions } from './und-chat-suggestions.js';
 import { UndChatSystemMessage } from './und-chat-system-message.js';
 import { UndChatTokenizedText } from './und-chat-tokenized-text.js';
 import { UndChatToolCalls } from './und-chat-tool-calls.js';
@@ -143,8 +144,11 @@ import { UndTokenizer } from './und-tokenizer.js';
 import { UndToolbar } from './und-toolbar.js';
 import { UndTooltip } from './und-tooltip.js';
 import { UndTopNav } from './und-top-nav.js';
+import { UndTopNavFeaturedCard } from './und-top-nav-featured-card.js';
+import { UndTopNavHeading } from './und-top-nav-heading.js';
 import { UndTopNavItem } from './und-top-nav-item.js';
 import { UndTopNavMenu } from './und-top-nav-menu.js';
+import { UndTopNavMenuItem } from './und-top-nav-menu-item.js';
 import { UndTransferList } from './und-transfer-list.js';
 import { UndTreeItem } from './und-tree-item.js';
 import { UndTreeList } from './und-tree-list.js';
@@ -180,6 +184,7 @@ export { UndChatMessageBubble } from './und-chat-message-bubble.js';
 export { UndChatMessageList } from './und-chat-message-list.js';
 export { UndChatMessageMetadata } from './und-chat-message-metadata.js';
 export { UndChatSendButton } from './und-chat-send-button.js';
+export { UndChatSuggestions } from './und-chat-suggestions.js';
 export { UndChatSystemMessage } from './und-chat-system-message.js';
 export { UndChatTokenizedText } from './und-chat-tokenized-text.js';
 export { UndChatToolCalls } from './und-chat-tool-calls.js';
@@ -292,8 +297,11 @@ export { UndTokenizer } from './und-tokenizer.js';
 export { UndToolbar } from './und-toolbar.js';
 export { UndTooltip } from './und-tooltip.js';
 export { UndTopNav } from './und-top-nav.js';
+export { UndTopNavFeaturedCard } from './und-top-nav-featured-card.js';
+export { UndTopNavHeading } from './und-top-nav-heading.js';
 export { UndTopNavItem } from './und-top-nav-item.js';
 export { UndTopNavMenu } from './und-top-nav-menu.js';
+export { UndTopNavMenuItem } from './und-top-nav-menu-item.js';
 export { UndTransferList } from './und-transfer-list.js';
 export { UndTreeItem } from './und-tree-item.js';
 export { UndTreeList } from './und-tree-list.js';
@@ -301,7 +309,7 @@ export { UndTypeahead } from './und-typeahead.js';
 export { UndVisuallyHidden } from './und-visually-hidden.js';
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-avatar-group-overflow', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-composer-drawer', 'und-chat-dictation-button', 'und-chat-layout', 'und-chat-layout-scroll-button', 'und-chat-message', 'und-chat-message-bubble', 'und-chat-message-list', 'und-chat-message-metadata', 'und-chat-send-button', 'und-chat-system-message', 'und-chat-tokenized-text', 'und-chat-tool-calls', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-code-diff', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-comment-pin', 'und-complex-select', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-indicator', 'und-info-tip', 'und-input-group', 'und-item', 'und-kbd', 'und-layout', 'und-lightbox', 'und-link', 'und-list', 'und-list-input', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-nav-icon', 'und-nav-item', 'und-nav-menu', 'und-nav-menu-item', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-overlay', 'und-pagination', 'und-popover', 'und-power-search', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-selectable-card-group', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-snap-paging', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-swipe', 'und-swipe-action', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-transfer-list', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-avatar-group-overflow', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-composer-drawer', 'und-chat-dictation-button', 'und-chat-layout', 'und-chat-layout-scroll-button', 'und-chat-message', 'und-chat-message-bubble', 'und-chat-message-list', 'und-chat-message-metadata', 'und-chat-send-button', 'und-chat-suggestions', 'und-chat-system-message', 'und-chat-tokenized-text', 'und-chat-tool-calls', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-code-diff', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-comment-pin', 'und-complex-select', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-indicator', 'und-info-tip', 'und-input-group', 'und-item', 'und-kbd', 'und-layout', 'und-lightbox', 'und-link', 'und-list', 'und-list-input', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-nav-icon', 'und-nav-item', 'und-nav-menu', 'und-nav-menu-item', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-overlay', 'und-pagination', 'und-popover', 'und-power-search', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-selectable-card-group', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-snap-paging', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-swipe', 'und-swipe-action', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-featured-card', 'und-top-nav-heading', 'und-top-nav-item', 'und-top-nav-menu', 'und-top-nav-menu-item', 'und-transfer-list', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;
 
 /**
  * For `compilerOptions.isCustomElement` (Vite: `vue({ template: { compilerOptions } })`)
@@ -341,6 +349,7 @@ export const UndUi: Plugin = {
     app.component('UndChatMessageList', UndChatMessageList);
     app.component('UndChatMessageMetadata', UndChatMessageMetadata);
     app.component('UndChatSendButton', UndChatSendButton);
+    app.component('UndChatSuggestions', UndChatSuggestions);
     app.component('UndChatSystemMessage', UndChatSystemMessage);
     app.component('UndChatTokenizedText', UndChatTokenizedText);
     app.component('UndChatToolCalls', UndChatToolCalls);
@@ -453,8 +462,11 @@ export const UndUi: Plugin = {
     app.component('UndToolbar', UndToolbar);
     app.component('UndTooltip', UndTooltip);
     app.component('UndTopNav', UndTopNav);
+    app.component('UndTopNavFeaturedCard', UndTopNavFeaturedCard);
+    app.component('UndTopNavHeading', UndTopNavHeading);
     app.component('UndTopNavItem', UndTopNavItem);
     app.component('UndTopNavMenu', UndTopNavMenu);
+    app.component('UndTopNavMenuItem', UndTopNavMenuItem);
     app.component('UndTransferList', UndTransferList);
     app.component('UndTreeItem', UndTreeItem);
     app.component('UndTreeList', UndTreeList);
@@ -494,6 +506,7 @@ declare module 'vue' {
     UndChatMessageList: typeof UndChatMessageList;
     UndChatMessageMetadata: typeof UndChatMessageMetadata;
     UndChatSendButton: typeof UndChatSendButton;
+    UndChatSuggestions: typeof UndChatSuggestions;
     UndChatSystemMessage: typeof UndChatSystemMessage;
     UndChatTokenizedText: typeof UndChatTokenizedText;
     UndChatToolCalls: typeof UndChatToolCalls;
@@ -606,8 +619,11 @@ declare module 'vue' {
     UndToolbar: typeof UndToolbar;
     UndTooltip: typeof UndTooltip;
     UndTopNav: typeof UndTopNav;
+    UndTopNavFeaturedCard: typeof UndTopNavFeaturedCard;
+    UndTopNavHeading: typeof UndTopNavHeading;
     UndTopNavItem: typeof UndTopNavItem;
     UndTopNavMenu: typeof UndTopNavMenu;
+    UndTopNavMenuItem: typeof UndTopNavMenuItem;
     UndTransferList: typeof UndTransferList;
     UndTreeItem: typeof UndTreeItem;
     UndTreeList: typeof UndTreeList;

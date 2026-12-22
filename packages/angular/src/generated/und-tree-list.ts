@@ -14,6 +14,15 @@ import type { UndTreeList as UndTreeListElement } from '@und-ui/core';
 export class UndTreeList {
   readonly #el: UndTreeListElement = inject<ElementRef<UndTreeListElement>>(ElementRef).nativeElement;
 
+  /** `line-guides` (default) draws a hairline under each parent's chevron; `no-guides` leaves the nested items without one. */
+  @Input()
+  set variant(value: UndTreeListElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndTreeListElement['variant'] {
+    return this.#el.variant;
+  }
+
   /** Accessible name of the tree (localise it). */
   @Input()
   set label(value: UndTreeListElement['label']) {

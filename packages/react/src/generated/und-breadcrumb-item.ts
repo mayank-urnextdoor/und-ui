@@ -7,7 +7,9 @@ import '@und-ui/core/breadcrumb-item.js';
 import type { UndBreadcrumbItem as UndBreadcrumbItemElement } from '@und-ui/core';
 
 export interface UndBreadcrumbItemProps
-  extends Omit<HTMLAttributes<UndBreadcrumbItemElement>, 'href' | 'current'> {
+  extends Omit<HTMLAttributes<UndBreadcrumbItemElement>, 'menu' | 'href' | 'current'> {
+  /** Turns the item into a menu button. Put `und-menu-item` children with `slot="menu"` inside the item; the label is the trigger. */
+  menu?: UndBreadcrumbItemElement['menu'];
   /** Link target. Without it the item renders as plain text. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`). */
   href?: UndBreadcrumbItemElement['href'];
   /** Marks this item as the current page. By default the last item is current. */

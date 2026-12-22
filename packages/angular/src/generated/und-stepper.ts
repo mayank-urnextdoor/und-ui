@@ -14,6 +14,33 @@ import type { UndStepper as UndStepperElement } from '@und-ui/core';
 export class UndStepper {
   readonly #el: UndStepperElement = inject<ElementRef<UndStepperElement>>(ElementRef).nativeElement;
 
+  /** Where the indicator sits: `inline` (default, a rail above or beside each step) or `on-track` (indicators joined by a connector line). */
+  @Input()
+  set indicatorPosition(value: UndStepperElement['indicatorPosition']) {
+    this.#el.indicatorPosition = value;
+  }
+  get indicatorPosition(): UndStepperElement['indicatorPosition'] {
+    return this.#el.indicatorPosition;
+  }
+
+  /** Horizontal only: when the steps would each get less than this width (px), the stepper collapses to the current step with previous and next buttons. */
+  @Input()
+  set minimumStepWidth(value: UndStepperElement['minimumStepWidth']) {
+    this.#el.minimumStepWidth = value;
+  }
+  get minimumStepWidth(): UndStepperElement['minimumStepWidth'] {
+    return this.#el.minimumStepWidth;
+  }
+
+  /** Set while the horizontal stepper is collapsed to the current step. */
+  @Input({ transform: booleanAttribute })
+  set collapsed(value: boolean) {
+    this.#el.collapsed = value;
+  }
+  get collapsed(): UndStepperElement['collapsed'] {
+    return this.#el.collapsed;
+  }
+
   /** Zero-based position of the current step. A value past the last step marks every step completed. */
   @Input()
   set current(value: UndStepperElement['current']) {

@@ -14,6 +14,24 @@ import type { UndTabs as UndTabsElement } from '@und-ui/core';
 export class UndTabs {
   readonly #el: UndTabsElement = inject<ElementRef<UndTabsElement>>(ElementRef).nativeElement;
 
+  /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
+  @Input()
+  set layout(value: UndTabsElement['layout']) {
+    this.#el.layout = value;
+  }
+  get layout(): UndTabsElement['layout'] {
+    return this.#el.layout;
+  }
+
+  /** Tab size: `md` (default) or `lg`. */
+  @Input()
+  set size(value: UndTabsElement['size']) {
+    this.#el.size = value;
+  }
+  get size(): UndTabsElement['size'] {
+    return this.#el.size;
+  }
+
   /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */
   @Input()
   set value(value: UndTabsElement['value']) {

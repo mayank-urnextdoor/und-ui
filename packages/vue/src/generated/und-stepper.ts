@@ -11,6 +11,12 @@ export const UndStepper = defineComponent({
   name: 'UndStepper',
   props: {
     ...nativeListenerProps,
+    /** Where the indicator sits: `inline` (default, a rail above or beside each step) or `on-track` (indicators joined by a connector line). */
+    indicatorPosition: { type: String as PropType<UndStepperElement['indicatorPosition']>, default: undefined },
+    /** Horizontal only: when the steps would each get less than this width (px), the stepper collapses to the current step with previous and next buttons. */
+    minimumStepWidth: { type: Number as PropType<UndStepperElement['minimumStepWidth']>, default: undefined },
+    /** Set while the horizontal stepper is collapsed to the current step. */
+    collapsed: { type: Boolean as PropType<UndStepperElement['collapsed']>, default: undefined },
     /** Zero-based position of the current step. A value past the last step marks every step completed. */
     current: { type: Number as PropType<UndStepperElement['current']>, default: undefined },
     /** Layout of the steps. */

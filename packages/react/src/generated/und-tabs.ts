@@ -8,7 +8,11 @@ import type { UndTabs as UndTabsElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndTabsProps
-  extends Omit<HTMLAttributes<UndTabsElement>, 'value' | 'orientation' | 'activation' | 'label' | 'divider' | 'onUndChange'> {
+  extends Omit<HTMLAttributes<UndTabsElement>, 'layout' | 'size' | 'value' | 'orientation' | 'activation' | 'label' | 'divider' | 'onUndChange'> {
+  /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
+  layout?: UndTabsElement['layout'];
+  /** Tab size: `md` (default) or `lg`. */
+  size?: UndTabsElement['size'];
   /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */
   value?: UndTabsElement['value'];
   /** Layout and arrow-key axis of the tab list. */

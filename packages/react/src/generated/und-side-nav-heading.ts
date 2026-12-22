@@ -7,7 +7,11 @@ import '@und-ui/core/side-nav-heading.js';
 import type { UndSideNavHeading as UndSideNavHeadingElement } from '@und-ui/core';
 
 export interface UndSideNavHeadingProps
-  extends Omit<HTMLAttributes<UndSideNavHeadingElement>, 'rail' | 'variant'> {
+  extends Omit<HTMLAttributes<UndSideNavHeadingElement>, 'subheading' | 'menuLabel' | 'rail' | 'variant'> {
+  /** Smaller text under a `title` heading (an account name, a plan). */
+  subheading?: UndSideNavHeadingElement['subheading'];
+  /** Accessible name of the chevron button that opens the `menu` slot. */
+  menuLabel?: UndSideNavHeadingElement['menuLabel'];
   /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
   rail?: UndSideNavHeadingElement['rail'];
   /** `group` (default) is a small group label; `title` is the app heading. */

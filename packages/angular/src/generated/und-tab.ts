@@ -14,6 +14,24 @@ import type { UndTab as UndTabElement } from '@und-ui/core';
 export class UndTab {
   readonly #el: UndTabElement = inject<ElementRef<UndTabElement>>(ElementRef).nativeElement;
 
+  /** Makes the tab a menu button: `und-menu-item` children with `slot="menu"` become its options. The tab is selected while the tabs' `value` is one of the item values, and then shows that item's label. */
+  @Input({ transform: booleanAttribute })
+  set menu(value: boolean) {
+    this.#el.menu = value;
+  }
+  get menu(): UndTabElement['menu'] {
+    return this.#el.menu;
+  }
+
+  /** Label of a `menu` tab while none of its items is selected. */
+  @Input()
+  set label(value: UndTabElement['label']) {
+    this.#el.label = value;
+  }
+  get label(): UndTabElement['label'] {
+    return this.#el.label;
+  }
+
   /** Identifies the tab and its panel (the `und-tab-panel` with the same value). Defaults to the tab's position. */
   @Input()
   set value(value: UndTabElement['value']) {
@@ -39,5 +57,13 @@ export class UndTab {
   }
   get selected(): UndTabElement['selected'] {
     return this.#el.selected;
+  }
+
+  @Input()
+  set selectedLabel(value: UndTabElement['selectedLabel']) {
+    this.#el.selectedLabel = value;
+  }
+  get selectedLabel(): UndTabElement['selectedLabel'] {
+    return this.#el.selectedLabel;
   }
 }

@@ -8,7 +8,9 @@ import type { UndTreeList as UndTreeListElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndTreeListProps
-  extends Omit<HTMLAttributes<UndTreeListElement>, 'label' | 'selection' | 'density' | 'value' | 'onUndSelect'> {
+  extends Omit<HTMLAttributes<UndTreeListElement>, 'variant' | 'label' | 'selection' | 'density' | 'value' | 'onUndSelect'> {
+  /** `line-guides` (default) draws a hairline under each parent's chevron; `no-guides` leaves the nested items without one. */
+  variant?: UndTreeListElement['variant'];
   /** Accessible name of the tree (localise it). */
   label?: UndTreeListElement['label'];
   /** `single` keeps one selected item, `multiple` allows many, `none` turns selection off (items are only expanded and activated). */

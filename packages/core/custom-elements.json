@@ -542,6 +542,10 @@
               "name": ""
             },
             {
+              "description": "A page-wide notice above the header (an `und-banner`).",
+              "name": "banner"
+            },
+            {
               "description": "Content of the banner.",
               "name": "header"
             },
@@ -721,6 +725,15 @@
               "kind": "field",
               "name": "#onKeydown",
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "_hasBanner",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
             }
           ],
           "events": [
@@ -3971,12 +3984,24 @@
             },
             {
               "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'supporting'"
+              },
+              "description": "Text size and tone: `default` or `supporting` (smaller, secondary).",
+              "attribute": "variant",
+              "default": "'default'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "separator",
               "privacy": "public",
               "type": {
-                "text": "'slash' | 'chevron'"
+                "text": "string"
               },
-              "description": "Glyph between the steps: `slash` (default) or `chevron`.",
+              "description": "Glyph between the steps: `slash` (default), `chevron`, or any short\ntext such as `→` or `·`.",
               "attribute": "separator",
               "default": "'slash'",
               "reflects": true
@@ -4000,11 +4025,21 @@
           ],
           "attributes": [
             {
+              "name": "variant",
+              "type": {
+                "text": "'default' | 'supporting'"
+              },
+              "description": "Text size and tone: `default` or `supporting` (smaller, secondary).",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'default'"
+            },
+            {
               "name": "separator",
               "type": {
-                "text": "'slash' | 'chevron'"
+                "text": "string"
               },
-              "description": "Glyph between the steps: `slash` (default) or `chevron`.",
+              "description": "Glyph between the steps: `slash` (default), `chevron`, or any short\ntext such as `→` or `·`.",
               "fieldName": "separator",
               "attribute": "separator",
               "default": "'slash'"
@@ -4078,6 +4113,18 @@
             },
             {
               "kind": "field",
+              "name": "menu",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns the item into a menu button. Put `und-menu-item` children with\n`slot=\"menu\"` inside the item; the label is the trigger.",
+              "attribute": "menu",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "href",
               "privacy": "public",
               "type": {
@@ -4101,6 +4148,17 @@
             },
             {
               "kind": "method",
+              "name": "#adoptMenuItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "The menu lives in the shadow tree, so its items move into it."
+            },
+            {
+              "kind": "method",
               "name": "#siblings",
               "privacy": "private",
               "return": {
@@ -4120,6 +4178,16 @@
             }
           ],
           "attributes": [
+            {
+              "name": "menu",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns the item into a menu button. Put `und-menu-item` children with\n`slot=\"menu\"` inside the item; the label is the trigger.",
+              "fieldName": "menu",
+              "attribute": "menu",
+              "default": "false"
+            },
             {
               "name": "href",
               "type": {
@@ -7517,11 +7585,969 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/chat/chat-composer-editor.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "CHAT_COMPOSER_STRINGS",
+          "type": {
+            "text": "ChatComposerStrings"
+          },
+          "default": "{ suggestions: 'Suggestions', noResults: 'No results', searching: 'Searching…', tokenAdded: '{label} added', tokenRemoved: '{label} removed', pastedChars: '{chars} characters', pastedLines: '{lines} lines, {chars} characters', }"
+        },
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ChatComposerEditor",
+          "members": [
+            {
+              "kind": "field",
+              "name": "editable",
+              "type": {
+                "text": "HTMLDivElement"
+              },
+              "readonly": true,
+              "default": "editable"
+            },
+            {
+              "kind": "field",
+              "name": "menu",
+              "type": {
+                "text": "HTMLDivElement"
+              },
+              "readonly": true,
+              "default": "menu"
+            },
+            {
+              "kind": "field",
+              "name": "#listbox",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLDivElement"
+              },
+              "readonly": true,
+              "default": "listbox"
+            },
+            {
+              "kind": "field",
+              "name": "#message",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLDivElement"
+              },
+              "readonly": true,
+              "default": "message"
+            },
+            {
+              "kind": "field",
+              "name": "#b",
+              "privacy": "private",
+              "type": {
+                "text": "ChatEditorBridge"
+              },
+              "readonly": true,
+              "default": "bridge"
+            },
+            {
+              "kind": "field",
+              "name": "#doc",
+              "privacy": "private",
+              "type": {
+                "text": "Document"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#id",
+              "privacy": "private",
+              "readonly": true,
+              "default": "`und-chat-composer-menu-${String(++uid)}`"
+            },
+            {
+              "kind": "field",
+              "name": "#info",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakMap<Element, ChatComposerTokenInfo>()"
+            },
+            {
+              "kind": "field",
+              "name": "#composing",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "type": {
+                "text": "ActiveTrigger | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#items",
+              "privacy": "private",
+              "type": {
+                "text": "ChatSuggestion[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#highlight",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "#loading",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#hidden",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#request",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#dismissed",
+              "privacy": "private",
+              "type": {
+                "text": "{ char: string; start: number; query: string; node: Text } | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#anchor",
+              "privacy": "private",
+              "type": {
+                "text": "Range | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#shown",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#disabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#placeholder",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "composing",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True while an input method editor is composing.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The serialised text: text plus each token's value."
+            },
+            {
+              "kind": "field",
+              "name": "tokens",
+              "type": {
+                "text": "ChatComposerTokenInfo[]"
+              },
+              "description": "The tokens in document order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                },
+                {
+                  "name": "atEnd",
+                  "default": "false"
+                }
+              ],
+              "description": "Focuses the editable, keeping a caret already inside it, else at the end."
+            },
+            {
+              "kind": "method",
+              "name": "insertToken",
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "token",
+                  "type": {
+                    "text": "ChatComposerToken"
+                  }
+                }
+              ],
+              "description": "Inserts a token at the caret; returns its id."
+            },
+            {
+              "kind": "method",
+              "name": "insertText",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Inserts plain text at the caret."
+            },
+            {
+              "kind": "method",
+              "name": "expandToken",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Replaces a token with its value as text (a pasted block becomes editable again)."
+            },
+            {
+              "kind": "method",
+              "name": "removeToken",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Removes a token."
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "{ label: string; placeholder: string | undefined; disabled: boolean }"
+                  }
+                }
+              ],
+              "description": "Applies the composer state (call after every composer update)."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the suggestions (composer disconnected or sent)."
+            },
+            {
+              "kind": "method",
+              "name": "#serialize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "Node"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#parse",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "DocumentFragment"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#deserialize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ChatComposerToken | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "word",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "triggers",
+                  "type": {
+                    "text": "readonly SuggestionsElement[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#tokenFor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ChatComposerToken"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "config",
+                  "type": {
+                    "text": "TriggerConfig"
+                  }
+                },
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "ChatSuggestion"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#createToken",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLSpanElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "token",
+                  "type": {
+                    "text": "ChatComposerToken"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#find",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#selection",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Selection | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#range",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Range | null"
+                }
+              },
+              "description": "The selection range when it lies inside the editable."
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "range",
+                  "type": {
+                    "text": "Range"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#caretAtEnd",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Range"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#ensureCaret",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Range"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#insertNode",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "Node"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#tidy",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Keeps a trailing line break visible and an emptied editable truly empty."
+            },
+            {
+              "kind": "method",
+              "name": "#afterEdit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#removeToken",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "span",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#tokenKey",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ],
+              "description": "Backspace or Delete next to a token removes the whole token."
+            },
+            {
+              "kind": "method",
+              "name": "#triggerElements",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "SuggestionsElement[]"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#visible",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#detect",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#search",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#apply",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "request",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "result",
+                  "type": {
+                    "text": "readonly ChatSuggestion[] | null | undefined"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#optionId",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#render",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#show",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#hide",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#close",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#place",
+              "privacy": "private",
+              "description": "Above the trigger character, start-aligned; flips below when there is no room."
+            },
+            {
+              "kind": "method",
+              "name": "#syncAria",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#highlightTo",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#scrollHighlight",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#step",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "delta",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#choose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#menuKey",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ],
+              "description": "Keys for the open listbox; returns true when the key was consumed."
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeyup",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBeforeInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPaste",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onDragOver",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onDrop",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBlur",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onMenuClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onMenuHover",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "className",
+              "type": {
+                "text": "string"
+              },
+              "default": "'und-chat-composer-menu-message'"
+            },
+            {
+              "kind": "field",
+              "name": "slot",
+              "type": {
+                "text": "string"
+              },
+              "default": "'suggestions-menu'"
+            },
+            {
+              "kind": "field",
+              "name": "tabIndex",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "spellcheck",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "id"
+            }
+          ]
+        },
+        {
+          "kind": "variable",
+          "name": "item",
+          "default": "this.#items[index]"
+        },
+        {
+          "kind": "variable",
+          "name": "chatComposerEditorStyles",
+          "default": "css` @layer und.components { :where(und-chat-composer) > .und-chat-composer-editor { box-sizing: border-box; display: block; inline-size: 100%; min-block-size: var(--und-chat-composer-min-height, 1.375rem); max-block-size: var(--und-chat-composer-max-height, 11rem); margin: 0; padding: 0 var(--und-space-1, 0.25rem); overflow-y: auto; color: inherit; caret-color: var(--und-accent-solid, #4a45d1); font: inherit; /* Astryx sets the composer line at 22px. */ line-height: 1.375rem; overflow-wrap: anywhere; white-space: pre-wrap; outline: none; unicode-bidi: plaintext; } :where(und-chat-composer) > .und-chat-composer-editor[aria-disabled='true'] { cursor: not-allowed; } @media (pointer: coarse) { @supports (-webkit-touch-callout: none) { /* iOS zooms into focused text under 16px. */ :where(und-chat-composer) > .und-chat-composer-editor { font-size: max(1rem, 1em); } } } :where(und-chat-composer) .und-chat-composer-token { display: inline-flex; align-items: center; block-size: 1lh; vertical-align: top; user-select: all; } :where(und-chat-composer) .und-chat-composer-chip { --_bg: var(--und-badge-neutral-bg, var(--und-tone-gray-bg, #e2e2e2)); --_fg: var(--und-tone-gray-fg, #1b1b1b); box-sizing: border-box; display: inline-flex; align-items: center; max-inline-size: 16rem; min-block-size: var(--und-badge-height, var(--und-space-5, 1.25rem)); padding-inline: var(--und-space-2, 0.5rem); overflow: hidden; border-radius: var(--und-badge-radius, var(--und-radius-full, 9999px)); background-color: var(--und-badge-bg, var(--_bg)); color: var(--und-badge-fg, var(--_fg)); font-size: var(--und-text-caption-size, 0.75rem); font-weight: var(--und-font-weight-medium, 500); line-height: 1.6667; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext; } :where(und-chat-composer) [data-color='blue'] > .und-chat-composer-chip { --_bg: var(--und-tone-blue-bg, #b9d7ff); --_fg: var(--und-tone-blue-fg, #003978); } :where(und-chat-composer) [data-color='cyan'] > .und-chat-composer-chip { --_bg: var(--und-tone-cyan-bg, #9ae2f4); --_fg: var(--und-tone-cyan-fg, #004351); } :where(und-chat-composer) [data-color='gray'] > .und-chat-composer-chip { --_bg: var(--und-tone-gray-bg, #e2e2e2); --_fg: var(--und-tone-gray-fg, #1b1b1b); } :where(und-chat-composer) [data-color='green'] > .und-chat-composer-chip { --_bg: var(--und-tone-green-bg, #bce0bb); --_fg: var(--und-tone-green-fg, #00490b); } :where(und-chat-composer) [data-color='orange'] > .und-chat-composer-chip { --_bg: var(--und-tone-orange-bg, #ffc7a1); --_fg: var(--und-tone-orange-fg, #622700); } :where(und-chat-composer) [data-color='pink'] > .und-chat-composer-chip { --_bg: var(--und-tone-pink-bg, #ffc0d7); --_fg: var(--und-tone-pink-fg, #70003f); } :where(und-chat-composer) [data-color='purple'] > .und-chat-composer-chip { --_bg: var(--und-tone-purple-bg, #f7d5ff); --_fg: var(--und-tone-purple-fg, #5c0e6c); } :where(und-chat-composer) [data-color='red'] > .und-chat-composer-chip { --_bg: var(--und-tone-red-bg, #ffc4be); --_fg: var(--und-tone-red-fg, #76000c); } :where(und-chat-composer) [data-color='teal'] > .und-chat-composer-chip { --_bg: var(--und-tone-teal-bg, #a9e2d6); --_fg: var(--und-tone-teal-fg, #00463d); } :where(und-chat-composer) [data-color='yellow'] > .und-chat-composer-chip { --_bg: var(--und-tone-yellow-bg, #fae19e); --_fg: var(--und-tone-yellow-fg, #4b3900); } :where(und-chat-composer) > .und-chat-composer-menu { position: fixed; inset: auto; z-index: var(--und-z-popover, 1000); box-sizing: border-box; min-inline-size: 180px; max-inline-size: min(24rem, calc(100vw - 1rem)); max-block-size: 240px; margin: 0; padding: var(--und-space-1, 0.25rem); overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: var(--und-radius-container, var(--und-shape-popover, 0.75rem)); background: var(--und-bg-raised, #fff); color: var(--und-fg-default, #1b1d22); box-shadow: var(--und-shadow-2, 0 4px 12px rgb(0 0 0 / 15%)); font-family: inherit; font-size: var(--und-text-body-sm-size, 0.875rem); line-height: var(--und-text-body-sm-lh, 1.45); } :where(und-chat-composer) > .und-chat-composer-menu[hidden], :where(und-chat-composer) > .und-chat-composer-menu[popover]:not(:popover-open) { display: none; } :where(und-chat-composer) .und-chat-composer-option { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; inline-size: 100%; padding: var(--und-space-2, 0.5rem); border-radius: var(--und-radius-element, var(--und-shape-control, 0.625rem)); cursor: pointer; text-align: start; user-select: none; } :where(und-chat-composer) .und-chat-composer-option[aria-selected='true'] { background: var(--und-bg-hover, #0000000d); } :where(und-chat-composer) .und-chat-composer-option[aria-disabled='true'] { cursor: default; opacity: 0.5; } :where(und-chat-composer) .und-chat-composer-option-label, :where(und-chat-composer) .und-chat-composer-option-description { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } :where(und-chat-composer) .und-chat-composer-option-description, :where(und-chat-composer) .und-chat-composer-group, :where(und-chat-composer) .und-chat-composer-menu-message { color: var(--und-fg-muted, #4a5059); font-size: var(--und-text-caption-size, 0.75rem); line-height: var(--und-text-caption-lh, 1.6667); } :where(und-chat-composer) .und-chat-composer-group { padding: var(--und-space-2, 0.5rem) var(--und-space-2, 0.5rem) var(--und-space-1, 0.25rem); user-select: none; } :where(und-chat-composer) .und-chat-composer-menu-message { padding: var(--und-space-3, 0.75rem); text-align: center; } :where(und-chat-composer) .und-chat-composer-menu-message[hidden], :where(und-chat-composer) .und-chat-composer-listbox[hidden] { display: none; } @media (pointer: coarse) { :where(und-chat-composer) .und-chat-composer-option { min-block-size: var(--und-target-min-coarse, 44px); } } @media (forced-colors: active) { :where(und-chat-composer) > .und-chat-composer-menu { border: 1px solid CanvasText; } :where(und-chat-composer) .und-chat-composer-chip { border: 1px solid CanvasText; } :where(und-chat-composer) .und-chat-composer-option[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; } } } `",
+          "description": "Light-DOM styles of the token editor and its suggestions listbox."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CHAT_COMPOSER_STRINGS",
+          "declaration": {
+            "name": "CHAT_COMPOSER_STRINGS",
+            "module": "src/components/chat/chat-composer-editor.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChatComposerEditor",
+          "declaration": {
+            "name": "ChatComposerEditor",
+            "module": "src/components/chat/chat-composer-editor.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "chatComposerEditorStyles",
+          "declaration": {
+            "name": "chatComposerEditorStyles",
+            "module": "src/components/chat/chat-composer-editor.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/chat/chat-composer.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "The message box of a conversation: a textarea that grows with its text, a\nsend button and, while a reply is being generated, a stop button. The\n`<textarea>` is a real light-DOM element (native spellcheck, autofill,\npassword managers and form participation through `name`).\n\nEnter sends and Shift+Enter inserts a newline (`send-key=\"mod-enter\"`\nflips that, `none` leaves sending to the button). Input method editors\nare respected: a key pressed while composing (`isComposing`, keyCode 229,\nor between `compositionstart` and `compositionend`) never sends.\n\n`und-send` is cancelable: the composer clears itself after it unless the\nhandler calls `preventDefault()`.\n\nThe input sits on top and a toolbar below it: `leading` controls at the\nstart (attach, a model picker), `trailing` controls and the round send\nbutton at the end. `dictation` adds a microphone toggle that fires\n`und-dictation`; the app runs the speech recognition and the composer only\nreflects `listening`. The `drawer` slot is a panel tucked behind the top\nedge (attachments, suggestions).",
+          "description": "The message box of a conversation: a textarea that grows with its text, a\nsend button and, while a reply is being generated, a stop button. The\n`<textarea>` is a real light-DOM element (native spellcheck, autofill,\npassword managers and form participation through `name`).\n\nEnter sends and Shift+Enter inserts a newline (`send-key=\"mod-enter\"`\nflips that, `none` leaves sending to the button). Input method editors\nare respected: a key pressed while composing (`isComposing`, keyCode 229,\nor between `compositionstart` and `compositionend`) never sends.\n\n`und-send` is cancelable: the composer clears itself after it unless the\nhandler calls `preventDefault()`.\n\nInline tokens: add `und-chat-suggestions` children (`trigger=\"@\"` for\nmentions, `trigger=\"/\"` for commands) and the input becomes a token\neditor (a light-DOM contenteditable, loaded on demand): typing a trigger\nopens a listbox of suggestions at the caret (arrows move, Enter or Tab\npicks, Escape closes), picking inserts an atomic chip that Backspace\nremoves whole, and `value` serialises text plus each token's value.\n`paste-as-token` turns long pastes into a chip too. The editor is a\ncombobox (`aria-expanded`, `aria-activedescendant`), never opens a menu\nwhile an IME composes, and reduces pasted or dropped content to plain text.\nA consumer-provided `<textarea slot=\"input\">` keeps the plain textarea.\n\nThe input sits on top and a toolbar below it: `leading` controls at the\nstart (attach, a model picker), `trailing` controls and the round send\nbutton at the end. `dictation` adds a microphone toggle that fires\n`und-dictation`; the app runs the speech recognition and the composer only\nreflects `listening`. The `drawer` slot is a panel tucked behind the top\nedge (attachments, suggestions).",
           "name": "UndChatComposer",
           "cssProperties": [
             {
@@ -7639,6 +8665,10 @@
             {
               "description": "Helper text below the composer.",
               "name": "hint"
+            },
+            {
+              "description": "Internal: the suggestions listbox of the token editor (created for you).",
+              "name": "suggestions-menu"
             }
           ],
           "members": [
@@ -7855,6 +8885,35 @@
             },
             {
               "kind": "field",
+              "name": "pasteAsToken",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Turns pastes longer than this many characters into a token chip (token\neditor). A bare attribute means 200.",
+              "attribute": "paste-as-token"
+            },
+            {
+              "kind": "field",
+              "name": "strings",
+              "privacy": "public",
+              "type": {
+                "text": "Partial<ChatComposerStrings>"
+              },
+              "description": "Texts of the token editor (listbox name, empty and loading rows, announcements).",
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "richEmpty",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true"
+            },
+            {
+              "kind": "field",
               "name": "hasHeader",
               "privacy": "private",
               "type": {
@@ -7944,11 +9003,61 @@
             },
             {
               "kind": "field",
+              "name": "#editor",
+              "privacy": "private",
+              "type": {
+                "text": "ChatComposerEditor | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#editorLoad",
+              "privacy": "private",
+              "type": {
+                "text": "Promise<void> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#ownTextarea",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hidden",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLInputElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
               "name": "textarea",
               "type": {
                 "text": "HTMLTextAreaElement | undefined"
               },
-              "description": "The native `<textarea>`.",
+              "description": "The native `<textarea>` (undefined once the token editor replaced it).",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "editable",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "description": "The contenteditable of the token editor (undefined while it is a textarea).",
               "readonly": true
             },
             {
@@ -7957,7 +9066,88 @@
               "type": {
                 "text": "string"
               },
-              "description": "The current text."
+              "description": "The current text; with the token editor, text plus each token's value."
+            },
+            {
+              "kind": "field",
+              "name": "tokens",
+              "type": {
+                "text": "ChatComposerTokenInfo[]"
+              },
+              "description": "The inline tokens in order (token editor; empty for the textarea).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "insertToken",
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "token",
+                  "type": {
+                    "text": "ChatComposerToken"
+                  }
+                }
+              ],
+              "description": "Inserts a token chip at the caret (token editor); returns its id."
+            },
+            {
+              "kind": "method",
+              "name": "insertText",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Inserts plain text at the caret."
+            },
+            {
+              "kind": "method",
+              "name": "expandToken",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Replaces a token with its value as editable text."
+            },
+            {
+              "kind": "method",
+              "name": "removeToken",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Removes a token."
             },
             {
               "kind": "method",
@@ -7976,6 +9166,47 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "getUpdateComplete",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Promise<boolean>"
+                }
+              },
+              "description": "Resolves after the update and, when it is loading, the token editor."
+            },
+            {
+              "kind": "method",
+              "name": "refreshInput",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Re-checks whether the token editor is needed (a suggestions child appeared)."
+            },
+            {
+              "kind": "method",
+              "name": "#wantsEditor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#maybeUpgrade",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
@@ -8015,7 +9246,13 @@
                 "type": {
                   "text": "void"
                 }
-              }
+              },
+              "parameters": [
+                {
+                  "name": "user",
+                  "default": "false"
+                }
+              ]
             },
             {
               "kind": "method",
@@ -8058,6 +9295,17 @@
               "description": "A press on the bare surface (not on a control) puts the caret in the input."
             },
             {
+              "kind": "method",
+              "name": "#syncHidden",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "With the token editor, `name` submits the serialised value through a hidden input."
+            },
+            {
               "kind": "field",
               "name": "#slotFlag",
               "privacy": "private"
@@ -8081,10 +9329,45 @@
           "events": [
             {
               "type": {
-                "text": "CustomEvent<{ value: string }>"
+                "text": "CustomEvent<{ value: string, tokens: ChatComposerTokenInfo[] }>"
               },
               "description": "The user sent a message (cancelable).",
               "name": "und-send"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ value: string, tokens: ChatComposerTokenInfo[] }>"
+              },
+              "description": "The user changed the text or tokens.",
+              "name": "und-input"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ trigger: string, query: string, suggestions: Element, respond: Function }>"
+              },
+              "description": "A trigger query changed; call `respond(items | Promise)` synchronously to supply the suggestions.",
+              "name": "und-chat-trigger"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ trigger: string, query: string, item: ChatSuggestion, token: ChatComposerToken, insert: string }>"
+              },
+              "description": "A suggestion was picked (cancelable; edit `token` or `insert` to change what is inserted).",
+              "name": "und-chat-select"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ text: string, token: ChatComposerToken }>"
+              },
+              "description": "A paste longer than `paste-as-token` becomes a token (cancelable: pastes as text).",
+              "name": "und-chat-paste"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<{ files: File[] }>"
+              },
+              "description": "Files were pasted or dropped on the token editor.",
+              "name": "und-chat-files"
             },
             {
               "type": {
@@ -8276,6 +9559,15 @@
               "fieldName": "statusPosition",
               "attribute": "status-position",
               "default": "'bottom'"
+            },
+            {
+              "name": "paste-as-token",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Turns pastes longer than this many characters into a token chip (token\neditor). A bare attribute means 200.",
+              "fieldName": "pasteAsToken",
+              "attribute": "paste-as-token"
             }
           ],
           "superclass": {
@@ -8288,6 +9580,22 @@
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "ChatComposerStrings",
+          "declaration": {
+            "name": "ChatComposerStrings",
+            "module": "./chat-composer-editor.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ChatComposerTokenInfo",
+          "declaration": {
+            "name": "ChatComposerTokenInfo",
+            "module": "./chat-composer-editor.js"
+          }
+        },
         {
           "kind": "js",
           "name": "UndChatComposer",
@@ -10878,6 +12186,291 @@
           "declaration": {
             "name": "UndChatSendButton",
             "module": "src/components/chat/chat-send-button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/chat/chat-suggestions.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Configures a trigger of the enclosing `und-chat-composer`: typing the\n`trigger` character (`@` by default, `/` for commands) after a space or at\nthe start of a line opens a listbox of suggestions at the caret, filtered\nas you type. Picking one inserts an atomic token chip (or plain text with\n`insert=\"text\"`). Place it as a direct child of the composer; it renders\nnothing.\n\nSuggestions come from `items` (property, or JSON in the attribute; filtered\nby label), from a `source` function (sync or async, debounced), or from a\nlistener of the composer's `und-chat-trigger` event that calls\n`event.detail.respond(itemsOrPromise)`.",
+          "name": "UndChatSuggestions",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-chat-suggestions'"
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The character that opens the suggestions.",
+              "attribute": "trigger",
+              "default": "'@'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "privacy": "public",
+              "type": {
+                "text": "ChatSuggestion[]"
+              },
+              "description": "Static suggestions (property, or JSON in the `items` attribute).",
+              "default": "[]",
+              "attribute": "items"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Chip colour of the inserted tokens.",
+              "attribute": "color",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "insert",
+              "privacy": "public",
+              "type": {
+                "text": "'token' | 'text'"
+              },
+              "description": "`token` (default) inserts a chip; `text` inserts the value as plain text.",
+              "attribute": "insert",
+              "default": "'token'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showTrigger",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prefixes the chip label with the trigger (`/summarize`).",
+              "attribute": "show-trigger",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "multiWord",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The query continues past spaces (names with spaces). It ends at a line\nbreak or after 64 characters, and the listbox hides when nothing matches\nunless `empty-text` is set.",
+              "attribute": "multi-word",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the listbox (default \"Suggestions\").",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "emptyText",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown when nothing matches (default \"No results\"; empty hides it).",
+              "attribute": "empty-text"
+            },
+            {
+              "kind": "field",
+              "name": "loadingText",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown while an async search runs (default \"Searching…\").",
+              "attribute": "loading-text"
+            },
+            {
+              "kind": "field",
+              "name": "debounce",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay in ms before calling an async `source` (default 150).",
+              "attribute": "debounce",
+              "default": "150"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns this trigger off.",
+              "attribute": "disabled",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "source",
+              "type": {
+                "text": "ChatSuggestionSource | undefined"
+              },
+              "description": "Search function; takes precedence over `items`."
+            },
+            {
+              "kind": "field",
+              "name": "deserialize",
+              "type": {
+                "text": "((word: string) => ChatComposerToken | null) | undefined"
+              },
+              "description": "Turns a serialised word back into a token when the composer `value` is\nset (editing a sent message). Default: matches trigger + item value."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "trigger",
+              "type": {
+                "text": "string"
+              },
+              "description": "The character that opens the suggestions.",
+              "fieldName": "trigger",
+              "attribute": "trigger",
+              "default": "'@'"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Chip colour of the inserted tokens.",
+              "fieldName": "color",
+              "attribute": "color"
+            },
+            {
+              "name": "insert",
+              "type": {
+                "text": "'token' | 'text'"
+              },
+              "description": "`token` (default) inserts a chip; `text` inserts the value as plain text.",
+              "fieldName": "insert",
+              "attribute": "insert",
+              "default": "'token'"
+            },
+            {
+              "name": "show-trigger",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Prefixes the chip label with the trigger (`/summarize`).",
+              "fieldName": "showTrigger",
+              "attribute": "show-trigger",
+              "default": "false"
+            },
+            {
+              "name": "multi-word",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The query continues past spaces (names with spaces). It ends at a line\nbreak or after 64 characters, and the listbox hides when nothing matches\nunless `empty-text` is set.",
+              "fieldName": "multiWord",
+              "attribute": "multi-word",
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name of the listbox (default \"Suggestions\").",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "empty-text",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown when nothing matches (default \"No results\"; empty hides it).",
+              "fieldName": "emptyText",
+              "attribute": "empty-text"
+            },
+            {
+              "name": "loading-text",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown while an async search runs (default \"Searching…\").",
+              "fieldName": "loadingText",
+              "attribute": "loading-text"
+            },
+            {
+              "name": "debounce",
+              "type": {
+                "text": "number"
+              },
+              "description": "Delay in ms before calling an async `source` (default 150).",
+              "fieldName": "debounce",
+              "attribute": "debounce",
+              "default": "150"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Turns this trigger off.",
+              "fieldName": "disabled",
+              "attribute": "disabled",
+              "default": "false"
+            },
+            {
+              "name": "items",
+              "type": {
+                "text": "ChatSuggestion[]"
+              },
+              "description": "Static suggestions (property, or JSON in the `items` attribute).",
+              "default": "[]",
+              "fieldName": "items"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-chat-suggestions",
+          "customElement": true,
+          "summary": "Trigger (@ mentions, / commands) and suggestions for the chat composer."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UndChatSuggestions",
+          "declaration": {
+            "name": "UndChatSuggestions",
+            "module": "src/components/chat/chat-suggestions.ts"
           }
         }
       ]
@@ -46081,6 +47674,39 @@
             },
             {
               "kind": "field",
+              "name": "pageSizeOptions",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Comma-separated page sizes (`10,25,50`). Shows a page-size select;\nchoosing a size fires `und-page-size-change` and resets to page 1.",
+              "attribute": "page-size-options"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Control size: `md` (default) or `sm`.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pageSizeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the page-size select.",
+              "attribute": "page-size-label",
+              "default": "'Items per page'"
+            },
+            {
+              "kind": "field",
               "name": "itemCount",
               "privacy": "public",
               "type": {
@@ -46343,6 +47969,35 @@
               "description": "Items per page, for the `count` variant.",
               "fieldName": "pageSize",
               "attribute": "page-size"
+            },
+            {
+              "name": "page-size-options",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Comma-separated page sizes (`10,25,50`). Shows a page-size select;\nchoosing a size fires `und-page-size-change` and resets to page 1.",
+              "fieldName": "pageSizeOptions",
+              "attribute": "page-size-options"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Control size: `md` (default) or `sm`.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "page-size-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the page-size select.",
+              "fieldName": "pageSizeLabel",
+              "attribute": "page-size-label",
+              "default": "'Items per page'"
             },
             {
               "name": "item-count",
@@ -57460,6 +59115,10 @@
             {
               "description": "Leading icon or logo (shown with `variant=\"title\"`).",
               "name": "icon"
+            },
+            {
+              "description": "With `variant=\"title\"`: an `und-nav-menu` opened by a chevron button after the title (for example an account switcher).",
+              "name": "menu"
             }
           ],
           "members": [
@@ -57471,6 +59130,33 @@
               },
               "static": true,
               "default": "'und-side-nav-heading'"
+            },
+            {
+              "kind": "field",
+              "name": "subheading",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Smaller text under a `title` heading (an account name, a plan).",
+              "attribute": "subheading"
+            },
+            {
+              "kind": "field",
+              "name": "menuLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the chevron button that opens the `menu` slot.",
+              "attribute": "menu-label",
+              "default": "'Switch'"
+            },
+            {
+              "kind": "field",
+              "name": "#menuId",
+              "privacy": "private",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -57494,9 +59180,33 @@
               "description": "`group` (default) is a small group label; `title` is the app heading.",
               "attribute": "variant",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#toggleMenu",
+              "privacy": "private"
             }
           ],
           "attributes": [
+            {
+              "name": "subheading",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Smaller text under a `title` heading (an account name, a plan).",
+              "fieldName": "subheading",
+              "attribute": "subheading"
+            },
+            {
+              "name": "menu-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the chevron button that opens the `menu` slot.",
+              "fieldName": "menuLabel",
+              "attribute": "menu-label",
+              "default": "'Switch'"
+            },
             {
               "name": "rail",
               "type": {
@@ -60249,6 +61959,14 @@
             {
               "description": "The step label.",
               "name": ""
+            },
+            {
+              "description": "A custom indicator (an icon) that replaces the built-in one.",
+              "name": "indicator"
+            },
+            {
+              "description": "Content shown under the step (a form, a panel). Gate it yourself, for example to the current step.",
+              "name": "content"
             }
           ],
           "members": [
@@ -60286,11 +62004,46 @@
               "name": "status",
               "privacy": "public",
               "type": {
-                "text": "'error' | undefined"
+                "text": "'error' | 'success' | 'accent' | undefined"
               },
-              "description": "Set to `error` to flag the step. Otherwise the stepper derives the state.",
+              "description": "Flags the step: `error` (red cross), `success` (green check) or `accent`\n(current-step mark). Otherwise the stepper derives the look from `current`.",
               "attribute": "status",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "indicator",
+              "privacy": "public",
+              "type": {
+                "text": "'auto' | 'number' | 'none'"
+              },
+              "description": "The indicator: `auto` (check, current mark or number), `number`, or `none`.\nPut an icon in `slot=\"indicator\"` for a custom one.",
+              "attribute": "indicator",
+              "default": "'auto'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "optional",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the step as optional and shows `optional-label` next to the label.",
+              "attribute": "optional",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "optionalLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown next to the label of an optional step.",
+              "attribute": "optional-label",
+              "default": "'Optional'"
             },
             {
               "kind": "field",
@@ -60334,9 +62087,30 @@
               }
             },
             {
+              "kind": "method",
+              "name": "#hasLabelNodes",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
               "kind": "field",
               "name": "#onClick",
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onTrack",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "on-track",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -60391,11 +62165,41 @@
             {
               "name": "status",
               "type": {
-                "text": "'error' | undefined"
+                "text": "'error' | 'success' | 'accent' | undefined"
               },
-              "description": "Set to `error` to flag the step. Otherwise the stepper derives the state.",
+              "description": "Flags the step: `error` (red cross), `success` (green check) or `accent`\n(current-step mark). Otherwise the stepper derives the look from `current`.",
               "fieldName": "status",
               "attribute": "status"
+            },
+            {
+              "name": "indicator",
+              "type": {
+                "text": "'auto' | 'number' | 'none'"
+              },
+              "description": "The indicator: `auto` (check, current mark or number), `number`, or `none`.\nPut an icon in `slot=\"indicator\"` for a custom one.",
+              "fieldName": "indicator",
+              "attribute": "indicator",
+              "default": "'auto'"
+            },
+            {
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the step as optional and shows `optional-label` next to the label.",
+              "fieldName": "optional",
+              "attribute": "optional",
+              "default": "false"
+            },
+            {
+              "name": "optional-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown next to the label of an optional step.",
+              "fieldName": "optionalLabel",
+              "attribute": "optional-label",
+              "default": "'Optional'"
             },
             {
               "name": "state",
@@ -60416,6 +62220,14 @@
               "fieldName": "orientation",
               "attribute": "orientation",
               "default": "'horizontal'"
+            },
+            {
+              "name": "on-track",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "onTrack"
             },
             {
               "name": "index",
@@ -60479,6 +62291,48 @@
               },
               "static": true,
               "default": "'und-stepper'"
+            },
+            {
+              "kind": "field",
+              "name": "indicatorPosition",
+              "privacy": "public",
+              "type": {
+                "text": "'inline' | 'on-track'"
+              },
+              "description": "Where the indicator sits: `inline` (default, a rail above or beside each\nstep) or `on-track` (indicators joined by a connector line).",
+              "attribute": "indicator-position",
+              "default": "'inline'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "minimumStepWidth",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Horizontal only: when the steps would each get less than this width (px),\nthe stepper collapses to the current step with previous and next buttons.",
+              "attribute": "minimum-step-width"
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Set while the horizontal stepper is collapsed to the current step.",
+              "attribute": "collapsed",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              }
             },
             {
               "kind": "field",
@@ -60549,6 +62403,34 @@
             },
             {
               "kind": "method",
+              "name": "#measure",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#go",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "delta",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "#sync",
               "privacy": "private",
               "return": {
@@ -60573,6 +62455,35 @@
             }
           ],
           "attributes": [
+            {
+              "name": "indicator-position",
+              "type": {
+                "text": "'inline' | 'on-track'"
+              },
+              "description": "Where the indicator sits: `inline` (default, a rail above or beside each\nstep) or `on-track` (indicators joined by a connector line).",
+              "fieldName": "indicatorPosition",
+              "attribute": "indicator-position",
+              "default": "'inline'"
+            },
+            {
+              "name": "minimum-step-width",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Horizontal only: when the steps would each get less than this width (px),\nthe stepper collapses to the current step with previous and next buttons.",
+              "fieldName": "minimumStepWidth",
+              "attribute": "minimum-step-width"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Set while the horizontal stepper is collapsed to the current step.",
+              "fieldName": "collapsed",
+              "attribute": "collapsed",
+              "default": "false"
+            },
             {
               "name": "current",
               "type": {
@@ -63641,6 +65552,22 @@
             {
               "description": "The tab label.",
               "name": ""
+            },
+            {
+              "description": "An icon before the label.",
+              "name": "icon"
+            },
+            {
+              "description": "Replaces `icon` while the tab is selected.",
+              "name": "selected-icon"
+            },
+            {
+              "description": "A badge or status dot after the label.",
+              "name": "end"
+            },
+            {
+              "description": "With `menu`: `und-menu-item` elements the tab opens.",
+              "name": "menu"
             }
           ],
           "members": [
@@ -63652,6 +65579,48 @@
               },
               "static": true,
               "default": "'und-tab'"
+            },
+            {
+              "kind": "field",
+              "name": "menu",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the tab a menu button: `und-menu-item` children with `slot=\"menu\"`\nbecome its options. The tab is selected while the tabs' `value` is one\nof the item values, and then shows that item's label.",
+              "attribute": "menu",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Label of a `menu` tab while none of its items is selected.",
+              "attribute": "label",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "menuValues",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Values of the items of a `menu` tab.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#menuItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "(HTMLElement & { value?: string; labelText: string })[]"
+                }
+              }
             },
             {
               "kind": "field",
@@ -63688,9 +65657,64 @@
               "attribute": "selected",
               "default": "false",
               "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "#adoptMenuItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onMenuKey",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onIconSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onMenuSelect",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "selectedLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "selectedLabel"
             }
           ],
           "attributes": [
+            {
+              "name": "menu",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes the tab a menu button: `und-menu-item` children with `slot=\"menu\"`\nbecome its options. The tab is selected while the tabs' `value` is one\nof the item values, and then shows that item's label.",
+              "fieldName": "menu",
+              "attribute": "menu",
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Label of a `menu` tab while none of its items is selected.",
+              "fieldName": "label",
+              "attribute": "label",
+              "default": "''"
+            },
             {
               "name": "value",
               "type": {
@@ -63720,6 +65744,14 @@
               "fieldName": "selected",
               "attribute": "selected",
               "default": "false"
+            },
+            {
+              "name": "selectedLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "selectedLabel"
             }
           ],
           "superclass": {
@@ -63846,6 +65878,30 @@
               },
               "static": true,
               "default": "'und-tabs'"
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "'hug' | 'fill'"
+              },
+              "description": "`hug` (default) sizes tabs to their content; `fill` shares the width\nequally.",
+              "attribute": "layout",
+              "default": "'hug'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'md' | 'lg'"
+              },
+              "description": "Tab size: `md` (default) or `lg`.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -64000,6 +66056,11 @@
             },
             {
               "kind": "field",
+              "name": "#onMenuSelect",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "#onFocusOut",
               "privacy": "private"
             },
@@ -64029,6 +66090,26 @@
             }
           ],
           "attributes": [
+            {
+              "name": "layout",
+              "type": {
+                "text": "'hug' | 'fill'"
+              },
+              "description": "`hug` (default) sizes tabs to their content; `fill` shares the width\nequally.",
+              "fieldName": "layout",
+              "attribute": "layout",
+              "default": "'hug'"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'md' | 'lg'"
+              },
+              "description": "Tab size: `md` (default) or `lg`.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
             {
               "name": "value",
               "type": {
@@ -73602,7 +75683,7 @@
         {
           "kind": "variable",
           "name": "toolbarStyles",
-          "default": "css` @layer und.components { :host { box-sizing: border-box; display: flex; flex-flow: row wrap; gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem)); align-items: center; padding: var(--und-toolbar-padding, 0); border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd); border-radius: var(--und-toolbar-radius, 0); background: var(--und-toolbar-bg, transparent); color: var(--und-fg-default, #23252c); } :host([orientation='vertical']) { flex-direction: column; align-items: stretch; inline-size: max-content; } :host([hidden]) { display: none; } ::slotted(und-divider) { align-self: stretch; margin: 0; } @media (forced-colors: active) { :host { border-color: CanvasText; } } } `"
+          "default": "css` @layer und.components { :host { --_h: 2rem; box-sizing: border-box; display: flex; flex-flow: row wrap; gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem)); align-items: center; min-block-size: calc(var(--_h) + 2 * var(--und-space-2, 0.5rem)); padding: var(--und-toolbar-padding, var(--und-space-2, 0.5rem) var(--und-space-3, 0.75rem)); border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd); border-radius: var(--und-toolbar-radius, 0); background: var(--und-toolbar-bg, transparent); color: var(--und-fg-default, #23252c); } :host([size='sm']) { --_h: 1.75rem; } :host([size='lg']) { --_h: 2.25rem; } :host([variant='muted']) { background: var(--und-toolbar-bg, var(--und-bg-canvas, #f1f1f1)); } :host([dividers~='top']) { border-block-start: 1px solid color-mix(in srgb, var(--und-fg-default, #000) 8%, transparent); } :host([dividers~='bottom']) { border-block-end: 1px solid color-mix(in srgb, var(--und-fg-default, #000) 8%, transparent); } .start, .center, .end { display: flex; gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem)); align-items: center; min-inline-size: 0; } .end { margin-inline-start: auto; } :host([has-center]) .start, :host([has-center]) .end { flex: 1 1 0; } :host([has-center]) .end { justify-content: flex-end; } :host([has-center]) .center { flex: none; justify-content: center; } .start:not(:has(::slotted(*))), .center:not(:has(::slotted(*))), .end:not(:has(::slotted(*))) { display: none; } :host([orientation='vertical']) { flex-direction: column; align-items: stretch; inline-size: max-content; } :host([hidden]) { display: none; } ::slotted(und-divider) { align-self: stretch; margin: 0; } @media (forced-colors: active) { :host { border-color: CanvasText; } } } `"
         },
         {
           "kind": "class",
@@ -73634,6 +75715,18 @@
             {
               "description": "The controls and `und-divider` separators.",
               "name": ""
+            },
+            {
+              "description": "Content at the start edge (a heading, a back button).",
+              "name": "start"
+            },
+            {
+              "description": "Content in the middle.",
+              "name": "center"
+            },
+            {
+              "description": "Content at the end edge (actions).",
+              "name": "end"
             }
           ],
           "members": [
@@ -73645,6 +75738,41 @@
               },
               "static": true,
               "default": "'und-toolbar'"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Height of the bar and of its controls: `sm`, `md` (default) or `lg`.\nGive the controls the same `size`.",
+              "attribute": "size",
+              "default": "'md'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'muted'"
+              },
+              "description": "`muted` fills the bar with the canvas colour.",
+              "attribute": "variant",
+              "default": "'default'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dividers",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Space-separated edges that get a divider line: `top`, `bottom`.",
+              "attribute": "dividers",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -73718,6 +75846,35 @@
             }
           ],
           "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "Height of the bar and of its controls: `sm`, `md` (default) or `lg`.\nGive the controls the same `size`.",
+              "fieldName": "size",
+              "attribute": "size",
+              "default": "'md'"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'default' | 'muted'"
+              },
+              "description": "`muted` fills the bar with the canvas colour.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'default'"
+            },
+            {
+              "name": "dividers",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Space-separated edges that get a divider line: `top`, `bottom`.",
+              "fieldName": "dividers",
+              "attribute": "dividers"
+            },
             {
               "name": "label",
               "type": {
@@ -74199,8 +76356,12 @@
               "name": ""
             },
             {
-              "description": "Content before the links, such as the product name and logo.",
+              "description": "Content before the links, such as the product name and logo (an `und-top-nav-heading`).",
               "name": "start"
+            },
+            {
+              "description": "Links or other content centred in the bar (the links stay in the default slot otherwise).",
+              "name": "center"
             },
             {
               "description": "Content after the links, pushed to the end of the bar (search, account).",
@@ -74509,6 +76670,17 @@
             },
             {
               "kind": "method",
+              "name": "#alignMega",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "A mega panel starts at the bar's start edge and is as wide as the bar at most."
+            },
+            {
+              "kind": "method",
               "name": "#request",
               "privacy": "private",
               "return": {
@@ -74607,6 +76779,372 @@
           "tagName": "und-top-nav-menu",
           "customElement": true,
           "summary": "A navigation item that reveals a panel of links."
+        },
+        {
+          "kind": "class",
+          "description": "The product name and logo at the start of an `und-top-nav` (put it in the\n`start` slot). With `href` the whole heading is a link.",
+          "name": "UndTopNavHeading",
+          "cssParts": [
+            {
+              "description": "The wrapper (an `<a>` with `href`).",
+              "name": "link"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The heading text (or use the `heading` attribute).",
+              "name": ""
+            },
+            {
+              "description": "A logo mark, for example an `und-nav-icon`.",
+              "name": "logo"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-top-nav-heading'"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target of the whole heading.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The heading text (or put text in the default slot).",
+              "attribute": "heading"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target of the whole heading.",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The heading text (or put text in the default slot).",
+              "fieldName": "heading",
+              "attribute": "heading"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-top-nav-heading",
+          "customElement": true,
+          "summary": "A navigation bar heading with an optional logo."
+        },
+        {
+          "kind": "class",
+          "description": "A rich link for the panel of an `und-top-nav-menu`: an icon tile, a title\nand a short description. Several of them fill the columns of a mega panel.",
+          "name": "UndTopNavMenuItem",
+          "cssParts": [
+            {
+              "description": "The `<a>`.",
+              "name": "link"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The title (or use the `label` attribute).",
+              "name": ""
+            },
+            {
+              "description": "The icon, shown in a tile.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-top-nav-menu-item'"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The title (or put text in the default slot).",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "One line under the title.",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the item as the current page.",
+              "attribute": "current",
+              "default": "false",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Link target.",
+              "fieldName": "href",
+              "attribute": "href"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The title (or put text in the default slot).",
+              "fieldName": "label",
+              "attribute": "label"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "One line under the title.",
+              "fieldName": "description",
+              "attribute": "description"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the item as the current page.",
+              "fieldName": "current",
+              "attribute": "current",
+              "default": "false"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-top-nav-menu-item",
+          "customElement": true,
+          "summary": "A titled link with icon and description for a navigation panel."
+        },
+        {
+          "kind": "class",
+          "description": "A promotional card for the `featured` slot of a mega `und-top-nav-menu`:\nan image, a title, a line of text and a link.",
+          "name": "UndTopNavFeaturedCard",
+          "cssParts": [
+            {
+              "description": "The link at the bottom.",
+              "name": "link"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tagName",
+              "type": {
+                "text": "string"
+              },
+              "static": true,
+              "default": "'und-top-nav-featured-card'"
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "image",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image URL.",
+              "attribute": "image"
+            },
+            {
+              "kind": "field",
+              "name": "imageAlt",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Alternative text of the image (empty for a decorative one).",
+              "attribute": "image-alt"
+            },
+            {
+              "kind": "field",
+              "name": "linkLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text of the link.",
+              "attribute": "link-label"
+            },
+            {
+              "kind": "field",
+              "name": "linkHref",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Target of the link.",
+              "attribute": "link-href"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "heading",
+              "attribute": "heading"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "description",
+              "attribute": "description"
+            },
+            {
+              "name": "image",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image URL.",
+              "fieldName": "image",
+              "attribute": "image"
+            },
+            {
+              "name": "imageAlt",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Alternative text of the image (empty for a decorative one).",
+              "fieldName": "imageAlt"
+            },
+            {
+              "name": "linkLabel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text of the link.",
+              "fieldName": "linkLabel"
+            },
+            {
+              "name": "linkHref",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Target of the link.",
+              "fieldName": "linkHref"
+            },
+            {
+              "name": "image-alt",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Alternative text of the image (empty for a decorative one).",
+              "attribute": "imageAlt",
+              "fieldName": "imageAlt"
+            },
+            {
+              "name": "link-label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text of the link.",
+              "attribute": "linkLabel",
+              "fieldName": "linkLabel"
+            },
+            {
+              "name": "link-href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Target of the link.",
+              "attribute": "linkHref",
+              "fieldName": "linkHref"
+            }
+          ],
+          "superclass": {
+            "name": "UndElement",
+            "module": "/src/base/UndElement.js"
+          },
+          "tagName": "und-top-nav-featured-card",
+          "customElement": true,
+          "summary": "A featured card for a mega menu panel."
         }
       ],
       "exports": [
@@ -74631,6 +77169,30 @@
           "name": "UndTopNavMenu",
           "declaration": {
             "name": "UndTopNavMenu",
+            "module": "src/components/top-nav/top-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndTopNavHeading",
+          "declaration": {
+            "name": "UndTopNavHeading",
+            "module": "src/components/top-nav/top-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndTopNavMenuItem",
+          "declaration": {
+            "name": "UndTopNavMenuItem",
+            "module": "src/components/top-nav/top-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UndTopNavFeaturedCard",
+          "declaration": {
+            "name": "UndTopNavFeaturedCard",
             "module": "src/components/top-nav/top-nav.ts"
           }
         }
@@ -75944,6 +78506,18 @@
             },
             {
               "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'line-guides' | 'no-guides'"
+              },
+              "description": "`line-guides` (default) draws a hairline under each parent's chevron;\n`no-guides` leaves the nested items without one.",
+              "attribute": "variant",
+              "default": "'line-guides'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -76169,6 +78743,16 @@
             }
           ],
           "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'line-guides' | 'no-guides'"
+              },
+              "description": "`line-guides` (default) draws a hairline under each parent's chevron;\n`no-guides` leaves the nested items without one.",
+              "fieldName": "variant",
+              "attribute": "variant",
+              "default": "'line-guides'"
+            },
             {
               "name": "label",
               "type": {

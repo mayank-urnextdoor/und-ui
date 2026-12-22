@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased name resolves to
 // the augmented module, so tsc drops the import from the emitted .d.ts.
 import type { HTMLAttributes as SvelteHTMLAttributes } from 'svelte/elements';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndAvatarGroupOverflow as UndAvatarGroupOverflowElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndCenter as UndCenterElement, UndChatComposer as UndChatComposerElement, UndChatComposerDrawer as UndChatComposerDrawerElement, UndChatDictationButton as UndChatDictationButtonElement, UndChatLayout as UndChatLayoutElement, UndChatLayoutScrollButton as UndChatLayoutScrollButtonElement, UndChatMessage as UndChatMessageElement, UndChatMessageBubble as UndChatMessageBubbleElement, UndChatMessageList as UndChatMessageListElement, UndChatMessageMetadata as UndChatMessageMetadataElement, UndChatSendButton as UndChatSendButtonElement, UndChatSystemMessage as UndChatSystemMessageElement, UndChatTokenizedText as UndChatTokenizedTextElement, UndChatToolCalls as UndChatToolCallsElement, UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCitation as UndCitationElement, UndClickableCard as UndClickableCardElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCodeDiff as UndCodeDiffElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndCommentPin as UndCommentPinElement, UndComplexSelect as UndComplexSelectElement, UndContextMenu as UndContextMenuElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFileInput as UndFileInputElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndHoverCard as UndHoverCardElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndIndicator as UndIndicatorElement, UndInfoTip as UndInfoTipElement, UndInputGroup as UndInputGroupElement, UndItem as UndItemElement, UndKbd as UndKbdElement, UndLayout as UndLayoutElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndList as UndListElement, UndListInput as UndListInputElement, UndListItem as UndListItemElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMobileNav as UndMobileNavElement, UndMoreMenu as UndMoreMenuElement, UndMultiSelect as UndMultiSelectElement, UndNavIcon as UndNavIconElement, UndNavItem as UndNavItemElement, UndNavMenu as UndNavMenuElement, UndNavMenuItem as UndNavMenuItemElement, UndNumberInput as UndNumberInputElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndOverlay as UndOverlayElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndPowerSearch as UndPowerSearchElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSegmentedControl as UndSegmentedControlElement, UndSegmentedControlItem as UndSegmentedControlItemElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSelectableCardGroup as UndSelectableCardGroupElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSnapPaging as UndSnapPagingElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndStep as UndStepElement, UndStepper as UndStepperElement, UndSwipe as UndSwipeElement, UndSwipeAction as UndSwipeActionElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimeInput as UndTimeInputElement, UndTimer as UndTimerElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButton as UndToggleButtonElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTransferList as UndTransferListElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndAvatarGroupOverflow as UndAvatarGroupOverflowElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndCenter as UndCenterElement, UndChatComposer as UndChatComposerElement, UndChatComposerDrawer as UndChatComposerDrawerElement, UndChatDictationButton as UndChatDictationButtonElement, UndChatLayout as UndChatLayoutElement, UndChatLayoutScrollButton as UndChatLayoutScrollButtonElement, UndChatMessage as UndChatMessageElement, UndChatMessageBubble as UndChatMessageBubbleElement, UndChatMessageList as UndChatMessageListElement, UndChatMessageMetadata as UndChatMessageMetadataElement, UndChatSendButton as UndChatSendButtonElement, UndChatSuggestions as UndChatSuggestionsElement, UndChatSystemMessage as UndChatSystemMessageElement, UndChatTokenizedText as UndChatTokenizedTextElement, UndChatToolCalls as UndChatToolCallsElement, UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCitation as UndCitationElement, UndClickableCard as UndClickableCardElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCodeDiff as UndCodeDiffElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndCommentPin as UndCommentPinElement, UndComplexSelect as UndComplexSelectElement, UndContextMenu as UndContextMenuElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFileInput as UndFileInputElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndHoverCard as UndHoverCardElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndIndicator as UndIndicatorElement, UndInfoTip as UndInfoTipElement, UndInputGroup as UndInputGroupElement, UndItem as UndItemElement, UndKbd as UndKbdElement, UndLayout as UndLayoutElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndList as UndListElement, UndListInput as UndListInputElement, UndListItem as UndListItemElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMobileNav as UndMobileNavElement, UndMoreMenu as UndMoreMenuElement, UndMultiSelect as UndMultiSelectElement, UndNavIcon as UndNavIconElement, UndNavItem as UndNavItemElement, UndNavMenu as UndNavMenuElement, UndNavMenuItem as UndNavMenuItemElement, UndNumberInput as UndNumberInputElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndOverlay as UndOverlayElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndPowerSearch as UndPowerSearchElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSegmentedControl as UndSegmentedControlElement, UndSegmentedControlItem as UndSegmentedControlItemElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSelectableCardGroup as UndSelectableCardGroupElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSnapPaging as UndSnapPagingElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndStep as UndStepElement, UndStepper as UndStepperElement, UndSwipe as UndSwipeElement, UndSwipeAction as UndSwipeActionElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimeInput as UndTimeInputElement, UndTimer as UndTimerElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButton as UndToggleButtonElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavFeaturedCard as UndTopNavFeaturedCardElement, UndTopNavHeading as UndTopNavHeadingElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTopNavMenuItem as UndTopNavMenuItemElement, UndTransferList as UndTransferListElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module 'svelte/elements' {
   export interface SvelteHTMLElements {
@@ -218,13 +218,17 @@ declare module 'svelte/elements' {
       'onund-after-open'?: (event: CustomEvent<undefined>) => void;
       'onund-after-close'?: (event: CustomEvent<undefined>) => void;
     };
-    'und-breadcrumb': Omit<SvelteHTMLAttributes<UndBreadcrumbElement>, 'separator' | 'label'> & {
-      /** Glyph between the steps: `slash` (default) or `chevron`. */
+    'und-breadcrumb': Omit<SvelteHTMLAttributes<UndBreadcrumbElement>, 'variant' | 'separator' | 'label'> & {
+      /** Text size and tone: `default` or `supporting` (smaller, secondary). */
+      variant?: UndBreadcrumbElement['variant'];
+      /** Glyph between the steps: `slash` (default), `chevron`, or any short text such as `→` or `·`. */
       separator?: UndBreadcrumbElement['separator'];
       /** Accessible name of the navigation landmark (localise it). */
       label?: UndBreadcrumbElement['label'];
     };
-    'und-breadcrumb-item': Omit<SvelteHTMLAttributes<UndBreadcrumbItemElement>, 'href' | 'current'> & {
+    'und-breadcrumb-item': Omit<SvelteHTMLAttributes<UndBreadcrumbItemElement>, 'menu' | 'href' | 'current'> & {
+      /** Turns the item into a menu button. Put `und-menu-item` children with `slot="menu"` inside the item; the label is the trigger. */
+      menu?: UndBreadcrumbItemElement['menu'];
       /** Link target. Without it the item renders as plain text. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`). */
       href?: UndBreadcrumbItemElement['href'];
       /** Marks this item as the current page. By default the last item is current. */
@@ -414,7 +418,7 @@ declare module 'svelte/elements' {
       'padding-block-start'?: UndCenterElement['paddingBlockStart'];
       'padding-block-end'?: UndCenterElement['paddingBlockEnd'];
     };
-    'und-chat-composer': Omit<SvelteHTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'send-key' | 'sendLabel' | 'send-label' | 'stopLabel' | 'stop-label' | 'maxLength' | 'maxlength' | 'elevation' | 'dictation' | 'listening' | 'dictationLabel' | 'dictation-label' | 'initialValue' | 'value' | 'status' | 'statusMessage' | 'status-message' | 'statusPosition' | 'status-position'> & {
+    'und-chat-composer': Omit<SvelteHTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'send-key' | 'sendLabel' | 'send-label' | 'stopLabel' | 'stop-label' | 'maxLength' | 'maxlength' | 'elevation' | 'dictation' | 'listening' | 'dictationLabel' | 'dictation-label' | 'initialValue' | 'value' | 'status' | 'statusMessage' | 'status-message' | 'statusPosition' | 'status-position' | 'pasteAsToken' | 'paste-as-token' | 'strings'> & {
       /** Accessible name of the textarea (it has no visible label). */
       label?: UndChatComposerElement['label'];
       /** Placeholder hint. */
@@ -451,7 +455,11 @@ declare module 'svelte/elements' {
       statusMessage?: UndChatComposerElement['statusMessage'];
       /** Where the status bar sits: `bottom` (default) or `top`. */
       statusPosition?: UndChatComposerElement['statusPosition'];
-      /** The current text. */
+      /** Turns pastes longer than this many characters into a token chip (token editor). A bare attribute means 200. */
+      pasteAsToken?: UndChatComposerElement['pasteAsToken'];
+      /** Texts of the token editor (listbox name, empty and loading rows, announcements). */
+      strings?: UndChatComposerElement['strings'];
+      /** The current text; with the token editor, text plus each token's value. */
       value?: UndChatComposerElement['value'] | UndChatComposerElement['initialValue'];
       'send-key'?: UndChatComposerElement['sendKey'];
       'send-label'?: UndChatComposerElement['sendLabel'];
@@ -460,7 +468,13 @@ declare module 'svelte/elements' {
       'dictation-label'?: UndChatComposerElement['dictationLabel'];
       'status-message'?: UndChatComposerElement['statusMessage'];
       'status-position'?: UndChatComposerElement['statusPosition'];
-      'onund-send'?: (event: CustomEvent<{ value: string }>) => void;
+      'paste-as-token'?: UndChatComposerElement['pasteAsToken'];
+      'onund-send'?: (event: CustomEvent<unknown>) => void;
+      'onund-input'?: (event: CustomEvent<unknown>) => void;
+      'onund-chat-trigger'?: (event: CustomEvent<unknown>) => void;
+      'onund-chat-select'?: (event: CustomEvent<unknown>) => void;
+      'onund-chat-paste'?: (event: CustomEvent<unknown>) => void;
+      'onund-chat-files'?: (event: CustomEvent<unknown>) => void;
       'onund-stop'?: (event: CustomEvent<unknown>) => void;
       'onund-dictation'?: (event: CustomEvent<{ listening: boolean }>) => void;
     };
@@ -609,6 +623,38 @@ declare module 'svelte/elements' {
       'stop-label'?: UndChatSendButtonElement['stopLabel'];
       'onund-send'?: (event: CustomEvent<unknown>) => void;
       'onund-stop'?: (event: CustomEvent<unknown>) => void;
+    };
+    'und-chat-suggestions': Omit<SvelteHTMLAttributes<UndChatSuggestionsElement>, 'trigger' | 'items' | 'color' | 'insert' | 'showTrigger' | 'show-trigger' | 'multiWord' | 'multi-word' | 'label' | 'emptyText' | 'empty-text' | 'loadingText' | 'loading-text' | 'debounce' | 'disabled' | 'source' | 'deserialize'> & {
+      /** The character that opens the suggestions. */
+      trigger?: UndChatSuggestionsElement['trigger'];
+      /** Static suggestions (property, or JSON in the `items` attribute). */
+      items?: UndChatSuggestionsElement['items'];
+      /** Chip colour of the inserted tokens. */
+      color?: UndChatSuggestionsElement['color'];
+      /** `token` (default) inserts a chip; `text` inserts the value as plain text. */
+      insert?: UndChatSuggestionsElement['insert'];
+      /** Prefixes the chip label with the trigger (`/summarize`). */
+      showTrigger?: UndChatSuggestionsElement['showTrigger'];
+      /** The query continues past spaces (names with spaces). It ends at a line break or after 64 characters, and the listbox hides when nothing matches unless `empty-text` is set. */
+      multiWord?: UndChatSuggestionsElement['multiWord'];
+      /** Accessible name of the listbox (default "Suggestions"). */
+      label?: UndChatSuggestionsElement['label'];
+      /** Text shown when nothing matches (default "No results"; empty hides it). */
+      emptyText?: UndChatSuggestionsElement['emptyText'];
+      /** Text shown while an async search runs (default "Searching…"). */
+      loadingText?: UndChatSuggestionsElement['loadingText'];
+      /** Delay in ms before calling an async `source` (default 150). */
+      debounce?: UndChatSuggestionsElement['debounce'];
+      /** Turns this trigger off. */
+      disabled?: UndChatSuggestionsElement['disabled'];
+      /** Search function; takes precedence over `items`. */
+      source?: UndChatSuggestionsElement['source'];
+      /** Turns a serialised word back into a token when the composer `value` is set (editing a sent message). Default: matches trigger + item value. */
+      deserialize?: UndChatSuggestionsElement['deserialize'];
+      'show-trigger'?: boolean;
+      'multi-word'?: boolean;
+      'empty-text'?: UndChatSuggestionsElement['emptyText'];
+      'loading-text'?: UndChatSuggestionsElement['loadingText'];
     };
     'und-chat-system-message': Omit<SvelteHTMLAttributes<UndChatSystemMessageElement>, 'variant'> & {
       /** `default` or `divider`. */
@@ -2174,7 +2220,7 @@ declare module 'svelte/elements' {
       open?: UndOverlayElement['open'];
       'show-on'?: UndOverlayElement['showOn'];
     };
-    'und-pagination': Omit<SvelteHTMLAttributes<UndPaginationElement>, 'page' | 'total' | 'siblings' | 'boundaries' | 'hrefTemplate' | 'href-template' | 'label' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'pageLabel' | 'page-label' | 'variant' | 'pageSize' | 'page-size' | 'itemCount' | 'item-count' | 'compactLabel' | 'compact-label' | 'countLabel' | 'count-label'> & {
+    'und-pagination': Omit<SvelteHTMLAttributes<UndPaginationElement>, 'page' | 'total' | 'siblings' | 'boundaries' | 'hrefTemplate' | 'href-template' | 'label' | 'previousLabel' | 'previous-label' | 'nextLabel' | 'next-label' | 'pageLabel' | 'page-label' | 'variant' | 'pageSize' | 'page-size' | 'pageSizeOptions' | 'page-size-options' | 'size' | 'pageSizeLabel' | 'page-size-label' | 'itemCount' | 'item-count' | 'compactLabel' | 'compact-label' | 'countLabel' | 'count-label'> & {
       /** The current page (1-based). */
       page?: UndPaginationElement['page'];
       /** Number of pages. */
@@ -2197,6 +2243,12 @@ declare module 'svelte/elements' {
       variant?: UndPaginationElement['variant'];
       /** Items per page, for the `count` variant. */
       pageSize?: UndPaginationElement['pageSize'];
+      /** Comma-separated page sizes (`10,25,50`). Shows a page-size select; choosing a size fires `und-page-size-change` and resets to page 1. */
+      pageSizeOptions?: UndPaginationElement['pageSizeOptions'];
+      /** Control size: `md` (default) or `sm`. */
+      size?: UndPaginationElement['size'];
+      /** Accessible name of the page-size select. */
+      pageSizeLabel?: UndPaginationElement['pageSizeLabel'];
       /** Total items, for the `count` variant. */
       itemCount?: UndPaginationElement['itemCount'];
       /** Text of the `compact` variant; `{page}` and `{total}` are replaced. */
@@ -2208,6 +2260,8 @@ declare module 'svelte/elements' {
       'next-label'?: UndPaginationElement['nextLabel'];
       'page-label'?: UndPaginationElement['pageLabel'];
       'page-size'?: UndPaginationElement['pageSize'];
+      'page-size-options'?: UndPaginationElement['pageSizeOptions'];
+      'page-size-label'?: UndPaginationElement['pageSizeLabel'];
       'item-count'?: UndPaginationElement['itemCount'];
       'compact-label'?: UndPaginationElement['compactLabel'];
       'count-label'?: UndPaginationElement['countLabel'];
@@ -2611,11 +2665,16 @@ declare module 'svelte/elements' {
       'expand-label'?: UndSideNavElement['expandLabel'];
       'onund-collapse-change'?: (event: CustomEvent<unknown>) => void;
     };
-    'und-side-nav-heading': Omit<SvelteHTMLAttributes<UndSideNavHeadingElement>, 'rail' | 'variant'> & {
+    'und-side-nav-heading': Omit<SvelteHTMLAttributes<UndSideNavHeadingElement>, 'subheading' | 'menuLabel' | 'menu-label' | 'rail' | 'variant'> & {
+      /** Smaller text under a `title` heading (an account name, a plan). */
+      subheading?: UndSideNavHeadingElement['subheading'];
+      /** Accessible name of the chevron button that opens the `menu` slot. */
+      menuLabel?: UndSideNavHeadingElement['menuLabel'];
       /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
       rail?: UndSideNavHeadingElement['rail'];
       /** `group` (default) is a small group label; `title` is the app heading. */
       variant?: UndSideNavHeadingElement['variant'];
+      'menu-label'?: UndSideNavHeadingElement['menuLabel'];
     };
     'und-side-nav-item': Omit<SvelteHTMLAttributes<UndSideNavItemElement>, 'href' | 'current' | 'disabled' | 'label' | 'target' | 'rail'> & {
       /** Link target. Without it the item renders as a button. */
@@ -2791,22 +2850,37 @@ declare module 'svelte/elements' {
       /** Pulses the dot to show ongoing activity (still under reduced motion). */
       pulse?: UndStatusDotElement['pulse'];
     };
-    'und-step': Omit<SvelteHTMLAttributes<UndStepElement>, 'label' | 'description' | 'status' | 'state' | 'orientation' | 'index' | 'total' | 'clickable'> & {
+    'und-step': Omit<SvelteHTMLAttributes<UndStepElement>, 'label' | 'description' | 'status' | 'indicator' | 'optional' | 'optionalLabel' | 'optional-label' | 'state' | 'orientation' | 'onTrack' | 'on-track' | 'index' | 'total' | 'clickable'> & {
       /** Visible label (or pass the label as children). */
       label?: UndStepElement['label'];
       /** Supporting text under the label. */
       description?: UndStepElement['description'];
-      /** Set to `error` to flag the step. Otherwise the stepper derives the state. */
+      /** Flags the step: `error` (red cross), `success` (green check) or `accent` (current-step mark). Otherwise the stepper derives the look from `current`. */
       status?: UndStepElement['status'];
+      /** The indicator: `auto` (check, current mark or number), `number`, or `none`. Put an icon in `slot="indicator"` for a custom one. */
+      indicator?: UndStepElement['indicator'];
+      /** Marks the step as optional and shows `optional-label` next to the label. */
+      optional?: UndStepElement['optional'];
+      /** Text shown next to the label of an optional step. */
+      optionalLabel?: UndStepElement['optionalLabel'];
       /** The step's state, managed by `und-stepper`. */
       state?: UndStepElement['state'];
       /** Layout, managed by `und-stepper`. */
       orientation?: UndStepElement['orientation'];
+      onTrack?: UndStepElement['onTrack'];
       index?: UndStepElement['index'];
       total?: UndStepElement['total'];
       clickable?: UndStepElement['clickable'];
+      'optional-label'?: UndStepElement['optionalLabel'];
+      'on-track'?: boolean;
     };
-    'und-stepper': Omit<SvelteHTMLAttributes<UndStepperElement>, 'current' | 'orientation' | 'label' | 'clickable' | 'nonLinear' | 'non-linear'> & {
+    'und-stepper': Omit<SvelteHTMLAttributes<UndStepperElement>, 'indicatorPosition' | 'indicator-position' | 'minimumStepWidth' | 'minimum-step-width' | 'collapsed' | 'current' | 'orientation' | 'label' | 'clickable' | 'nonLinear' | 'non-linear'> & {
+      /** Where the indicator sits: `inline` (default, a rail above or beside each step) or `on-track` (indicators joined by a connector line). */
+      indicatorPosition?: UndStepperElement['indicatorPosition'];
+      /** Horizontal only: when the steps would each get less than this width (px), the stepper collapses to the current step with previous and next buttons. */
+      minimumStepWidth?: UndStepperElement['minimumStepWidth'];
+      /** Set while the horizontal stepper is collapsed to the current step. */
+      collapsed?: UndStepperElement['collapsed'];
       /** Zero-based position of the current step. A value past the last step marks every step completed. */
       current?: UndStepperElement['current'];
       /** Layout of the steps. */
@@ -2817,6 +2891,8 @@ declare module 'svelte/elements' {
       clickable?: UndStepperElement['clickable'];
       /** With `clickable`, lets the user go to any step, not only completed ones. */
       nonLinear?: UndStepperElement['nonLinear'];
+      'indicator-position'?: UndStepperElement['indicatorPosition'];
+      'minimum-step-width'?: UndStepperElement['minimumStepWidth'];
       'non-linear'?: boolean;
       'onund-step-select'?: (event: CustomEvent<unknown>) => void;
     };
@@ -2883,13 +2959,18 @@ declare module 'svelte/elements' {
       'oninput'?: (event: InputEvent) => void;
       'onchange'?: (event: Event) => void;
     };
-    'und-tab': Omit<SvelteHTMLAttributes<UndTabElement>, 'value' | 'disabled' | 'selected'> & {
+    'und-tab': Omit<SvelteHTMLAttributes<UndTabElement>, 'menu' | 'label' | 'value' | 'disabled' | 'selected' | 'selectedLabel'> & {
+      /** Makes the tab a menu button: `und-menu-item` children with `slot="menu"` become its options. The tab is selected while the tabs' `value` is one of the item values, and then shows that item's label. */
+      menu?: UndTabElement['menu'];
+      /** Label of a `menu` tab while none of its items is selected. */
+      label?: UndTabElement['label'];
       /** Identifies the tab and its panel (the `und-tab-panel` with the same value). Defaults to the tab's position. */
       value?: UndTabElement['value'];
       /** Disables the tab. Arrow keys skip it and it cannot be selected. */
       disabled?: UndTabElement['disabled'];
       /** Whether the tab is selected. Managed by `und-tabs`; set `value` on the parent instead. */
       selected?: UndTabElement['selected'];
+      selectedLabel?: UndTabElement['selectedLabel'];
     };
     'und-tab-menu': Omit<SvelteHTMLAttributes<UndTabMenuElement>, 'label' | 'orientation' | 'divider'> & {
       /** Accessible name of the navigation landmark (localise it). */
@@ -2951,7 +3032,11 @@ declare module 'svelte/elements' {
       'onund-expand-change'?: (event: CustomEvent<unknown>) => void;
       'onund-columns-change'?: (event: CustomEvent<{ hidden: number[] }>) => void;
     };
-    'und-tabs': Omit<SvelteHTMLAttributes<UndTabsElement>, 'value' | 'orientation' | 'activation' | 'label' | 'divider'> & {
+    'und-tabs': Omit<SvelteHTMLAttributes<UndTabsElement>, 'layout' | 'size' | 'value' | 'orientation' | 'activation' | 'label' | 'divider'> & {
+      /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
+      layout?: UndTabsElement['layout'];
+      /** Tab size: `md` (default) or `lg`. */
+      size?: UndTabsElement['size'];
       /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */
       value?: UndTabsElement['value'];
       /** Layout and arrow-key axis of the tab list. */
@@ -3461,7 +3546,13 @@ declare module 'svelte/elements' {
       'onund-change'?: (event: CustomEvent<unknown>) => void;
       'onund-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
     };
-    'und-toolbar': Omit<SvelteHTMLAttributes<UndToolbarElement>, 'label' | 'orientation'> & {
+    'und-toolbar': Omit<SvelteHTMLAttributes<UndToolbarElement>, 'size' | 'variant' | 'dividers' | 'label' | 'orientation'> & {
+      /** Height of the bar and of its controls: `sm`, `md` (default) or `lg`. Give the controls the same `size`. */
+      size?: UndToolbarElement['size'];
+      /** `muted` fills the bar with the canvas colour. */
+      variant?: UndToolbarElement['variant'];
+      /** Space-separated edges that get a divider line: `top`, `bottom`. */
+      dividers?: UndToolbarElement['dividers'];
       /** Accessible name of the toolbar (`aria-label`). Required when a page has more than one toolbar. */
       label?: UndToolbarElement['label'];
       /** Layout and arrow-key axis. */
@@ -3491,6 +3582,27 @@ declare module 'svelte/elements' {
       /** Accessible name of the navigation landmark (localise it). */
       label?: UndTopNavElement['label'];
     };
+    'und-top-nav-featured-card': Omit<SvelteHTMLAttributes<UndTopNavFeaturedCardElement>, 'heading' | 'description' | 'image' | 'imageAlt' | 'image-alt' | 'linkLabel' | 'link-label' | 'linkHref' | 'link-href'> & {
+      heading?: UndTopNavFeaturedCardElement['heading'];
+      description?: UndTopNavFeaturedCardElement['description'];
+      /** Image URL. */
+      image?: UndTopNavFeaturedCardElement['image'];
+      /** Alternative text of the image (empty for a decorative one). */
+      imageAlt?: UndTopNavFeaturedCardElement['imageAlt'];
+      /** Text of the link. */
+      linkLabel?: UndTopNavFeaturedCardElement['linkLabel'];
+      /** Target of the link. */
+      linkHref?: UndTopNavFeaturedCardElement['linkHref'];
+      'image-alt'?: UndTopNavFeaturedCardElement['imageAlt'];
+      'link-label'?: UndTopNavFeaturedCardElement['linkLabel'];
+      'link-href'?: UndTopNavFeaturedCardElement['linkHref'];
+    };
+    'und-top-nav-heading': Omit<SvelteHTMLAttributes<UndTopNavHeadingElement>, 'href' | 'heading'> & {
+      /** Link target of the whole heading. */
+      href?: UndTopNavHeadingElement['href'];
+      /** The heading text (or put text in the default slot). */
+      heading?: UndTopNavHeadingElement['heading'];
+    };
     'und-top-nav-item': Omit<SvelteHTMLAttributes<UndTopNavItemElement>, 'href' | 'current'> & {
       /** Link target. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`); anything else renders without `href`. */
       href?: UndTopNavItemElement['href'];
@@ -3505,6 +3617,16 @@ declare module 'svelte/elements' {
       /** `dropdown` is a small panel under the button; `mega` spans the bar with columns and an optional featured card. */
       variant?: UndTopNavMenuElement['variant'];
       'onund-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
+    };
+    'und-top-nav-menu-item': Omit<SvelteHTMLAttributes<UndTopNavMenuItemElement>, 'href' | 'label' | 'description' | 'current'> & {
+      /** Link target. */
+      href?: UndTopNavMenuItemElement['href'];
+      /** The title (or put text in the default slot). */
+      label?: UndTopNavMenuItemElement['label'];
+      /** One line under the title. */
+      description?: UndTopNavMenuItemElement['description'];
+      /** Marks the item as the current page. */
+      current?: UndTopNavMenuItemElement['current'];
     };
     'und-transfer-list': Omit<SvelteHTMLAttributes<UndTransferListElement>, 'options' | 'label' | 'labelHidden' | 'label-hidden' | 'description' | 'name' | 'selectedLabel' | 'selected-label' | 'availableLabel' | 'available-label' | 'search' | 'searchLabel' | 'search-label' | 'searchPlaceholder' | 'search-placeholder' | 'selectAll' | 'select-all' | 'clearable' | 'reorderable' | 'disabled' | 'selectedEmptyText' | 'selected-empty-text' | 'availableEmptyText' | 'available-empty-text' | 'noResultsText' | 'no-results-text' | 'value'> & {
       /** Options as data. When set, `<option>` children are ignored. */
@@ -3573,7 +3695,9 @@ declare module 'svelte/elements' {
       'onund-load-children'?: (event: CustomEvent<{ value: string }>) => void;
       'onund-activate'?: (event: CustomEvent<{ value: string }>) => void;
     };
-    'und-tree-list': Omit<SvelteHTMLAttributes<UndTreeListElement>, 'label' | 'selection' | 'density' | 'value'> & {
+    'und-tree-list': Omit<SvelteHTMLAttributes<UndTreeListElement>, 'variant' | 'label' | 'selection' | 'density' | 'value'> & {
+      /** `line-guides` (default) draws a hairline under each parent's chevron; `no-guides` leaves the nested items without one. */
+      variant?: UndTreeListElement['variant'];
       /** Accessible name of the tree (localise it). */
       label?: UndTreeListElement['label'];
       /** `single` keeps one selected item, `multiple` allows many, `none` turns selection off (items are only expanded and activated). */
@@ -3661,4 +3785,4 @@ declare module 'svelte/elements' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-avatar-group-overflow', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-composer-drawer', 'und-chat-dictation-button', 'und-chat-layout', 'und-chat-layout-scroll-button', 'und-chat-message', 'und-chat-message-bubble', 'und-chat-message-list', 'und-chat-message-metadata', 'und-chat-send-button', 'und-chat-system-message', 'und-chat-tokenized-text', 'und-chat-tool-calls', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-code-diff', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-comment-pin', 'und-complex-select', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-indicator', 'und-info-tip', 'und-input-group', 'und-item', 'und-kbd', 'und-layout', 'und-lightbox', 'und-link', 'und-list', 'und-list-input', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-nav-icon', 'und-nav-item', 'und-nav-menu', 'und-nav-menu-item', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-overlay', 'und-pagination', 'und-popover', 'und-power-search', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-selectable-card-group', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-snap-paging', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-swipe', 'und-swipe-action', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-transfer-list', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-avatar-group-overflow', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-composer-drawer', 'und-chat-dictation-button', 'und-chat-layout', 'und-chat-layout-scroll-button', 'und-chat-message', 'und-chat-message-bubble', 'und-chat-message-list', 'und-chat-message-metadata', 'und-chat-send-button', 'und-chat-suggestions', 'und-chat-system-message', 'und-chat-tokenized-text', 'und-chat-tool-calls', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-code-diff', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-comment-pin', 'und-complex-select', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-indicator', 'und-info-tip', 'und-input-group', 'und-item', 'und-kbd', 'und-layout', 'und-lightbox', 'und-link', 'und-list', 'und-list-input', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-nav-icon', 'und-nav-item', 'und-nav-menu', 'und-nav-menu-item', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-overlay', 'und-pagination', 'und-popover', 'und-power-search', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-selectable-card-group', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-snap-paging', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-swipe', 'und-swipe-action', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-featured-card', 'und-top-nav-heading', 'und-top-nav-item', 'und-top-nav-menu', 'und-top-nav-menu-item', 'und-transfer-list', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;

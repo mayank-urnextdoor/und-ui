@@ -8,7 +8,7 @@ import type { UndPagination as UndPaginationElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndPaginationProps
-  extends Omit<HTMLAttributes<UndPaginationElement>, 'page' | 'total' | 'siblings' | 'boundaries' | 'hrefTemplate' | 'label' | 'previousLabel' | 'nextLabel' | 'pageLabel' | 'variant' | 'pageSize' | 'itemCount' | 'compactLabel' | 'countLabel' | 'onUndPageChange'> {
+  extends Omit<HTMLAttributes<UndPaginationElement>, 'page' | 'total' | 'siblings' | 'boundaries' | 'hrefTemplate' | 'label' | 'previousLabel' | 'nextLabel' | 'pageLabel' | 'variant' | 'pageSize' | 'pageSizeOptions' | 'size' | 'pageSizeLabel' | 'itemCount' | 'compactLabel' | 'countLabel' | 'onUndPageChange'> {
   /** The current page (1-based). */
   page?: UndPaginationElement['page'];
   /** Number of pages. */
@@ -31,6 +31,12 @@ export interface UndPaginationProps
   variant?: UndPaginationElement['variant'];
   /** Items per page, for the `count` variant. */
   pageSize?: UndPaginationElement['pageSize'];
+  /** Comma-separated page sizes (`10,25,50`). Shows a page-size select; choosing a size fires `und-page-size-change` and resets to page 1. */
+  pageSizeOptions?: UndPaginationElement['pageSizeOptions'];
+  /** Control size: `md` (default) or `sm`. */
+  size?: UndPaginationElement['size'];
+  /** Accessible name of the page-size select. */
+  pageSizeLabel?: UndPaginationElement['pageSizeLabel'];
   /** Total items, for the `count` variant. */
   itemCount?: UndPaginationElement['itemCount'];
   /** Text of the `compact` variant; `{page}` and `{total}` are replaced. */

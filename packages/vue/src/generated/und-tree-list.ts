@@ -11,6 +11,8 @@ export const UndTreeList = defineComponent({
   name: 'UndTreeList',
   props: {
     ...nativeListenerProps,
+    /** `line-guides` (default) draws a hairline under each parent's chevron; `no-guides` leaves the nested items without one. */
+    variant: { type: String as PropType<UndTreeListElement['variant']>, default: undefined },
     /** Accessible name of the tree (localise it). */
     label: { type: String as PropType<UndTreeListElement['label']>, default: undefined },
     /** `single` keeps one selected item, `multiple` allows many, `none` turns selection off (items are only expanded and activated). */

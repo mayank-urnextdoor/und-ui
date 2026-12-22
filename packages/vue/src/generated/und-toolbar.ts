@@ -11,6 +11,12 @@ export const UndToolbar = defineComponent({
   name: 'UndToolbar',
   props: {
     ...nativeListenerProps,
+    /** Height of the bar and of its controls: `sm`, `md` (default) or `lg`. Give the controls the same `size`. */
+    size: { type: String as PropType<UndToolbarElement['size']>, default: undefined },
+    /** `muted` fills the bar with the canvas colour. */
+    variant: { type: String as PropType<UndToolbarElement['variant']>, default: undefined },
+    /** Space-separated edges that get a divider line: `top`, `bottom`. */
+    dividers: { type: String as PropType<UndToolbarElement['dividers']>, default: undefined },
     /** Accessible name of the toolbar (`aria-label`). Required when a page has more than one toolbar. */
     label: { type: String as PropType<UndToolbarElement['label']>, default: undefined },
     /** Layout and arrow-key axis. */

@@ -14,7 +14,16 @@ import type { UndBreadcrumb as UndBreadcrumbElement } from '@und-ui/core';
 export class UndBreadcrumb {
   readonly #el: UndBreadcrumbElement = inject<ElementRef<UndBreadcrumbElement>>(ElementRef).nativeElement;
 
-  /** Glyph between the steps: `slash` (default) or `chevron`. */
+  /** Text size and tone: `default` or `supporting` (smaller, secondary). */
+  @Input()
+  set variant(value: UndBreadcrumbElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndBreadcrumbElement['variant'] {
+    return this.#el.variant;
+  }
+
+  /** Glyph between the steps: `slash` (default), `chevron`, or any short text such as `→` or `·`. */
   @Input()
   set separator(value: UndBreadcrumbElement['separator']) {
     this.#el.separator = value;

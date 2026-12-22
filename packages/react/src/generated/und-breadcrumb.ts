@@ -7,8 +7,10 @@ import '@und-ui/core/breadcrumb.js';
 import type { UndBreadcrumb as UndBreadcrumbElement } from '@und-ui/core';
 
 export interface UndBreadcrumbProps
-  extends Omit<HTMLAttributes<UndBreadcrumbElement>, 'separator' | 'label'> {
-  /** Glyph between the steps: `slash` (default) or `chevron`. */
+  extends Omit<HTMLAttributes<UndBreadcrumbElement>, 'variant' | 'separator' | 'label'> {
+  /** Text size and tone: `default` or `supporting` (smaller, secondary). */
+  variant?: UndBreadcrumbElement['variant'];
+  /** Glyph between the steps: `slash` (default), `chevron`, or any short text such as `→` or `·`. */
   separator?: UndBreadcrumbElement['separator'];
   /** Accessible name of the navigation landmark (localise it). */
   label?: UndBreadcrumbElement['label'];

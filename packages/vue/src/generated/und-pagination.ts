@@ -33,6 +33,12 @@ export const UndPagination = defineComponent({
     variant: { type: String as PropType<UndPaginationElement['variant']>, default: undefined },
     /** Items per page, for the `count` variant. */
     pageSize: { type: Number as PropType<UndPaginationElement['pageSize']>, default: undefined },
+    /** Comma-separated page sizes (`10,25,50`). Shows a page-size select; choosing a size fires `und-page-size-change` and resets to page 1. */
+    pageSizeOptions: { type: String as PropType<UndPaginationElement['pageSizeOptions']>, default: undefined },
+    /** Control size: `md` (default) or `sm`. */
+    size: { type: String as PropType<UndPaginationElement['size']>, default: undefined },
+    /** Accessible name of the page-size select. */
+    pageSizeLabel: { type: String as PropType<UndPaginationElement['pageSizeLabel']>, default: undefined },
     /** Total items, for the `count` variant. */
     itemCount: { type: Number as PropType<UndPaginationElement['itemCount']>, default: undefined },
     /** Text of the `compact` variant; `{page}` and `{total}` are replaced. */

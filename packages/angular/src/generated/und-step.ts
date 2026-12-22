@@ -32,13 +32,40 @@ export class UndStep {
     return this.#el.description;
   }
 
-  /** Set to `error` to flag the step. Otherwise the stepper derives the state. */
+  /** Flags the step: `error` (red cross), `success` (green check) or `accent` (current-step mark). Otherwise the stepper derives the look from `current`. */
   @Input()
   set status(value: UndStepElement['status']) {
     this.#el.status = value;
   }
   get status(): UndStepElement['status'] {
     return this.#el.status;
+  }
+
+  /** The indicator: `auto` (check, current mark or number), `number`, or `none`. Put an icon in `slot="indicator"` for a custom one. */
+  @Input()
+  set indicator(value: UndStepElement['indicator']) {
+    this.#el.indicator = value;
+  }
+  get indicator(): UndStepElement['indicator'] {
+    return this.#el.indicator;
+  }
+
+  /** Marks the step as optional and shows `optional-label` next to the label. */
+  @Input({ transform: booleanAttribute })
+  set optional(value: boolean) {
+    this.#el.optional = value;
+  }
+  get optional(): UndStepElement['optional'] {
+    return this.#el.optional;
+  }
+
+  /** Text shown next to the label of an optional step. */
+  @Input()
+  set optionalLabel(value: UndStepElement['optionalLabel']) {
+    this.#el.optionalLabel = value;
+  }
+  get optionalLabel(): UndStepElement['optionalLabel'] {
+    return this.#el.optionalLabel;
   }
 
   /** The step's state, managed by `und-stepper`. */
@@ -57,6 +84,14 @@ export class UndStep {
   }
   get orientation(): UndStepElement['orientation'] {
     return this.#el.orientation;
+  }
+
+  @Input({ transform: booleanAttribute })
+  set onTrack(value: boolean) {
+    this.#el.onTrack = value;
+  }
+  get onTrack(): UndStepElement['onTrack'] {
+    return this.#el.onTrack;
   }
 
   @Input()

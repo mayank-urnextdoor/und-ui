@@ -7,7 +7,13 @@ import '@und-ui/core/toolbar.js';
 import type { UndToolbar as UndToolbarElement } from '@und-ui/core';
 
 export interface UndToolbarProps
-  extends Omit<HTMLAttributes<UndToolbarElement>, 'label' | 'orientation'> {
+  extends Omit<HTMLAttributes<UndToolbarElement>, 'size' | 'variant' | 'dividers' | 'label' | 'orientation'> {
+  /** Height of the bar and of its controls: `sm`, `md` (default) or `lg`. Give the controls the same `size`. */
+  size?: UndToolbarElement['size'];
+  /** `muted` fills the bar with the canvas colour. */
+  variant?: UndToolbarElement['variant'];
+  /** Space-separated edges that get a divider line: `top`, `bottom`. */
+  dividers?: UndToolbarElement['dividers'];
   /** Accessible name of the toolbar (`aria-label`). Required when a page has more than one toolbar. */
   label?: UndToolbarElement['label'];
   /** Layout and arrow-key axis. */

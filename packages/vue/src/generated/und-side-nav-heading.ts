@@ -11,6 +11,10 @@ export const UndSideNavHeading = defineComponent({
   name: 'UndSideNavHeading',
   props: {
     ...nativeListenerProps,
+    /** Smaller text under a `title` heading (an account name, a plan). */
+    subheading: { type: String as PropType<UndSideNavHeadingElement['subheading']>, default: undefined },
+    /** Accessible name of the chevron button that opens the `menu` slot. */
+    menuLabel: { type: String as PropType<UndSideNavHeadingElement['menuLabel']>, default: undefined },
     /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
     rail: { type: Boolean as PropType<UndSideNavHeadingElement['rail']>, default: undefined },
     /** `group` (default) is a small group label; `title` is the app heading. */

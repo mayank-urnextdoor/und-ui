@@ -113,6 +113,33 @@ export class UndPagination {
     return this.#el.pageSize;
   }
 
+  /** Comma-separated page sizes (`10,25,50`). Shows a page-size select; choosing a size fires `und-page-size-change` and resets to page 1. */
+  @Input()
+  set pageSizeOptions(value: UndPaginationElement['pageSizeOptions']) {
+    this.#el.pageSizeOptions = value;
+  }
+  get pageSizeOptions(): UndPaginationElement['pageSizeOptions'] {
+    return this.#el.pageSizeOptions;
+  }
+
+  /** Control size: `md` (default) or `sm`. */
+  @Input()
+  set size(value: UndPaginationElement['size']) {
+    this.#el.size = value;
+  }
+  get size(): UndPaginationElement['size'] {
+    return this.#el.size;
+  }
+
+  /** Accessible name of the page-size select. */
+  @Input()
+  set pageSizeLabel(value: UndPaginationElement['pageSizeLabel']) {
+    this.#el.pageSizeLabel = value;
+  }
+  get pageSizeLabel(): UndPaginationElement['pageSizeLabel'] {
+    return this.#el.pageSizeLabel;
+  }
+
   /** Total items, for the `count` variant. */
   @Input()
   set itemCount(value: UndPaginationElement['itemCount']) {

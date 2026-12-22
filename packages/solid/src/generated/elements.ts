@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased JSX resolves to
 // the augmenting namespace, so tsc drops the import from the emitted .d.ts.
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndAvatarGroupOverflow as UndAvatarGroupOverflowElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndCenter as UndCenterElement, UndChatComposer as UndChatComposerElement, UndChatComposerDrawer as UndChatComposerDrawerElement, UndChatDictationButton as UndChatDictationButtonElement, UndChatLayout as UndChatLayoutElement, UndChatLayoutScrollButton as UndChatLayoutScrollButtonElement, UndChatMessage as UndChatMessageElement, UndChatMessageBubble as UndChatMessageBubbleElement, UndChatMessageList as UndChatMessageListElement, UndChatMessageMetadata as UndChatMessageMetadataElement, UndChatSendButton as UndChatSendButtonElement, UndChatSystemMessage as UndChatSystemMessageElement, UndChatTokenizedText as UndChatTokenizedTextElement, UndChatToolCalls as UndChatToolCallsElement, UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCitation as UndCitationElement, UndClickableCard as UndClickableCardElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCodeDiff as UndCodeDiffElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndCommentPin as UndCommentPinElement, UndComplexSelect as UndComplexSelectElement, UndContextMenu as UndContextMenuElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFileInput as UndFileInputElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndHoverCard as UndHoverCardElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndIndicator as UndIndicatorElement, UndInfoTip as UndInfoTipElement, UndInputGroup as UndInputGroupElement, UndItem as UndItemElement, UndKbd as UndKbdElement, UndLayout as UndLayoutElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndList as UndListElement, UndListInput as UndListInputElement, UndListItem as UndListItemElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMobileNav as UndMobileNavElement, UndMoreMenu as UndMoreMenuElement, UndMultiSelect as UndMultiSelectElement, UndNavIcon as UndNavIconElement, UndNavItem as UndNavItemElement, UndNavMenu as UndNavMenuElement, UndNavMenuItem as UndNavMenuItemElement, UndNumberInput as UndNumberInputElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndOverlay as UndOverlayElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndPowerSearch as UndPowerSearchElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSegmentedControl as UndSegmentedControlElement, UndSegmentedControlItem as UndSegmentedControlItemElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSelectableCardGroup as UndSelectableCardGroupElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSnapPaging as UndSnapPagingElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndStep as UndStepElement, UndStepper as UndStepperElement, UndSwipe as UndSwipeElement, UndSwipeAction as UndSwipeActionElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimeInput as UndTimeInputElement, UndTimer as UndTimerElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButton as UndToggleButtonElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTransferList as UndTransferListElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndAvatarGroupOverflow as UndAvatarGroupOverflowElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndCenter as UndCenterElement, UndChatComposer as UndChatComposerElement, UndChatComposerDrawer as UndChatComposerDrawerElement, UndChatDictationButton as UndChatDictationButtonElement, UndChatLayout as UndChatLayoutElement, UndChatLayoutScrollButton as UndChatLayoutScrollButtonElement, UndChatMessage as UndChatMessageElement, UndChatMessageBubble as UndChatMessageBubbleElement, UndChatMessageList as UndChatMessageListElement, UndChatMessageMetadata as UndChatMessageMetadataElement, UndChatSendButton as UndChatSendButtonElement, UndChatSuggestions as UndChatSuggestionsElement, UndChatSystemMessage as UndChatSystemMessageElement, UndChatTokenizedText as UndChatTokenizedTextElement, UndChatToolCalls as UndChatToolCallsElement, UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCitation as UndCitationElement, UndClickableCard as UndClickableCardElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCodeDiff as UndCodeDiffElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndCommentPin as UndCommentPinElement, UndComplexSelect as UndComplexSelectElement, UndContextMenu as UndContextMenuElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFileInput as UndFileInputElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndHoverCard as UndHoverCardElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndIndicator as UndIndicatorElement, UndInfoTip as UndInfoTipElement, UndInputGroup as UndInputGroupElement, UndItem as UndItemElement, UndKbd as UndKbdElement, UndLayout as UndLayoutElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndList as UndListElement, UndListInput as UndListInputElement, UndListItem as UndListItemElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMobileNav as UndMobileNavElement, UndMoreMenu as UndMoreMenuElement, UndMultiSelect as UndMultiSelectElement, UndNavIcon as UndNavIconElement, UndNavItem as UndNavItemElement, UndNavMenu as UndNavMenuElement, UndNavMenuItem as UndNavMenuItemElement, UndNumberInput as UndNumberInputElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndOverlay as UndOverlayElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndPowerSearch as UndPowerSearchElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSegmentedControl as UndSegmentedControlElement, UndSegmentedControlItem as UndSegmentedControlItemElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSelectableCardGroup as UndSelectableCardGroupElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSnapPaging as UndSnapPagingElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndStep as UndStepElement, UndStepper as UndStepperElement, UndSwipe as UndSwipeElement, UndSwipeAction as UndSwipeActionElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimeInput as UndTimeInputElement, UndTimer as UndTimerElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButton as UndToggleButtonElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavFeaturedCard as UndTopNavFeaturedCardElement, UndTopNavHeading as UndTopNavHeadingElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTopNavMenuItem as UndTopNavMenuItemElement, UndTransferList as UndTransferListElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module '@solidjs/web/jsx-runtime' {
   namespace JSX {
@@ -281,7 +281,10 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-after-close'?: (event: CustomEvent<undefined>) => void;
       };
       'und-breadcrumb': SolidJSX.HTMLAttributes<UndBreadcrumbElement> & {
-        /** Glyph between the steps: `slash` (default) or `chevron`. */
+        /** Text size and tone: `default` or `supporting` (smaller, secondary). */
+        variant?: UndBreadcrumbElement['variant'];
+        'prop:variant'?: UndBreadcrumbElement['variant'];
+        /** Glyph between the steps: `slash` (default), `chevron`, or any short text such as `→` or `·`. */
         separator?: UndBreadcrumbElement['separator'];
         'prop:separator'?: UndBreadcrumbElement['separator'];
         /** Accessible name of the navigation landmark (localise it). */
@@ -289,6 +292,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:label'?: UndBreadcrumbElement['label'];
       };
       'und-breadcrumb-item': SolidJSX.HTMLAttributes<UndBreadcrumbItemElement> & {
+        /** Turns the item into a menu button. Put `und-menu-item` children with `slot="menu"` inside the item; the label is the trigger. */
+        menu?: boolean;
+        'prop:menu'?: UndBreadcrumbItemElement['menu'];
         /** Link target. Without it the item renders as plain text. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`). */
         href?: UndBreadcrumbItemElement['href'];
         'prop:href'?: UndBreadcrumbItemElement['href'];
@@ -587,8 +593,19 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Where the status bar sits: `bottom` (default) or `top`. */
         'status-position'?: UndChatComposerElement['statusPosition'];
         'prop:statusPosition'?: UndChatComposerElement['statusPosition'];
+        /** Turns pastes longer than this many characters into a token chip (token editor). A bare attribute means 200. */
+        'paste-as-token'?: UndChatComposerElement['pasteAsToken'];
+        'prop:pasteAsToken'?: UndChatComposerElement['pasteAsToken'];
+        /** Texts of the token editor (listbox name, empty and loading rows, announcements). */
+        strings?: UndChatComposerElement['strings'];
+        'prop:strings'?: UndChatComposerElement['strings'];
         'prop:value'?: UndChatComposerElement['value'];
-        'onUnd-send'?: (event: CustomEvent<{ value: string }>) => void;
+        'onUnd-send'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-input'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-chat-trigger'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-chat-select'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-chat-paste'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-chat-files'?: (event: CustomEvent<unknown>) => void;
         'onUnd-stop'?: (event: CustomEvent<unknown>) => void;
         'onUnd-dictation'?: (event: CustomEvent<{ listening: boolean }>) => void;
       };
@@ -778,6 +795,47 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:stopLabel'?: UndChatSendButtonElement['stopLabel'];
         'onUnd-send'?: (event: CustomEvent<unknown>) => void;
         'onUnd-stop'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-chat-suggestions': SolidJSX.HTMLAttributes<UndChatSuggestionsElement> & {
+        /** The character that opens the suggestions. */
+        trigger?: UndChatSuggestionsElement['trigger'];
+        'prop:trigger'?: UndChatSuggestionsElement['trigger'];
+        /** Static suggestions (property, or JSON in the `items` attribute). */
+        items?: UndChatSuggestionsElement['items'];
+        'prop:items'?: UndChatSuggestionsElement['items'];
+        /** Chip colour of the inserted tokens. */
+        color?: UndChatSuggestionsElement['color'];
+        'prop:color'?: UndChatSuggestionsElement['color'];
+        /** `token` (default) inserts a chip; `text` inserts the value as plain text. */
+        insert?: UndChatSuggestionsElement['insert'];
+        'prop:insert'?: UndChatSuggestionsElement['insert'];
+        /** Prefixes the chip label with the trigger (`/summarize`). */
+        'show-trigger'?: boolean;
+        'prop:showTrigger'?: UndChatSuggestionsElement['showTrigger'];
+        /** The query continues past spaces (names with spaces). It ends at a line break or after 64 characters, and the listbox hides when nothing matches unless `empty-text` is set. */
+        'multi-word'?: boolean;
+        'prop:multiWord'?: UndChatSuggestionsElement['multiWord'];
+        /** Accessible name of the listbox (default "Suggestions"). */
+        label?: UndChatSuggestionsElement['label'];
+        'prop:label'?: UndChatSuggestionsElement['label'];
+        /** Text shown when nothing matches (default "No results"; empty hides it). */
+        'empty-text'?: UndChatSuggestionsElement['emptyText'];
+        'prop:emptyText'?: UndChatSuggestionsElement['emptyText'];
+        /** Text shown while an async search runs (default "Searching…"). */
+        'loading-text'?: UndChatSuggestionsElement['loadingText'];
+        'prop:loadingText'?: UndChatSuggestionsElement['loadingText'];
+        /** Delay in ms before calling an async `source` (default 150). */
+        debounce?: UndChatSuggestionsElement['debounce'];
+        'prop:debounce'?: UndChatSuggestionsElement['debounce'];
+        /** Turns this trigger off. */
+        disabled?: boolean;
+        'prop:disabled'?: UndChatSuggestionsElement['disabled'];
+        /** Search function; takes precedence over `items`. */
+        source?: UndChatSuggestionsElement['source'];
+        'prop:source'?: UndChatSuggestionsElement['source'];
+        /** Turns a serialised word back into a token when the composer `value` is set (editing a sent message). Default: matches trigger + item value. */
+        deserialize?: UndChatSuggestionsElement['deserialize'];
+        'prop:deserialize'?: UndChatSuggestionsElement['deserialize'];
       };
       'und-chat-system-message': SolidJSX.HTMLAttributes<UndChatSystemMessageElement> & {
         /** `default` or `divider`. */
@@ -2802,6 +2860,15 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Items per page, for the `count` variant. */
         'page-size'?: UndPaginationElement['pageSize'];
         'prop:pageSize'?: UndPaginationElement['pageSize'];
+        /** Comma-separated page sizes (`10,25,50`). Shows a page-size select; choosing a size fires `und-page-size-change` and resets to page 1. */
+        'page-size-options'?: UndPaginationElement['pageSizeOptions'];
+        'prop:pageSizeOptions'?: UndPaginationElement['pageSizeOptions'];
+        /** Control size: `md` (default) or `sm`. */
+        size?: UndPaginationElement['size'];
+        'prop:size'?: UndPaginationElement['size'];
+        /** Accessible name of the page-size select. */
+        'page-size-label'?: UndPaginationElement['pageSizeLabel'];
+        'prop:pageSizeLabel'?: UndPaginationElement['pageSizeLabel'];
         /** Total items, for the `count` variant. */
         'item-count'?: UndPaginationElement['itemCount'];
         'prop:itemCount'?: UndPaginationElement['itemCount'];
@@ -3331,6 +3398,12 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-collapse-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-side-nav-heading': SolidJSX.HTMLAttributes<UndSideNavHeadingElement> & {
+        /** Smaller text under a `title` heading (an account name, a plan). */
+        subheading?: UndSideNavHeadingElement['subheading'];
+        'prop:subheading'?: UndSideNavHeadingElement['subheading'];
+        /** Accessible name of the chevron button that opens the `menu` slot. */
+        'menu-label'?: UndSideNavHeadingElement['menuLabel'];
+        'prop:menuLabel'?: UndSideNavHeadingElement['menuLabel'];
         /** Set by the parent `und-side-nav` while it is collapsed to the rail. */
         rail?: boolean;
         'prop:rail'?: UndSideNavHeadingElement['rail'];
@@ -3566,15 +3639,26 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Supporting text under the label. */
         description?: UndStepElement['description'];
         'prop:description'?: UndStepElement['description'];
-        /** Set to `error` to flag the step. Otherwise the stepper derives the state. */
+        /** Flags the step: `error` (red cross), `success` (green check) or `accent` (current-step mark). Otherwise the stepper derives the look from `current`. */
         status?: UndStepElement['status'];
         'prop:status'?: UndStepElement['status'];
+        /** The indicator: `auto` (check, current mark or number), `number`, or `none`. Put an icon in `slot="indicator"` for a custom one. */
+        indicator?: UndStepElement['indicator'];
+        'prop:indicator'?: UndStepElement['indicator'];
+        /** Marks the step as optional and shows `optional-label` next to the label. */
+        optional?: boolean;
+        'prop:optional'?: UndStepElement['optional'];
+        /** Text shown next to the label of an optional step. */
+        'optional-label'?: UndStepElement['optionalLabel'];
+        'prop:optionalLabel'?: UndStepElement['optionalLabel'];
         /** The step's state, managed by `und-stepper`. */
         state?: UndStepElement['state'];
         'prop:state'?: UndStepElement['state'];
         /** Layout, managed by `und-stepper`. */
         orientation?: UndStepElement['orientation'];
         'prop:orientation'?: UndStepElement['orientation'];
+        'on-track'?: boolean;
+        'prop:onTrack'?: UndStepElement['onTrack'];
         index?: UndStepElement['index'];
         'prop:index'?: UndStepElement['index'];
         total?: UndStepElement['total'];
@@ -3583,6 +3667,15 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:clickable'?: UndStepElement['clickable'];
       };
       'und-stepper': SolidJSX.HTMLAttributes<UndStepperElement> & {
+        /** Where the indicator sits: `inline` (default, a rail above or beside each step) or `on-track` (indicators joined by a connector line). */
+        'indicator-position'?: UndStepperElement['indicatorPosition'];
+        'prop:indicatorPosition'?: UndStepperElement['indicatorPosition'];
+        /** Horizontal only: when the steps would each get less than this width (px), the stepper collapses to the current step with previous and next buttons. */
+        'minimum-step-width'?: UndStepperElement['minimumStepWidth'];
+        'prop:minimumStepWidth'?: UndStepperElement['minimumStepWidth'];
+        /** Set while the horizontal stepper is collapsed to the current step. */
+        collapsed?: boolean;
+        'prop:collapsed'?: UndStepperElement['collapsed'];
         /** Zero-based position of the current step. A value past the last step marks every step completed. */
         current?: UndStepperElement['current'];
         'prop:current'?: UndStepperElement['current'];
@@ -3680,6 +3773,12 @@ declare module '@solidjs/web/jsx-runtime' {
         'onChange'?: (event: Event) => void;
       };
       'und-tab': SolidJSX.HTMLAttributes<UndTabElement> & {
+        /** Makes the tab a menu button: `und-menu-item` children with `slot="menu"` become its options. The tab is selected while the tabs' `value` is one of the item values, and then shows that item's label. */
+        menu?: boolean;
+        'prop:menu'?: UndTabElement['menu'];
+        /** Label of a `menu` tab while none of its items is selected. */
+        label?: UndTabElement['label'];
+        'prop:label'?: UndTabElement['label'];
         /** Identifies the tab and its panel (the `und-tab-panel` with the same value). Defaults to the tab's position. */
         value?: UndTabElement['value'];
         'prop:value'?: UndTabElement['value'];
@@ -3689,6 +3788,8 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Whether the tab is selected. Managed by `und-tabs`; set `value` on the parent instead. */
         selected?: boolean;
         'prop:selected'?: UndTabElement['selected'];
+        selectedLabel?: UndTabElement['selectedLabel'];
+        'prop:selectedLabel'?: UndTabElement['selectedLabel'];
       };
       'und-tab-menu': SolidJSX.HTMLAttributes<UndTabMenuElement> & {
         /** Accessible name of the navigation landmark (localise it). */
@@ -3762,6 +3863,12 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-columns-change'?: (event: CustomEvent<{ hidden: number[] }>) => void;
       };
       'und-tabs': SolidJSX.HTMLAttributes<UndTabsElement> & {
+        /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
+        layout?: UndTabsElement['layout'];
+        'prop:layout'?: UndTabsElement['layout'];
+        /** Tab size: `md` (default) or `lg`. */
+        size?: UndTabsElement['size'];
+        'prop:size'?: UndTabsElement['size'];
         /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */
         value?: UndTabsElement['value'];
         'prop:value'?: UndTabsElement['value'];
@@ -4418,6 +4525,15 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
       };
       'und-toolbar': SolidJSX.HTMLAttributes<UndToolbarElement> & {
+        /** Height of the bar and of its controls: `sm`, `md` (default) or `lg`. Give the controls the same `size`. */
+        size?: UndToolbarElement['size'];
+        'prop:size'?: UndToolbarElement['size'];
+        /** `muted` fills the bar with the canvas colour. */
+        variant?: UndToolbarElement['variant'];
+        'prop:variant'?: UndToolbarElement['variant'];
+        /** Space-separated edges that get a divider line: `top`, `bottom`. */
+        dividers?: UndToolbarElement['dividers'];
+        'prop:dividers'?: UndToolbarElement['dividers'];
         /** Accessible name of the toolbar (`aria-label`). Required when a page has more than one toolbar. */
         label?: UndToolbarElement['label'];
         'prop:label'?: UndToolbarElement['label'];
@@ -4454,6 +4570,32 @@ declare module '@solidjs/web/jsx-runtime' {
         label?: UndTopNavElement['label'];
         'prop:label'?: UndTopNavElement['label'];
       };
+      'und-top-nav-featured-card': SolidJSX.HTMLAttributes<UndTopNavFeaturedCardElement> & {
+        heading?: UndTopNavFeaturedCardElement['heading'];
+        'prop:heading'?: UndTopNavFeaturedCardElement['heading'];
+        description?: UndTopNavFeaturedCardElement['description'];
+        'prop:description'?: UndTopNavFeaturedCardElement['description'];
+        /** Image URL. */
+        image?: UndTopNavFeaturedCardElement['image'];
+        'prop:image'?: UndTopNavFeaturedCardElement['image'];
+        /** Alternative text of the image (empty for a decorative one). */
+        'image-alt'?: UndTopNavFeaturedCardElement['imageAlt'];
+        'prop:imageAlt'?: UndTopNavFeaturedCardElement['imageAlt'];
+        /** Text of the link. */
+        'link-label'?: UndTopNavFeaturedCardElement['linkLabel'];
+        'prop:linkLabel'?: UndTopNavFeaturedCardElement['linkLabel'];
+        /** Target of the link. */
+        'link-href'?: UndTopNavFeaturedCardElement['linkHref'];
+        'prop:linkHref'?: UndTopNavFeaturedCardElement['linkHref'];
+      };
+      'und-top-nav-heading': SolidJSX.HTMLAttributes<UndTopNavHeadingElement> & {
+        /** Link target of the whole heading. */
+        href?: UndTopNavHeadingElement['href'];
+        'prop:href'?: UndTopNavHeadingElement['href'];
+        /** The heading text (or put text in the default slot). */
+        heading?: UndTopNavHeadingElement['heading'];
+        'prop:heading'?: UndTopNavHeadingElement['heading'];
+      };
       'und-top-nav-item': SolidJSX.HTMLAttributes<UndTopNavItemElement> & {
         /** Link target. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`); anything else renders without `href`. */
         href?: UndTopNavItemElement['href'];
@@ -4473,6 +4615,20 @@ declare module '@solidjs/web/jsx-runtime' {
         variant?: UndTopNavMenuElement['variant'];
         'prop:variant'?: UndTopNavMenuElement['variant'];
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
+      };
+      'und-top-nav-menu-item': SolidJSX.HTMLAttributes<UndTopNavMenuItemElement> & {
+        /** Link target. */
+        href?: UndTopNavMenuItemElement['href'];
+        'prop:href'?: UndTopNavMenuItemElement['href'];
+        /** The title (or put text in the default slot). */
+        label?: UndTopNavMenuItemElement['label'];
+        'prop:label'?: UndTopNavMenuItemElement['label'];
+        /** One line under the title. */
+        description?: UndTopNavMenuItemElement['description'];
+        'prop:description'?: UndTopNavMenuItemElement['description'];
+        /** Marks the item as the current page. */
+        current?: boolean;
+        'prop:current'?: UndTopNavMenuItemElement['current'];
       };
       'und-transfer-list': SolidJSX.HTMLAttributes<UndTransferListElement> & {
         /** Options as data. When set, `<option>` children are ignored. */
@@ -4557,6 +4713,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-activate'?: (event: CustomEvent<{ value: string }>) => void;
       };
       'und-tree-list': SolidJSX.HTMLAttributes<UndTreeListElement> & {
+        /** `line-guides` (default) draws a hairline under each parent's chevron; `no-guides` leaves the nested items without one. */
+        variant?: UndTreeListElement['variant'];
+        'prop:variant'?: UndTreeListElement['variant'];
         /** Accessible name of the tree (localise it). */
         label?: UndTreeListElement['label'];
         'prop:label'?: UndTreeListElement['label'];
@@ -4668,4 +4827,4 @@ declare module '@solidjs/web/jsx-runtime' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-avatar-group-overflow', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-composer-drawer', 'und-chat-dictation-button', 'und-chat-layout', 'und-chat-layout-scroll-button', 'und-chat-message', 'und-chat-message-bubble', 'und-chat-message-list', 'und-chat-message-metadata', 'und-chat-send-button', 'und-chat-system-message', 'und-chat-tokenized-text', 'und-chat-tool-calls', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-code-diff', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-comment-pin', 'und-complex-select', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-indicator', 'und-info-tip', 'und-input-group', 'und-item', 'und-kbd', 'und-layout', 'und-lightbox', 'und-link', 'und-list', 'und-list-input', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-nav-icon', 'und-nav-item', 'und-nav-menu', 'und-nav-menu-item', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-overlay', 'und-pagination', 'und-popover', 'und-power-search', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-selectable-card-group', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-snap-paging', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-swipe', 'und-swipe-action', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-transfer-list', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-avatar-group-overflow', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-composer-drawer', 'und-chat-dictation-button', 'und-chat-layout', 'und-chat-layout-scroll-button', 'und-chat-message', 'und-chat-message-bubble', 'und-chat-message-list', 'und-chat-message-metadata', 'und-chat-send-button', 'und-chat-suggestions', 'und-chat-system-message', 'und-chat-tokenized-text', 'und-chat-tool-calls', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-code-diff', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-comment-pin', 'und-complex-select', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-indicator', 'und-info-tip', 'und-input-group', 'und-item', 'und-kbd', 'und-layout', 'und-lightbox', 'und-link', 'und-list', 'und-list-input', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-nav-icon', 'und-nav-item', 'und-nav-menu', 'und-nav-menu-item', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-overlay', 'und-pagination', 'und-popover', 'und-power-search', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-selectable-card-group', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-snap-paging', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-swipe', 'und-swipe-action', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-featured-card', 'und-top-nav-heading', 'und-top-nav-item', 'und-top-nav-menu', 'und-top-nav-menu-item', 'und-transfer-list', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;

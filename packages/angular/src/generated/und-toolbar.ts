@@ -14,6 +14,33 @@ import type { UndToolbar as UndToolbarElement } from '@und-ui/core';
 export class UndToolbar {
   readonly #el: UndToolbarElement = inject<ElementRef<UndToolbarElement>>(ElementRef).nativeElement;
 
+  /** Height of the bar and of its controls: `sm`, `md` (default) or `lg`. Give the controls the same `size`. */
+  @Input()
+  set size(value: UndToolbarElement['size']) {
+    this.#el.size = value;
+  }
+  get size(): UndToolbarElement['size'] {
+    return this.#el.size;
+  }
+
+  /** `muted` fills the bar with the canvas colour. */
+  @Input()
+  set variant(value: UndToolbarElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndToolbarElement['variant'] {
+    return this.#el.variant;
+  }
+
+  /** Space-separated edges that get a divider line: `top`, `bottom`. */
+  @Input()
+  set dividers(value: UndToolbarElement['dividers']) {
+    this.#el.dividers = value;
+  }
+  get dividers(): UndToolbarElement['dividers'] {
+    return this.#el.dividers;
+  }
+
   /** Accessible name of the toolbar (`aria-label`). Required when a page has more than one toolbar. */
   @Input()
   set label(value: UndToolbarElement['label']) {

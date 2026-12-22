@@ -8,7 +8,7 @@ import type { UndChatComposer as UndChatComposerElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndChatComposerProps
-  extends Omit<HTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'sendLabel' | 'stopLabel' | 'maxLength' | 'elevation' | 'dictation' | 'listening' | 'dictationLabel' | 'initialValue' | 'status' | 'statusMessage' | 'statusPosition' | 'value' | 'onUndSend' | 'onUndStop' | 'onUndDictation'> {
+  extends Omit<HTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'sendLabel' | 'stopLabel' | 'maxLength' | 'elevation' | 'dictation' | 'listening' | 'dictationLabel' | 'initialValue' | 'status' | 'statusMessage' | 'statusPosition' | 'pasteAsToken' | 'strings' | 'value' | 'onUndSend' | 'onUndInput' | 'onUndChatTrigger' | 'onUndChatSelect' | 'onUndChatPaste' | 'onUndChatFiles' | 'onUndStop' | 'onUndDictation'> {
   /** Accessible name of the textarea (it has no visible label). */
   label?: UndChatComposerElement['label'];
   /** Placeholder hint. */
@@ -45,10 +45,24 @@ export interface UndChatComposerProps
   statusMessage?: UndChatComposerElement['statusMessage'];
   /** Where the status bar sits: `bottom` (default) or `top`. */
   statusPosition?: UndChatComposerElement['statusPosition'];
-  /** The current text. */
+  /** Turns pastes longer than this many characters into a token chip (token editor). A bare attribute means 200. */
+  pasteAsToken?: UndChatComposerElement['pasteAsToken'];
+  /** Texts of the token editor (listbox name, empty and loading rows, announcements). */
+  strings?: UndChatComposerElement['strings'];
+  /** The current text; with the token editor, text plus each token's value. */
   value?: UndChatComposerElement['value'];
   /** The user sent a message (cancelable). */
-  onUndSend?: (event: UndEvent<CustomEvent<{ value: string }>, UndChatComposerElement>) => void;
+  onUndSend?: (event: UndEvent<CustomEvent<unknown>, UndChatComposerElement>) => void;
+  /** The user changed the text or tokens. */
+  onUndInput?: (event: UndEvent<CustomEvent<unknown>, UndChatComposerElement>) => void;
+  /** A trigger query changed; call `respond(items | Promise)` synchronously to supply the suggestions. */
+  onUndChatTrigger?: (event: UndEvent<CustomEvent<unknown>, UndChatComposerElement>) => void;
+  /** A suggestion was picked (cancelable; edit `token` or `insert` to change what is inserted). */
+  onUndChatSelect?: (event: UndEvent<CustomEvent<unknown>, UndChatComposerElement>) => void;
+  /** A paste longer than `paste-as-token` becomes a token (cancelable: pastes as text). */
+  onUndChatPaste?: (event: UndEvent<CustomEvent<unknown>, UndChatComposerElement>) => void;
+  /** Files were pasted or dropped on the token editor. */
+  onUndChatFiles?: (event: UndEvent<CustomEvent<unknown>, UndChatComposerElement>) => void;
   /** The user pressed the stop-generation button. */
   onUndStop?: (event: UndEvent<CustomEvent<unknown>, UndChatComposerElement>) => void;
   /** The user toggled dictation; `listening` is the requested state (cancelable). */
@@ -58,10 +72,15 @@ export interface UndChatComposerProps
 
 /** Auto-growing message input with send and stop-generation buttons. */
 export function UndChatComposer(props: UndChatComposerProps): ReactElement {
-  const { onUndSend, onUndStop, onUndDictation, ...rest } = props;
+  const { onUndSend, onUndInput, onUndChatTrigger, onUndChatSelect, onUndChatPaste, onUndChatFiles, onUndStop, onUndDictation, ...rest } = props;
   return createElement('und-chat-composer', {
     ...rest,
     'onund-send': onUndSend,
+    'onund-input': onUndInput,
+    'onund-chat-trigger': onUndChatTrigger,
+    'onund-chat-select': onUndChatSelect,
+    'onund-chat-paste': onUndChatPaste,
+    'onund-chat-files': onUndChatFiles,
     'onund-stop': onUndStop,
     'onund-dictation': onUndDictation,
   });

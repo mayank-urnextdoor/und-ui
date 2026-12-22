@@ -8,7 +8,13 @@ import type { UndStepper as UndStepperElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndStepperProps
-  extends Omit<HTMLAttributes<UndStepperElement>, 'current' | 'orientation' | 'label' | 'clickable' | 'nonLinear' | 'onUndStepSelect'> {
+  extends Omit<HTMLAttributes<UndStepperElement>, 'indicatorPosition' | 'minimumStepWidth' | 'collapsed' | 'current' | 'orientation' | 'label' | 'clickable' | 'nonLinear' | 'onUndStepSelect'> {
+  /** Where the indicator sits: `inline` (default, a rail above or beside each step) or `on-track` (indicators joined by a connector line). */
+  indicatorPosition?: UndStepperElement['indicatorPosition'];
+  /** Horizontal only: when the steps would each get less than this width (px), the stepper collapses to the current step with previous and next buttons. */
+  minimumStepWidth?: UndStepperElement['minimumStepWidth'];
+  /** Set while the horizontal stepper is collapsed to the current step. */
+  collapsed?: UndStepperElement['collapsed'];
   /** Zero-based position of the current step. A value past the last step marks every step completed. */
   current?: UndStepperElement['current'];
   /** Layout of the steps. */

@@ -47,11 +47,20 @@ export const UndChatComposer = defineComponent({
     statusMessage: { type: String as PropType<UndChatComposerElement['statusMessage']>, default: undefined },
     /** Where the status bar sits: `bottom` (default) or `top`. */
     statusPosition: { type: String as PropType<UndChatComposerElement['statusPosition']>, default: undefined },
-    /** The current text. */
+    /** Turns pastes longer than this many characters into a token chip (token editor). A bare attribute means 200. */
+    pasteAsToken: { type: Number as PropType<UndChatComposerElement['pasteAsToken']>, default: undefined },
+    /** Texts of the token editor (listbox name, empty and loading rows, announcements). */
+    strings: { type: null as unknown as PropType<UndChatComposerElement['strings']>, default: undefined },
+    /** The current text; with the token editor, text plus each token's value. */
     value: { type: String as PropType<UndChatComposerElement['value']>, default: undefined },
   },
   emits: {
-    'und-send': (_event: CustomEvent<{ value: string }>) => true,
+    'und-send': (_event: CustomEvent<unknown>) => true,
+    'und-input': (_event: CustomEvent<unknown>) => true,
+    'und-chat-trigger': (_event: CustomEvent<unknown>) => true,
+    'und-chat-select': (_event: CustomEvent<unknown>) => true,
+    'und-chat-paste': (_event: CustomEvent<unknown>) => true,
+    'und-chat-files': (_event: CustomEvent<unknown>) => true,
     'und-stop': (_event: CustomEvent<unknown>) => true,
     'und-dictation': (_event: CustomEvent<{ listening: boolean }>) => true,
   },
@@ -65,7 +74,12 @@ export const UndChatComposer = defineComponent({
         'und-chat-composer',
         {
           ...defined,
-        onUndSend: (event: CustomEvent<{ value: string }>) => emit('und-send', event),
+        onUndSend: (event: CustomEvent<unknown>) => emit('und-send', event),
+        onUndInput: (event: CustomEvent<unknown>) => emit('und-input', event),
+        onUndChatTrigger: (event: CustomEvent<unknown>) => emit('und-chat-trigger', event),
+        onUndChatSelect: (event: CustomEvent<unknown>) => emit('und-chat-select', event),
+        onUndChatPaste: (event: CustomEvent<unknown>) => emit('und-chat-paste', event),
+        onUndChatFiles: (event: CustomEvent<unknown>) => emit('und-chat-files', event),
         onUndStop: (event: CustomEvent<unknown>) => emit('und-stop', event),
         onUndDictation: (event: CustomEvent<{ listening: boolean }>) => emit('und-dictation', event),
         },

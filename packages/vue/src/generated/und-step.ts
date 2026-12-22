@@ -15,12 +15,19 @@ export const UndStep = defineComponent({
     label: { type: String as PropType<UndStepElement['label']>, default: undefined },
     /** Supporting text under the label. */
     description: { type: String as PropType<UndStepElement['description']>, default: undefined },
-    /** Set to `error` to flag the step. Otherwise the stepper derives the state. */
+    /** Flags the step: `error` (red cross), `success` (green check) or `accent` (current-step mark). Otherwise the stepper derives the look from `current`. */
     status: { type: String as PropType<UndStepElement['status']>, default: undefined },
+    /** The indicator: `auto` (check, current mark or number), `number`, or `none`. Put an icon in `slot="indicator"` for a custom one. */
+    indicator: { type: String as PropType<UndStepElement['indicator']>, default: undefined },
+    /** Marks the step as optional and shows `optional-label` next to the label. */
+    optional: { type: Boolean as PropType<UndStepElement['optional']>, default: undefined },
+    /** Text shown next to the label of an optional step. */
+    optionalLabel: { type: String as PropType<UndStepElement['optionalLabel']>, default: undefined },
     /** The step's state, managed by `und-stepper`. */
     state: { type: String as PropType<UndStepElement['state']>, default: undefined },
     /** Layout, managed by `und-stepper`. */
     orientation: { type: String as PropType<UndStepElement['orientation']>, default: undefined },
+    onTrack: { type: Boolean as PropType<UndStepElement['onTrack']>, default: undefined },
     index: { type: Number as PropType<UndStepElement['index']>, default: undefined },
     total: { type: Number as PropType<UndStepElement['total']>, default: undefined },
     clickable: { type: Boolean as PropType<UndStepElement['clickable']>, default: undefined },

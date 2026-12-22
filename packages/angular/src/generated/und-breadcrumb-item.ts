@@ -14,6 +14,15 @@ import type { UndBreadcrumbItem as UndBreadcrumbItemElement } from '@und-ui/core
 export class UndBreadcrumbItem {
   readonly #el: UndBreadcrumbItemElement = inject<ElementRef<UndBreadcrumbItemElement>>(ElementRef).nativeElement;
 
+  /** Turns the item into a menu button. Put `und-menu-item` children with `slot="menu"` inside the item; the label is the trigger. */
+  @Input({ transform: booleanAttribute })
+  set menu(value: boolean) {
+    this.#el.menu = value;
+  }
+  get menu(): UndBreadcrumbItemElement['menu'] {
+    return this.#el.menu;
+  }
+
   /** Link target. Without it the item renders as plain text. Only http(s), mailto, tel and relative URLs are linked (see `setAllowedUrlSchemes()`). */
   @Input()
   set href(value: UndBreadcrumbItemElement['href']) {

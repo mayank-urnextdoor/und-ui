@@ -11,6 +11,10 @@ export const UndTabs = defineComponent({
   name: 'UndTabs',
   props: {
     ...nativeListenerProps,
+    /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
+    layout: { type: String as PropType<UndTabsElement['layout']>, default: undefined },
+    /** Tab size: `md` (default) or `lg`. */
+    size: { type: String as PropType<UndTabsElement['size']>, default: undefined },
     /** Value of the selected tab (its `value`, or its position). Defaults to the first enabled tab. */
     value: { type: String as PropType<UndTabsElement['value']>, default: undefined },
     /** Layout and arrow-key axis of the tab list. */

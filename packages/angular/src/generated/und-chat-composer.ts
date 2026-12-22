@@ -176,7 +176,25 @@ export class UndChatComposer {
     return this.#el.statusPosition;
   }
 
-  /** The current text. */
+  /** Turns pastes longer than this many characters into a token chip (token editor). A bare attribute means 200. */
+  @Input()
+  set pasteAsToken(value: UndChatComposerElement['pasteAsToken']) {
+    this.#el.pasteAsToken = value;
+  }
+  get pasteAsToken(): UndChatComposerElement['pasteAsToken'] {
+    return this.#el.pasteAsToken;
+  }
+
+  /** Texts of the token editor (listbox name, empty and loading rows, announcements). */
+  @Input()
+  set strings(value: UndChatComposerElement['strings']) {
+    this.#el.strings = value;
+  }
+  get strings(): UndChatComposerElement['strings'] {
+    return this.#el.strings;
+  }
+
+  /** The current text; with the token editor, text plus each token's value. */
   @Input()
   set value(value: UndChatComposerElement['value']) {
     this.#el.value = value;
@@ -186,7 +204,17 @@ export class UndChatComposer {
   }
 
   /** The user sent a message (cancelable). */
-  @Output() readonly undSend = new EventEmitter<CustomEvent<{ value: string }>>();
+  @Output() readonly undSend = new EventEmitter<CustomEvent<unknown>>();
+  /** The user changed the text or tokens. */
+  @Output() readonly undInput = new EventEmitter<CustomEvent<unknown>>();
+  /** A trigger query changed; call `respond(items | Promise)` synchronously to supply the suggestions. */
+  @Output() readonly undChatTrigger = new EventEmitter<CustomEvent<unknown>>();
+  /** A suggestion was picked (cancelable; edit `token` or `insert` to change what is inserted). */
+  @Output() readonly undChatSelect = new EventEmitter<CustomEvent<unknown>>();
+  /** A paste longer than `paste-as-token` becomes a token (cancelable: pastes as text). */
+  @Output() readonly undChatPaste = new EventEmitter<CustomEvent<unknown>>();
+  /** Files were pasted or dropped on the token editor. */
+  @Output() readonly undChatFiles = new EventEmitter<CustomEvent<unknown>>();
   /** The user pressed the stop-generation button. */
   @Output() readonly undStop = new EventEmitter<CustomEvent<unknown>>();
   /** The user toggled dictation; `listening` is the requested state (cancelable). */
@@ -195,7 +223,22 @@ export class UndChatComposer {
   constructor() {
     const zone = inject(NgZone);
     this.#el.addEventListener('und-send', (event) =>
-      zone.run(() => this.undSend.emit(event as CustomEvent<{ value: string }>)),
+      zone.run(() => this.undSend.emit(event as CustomEvent<unknown>)),
+    );
+    this.#el.addEventListener('und-input', (event) =>
+      zone.run(() => this.undInput.emit(event as CustomEvent<unknown>)),
+    );
+    this.#el.addEventListener('und-chat-trigger', (event) =>
+      zone.run(() => this.undChatTrigger.emit(event as CustomEvent<unknown>)),
+    );
+    this.#el.addEventListener('und-chat-select', (event) =>
+      zone.run(() => this.undChatSelect.emit(event as CustomEvent<unknown>)),
+    );
+    this.#el.addEventListener('und-chat-paste', (event) =>
+      zone.run(() => this.undChatPaste.emit(event as CustomEvent<unknown>)),
+    );
+    this.#el.addEventListener('und-chat-files', (event) =>
+      zone.run(() => this.undChatFiles.emit(event as CustomEvent<unknown>)),
     );
     this.#el.addEventListener('und-stop', (event) =>
       zone.run(() => this.undStop.emit(event as CustomEvent<unknown>)),
