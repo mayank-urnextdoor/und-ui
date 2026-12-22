@@ -167,6 +167,7 @@ export const transferListStyles = css`
     }
 
     .panel-body {
+      position: relative;
       min-block-size: var(--_min);
       max-block-size: var(--_max);
       overflow-y: auto;
@@ -223,6 +224,39 @@ export const transferListStyles = css`
       margin-inline-start: calc(-1 * var(--und-space-1, 0.25rem));
       color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
       cursor: grab;
+    }
+
+    .handle {
+      touch-action: none;
+    }
+
+    .row[data-dragging] {
+      opacity: 0.4;
+    }
+
+    .row[data-drop='before'] {
+      box-shadow: inset 0 2px 0 var(--und-accent-solid, #1b1b1b);
+    }
+
+    .row[data-drop='after'] {
+      box-shadow: inset 0 -2px 0 var(--und-accent-solid, #1b1b1b);
+    }
+
+    .drag-ghost {
+      position: absolute;
+      z-index: 1;
+      box-sizing: border-box;
+      margin: 0;
+      border-radius: var(--und-radius-element, 0.375rem);
+      background: var(--und-bg-raised, #fff);
+      box-shadow: var(--und-shadow-2, 0 4px 12px #0000002e);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .row {
+        transition: box-shadow var(--und-duration-fast, 150ms) ease;
+      }
     }
 
     .handle-space {

@@ -90,6 +90,35 @@ describe('und-transfer-list', () => {
     );
   });
 
+  it('reorders a selected row by dragging its handle', async () => {
+    const { el } = await mount();
+    const handle = root(el).querySelector<HTMLElement>('[data-value="name"] .handle')!;
+    const statusRow = root(el).querySelector<HTMLElement>(
+      '[data-side="selected"] [data-value="status"]',
+    )!;
+    const start = handle.getBoundingClientRect();
+    const target = statusRow.getBoundingClientRect();
+    const pointer = (type: string, y: number): void => {
+      handle.dispatchEvent(
+        new PointerEvent(type, {
+          bubbles: true,
+          composed: true,
+          pointerId: 7,
+          button: 0,
+          clientX: start.x,
+          clientY: y,
+        }),
+      );
+    };
+    pointer('pointerdown', start.y + 2);
+    pointer('pointermove', target.bottom - 2);
+    expect(statusRow.getAttribute('data-drop')).toBe('after');
+    pointer('pointerup', target.bottom - 2);
+    await el.updateComplete;
+    expect(el.value).toEqual(['status', 'name']);
+    expect(root(el).querySelector('.drag-ghost')).toBeNull();
+  });
+
   it('filters both lists with the search field', async () => {
     const { el } = await mount();
     const search = root(el).querySelector<HTMLInputElement>('.search')!;

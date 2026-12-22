@@ -40,7 +40,7 @@ const strings = createStrings({
   addAll: 'Add all',
   clear: 'Clear',
   reorder: 'Reorder {label}',
-  reorderHint: 'Use the up and down arrow keys to move it.',
+  reorderHint: 'Drag it, or use the up and down arrow keys, to move it.',
   moved: '{label} moved to position {position} of {count}',
   added: '{label} added',
   removed: '{label} removed',
@@ -395,8 +395,23 @@ export class UndTransferList extends UndElement {
     event.preventDefault();
     if (this.disabled || option.fixed || this.#query.trim()) return;
     const from = this.#value.indexOf(option.value);
-    const to = from + (event.key === 'ArrowUp' ? -1 : 1);
-    if (to < 0 || to >= this.#value.length || this.#byValue(this.#value[to] ?? '')?.fixed) return;
+    this.#move(option, from + (event.key === 'ArrowUp' ? -1 : 1));
+  }
+
+  /** True when `option` may move from its place to index `to` (no fixed row in between). */
+  #canMove(option: TransferListOption, to: number): boolean {
+    const from = this.#value.indexOf(option.value);
+    if (from < 0 || to < 0 || to >= this.#value.length || to === from) return false;
+    const [lo, hi] = from < to ? [from + 1, to] : [to, from - 1];
+    for (let i = lo; i <= hi; i += 1) {
+      if (this.#byValue(this.#value[i] ?? '')?.fixed) return false;
+    }
+    return true;
+  }
+
+  #move(option: TransferListOption, to: number): void {
+    if (!this.#canMove(option, to)) return;
+    const from = this.#value.indexOf(option.value);
     const next = [...this.#value];
     next.splice(from, 1);
     next.splice(to, 0, option.value);
@@ -411,6 +426,93 @@ export class UndTransferList extends UndElement {
       }),
     );
   }
+
+  // ------------------------------------------------------------ pointer drag
+
+  /** A pointer drag of a selected row by its handle. */
+  #drag:
+    | {
+        option: TransferListOption;
+        pointerId: number;
+        handle: HTMLElement;
+        ghost: HTMLElement;
+        grabY: number;
+        to: number;
+      }
+    | undefined;
+
+  #onHandlePointerDown(event: PointerEvent, option: TransferListOption): void {
+    if (event.button !== 0 || this.disabled || option.fixed || this.#query.trim()) return;
+    const handle = event.currentTarget as HTMLElement;
+    const row = handle.closest<HTMLElement>('.row');
+    if (!row) return;
+    event.preventDefault();
+    try {
+      handle.setPointerCapture(event.pointerId);
+    } catch {
+      // A synthetic or already released pointer cannot be captured; the drag still works.
+    }
+    const box = row.getBoundingClientRect();
+    // A copy of the row follows the pointer; the row itself dims in place.
+    const ghost = row.cloneNode(true) as HTMLElement;
+    ghost.classList.add('drag-ghost');
+    ghost.removeAttribute('part');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.style.inlineSize = `${box.width}px`;
+    ghost.style.left = `${row.offsetLeft}px`;
+    ghost.style.top = `${row.offsetTop}px`;
+    row.after(ghost);
+    row.toggleAttribute('data-dragging', true);
+    this.#drag = {
+      option,
+      pointerId: event.pointerId,
+      handle,
+      ghost,
+      grabY: event.clientY,
+      to: this.#value.indexOf(option.value),
+    };
+  }
+
+  #onHandlePointerMove = (event: PointerEvent): void => {
+    const drag = this.#drag;
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    drag.ghost.style.translate = `0 ${event.clientY - drag.grabY}px`;
+    const rows = [
+      ...this.renderRoot.querySelectorAll<HTMLElement>(
+        '[data-side="selected"] .row:not(.drag-ghost)',
+      ),
+    ];
+    // The insertion point is before the first row whose middle is below the pointer.
+    let slot = rows.findIndex((row) => {
+      const box = row.getBoundingClientRect();
+      return event.clientY < box.top + box.height / 2;
+    });
+    if (slot === -1) slot = rows.length;
+    const from = this.#value.indexOf(drag.option.value);
+    const to = slot > from ? slot - 1 : slot;
+    drag.to = this.#canMove(drag.option, to) ? to : from;
+    for (const row of rows) {
+      row.removeAttribute('data-drop');
+    }
+    if (drag.to !== from) {
+      const target = rows[drag.to];
+      target?.setAttribute('data-drop', drag.to > from ? 'after' : 'before');
+    }
+  };
+
+  #onHandlePointerUp = (event: PointerEvent): void => {
+    const drag = this.#drag;
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    this.#drag = undefined;
+    drag.ghost.remove();
+    for (const row of this.renderRoot.querySelectorAll<HTMLElement>('.row')) {
+      row.removeAttribute('data-dragging');
+      row.removeAttribute('data-drop');
+    }
+    if (drag.handle.hasPointerCapture(event.pointerId))
+      drag.handle.releasePointerCapture(event.pointerId);
+    if (event.type === 'pointerup') this.#move(drag.option, drag.to);
+  };
 
   #onSearch = (event: Event): void => {
     this.#query = (event.target as HTMLInputElement).value;
@@ -451,6 +553,10 @@ export class UndTransferList extends UndElement {
                 aria-describedby="reorder-hint"
                 ?disabled=${this.disabled}
                 @keydown=${(event: KeyboardEvent) => this.#onHandleKeydown(event, option)}
+                @pointerdown=${(event: PointerEvent) => this.#onHandlePointerDown(event, option)}
+                @pointermove=${this.#onHandlePointerMove}
+                @pointerup=${this.#onHandlePointerUp}
+                @pointercancel=${this.#onHandlePointerUp}
               >
                 ${strokeIcon(GRIP_GLYPH)}
               </button>`
