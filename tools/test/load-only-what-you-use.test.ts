@@ -41,7 +41,12 @@ interface Output {
 
 /**
  * Bundles many consumers in one esbuild pass (one parse of the packages):
- * each entry is a separate, self-contained bundle (no code splitting).
+ * each entry is a separate bundle of what loads up front. Modules loaded with
+ * `import()` on first use (the invoker commands fallback, the bottom sheet of
+ * select-likes, power search's filter controls, markdown's code blocks) stay
+ * external, as an app build splits them into their own chunks (and like the
+ * size-limit budgets). Inlining them would count them up front and wrap every
+ * module they share with the entry in esbuild's lazy-init glue.
  */
 async function bundleAll(consumers: Record<string, string>): Promise<Map<string, Output>> {
   const result = await build({
@@ -59,6 +64,14 @@ async function bundleAll(consumers: Record<string, string>): Promise<Map<string,
             resolveDir: tools,
             loader: 'js',
           }));
+        },
+      },
+      {
+        name: 'first-use-imports',
+        setup(b) {
+          b.onResolve({ filter: /.*/ }, (args) =>
+            args.kind === 'dynamic-import' ? { path: args.path, external: true } : undefined,
+          );
         },
       },
     ],
@@ -112,10 +125,11 @@ describe('one-component imports tree-shake', () => {
   });
 
   // Budget for one button through any framework wrapper (minified + gzip,
-  // framework excluded): the core entry (runtime + button, ~11.2 kB) plus a
-  // small wrapper, measured at most 12.81 kB (Angular) + 3%. A wrapper index
-  // that pulled every element would be ~60 kB.
-  const BUTTON_BUDGET = 13_200;
+  // framework excluded, first-use imports not counted): the core entry
+  // (runtime + button, ~11.4 kB after the wave 5 button parity) plus a small
+  // wrapper, measured at most 12.50 kB (Angular) + 3%. A wrapper index that
+  // pulled every element would be ~60 kB.
+  const BUTTON_BUDGET = 12_900;
 
   /** consumer name -> component tag -> bundle, built once for all tests below. */
   let outputs: Map<string, Output>;
@@ -249,6 +263,17 @@ describe('autoloader', () => {
     const imports = [...source.matchAll(/import\(([^)]*)\)/g)].map((m) => m[1]);
     expect(imports.every((arg) => /^'\.\/[a-z0-9-]+\.js'$/.test(arg ?? ''))).toBe(true);
     expect(source).not.toMatch(/\beval\(|new Function/);
+  });
+
+  it('every element entry is marked as having side effects', () => {
+    // Otherwise a bundler drops `import '@und-ui/core/<name>.js'` and the
+    // element is never defined (wrappers that import its class still work).
+    const pkg = JSON.parse(readFileSync(join(packages, 'core/package.json'), 'utf8')) as {
+      sideEffects: string[];
+    };
+    const files = [...source.matchAll(/import\('\.\/([a-z0-9-]+\.js)'\)/g)].map((m) => m[1]);
+    const missing = files.filter((file) => !pkg.sideEffects.includes(`./dist/${file}`));
+    expect(missing).toEqual([]);
   });
 
   it('the CDN build has no bare imports (works from any static host)', () => {
