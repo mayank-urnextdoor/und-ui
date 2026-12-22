@@ -72,6 +72,7 @@ export * from './components/grid/grid.js';
 export * from './components/grid/grid-item.js';
 export * from './components/center/center.js';
 export * from './components/aspect-ratio/aspect-ratio.js';
+export * from './components/overlay/overlay.js';
 export * from './components/section/section.js';
 export * from './components/scroll-area/scroll-area.js';
 export * from './components/app-shell/app-shell.js';
