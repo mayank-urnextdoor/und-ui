@@ -112,4 +112,11 @@ describe('und-thumbnail', () => {
     expect(getComputedStyle(img(first)!).objectFit).toBe('contain');
     await expectNoAxeViolations(wrapper);
   });
+
+  it('uses label as the accessible name when there is no alt', async () => {
+    const el = await fixture<UndThumbnail>(
+      html`<und-thumbnail src=${PIXEL} label="golden-sunset.jpg"></und-thumbnail>`,
+    );
+    await vi.waitFor(() => expect(img(el)?.getAttribute('alt')).toBe('golden-sunset.jpg'));
+  });
 });
