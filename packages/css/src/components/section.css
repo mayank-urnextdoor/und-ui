@@ -27,7 +27,7 @@
     gap: var(--und-section-gap, var(--und-gap-stack-md, 1rem));
     box-sizing: border-box;
     min-inline-size: 0;
-    padding: var(--und-section-padding, var(--und-space-5, 1.25rem));
+    padding: var(--und-section-padding, var(--und-space-3, 0.75rem));
     background-color: var(--und-section-background, var(--_bg));
   }
 
@@ -86,11 +86,11 @@
   }
 
   .und-section--padding-4 {
-    padding: var(--und-section-padding, var(--und-space-5, 1.25rem));
+    padding: var(--und-section-padding, var(--und-space-3, 0.75rem));
   }
 
   .und-section--padding-5 {
-    padding: var(--und-section-padding, var(--und-space-5, 1.25rem));
+    padding: var(--und-section-padding, var(--und-space-3, 0.75rem));
   }
 
   .und-section--padding-6 {

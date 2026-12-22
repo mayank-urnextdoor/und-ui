@@ -1,6 +1,7 @@
 import { cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html } from 'lit';
 import { afterEach, describe, expect, it } from 'vitest';
+import '../src/card.js';
 import '../src/layout.js';
 import type { UndLayout } from '../src/layout.js';
 
@@ -172,5 +173,23 @@ describe('und-layout resizable panels', () => {
     );
     await layout.updateComplete;
     expect(layout.shadowRoot!.querySelector('und-resize-handle')).toBeNull();
+  });
+
+  it('lets the content run edge to edge with content-padding="0" and bleeds out of a card', async () => {
+    const el = await fixture<UndLayout>(
+      html`<und-card style="width:300px"
+        ><und-layout height="auto" content-padding="0" dividers
+          ><span slot="header">Head</span>
+          <div id="c">Body</div></und-layout
+        ></und-card
+      >`,
+    );
+    const layout = el.querySelector<UndLayout>('und-layout')!;
+    await layout.updateComplete;
+    const content = layout.shadowRoot!.querySelector('.content') as HTMLElement;
+    expect(getComputedStyle(content).paddingLeft).toBe('0px');
+    const header = layout.shadowRoot!.querySelector('.header') as HTMLElement;
+    expect(getComputedStyle(header).paddingLeft).toBe('11px');
+    expect(layout.getBoundingClientRect().width).toBe(298);
   });
 });

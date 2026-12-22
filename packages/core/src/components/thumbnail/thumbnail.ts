@@ -61,6 +61,7 @@ export class UndThumbnail extends UndElement {
   static override properties = {
     src: {},
     alt: {},
+    label: {},
     ratio: {},
     fit: { reflect: true },
     loading: {},
@@ -138,6 +139,7 @@ export class UndThumbnail extends UndElement {
       }
 
       .skeleton {
+        background-color: var(--und-skeleton-color, var(--und-bg-skeleton, #d4d4d4));
         background-image: linear-gradient(
           90deg,
           transparent 0%,
@@ -285,6 +287,13 @@ export class UndThumbnail extends UndElement {
   declare alt: string | undefined;
 
   /**
+   * Accessible name when there is no `alt` (a placeholder or file chip, for
+   * example the file name). Shown to assistive technology only.
+   * @attr label
+   */
+  declare label: string | undefined;
+
+  /**
    * Aspect ratio as `16/9`, `4:3` or a number (width over height). Default 1.
    * @attr ratio
    */
@@ -367,7 +376,7 @@ export class UndThumbnail extends UndElement {
   }
 
   protected override firstUpdated(): void {
-    if (this.alt === undefined) {
+    if (this.alt === undefined && this.label === undefined) {
       warnOnce('thumbnail-alt', '<und-thumbnail> needs `alt` (use alt="" for a decorative image).');
     }
   }
@@ -422,7 +431,7 @@ export class UndThumbnail extends UndElement {
     const src = safeImageSrc(this.src);
     const showImage = Boolean(src) && !this.#failed;
     const skeleton = this.busy && !showImage;
-    const name = this.alt ?? '';
+    const name = this.alt ?? this.label ?? '';
     return html`<div part="base" class="base ${showImage ? 'has-image' : ''}">
       ${
         showImage

@@ -68,13 +68,15 @@ export class UndSection extends UndElement {
 
       .section {
         --_bg: var(--und-bg-surface, #fff);
+        --und-container-inset: var(--und-section-padding, var(--und-space-3, 0.75rem));
+        --und-container-pad: var(--und-section-padding, var(--und-space-3, 0.75rem));
 
         display: flex;
         flex-direction: column;
         gap: var(--und-section-gap, var(--und-gap-stack-md, 1rem));
         box-sizing: border-box;
         block-size: 100%;
-        padding: var(--und-section-padding, var(--und-space-5, 1.25rem));
+        padding: var(--und-section-padding, var(--und-space-3, 0.75rem));
         background-color: var(--und-section-background, var(--_bg));
       }
 

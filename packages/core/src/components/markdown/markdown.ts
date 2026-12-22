@@ -1,10 +1,14 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { html, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
+import { UndCitation } from '../citation/citation.js';
+import { UndCodeBlock } from '../code-block/code-block.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import { markdownStyles } from './markdown.styles.js';
 import { parseMarkdown } from './parser.js';
-import { renderMarkdownBlocks } from './render.js';
+import { renderMarkdownBlocks, type MarkdownSource } from './render.js';
+
+export type { MarkdownSource } from './render.js';
 
 /** Default cap on the input size; longer text is cut (see `maxLength`). */
 const DEFAULT_MAX_LENGTH = 100_000;
@@ -51,12 +55,20 @@ export class UndMarkdown extends UndElement {
   static override tagName = 'und-markdown';
   static override styles = markdownStyles;
 
+  /** Registers the element and `und-code-block`, which fenced code renders as. */
+  static override define(this: typeof UndElement, tagName?: string): void {
+    super.define(tagName);
+    UndCodeBlock.define();
+    UndCitation.define();
+  }
+
   static override properties = {
     value: {},
     linkTarget: { attribute: 'link-target' },
     headingOffset: { type: Number, attribute: 'heading-offset' },
     maxLength: { type: Number, attribute: 'max-length' },
     streaming: { type: Boolean, reflect: true },
+    sources: { attribute: false },
     density: { reflect: true },
     codeLabel: { attribute: 'code-label' },
     tableLabel: { attribute: 'table-label' },
@@ -92,6 +104,13 @@ export class UndMarkdown extends UndElement {
    * @attr streaming
    */
   declare streaming: boolean;
+
+  /**
+   * Sources for citation markers: `[key]` in the text becomes a source pill
+   * (`und-citation`) with the title, linked to the URL. Set it as a property.
+   * Markers whose key is not listed stay plain text.
+   */
+  declare sources: Record<string, MarkdownSource> | undefined;
 
   /**
    * Space between blocks: `default`, or `compact` for chat bubbles and
@@ -163,6 +182,7 @@ export class UndMarkdown extends UndElement {
       this.streaming,
       this.codeLabel,
       this.tableLabel,
+      this.sources === undefined ? '' : JSON.stringify(this.sources),
       source,
     ].join('\u0000');
     if (key === this.#renderedKey) return;
@@ -176,6 +196,7 @@ export class UndMarkdown extends UndElement {
           codeLabel: this.codeLabel,
           tableLabel: this.tableLabel,
           cursor: this.streaming,
+          sources: this.sources,
         },
         this.ownerDocument,
       ),

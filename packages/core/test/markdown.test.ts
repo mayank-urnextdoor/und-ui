@@ -39,6 +39,8 @@ const ALLOWED_TAGS = new Set([
   'S',
   'CODE',
   'PRE',
+  'UND-CODE-BLOCK',
+  'UND-CITATION',
   'BLOCKQUOTE',
   'TABLE',
   'THEAD',
@@ -171,8 +173,8 @@ describe('und-markdown rendering', () => {
     expect(root.querySelectorAll('ul > li')).toHaveLength(2);
     expect(root.querySelectorAll('ol > li')).toHaveLength(2);
     expect(root.querySelector('blockquote')?.textContent).toContain('A quote');
-    expect(root.querySelector('pre > code')?.textContent).toBe('const a = 1;');
-    expect(root.querySelector('pre')?.getAttribute('data-language')).toBe('js');
+    expect(root.querySelector('und-code-block')?.getAttribute('code')).toBe('const a = 1;');
+    expect(root.querySelector('und-code-block')?.getAttribute('language')).toBe('js');
     expect(root.querySelectorAll('table th')).toHaveLength(2);
     const link = root.querySelector('a')!;
     expect(link.getAttribute('href')).toBe('https://example.com/a?b=1');
@@ -375,7 +377,7 @@ describe('und-markdown rendering', () => {
       'true',
     );
     // The unterminated fence renders as a code block while streaming.
-    expect(content(el).querySelector('pre code')?.textContent).toBe('let');
+    expect(content(el).querySelector('und-code-block')?.getAttribute('code')).toBe('let');
     el.streaming = false;
     await el.updateComplete;
     expect(content(el).querySelector('.und-markdown__cursor')).toBeNull();
@@ -443,14 +445,13 @@ describe('und-markdown rendering', () => {
     expect(getComputedStyle(content(el).querySelector('h4')!).marginBlockStart).toBe('16px');
   });
 
-  it('labels code blocks with the fence language from an attribute', async () => {
+  it('renders fenced code as a code block with the fence language and a copy button', async () => {
     const el = await mount('```ts\nlet x = 1;\n```\n\n```\nplain\n```');
-    const [withLanguage, plain] = content(el).querySelectorAll('pre');
-    expect(withLanguage!.getAttribute('data-language')).toBe('ts');
-    expect(getComputedStyle(withLanguage!, '::before').content).toBe('"ts"');
-    expect(withLanguage!.querySelector('code')!.textContent).toBe('let x = 1;');
-    expect(getComputedStyle(plain!, '::before').content).toBe('none');
-    expect(getComputedStyle(withLanguage!).borderRadius).toBe('8px');
+    const [withLanguage, plain] = content(el).querySelectorAll('und-code-block');
+    expect(withLanguage!.getAttribute('language')).toBe('ts');
+    expect(withLanguage!.getAttribute('code')).toBe('let x = 1;');
+    expect(withLanguage!.hasAttribute('copyable')).toBe(true);
+    expect(plain!.hasAttribute('language')).toBe(false);
   });
 
   it('keeps long code and tables scrollable at 320px', async () => {
@@ -461,9 +462,22 @@ describe('und-markdown rendering', () => {
     el.value = `\`\`\`\n${'x'.repeat(200)}\n\`\`\`\n\n| ${'h'.repeat(60)} | b |\n| - | - |\n| ${'c'.repeat(60)} | d |`;
     await el.updateComplete;
     expect(wrapper.scrollWidth).toBeLessThanOrEqual(wrapper.clientWidth);
-    const pre = content(el).querySelector('pre')!;
-    expect(pre.scrollWidth).toBeGreaterThan(pre.clientWidth);
-    expect(pre.tabIndex).toBe(0);
+    expect(content(el).querySelector('und-code-block')!.scrollWidth).toBeLessThanOrEqual(
+      wrapper.clientWidth,
+    );
     await expectNoAxeViolations(el);
+  });
+
+  it('turns [key] markers into source pills and leaves unknown keys as text', async () => {
+    const el = await mount('Tokyo is large[abc1], see [nope].');
+    el.sources = {
+      abc1: { title: 'Tokyo - Wikipedia', url: 'https://en.wikipedia.org/wiki/Tokyo' },
+    };
+    await el.updateComplete;
+    await vi.waitFor(() => expect(content(el).querySelectorAll('und-citation')).toHaveLength(1));
+    const pill = content(el).querySelector('und-citation')!;
+    expect(pill.getAttribute('href')).toBe('https://en.wikipedia.org/wiki/Tokyo');
+    expect(pill.getAttribute('source-title')).toBe('Tokyo - Wikipedia');
+    expect(content(el).textContent).toContain('[nope]');
   });
 });

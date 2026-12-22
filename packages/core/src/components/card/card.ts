@@ -1,9 +1,46 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-import { css, html, nothing, type CSSResultGroup, type TemplateResult } from 'lit';
+import { css, html, nothing, unsafeCSS, type CSSResultGroup, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { linkRel, safeHref } from '../../utils/safe-url.js';
+import { SPACE_STEPS, spaceValue } from '../shared/layout.js';
 
-export type CardVariant = 'default' | 'elevated' | 'outlined' | 'filled' | 'muted' | 'transparent';
+export type CardTint =
+  'blue' | 'cyan' | 'gray' | 'green' | 'orange' | 'pink' | 'purple' | 'red' | 'teal' | 'yellow';
+export type CardVariant =
+  'default' | 'elevated' | 'outlined' | 'filled' | 'muted' | 'transparent' | CardTint;
+
+const TINTS: readonly CardTint[] = [
+  'blue',
+  'cyan',
+  'gray',
+  'green',
+  'orange',
+  'pink',
+  'purple',
+  'red',
+  'teal',
+  'yellow',
+];
+const tintRules = TINTS.map(
+  (tint) => css`
+    :host([variant='${unsafeCSS(tint)}']) .card {
+      --_border: transparent;
+      --_border-hover: transparent;
+
+      background-color: var(
+        --und-card-bg,
+        var(--und-tone-${unsafeCSS(tint)}-bg, var(--und-bg-subtle, #f1f1f1))
+      );
+    }
+  `,
+);
+const paddingRules = SPACE_STEPS.map(
+  (step) => css`
+    :host([padding='${unsafeCSS(step)}']) .card {
+      --_pad: ${unsafeCSS(step === '0' ? '0px' : spaceValue(step))};
+    }
+  `,
+);
 export type CardElevation = 'none' | 'low' | 'med' | 'high';
 
 /**
@@ -43,6 +80,7 @@ export class UndCard extends UndElement {
 
   static override properties = {
     variant: { reflect: true },
+    padding: { reflect: true },
     elevation: { reflect: true },
     headingLevel: { type: Number, attribute: 'heading-level' },
     href: {},
@@ -50,213 +88,229 @@ export class UndCard extends UndElement {
     rel: {},
   };
 
-  static override styles: CSSResultGroup = css`
-    @layer und.components {
-      :host {
-        display: block;
-      }
+  static override styles: CSSResultGroup = [
+    css`
+      @layer und.components {
+        :host {
+          display: block;
+        }
 
-      :host([hidden]) {
-        display: none;
-      }
+        :host([hidden]) {
+          display: none;
+        }
 
-      .card {
-        --_pad: var(--und-card-padding, var(--und-space-3, 0.75rem));
-        --_bw: var(--und-border-width-thin, 1px);
-        /* The border is drawn inside the padding: border + padding = the padding token. */
-        --_inset: calc(var(--_pad) - var(--_bw));
-        --_gap: var(--und-gap-stack-sm, var(--und-space-2, 0.5rem));
-        --_border: var(--und-border-subtle, #05365919);
+        .card {
+          --_pad: var(--und-card-padding, var(--und-space-3, 0.75rem));
+          --_bw: var(--und-border-width-thin, 1px);
+          /* The border is drawn inside the padding: border + padding = the padding token. */
+          --_inset: max(0px, calc(var(--_pad) - var(--_bw)));
+          /* Read by a nested und-layout, which bleeds to the card edges and keeps this inset. */
+          --und-container-inset: var(--_inset);
+          --und-container-pad: var(--_pad);
+          --_gap: var(--und-gap-stack-sm, var(--und-space-2, 0.5rem));
+          --_border: var(--und-border-subtle, #05365919);
 
-        position: relative;
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column;
-        gap: var(--_gap);
-        block-size: 100%;
-        min-inline-size: 0;
-        padding: var(--_inset);
-        overflow: hidden;
-        border: var(--_bw) solid var(--_border);
-        border-radius: var(--und-card-radius, var(--und-shape-card, 12px));
-        background-color: var(--und-card-bg, var(--und-bg-surface, #fff));
-        box-shadow: var(--_elevation, none);
-        color: var(--und-fg-default, #0a1317);
-        font-size: var(--und-text-body-sm-size, 0.875rem);
-        line-height: 1.4286;
-      }
+          position: relative;
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: column;
+          gap: var(--_gap);
+          block-size: 100%;
+          min-inline-size: 0;
+          padding: var(--_inset);
+          overflow: hidden;
+          border: var(--_bw) solid var(--_border);
+          border-radius: var(--und-card-radius, var(--und-shape-card, 12px));
+          background-color: var(--und-card-bg, var(--und-bg-surface, #fff));
+          box-shadow: var(--_elevation, none);
+          color: var(--und-fg-default, #0a1317);
+          font-size: var(--und-text-body-sm-size, 0.875rem);
+          line-height: 1.4286;
+        }
 
-      :host([variant='elevated']) .card {
-        --_elevation: var(--und-shadow-1, 0 1px 1px rgb(0 0 0 / 10%), 0 2px 8px rgb(0 0 0 / 10%));
-      }
+        :host([variant='elevated']) .card {
+          --_elevation: var(--und-shadow-1, 0 1px 1px rgb(0 0 0 / 10%), 0 2px 8px rgb(0 0 0 / 10%));
+        }
 
-      :host(:is([variant='filled'], [variant='muted'])) .card {
-        --_border: transparent;
-        --_border-hover: transparent;
+        :host(:is([variant='filled'], [variant='muted'])) .card {
+          --_border: transparent;
+          --_border-hover: transparent;
 
-        background-color: var(--und-card-bg, var(--und-bg-subtle, #f1f1f1));
-      }
+          background-color: var(--und-card-bg, var(--und-bg-subtle, #f1f1f1));
+        }
 
-      :host([variant='transparent']) .card {
-        --_border: transparent;
-        --_border-hover: transparent;
+        :host([variant='transparent']) .card {
+          --_border: transparent;
+          --_border-hover: transparent;
 
-        background-color: var(--und-card-bg, transparent);
-      }
+          background-color: var(--und-card-bg, transparent);
+        }
 
-      :host([elevation='none']) .card {
-        --_elevation: none;
-      }
+        :host([elevation='none']) .card {
+          --_elevation: none;
+        }
 
-      :host([elevation='low']) .card {
-        --_elevation: var(--und-shadow-1, 0 1px 1px rgb(0 0 0 / 10%), 0 2px 8px rgb(0 0 0 / 10%));
-      }
+        :host([elevation='low']) .card {
+          --_elevation: var(--und-shadow-1, 0 1px 1px rgb(0 0 0 / 10%), 0 2px 8px rgb(0 0 0 / 10%));
+        }
 
-      :host([elevation='med']) .card {
-        --_elevation: var(--und-shadow-2, 0 1px 2px rgb(0 0 0 / 10%), 0 2px 12px rgb(0 0 0 / 10%));
-      }
+        :host([elevation='med']) .card {
+          --_elevation: var(
+            --und-shadow-2,
+            0 1px 2px rgb(0 0 0 / 10%),
+            0 2px 12px rgb(0 0 0 / 10%)
+          );
+        }
 
-      :host([elevation='high']) .card {
-        --_elevation: var(--und-shadow-3, 0 2px 2px rgb(0 0 0 / 10%), 0 8px 24px rgb(0 0 0 / 10%));
-      }
+        :host([elevation='high']) .card {
+          --_elevation: var(
+            --und-shadow-3,
+            0 2px 2px rgb(0 0 0 / 10%),
+            0 8px 24px rgb(0 0 0 / 10%)
+          );
+        }
 
-      .media {
-        margin-block: calc(-1 * var(--_inset)) calc(var(--_inset) - var(--_gap));
-        margin-inline: calc(-1 * var(--_inset));
-      }
+        .media {
+          margin-block: calc(-1 * var(--_inset)) calc(var(--_inset) - var(--_gap));
+          margin-inline: calc(-1 * var(--_inset));
+        }
 
-      .media ::slotted(*) {
-        display: block;
-        inline-size: 100%;
-      }
+        .media ::slotted(*) {
+          display: block;
+          inline-size: 100%;
+        }
 
-      /* A table runs to the card's edges, under the hairline border, as Astryx
+        /* A table runs to the card's edges, under the hairline border, as Astryx
          tables bleed through the card padding (block edges only when it is the
          first or last child). */
-      ::slotted(und-table) {
-        max-inline-size: calc(100% + 2 * var(--_pad));
-        margin-inline: calc(-1 * var(--_pad));
-      }
+        ::slotted(und-table) {
+          max-inline-size: calc(100% + 2 * var(--_pad));
+          margin-inline: calc(-1 * var(--_pad));
+        }
 
-      ::slotted(und-table:first-child) {
-        margin-block-start: calc(-1 * var(--_pad));
-      }
+        ::slotted(und-table:first-child) {
+          margin-block-start: calc(-1 * var(--_pad));
+        }
 
-      ::slotted(und-table:last-child) {
-        margin-block-end: calc(-1 * var(--_pad));
-      }
+        ::slotted(und-table:last-child) {
+          margin-block-end: calc(-1 * var(--_pad));
+        }
 
-      .body {
-        flex: 1 1 auto;
-        color: var(--und-fg-default, #0a1317);
-      }
+        .body {
+          flex: 1 1 auto;
+          min-block-size: 0;
+          color: var(--und-fg-default, #0a1317);
+        }
 
-      .footer {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--und-gap-inline-sm, var(--und-space-2, 0.5rem));
-        align-items: center;
-        margin-block-start: var(--_gap);
-      }
+        .footer {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--und-gap-inline-sm, var(--und-space-2, 0.5rem));
+          align-items: center;
+          margin-block-start: var(--_gap);
+        }
 
-      .heading {
-        margin: 0;
-        font-size: var(--und-card-heading-size, var(--und-text-heading-sm-size, 1.0625rem));
-        font-weight: var(--und-text-heading-sm-weight, 700);
-        line-height: var(--und-text-heading-sm-lh, 1.4118);
-      }
+        .heading {
+          margin: 0;
+          font-size: var(--und-card-heading-size, var(--und-text-heading-sm-size, 1.0625rem));
+          font-weight: var(--und-text-heading-sm-weight, 700);
+          line-height: var(--und-text-heading-sm-lh, 1.4118);
+        }
 
-      .link {
-        color: inherit;
-        text-decoration: none;
-      }
+        .link {
+          color: inherit;
+          text-decoration: none;
+        }
 
-      /* The ring is drawn around the whole card instead (transparent here, so
+        /* The ring is drawn around the whole card instead (transparent here, so
          forced-colors mode still paints one). */
-      .link:focus-visible {
-        outline: var(--und-focus-width, 2px) solid transparent;
-      }
-
-      .link::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        border-radius: inherit;
-      }
-
-      /* Hover and press tint the whole card from a layer above its content. */
-      .interactive {
-        transition: border-color var(--und-duration-fast, 175ms)
-          var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
-      }
-
-      .interactive::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        border-radius: inherit;
-        background-color: var(--_overlay, transparent);
-        pointer-events: none;
-        transition: background-color var(--und-duration-fast, 175ms)
-          var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
-      }
-
-      @media (hover: hover) {
-        .interactive:has(.link:hover) {
-          --_overlay: var(
-            --und-card-overlay-hover,
-            color-mix(in srgb, var(--und-fg-default, #0a1317) 5%, transparent)
-          );
-
-          border-color: var(--_border-hover, var(--und-border-default, #ccd3db));
-        }
-      }
-
-      .interactive:has(.link:active) {
-        --_overlay: var(
-          --und-card-overlay-pressed,
-          color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, transparent)
-        );
-      }
-
-      .interactive:has(.link:focus-visible) {
-        outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #0064e0);
-        outline-offset: var(--und-focus-offset, 3px);
-      }
-
-      @supports not selector(:has(*)) {
         .link:focus-visible {
-          outline-color: var(--und-focus-ring, #0064e0);
+          outline: var(--und-focus-width, 2px) solid transparent;
         }
-      }
 
-      .empty {
-        display: none;
-      }
+        .link::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          border-radius: inherit;
+        }
 
-      @media (prefers-reduced-motion: reduce) {
-        .interactive,
+        /* Hover and press tint the whole card from a layer above its content. */
+        .interactive {
+          transition: border-color var(--und-duration-fast, 175ms)
+            var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+        }
+
         .interactive::after {
-          transition: none;
+          content: '';
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          border-radius: inherit;
+          background-color: var(--_overlay, transparent);
+          pointer-events: none;
+          transition: background-color var(--und-duration-fast, 175ms)
+            var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
         }
-      }
 
-      @media (forced-colors: active) {
-        .card {
-          border-color: CanvasText;
-          transition: none;
+        @media (hover: hover) {
+          .interactive:has(.link:hover) {
+            --_overlay: var(
+              --und-card-overlay-hover,
+              color-mix(in srgb, var(--und-fg-default, #0a1317) 5%, transparent)
+            );
+
+            border-color: var(--_border-hover, var(--und-border-default, #ccd3db));
+          }
+        }
+
+        .interactive:has(.link:active) {
+          --_overlay: var(
+            --und-card-overlay-pressed,
+            color-mix(in srgb, var(--und-fg-default, #0a1317) 10%, transparent)
+          );
         }
 
         .interactive:has(.link:focus-visible) {
-          outline-color: Highlight;
+          outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #0064e0);
+          outline-offset: var(--und-focus-offset, 3px);
+        }
+
+        @supports not selector(:has(*)) {
+          .link:focus-visible {
+            outline-color: var(--und-focus-ring, #0064e0);
+          }
+        }
+
+        .empty {
+          display: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .interactive,
+          .interactive::after {
+            transition: none;
+          }
+        }
+
+        @media (forced-colors: active) {
+          .card {
+            border-color: CanvasText;
+            transition: none;
+          }
+
+          .interactive:has(.link:focus-visible) {
+            outline-color: Highlight;
+          }
         }
       }
-    }
-  `;
+    `,
+    ...tintRules,
+    ...paddingRules,
+  ];
 
   /**
    * Surface style. `default` (and its alias `outlined`) is a surface with a
@@ -265,6 +319,13 @@ export class UndCard extends UndElement {
    * @attr variant
    */
   declare variant: CardVariant;
+
+  /**
+   * Inner padding as a space step (`0`, `0.5`, `1` ... `10`), the same scale as
+   * `und-stack`. Unset keeps `--und-card-padding`.
+   * @attr padding
+   */
+  declare padding: string | undefined;
 
   /**
    * Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow

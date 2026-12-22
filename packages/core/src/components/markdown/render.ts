@@ -6,7 +6,17 @@
 import { linkRel, safeHref } from '../../utils/safe-url.js';
 import type { BlockNode, InlineNode } from './parser.js';
 
+/** A citation source: the pill shows `title` and links to `url`. */
+export interface MarkdownSource {
+  title: string;
+  url: string;
+  /** Image URL of a favicon or logo shown in the pill. */
+  icon?: string;
+}
+
 export interface RenderOptions {
+  /** Sources for `[key]` citation markers in text. */
+  sources?: Record<string, MarkdownSource>;
   /** `target` of links (default `_blank`; `_self` keeps the page). */
   linkTarget?: string;
   /** Added to heading levels, so `#` can render as `h3` (default 2, result capped at 6). */
@@ -30,6 +40,50 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+const TASK = /^\[([ xX])\] /;
+
+/** Splits a leading `[ ] ` or `[x] ` off a list item; `checked` is null for a plain item. */
+function taskItem(item: BlockNode[]): { item: BlockNode[]; checked: boolean | null } {
+  const first = item[0];
+  const lead = first?.type === 'paragraph' ? first.children[0] : undefined;
+  const match = lead?.type === 'text' ? TASK.exec(lead.value) : null;
+  if (!first || first.type !== 'paragraph' || !lead || lead.type !== 'text' || !match) {
+    return { item, checked: null };
+  }
+  const children = [
+    { ...lead, value: lead.value.slice(match[0].length) },
+    ...first.children.slice(1),
+  ];
+  return { item: [{ ...first, children }, ...item.slice(1)], checked: match[1] !== ' ' };
+}
+
+const MARKER = /\[([^\s[\]]+)\]/g;
+
+/** Text with `[key]` markers swapped for source pills when the key is known. */
+function appendText(value: string, parent: Node, doc: Document, options: RenderOptions): void {
+  const sources = options.sources;
+  if (!sources || !value.includes('[')) {
+    parent.appendChild(doc.createTextNode(value));
+    return;
+  }
+  let last = 0;
+  for (const match of value.matchAll(MARKER)) {
+    const key = match[1] ?? '';
+    const source = Object.hasOwn(sources, key) ? sources[key] : undefined;
+    if (!source) continue;
+    if (match.index > last) parent.appendChild(doc.createTextNode(value.slice(last, match.index)));
+    const pill = doc.createElement('und-citation');
+    pill.setAttribute('variant', 'label');
+    pill.setAttribute('href', source.url);
+    pill.setAttribute('source-title', source.title);
+    pill.setAttribute('index', String(Object.keys(sources).indexOf(key) + 1));
+    if (source.icon) pill.setAttribute('src', source.icon);
+    parent.appendChild(pill);
+    last = match.index + match[0].length;
+  }
+  if (last < value.length) parent.appendChild(doc.createTextNode(value.slice(last)));
+}
+
 function renderInline(
   nodes: readonly InlineNode[],
   parent: Node,
@@ -39,7 +93,7 @@ function renderInline(
   for (const node of nodes) {
     switch (node.type) {
       case 'text':
-        parent.appendChild(doc.createTextNode(node.value));
+        appendText(node.value, parent, doc, options);
         break;
       case 'br':
         parent.appendChild(doc.createElement('br'));
@@ -106,15 +160,14 @@ function renderBlocks(
         break;
       }
       case 'code': {
-        const pre = el(doc, 'pre', 'code-block');
-        pre.tabIndex = 0;
-        pre.setAttribute('role', 'group');
-        pre.setAttribute('aria-label', options.codeLabel ?? 'Code');
-        if (block.language) pre.setAttribute('data-language', block.language);
-        const code = doc.createElement('code');
-        code.textContent = block.value;
-        pre.appendChild(code);
-        parent.appendChild(pre);
+        // The shared code block: language header, copy button and the same
+        // surface as every other code listing.
+        const listing = el(doc, 'und-code-block', 'code-block');
+        listing.setAttribute('code', block.value);
+        listing.setAttribute('copyable', '');
+        listing.setAttribute('label', options.codeLabel ?? 'Code');
+        if (block.language) listing.setAttribute('language', block.language);
+        parent.appendChild(listing);
         break;
       }
       case 'quote': {
@@ -126,9 +179,23 @@ function renderBlocks(
       case 'list': {
         const list = el(doc, block.ordered ? 'ol' : 'ul', 'list');
         if (block.ordered && block.start !== 1) list.setAttribute('start', String(block.start));
-        for (const item of block.items) {
+        for (const rawItem of block.items) {
           const li = doc.createElement('li');
-          renderBlocks(item, li, doc, options);
+          const { item, checked } = taskItem(rawItem);
+          if (checked !== null) {
+            // GitHub-style task list item: a read-only checkbox before the text.
+            li.className = BLOCK_CLASS + 'task';
+            const box = el(doc, 'input', 'task-box');
+            box.type = 'checkbox';
+            box.checked = checked;
+            box.disabled = true;
+            li.appendChild(box);
+            const body = doc.createElement('div');
+            renderBlocks(item, body, doc, options);
+            li.appendChild(body);
+          } else {
+            renderBlocks(item, li, doc, options);
+          }
           list.appendChild(li);
         }
         parent.appendChild(list);

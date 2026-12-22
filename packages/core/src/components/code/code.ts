@@ -20,6 +20,7 @@ export type CodeSize = 'md' | 'inherit';
  * @cssprop [--und-code-bg] - Background color.
  * @cssprop [--und-code-fg] - Text color (overrides `tone`).
  * @cssprop [--und-code-radius] - Corner radius.
+ * @cssprop [--und-code-padding-inline] - Inline padding (4px).
  */
 export class UndCode extends UndElement {
   static override tagName = 'und-code';
@@ -45,9 +46,9 @@ export class UndCode extends UndElement {
         --_color: var(--und-fg-default, #0a1317);
 
         padding-block: 0;
-        padding-inline: 0;
-        border-radius: var(--und-code-radius, var(--und-radius-sm, 4px));
-        background-color: var(--und-code-bg, transparent);
+        padding-inline: var(--und-code-padding-inline, var(--und-space-1, 0.25rem));
+        border-radius: var(--und-code-radius, var(--und-radius-element, 6px));
+        background-color: var(--und-code-bg, var(--und-bg-subtle, #f1f1f1));
         color: var(--und-code-fg, var(--_color));
         font-family: var(--und-typeface-code, 'SF Mono', Monaco, Consolas, monospace);
         font-size: var(--und-type-code-size, 0.875rem);

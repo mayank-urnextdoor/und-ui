@@ -55,6 +55,112 @@
     background-color: var(--und-card-bg, var(--und-bg-subtle, #f1f1f1));
   }
 
+  .und-card--blue {
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    background-color: var(--und-card-bg, var(--und-tone-blue-bg, var(--und-bg-subtle, #f1f1f1)));
+  }
+
+  .und-card--cyan {
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    background-color: var(--und-card-bg, var(--und-tone-cyan-bg, var(--und-bg-subtle, #f1f1f1)));
+  }
+
+  .und-card--gray {
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    background-color: var(--und-card-bg, var(--und-tone-gray-bg, var(--und-bg-subtle, #f1f1f1)));
+  }
+
+  .und-card--green {
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    background-color: var(--und-card-bg, var(--und-tone-green-bg, var(--und-bg-subtle, #f1f1f1)));
+  }
+
+  .und-card--orange {
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    background-color: var(--und-card-bg, var(--und-tone-orange-bg, var(--und-bg-subtle, #f1f1f1)));
+  }
+
+  .und-card--pink {
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    background-color: var(--und-card-bg, var(--und-tone-pink-bg, var(--und-bg-subtle, #f1f1f1)));
+  }
+
+  .und-card--purple {
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    background-color: var(--und-card-bg, var(--und-tone-purple-bg, var(--und-bg-subtle, #f1f1f1)));
+  }
+
+  .und-card--red {
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    background-color: var(--und-card-bg, var(--und-tone-red-bg, var(--und-bg-subtle, #f1f1f1)));
+  }
+
+  .und-card--teal {
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    background-color: var(--und-card-bg, var(--und-tone-teal-bg, var(--und-bg-subtle, #f1f1f1)));
+  }
+
+  .und-card--yellow {
+    --_border: transparent;
+    --_border-hover: transparent;
+
+    background-color: var(--und-card-bg, var(--und-tone-yellow-bg, var(--und-bg-subtle, #f1f1f1)));
+  }
+
+  .und-card--padding-0 {
+    --_pad: 0px;
+  }
+
+  .und-card--padding-0-5 {
+    --_pad: 0.125rem;
+  }
+
+  .und-card--padding-1 {
+    --_pad: var(--und-space-1, 0.25rem);
+  }
+
+  .und-card--padding-2 {
+    --_pad: var(--und-space-2, 0.5rem);
+  }
+
+  .und-card--padding-3 {
+    --_pad: var(--und-space-3, 0.75rem);
+  }
+
+  .und-card--padding-4 {
+    --_pad: var(--und-space-4, 1rem);
+  }
+
+  .und-card--padding-5 {
+    --_pad: var(--und-space-5, 1.25rem);
+  }
+
+  .und-card--padding-6 {
+    --_pad: var(--und-space-6, 1.5rem);
+  }
+
+  .und-card--padding-8 {
+    --_pad: var(--und-space-8, 2rem);
+  }
+
   .und-card--transparent {
     --_border: transparent;
     --_border-hover: transparent;

@@ -61,6 +61,7 @@ export class UndLayout extends UndElement {
     height: { reflect: true },
     contentWidth: { attribute: 'content-width' },
     padding: { reflect: true },
+    contentPadding: { reflect: true, attribute: 'content-padding' },
     dividers: { type: Boolean, reflect: true },
     startLabel: { attribute: 'start-label' },
     endLabel: { attribute: 'end-label' },
@@ -71,13 +72,19 @@ export class UndLayout extends UndElement {
   static override styles = css`
     @layer und.components {
       :host {
-        --_pad: var(--und-layout-padding, var(--und-space-4, 1rem));
+        --_pad: var(--und-layout-padding, var(--und-container-inset, var(--und-space-4, 1rem)));
+        /* Between regions the gap is the full container padding; the outer edges lose the card border. */
+        --_pin: var(--und-layout-padding, var(--und-container-pad, var(--_pad)));
+        --_bleed: var(--und-container-inset, 0px);
         --_cw: var(--und-layout-content-width, 100%);
         --_line: var(--und-layout-divider-color, var(--und-border-subtle, #d9d9e0));
 
         display: block;
         min-inline-size: 0;
-        block-size: 100%;
+        min-block-size: 0;
+        /* Inside a card (or section) the layout escapes its padding and reads it as the region inset. */
+        margin: calc(-1 * var(--_bleed));
+        block-size: calc(100% + 2 * var(--_bleed));
       }
 
       :host([hidden]) {
@@ -86,10 +93,19 @@ export class UndLayout extends UndElement {
 
       :host([height='auto']) {
         block-size: auto;
-        min-block-size: 100%;
+        min-block-size: calc(100% + 2 * var(--_bleed));
       }
 
       ${spaceRules((step) => `:host([padding='${step}'])`, '--_pad')}
+
+      :host([padding]) {
+        --_pin: var(--_pad);
+      }
+      ${spaceRules((step) => `:host([content-padding='${step}'])`, '--_cpad')}
+
+      :host([content-padding='0']) {
+        --_cpad: 0px;
+      }
 
       /* A length, not a bare 0: max() and calc() below need units. */
       :host([padding='0']) {
@@ -97,6 +113,7 @@ export class UndLayout extends UndElement {
       }
 
       .layout {
+        --und-container-inset: 0px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
@@ -132,9 +149,20 @@ export class UndLayout extends UndElement {
         padding-block-start: 0;
       }
 
-      :host([dividers]) .header,
+      :host([dividers]) .header {
+        padding-block: var(--_pad) var(--_pin);
+      }
+
       :host([dividers]) .footer {
-        padding-block: var(--_pad);
+        padding-block: var(--_pin) var(--_pad);
+      }
+
+      .header:not([hidden]) + .middle .content {
+        padding-block-start: var(--_cpad, var(--_pin));
+      }
+
+      .middle:has(+ .footer:not([hidden])) .content {
+        padding-block-end: var(--_cpad, var(--_pin));
       }
 
       :host([dividers]) .header {
@@ -182,6 +210,8 @@ export class UndLayout extends UndElement {
       }
 
       .content {
+        padding-block: var(--_cpad, var(--_pad));
+        padding-inline: max(var(--_cpad, var(--_pad)), calc((100% - var(--_cw)) / 2));
         flex: 1;
         min-inline-size: 0;
         min-block-size: 0;
@@ -214,6 +244,13 @@ export class UndLayout extends UndElement {
    * @attr padding
    */
   declare padding: string | undefined;
+
+  /**
+   * Inset of the content region only (a space step). `0` lets children such
+   * as `und-section` run edge to edge while the header and footer keep `padding`.
+   * @attr content-padding
+   */
+  declare contentPadding: string | undefined;
 
   /**
    * Draws a divider between the header, the footer and the panels and the rest.
