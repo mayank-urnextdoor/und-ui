@@ -41,6 +41,18 @@ props:
     default: false
     attribute: divider
     description: Draws a rail under a horizontal tab list (a vertical list always has one).
+  layout:
+    type: enum
+    values: [hug, fill]
+    default: hug
+    attribute: layout
+    description: '`hug` (default) sizes tabs to their content; `fill` shares the width equally.'
+  size:
+    type: enum
+    values: [md, lg]
+    default: md
+    attribute: size
+    description: 'Tab size: `md` (default) or `lg`.'
 
 events:
   - name: und-change

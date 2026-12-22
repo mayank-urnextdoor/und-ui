@@ -26,6 +26,22 @@ props:
     default: horizontal
     attribute: orientation
     description: 'Layout and arrow-key axis.'
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: md
+    attribute: size
+    description: 'Height of the bar and of its controls: `sm`, `md` (default) or `lg`. Give the controls the same `size`.'
+  variant:
+    type: enum
+    values: [default, muted]
+    default: default
+    attribute: variant
+    description: '`muted` fills the bar with the canvas colour.'
+  dividers:
+    type: string
+    attribute: dividers
+    description: 'Space-separated edges that get a divider line: `top`, `bottom`.'
 
 slots:
   default: 'The controls and und-divider separators.'

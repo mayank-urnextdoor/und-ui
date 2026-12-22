@@ -36,6 +36,12 @@ props:
     default: 'balanced'
     attribute: density
     description: 'Row height: `compact` (4 px row padding), `balanced` (8 px, default) or'
+  variant:
+    type: enum
+    values: [line-guides, no-guides]
+    default: line-guides
+    attribute: variant
+    description: "`line-guides` (default) draws a hairline under each parent's chevron; `no-guides` leaves the nested items without one."
 
 events:
   - name: und-select

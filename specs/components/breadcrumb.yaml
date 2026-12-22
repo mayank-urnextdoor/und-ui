@@ -22,11 +22,16 @@ props:
     attribute: label
     description: Accessible name of the navigation landmark (localisable).
   separator:
-    type: enum
-    values: [slash, chevron]
+    type: string
     default: slash
     attribute: separator
-    description: Glyph between the steps.
+    description: 'Glyph between the steps: `slash` (default), `chevron`, or any short text such as `→` or `·`.'
+  variant:
+    type: enum
+    values: [default, supporting]
+    default: default
+    attribute: variant
+    description: 'Text size and tone: `default` or `supporting` (smaller, secondary).'
 
 slots:
   default: und-breadcrumb-item elements, from the root to the current page.

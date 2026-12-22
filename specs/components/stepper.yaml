@@ -40,6 +40,21 @@ props:
     default: false
     attribute: non-linear
     description: 'With clickable, lets the user go to any step, not only completed ones.'
+  indicatorPosition:
+    type: enum
+    values: [inline, on-track]
+    default: inline
+    attribute: indicator-position
+    description: 'Where the indicator sits: `inline` (default, a rail above or beside each step) or `on-track` (indicators joined by a connector line).'
+  minimumStepWidth:
+    type: number
+    attribute: minimum-step-width
+    description: 'Horizontal only: when the steps would each get less than this width (px), the stepper collapses to the current step with previous and next buttons.'
+  collapsed:
+    type: boolean
+    default: false
+    attribute: collapsed
+    description: Set while the horizontal stepper is collapsed to the current step.
 
 events:
   - name: und-step-select
