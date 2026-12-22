@@ -21,6 +21,11 @@ export const calendarStyles = css`
       display: none;
     }
 
+    .calendar {
+      display: flex;
+      flex-direction: column;
+    }
+
     .months {
       display: flex;
       flex-wrap: wrap;
@@ -48,8 +53,7 @@ export const calendarStyles = css`
       text-align: center;
     }
 
-    .nav,
-    .spacer {
+    .nav {
       flex: none;
       box-sizing: border-box;
       inline-size: var(--_day);
@@ -160,39 +164,55 @@ export const calendarStyles = css`
       box-shadow: inset 0 0 0 1px var(--und-fg-default, #23252c);
     }
 
-    /* The band is on the cell (td.band) so it is continuous; the day keeps its circle. */
-    td.band {
-      background: var(--und-accent-bg, #eceefc);
+    /* The band is a pseudo-element on the cell, as tall as the day circle, so it runs unbroken between the two edges. */
+    td {
+      position: relative;
     }
 
-    td.band-start {
-      background: linear-gradient(to right, transparent 50%, var(--und-accent-bg, #eceefc) 50%);
+    td.band::before {
+      position: absolute;
+      inset: 2px 0;
+      border-radius: 0;
+      background: color-mix(in srgb, currentcolor 5%, transparent);
+      content: '';
     }
 
-    td.band-end {
-      background: linear-gradient(to left, transparent 50%, var(--und-accent-bg, #eceefc) 50%);
+    td.band-start::before {
+      inset-inline-start: 50%;
     }
 
-    td.band-start.band-end {
-      background: transparent;
+    td.band-end::before {
+      inset-inline-end: 50%;
     }
 
-    :host(:dir(rtl)) td.band-start {
-      background: linear-gradient(to left, transparent 50%, var(--und-accent-bg, #eceefc) 50%);
+    td.band-start.band-end::before {
+      display: none;
     }
 
-    :host(:dir(rtl)) td.band-end {
-      background: linear-gradient(to right, transparent 50%, var(--und-accent-bg, #eceefc) 50%);
-    }
-
-    td.band:first-child {
+    td.band:first-child::before {
+      inset-inline-start: 2px;
       border-start-start-radius: 999px;
       border-end-start-radius: 999px;
     }
 
-    td.band:last-child {
+    td.band:last-child::before {
+      inset-inline-end: 2px;
       border-start-end-radius: 999px;
       border-end-end-radius: 999px;
+    }
+
+    td.band-start:first-child::before {
+      inset-inline-start: 50%;
+      border-radius: 0;
+    }
+
+    td.band-end:last-child::before {
+      inset-inline-end: 50%;
+      border-radius: 0;
+    }
+
+    .day {
+      position: relative;
     }
 
     .in-range:not(.selected) {
@@ -200,7 +220,7 @@ export const calendarStyles = css`
     }
 
     .in-range:not(.selected):hover {
-      background: color-mix(in srgb, var(--und-accent-bg, #eceefc), currentcolor 8%);
+      background: color-mix(in srgb, currentcolor 8%, transparent);
     }
 
     .selected,
@@ -247,7 +267,7 @@ export const calendarStyles = css`
         color: HighlightText;
       }
 
-      td.band {
+      td.band::before {
         border-block: 1px solid Highlight;
         background: Canvas;
       }

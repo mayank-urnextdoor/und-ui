@@ -7,6 +7,7 @@ import { createPart, idList } from '../form-field/field-helpers.js';
 import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { textFieldStyles } from '../text-field/text-field.styles.js';
+import { createFieldExtras, type FieldExtras } from '../date-input/field-extras.js';
 import { CalendarPicker } from '../shared/calendar-picker.js';
 import { checkDateText, datePattern } from '../shared/date-check.js';
 import { dateFieldStyles } from '../shared/date-field.styles.js';
@@ -16,7 +17,9 @@ import {
   dateTextFormat,
   parseIso,
   resolveLocale,
+  today as localToday,
   type DateTextFormat,
+  type YMD,
 } from '../shared/date-utils.js';
 
 export type DateRangeInputSize = 'sm' | 'md' | 'lg';
@@ -48,6 +51,7 @@ export type DateRangeInputSize = 'sm' | 'md' | 'lg';
  */
 export class UndDateRangeInput extends UndFieldElement {
   static override tagName = 'und-date-range-input';
+  static override defaultStatusVariant = 'attached' as const;
   static override lightStyles = [fieldStyles, errorSummaryStyles, textFieldStyles, dateFieldStyles];
 
   /** Registers the element and `und-calendar`, which its popover uses. */
@@ -71,7 +75,14 @@ export class UndDateRangeInput extends UndFieldElement {
     weekStart: { type: Number, attribute: 'week-start' },
     months: { type: Number },
     isDateDisabled: { attribute: false },
+    clearable: { type: Boolean, reflect: true },
   };
+
+  /**
+   * Shows a clear button while the range is set.
+   * @attr clearable
+   */
+  declare clearable: boolean;
 
   /**
    * Range start, `YYYY-MM-DD`, or empty.
@@ -166,6 +177,9 @@ export class UndDateRangeInput extends UndFieldElement {
       if (parseIso(start) && parseIso(end)) this.#setRange(start, end, true);
     },
   });
+  #extras: FieldExtras | undefined;
+  /** The start input shows the whole range as one summary (the field is not being edited). */
+  #summary = false;
   #box: HTMLElement | undefined;
   #group: HTMLElement | undefined;
   #endInput: HTMLInputElement | undefined;
@@ -184,6 +198,7 @@ export class UndDateRangeInput extends UndFieldElement {
     this.start = '';
     this.end = '';
     this.format = 'locale';
+    this.clearable = false;
     this.size = 'md';
     this.readOnly = false;
   }
@@ -267,6 +282,8 @@ export class UndDateRangeInput extends UndFieldElement {
     const adornment = createPart('span', 'und-text-field__adornment', 'end');
     adornment.append(button);
     box.append(adornment, group);
+    this.#extras = createFieldExtras(() => this.#clearRange());
+    this.#extras.attach(box);
     this.#group = group;
     box.addEventListener('focusin', () => this.#syncCompact());
     box.addEventListener('focusout', () => queueMicrotask(() => this.#syncCompact()));
@@ -322,10 +339,51 @@ export class UndDateRangeInput extends UndFieldElement {
     const end = this.#endInput;
     const group = this.#group;
     if (!input || !end || !group) return;
-    const compact = !input.value && !end.value && !this.#box?.matches(':focus-within');
+    const editing = input.matches(':focus') || end.matches(':focus');
+    const s = parseIso(this.start);
+    const e = parseIso(this.end);
+    const complete = Boolean(s && e && compareDates(e, s) >= 0);
+    const empty = !this.start && !this.end && !input.value && !end.value;
+    const summary = !editing && complete;
+    const compact = summary || (!editing && empty);
+    const format = this.#textFormat();
+    if (summary && s && e) {
+      input.value = this.#summaryText(s, e);
+      this.#summary = true;
+    } else if (this.#summary) {
+      // Back to editing: the two inputs carry the editable texts again.
+      input.value = s ? format.format(s) : '';
+      end.value = e ? format.format(e) : '';
+      this.#summary = false;
+    }
     group.toggleAttribute('data-compact', compact);
-    const pattern = datePattern(this.#textFormat());
-    input.placeholder = compact ? (this.placeholder ?? getDateStrings().selectRange) : pattern;
+    input.placeholder = compact
+      ? (this.placeholder ?? getDateStrings().selectRange)
+      : datePattern(format);
+  }
+
+  /** "Jan 1 – Jan 31", with the year when the range leaves the current year. */
+  #summaryText(start: YMD, end: YMD): string {
+    const lang = this.#lang();
+    const sameYear = start.y === end.y && start.y === localToday().y;
+    const options: Intl.DateTimeFormatOptions = sameYear
+      ? { month: 'short', day: 'numeric', timeZone: 'UTC' }
+      : { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' };
+    const text = (date: YMD): string =>
+      new Intl.DateTimeFormat(lang, options).format(new Date(Date.UTC(date.y, date.m - 1, date.d)));
+    return `${text(start)} – ${text(end)}`;
+  }
+
+  #clearRange(): void {
+    const input = this.input;
+    const end = this.#endInput;
+    if (!input || !end) return;
+    this.#summary = false;
+    input.value = '';
+    end.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    input.focus();
   }
 
   #refreshEndError(): void {
@@ -412,7 +470,7 @@ export class UndDateRangeInput extends UndFieldElement {
   #validate(): void {
     const input = this.input;
     const endInput = this.#endInput;
-    if (!input || !endInput) return;
+    if (!input || !endInput || this.#summary) return;
     const options = this.#options();
     const s = checkDateText(input.value, options);
     const e = checkDateText(endInput.value, options);
@@ -505,6 +563,11 @@ export class UndDateRangeInput extends UndFieldElement {
     this.#picker.refreshLabels();
     this.#validate();
     this.#syncCompact();
+    this.#extras?.sync(
+      this.#box,
+      this.clearable && Boolean(this.start || this.end) && !this.disabled && !this.readOnly,
+      this.shownStatus,
+    );
     this.#box?.classList.toggle('und-text-field--sm', this.size === 'sm');
     this.#box?.classList.toggle('und-text-field--lg', this.size === 'lg');
   }

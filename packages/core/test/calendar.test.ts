@@ -266,16 +266,21 @@ describe('und-calendar', () => {
       ></und-calendar>`,
     );
     expect(el.shadowRoot!.querySelectorAll('table')).toHaveLength(2);
-    expect(heading(el, 0)).toBe('January 2027');
-    expect(heading(el, 1)).toBe('February 2027');
-    // Outside days are hidden between months, so each date appears once.
-    expect(el.shadowRoot!.querySelectorAll('.day[data-date="2027-01-31"]')).toHaveLength(1);
+    // One heading and one pair of arrows span all the months; each grid is named by its month.
+    expect(heading(el, 0)).toBe('January 2027 – February 2027');
+    expect(el.shadowRoot!.querySelectorAll('.heading')).toHaveLength(1);
+    expect(
+      [...el.shadowRoot!.querySelectorAll('table')].map((table) =>
+        table.getAttribute('aria-label'),
+      ),
+    ).toEqual(['January 2027', 'February 2027']);
+    // Neighbouring days show in both grids, but only the grid's own month holds the tab stop.
+    expect(el.shadowRoot!.querySelectorAll('.day[data-date="2027-01-31"]')).toHaveLength(2);
     expect(el.shadowRoot!.querySelectorAll('button.nav')).toHaveLength(2);
     await el.focusDay();
     await userEvent.keyboard('{PageDown}{PageDown}');
     await vi.waitFor(() => expect(focused(el)).toBe('2027-03-20'));
-    expect(heading(el, 0)).toBe('February 2027');
-    expect(heading(el, 1)).toBe('March 2027');
+    expect(heading(el, 0)).toBe('February 2027 – March 2027');
   });
 
   it('uses locale names and week start, including Hindi', async () => {

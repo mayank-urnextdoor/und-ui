@@ -6,6 +6,7 @@ import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { textFieldStyles } from '../text-field/text-field.styles.js';
 import { dateFieldStyles } from '../shared/date-field.styles.js';
+import { createFieldExtras, type FieldExtras } from '../date-input/field-extras.js';
 import { createDateIcon } from '../shared/date-icons.js';
 import { fillMessage, getDateStrings } from '../shared/date-strings.js';
 import { HOST_ARIA_ATTRIBUTES, HostAria } from '../shared/host-aria.js';
@@ -17,6 +18,7 @@ import {
   timeToMinutes,
   toTimeIso,
   type HourCycle,
+  type HM,
   type TimeTextFormat,
 } from '../shared/date-utils.js';
 
@@ -44,6 +46,7 @@ export type TimeInputSize = 'sm' | 'md' | 'lg';
  */
 export class UndTimeInput extends UndFieldElement {
   static override tagName = 'und-time-input';
+  static override defaultStatusVariant = 'attached' as const;
   static override lightStyles = [fieldStyles, errorSummaryStyles, textFieldStyles, dateFieldStyles];
 
   static override properties = {
@@ -58,7 +61,21 @@ export class UndTimeInput extends UndFieldElement {
     readOnly: { type: Boolean, attribute: 'readonly', reflect: true },
     placeholder: {},
     autocomplete: {},
+    clearable: { type: Boolean, reflect: true },
+    seconds: { type: Boolean, reflect: true },
   };
+
+  /**
+   * Shows a clear button while the field has a value.
+   * @attr clearable
+   */
+  declare clearable: boolean;
+
+  /**
+   * Shows and accepts seconds. The value is then `HH:MM:SS`.
+   * @attr seconds
+   */
+  declare seconds: boolean;
 
   /**
    * The time, `HH:MM` (24-hour), or empty.
@@ -143,6 +160,8 @@ export class UndTimeInput extends UndFieldElement {
     super();
     this.value = '';
     this.step = 1;
+    this.clearable = false;
+    this.seconds = false;
     this.hourCycle = 'auto';
     this.size = 'md';
     this.readOnly = false;
@@ -157,9 +176,53 @@ export class UndTimeInput extends UndFieldElement {
     return resolveLocale(this.locale || this.#locale.lang);
   }
 
+  #secs = 0;
+  #extras: FieldExtras | undefined;
+
   #textFormat(): TimeTextFormat {
     const cycle = this.hourCycle === '12' || this.hourCycle === '24' ? this.hourCycle : 'auto';
-    return timeTextFormat(this.#lang(), cycle);
+    const base = timeTextFormat(this.#lang(), cycle);
+    if (!this.seconds) return base;
+    return {
+      ...base,
+      format: (time) =>
+        base.format(time).replace(/^(\d+[:.]\d{2})/, `$1:${String(this.#secs).padStart(2, '0')}`),
+      parse: (text) => {
+        const match = /^(\s*\d{1,2}[:.]\d{2})[:.](\d{2})(.*)$/.exec(text);
+        if (!match) return base.parse(text);
+        const seconds = Number(match[2]);
+        if (seconds > 59) return null;
+        this.#secs = seconds;
+        return base.parse(`${match[1]}${match[3] ?? ''}`);
+      },
+    };
+  }
+
+  /** `HH:MM`, or `HH:MM:SS` with seconds, to hours and minutes (keeps the seconds). */
+  #timeOf(value: string | null | undefined): HM | null {
+    const text = value ?? '';
+    if (this.seconds) {
+      const match = /^(\d{2}:\d{2})(?::(\d{2}))?$/.exec(text);
+      if (match) {
+        this.#secs = Math.min(59, Number(match[2] ?? 0));
+        return parseTimeIso(match[1]);
+      }
+    }
+    return parseTimeIso(text);
+  }
+
+  #toIso(time: HM): string {
+    const iso = toTimeIso(time);
+    return this.seconds ? `${iso}:${String(this.#secs).padStart(2, '0')}` : iso;
+  }
+
+  #clearValue(): void {
+    const input = this.input;
+    if (!input) return;
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    input.focus();
   }
 
   protected override findProvidedControl(): NativeControl | null {
@@ -177,7 +240,7 @@ export class UndTimeInput extends UndFieldElement {
     input.classList.add('und-text-field__input');
     input.type = 'text';
     const typed = input.value ? this.#textFormat().parse(input.value) : null;
-    if (!this.value && typed) this.value = toTimeIso(typed);
+    if (!this.value && typed) this.value = this.#toIso(typed);
     this.defaultValue ??= this.value;
     this.#committed = this.value;
     const field = createPart('div', 'und-field', 'field');
@@ -186,6 +249,8 @@ export class UndTimeInput extends UndFieldElement {
     const icon = createPart('span', 'und-text-field__adornment', 'start');
     icon.append(createDateIcon('clock'));
     box.append(icon, input);
+    this.#extras = createFieldExtras(() => this.#clearValue());
+    this.#extras.attach(box);
     const hidden = createPart('input', 'und-date-field__value', 'value');
     hidden.type = 'hidden';
     this.#hidden = hidden;
@@ -250,7 +315,7 @@ export class UndTimeInput extends UndFieldElement {
     } else if (max && timeToMinutes(time) > timeToMinutes(max)) {
       message = fillMessage(strings.timeAfterMax, { time: format.format(max) });
     }
-    return { iso: toTimeIso(time), message };
+    return { iso: this.#toIso(time), message };
   }
 
   #readText(): void {
@@ -266,7 +331,7 @@ export class UndTimeInput extends UndFieldElement {
   #commit(): void {
     const input = this.input;
     if (!input) return;
-    const time = parseTimeIso(this.value);
+    const time = this.#timeOf(this.value);
     if (time) input.value = this.#textFormat().format(time);
     if (this.value !== this.#committed) {
       this.#committed = this.value;
@@ -284,7 +349,7 @@ export class UndTimeInput extends UndFieldElement {
     const input = this.input;
     if (!input) return;
     const iso = this.defaultValue ?? '';
-    const time = parseTimeIso(iso);
+    const time = this.#timeOf(iso);
     input.value = time ? this.#textFormat().format(time) : '';
     this.#fromText = iso;
     this.value = iso;
@@ -306,9 +371,14 @@ export class UndTimeInput extends UndFieldElement {
     super.updated(changed);
     const input = this.input;
     if (!input) return;
+    this.#extras?.sync(
+      this.#box,
+      this.clearable && Boolean(this.value) && !this.disabled && !this.readOnly,
+      this.shownStatus,
+    );
     const format = this.#textFormat();
     const shape = `${this.#lang()}|${this.hourCycle}`;
-    const time = parseTimeIso(this.value);
+    const time = this.#timeOf(this.value);
     if (this.value !== this.#fromText) {
       input.value = time ? format.format(time) : '';
       this.#fromText = this.value;

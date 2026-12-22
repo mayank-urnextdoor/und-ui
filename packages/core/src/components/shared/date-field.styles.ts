@@ -92,11 +92,48 @@ export const dateFieldStyles = css`
       display: none;
     }
 
+    /* With presets the popover is a row: the preset list, a divider, then the calendar. */
+    .und-date-field__popover:popover-open:has(> .und-date-field__presets:not(:empty)) {
+      display: flex;
+      align-items: stretch;
+    }
+
     .und-date-field__presets {
       display: flex;
-      flex-wrap: wrap;
-      gap: var(--und-space-2, 0.5rem);
-      padding: var(--und-space-3, 0.75rem) var(--und-space-3, 0.75rem) 0;
+      flex: none;
+      flex-direction: column;
+      gap: var(--und-space-1, 0.25rem);
+      box-sizing: border-box;
+      min-inline-size: 140px;
+      padding: var(--und-space-3, 0.75rem);
+      border-inline-end: var(--und-border-width, 1px) solid var(--und-border-default, #d4d4d4);
+    }
+
+    .und-date-field__presets > button {
+      display: block;
+      inline-size: 100%;
+      margin: 0;
+      padding: var(--und-space-1, 0.25rem) var(--und-space-2, 0.5rem);
+      border: 0;
+      border-radius: var(--und-radius-element, 0.625rem);
+      background: transparent;
+      color: var(--und-fg-default, #23252c);
+      font: inherit;
+      font-size: var(--und-text-label-md-size, 0.875rem);
+      line-height: var(--und-text-label-md-lh, 1.4286);
+      text-align: start;
+      cursor: pointer;
+    }
+
+    @media (hover: hover) {
+      .und-date-field__presets > button:hover {
+        background: var(--und-bg-hover, #0000000d);
+      }
+    }
+
+    .und-date-field__presets > button:focus-visible {
+      outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
+      outline-offset: calc(var(--und-focus-width, 2px) * -1);
     }
 
     .und-date-field__presets:empty {
@@ -155,6 +192,23 @@ export const dateFieldStyles = css`
       overflow: hidden;
       clip-path: inset(50%);
       white-space: nowrap;
+    }
+
+    /* The row's status shows once, in the tab under both parts: the parts only take the colour. */
+    .und-date-time-input__row .und-text-field__status-icon {
+      display: none;
+    }
+
+    /* The row is the bordered control of its field: it sits above the attached status tab, which keeps its icon. */
+    .und-field > .und-date-time-input__row {
+      position: relative;
+      z-index: 1;
+    }
+
+    .und-field:has(> .und-date-time-input__row)
+      > .und-field__error--attached
+      .und-field__status-icon {
+      display: inline-flex;
     }
 
     .und-date-time-input__row > * {

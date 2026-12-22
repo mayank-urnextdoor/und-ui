@@ -94,6 +94,7 @@ describe('und-date-range-input', () => {
     expect(endOf(el).validationMessage).toBe('The end date must not be before the start date.');
     form.requestSubmit();
     await vi.waitFor(() => expect(errorOf(el)).toContain('must not be before the start date'));
+    await userEvent.click(startOf(el));
     await userEvent.clear(endOf(el));
     await userEvent.type(endOf(el), '20/01/2027');
     await vi.waitFor(() => expect(endOf(el).validity.valid).toBe(true));
@@ -134,6 +135,7 @@ describe('und-date-range-input', () => {
     expect(data.get('stay-start')).toBe('2027-01-10');
     expect(data.get('stay-end')).toBe('2027-01-15');
     expect(data.has('stay')).toBe(false);
+    await userEvent.click(startOf(el));
     await userEvent.clear(endOf(el));
     await userEvent.type(endOf(el), '20/01/2027');
     expect(submitForm(form)!.get('stay-end')).toBe('2027-01-20');
@@ -183,7 +185,8 @@ describe('und-date-range-input', () => {
     preset.click();
     await vi.waitFor(() => expect(el.start).toBe('2027-01-01'));
     expect(el.end).toBe('2027-01-07');
-    expect(startOf(el).value).toBe('01/01/2027');
+    // Not being edited, the range reads as one summary.
+    expect(startOf(el).value).toBe('1 Jan 2027 – 7 Jan 2027');
     expect(popoverOf(el).matches(':popover-open')).toBe(false);
   });
 
