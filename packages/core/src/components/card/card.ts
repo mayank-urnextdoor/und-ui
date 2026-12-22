@@ -121,7 +121,7 @@ export class UndCard extends UndElement {
           overflow: hidden;
           border: var(--_bw) solid var(--_border);
           border-radius: var(--und-card-radius, var(--und-shape-card, 12px));
-          background-color: var(--und-card-bg, var(--und-bg-surface, #fff));
+          background-color: var(--und-card-bg, var(--und-bg-card, #fff));
           box-shadow: var(--_elevation, none);
           color: var(--und-fg-default, #0a1317);
           font-size: var(--und-text-body-sm-size, 0.875rem);
