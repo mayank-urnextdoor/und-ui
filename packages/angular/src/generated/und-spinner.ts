@@ -49,4 +49,13 @@ export class UndSpinner {
   get decorative(): UndSpinnerElement['decorative'] {
     return this.#el.decorative;
   }
+
+  /** Shows the `label` text under the ring. Rich content (a title and a hint) can be slotted instead; the `label` attribute stays the spoken name. */
+  @Input({ transform: booleanAttribute })
+  set showLabel(value: boolean) {
+    this.#el.showLabel = value;
+  }
+  get showLabel(): UndSpinnerElement['showLabel'] {
+    return this.#el.showLabel;
+  }
 }

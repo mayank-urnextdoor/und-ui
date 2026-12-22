@@ -8,7 +8,7 @@ import type { UndDateInput as UndDateInputElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndDateInputProps
-  extends Omit<HTMLAttributes<UndDateInputElement>, 'value' | 'defaultValue' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'placeholder' | 'autocomplete' | 'weekStart' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onUndChange' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndDateInputElement>, 'value' | 'defaultValue' | 'min' | 'max' | 'locale' | 'clearable' | 'formatDate' | 'format' | 'size' | 'readOnly' | 'placeholder' | 'autocomplete' | 'weekStart' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onUndChange' | 'onInput' | 'onChange'> {
   /** The date, `YYYY-MM-DD`, or empty. */
   value?: UndDateInputElement['value'];
   /** Value restored on form reset (defaults to the initial `value`). */
@@ -19,7 +19,11 @@ export interface UndDateInputProps
   max?: UndDateInputElement['max'];
   /** BCP 47 tag for the text format and the calendar. Defaults to the page language. */
   locale?: UndDateInputElement['locale'];
-  /** `locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`. */
+  /** Shows a clear button while the field has a value. */
+  clearable?: UndDateInputElement['clearable'];
+  /** Formats the date shown while the field is not focused. Receives `YYYY-MM-DD`. Typing still uses the locale text. */
+  formatDate?: UndDateInputElement['formatDate'];
+  /** `locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`. `date` (`Mar 21, 2026`), `date_long` (`March 21, 2026`), `date_weekday` (`Sat, Mar 21, 2026`) and `system_date` (`2026-03-21`) are display formats: the field shows them while it is not focused and switches to the editable locale text on focus. */
   format?: UndDateInputElement['format'];
   /** Size of the field. */
   size?: UndDateInputElement['size'];
@@ -43,7 +47,7 @@ export interface UndDateInputProps
   error?: UndDateInputElement['error'];
   /** Requires a value before the form submits (native constraint validation). */
   required?: UndDateInputElement['required'];
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   optional?: UndDateInputElement['optional'];
   /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
   disabled?: UndDateInputElement['disabled'];

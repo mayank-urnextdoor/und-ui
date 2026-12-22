@@ -11,6 +11,8 @@ export const UndMoreMenu = defineComponent({
   name: 'UndMoreMenu',
   props: {
     ...nativeListenerProps,
+    /** Trigger style: `ghost` (default, no fill) or `secondary` (a muted fill, like a secondary button). */
+    variant: { type: String as PropType<UndMoreMenuElement['variant']>, default: undefined },
     /** Accessible name of the icon button. */
     triggerLabel: { type: String as PropType<UndMoreMenuElement['triggerLabel']>, default: undefined },
     /** Preferred position relative to the trigger; flips when there is no room. Submenus always open beside their item. */

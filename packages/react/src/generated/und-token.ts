@@ -8,7 +8,9 @@ import type { UndToken as UndTokenElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndTokenProps
-  extends Omit<HTMLAttributes<UndTokenElement>, 'value' | 'removable' | 'disabled' | 'removeLabel' | 'size' | 'color' | 'onUndRemove'> {
+  extends Omit<HTMLAttributes<UndTokenElement>, 'clickable' | 'value' | 'removable' | 'disabled' | 'removeLabel' | 'size' | 'color' | 'onUndRemove'> {
+  /** Makes the token a button (icon and text): listen for `click`. The remove button stays a separate button after it. */
+  clickable?: UndTokenElement['clickable'];
   /** Identifies the token in `und-remove`; defaults to its text. */
   value?: UndTokenElement['value'];
   /** Shows the remove button. */

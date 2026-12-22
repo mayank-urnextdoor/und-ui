@@ -17,6 +17,15 @@ import type { UndDateRangeInput as UndDateRangeInputElement } from '@und-ui/core
 export class UndDateRangeInput {
   readonly #el: UndDateRangeInputElement = inject<ElementRef<UndDateRangeInputElement>>(ElementRef).nativeElement;
 
+  /** Shows a clear button while the range is set. */
+  @Input({ transform: booleanAttribute })
+  set clearable(value: boolean) {
+    this.#el.clearable = value;
+  }
+  get clearable(): UndDateRangeInputElement['clearable'] {
+    return this.#el.clearable;
+  }
+
   /** Range start, `YYYY-MM-DD`, or empty. */
   @Input()
   set start(value: UndDateRangeInputElement['start']) {
@@ -179,7 +188,7 @@ export class UndDateRangeInput {
     return this.#el.required;
   }
 
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   @Input({ transform: booleanAttribute })
   set optional(value: boolean) {
     this.#el.optional = value;

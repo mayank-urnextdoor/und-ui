@@ -14,6 +14,15 @@ import type { UndMoreMenu as UndMoreMenuElement } from '@und-ui/core';
 export class UndMoreMenu {
   readonly #el: UndMoreMenuElement = inject<ElementRef<UndMoreMenuElement>>(ElementRef).nativeElement;
 
+  /** Trigger style: `ghost` (default, no fill) or `secondary` (a muted fill, like a secondary button). */
+  @Input()
+  set variant(value: UndMoreMenuElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndMoreMenuElement['variant'] {
+    return this.#el.variant;
+  }
+
   /** Accessible name of the icon button. */
   @Input()
   set triggerLabel(value: UndMoreMenuElement['triggerLabel']) {

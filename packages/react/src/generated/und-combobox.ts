@@ -8,7 +8,21 @@ import type { UndCombobox as UndComboboxElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndComboboxProps
-  extends Omit<HTMLAttributes<UndComboboxElement>, 'value' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'filter' | 'allowCustomValue' | 'loading' | 'debounce' | 'noResultsText' | 'loadingText' | 'options' | 'inputValue' | 'resultsMessage' | 'onChange' | 'onInput' | 'onUndSearch' | 'onUndOpenChange'> {
+  extends Omit<HTMLAttributes<UndComboboxElement>, 'openOnFocus' | 'maxResults' | 'labelHidden' | 'optional' | 'status' | 'statusMessage' | 'statusVariant' | 'value' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'filter' | 'allowCustomValue' | 'loading' | 'debounce' | 'noResultsText' | 'loadingText' | 'options' | 'inputValue' | 'resultsMessage' | 'onChange' | 'onInput' | 'onUndSearch' | 'onUndOpenChange'> {
+  /** Opens the list (unfiltered) when the input is clicked or focused with the pointer, before anything is typed. */
+  openOnFocus?: UndComboboxElement['openOnFocus'];
+  /** Most options shown at once (0: no limit). */
+  maxResults?: UndComboboxElement['maxResults'];
+  /** Hides the label (and description) visually; the label stays the accessible name. */
+  labelHidden?: UndComboboxElement['labelHidden'];
+  /** Shows an "optional" marker after the label. */
+  optional?: UndComboboxElement['optional'];
+  /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, shows a status icon and `status-message`. */
+  status?: UndComboboxElement['status'];
+  /** Message shown for `status`. */
+  statusMessage?: UndComboboxElement['statusMessage'];
+  /** Where the status or error message sits: `attached` (default, tucked under the field), `detached`, or `tooltip` (only the icon). */
+  statusVariant?: UndComboboxElement['statusVariant'];
   /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
   value?: UndComboboxElement['value'];
   /** Visible label text, shown above the input as on `und-text-field`. It is also the accessible name; a `<label for>`, `aria-labelledby` or `aria-label` on the element works too. */

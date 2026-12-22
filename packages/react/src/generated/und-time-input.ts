@@ -8,7 +8,11 @@ import type { UndTimeInput as UndTimeInputElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndTimeInputProps
-  extends Omit<HTMLAttributes<UndTimeInputElement>, 'value' | 'defaultValue' | 'min' | 'max' | 'step' | 'locale' | 'hourCycle' | 'size' | 'readOnly' | 'placeholder' | 'autocomplete' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onUndChange' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndTimeInputElement>, 'clearable' | 'seconds' | 'value' | 'defaultValue' | 'min' | 'max' | 'step' | 'locale' | 'hourCycle' | 'size' | 'readOnly' | 'placeholder' | 'autocomplete' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onUndChange' | 'onInput' | 'onChange'> {
+  /** Shows a clear button while the field has a value. */
+  clearable?: UndTimeInputElement['clearable'];
+  /** Shows and accepts seconds. The value is then `HH:MM:SS`. */
+  seconds?: UndTimeInputElement['seconds'];
   /** The time, `HH:MM` (24-hour), or empty. */
   value?: UndTimeInputElement['value'];
   /** Value restored on form reset (defaults to the initial `value`). */
@@ -39,7 +43,7 @@ export interface UndTimeInputProps
   error?: UndTimeInputElement['error'];
   /** Requires a value before the form submits (native constraint validation). */
   required?: UndTimeInputElement['required'];
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   optional?: UndTimeInputElement['optional'];
   /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
   disabled?: UndTimeInputElement['disabled'];

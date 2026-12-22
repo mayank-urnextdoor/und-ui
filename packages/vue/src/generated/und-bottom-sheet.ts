@@ -15,6 +15,8 @@ export const UndBottomSheet = defineComponent({
     snapPoints: { type: null as unknown as PropType<UndBottomSheetElement['snapPoints']>, default: undefined },
     /** Index into `snap-points` of the current height. */
     snap: { type: Number as PropType<UndBottomSheetElement['snap']>, default: undefined },
+    /** Height budget without snap points: `hug` (fits the content, at most 92% of the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset keeps the drawer size (`--und-drawer-size`, 50% of the viewport). */
+    height: { type: String as PropType<UndBottomSheetElement['height']>, default: undefined },
     /** Accessible name of the resize handle (shown only with several snap points). */
     handleLabel: { type: String as PropType<UndBottomSheetElement['handleLabel']>, default: undefined },
     /** The edge the drawer is attached to. `start` and `end` follow the text direction. */
@@ -23,8 +25,18 @@ export const UndBottomSheet = defineComponent({
     open: { type: Boolean as PropType<UndBottomSheetElement['open']>, default: undefined },
     /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
     modal: { type: Boolean as PropType<UndBottomSheetElement['modal']>, default: undefined },
-    /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+    /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. `fullscreen` fills the viewport (the same as `size="full"`). */
     variant: { type: String as PropType<UndBottomSheetElement['variant']>, default: undefined },
+    /** What the dialog asks of the user, which sets how it can be dismissed: `info` (default: Escape, backdrop and close button), `form` (Escape and the close button; a stray backdrop click does not lose the input) or `required` (no close button, Escape and backdrop do nothing: the user must pick an action). An explicit `closedby` wins. */
+    purpose: { type: String as PropType<UndBottomSheetElement['purpose']>, default: undefined },
+    /** Renders the open dialog in the page flow as a static preview (docs, showcases): never modal, no backdrop, no focus move, Escape and outside presses do nothing. Not for production flows. */
+    inline: { type: Boolean as PropType<UndBottomSheetElement['inline']>, default: undefined },
+    /** Draws a hairline between the header (title and description) and the body. */
+    headerDivider: { type: Boolean as PropType<UndBottomSheetElement['headerDivider']>, default: undefined },
+    /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
+    width: { type: String as PropType<UndBottomSheetElement['width']>, default: undefined },
+    /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */
+    maxHeight: { type: String as PropType<UndBottomSheetElement['maxHeight']>, default: undefined },
     /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
     size: { type: String as PropType<UndBottomSheetElement['size']>, default: undefined },
     /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
@@ -33,7 +45,7 @@ export const UndBottomSheet = defineComponent({
     label: { type: String as PropType<UndBottomSheetElement['label']>, default: undefined },
     /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
     description: { type: String as PropType<UndBottomSheetElement['description']>, default: undefined },
-    /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+    /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the title. */
     initialFocus: { type: String as PropType<UndBottomSheetElement['initialFocus']>, default: undefined },
     /** Accessible name of the close button. */
     closeLabel: { type: String as PropType<UndBottomSheetElement['closeLabel']>, default: undefined },

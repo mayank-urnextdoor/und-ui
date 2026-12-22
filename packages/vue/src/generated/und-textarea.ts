@@ -35,6 +35,8 @@ export const UndTextarea = defineComponent({
     minLength: { type: Number as PropType<UndTextareaElement['minLength']>, default: undefined },
     /** Maximum length (native, counted in UTF-16 code units). */
     maxLength: { type: Number as PropType<UndTextareaElement['maxLength']>, default: undefined },
+    /** Shows a spinner inside the box and marks the textarea `aria-busy`. */
+    loading: { type: Boolean as PropType<UndTextareaElement['loading']>, default: undefined },
     /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
     label: { type: String as PropType<UndTextareaElement['label']>, default: undefined },
     /** Help text under the label, referenced by `aria-describedby`. */
@@ -43,7 +45,7 @@ export const UndTextarea = defineComponent({
     error: { type: String as PropType<UndTextareaElement['error']>, default: undefined },
     /** Requires a value before the form submits (native constraint validation). */
     required: { type: Boolean as PropType<UndTextareaElement['required']>, default: undefined },
-    /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+    /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
     optional: { type: Boolean as PropType<UndTextareaElement['optional']>, default: undefined },
     /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
     disabled: { type: Boolean as PropType<UndTextareaElement['disabled']>, default: undefined },

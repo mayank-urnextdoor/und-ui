@@ -62,7 +62,25 @@ export class UndDateInput {
     return this.#el.locale;
   }
 
-  /** `locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`. */
+  /** Shows a clear button while the field has a value. */
+  @Input({ transform: booleanAttribute })
+  set clearable(value: boolean) {
+    this.#el.clearable = value;
+  }
+  get clearable(): UndDateInputElement['clearable'] {
+    return this.#el.clearable;
+  }
+
+  /** Formats the date shown while the field is not focused. Receives `YYYY-MM-DD`. Typing still uses the locale text. */
+  @Input()
+  set formatDate(value: UndDateInputElement['formatDate']) {
+    this.#el.formatDate = value;
+  }
+  get formatDate(): UndDateInputElement['formatDate'] {
+    return this.#el.formatDate;
+  }
+
+  /** `locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`. `date` (`Mar 21, 2026`), `date_long` (`March 21, 2026`), `date_weekday` (`Sat, Mar 21, 2026`) and `system_date` (`2026-03-21`) are display formats: the field shows them while it is not focused and switches to the editable locale text on focus. */
   @Input()
   set format(value: UndDateInputElement['format']) {
     this.#el.format = value;
@@ -170,7 +188,7 @@ export class UndDateInput {
     return this.#el.required;
   }
 
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   @Input({ transform: booleanAttribute })
   set optional(value: boolean) {
     this.#el.optional = value;

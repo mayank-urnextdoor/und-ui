@@ -26,6 +26,15 @@ export class UndRichTextEditor {
     return this.#el.label;
   }
 
+  /** Help text under the label (read as the editing area's description). */
+  @Input()
+  set description(value: UndRichTextEditorElement['description']) {
+    this.#el.description = value;
+  }
+  get description(): UndRichTextEditorElement['description'] {
+    return this.#el.description;
+  }
+
   /** Text shown while the editor is empty. */
   @Input()
   set placeholder(value: UndRichTextEditorElement['placeholder']) {

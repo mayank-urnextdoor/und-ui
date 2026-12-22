@@ -19,7 +19,7 @@ export const UndFormField = defineComponent({
     error: { type: String as PropType<UndFormFieldElement['error']>, default: undefined },
     /** Marks the control required (also sets `required` on a native control). */
     required: { type: Boolean as PropType<UndFormFieldElement['required']>, default: undefined },
-    /** Shows an "(optional)" marker after the label. */
+    /** Shows an "Optional" marker after the label. */
     optional: { type: Boolean as PropType<UndFormFieldElement['optional']>, default: undefined },
     /** Non-blocking status: `warning` or `success` (or `error`, which marks the control invalid without a custom validity message). A non-empty `error` always wins. */
     status: { type: String as PropType<UndFormFieldElement['status']>, default: undefined },

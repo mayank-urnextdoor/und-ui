@@ -7,11 +7,13 @@ import '@und-ui/core/clickable-card.js';
 import type { UndClickableCard as UndClickableCardElement } from '@und-ui/core';
 
 export interface UndClickableCardProps
-  extends Omit<HTMLAttributes<UndClickableCardElement>, 'disabled' | 'variant' | 'elevation' | 'headingLevel' | 'href' | 'target' | 'rel'> {
+  extends Omit<HTMLAttributes<UndClickableCardElement>, 'disabled' | 'variant' | 'padding' | 'elevation' | 'headingLevel' | 'href' | 'target' | 'rel'> {
   /** Disables the card. A button is disabled natively; a link is not rendered. */
   disabled?: UndClickableCardElement['disabled'];
   /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
   variant?: UndClickableCardElement['variant'];
+  /** Inner padding as a space step (`0`, `0.5`, `1` ... `10`), the same scale as `und-stack`. Unset keeps `--und-card-padding`. */
+  padding?: UndClickableCardElement['padding'];
   /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
   elevation?: UndClickableCardElement['elevation'];
   /** Level of the heading (1 to 6), so the card fits the page outline. */

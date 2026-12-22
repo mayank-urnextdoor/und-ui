@@ -7,7 +7,7 @@ import '@und-ui/core/avatar.js';
 import type { UndAvatar as UndAvatarElement } from '@und-ui/core';
 
 export interface UndAvatarProps
-  extends Omit<HTMLAttributes<UndAvatarElement>, 'src' | 'name' | 'size' | 'shape' | 'status' | 'statusLabel' | 'decorative' | 'loading' | 'referrerPolicy'> {
+  extends Omit<HTMLAttributes<UndAvatarElement>, 'src' | 'name' | 'size' | 'shape' | 'status' | 'statusLabel' | 'decorative' | 'fallbackSrc' | 'href' | 'target' | 'rel' | 'interactive' | 'tooltip' | 'loading' | 'referrerPolicy' | 'drawInitials'> {
   /** Image URL. Loaded lazily; on error the initials are shown. Only http(s), blob, `data:image/...` and relative URLs are loaded (see `setAllowedUrlSchemes()`). */
   src?: UndAvatarElement['src'];
   /** Name of the person or entity: the accessible name and the source of the initials. */
@@ -22,10 +22,23 @@ export interface UndAvatarProps
   statusLabel?: UndAvatarElement['statusLabel'];
   /** Hides the avatar from assistive technology (it sits next to a visible name). */
   decorative?: UndAvatarElement['decorative'];
+  /** Image tried when `src` fails to load; the initials show when it fails too. */
+  fallbackSrc?: UndAvatarElement['fallbackSrc'];
+  /** Makes the avatar a link to this URL (named by `name`). */
+  href?: UndAvatarElement['href'];
+  /** Link target (with `href`). A new-context target adds `noopener noreferrer`. */
+  target?: UndAvatarElement['target'];
+  /** Link `rel` (with `href`). */
+  rel?: UndAvatarElement['rel'];
+  /** Makes the avatar a button (named by `name`); listen for `click`. */
+  interactive?: UndAvatarElement['interactive'];
+  /** Tooltip on hover and keyboard focus: the name when the attribute is present and empty, otherwise its text. Omit it for no tooltip. */
+  tooltip?: UndAvatarElement['tooltip'];
   /** Image loading strategy. */
   loading?: UndAvatarElement['loading'];
   /** Referrer policy for the image request. */
   referrerPolicy?: UndAvatarElement['referrerPolicy'];
+  drawInitials?: UndAvatarElement['drawInitials'];
   ref?: Ref<UndAvatarElement>;
 }
 

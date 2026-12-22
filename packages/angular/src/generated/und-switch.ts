@@ -17,6 +17,24 @@ import type { UndSwitch as UndSwitchElement } from '@und-ui/core';
 export class UndSwitch {
   readonly #el: UndSwitchElement = inject<ElementRef<UndSwitchElement>>(ElementRef).nativeElement;
 
+  /** Which side of the switch the label sits on: `end` (default) or `start`. */
+  @Input()
+  set labelPosition(value: UndSwitchElement['labelPosition']) {
+    this.#el.labelPosition = value;
+  }
+  get labelPosition(): UndSwitchElement['labelPosition'] {
+    return this.#el.labelPosition;
+  }
+
+  /** `hug` (default) keeps the label next to the switch; `spread` pushes the label and the switch to opposite ends of the row (settings lists). */
+  @Input()
+  set labelSpacing(value: UndSwitchElement['labelSpacing']) {
+    this.#el.labelSpacing = value;
+  }
+  get labelSpacing(): UndSwitchElement['labelSpacing'] {
+    return this.#el.labelSpacing;
+  }
+
   /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
   @Input({ transform: booleanAttribute })
   set checked(value: boolean) {
@@ -80,7 +98,7 @@ export class UndSwitch {
     return this.#el.required;
   }
 
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   @Input({ transform: booleanAttribute })
   set optional(value: boolean) {
     this.#el.optional = value;

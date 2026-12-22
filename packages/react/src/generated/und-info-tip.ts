@@ -11,7 +11,7 @@ export interface UndInfoTipProps
   extends Omit<HTMLAttributes<UndInfoTipElement>, 'label' | 'placement' | 'size' | 'open' | 'onUndOpenChange'> {
   /** Accessible name of the button and the popover (localise it). */
   label?: UndInfoTipElement['label'];
-  /** Preferred side of the popover relative to the button. */
+  /** Preferred side of the bubble relative to the button (default `top`). */
   placement?: UndInfoTipElement['placement'];
   /** Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px). The hit area stays at least 24px. */
   size?: UndInfoTipElement['size'];

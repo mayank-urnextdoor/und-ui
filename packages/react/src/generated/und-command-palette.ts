@@ -8,13 +8,19 @@ import type { UndCommandPalette as UndCommandPaletteElement } from '@und-ui/core
 import { type UndEvent } from './shared.js';
 
 export interface UndCommandPaletteProps
-  extends Omit<HTMLAttributes<UndCommandPaletteElement>, 'commands' | 'filter' | 'hints' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'emptyLabel' | 'hotkey' | 'hotkeyCombo' | 'label' | 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndSelect' | 'onUndQueryChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndCommandPaletteElement>, 'inline' | 'value' | 'commands' | 'filter' | 'hints' | 'hintItems' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'emptyLabel' | 'hotkey' | 'hotkeyCombo' | 'label' | 'open' | 'modal' | 'variant' | 'purpose' | 'headerDivider' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndSelect' | 'onUndQueryChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  /** Renders the palette in the page flow, always open, instead of as a modal dialog. Choosing a command fires `und-select` and keeps it open. */
+  inline?: UndCommandPaletteElement['inline'];
+  /** The current choice in picker mode: the command with this value shows a check mark and is active when the palette opens. */
+  value?: UndCommandPaletteElement['value'];
   /** The commands, instead of `<option>` children. */
   commands?: UndCommandPaletteElement['commands'];
   /** Decides which commands match the typed text. Defaults to defaultPaletteFilter. */
   filter?: UndCommandPaletteElement['filter'];
   /** Texts of the footer hints. */
   hints?: UndCommandPaletteElement['hints'];
+  /** Replaces the footer hints with your own key caps and labels, such as `[{ keys: ['↵'], label: 'Ask' }]`. */
+  hintItems?: UndCommandPaletteElement['hintItems'];
   /** Builds the spoken result count ("3 results"), announced as the search text changes. */
   resultCountLabel?: UndCommandPaletteElement['resultCountLabel'];
   /** Placeholder of the search field. */
@@ -33,15 +39,23 @@ export interface UndCommandPaletteProps
   open?: UndCommandPaletteElement['open'];
   /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
   modal?: UndCommandPaletteElement['modal'];
-  /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+  /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. `fullscreen` fills the viewport (the same as `size="full"`). */
   variant?: UndCommandPaletteElement['variant'];
+  /** What the dialog asks of the user, which sets how it can be dismissed: `info` (default: Escape, backdrop and close button), `form` (Escape and the close button; a stray backdrop click does not lose the input) or `required` (no close button, Escape and backdrop do nothing: the user must pick an action). An explicit `closedby` wins. */
+  purpose?: UndCommandPaletteElement['purpose'];
+  /** Draws a hairline between the header (title and description) and the body. */
+  headerDivider?: UndCommandPaletteElement['headerDivider'];
+  /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
+  width?: UndCommandPaletteElement['width'];
+  /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */
+  maxHeight?: UndCommandPaletteElement['maxHeight'];
   /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
   size?: UndCommandPaletteElement['size'];
   /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
   closedBy?: UndCommandPaletteElement['closedBy'];
   /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
   description?: UndCommandPaletteElement['description'];
-  /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+  /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the title. */
   initialFocus?: UndCommandPaletteElement['initialFocus'];
   /** Accessible name of the close button. */
   closeLabel?: UndCommandPaletteElement['closeLabel'];

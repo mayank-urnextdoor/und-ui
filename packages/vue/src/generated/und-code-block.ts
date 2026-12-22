@@ -13,8 +13,10 @@ export const UndCodeBlock = defineComponent({
     ...nativeListenerProps,
     /** The code as a string. Wins over the element's text. */
     code: { type: String as PropType<UndCodeBlockElement['code']>, default: undefined },
-    /** Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar, and exposed to styles and a future highlighter; it does not change how the code is rendered in v1. */
+    /** Language name (`ts`, `json`, `bash`...). Reflected, shown in the toolbar and used by the built-in highlighter (unknown languages stay plain text). */
     language: { type: String as PropType<UndCodeBlockElement['language']>, default: undefined },
+    /** Hides the language name in the header (the code is still highlighted). */
+    hideLanguage: { type: Boolean as PropType<UndCodeBlockElement['hideLanguage']>, default: undefined },
     /** Title shown in the header (a file name, "Example"), before the language (which is not added again when the title already ends with it). */
     heading: { type: String as PropType<UndCodeBlockElement['heading']>, default: undefined },
     /** Code size: `md` (default, 14 px) or `sm` (12 px). */

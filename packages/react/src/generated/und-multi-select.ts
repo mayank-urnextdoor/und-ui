@@ -8,7 +8,35 @@ import type { UndMultiSelect as UndMultiSelectElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndMultiSelectProps
-  extends Omit<HTMLAttributes<UndMultiSelectElement>, 'value' | 'options' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'tokens' | 'summaryMax' | 'selectedMessage' | 'removeLabel' | 'onInput' | 'onChange' | 'onUndOpenChange'> {
+  extends Omit<HTMLAttributes<UndMultiSelectElement>, 'presentation' | 'variant' | 'labelHidden' | 'optional' | 'status' | 'statusMessage' | 'statusVariant' | 'selectAll' | 'selectAllLabel' | 'search' | 'searchLabel' | 'searchPlaceholder' | 'noResultsText' | 'triggerDisplay' | 'value' | 'options' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'tokens' | 'summaryMax' | 'selectedMessage' | 'removeLabel' | 'onInput' | 'onChange' | 'onUndOpenChange'> {
+  /** Where the list opens: `popover` (default), `bottom-sheet` (a sheet from the bottom edge, where the list or the search field owns the keyboard) or `adaptive` (a sheet on a narrow screen with a coarse pointer). */
+  presentation?: UndMultiSelectElement['presentation'];
+  /** Look of the trigger: `default` (bordered field) or `ghost` (borderless, sized to its text, for toolbars). */
+  variant?: UndMultiSelectElement['variant'];
+  /** Hides the label (and description) visually; the label stays the accessible name. */
+  labelHidden?: UndMultiSelectElement['labelHidden'];
+  /** Shows an "optional" marker after the label. */
+  optional?: UndMultiSelectElement['optional'];
+  /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, swaps the chevron for a status icon and shows `status-message`. */
+  status?: UndMultiSelectElement['status'];
+  /** Message shown for `status`. */
+  statusMessage?: UndMultiSelectElement['statusMessage'];
+  /** Where the status or error message sits: `attached` (default), `detached`, or `tooltip` (only the icon; the message is its tooltip and part of the trigger's description). */
+  statusVariant?: UndMultiSelectElement['statusVariant'];
+  /** Adds a "Select all" option at the top of the list. It is checked when every enabled option is chosen and mixed when some are. */
+  selectAll?: UndMultiSelectElement['selectAll'];
+  /** Text of the "Select all" option. */
+  selectAllLabel?: UndMultiSelectElement['selectAllLabel'];
+  /** Adds a search field at the top of the popup that filters the options by label. Focus moves into it when the popup opens. */
+  search?: UndMultiSelectElement['search'];
+  /** Accessible name of the search field. */
+  searchLabel?: UndMultiSelectElement['searchLabel'];
+  /** Placeholder of the search field. */
+  searchPlaceholder?: UndMultiSelectElement['searchPlaceholder'];
+  /** Text shown when the search matches no option. */
+  noResultsText?: UndMultiSelectElement['noResultsText'];
+  /** What the trigger shows: `auto` (labels up to `summary-max`, then a count), `count`, `labels` (every label, truncated) or `badges`. */
+  triggerDisplay?: UndMultiSelectElement['triggerDisplay'];
   /** The chosen values. Until it is set, options marked `selected` are the chosen ones. */
   value?: UndMultiSelectElement['value'];
   /** Options as data. When set, light-DOM options are ignored. */

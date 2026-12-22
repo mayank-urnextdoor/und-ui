@@ -8,7 +8,9 @@ import type { UndDateRangeInput as UndDateRangeInputElement } from '@und-ui/core
 import { type UndEvent } from './shared.js';
 
 export interface UndDateRangeInputProps
-  extends Omit<HTMLAttributes<UndDateRangeInputElement>, 'start' | 'end' | 'defaultStart' | 'defaultEnd' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'placeholder' | 'weekStart' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onUndChange' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndDateRangeInputElement>, 'clearable' | 'start' | 'end' | 'defaultStart' | 'defaultEnd' | 'min' | 'max' | 'locale' | 'format' | 'size' | 'readOnly' | 'placeholder' | 'weekStart' | 'months' | 'isDateDisabled' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onUndChange' | 'onInput' | 'onChange'> {
+  /** Shows a clear button while the range is set. */
+  clearable?: UndDateRangeInputElement['clearable'];
   /** Range start, `YYYY-MM-DD`, or empty. */
   start?: UndDateRangeInputElement['start'];
   /** Range end, `YYYY-MM-DD`, or empty. */
@@ -45,7 +47,7 @@ export interface UndDateRangeInputProps
   error?: UndDateRangeInputElement['error'];
   /** Requires a value before the form submits (native constraint validation). */
   required?: UndDateRangeInputElement['required'];
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   optional?: UndDateRangeInputElement['optional'];
   /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
   disabled?: UndDateRangeInputElement['disabled'];

@@ -11,6 +11,10 @@ export const UndTimeInput = defineComponent({
   name: 'UndTimeInput',
   props: {
     ...nativeListenerProps,
+    /** Shows a clear button while the field has a value. */
+    clearable: { type: Boolean as PropType<UndTimeInputElement['clearable']>, default: undefined },
+    /** Shows and accepts seconds. The value is then `HH:MM:SS`. */
+    seconds: { type: Boolean as PropType<UndTimeInputElement['seconds']>, default: undefined },
     /** The time, `HH:MM` (24-hour), or empty. */
     value: { type: String as PropType<UndTimeInputElement['value']>, default: undefined },
     /** Value restored on form reset (defaults to the initial `value`). */
@@ -41,7 +45,7 @@ export const UndTimeInput = defineComponent({
     error: { type: String as PropType<UndTimeInputElement['error']>, default: undefined },
     /** Requires a value before the form submits (native constraint validation). */
     required: { type: Boolean as PropType<UndTimeInputElement['required']>, default: undefined },
-    /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+    /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
     optional: { type: Boolean as PropType<UndTimeInputElement['optional']>, default: undefined },
     /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
     disabled: { type: Boolean as PropType<UndTimeInputElement['disabled']>, default: undefined },

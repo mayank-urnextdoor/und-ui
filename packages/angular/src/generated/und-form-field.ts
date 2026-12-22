@@ -50,7 +50,7 @@ export class UndFormField {
     return this.#el.required;
   }
 
-  /** Shows an "(optional)" marker after the label. */
+  /** Shows an "Optional" marker after the label. */
   @Input({ transform: booleanAttribute })
   set optional(value: boolean) {
     this.#el.optional = value;

@@ -206,7 +206,7 @@ export class UndTextField {
     return this.#el.required;
   }
 
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   @Input({ transform: booleanAttribute })
   set optional(value: boolean) {
     this.#el.optional = value;

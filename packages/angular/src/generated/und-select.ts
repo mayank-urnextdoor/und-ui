@@ -17,6 +17,96 @@ import type { UndSelect as UndSelectElement } from '@und-ui/core';
 export class UndSelect {
   readonly #el: UndSelectElement = inject<ElementRef<UndSelectElement>>(ElementRef).nativeElement;
 
+  /** Where the custom listbox opens: `popover` (default), `bottom-sheet` (a sheet from the bottom edge, where the list owns the keyboard) or `adaptive` (a sheet on a narrow screen with a coarse pointer). */
+  @Input()
+  set presentation(value: UndSelectElement['presentation']) {
+    this.#el.presentation = value;
+  }
+  get presentation(): UndSelectElement['presentation'] {
+    return this.#el.presentation;
+  }
+
+  /** Look of the custom trigger: `default` (bordered field) or `ghost` (borderless, sized to its text, for toolbars). */
+  @Input()
+  set variant(value: UndSelectElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndSelectElement['variant'] {
+    return this.#el.variant;
+  }
+
+  /** Hides the label (and description) visually; the label stays the accessible name. */
+  @Input({ transform: booleanAttribute })
+  set labelHidden(value: boolean) {
+    this.#el.labelHidden = value;
+  }
+  get labelHidden(): UndSelectElement['labelHidden'] {
+    return this.#el.labelHidden;
+  }
+
+  /** Shows an "optional" marker after the label. */
+  @Input({ transform: booleanAttribute })
+  set optional(value: boolean) {
+    this.#el.optional = value;
+  }
+  get optional(): UndSelectElement['optional'] {
+    return this.#el.optional;
+  }
+
+  /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, swaps the chevron for a status icon and shows `status-message`. */
+  @Input()
+  set status(value: UndSelectElement['status']) {
+    this.#el.status = value;
+  }
+  get status(): UndSelectElement['status'] {
+    return this.#el.status;
+  }
+
+  /** Message shown for `status`. */
+  @Input()
+  set statusMessage(value: UndSelectElement['statusMessage']) {
+    this.#el.statusMessage = value;
+  }
+  get statusMessage(): UndSelectElement['statusMessage'] {
+    return this.#el.statusMessage;
+  }
+
+  /** Where the status or error message sits: `attached` (default, tucked under the trigger), `detached`, or `tooltip` (only the icon; the status message is its tooltip and part of the trigger's description). */
+  @Input()
+  set statusVariant(value: UndSelectElement['statusVariant']) {
+    this.#el.statusVariant = value;
+  }
+  get statusVariant(): UndSelectElement['statusVariant'] {
+    return this.#el.statusVariant;
+  }
+
+  /** Shows a clear button while a non-empty option is selected (custom mode). Clearing selects the option with an empty value, or none. */
+  @Input({ transform: booleanAttribute })
+  set clearable(value: boolean) {
+    this.#el.clearable = value;
+  }
+  get clearable(): UndSelectElement['clearable'] {
+    return this.#el.clearable;
+  }
+
+  /** Accessible name of the clear button. */
+  @Input()
+  set clearLabel(value: UndSelectElement['clearLabel']) {
+    this.#el.clearLabel = value;
+  }
+  get clearLabel(): UndSelectElement['clearLabel'] {
+    return this.#el.clearLabel;
+  }
+
+  /** How the custom trigger shows an option with a `data-description`: `label` (default, the label only), `inline` (label and description on one line) or `stacked` (the description on a second line). */
+  @Input()
+  set valueLayout(value: UndSelectElement['valueLayout']) {
+    this.#el.valueLayout = value;
+  }
+  get valueLayout(): UndSelectElement['valueLayout'] {
+    return this.#el.valueLayout;
+  }
+
   /** `auto` chooses per browser; `native` always keeps the native select; `custom` always renders the ARIA listbox. */
   @Input()
   set mode(value: UndSelectElement['mode']) {

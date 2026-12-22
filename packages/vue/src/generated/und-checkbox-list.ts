@@ -11,6 +11,8 @@ export const UndCheckboxList = defineComponent({
   name: 'UndCheckboxList',
   props: {
     ...nativeListenerProps,
+    /** Draws a hairline between rows. */
+    dividers: { type: Boolean as PropType<UndCheckboxListElement['dividers']>, default: undefined },
     /** Visible group label (referenced by `aria-labelledby`). */
     label: { type: String as PropType<UndCheckboxListElement['label']>, default: undefined },
     /** Help text for the group, referenced by `aria-describedby`. */

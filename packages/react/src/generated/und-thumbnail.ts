@@ -8,11 +8,13 @@ import type { UndThumbnail as UndThumbnailElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndThumbnailProps
-  extends Omit<HTMLAttributes<UndThumbnailElement>, 'src' | 'alt' | 'ratio' | 'fit' | 'loading' | 'busy' | 'disabled' | 'removable' | 'showRemoveOn' | 'removeLabel' | 'onUndLoad' | 'onUndError' | 'onUndRemove'> {
+  extends Omit<HTMLAttributes<UndThumbnailElement>, 'src' | 'alt' | 'label' | 'ratio' | 'fit' | 'loading' | 'busy' | 'disabled' | 'removable' | 'showRemoveOn' | 'removeLabel' | 'onUndLoad' | 'onUndError' | 'onUndRemove'> {
   /** Image URL. Only http(s), blob, `data:image/...` and relative URLs load. */
   src?: UndThumbnailElement['src'];
   /** Text alternative. Required; `""` marks the image decorative. */
   alt?: UndThumbnailElement['alt'];
+  /** Accessible name when there is no `alt` (a placeholder or file chip, for example the file name). Shown to assistive technology only. */
+  label?: UndThumbnailElement['label'];
   /** Aspect ratio as `16/9`, `4:3` or a number (width over height). Default 1. */
   ratio?: UndThumbnailElement['ratio'];
   /** How the image fills the box. */

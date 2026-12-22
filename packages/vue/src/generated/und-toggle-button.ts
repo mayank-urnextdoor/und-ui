@@ -37,6 +37,10 @@ export const UndToggleButton = defineComponent({
     value: { type: String as PropType<UndToggleButtonElement['value']>, default: undefined },
     /** Stretches the button to the inline size of its container. */
     fullWidth: { type: Boolean as PropType<UndToggleButtonElement['fullWidth']>, default: undefined },
+    /** Resting elevation for a floating button (such as a floating action button): `low`, `med` or `high` take the matching shadow token. For a floating group, set `elevation` on `und-button-group` instead. */
+    elevation: { type: String as PropType<UndToggleButtonElement['elevation']>, default: undefined },
+    /** Draws an icon-only button: square, no inline padding, the icon at the icon size of the button size. Name it with `label`. (`und-icon-button` is always icon-only.) */
+    iconOnly: { type: Boolean as PropType<UndToggleButtonElement['iconOnly']>, default: undefined },
     /** Pressed state of a toggle button. Setting it also exposes `aria-pressed`. */
     pressed: { type: Boolean as PropType<UndToggleButtonElement['pressed']>, default: undefined },
     /** Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */

@@ -67,4 +67,22 @@ export class UndMenuItem {
   get keepOpen(): UndMenuItemElement['keepOpen'] {
     return this.#el.keepOpen;
   }
+
+  /** Secondary text under the label (plain text), announced as the item's description. */
+  @Input()
+  set description(value: UndMenuItemElement['description']) {
+    this.#el.description = value;
+  }
+  get description(): UndMenuItemElement['description'] {
+    return this.#el.description;
+  }
+
+  /** `destructive` colours the label, description and icon as a dangerous action. The hover and focus fill stay neutral. */
+  @Input()
+  set variant(value: UndMenuItemElement['variant']) {
+    this.#el.variant = value;
+  }
+  get variant(): UndMenuItemElement['variant'] {
+    return this.#el.variant;
+  }
 }

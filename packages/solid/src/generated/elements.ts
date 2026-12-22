@@ -6,7 +6,7 @@
 // The import is aliased: inside the augmentation an unaliased JSX resolves to
 // the augmenting namespace, so tsc drops the import from the emitted .d.ts.
 import type { JSX as SolidJSX } from '@solidjs/web/jsx-runtime';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndCenter as UndCenterElement, UndChatComposer as UndChatComposerElement, UndChatLayout as UndChatLayoutElement, UndChatMessage as UndChatMessageElement, UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCitation as UndCitationElement, UndClickableCard as UndClickableCardElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndContextMenu as UndContextMenuElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFileInput as UndFileInputElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndHoverCard as UndHoverCardElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndIndicator as UndIndicatorElement, UndInfoTip as UndInfoTipElement, UndInputGroup as UndInputGroupElement, UndItem as UndItemElement, UndKbd as UndKbdElement, UndLayout as UndLayoutElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndList as UndListElement, UndListItem as UndListItemElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMobileNav as UndMobileNavElement, UndMoreMenu as UndMoreMenuElement, UndMultiSelect as UndMultiSelectElement, UndNavIcon as UndNavIconElement, UndNavItem as UndNavItemElement, UndNavMenu as UndNavMenuElement, UndNavMenuItem as UndNavMenuItemElement, UndNumberInput as UndNumberInputElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndPowerSearch as UndPowerSearchElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSegmentedControl as UndSegmentedControlElement, UndSegmentedControlItem as UndSegmentedControlItemElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSnapPaging as UndSnapPagingElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndStep as UndStepElement, UndStepper as UndStepperElement, UndSwipe as UndSwipeElement, UndSwipeAction as UndSwipeActionElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimeInput as UndTimeInputElement, UndTimer as UndTimerElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButton as UndToggleButtonElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndAvatarGroupOverflow as UndAvatarGroupOverflowElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndCenter as UndCenterElement, UndChatComposer as UndChatComposerElement, UndChatComposerDrawer as UndChatComposerDrawerElement, UndChatDictationButton as UndChatDictationButtonElement, UndChatLayout as UndChatLayoutElement, UndChatLayoutScrollButton as UndChatLayoutScrollButtonElement, UndChatMessage as UndChatMessageElement, UndChatMessageBubble as UndChatMessageBubbleElement, UndChatMessageList as UndChatMessageListElement, UndChatMessageMetadata as UndChatMessageMetadataElement, UndChatSendButton as UndChatSendButtonElement, UndChatSystemMessage as UndChatSystemMessageElement, UndChatTokenizedText as UndChatTokenizedTextElement, UndChatToolCalls as UndChatToolCallsElement, UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCitation as UndCitationElement, UndClickableCard as UndClickableCardElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCodeDiff as UndCodeDiffElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndCommentPin as UndCommentPinElement, UndComplexSelect as UndComplexSelectElement, UndContextMenu as UndContextMenuElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFileInput as UndFileInputElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndHoverCard as UndHoverCardElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndIndicator as UndIndicatorElement, UndInfoTip as UndInfoTipElement, UndInputGroup as UndInputGroupElement, UndItem as UndItemElement, UndKbd as UndKbdElement, UndLayout as UndLayoutElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndList as UndListElement, UndListInput as UndListInputElement, UndListItem as UndListItemElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMobileNav as UndMobileNavElement, UndMoreMenu as UndMoreMenuElement, UndMultiSelect as UndMultiSelectElement, UndNavIcon as UndNavIconElement, UndNavItem as UndNavItemElement, UndNavMenu as UndNavMenuElement, UndNavMenuItem as UndNavMenuItemElement, UndNumberInput as UndNumberInputElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndOverlay as UndOverlayElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndPowerSearch as UndPowerSearchElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSegmentedControl as UndSegmentedControlElement, UndSegmentedControlItem as UndSegmentedControlItemElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSelectableCardGroup as UndSelectableCardGroupElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSnapPaging as UndSnapPagingElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndStep as UndStepElement, UndStepper as UndStepperElement, UndSwipe as UndSwipeElement, UndSwipeAction as UndSwipeActionElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimeInput as UndTimeInputElement, UndTimer as UndTimerElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButton as UndToggleButtonElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTransferList as UndTransferListElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 
 declare module '@solidjs/web/jsx-runtime' {
   namespace JSX {
@@ -18,6 +18,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `divided` separates items with hairlines; `card` draws every item as its own card, 8px apart. */
         variant?: UndAccordionElement['variant'];
         'prop:variant'?: UndAccordionElement['variant'];
+        /** Header spacing of divided rows: `compact` (4px), `balanced` (8px, the default) or `spacious` (12px), as Astryx CollapsibleGroup density. */
+        density?: UndAccordionElement['density'];
+        'prop:density'?: UndAccordionElement['density'];
       };
       'und-alert': SolidJSX.HTMLAttributes<UndAlertElement> & {
         /** Color intent and default icon. */
@@ -88,12 +91,32 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Hides the avatar from assistive technology (it sits next to a visible name). */
         decorative?: boolean;
         'prop:decorative'?: UndAvatarElement['decorative'];
+        /** Image tried when `src` fails to load; the initials show when it fails too. */
+        'fallback-src'?: UndAvatarElement['fallbackSrc'];
+        'prop:fallbackSrc'?: UndAvatarElement['fallbackSrc'];
+        /** Makes the avatar a link to this URL (named by `name`). */
+        href?: UndAvatarElement['href'];
+        'prop:href'?: UndAvatarElement['href'];
+        /** Link target (with `href`). A new-context target adds `noopener noreferrer`. */
+        target?: UndAvatarElement['target'];
+        'prop:target'?: UndAvatarElement['target'];
+        /** Link `rel` (with `href`). */
+        rel?: UndAvatarElement['rel'];
+        'prop:rel'?: UndAvatarElement['rel'];
+        /** Makes the avatar a button (named by `name`); listen for `click`. */
+        interactive?: boolean;
+        'prop:interactive'?: UndAvatarElement['interactive'];
+        /** Tooltip on hover and keyboard focus: the name when the attribute is present and empty, otherwise its text. Omit it for no tooltip. */
+        tooltip?: UndAvatarElement['tooltip'];
+        'prop:tooltip'?: UndAvatarElement['tooltip'];
         /** Image loading strategy. */
         loading?: UndAvatarElement['loading'];
         'prop:loading'?: UndAvatarElement['loading'];
         /** Referrer policy for the image request. */
         referrerpolicy?: UndAvatarElement['referrerPolicy'];
         'prop:referrerPolicy'?: UndAvatarElement['referrerPolicy'];
+        drawInitials?: boolean;
+        'prop:drawInitials'?: UndAvatarElement['drawInitials'];
       };
       'und-avatar-group': SolidJSX.HTMLAttributes<UndAvatarGroupElement> & {
         /** Accessible name of the group, such as "Project members". */
@@ -111,6 +134,17 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Spoken text of the counter; `{count}` is replaced by the hidden count. */
         'more-label'?: UndAvatarGroupElement['moreLabel'];
         'prop:moreLabel'?: UndAvatarGroupElement['moreLabel'];
+      };
+      'und-avatar-group-overflow': SolidJSX.HTMLAttributes<UndAvatarGroupOverflowElement> & {
+        /** Number of people the group does not show. */
+        count?: UndAvatarGroupOverflowElement['count'];
+        'prop:count'?: UndAvatarGroupOverflowElement['count'];
+        /** Accessible name; `{count}` is replaced by the count (default `{count} more`). Localize it. */
+        label?: UndAvatarGroupOverflowElement['label'];
+        'prop:label'?: UndAvatarGroupOverflowElement['label'];
+        /** Renders the counter as a button (listen for `click`). */
+        interactive?: boolean;
+        'prop:interactive'?: UndAvatarGroupOverflowElement['interactive'];
       };
       'und-badge': SolidJSX.HTMLAttributes<UndBadgeElement> & {
         /** Color intent. */
@@ -154,9 +188,22 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `section` (default): square, for the top of a page or section. `card`: rounded, for a banner inside the page flow. */
         container?: UndBannerElement['container'];
         'prop:container'?: UndBannerElement['container'];
+        /** Secondary text under the heading (the default slot adds to it). */
+        description?: UndBannerElement['description'];
+        'prop:description'?: UndBannerElement['description'];
+        /** Adds a chevron button that shows and hides the `content` slot. */
+        collapsible?: boolean;
+        'prop:collapsible'?: UndBannerElement['collapsible'];
+        /** Whether the `content` slot is shown when `collapsible` (it always shows otherwise). */
+        open?: boolean;
+        'prop:open'?: UndBannerElement['open'];
+        /** Accessible name of the expand and collapse button (localise it). */
+        'expand-label'?: UndBannerElement['expandLabel'];
+        'prop:expandLabel'?: UndBannerElement['expandLabel'];
         /** Shadow depth (`none`, `low`, `med`, `high`), for a floating banner. */
         elevation?: UndBannerElement['elevation'];
         'prop:elevation'?: UndBannerElement['elevation'];
+        'onUnd-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
         'onUnd-dismiss'?: (event: CustomEvent<unknown>) => void;
       };
       'und-blockquote': SolidJSX.HTMLAttributes<UndBlockquoteElement> & {
@@ -171,6 +218,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Index into `snap-points` of the current height. */
         snap?: UndBottomSheetElement['snap'];
         'prop:snap'?: UndBottomSheetElement['snap'];
+        /** Height budget without snap points: `hug` (fits the content, at most 92% of the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset keeps the drawer size (`--und-drawer-size`, 50% of the viewport). */
+        height?: UndBottomSheetElement['height'];
+        'prop:height'?: UndBottomSheetElement['height'];
         /** Accessible name of the resize handle (shown only with several snap points). */
         'handle-label'?: UndBottomSheetElement['handleLabel'];
         'prop:handleLabel'?: UndBottomSheetElement['handleLabel'];
@@ -183,9 +233,24 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
         modal?: boolean;
         'prop:modal'?: UndBottomSheetElement['modal'];
-        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. `fullscreen` fills the viewport (the same as `size="full"`). */
         variant?: UndBottomSheetElement['variant'];
         'prop:variant'?: UndBottomSheetElement['variant'];
+        /** What the dialog asks of the user, which sets how it can be dismissed: `info` (default: Escape, backdrop and close button), `form` (Escape and the close button; a stray backdrop click does not lose the input) or `required` (no close button, Escape and backdrop do nothing: the user must pick an action). An explicit `closedby` wins. */
+        purpose?: UndBottomSheetElement['purpose'];
+        'prop:purpose'?: UndBottomSheetElement['purpose'];
+        /** Renders the open dialog in the page flow as a static preview (docs, showcases): never modal, no backdrop, no focus move, Escape and outside presses do nothing. Not for production flows. */
+        inline?: boolean;
+        'prop:inline'?: UndBottomSheetElement['inline'];
+        /** Draws a hairline between the header (title and description) and the body. */
+        'header-divider'?: boolean;
+        'prop:headerDivider'?: UndBottomSheetElement['headerDivider'];
+        /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
+        width?: UndBottomSheetElement['width'];
+        'prop:width'?: UndBottomSheetElement['width'];
+        /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */
+        'max-height'?: UndBottomSheetElement['maxHeight'];
+        'prop:maxHeight'?: UndBottomSheetElement['maxHeight'];
         /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
         size?: UndBottomSheetElement['size'];
         'prop:size'?: UndBottomSheetElement['size'];
@@ -198,7 +263,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
         description?: UndBottomSheetElement['description'];
         'prop:description'?: UndBottomSheetElement['description'];
-        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the title. */
         'initial-focus'?: UndBottomSheetElement['initialFocus'];
         'prop:initialFocus'?: UndBottomSheetElement['initialFocus'];
         /** Accessible name of the close button. */
@@ -268,6 +333,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Stretches the button to the inline size of its container. */
         'full-width'?: boolean;
         'prop:fullWidth'?: UndButtonElement['fullWidth'];
+        /** Resting elevation for a floating button (such as a floating action button): `low`, `med` or `high` take the matching shadow token. For a floating group, set `elevation` on `und-button-group` instead. */
+        elevation?: UndButtonElement['elevation'];
+        'prop:elevation'?: UndButtonElement['elevation'];
+        /** Draws an icon-only button: square, no inline padding, the icon at the icon size of the button size. Name it with `label`. (`und-icon-button` is always icon-only.) */
+        'icon-only'?: boolean;
+        'prop:iconOnly'?: UndButtonElement['iconOnly'];
         /** Makes it a toggle button: it exposes `aria-pressed` and flips `pressed` on activation, after a cancelable `und-pressed-change`. */
         toggle?: boolean;
         'prop:toggle'?: UndButtonElement['toggle'];
@@ -304,6 +375,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Direction the buttons are laid out in. */
         orientation?: UndButtonGroupElement['orientation'];
         'prop:orientation'?: UndButtonGroupElement['orientation'];
+        /** Resting elevation of the whole group (`low`, `med` or `high`): one raised surface, such as a floating action bar. */
+        elevation?: UndButtonGroupElement['elevation'];
+        'prop:elevation'?: UndButtonGroupElement['elevation'];
       };
       'und-calendar': SolidJSX.HTMLAttributes<UndCalendarElement> & {
         /** `single` selects one date, `range` selects a start and an end. */
@@ -333,12 +407,15 @@ declare module '@solidjs/web/jsx-runtime' {
         /** First day of the week, 0 (Sunday) to 6 (Saturday). Defaults to the locale's. */
         'week-start'?: UndCalendarElement['weekStart'];
         'prop:weekStart'?: UndCalendarElement['weekStart'];
-        /** Hides the days of neighbouring months (always hidden with more than one month). */
+        /** Hides the days of neighbouring months. */
         'hide-outside-days'?: boolean;
         'prop:hideOutsideDays'?: UndCalendarElement['hideOutsideDays'];
         /** Overrides "today" (`YYYY-MM-DD`), for tests and server rendering. */
         today?: UndCalendarElement['today'];
         'prop:today'?: UndCalendarElement['today'];
+        /** Date (`YYYY-MM-DD`) whose month is shown, and which holds the focus, while nothing is selected. Defaults to today. */
+        'focus-date'?: UndCalendarElement['focusDate'];
+        'prop:focusDate'?: UndCalendarElement['focusDate'];
         /** Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`. Disabled days stay reachable by keyboard and are exposed as `aria-disabled`. */
         isDateDisabled?: UndCalendarElement['isDateDisabled'];
         'prop:isDateDisabled'?: UndCalendarElement['isDateDisabled'];
@@ -349,6 +426,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
         variant?: UndCardElement['variant'];
         'prop:variant'?: UndCardElement['variant'];
+        /** Inner padding as a space step (`0`, `0.5`, `1` ... `10`), the same scale as `und-stack`. Unset keeps `--und-card-padding`. */
+        padding?: UndCardElement['padding'];
+        'prop:padding'?: UndCardElement['padding'];
         /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
         elevation?: UndCardElement['elevation'];
         'prop:elevation'?: UndCardElement['elevation'];
@@ -495,11 +575,56 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the dictation button. */
         'dictation-label'?: UndChatComposerElement['dictationLabel'];
         'prop:dictationLabel'?: UndChatComposerElement['dictationLabel'];
-        /** The current text. */
-        value?: UndChatComposerElement['value'];
+        /** Initial text of the message box (the `value` attribute). */
+        value?: UndChatComposerElement['initialValue'] | UndChatComposerElement['value'];
+        'prop:initialValue'?: UndChatComposerElement['initialValue'];
+        /** Shows a status bar tucked behind the composer: `error` or `warning`. */
+        status?: UndChatComposerElement['status'];
+        'prop:status'?: UndChatComposerElement['status'];
+        /** Text of the status bar. */
+        'status-message'?: UndChatComposerElement['statusMessage'];
+        'prop:statusMessage'?: UndChatComposerElement['statusMessage'];
+        /** Where the status bar sits: `bottom` (default) or `top`. */
+        'status-position'?: UndChatComposerElement['statusPosition'];
+        'prop:statusPosition'?: UndChatComposerElement['statusPosition'];
         'prop:value'?: UndChatComposerElement['value'];
         'onUnd-send'?: (event: CustomEvent<{ value: string }>) => void;
         'onUnd-stop'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-dictation'?: (event: CustomEvent<{ listening: boolean }>) => void;
+      };
+      'und-chat-composer-drawer': SolidJSX.HTMLAttributes<UndChatComposerDrawerElement> & {
+        /** Number of items; makes the drawer collapsible and shows in the summary. */
+        count?: UndChatComposerDrawerElement['count'];
+        'prop:count'?: UndChatComposerDrawerElement['count'];
+        /** What the items are ("Attachments"), for the summary and the handle's name. */
+        label?: UndChatComposerDrawerElement['label'];
+        'prop:label'?: UndChatComposerDrawerElement['label'];
+        /** The drawer is collapsed to its summary. */
+        collapsed?: boolean;
+        'prop:collapsed'?: UndChatComposerDrawerElement['collapsed'];
+        'onUnd-toggle'?: (event: CustomEvent<{ collapsed: boolean }>) => void;
+      };
+      'und-chat-dictation-button': SolidJSX.HTMLAttributes<UndChatDictationButtonElement> & {
+        /** `md` (default) or `sm`. */
+        size?: UndChatDictationButtonElement['size'];
+        'prop:size'?: UndChatDictationButtonElement['size'];
+        /** Recognition language (BCP 47); defaults to the page language. */
+        'recognition-lang'?: UndChatDictationButtonElement['recognitionLang'];
+        'prop:recognitionLang'?: UndChatDictationButtonElement['recognitionLang'];
+        /** Fixed accessible name (overrides the start and stop labels). */
+        label?: UndChatDictationButtonElement['label'];
+        'prop:label'?: UndChatDictationButtonElement['label'];
+        'start-label'?: UndChatDictationButtonElement['startLabel'];
+        'prop:startLabel'?: UndChatDictationButtonElement['startLabel'];
+        'stop-label'?: UndChatDictationButtonElement['stopLabel'];
+        'prop:stopLabel'?: UndChatDictationButtonElement['stopLabel'];
+        /** Shows a disabled button where speech recognition is unsupported instead of hiding it. */
+        'show-unsupported'?: boolean;
+        'prop:showUnsupported'?: UndChatDictationButtonElement['showUnsupported'];
+        /** Listening now (read-only in practice; use `start()` and `stop()`). */
+        listening?: boolean;
+        'prop:listening'?: UndChatDictationButtonElement['listening'];
+        'onUnd-dictation-result'?: (event: CustomEvent<{ text: string, final: boolean }>) => void;
         'onUnd-dictation'?: (event: CustomEvent<{ listening: boolean }>) => void;
       };
       'und-chat-layout': SolidJSX.HTMLAttributes<UndChatLayoutElement> & {
@@ -523,10 +648,31 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:noAnnounce'?: UndChatLayoutElement['noAnnounce'];
         'onUnd-scroll-state'?: (event: CustomEvent<{ pinned: boolean }>) => void;
       };
+      'und-chat-layout-scroll-button': SolidJSX.HTMLAttributes<UndChatLayoutScrollButtonElement> & {
+        /** Shows the button (the reader scrolled away from the latest message). */
+        visible?: boolean;
+        'prop:visible'?: UndChatLayoutScrollButtonElement['visible'];
+        /** Visible text; widens the button (for example "New messages"). */
+        label?: UndChatLayoutScrollButtonElement['label'];
+        'prop:label'?: UndChatLayoutScrollButtonElement['label'];
+        /** Accessible name without a label. */
+        'scroll-label'?: UndChatLayoutScrollButtonElement['scrollLabel'];
+        'prop:scrollLabel'?: UndChatLayoutScrollButtonElement['scrollLabel'];
+        'onUnd-scroll-bottom'?: (event: CustomEvent<unknown>) => void;
+      };
       'und-chat-message': SolidJSX.HTMLAttributes<UndChatMessageElement> & {
         /** Who the message is from. System messages are centred and muted. */
         variant?: UndChatMessageElement['variant'];
         'prop:variant'?: UndChatMessageElement['variant'];
+        /** Alias of `variant` (the Astryx name): who the message is from. */
+        sender?: UndChatMessageElement['sender'];
+        'prop:sender'?: UndChatMessageElement['sender'];
+        /** Name shown above a composed message. */
+        name?: UndChatMessageElement['name'];
+        'prop:name'?: UndChatMessageElement['name'];
+        /** Spacing preset; inherits the list's when unset. */
+        density?: UndChatMessageElement['density'];
+        'prop:density'?: UndChatMessageElement['density'];
         /** Display name of the author, shown in the metadata row after the time. */
         author?: UndChatMessageElement['author'];
         'prop:author'?: UndChatMessageElement['author'];
@@ -566,6 +712,98 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-message-streaming'?: (event: CustomEvent<{ streaming: boolean }>) => void;
         'onUnd-message-complete'?: (event: CustomEvent<{ author: string, text: string }>) => void;
       };
+      'und-chat-message-bubble': SolidJSX.HTMLAttributes<UndChatMessageBubbleElement> & {
+        /** `filled` (default) or `ghost` (no fill, same alignment padding). */
+        variant?: UndChatMessageBubbleElement['variant'];
+        'prop:variant'?: UndChatMessageBubbleElement['variant'];
+        /** Text of the name row above the bubble (use the `name` slot for rich content). */
+        name?: UndChatMessageBubbleElement['name'];
+        'prop:name'?: UndChatMessageBubbleElement['name'];
+        /** Position in a run of bubbles from one sender. */
+        group?: UndChatMessageBubbleElement['group'];
+        'prop:group'?: UndChatMessageBubbleElement['group'];
+        /** A fixed bubble width (any CSS length, for example `100%`); lifts the width cap. */
+        width?: UndChatMessageBubbleElement['width'];
+        'prop:width'?: UndChatMessageBubbleElement['width'];
+        /** The sender, read from the enclosing `und-chat-message`. */
+        'data-sender'?: UndChatMessageBubbleElement['sender'];
+        'prop:sender'?: UndChatMessageBubbleElement['sender'];
+      };
+      'und-chat-message-list': SolidJSX.HTMLAttributes<UndChatMessageListElement> & {
+        /** Spacing preset for the list and every message in it. */
+        density?: UndChatMessageListElement['density'];
+        'prop:density'?: UndChatMessageListElement['density'];
+        /** Row gap override, a spacing step (`0`, `0.5`, `1` … `10`). */
+        gap?: UndChatMessageListElement['gap'];
+        'prop:gap'?: UndChatMessageListElement['gap'];
+        /** `bottom` (default) keeps a short conversation next to the composer; `top` starts it at the top. */
+        align?: UndChatMessageListElement['align'];
+        'prop:align'?: UndChatMessageListElement['align'];
+        /** A reply is streaming: the log reports `aria-busy`. */
+        streaming?: boolean;
+        'prop:streaming'?: UndChatMessageListElement['streaming'];
+        /** Accessible name of the log. */
+        label?: UndChatMessageListElement['label'];
+        'prop:label'?: UndChatMessageListElement['label'];
+      };
+      'und-chat-message-metadata': SolidJSX.HTMLAttributes<UndChatMessageMetadataElement> & {
+        /** Plain-text time (use the `timestamp` slot for `und-timestamp`). */
+        timestamp?: UndChatMessageMetadataElement['timestamp'];
+        'prop:timestamp'?: UndChatMessageMetadataElement['timestamp'];
+        /** Delivery state, shown with an icon. */
+        status?: UndChatMessageMetadataElement['status'];
+        'prop:status'?: UndChatMessageMetadataElement['status'];
+        /** Overrides for the built-in English strings. */
+        strings?: UndChatMessageMetadataElement['strings'];
+        'prop:strings'?: UndChatMessageMetadataElement['strings'];
+        /** The sender, read from the enclosing `und-chat-message`. */
+        'data-sender'?: UndChatMessageMetadataElement['sender'];
+        'prop:sender'?: UndChatMessageMetadataElement['sender'];
+      };
+      'und-chat-send-button': SolidJSX.HTMLAttributes<UndChatSendButtonElement> & {
+        /** Shows the stop-generating button instead of send. */
+        stop?: boolean;
+        'prop:stop'?: UndChatSendButtonElement['stop'];
+        /** Disables the send button (the stop button stays usable). */
+        disabled?: boolean;
+        'prop:disabled'?: UndChatSendButtonElement['disabled'];
+        /** `md` (default, 32px) or `sm`. */
+        size?: UndChatSendButtonElement['size'];
+        'prop:size'?: UndChatSendButtonElement['size'];
+        /** Accessible name of the send button. */
+        'send-label'?: UndChatSendButtonElement['sendLabel'];
+        'prop:sendLabel'?: UndChatSendButtonElement['sendLabel'];
+        /** Accessible name of the stop button. */
+        'stop-label'?: UndChatSendButtonElement['stopLabel'];
+        'prop:stopLabel'?: UndChatSendButtonElement['stopLabel'];
+        'onUnd-send'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-stop'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-chat-system-message': SolidJSX.HTMLAttributes<UndChatSystemMessageElement> & {
+        /** `default` or `divider`. */
+        variant?: UndChatSystemMessageElement['variant'];
+        'prop:variant'?: UndChatSystemMessageElement['variant'];
+      };
+      'und-chat-tokenized-text': SolidJSX.HTMLAttributes<UndChatTokenizedTextElement> & {
+        /** Runs of text to draw as badges (property, or JSON in the `tokens` attribute). */
+        tokens?: UndChatTokenizedTextElement['tokens'];
+        'prop:tokens'?: UndChatTokenizedTextElement['tokens'];
+      };
+      'und-chat-tool-calls': SolidJSX.HTMLAttributes<UndChatToolCallsElement> & {
+        /** The calls, oldest first (property, or JSON in the `calls` attribute). */
+        calls?: UndChatToolCallsElement['calls'];
+        'prop:calls'?: UndChatToolCallsElement['calls'];
+        /** Group header text (default "{count} tool calls"). */
+        label?: UndChatToolCallsElement['label'];
+        'prop:label'?: UndChatToolCallsElement['label'];
+        /** The group starts (or is) expanded. */
+        expanded?: boolean;
+        'prop:expanded'?: UndChatToolCallsElement['expanded'];
+        /** Overrides for the built-in English strings. */
+        strings?: UndChatToolCallsElement['strings'];
+        'prop:strings'?: UndChatToolCallsElement['strings'];
+        'onUnd-toggle'?: (event: CustomEvent<{ expanded: boolean }>) => void;
+      };
       'und-checkbox': SolidJSX.HTMLAttributes<UndCheckboxElement> & {
         /** Mixed state (`aria-checked="mixed"`), for a parent of partly checked children. Cleared when the user toggles the checkbox. */
         indeterminate?: boolean;
@@ -591,7 +829,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Requires a value before the form submits (native constraint validation). */
         required?: boolean;
         'prop:required'?: UndCheckboxElement['required'];
-        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
         optional?: boolean;
         'prop:optional'?: UndCheckboxElement['optional'];
         /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
@@ -619,6 +857,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'onChange'?: (event: Event) => void;
       };
       'und-checkbox-list': SolidJSX.HTMLAttributes<UndCheckboxListElement> & {
+        /** Draws a hairline between rows. */
+        dividers?: boolean;
+        'prop:dividers'?: UndCheckboxListElement['dividers'];
         /** Visible group label (referenced by `aria-labelledby`). */
         label?: UndCheckboxListElement['label'];
         'prop:label'?: UndCheckboxListElement['label'];
@@ -672,6 +913,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
         variant?: UndClickableCardElement['variant'];
         'prop:variant'?: UndClickableCardElement['variant'];
+        /** Inner padding as a space step (`0`, `0.5`, `1` ... `10`), the same scale as `und-stack`. Unset keeps `--und-card-padding`. */
+        padding?: UndClickableCardElement['padding'];
+        'prop:padding'?: UndClickableCardElement['padding'];
         /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
         elevation?: UndClickableCardElement['elevation'];
         'prop:elevation'?: UndClickableCardElement['elevation'];
@@ -700,9 +944,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** The code as a string. Wins over the element's text. */
         code?: UndCodeBlockElement['code'];
         'prop:code'?: UndCodeBlockElement['code'];
-        /** Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar, and exposed to styles and a future highlighter; it does not change how the code is rendered in v1. */
+        /** Language name (`ts`, `json`, `bash`...). Reflected, shown in the toolbar and used by the built-in highlighter (unknown languages stay plain text). */
         language?: UndCodeBlockElement['language'];
         'prop:language'?: UndCodeBlockElement['language'];
+        /** Hides the language name in the header (the code is still highlighted). */
+        'hide-language'?: boolean;
+        'prop:hideLanguage'?: UndCodeBlockElement['hideLanguage'];
         /** Title shown in the header (a file name, "Example"), before the language (which is not added again when the title already ends with it). */
         heading?: UndCodeBlockElement['heading'];
         'prop:heading'?: UndCodeBlockElement['heading'];
@@ -751,6 +998,46 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-copy'?: (event: CustomEvent<unknown>) => void;
         'onUnd-wrap-change'?: (event: CustomEvent<unknown>) => void;
       };
+      'und-code-diff': SolidJSX.HTMLAttributes<UndCodeDiffElement> & {
+        /** The original text. Leave it out (`null`) for an added file. */
+        original?: UndCodeDiffElement['original'];
+        'prop:original'?: UndCodeDiffElement['original'];
+        /** The changed text. Leave it out (`null`) for a deleted file. */
+        modified?: UndCodeDiffElement['modified'];
+        'prop:modified'?: UndCodeDiffElement['modified'];
+        /** File path shown in the header; its extension picks the highlighter. */
+        path?: UndCodeDiffElement['path'];
+        'prop:path'?: UndCodeDiffElement['path'];
+        /** Path before a rename (shown as `old → new`). */
+        'old-path'?: UndCodeDiffElement['oldPath'];
+        'prop:oldPath'?: UndCodeDiffElement['oldPath'];
+        /** Highlighter language, when the path does not tell (`ts`, `json`, `bash`...). */
+        language?: UndCodeDiffElement['language'];
+        'prop:language'?: UndCodeDiffElement['language'];
+        /** `unified` (default) or `split` (old and new side by side). */
+        'view-mode'?: UndCodeDiffElement['viewMode'];
+        'prop:viewMode'?: UndCodeDiffElement['viewMode'];
+        /** Unchanged lines shown around each change (default 3). */
+        'context-lines'?: UndCodeDiffElement['contextLines'];
+        'prop:contextLines'?: UndCodeDiffElement['contextLines'];
+        /** Folds the file to its header. */
+        collapsed?: boolean;
+        'prop:collapsed'?: UndCodeDiffElement['collapsed'];
+        /** Makes line numbers buttons that fire `und-line-click`. */
+        'line-actions'?: boolean;
+        'prop:lineActions'?: UndCodeDiffElement['lineActions'];
+        /** Wraps long lines instead of scrolling sideways. */
+        wrap?: boolean;
+        'prop:wrap'?: UndCodeDiffElement['wrap'];
+        /** Accessible name of the fold button when there is no path (localize it). */
+        'toggle-label'?: UndCodeDiffElement['toggleLabel'];
+        'prop:toggleLabel'?: UndCodeDiffElement['toggleLabel'];
+        /** Built-in labels; set any of them to localize. */
+        strings?: UndCodeDiffElement['strings'];
+        'prop:strings'?: UndCodeDiffElement['strings'];
+        'onUnd-toggle'?: (event: CustomEvent<{ collapsed: boolean }>) => void;
+        'onUnd-line-click'?: (event: CustomEvent<unknown>) => void;
+      };
       'und-collapsible': SolidJSX.HTMLAttributes<UndCollapsibleElement> & {
         /** Whether the content is shown. */
         open?: boolean;
@@ -758,6 +1045,27 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-toggle'?: (event: CustomEvent<{ open: boolean }>) => void;
       };
       'und-combobox': SolidJSX.HTMLAttributes<UndComboboxElement> & {
+        /** Opens the list (unfiltered) when the input is clicked or focused with the pointer, before anything is typed. */
+        'open-on-focus'?: boolean;
+        'prop:openOnFocus'?: UndComboboxElement['openOnFocus'];
+        /** Most options shown at once (0: no limit). */
+        'max-results'?: UndComboboxElement['maxResults'];
+        'prop:maxResults'?: UndComboboxElement['maxResults'];
+        /** Hides the label (and description) visually; the label stays the accessible name. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndComboboxElement['labelHidden'];
+        /** Shows an "optional" marker after the label. */
+        optional?: boolean;
+        'prop:optional'?: UndComboboxElement['optional'];
+        /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, shows a status icon and `status-message`. */
+        status?: UndComboboxElement['status'];
+        'prop:status'?: UndComboboxElement['status'];
+        /** Message shown for `status`. */
+        'status-message'?: UndComboboxElement['statusMessage'];
+        'prop:statusMessage'?: UndComboboxElement['statusMessage'];
+        /** Where the status or error message sits: `attached` (default, tucked under the field), `detached`, or `tooltip` (only the icon). */
+        'status-variant'?: UndComboboxElement['statusVariant'];
+        'prop:statusVariant'?: UndComboboxElement['statusVariant'];
         /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
         value?: UndComboboxElement['value'];
         'prop:value'?: UndComboboxElement['value'];
@@ -821,6 +1129,12 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-command-palette': SolidJSX.HTMLAttributes<UndCommandPaletteElement> & {
+        /** Renders the palette in the page flow, always open, instead of as a modal dialog. Choosing a command fires `und-select` and keeps it open. */
+        inline?: boolean;
+        'prop:inline'?: UndCommandPaletteElement['inline'];
+        /** The current choice in picker mode: the command with this value shows a check mark and is active when the palette opens. */
+        value?: UndCommandPaletteElement['value'];
+        'prop:value'?: UndCommandPaletteElement['value'];
         /** The commands, instead of `<option>` children. */
         commands?: UndCommandPaletteElement['commands'];
         'prop:commands'?: UndCommandPaletteElement['commands'];
@@ -830,6 +1144,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Texts of the footer hints. */
         hints?: UndCommandPaletteElement['hints'];
         'prop:hints'?: UndCommandPaletteElement['hints'];
+        /** Replaces the footer hints with your own key caps and labels, such as `[{ keys: ['↵'], label: 'Ask' }]`. */
+        hintItems?: UndCommandPaletteElement['hintItems'];
+        'prop:hintItems'?: UndCommandPaletteElement['hintItems'];
         /** Builds the spoken result count ("3 results"), announced as the search text changes. */
         resultCountLabel?: UndCommandPaletteElement['resultCountLabel'];
         'prop:resultCountLabel'?: UndCommandPaletteElement['resultCountLabel'];
@@ -857,9 +1174,21 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
         modal?: boolean;
         'prop:modal'?: UndCommandPaletteElement['modal'];
-        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. `fullscreen` fills the viewport (the same as `size="full"`). */
         variant?: UndCommandPaletteElement['variant'];
         'prop:variant'?: UndCommandPaletteElement['variant'];
+        /** What the dialog asks of the user, which sets how it can be dismissed: `info` (default: Escape, backdrop and close button), `form` (Escape and the close button; a stray backdrop click does not lose the input) or `required` (no close button, Escape and backdrop do nothing: the user must pick an action). An explicit `closedby` wins. */
+        purpose?: UndCommandPaletteElement['purpose'];
+        'prop:purpose'?: UndCommandPaletteElement['purpose'];
+        /** Draws a hairline between the header (title and description) and the body. */
+        'header-divider'?: boolean;
+        'prop:headerDivider'?: UndCommandPaletteElement['headerDivider'];
+        /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
+        width?: UndCommandPaletteElement['width'];
+        'prop:width'?: UndCommandPaletteElement['width'];
+        /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */
+        'max-height'?: UndCommandPaletteElement['maxHeight'];
+        'prop:maxHeight'?: UndCommandPaletteElement['maxHeight'];
         /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
         size?: UndCommandPaletteElement['size'];
         'prop:size'?: UndCommandPaletteElement['size'];
@@ -869,7 +1198,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
         description?: UndCommandPaletteElement['description'];
         'prop:description'?: UndCommandPaletteElement['description'];
-        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the title. */
         'initial-focus'?: UndCommandPaletteElement['initialFocus'];
         'prop:initialFocus'?: UndCommandPaletteElement['initialFocus'];
         /** Accessible name of the close button. */
@@ -886,6 +1215,83 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
         'onUnd-after-open'?: (event: CustomEvent<undefined>) => void;
         'onUnd-after-close'?: (event: CustomEvent<undefined>) => void;
+      };
+      'und-comment-pin': SolidJSX.HTMLAttributes<UndCommentPinElement> & {
+        /** Accessible name of the button and its tooltip ("Open comment from Maya Chen"). */
+        label?: UndCommentPinElement['label'];
+        'prop:label'?: UndCommentPinElement['label'];
+        /** Pin height: `sm` 28px (default), `md` 32px, `lg` 36px. */
+        size?: UndCommentPinElement['size'];
+        'prop:size'?: UndCommentPinElement['size'];
+        /** Threads this pin stands for; above one, the grouped look with the total. */
+        'thread-count'?: UndCommentPinElement['threadCount'];
+        'prop:threadCount'?: UndCommentPinElement['threadCount'];
+        /** Threads with unread activity; above zero, an accent dot (capped at `thread-count`). */
+        'unread-count'?: UndCommentPinElement['unreadCount'];
+        'prop:unreadCount'?: UndCommentPinElement['unreadCount'];
+        /** Draws the pin as the current target (a 2px accent ring). Visual only. */
+        highlighted?: boolean;
+        'prop:highlighted'?: UndCommentPinElement['highlighted'];
+        /** Makes the pin unavailable (it stays focusable and is announced as disabled). */
+        disabled?: boolean;
+        'prop:disabled'?: UndCommentPinElement['disabled'];
+        /** Participants, lead first; when unset, the `und-avatar` children are read. */
+        participants?: UndCommentPinElement['participants'];
+        'prop:participants'?: UndCommentPinElement['participants'];
+      };
+      'und-complex-select': SolidJSX.HTMLAttributes<UndComplexSelectElement> & {
+        /** Where the content opens: `popover` (default), `bottom-sheet` (a modal sheet from the bottom edge) or `adaptive` (a sheet on a narrow screen with a coarse pointer). */
+        presentation?: UndComplexSelectElement['presentation'];
+        'prop:presentation'?: UndComplexSelectElement['presentation'];
+        /** Visible label text; also names the trigger and the popup. */
+        label?: UndComplexSelectElement['label'];
+        'prop:label'?: UndComplexSelectElement['label'];
+        /** Help text under the label. */
+        description?: UndComplexSelectElement['description'];
+        'prop:description'?: UndComplexSelectElement['description'];
+        /** Error message shown under the trigger. */
+        error?: UndComplexSelectElement['error'];
+        'prop:error'?: UndComplexSelectElement['error'];
+        /** Trigger text while `trigger-label` is empty. */
+        placeholder?: UndComplexSelectElement['placeholder'];
+        'prop:placeholder'?: UndComplexSelectElement['placeholder'];
+        /** What the trigger shows: the current value in words. */
+        'trigger-label'?: UndComplexSelectElement['triggerLabel'];
+        'prop:triggerLabel'?: UndComplexSelectElement['triggerLabel'];
+        /** Size of the trigger. */
+        size?: UndComplexSelectElement['size'];
+        'prop:size'?: UndComplexSelectElement['size'];
+        /** Disables the trigger. */
+        disabled?: boolean;
+        'prop:disabled'?: UndComplexSelectElement['disabled'];
+        /** Shows the "required" marker after the label. */
+        required?: boolean;
+        'prop:required'?: UndComplexSelectElement['required'];
+        /** Whether the popup is open. */
+        open?: boolean;
+        'prop:open'?: UndComplexSelectElement['open'];
+        /** Where the popup opens relative to the trigger. */
+        placement?: UndComplexSelectElement['placement'];
+        'prop:placement'?: UndComplexSelectElement['placement'];
+        /** Look of the trigger: `default` or `ghost`. */
+        variant?: UndComplexSelectElement['variant'];
+        'prop:variant'?: UndComplexSelectElement['variant'];
+        /** Hides the label visually; it stays the accessible name. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndComplexSelectElement['labelHidden'];
+        /** Shows an "optional" marker after the label. */
+        optional?: boolean;
+        'prop:optional'?: UndComplexSelectElement['optional'];
+        /** Non-blocking status: `warning` or `success`. */
+        status?: UndComplexSelectElement['status'];
+        'prop:status'?: UndComplexSelectElement['status'];
+        /** Message shown for `status`. */
+        'status-message'?: UndComplexSelectElement['statusMessage'];
+        'prop:statusMessage'?: UndComplexSelectElement['statusMessage'];
+        /** Where the status or error message sits: `attached`, `detached` or `tooltip`. */
+        'status-variant'?: UndComplexSelectElement['statusVariant'];
+        'prop:statusVariant'?: UndComplexSelectElement['statusVariant'];
+        'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-context-menu': SolidJSX.HTMLAttributes<UndContextMenuElement> & {
         /** Id of the element that opens the menu, in the same tree. Defaults to the parent element. */
@@ -922,7 +1328,13 @@ declare module '@solidjs/web/jsx-runtime' {
         /** BCP 47 tag for the text format and the calendar. Defaults to the page language. */
         locale?: UndDateInputElement['locale'];
         'prop:locale'?: UndDateInputElement['locale'];
-        /** `locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`. */
+        /** Shows a clear button while the field has a value. */
+        clearable?: boolean;
+        'prop:clearable'?: UndDateInputElement['clearable'];
+        /** Formats the date shown while the field is not focused. Receives `YYYY-MM-DD`. Typing still uses the locale text. */
+        formatDate?: UndDateInputElement['formatDate'];
+        'prop:formatDate'?: UndDateInputElement['formatDate'];
+        /** `locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`. `date` (`Mar 21, 2026`), `date_long` (`March 21, 2026`), `date_weekday` (`Sat, Mar 21, 2026`) and `system_date` (`2026-03-21`) are display formats: the field shows them while it is not focused and switches to the editable locale text on focus. */
         format?: UndDateInputElement['format'];
         'prop:format'?: UndDateInputElement['format'];
         /** Size of the field. */
@@ -958,7 +1370,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Requires a value before the form submits (native constraint validation). */
         required?: boolean;
         'prop:required'?: UndDateInputElement['required'];
-        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
         optional?: boolean;
         'prop:optional'?: UndDateInputElement['optional'];
         /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
@@ -987,6 +1399,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'onChange'?: (event: Event) => void;
       };
       'und-date-range-input': SolidJSX.HTMLAttributes<UndDateRangeInputElement> & {
+        /** Shows a clear button while the range is set. */
+        clearable?: boolean;
+        'prop:clearable'?: UndDateRangeInputElement['clearable'];
         /** Range start, `YYYY-MM-DD`, or empty. */
         start?: UndDateRangeInputElement['start'];
         'prop:start'?: UndDateRangeInputElement['start'];
@@ -1041,7 +1456,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Requires a value before the form submits (native constraint validation). */
         required?: boolean;
         'prop:required'?: UndDateRangeInputElement['required'];
-        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
         optional?: boolean;
         'prop:optional'?: UndDateRangeInputElement['optional'];
         /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
@@ -1076,6 +1491,18 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Value restored on form reset (defaults to the initial `value`). */
         'default-value'?: UndDateTimeInputElement['defaultValue'];
         'prop:defaultValue'?: UndDateTimeInputElement['defaultValue'];
+        /** Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a tab under the row. */
+        status?: UndDateTimeInputElement['status'];
+        'prop:status'?: UndDateTimeInputElement['status'];
+        /** Message shown for `status`. */
+        'status-message'?: UndDateTimeInputElement['statusMessage'];
+        'prop:statusMessage'?: UndDateTimeInputElement['statusMessage'];
+        /** Shows a clear button in the date part while there is a value; it clears both parts. */
+        clearable?: boolean;
+        'prop:clearable'?: UndDateTimeInputElement['clearable'];
+        /** Display format of the date part (`locale`, `iso`, `date`, `date_long`, `date_weekday`, `system_date`). */
+        format?: UndDateTimeInputElement['format'];
+        'prop:format'?: UndDateTimeInputElement['format'];
         /** Visible label of the group. */
         label?: UndDateTimeInputElement['label'];
         'prop:label'?: UndDateTimeInputElement['label'];
@@ -1127,9 +1554,24 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
         modal?: boolean;
         'prop:modal'?: UndDialogElement['modal'];
-        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. `fullscreen` fills the viewport (the same as `size="full"`). */
         variant?: UndDialogElement['variant'];
         'prop:variant'?: UndDialogElement['variant'];
+        /** What the dialog asks of the user, which sets how it can be dismissed: `info` (default: Escape, backdrop and close button), `form` (Escape and the close button; a stray backdrop click does not lose the input) or `required` (no close button, Escape and backdrop do nothing: the user must pick an action). An explicit `closedby` wins. */
+        purpose?: UndDialogElement['purpose'];
+        'prop:purpose'?: UndDialogElement['purpose'];
+        /** Renders the open dialog in the page flow as a static preview (docs, showcases): never modal, no backdrop, no focus move, Escape and outside presses do nothing. Not for production flows. */
+        inline?: boolean;
+        'prop:inline'?: UndDialogElement['inline'];
+        /** Draws a hairline between the header (title and description) and the body. */
+        'header-divider'?: boolean;
+        'prop:headerDivider'?: UndDialogElement['headerDivider'];
+        /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
+        width?: UndDialogElement['width'];
+        'prop:width'?: UndDialogElement['width'];
+        /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */
+        'max-height'?: UndDialogElement['maxHeight'];
+        'prop:maxHeight'?: UndDialogElement['maxHeight'];
         /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
         size?: UndDialogElement['size'];
         'prop:size'?: UndDialogElement['size'];
@@ -1142,7 +1584,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
         description?: UndDialogElement['description'];
         'prop:description'?: UndDialogElement['description'];
-        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the title. */
         'initial-focus'?: UndDialogElement['initialFocus'];
         'prop:initialFocus'?: UndDialogElement['initialFocus'];
         /** Accessible name of the close button. */
@@ -1182,9 +1624,24 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
         modal?: boolean;
         'prop:modal'?: UndDrawerElement['modal'];
-        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. `fullscreen` fills the viewport (the same as `size="full"`). */
         variant?: UndDrawerElement['variant'];
         'prop:variant'?: UndDrawerElement['variant'];
+        /** What the dialog asks of the user, which sets how it can be dismissed: `info` (default: Escape, backdrop and close button), `form` (Escape and the close button; a stray backdrop click does not lose the input) or `required` (no close button, Escape and backdrop do nothing: the user must pick an action). An explicit `closedby` wins. */
+        purpose?: UndDrawerElement['purpose'];
+        'prop:purpose'?: UndDrawerElement['purpose'];
+        /** Renders the open dialog in the page flow as a static preview (docs, showcases): never modal, no backdrop, no focus move, Escape and outside presses do nothing. Not for production flows. */
+        inline?: boolean;
+        'prop:inline'?: UndDrawerElement['inline'];
+        /** Draws a hairline between the header (title and description) and the body. */
+        'header-divider'?: boolean;
+        'prop:headerDivider'?: UndDrawerElement['headerDivider'];
+        /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
+        width?: UndDrawerElement['width'];
+        'prop:width'?: UndDrawerElement['width'];
+        /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */
+        'max-height'?: UndDrawerElement['maxHeight'];
+        'prop:maxHeight'?: UndDrawerElement['maxHeight'];
         /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
         size?: UndDrawerElement['size'];
         'prop:size'?: UndDrawerElement['size'];
@@ -1197,7 +1654,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
         description?: UndDrawerElement['description'];
         'prop:description'?: UndDrawerElement['description'];
-        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the title. */
         'initial-focus'?: UndDrawerElement['initialFocus'];
         'prop:initialFocus'?: UndDrawerElement['initialFocus'];
         /** Accessible name of the close button. */
@@ -1249,7 +1706,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Requires a value before the form submits (native constraint validation). */
         required?: boolean;
         'prop:required'?: UndFileInputElement['required'];
-        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
         optional?: boolean;
         'prop:optional'?: UndFileInputElement['optional'];
         /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
@@ -1289,7 +1746,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Marks the control required (also sets `required` on a native control). */
         required?: boolean;
         'prop:required'?: UndFormFieldElement['required'];
-        /** Shows an "(optional)" marker after the label. */
+        /** Shows an "Optional" marker after the label. */
         optional?: boolean;
         'prop:optional'?: UndFormFieldElement['optional'];
         /** Non-blocking status: `warning` or `success` (or `error`, which marks the control invalid without a custom validity message). A non-empty `error` always wins. */
@@ -1475,6 +1932,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Stretches the button to the inline size of its container. */
         'full-width'?: boolean;
         'prop:fullWidth'?: UndIconButtonElement['fullWidth'];
+        /** Resting elevation for a floating button (such as a floating action button): `low`, `med` or `high` take the matching shadow token. For a floating group, set `elevation` on `und-button-group` instead. */
+        elevation?: UndIconButtonElement['elevation'];
+        'prop:elevation'?: UndIconButtonElement['elevation'];
+        /** Draws an icon-only button: square, no inline padding, the icon at the icon size of the button size. Name it with `label`. (`und-icon-button` is always icon-only.) */
+        'icon-only'?: boolean;
+        'prop:iconOnly'?: UndIconButtonElement['iconOnly'];
         /** Makes it a toggle button: it exposes `aria-pressed` and flips `pressed` on activation, after a cancelable `und-pressed-change`. */
         toggle?: boolean;
         'prop:toggle'?: UndIconButtonElement['toggle'];
@@ -1519,7 +1982,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the button and the popover (localise it). */
         label?: UndInfoTipElement['label'];
         'prop:label'?: UndInfoTipElement['label'];
-        /** Preferred side of the popover relative to the button. */
+        /** Preferred side of the bubble relative to the button (default `top`). */
         placement?: UndInfoTipElement['placement'];
         'prop:placement'?: UndInfoTipElement['placement'];
         /** Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px). The hit area stays at least 24px. */
@@ -1594,7 +2057,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Requires a value before the form submits (native constraint validation). */
         required?: boolean;
         'prop:required'?: UndInputGroupElement['required'];
-        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
         optional?: boolean;
         'prop:optional'?: UndInputGroupElement['optional'];
         /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
@@ -1675,6 +2138,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Inset of the regions, a space token step (`0` is full bleed). */
         padding?: UndLayoutElement['padding'];
         'prop:padding'?: UndLayoutElement['padding'];
+        /** Inset of the content region only (a space step). `0` lets children such as `und-section` run edge to edge while the header and footer keep `padding`. */
+        'content-padding'?: UndLayoutElement['contentPadding'];
+        'prop:contentPadding'?: UndLayoutElement['contentPadding'];
         /** Draws a divider between the header, the footer and the panels and the rest. */
         dividers?: boolean;
         'prop:dividers'?: UndLayoutElement['dividers'];
@@ -1734,16 +2200,31 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
         modal?: boolean;
         'prop:modal'?: UndLightboxElement['modal'];
-        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+        /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. `fullscreen` fills the viewport (the same as `size="full"`). */
         variant?: UndLightboxElement['variant'];
         'prop:variant'?: UndLightboxElement['variant'];
+        /** What the dialog asks of the user, which sets how it can be dismissed: `info` (default: Escape, backdrop and close button), `form` (Escape and the close button; a stray backdrop click does not lose the input) or `required` (no close button, Escape and backdrop do nothing: the user must pick an action). An explicit `closedby` wins. */
+        purpose?: UndLightboxElement['purpose'];
+        'prop:purpose'?: UndLightboxElement['purpose'];
+        /** Renders the open dialog in the page flow as a static preview (docs, showcases): never modal, no backdrop, no focus move, Escape and outside presses do nothing. Not for production flows. */
+        inline?: boolean;
+        'prop:inline'?: UndLightboxElement['inline'];
+        /** Draws a hairline between the header (title and description) and the body. */
+        'header-divider'?: boolean;
+        'prop:headerDivider'?: UndLightboxElement['headerDivider'];
+        /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
+        width?: UndLightboxElement['width'];
+        'prop:width'?: UndLightboxElement['width'];
+        /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */
+        'max-height'?: UndLightboxElement['maxHeight'];
+        'prop:maxHeight'?: UndLightboxElement['maxHeight'];
         /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
         closedby?: UndLightboxElement['closedBy'];
         'prop:closedBy'?: UndLightboxElement['closedBy'];
         /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
         description?: UndLightboxElement['description'];
         'prop:description'?: UndLightboxElement['description'];
-        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+        /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the title. */
         'initial-focus'?: UndLightboxElement['initialFocus'];
         'prop:initialFocus'?: UndLightboxElement['initialFocus'];
         /** Accessible name of the close button. */
@@ -1800,6 +2281,40 @@ declare module '@solidjs/web/jsx-runtime' {
         dividers?: boolean;
         'prop:dividers'?: UndListElement['dividers'];
       };
+      'und-list-input': SolidJSX.HTMLAttributes<UndListInputElement> & {
+        /** Visible label; names the list. */
+        label?: UndListInputElement['label'];
+        'prop:label'?: UndListInputElement['label'];
+        /** Hint under the label. */
+        description?: UndListInputElement['description'];
+        'prop:description'?: UndListInputElement['description'];
+        /** Singular noun for one record, used in button names and announcements ("tag", "guest"). */
+        'item-name'?: UndListInputElement['itemName'];
+        'prop:itemName'?: UndListInputElement['itemName'];
+        /** Shows the "Required" marker after the label. */
+        required?: boolean;
+        'prop:required'?: UndListInputElement['required'];
+        /** Disables Add, Remove, reordering and every control. */
+        disabled?: boolean;
+        'prop:disabled'?: UndListInputElement['disabled'];
+        /** Adds a reorder handle to each record. */
+        reorderable?: boolean;
+        'prop:reorderable'?: UndListInputElement['reorderable'];
+        /** Most records allowed; Add hides at the limit. */
+        'max-items'?: UndListInputElement['maxItems'];
+        'prop:maxItems'?: UndListInputElement['maxItems'];
+        /** List status: `error`, `warning` or `success`, shown with `status-message` under the list. */
+        status?: UndListInputElement['status'];
+        'prop:status'?: UndListInputElement['status'];
+        /** Message for the list `status`. */
+        'status-message'?: UndListInputElement['statusMessage'];
+        'prop:statusMessage'?: UndListInputElement['statusMessage'];
+        /** Initial records as JSON (`[{"email":"a@b.co"}]`). Read the live records with `value`. */
+        value?: UndListInputElement['initialValue'] | UndListInputElement['value'];
+        'prop:initialValue'?: UndListInputElement['initialValue'];
+        'prop:value'?: UndListInputElement['value'];
+        'onChange'?: (event: Event) => void;
+      };
       'und-list-item': SolidJSX.HTMLAttributes<UndListItemElement> & {
         /** Makes the row a link to this URL (checked against the safe URL schemes). */
         href?: UndListItemElement['href'];
@@ -1838,6 +2353,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Shows a typing cursor and batches re-renders to one per frame. */
         streaming?: boolean;
         'prop:streaming'?: UndMarkdownElement['streaming'];
+        /** Sources for citation markers: `[key]` in the text becomes a source pill (`und-citation`) with the title, linked to the URL. Set it as a property. Markers whose key is not listed stay plain text. */
+        sources?: UndMarkdownElement['sources'];
+        'prop:sources'?: UndMarkdownElement['sources'];
         /** Space between blocks: `default`, or `compact` for chat bubbles and other tight places. */
         density?: UndMarkdownElement['density'];
         'prop:density'?: UndMarkdownElement['density'];
@@ -1885,6 +2403,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Keeps the menu open after a normal item is chosen. Checkbox and radio items always keep it open. */
         'keep-open'?: boolean;
         'prop:keepOpen'?: UndMenuItemElement['keepOpen'];
+        /** Secondary text under the label (plain text), announced as the item's description. */
+        description?: UndMenuItemElement['description'];
+        'prop:description'?: UndMenuItemElement['description'];
+        /** `destructive` colours the label, description and icon as a dangerous action. The hover and focus fill stay neutral. */
+        variant?: UndMenuItemElement['variant'];
+        'prop:variant'?: UndMenuItemElement['variant'];
       };
       'und-menu-separator': SolidJSX.HTMLAttributes<UndMenuSeparatorElement> & {
       };
@@ -1912,6 +2436,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Text of the button that hides the extra rows again (localise it). */
         'show-less-label'?: UndMetadataListElement['showLessLabel'];
         'prop:showLessLabel'?: UndMetadataListElement['showLessLabel'];
+        /** A title above the list (Astryx `title`); it also names the list. */
+        heading?: UndMetadataListElement['heading'];
+        'prop:heading'?: UndMetadataListElement['heading'];
       };
       'und-mobile-nav': SolidJSX.HTMLAttributes<UndMobileNavElement> & {
         /** Whether the panel is open. */
@@ -1932,6 +2459,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-more-menu': SolidJSX.HTMLAttributes<UndMoreMenuElement> & {
+        /** Trigger style: `ghost` (default, no fill) or `secondary` (a muted fill, like a secondary button). */
+        variant?: UndMoreMenuElement['variant'];
+        'prop:variant'?: UndMoreMenuElement['variant'];
         /** Accessible name of the icon button. */
         'trigger-label'?: UndMoreMenuElement['triggerLabel'];
         'prop:triggerLabel'?: UndMoreMenuElement['triggerLabel'];
@@ -1948,6 +2478,48 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-select'?: (event: CustomEvent<{ value: string; checked: boolean }>) => void;
       };
       'und-multi-select': SolidJSX.HTMLAttributes<UndMultiSelectElement> & {
+        /** Where the list opens: `popover` (default), `bottom-sheet` (a sheet from the bottom edge, where the list or the search field owns the keyboard) or `adaptive` (a sheet on a narrow screen with a coarse pointer). */
+        presentation?: UndMultiSelectElement['presentation'];
+        'prop:presentation'?: UndMultiSelectElement['presentation'];
+        /** Look of the trigger: `default` (bordered field) or `ghost` (borderless, sized to its text, for toolbars). */
+        variant?: UndMultiSelectElement['variant'];
+        'prop:variant'?: UndMultiSelectElement['variant'];
+        /** Hides the label (and description) visually; the label stays the accessible name. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndMultiSelectElement['labelHidden'];
+        /** Shows an "optional" marker after the label. */
+        optional?: boolean;
+        'prop:optional'?: UndMultiSelectElement['optional'];
+        /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, swaps the chevron for a status icon and shows `status-message`. */
+        status?: UndMultiSelectElement['status'];
+        'prop:status'?: UndMultiSelectElement['status'];
+        /** Message shown for `status`. */
+        'status-message'?: UndMultiSelectElement['statusMessage'];
+        'prop:statusMessage'?: UndMultiSelectElement['statusMessage'];
+        /** Where the status or error message sits: `attached` (default), `detached`, or `tooltip` (only the icon; the message is its tooltip and part of the trigger's description). */
+        'status-variant'?: UndMultiSelectElement['statusVariant'];
+        'prop:statusVariant'?: UndMultiSelectElement['statusVariant'];
+        /** Adds a "Select all" option at the top of the list. It is checked when every enabled option is chosen and mixed when some are. */
+        'select-all'?: boolean;
+        'prop:selectAll'?: UndMultiSelectElement['selectAll'];
+        /** Text of the "Select all" option. */
+        'select-all-label'?: UndMultiSelectElement['selectAllLabel'];
+        'prop:selectAllLabel'?: UndMultiSelectElement['selectAllLabel'];
+        /** Adds a search field at the top of the popup that filters the options by label. Focus moves into it when the popup opens. */
+        search?: boolean;
+        'prop:search'?: UndMultiSelectElement['search'];
+        /** Accessible name of the search field. */
+        'search-label'?: UndMultiSelectElement['searchLabel'];
+        'prop:searchLabel'?: UndMultiSelectElement['searchLabel'];
+        /** Placeholder of the search field. */
+        'search-placeholder'?: UndMultiSelectElement['searchPlaceholder'];
+        'prop:searchPlaceholder'?: UndMultiSelectElement['searchPlaceholder'];
+        /** Text shown when the search matches no option. */
+        'no-results-text'?: UndMultiSelectElement['noResultsText'];
+        'prop:noResultsText'?: UndMultiSelectElement['noResultsText'];
+        /** What the trigger shows: `auto` (labels up to `summary-max`, then a count), `count`, `labels` (every label, truncated) or `badges`. */
+        'trigger-display'?: UndMultiSelectElement['triggerDisplay'];
+        'prop:triggerDisplay'?: UndMultiSelectElement['triggerDisplay'];
         /** The chosen values. Until it is set, options marked `selected` are the chosen ones. */
         value?: UndMultiSelectElement['value'];
         'prop:value'?: UndMultiSelectElement['value'];
@@ -2112,7 +2684,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Requires a value before the form submits (native constraint validation). */
         required?: boolean;
         'prop:required'?: UndNumberInputElement['required'];
-        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
         optional?: boolean;
         'prop:optional'?: UndNumberInputElement['optional'];
         /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
@@ -2178,6 +2750,23 @@ declare module '@solidjs/web/jsx-runtime' {
         open?: boolean;
         'prop:open'?: UndOverflowListElement['open'];
         'onUnd-overflow-change'?: (event: CustomEvent<unknown>) => void;
+      };
+      'und-overlay': SolidJSX.HTMLAttributes<UndOverlayElement> & {
+        /** The scrim behind the content: `dark` (default; content in the dark scheme), `light` (content in the light scheme) or `none`. */
+        scrim?: UndOverlayElement['scrim'];
+        'prop:scrim'?: UndOverlayElement['scrim'];
+        /** Where the content layer sits: `fill` (default, the whole media), `bottom` or `top` (a strip that hugs its content). */
+        position?: UndOverlayElement['position'];
+        'prop:position'?: UndOverlayElement['position'];
+        /** Horizontal alignment of the content: `start`, `center` or `end` (default). `center` also centres it vertically in a `fill` layer. */
+        align?: UndOverlayElement['align'];
+        'prop:align'?: UndOverlayElement['align'];
+        /** When the content shows: `always` (default), `hover` (pointer over the media, or focus inside it), `hover-or-focus` (the same) or `focus`. */
+        'show-on'?: UndOverlayElement['showOn'];
+        'prop:showOn'?: UndOverlayElement['showOn'];
+        /** Controls visibility from code: `open` shows the content, `open="false"` hides it (and makes it inert). Unset follows `show-on`. */
+        open?: UndOverlayElement['open'];
+        'prop:open'?: UndOverlayElement['open'];
       };
       'und-pagination': SolidJSX.HTMLAttributes<UndPaginationElement> & {
         /** The current page (1-based). */
@@ -2290,6 +2879,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Maximum suggestions for typed text (the empty input lists every field). */
         'max-results'?: UndPowerSearchElement['maxResults'];
         'prop:maxResults'?: UndPowerSearchElement['maxResults'];
+        /** Number of results the current filters match, shown at the end of the field ("5 results"). Unset: nothing is shown. */
+        'result-count'?: UndPowerSearchElement['resultCount'];
+        'prop:resultCount'?: UndPowerSearchElement['resultCount'];
+        /** How a token is edited when activated: `popover` (default) opens a filter editor with field, operator and value selectors and Delete, Cancel and Apply; `inline` puts the filter back into the input to retype it. Free-text filters are always edited inline. */
+        'edit-mode'?: UndPowerSearchElement['editMode'];
+        'prop:editMode'?: UndPowerSearchElement['editMode'];
         /** Whether the suggestions are open. */
         open?: boolean;
         'prop:open'?: UndPowerSearchElement['open'];
@@ -2385,6 +2980,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'onChange'?: (event: Event) => void;
       };
       'und-radio-list': SolidJSX.HTMLAttributes<UndRadioListElement> & {
+        /** Draws a hairline between rows. */
+        dividers?: boolean;
+        'prop:dividers'?: UndRadioListElement['dividers'];
         /** Visible group label (referenced by `aria-labelledby`). */
         label?: UndRadioListElement['label'];
         'prop:label'?: UndRadioListElement['label'];
@@ -2498,6 +3096,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Layout of the segments. Unlike a plain radio group, a segmented control is horizontal by default. The arrow keys work in both directions either way. */
         orientation?: UndSegmentedControlElement['orientation'];
         'prop:orientation'?: UndSegmentedControlElement['orientation'];
+        /** `md` (default) or `sm` (20px segments, 12px text). */
+        size?: UndSegmentedControlElement['size'];
+        'prop:size'?: UndSegmentedControlElement['size'];
+        /** `hug` (default) sizes segments to their content; `fill` stretches the control to its container and shares the width equally. */
+        layout?: UndSegmentedControlElement['layout'];
+        'prop:layout'?: UndSegmentedControlElement['layout'];
         /** Visible group label (referenced by `aria-labelledby`). */
         label?: UndSegmentedControlElement['label'];
         'prop:label'?: UndSegmentedControlElement['label'];
@@ -2526,6 +3130,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'onChange'?: (event: Event) => void;
       };
       'und-segmented-control-item': SolidJSX.HTMLAttributes<UndSegmentedControlItemElement> & {
+        /** Shows only the icon; the label still names the segment for assistive technology. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndSegmentedControlItemElement['labelHidden'];
         /** Value submitted, and the group's `value`, when this option is checked. */
         value?: UndSegmentedControlItemElement['value'];
         'prop:value'?: UndSegmentedControlItemElement['value'];
@@ -2543,6 +3150,36 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:disabled'?: UndSegmentedControlItemElement['disabled'];
       };
       'und-select': SolidJSX.HTMLAttributes<UndSelectElement> & {
+        /** Where the custom listbox opens: `popover` (default), `bottom-sheet` (a sheet from the bottom edge, where the list owns the keyboard) or `adaptive` (a sheet on a narrow screen with a coarse pointer). */
+        presentation?: UndSelectElement['presentation'];
+        'prop:presentation'?: UndSelectElement['presentation'];
+        /** Look of the custom trigger: `default` (bordered field) or `ghost` (borderless, sized to its text, for toolbars). */
+        variant?: UndSelectElement['variant'];
+        'prop:variant'?: UndSelectElement['variant'];
+        /** Hides the label (and description) visually; the label stays the accessible name. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndSelectElement['labelHidden'];
+        /** Shows an "optional" marker after the label. */
+        optional?: boolean;
+        'prop:optional'?: UndSelectElement['optional'];
+        /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, swaps the chevron for a status icon and shows `status-message`. */
+        status?: UndSelectElement['status'];
+        'prop:status'?: UndSelectElement['status'];
+        /** Message shown for `status`. */
+        'status-message'?: UndSelectElement['statusMessage'];
+        'prop:statusMessage'?: UndSelectElement['statusMessage'];
+        /** Where the status or error message sits: `attached` (default, tucked under the trigger), `detached`, or `tooltip` (only the icon; the status message is its tooltip and part of the trigger's description). */
+        'status-variant'?: UndSelectElement['statusVariant'];
+        'prop:statusVariant'?: UndSelectElement['statusVariant'];
+        /** Shows a clear button while a non-empty option is selected (custom mode). Clearing selects the option with an empty value, or none. */
+        clearable?: boolean;
+        'prop:clearable'?: UndSelectElement['clearable'];
+        /** Accessible name of the clear button. */
+        'clear-label'?: UndSelectElement['clearLabel'];
+        'prop:clearLabel'?: UndSelectElement['clearLabel'];
+        /** How the custom trigger shows an option with a `data-description`: `label` (default, the label only), `inline` (label and description on one line) or `stacked` (the description on a second line). */
+        'value-layout'?: UndSelectElement['valueLayout'];
+        'prop:valueLayout'?: UndSelectElement['valueLayout'];
         /** `auto` chooses per browser; `native` always keeps the native select; `custom` always renders the ARIA listbox. */
         mode?: UndSelectElement['mode'];
         'prop:mode'?: UndSelectElement['mode'];
@@ -2581,6 +3218,12 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-selectable-card': SolidJSX.HTMLAttributes<UndSelectableCardElement> & {
+        /** Resting shadow depth: `none` (default), `low`, `med` or `high`. The selection ring layers on top. */
+        elevation?: UndSelectableCardElement['elevation'];
+        'prop:elevation'?: UndSelectableCardElement['elevation'];
+        /** Fills the card with a tone (`blue`, `cyan`, `green`, `orange`, `pink`, `purple`, `red`, `teal`, `yellow`, `gray`); the selection ring takes the tone's edge colour. */
+        color?: UndSelectableCardElement['color'];
+        'prop:color'?: UndSelectableCardElement['color'];
         /** `checkbox` toggles on its own; `radio` selects one card of those that share a `name`. */
         type?: UndSelectableCardElement['type'];
         'prop:type'?: UndSelectableCardElement['type'];
@@ -2608,7 +3251,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Requires a value before the form submits (native constraint validation). */
         required?: boolean;
         'prop:required'?: UndSelectableCardElement['required'];
-        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
         optional?: boolean;
         'prop:optional'?: UndSelectableCardElement['optional'];
         /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
@@ -2633,6 +3276,40 @@ declare module '@solidjs/web/jsx-runtime' {
         'label-tooltip'?: UndSelectableCardElement['labelTooltip'];
         'prop:labelTooltip'?: UndSelectableCardElement['labelTooltip'];
         'onInput'?: (event: InputEvent) => void;
+        'onChange'?: (event: Event) => void;
+      };
+      'und-selectable-card-group': SolidJSX.HTMLAttributes<UndSelectableCardGroupElement> & {
+        /** Visible group label; names the group. */
+        label?: UndSelectableCardGroupElement['label'];
+        'prop:label'?: UndSelectableCardGroupElement['label'];
+        /** Hint under the label, referenced by `aria-describedby`. */
+        description?: UndSelectableCardGroupElement['description'];
+        'prop:description'?: UndSelectableCardGroupElement['description'];
+        /** Error message under the cards; marks every card's input invalid. */
+        error?: UndSelectableCardGroupElement['error'];
+        'prop:error'?: UndSelectableCardGroupElement['error'];
+        /** Form name given to every card's input (a generated one when unset). */
+        name?: UndSelectableCardGroupElement['name'];
+        'prop:name'?: UndSelectableCardGroupElement['name'];
+        /** `single` (default): one choice, radio semantics. `multiple`: any number, checkbox semantics. */
+        type?: UndSelectableCardGroupElement['type'];
+        'prop:type'?: UndSelectableCardGroupElement['type'];
+        /** `horizontal` (default): cards in a wrapping row. `vertical`: one column. */
+        orientation?: UndSelectableCardGroupElement['orientation'];
+        'prop:orientation'?: UndSelectableCardGroupElement['orientation'];
+        /** Disables every card. */
+        disabled?: boolean;
+        'prop:disabled'?: UndSelectableCardGroupElement['disabled'];
+        /** Shows the "Required" marker after the label. */
+        required?: boolean;
+        'prop:required'?: UndSelectableCardGroupElement['required'];
+        /** Hides the label and description visually (they still name the group). */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndSelectableCardGroupElement['labelHidden'];
+        /** Initial choice: the `value` of the card to check (comma-separated for `multiple`). Read the live selection with the `value` property. */
+        value?: UndSelectableCardGroupElement['initialValue'] | UndSelectableCardGroupElement['value'];
+        'prop:initialValue'?: UndSelectableCardGroupElement['initialValue'];
+        'prop:value'?: UndSelectableCardGroupElement['value'];
         'onChange'?: (event: Event) => void;
       };
       'und-side-nav': SolidJSX.HTMLAttributes<UndSideNavElement> & {
@@ -2711,6 +3388,15 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:index'?: UndSkeletonElement['index'];
       };
       'und-slider': SolidJSX.HTMLAttributes<UndSliderElement> & {
+        /** `text` shows the formatted value after the track (`none`, the default, shows nothing). */
+        'value-display'?: UndSliderElement['valueDisplay'];
+        'prop:valueDisplay'?: UndSliderElement['valueDisplay'];
+        /** Unit for the shown and announced value, as an `Intl.NumberFormat` unit (`percent`, `fahrenheit`, `kilobyte`): "72°F". Ignored when `formatOptions` is set. */
+        unit?: UndSliderElement['unit'];
+        'prop:unit'?: UndSliderElement['unit'];
+        /** Tick marks along the track: comma-separated values, each optionally `value:label` (`0,25,50,75,100` labels each tick with its value; `0:Low,100:High`). */
+        marks?: UndSliderElement['marks'];
+        'prop:marks'?: UndSliderElement['marks'];
         /** The value (single mode) or the start of the range (range mode). */
         value?: UndSliderElement['value'];
         'prop:value'?: UndSliderElement['value'];
@@ -2756,7 +3442,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Requires a value before the form submits (native constraint validation). */
         required?: boolean;
         'prop:required'?: UndSliderElement['required'];
-        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
         optional?: boolean;
         'prop:optional'?: UndSliderElement['optional'];
         /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
@@ -2805,6 +3491,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Hides the spinner from assistive technology, for places that already expose the busy state (a loading button, an `aria-busy` region). */
         decorative?: boolean;
         'prop:decorative'?: UndSpinnerElement['decorative'];
+        /** Shows the `label` text under the ring. Rich content (a title and a hint) can be slotted instead; the `label` attribute stays the spoken name. */
+        'show-label'?: boolean;
+        'prop:showLabel'?: UndSpinnerElement['showLabel'];
       };
       'und-stack': SolidJSX.HTMLAttributes<UndStackElement> & {
         /** Main axis: `column` (default) or `vertical`, `row` or `horizontal`. */
@@ -2936,6 +3625,12 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:label'?: UndSwipeActionElement['label'];
       };
       'und-switch': SolidJSX.HTMLAttributes<UndSwitchElement> & {
+        /** Which side of the switch the label sits on: `end` (default) or `start`. */
+        'label-position'?: UndSwitchElement['labelPosition'];
+        'prop:labelPosition'?: UndSwitchElement['labelPosition'];
+        /** `hug` (default) keeps the label next to the switch; `spread` pushes the label and the switch to opposite ends of the row (settings lists). */
+        'label-spacing'?: UndSwitchElement['labelSpacing'];
+        'prop:labelSpacing'?: UndSwitchElement['labelSpacing'];
         /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
         checked?: boolean;
         'prop:checked'?: UndSwitchElement['checked'];
@@ -2957,7 +3652,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Requires a value before the form submits (native constraint validation). */
         required?: boolean;
         'prop:required'?: UndSwitchElement['required'];
-        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
         optional?: boolean;
         'prop:optional'?: UndSwitchElement['optional'];
         /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
@@ -3030,9 +3725,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Keeps the header row visible while the region scrolls vertically. Set a maximum height with `--und-table-max-height`. */
         'sticky-header'?: boolean;
         'prop:stickyHeader'?: UndTableElement['stickyHeader'];
-        /** Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card. */
+        /** Keeps the table without a card even when `framed` is set (the default look since 0.5). */
         bare?: boolean;
         'prop:bare'?: UndTableElement['bare'];
+        /** Draws a rounded card (border, radius, surface) around the table. Off by default, as in Astryx: the table sits on its container. */
+        framed?: boolean;
+        'prop:framed'?: UndTableElement['framed'];
         /** Keeps the first column visible while the region scrolls horizontally. */
         'sticky-first-column'?: boolean;
         'prop:stickyFirstColumn'?: UndTableElement['stickyFirstColumn'];
@@ -3177,7 +3875,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Requires a value before the form submits (native constraint validation). */
         required?: boolean;
         'prop:required'?: UndTextFieldElement['required'];
-        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
         optional?: boolean;
         'prop:optional'?: UndTextFieldElement['optional'];
         /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
@@ -3242,6 +3940,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Maximum length (native, counted in UTF-16 code units). */
         maxlength?: UndTextareaElement['maxLength'];
         'prop:maxLength'?: UndTextareaElement['maxLength'];
+        /** Shows a spinner inside the box and marks the textarea `aria-busy`. */
+        loading?: boolean;
+        'prop:loading'?: UndTextareaElement['loading'];
         /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
         label?: UndTextareaElement['label'];
         'prop:label'?: UndTextareaElement['label'];
@@ -3254,7 +3955,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Requires a value before the form submits (native constraint validation). */
         required?: boolean;
         'prop:required'?: UndTextareaElement['required'];
-        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
         optional?: boolean;
         'prop:optional'?: UndTextareaElement['optional'];
         /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
@@ -3288,6 +3989,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Text alternative. Required; `""` marks the image decorative. */
         alt?: UndThumbnailElement['alt'];
         'prop:alt'?: UndThumbnailElement['alt'];
+        /** Accessible name when there is no `alt` (a placeholder or file chip, for example the file name). Shown to assistive technology only. */
+        label?: UndThumbnailElement['label'];
+        'prop:label'?: UndThumbnailElement['label'];
         /** Aspect ratio as `16/9`, `4:3` or a number (width over height). Default 1. */
         ratio?: UndThumbnailElement['ratio'];
         'prop:ratio'?: UndThumbnailElement['ratio'];
@@ -3317,6 +4021,12 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-remove'?: (event: CustomEvent<undefined>) => void;
       };
       'und-time-input': SolidJSX.HTMLAttributes<UndTimeInputElement> & {
+        /** Shows a clear button while the field has a value. */
+        clearable?: boolean;
+        'prop:clearable'?: UndTimeInputElement['clearable'];
+        /** Shows and accepts seconds. The value is then `HH:MM:SS`. */
+        seconds?: boolean;
+        'prop:seconds'?: UndTimeInputElement['seconds'];
         /** The time, `HH:MM` (24-hour), or empty. */
         value?: UndTimeInputElement['value'];
         'prop:value'?: UndTimeInputElement['value'];
@@ -3362,7 +4072,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Requires a value before the form submits (native constraint validation). */
         required?: boolean;
         'prop:required'?: UndTimeInputElement['required'];
-        /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+        /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
         optional?: boolean;
         'prop:optional'?: UndTimeInputElement['optional'];
         /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
@@ -3397,6 +4107,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Countdown length in seconds. */
         duration?: UndTimerElement['duration'];
         'prop:duration'?: UndTimerElement['duration'];
+        /** Counts up from this moment (an ISO 8601 string or epoch milliseconds) and starts on its own, so `elapsed` shows the time since then. */
+        'start-time'?: UndTimerElement['startTime'];
+        'prop:startTime'?: UndTimerElement['startTime'];
+        /** Text format: `digital` (default, `05:09`), `clock` (`5:09`, `1:05:09`) or `elapsed` (`5m 09s`, `1h 05m`). */
+        format?: UndTimerElement['format'];
+        'prop:format'?: UndTimerElement['format'];
         /** Starts when connected. */
         autostart?: boolean;
         'prop:autostart'?: UndTimerElement['autostart'];
@@ -3522,6 +4238,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Stretches the button to the inline size of its container. */
         'full-width'?: boolean;
         'prop:fullWidth'?: UndToggleButtonElement['fullWidth'];
+        /** Resting elevation for a floating button (such as a floating action button): `low`, `med` or `high` take the matching shadow token. For a floating group, set `elevation` on `und-button-group` instead. */
+        elevation?: UndToggleButtonElement['elevation'];
+        'prop:elevation'?: UndToggleButtonElement['elevation'];
+        /** Draws an icon-only button: square, no inline padding, the icon at the icon size of the button size. Name it with `label`. (`und-icon-button` is always icon-only.) */
+        'icon-only'?: boolean;
+        'prop:iconOnly'?: UndToggleButtonElement['iconOnly'];
         /** Pressed state of a toggle button. Setting it also exposes `aria-pressed`. */
         pressed?: boolean;
         'prop:pressed'?: UndToggleButtonElement['pressed'];
@@ -3570,9 +4292,15 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Direction the buttons are laid out in. */
         orientation?: UndToggleButtonGroupElement['orientation'];
         'prop:orientation'?: UndToggleButtonGroupElement['orientation'];
+        /** Resting elevation of the whole group (`low`, `med` or `high`): one raised surface, such as a floating action bar. */
+        elevation?: UndToggleButtonGroupElement['elevation'];
+        'prop:elevation'?: UndToggleButtonGroupElement['elevation'];
         'onUnd-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-token': SolidJSX.HTMLAttributes<UndTokenElement> & {
+        /** Makes the token a button (icon and text): listen for `click`. The remove button stays a separate button after it. */
+        clickable?: boolean;
+        'prop:clickable'?: UndTokenElement['clickable'];
         /** Identifies the token in `und-remove`; defaults to its text. */
         value?: UndTokenElement['value'];
         'prop:value'?: UndTokenElement['value'];
@@ -3594,6 +4322,33 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-remove'?: (event: CustomEvent<unknown>) => void;
       };
       'und-tokenizer': SolidJSX.HTMLAttributes<UndTokenizerElement> & {
+        /** Hides the label (and description) visually; the label stays the accessible name. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndTokenizerElement['labelHidden'];
+        /** Shows an "optional" marker after the label. */
+        optional?: boolean;
+        'prop:optional'?: UndTokenizerElement['optional'];
+        /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, shows a status icon and `status-message`. */
+        status?: UndTokenizerElement['status'];
+        'prop:status'?: UndTokenizerElement['status'];
+        /** Message shown for `status`. */
+        'status-message'?: UndTokenizerElement['statusMessage'];
+        'prop:statusMessage'?: UndTokenizerElement['statusMessage'];
+        /** Where the status or error message sits: `attached` (default, tucked under the field), `detached`, or `tooltip` (only the icon). */
+        'status-variant'?: UndTokenizerElement['statusVariant'];
+        'prop:statusVariant'?: UndTokenizerElement['statusVariant'];
+        /** Shows a button that removes every token while there are tokens. */
+        clearable?: boolean;
+        'prop:clearable'?: UndTokenizerElement['clearable'];
+        /** Accessible name of the clear-all button. */
+        'clear-label'?: UndTokenizerElement['clearLabel'];
+        'prop:clearLabel'?: UndTokenizerElement['clearLabel'];
+        /** Tokens that do not fit on one line while the field is not focused: `wrap` (default, every token shows), `inline` (one line and a "+N more" count; focusing expands the field in place) or `layer` (the same, but the expanded field overlays the content below instead of pushing it down). */
+        overflow?: UndTokenizerElement['overflow'];
+        'prop:overflow'?: UndTokenizerElement['overflow'];
+        /** Text of the hidden-token count; `{count}` is replaced. */
+        'more-label'?: UndTokenizerElement['moreLabel'];
+        'prop:moreLabel'?: UndTokenizerElement['moreLabel'];
         /** The token values. Set it to replace the tokens; the form gets one entry per value. Until it is set, `<option selected>` children are the first tokens. */
         value?: UndTokenizerElement['value'];
         'prop:value'?: UndTokenizerElement['value'];
@@ -3719,6 +4474,65 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:variant'?: UndTopNavMenuElement['variant'];
         'onUnd-open-change'?: (event: CustomEvent<{ open: boolean }>) => void;
       };
+      'und-transfer-list': SolidJSX.HTMLAttributes<UndTransferListElement> & {
+        /** Options as data. When set, `<option>` children are ignored. */
+        options?: UndTransferListElement['options'];
+        'prop:options'?: UndTransferListElement['options'];
+        /** Accessible name of the whole control, shown above it. */
+        label?: UndTransferListElement['label'];
+        'prop:label'?: UndTransferListElement['label'];
+        /** Hides the label visually; it stays the accessible name. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndTransferListElement['labelHidden'];
+        /** Supporting text under the label. */
+        description?: UndTransferListElement['description'];
+        'prop:description'?: UndTransferListElement['description'];
+        /** Form field name; each selected value is submitted as its own entry. */
+        name?: UndTransferListElement['name'];
+        'prop:name'?: UndTransferListElement['name'];
+        /** Heading of the selected list. Default "Selected". */
+        'selected-label'?: UndTransferListElement['selectedLabel'];
+        'prop:selectedLabel'?: UndTransferListElement['selectedLabel'];
+        /** Heading of the available list. Default "Available". */
+        'available-label'?: UndTransferListElement['availableLabel'];
+        'prop:availableLabel'?: UndTransferListElement['availableLabel'];
+        /** Shows a search field that filters both lists by label, description and group. */
+        search?: boolean;
+        'prop:search'?: UndTransferListElement['search'];
+        /** Accessible name of the search field. Default "Search {label}". */
+        'search-label'?: UndTransferListElement['searchLabel'];
+        'prop:searchLabel'?: UndTransferListElement['searchLabel'];
+        /** Placeholder of the search field. */
+        'search-placeholder'?: UndTransferListElement['searchPlaceholder'];
+        'prop:searchPlaceholder'?: UndTransferListElement['searchPlaceholder'];
+        /** Shows "Add all" for the available options that can move. */
+        'select-all'?: boolean;
+        'prop:selectAll'?: UndTransferListElement['selectAll'];
+        /** Shows "Clear" for the selected options that can move. */
+        clearable?: boolean;
+        'prop:clearable'?: UndTransferListElement['clearable'];
+        /** Lets the selected options be reordered with a handle on each row. */
+        reorderable?: boolean;
+        'prop:reorderable'?: UndTransferListElement['reorderable'];
+        /** Disables every transfer, reorder and bulk action. */
+        disabled?: boolean;
+        'prop:disabled'?: UndTransferListElement['disabled'];
+        /** Shown while nothing is selected. */
+        'selected-empty-text'?: UndTransferListElement['selectedEmptyText'];
+        'prop:selectedEmptyText'?: UndTransferListElement['selectedEmptyText'];
+        /** Shown while every option is selected. */
+        'available-empty-text'?: UndTransferListElement['availableEmptyText'];
+        'prop:availableEmptyText'?: UndTransferListElement['availableEmptyText'];
+        /** Shown in a list while the search matches none of its options. */
+        'no-results-text'?: UndTransferListElement['noResultsText'];
+        'prop:noResultsText'?: UndTransferListElement['noResultsText'];
+        /** The selected values, in order. Until it is set, `<option selected>` children are selected. */
+        value?: UndTransferListElement['value'];
+        'prop:value'?: UndTransferListElement['value'];
+        'onInput'?: (event: Event) => void;
+        'onChange'?: (event: Event) => void;
+        'onUnd-change'?: (event: CustomEvent<unknown>) => void;
+      };
       'und-tree-item': SolidJSX.HTMLAttributes<UndTreeItemElement> & {
         /** Identifies the item in `und-select` events. Defaults to its label text. */
         value?: UndTreeItemElement['value'];
@@ -3767,6 +4581,27 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Delay in ms before `und-search` fires after typing (0 fires at once). */
         debounce?: UndTypeaheadElement['debounce'];
         'prop:debounce'?: UndTypeaheadElement['debounce'];
+        /** Opens the list (unfiltered) when the input is clicked or focused with the pointer, before anything is typed. */
+        'open-on-focus'?: boolean;
+        'prop:openOnFocus'?: UndTypeaheadElement['openOnFocus'];
+        /** Most options shown at once (0: no limit). */
+        'max-results'?: UndTypeaheadElement['maxResults'];
+        'prop:maxResults'?: UndTypeaheadElement['maxResults'];
+        /** Hides the label (and description) visually; the label stays the accessible name. */
+        'label-hidden'?: boolean;
+        'prop:labelHidden'?: UndTypeaheadElement['labelHidden'];
+        /** Shows an "optional" marker after the label. */
+        optional?: boolean;
+        'prop:optional'?: UndTypeaheadElement['optional'];
+        /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, shows a status icon and `status-message`. */
+        status?: UndTypeaheadElement['status'];
+        'prop:status'?: UndTypeaheadElement['status'];
+        /** Message shown for `status`. */
+        'status-message'?: UndTypeaheadElement['statusMessage'];
+        'prop:statusMessage'?: UndTypeaheadElement['statusMessage'];
+        /** Where the status or error message sits: `attached` (default, tucked under the field), `detached`, or `tooltip` (only the icon). */
+        'status-variant'?: UndTypeaheadElement['statusVariant'];
+        'prop:statusVariant'?: UndTypeaheadElement['statusVariant'];
         /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
         value?: UndTypeaheadElement['value'];
         'prop:value'?: UndTypeaheadElement['value'];
@@ -3833,4 +4668,4 @@ declare module '@solidjs/web/jsx-runtime' {
 }
 
 /** Tag names of every UND UI element. */
-export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-layout', 'und-chat-message', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-indicator', 'und-info-tip', 'und-input-group', 'und-item', 'und-kbd', 'und-layout', 'und-lightbox', 'und-link', 'und-list', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-nav-icon', 'und-nav-item', 'und-nav-menu', 'und-nav-menu-item', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-pagination', 'und-popover', 'und-power-search', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-snap-paging', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-swipe', 'und-swipe-action', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;
+export const undTagNames = ['und-accordion', 'und-alert', 'und-app-shell', 'und-aspect-ratio', 'und-avatar', 'und-avatar-group', 'und-avatar-group-overflow', 'und-badge', 'und-banner', 'und-blockquote', 'und-bottom-sheet', 'und-breadcrumb', 'und-breadcrumb-item', 'und-button', 'und-button-group', 'und-calendar', 'und-card', 'und-carousel', 'und-center', 'und-chat-composer', 'und-chat-composer-drawer', 'und-chat-dictation-button', 'und-chat-layout', 'und-chat-layout-scroll-button', 'und-chat-message', 'und-chat-message-bubble', 'und-chat-message-list', 'und-chat-message-metadata', 'und-chat-send-button', 'und-chat-system-message', 'und-chat-tokenized-text', 'und-chat-tool-calls', 'und-checkbox', 'und-checkbox-list', 'und-citation', 'und-clickable-card', 'und-code', 'und-code-block', 'und-code-diff', 'und-collapsible', 'und-combobox', 'und-command-palette', 'und-comment-pin', 'und-complex-select', 'und-context-menu', 'und-date-input', 'und-date-range-input', 'und-date-time-input', 'und-dialog', 'und-divider', 'und-drawer', 'und-empty-state', 'und-file-input', 'und-form-field', 'und-form-layout', 'und-grid', 'und-grid-item', 'und-heading', 'und-hover-card', 'und-icon', 'und-icon-button', 'und-indicator', 'und-info-tip', 'und-input-group', 'und-item', 'und-kbd', 'und-layout', 'und-lightbox', 'und-link', 'und-list', 'und-list-input', 'und-list-item', 'und-markdown', 'und-menu', 'und-menu-group', 'und-menu-item', 'und-menu-separator', 'und-metadata-item', 'und-metadata-list', 'und-mobile-nav', 'und-more-menu', 'und-multi-select', 'und-nav-icon', 'und-nav-item', 'und-nav-menu', 'und-nav-menu-item', 'und-number-input', 'und-outline', 'und-overflow-list', 'und-overlay', 'und-pagination', 'und-popover', 'und-power-search', 'und-progress', 'und-radio', 'und-radio-group', 'und-radio-list', 'und-resize-handle', 'und-scroll-area', 'und-section', 'und-segmented-control', 'und-segmented-control-item', 'und-select', 'und-selectable-card', 'und-selectable-card-group', 'und-side-nav', 'und-side-nav-heading', 'und-side-nav-item', 'und-side-nav-section', 'und-skeleton', 'und-slider', 'und-snap-paging', 'und-spinner', 'und-stack', 'und-status-dot', 'und-step', 'und-stepper', 'und-swipe', 'und-swipe-action', 'und-switch', 'und-tab', 'und-tab-menu', 'und-tab-panel', 'und-table', 'und-tabs', 'und-text', 'und-text-field', 'und-textarea', 'und-thumbnail', 'und-time-input', 'und-timer', 'und-timestamp', 'und-toast', 'und-toaster', 'und-toggle-button', 'und-toggle-button-group', 'und-token', 'und-tokenizer', 'und-toolbar', 'und-tooltip', 'und-top-nav', 'und-top-nav-item', 'und-top-nav-menu', 'und-transfer-list', 'und-tree-item', 'und-tree-list', 'und-typeahead', 'und-visually-hidden'] as const;

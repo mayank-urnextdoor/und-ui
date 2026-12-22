@@ -41,6 +41,15 @@ export class UndLayout {
     return this.#el.padding;
   }
 
+  /** Inset of the content region only (a space step). `0` lets children such as `und-section` run edge to edge while the header and footer keep `padding`. */
+  @Input()
+  set contentPadding(value: UndLayoutElement['contentPadding']) {
+    this.#el.contentPadding = value;
+  }
+  get contentPadding(): UndLayoutElement['contentPadding'] {
+    return this.#el.contentPadding;
+  }
+
   /** Draws a divider between the header, the footer and the panels and the rest. */
   @Input({ transform: booleanAttribute })
   set dividers(value: boolean) {

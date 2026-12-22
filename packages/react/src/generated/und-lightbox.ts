@@ -8,7 +8,7 @@ import type { UndLightbox as UndLightboxElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndLightboxProps
-  extends Omit<HTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'nextLabel' | 'zoomLabel' | 'errorLabel' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'open' | 'modal' | 'variant' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'returnValue' | 'onUndIndexChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'nextLabel' | 'zoomLabel' | 'errorLabel' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'width' | 'maxHeight' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'returnValue' | 'onUndIndexChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** The images, instead of `<img>` children. */
   images?: UndLightboxElement['images'];
   /** Index of the shown image. */
@@ -37,13 +37,23 @@ export interface UndLightboxProps
   open?: UndLightboxElement['open'];
   /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
   modal?: UndLightboxElement['modal'];
-  /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+  /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. `fullscreen` fills the viewport (the same as `size="full"`). */
   variant?: UndLightboxElement['variant'];
+  /** What the dialog asks of the user, which sets how it can be dismissed: `info` (default: Escape, backdrop and close button), `form` (Escape and the close button; a stray backdrop click does not lose the input) or `required` (no close button, Escape and backdrop do nothing: the user must pick an action). An explicit `closedby` wins. */
+  purpose?: UndLightboxElement['purpose'];
+  /** Renders the open dialog in the page flow as a static preview (docs, showcases): never modal, no backdrop, no focus move, Escape and outside presses do nothing. Not for production flows. */
+  inline?: UndLightboxElement['inline'];
+  /** Draws a hairline between the header (title and description) and the body. */
+  headerDivider?: UndLightboxElement['headerDivider'];
+  /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
+  width?: UndLightboxElement['width'];
+  /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */
+  maxHeight?: UndLightboxElement['maxHeight'];
   /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
   closedBy?: UndLightboxElement['closedBy'];
   /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
   description?: UndLightboxElement['description'];
-  /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+  /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the title. */
   initialFocus?: UndLightboxElement['initialFocus'];
   /** Accessible name of the close button. */
   closeLabel?: UndLightboxElement['closeLabel'];

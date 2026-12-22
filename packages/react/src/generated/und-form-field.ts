@@ -16,7 +16,7 @@ export interface UndFormFieldProps
   error?: UndFormFieldElement['error'];
   /** Marks the control required (also sets `required` on a native control). */
   required?: UndFormFieldElement['required'];
-  /** Shows an "(optional)" marker after the label. */
+  /** Shows an "Optional" marker after the label. */
   optional?: UndFormFieldElement['optional'];
   /** Non-blocking status: `warning` or `success` (or `error`, which marks the control invalid without a custom validity message). A non-empty `error` always wins. */
   status?: UndFormFieldElement['status'];

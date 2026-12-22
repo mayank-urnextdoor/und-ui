@@ -8,7 +8,9 @@ import type { UndCheckboxList as UndCheckboxListElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndCheckboxListProps
-  extends Omit<HTMLAttributes<UndCheckboxListElement>, 'label' | 'description' | 'error' | 'name' | 'required' | 'disabled' | 'value' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndCheckboxListElement>, 'dividers' | 'label' | 'description' | 'error' | 'name' | 'required' | 'disabled' | 'value' | 'onChange'> {
+  /** Draws a hairline between rows. */
+  dividers?: UndCheckboxListElement['dividers'];
   /** Visible group label (referenced by `aria-labelledby`). */
   label?: UndCheckboxListElement['label'];
   /** Help text for the group, referenced by `aria-describedby`. */

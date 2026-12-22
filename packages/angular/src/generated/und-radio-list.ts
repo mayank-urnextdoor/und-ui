@@ -17,6 +17,15 @@ import type { UndRadioList as UndRadioListElement } from '@und-ui/core';
 export class UndRadioList {
   readonly #el: UndRadioListElement = inject<ElementRef<UndRadioListElement>>(ElementRef).nativeElement;
 
+  /** Draws a hairline between rows. */
+  @Input({ transform: booleanAttribute })
+  set dividers(value: boolean) {
+    this.#el.dividers = value;
+  }
+  get dividers(): UndRadioListElement['dividers'] {
+    return this.#el.dividers;
+  }
+
   /** Visible group label (referenced by `aria-labelledby`). */
   @Input()
   set label(value: UndRadioListElement['label']) {

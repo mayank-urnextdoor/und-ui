@@ -15,6 +15,8 @@ export const UndClickableCard = defineComponent({
     disabled: { type: Boolean as PropType<UndClickableCardElement['disabled']>, default: undefined },
     /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
     variant: { type: String as PropType<UndClickableCardElement['variant']>, default: undefined },
+    /** Inner padding as a space step (`0`, `0.5`, `1` ... `10`), the same scale as `und-stack`. Unset keeps `--und-card-padding`. */
+    padding: { type: String as PropType<UndClickableCardElement['padding']>, default: undefined },
     /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
     elevation: { type: String as PropType<UndClickableCardElement['elevation']>, default: undefined },
     /** Level of the heading (1 to 6), so the card fits the page outline. */

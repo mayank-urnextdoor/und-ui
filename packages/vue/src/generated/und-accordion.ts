@@ -15,6 +15,8 @@ export const UndAccordion = defineComponent({
     type: { type: String as PropType<UndAccordionElement['type']>, default: undefined },
     /** `divided` separates items with hairlines; `card` draws every item as its own card, 8px apart. */
     variant: { type: String as PropType<UndAccordionElement['variant']>, default: undefined },
+    /** Header spacing of divided rows: `compact` (4px), `balanced` (8px, the default) or `spacious` (12px), as Astryx CollapsibleGroup density. */
+    density: { type: String as PropType<UndAccordionElement['density']>, default: undefined },
   },
   emits: {
   },

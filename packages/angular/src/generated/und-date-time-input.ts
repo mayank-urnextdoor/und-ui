@@ -32,6 +32,42 @@ export class UndDateTimeInput {
     return this.#el.defaultValue;
   }
 
+  /** Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a tab under the row. */
+  @Input()
+  set status(value: UndDateTimeInputElement['status']) {
+    this.#el.status = value;
+  }
+  get status(): UndDateTimeInputElement['status'] {
+    return this.#el.status;
+  }
+
+  /** Message shown for `status`. */
+  @Input()
+  set statusMessage(value: UndDateTimeInputElement['statusMessage']) {
+    this.#el.statusMessage = value;
+  }
+  get statusMessage(): UndDateTimeInputElement['statusMessage'] {
+    return this.#el.statusMessage;
+  }
+
+  /** Shows a clear button in the date part while there is a value; it clears both parts. */
+  @Input({ transform: booleanAttribute })
+  set clearable(value: boolean) {
+    this.#el.clearable = value;
+  }
+  get clearable(): UndDateTimeInputElement['clearable'] {
+    return this.#el.clearable;
+  }
+
+  /** Display format of the date part (`locale`, `iso`, `date`, `date_long`, `date_weekday`, `system_date`). */
+  @Input()
+  set format(value: UndDateTimeInputElement['format']) {
+    this.#el.format = value;
+  }
+  get format(): UndDateTimeInputElement['format'] {
+    return this.#el.format;
+  }
+
   /** Visible label of the group. */
   @Input()
   set label(value: UndDateTimeInputElement['label']) {

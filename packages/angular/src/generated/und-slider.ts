@@ -17,6 +17,33 @@ import type { UndSlider as UndSliderElement } from '@und-ui/core';
 export class UndSlider {
   readonly #el: UndSliderElement = inject<ElementRef<UndSliderElement>>(ElementRef).nativeElement;
 
+  /** `text` shows the formatted value after the track (`none`, the default, shows nothing). */
+  @Input()
+  set valueDisplay(value: UndSliderElement['valueDisplay']) {
+    this.#el.valueDisplay = value;
+  }
+  get valueDisplay(): UndSliderElement['valueDisplay'] {
+    return this.#el.valueDisplay;
+  }
+
+  /** Unit for the shown and announced value, as an `Intl.NumberFormat` unit (`percent`, `fahrenheit`, `kilobyte`): "72°F". Ignored when `formatOptions` is set. */
+  @Input()
+  set unit(value: UndSliderElement['unit']) {
+    this.#el.unit = value;
+  }
+  get unit(): UndSliderElement['unit'] {
+    return this.#el.unit;
+  }
+
+  /** Tick marks along the track: comma-separated values, each optionally `value:label` (`0,25,50,75,100` labels each tick with its value; `0:Low,100:High`). */
+  @Input()
+  set marks(value: UndSliderElement['marks']) {
+    this.#el.marks = value;
+  }
+  get marks(): UndSliderElement['marks'] {
+    return this.#el.marks;
+  }
+
   /** The value (single mode) or the start of the range (range mode). */
   @Input()
   set value(value: UndSliderElement['value']) {
@@ -152,7 +179,7 @@ export class UndSlider {
     return this.#el.required;
   }
 
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   @Input({ transform: booleanAttribute })
   set optional(value: boolean) {
     this.#el.optional = value;

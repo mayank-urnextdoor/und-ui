@@ -125,6 +125,15 @@ export class UndTextarea {
     return this.#el.maxLength;
   }
 
+  /** Shows a spinner inside the box and marks the textarea `aria-busy`. */
+  @Input({ transform: booleanAttribute })
+  set loading(value: boolean) {
+    this.#el.loading = value;
+  }
+  get loading(): UndTextareaElement['loading'] {
+    return this.#el.loading;
+  }
+
   /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
   @Input()
   set label(value: UndTextareaElement['label']) {
@@ -161,7 +170,7 @@ export class UndTextarea {
     return this.#el.required;
   }
 
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   @Input({ transform: booleanAttribute })
   set optional(value: boolean) {
     this.#el.optional = value;

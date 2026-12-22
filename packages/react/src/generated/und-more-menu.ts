@@ -8,7 +8,9 @@ import type { UndMoreMenu as UndMoreMenuElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndMoreMenuProps
-  extends Omit<HTMLAttributes<UndMoreMenuElement>, 'triggerLabel' | 'placement' | 'open' | 'label' | 'onUndOpenChange' | 'onUndSelect'> {
+  extends Omit<HTMLAttributes<UndMoreMenuElement>, 'variant' | 'triggerLabel' | 'placement' | 'open' | 'label' | 'onUndOpenChange' | 'onUndSelect'> {
+  /** Trigger style: `ghost` (default, no fill) or `secondary` (a muted fill, like a secondary button). */
+  variant?: UndMoreMenuElement['variant'];
   /** Accessible name of the icon button. */
   triggerLabel?: UndMoreMenuElement['triggerLabel'];
   /** Preferred position relative to the trigger; flips when there is no room. Submenus always open beside their item. */

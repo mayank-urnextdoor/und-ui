@@ -32,6 +32,15 @@ export class UndClickableCard {
     return this.#el.variant;
   }
 
+  /** Inner padding as a space step (`0`, `0.5`, `1` ... `10`), the same scale as `und-stack`. Unset keeps `--und-card-padding`. */
+  @Input()
+  set padding(value: UndClickableCardElement['padding']) {
+    this.#el.padding = value;
+  }
+  get padding(): UndClickableCardElement['padding'] {
+    return this.#el.padding;
+  }
+
   /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
   @Input()
   set elevation(value: UndClickableCardElement['elevation']) {

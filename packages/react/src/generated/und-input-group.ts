@@ -51,7 +51,7 @@ export interface UndInputGroupProps
   error?: UndInputGroupElement['error'];
   /** Requires a value before the form submits (native constraint validation). */
   required?: UndInputGroupElement['required'];
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   optional?: UndInputGroupElement['optional'];
   /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
   disabled?: UndInputGroupElement['disabled'];

@@ -11,6 +11,10 @@ export const UndSwitch = defineComponent({
   name: 'UndSwitch',
   props: {
     ...nativeListenerProps,
+    /** Which side of the switch the label sits on: `end` (default) or `start`. */
+    labelPosition: { type: String as PropType<UndSwitchElement['labelPosition']>, default: undefined },
+    /** `hug` (default) keeps the label next to the switch; `spread` pushes the label and the switch to opposite ends of the row (settings lists). */
+    labelSpacing: { type: String as PropType<UndSwitchElement['labelSpacing']>, default: undefined },
     /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
     checked: { type: Boolean as PropType<UndSwitchElement['checked']>, default: undefined },
     /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
@@ -25,7 +29,7 @@ export const UndSwitch = defineComponent({
     error: { type: String as PropType<UndSwitchElement['error']>, default: undefined },
     /** Requires a value before the form submits (native constraint validation). */
     required: { type: Boolean as PropType<UndSwitchElement['required']>, default: undefined },
-    /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+    /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
     optional: { type: Boolean as PropType<UndSwitchElement['optional']>, default: undefined },
     /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
     disabled: { type: Boolean as PropType<UndSwitchElement['disabled']>, default: undefined },

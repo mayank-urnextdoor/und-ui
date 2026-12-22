@@ -95,7 +95,7 @@ export class UndCalendar {
     return this.#el.weekStart;
   }
 
-  /** Hides the days of neighbouring months (always hidden with more than one month). */
+  /** Hides the days of neighbouring months. */
   @Input({ transform: booleanAttribute })
   set hideOutsideDays(value: boolean) {
     this.#el.hideOutsideDays = value;
@@ -111,6 +111,15 @@ export class UndCalendar {
   }
   get today(): UndCalendarElement['today'] {
     return this.#el.today;
+  }
+
+  /** Date (`YYYY-MM-DD`) whose month is shown, and which holds the focus, while nothing is selected. Defaults to today. */
+  @Input()
+  set focusDate(value: UndCalendarElement['focusDate']) {
+    this.#el.focusDate = value;
+  }
+  get focusDate(): UndCalendarElement['focusDate'] {
+    return this.#el.focusDate;
   }
 
   /** Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`. Disabled days stay reachable by keyboard and are exposed as `aria-disabled`. */

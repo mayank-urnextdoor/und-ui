@@ -77,6 +77,60 @@ export class UndAvatar {
     return this.#el.decorative;
   }
 
+  /** Image tried when `src` fails to load; the initials show when it fails too. */
+  @Input()
+  set fallbackSrc(value: UndAvatarElement['fallbackSrc']) {
+    this.#el.fallbackSrc = value;
+  }
+  get fallbackSrc(): UndAvatarElement['fallbackSrc'] {
+    return this.#el.fallbackSrc;
+  }
+
+  /** Makes the avatar a link to this URL (named by `name`). */
+  @Input()
+  set href(value: UndAvatarElement['href']) {
+    this.#el.href = value;
+  }
+  get href(): UndAvatarElement['href'] {
+    return this.#el.href;
+  }
+
+  /** Link target (with `href`). A new-context target adds `noopener noreferrer`. */
+  @Input()
+  set target(value: UndAvatarElement['target']) {
+    this.#el.target = value;
+  }
+  get target(): UndAvatarElement['target'] {
+    return this.#el.target;
+  }
+
+  /** Link `rel` (with `href`). */
+  @Input()
+  set rel(value: UndAvatarElement['rel']) {
+    this.#el.rel = value;
+  }
+  get rel(): UndAvatarElement['rel'] {
+    return this.#el.rel;
+  }
+
+  /** Makes the avatar a button (named by `name`); listen for `click`. */
+  @Input({ transform: booleanAttribute })
+  set interactive(value: boolean) {
+    this.#el.interactive = value;
+  }
+  get interactive(): UndAvatarElement['interactive'] {
+    return this.#el.interactive;
+  }
+
+  /** Tooltip on hover and keyboard focus: the name when the attribute is present and empty, otherwise its text. Omit it for no tooltip. */
+  @Input()
+  set tooltip(value: UndAvatarElement['tooltip']) {
+    this.#el.tooltip = value;
+  }
+  get tooltip(): UndAvatarElement['tooltip'] {
+    return this.#el.tooltip;
+  }
+
   /** Image loading strategy. */
   @Input()
   set loading(value: UndAvatarElement['loading']) {
@@ -93,5 +147,13 @@ export class UndAvatar {
   }
   get referrerPolicy(): UndAvatarElement['referrerPolicy'] {
     return this.#el.referrerPolicy;
+  }
+
+  @Input({ transform: booleanAttribute })
+  set drawInitials(value: boolean) {
+    this.#el.drawInitials = value;
+  }
+  get drawInitials(): UndAvatarElement['drawInitials'] {
+    return this.#el.drawInitials;
   }
 }

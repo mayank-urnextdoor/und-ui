@@ -140,6 +140,42 @@ export class UndChatComposer {
     return this.#el.dictationLabel;
   }
 
+  /** Initial text of the message box (the `value` attribute). */
+  @Input()
+  set initialValue(value: UndChatComposerElement['initialValue']) {
+    this.#el.initialValue = value;
+  }
+  get initialValue(): UndChatComposerElement['initialValue'] {
+    return this.#el.initialValue;
+  }
+
+  /** Shows a status bar tucked behind the composer: `error` or `warning`. */
+  @Input()
+  set status(value: UndChatComposerElement['status']) {
+    this.#el.status = value;
+  }
+  get status(): UndChatComposerElement['status'] {
+    return this.#el.status;
+  }
+
+  /** Text of the status bar. */
+  @Input()
+  set statusMessage(value: UndChatComposerElement['statusMessage']) {
+    this.#el.statusMessage = value;
+  }
+  get statusMessage(): UndChatComposerElement['statusMessage'] {
+    return this.#el.statusMessage;
+  }
+
+  /** Where the status bar sits: `bottom` (default) or `top`. */
+  @Input()
+  set statusPosition(value: UndChatComposerElement['statusPosition']) {
+    this.#el.statusPosition = value;
+  }
+  get statusPosition(): UndChatComposerElement['statusPosition'] {
+    return this.#el.statusPosition;
+  }
+
   /** The current text. */
   @Input()
   set value(value: UndChatComposerElement['value']) {

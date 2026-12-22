@@ -17,6 +17,8 @@ export const UndLayout = defineComponent({
     contentWidth: { type: String as PropType<UndLayoutElement['contentWidth']>, default: undefined },
     /** Inset of the regions, a space token step (`0` is full bleed). */
     padding: { type: String as PropType<UndLayoutElement['padding']>, default: undefined },
+    /** Inset of the content region only (a space step). `0` lets children such as `und-section` run edge to edge while the header and footer keep `padding`. */
+    contentPadding: { type: String as PropType<UndLayoutElement['contentPadding']>, default: undefined },
     /** Draws a divider between the header, the footer and the panels and the rest. */
     dividers: { type: Boolean as PropType<UndLayoutElement['dividers']>, default: undefined },
     /** Names the start panel and exposes it as a region. */

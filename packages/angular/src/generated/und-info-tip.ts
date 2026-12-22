@@ -23,7 +23,7 @@ export class UndInfoTip {
     return this.#el.label;
   }
 
-  /** Preferred side of the popover relative to the button. */
+  /** Preferred side of the bubble relative to the button (default `top`). */
   @Input()
   set placement(value: UndInfoTipElement['placement']) {
     this.#el.placement = value;

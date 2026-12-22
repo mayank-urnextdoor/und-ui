@@ -11,6 +11,8 @@ export const UndDateRangeInput = defineComponent({
   name: 'UndDateRangeInput',
   props: {
     ...nativeListenerProps,
+    /** Shows a clear button while the range is set. */
+    clearable: { type: Boolean as PropType<UndDateRangeInputElement['clearable']>, default: undefined },
     /** Range start, `YYYY-MM-DD`, or empty. */
     start: { type: String as PropType<UndDateRangeInputElement['start']>, default: undefined },
     /** Range end, `YYYY-MM-DD`, or empty. */
@@ -47,7 +49,7 @@ export const UndDateRangeInput = defineComponent({
     error: { type: String as PropType<UndDateRangeInputElement['error']>, default: undefined },
     /** Requires a value before the form submits (native constraint validation). */
     required: { type: Boolean as PropType<UndDateRangeInputElement['required']>, default: undefined },
-    /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+    /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
     optional: { type: Boolean as PropType<UndDateRangeInputElement['optional']>, default: undefined },
     /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
     disabled: { type: Boolean as PropType<UndDateRangeInputElement['disabled']>, default: undefined },

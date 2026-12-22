@@ -8,7 +8,7 @@ import type { UndTextarea as UndTextareaElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndTextareaProps
-  extends Omit<HTMLAttributes<UndTextareaElement>, 'size' | 'showCount' | 'value' | 'defaultValue' | 'rows' | 'autoResize' | 'resize' | 'readOnly' | 'placeholder' | 'autocomplete' | 'minLength' | 'maxLength' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndTextareaElement>, 'size' | 'showCount' | 'value' | 'defaultValue' | 'rows' | 'autoResize' | 'resize' | 'readOnly' | 'placeholder' | 'autocomplete' | 'minLength' | 'maxLength' | 'loading' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange'> {
   /** Size: `lg` adds block padding (`sm` and `md` match Astryx and look alike). */
   size?: UndTextareaElement['size'];
   /** Shows a character counter in the bottom corner. With `maxlength` it reads "12/200" and turns red at the limit. */
@@ -33,6 +33,8 @@ export interface UndTextareaProps
   minLength?: UndTextareaElement['minLength'];
   /** Maximum length (native, counted in UTF-16 code units). */
   maxLength?: UndTextareaElement['maxLength'];
+  /** Shows a spinner inside the box and marks the textarea `aria-busy`. */
+  loading?: UndTextareaElement['loading'];
   /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
   label?: UndTextareaElement['label'];
   /** Help text under the label, referenced by `aria-describedby`. */
@@ -41,7 +43,7 @@ export interface UndTextareaProps
   error?: UndTextareaElement['error'];
   /** Requires a value before the form submits (native constraint validation). */
   required?: UndTextareaElement['required'];
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   optional?: UndTextareaElement['optional'];
   /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
   disabled?: UndTextareaElement['disabled'];

@@ -8,13 +8,23 @@ import type { UndDialog as UndDialogElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndDialogProps
-  extends Omit<HTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
   open?: UndDialogElement['open'];
   /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
   modal?: UndDialogElement['modal'];
-  /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+  /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. `fullscreen` fills the viewport (the same as `size="full"`). */
   variant?: UndDialogElement['variant'];
+  /** What the dialog asks of the user, which sets how it can be dismissed: `info` (default: Escape, backdrop and close button), `form` (Escape and the close button; a stray backdrop click does not lose the input) or `required` (no close button, Escape and backdrop do nothing: the user must pick an action). An explicit `closedby` wins. */
+  purpose?: UndDialogElement['purpose'];
+  /** Renders the open dialog in the page flow as a static preview (docs, showcases): never modal, no backdrop, no focus move, Escape and outside presses do nothing. Not for production flows. */
+  inline?: UndDialogElement['inline'];
+  /** Draws a hairline between the header (title and description) and the body. */
+  headerDivider?: UndDialogElement['headerDivider'];
+  /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
+  width?: UndDialogElement['width'];
+  /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */
+  maxHeight?: UndDialogElement['maxHeight'];
   /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
   size?: UndDialogElement['size'];
   /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
@@ -23,7 +33,7 @@ export interface UndDialogProps
   label?: UndDialogElement['label'];
   /** A short plain-text description shown under the title and announced with it. Use the `description` slot for rich content. */
   description?: UndDialogElement['description'];
-  /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+  /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the title. */
   initialFocus?: UndDialogElement['initialFocus'];
   /** Accessible name of the close button. */
   closeLabel?: UndDialogElement['closeLabel'];

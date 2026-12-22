@@ -15,6 +15,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name (and visible label) of the editing area. */
         label?: UndRichTextEditorElement['label'];
         'prop:label'?: UndRichTextEditorElement['label'];
+        /** Help text under the label (read as the editing area's description). */
+        description?: UndRichTextEditorElement['description'];
+        'prop:description'?: UndRichTextEditorElement['description'];
         /** Text shown while the editor is empty. */
         placeholder?: UndRichTextEditorElement['placeholder'];
         'prop:placeholder'?: UndRichTextEditorElement['placeholder'];

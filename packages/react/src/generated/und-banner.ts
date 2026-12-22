@@ -8,7 +8,7 @@ import type { UndBanner as UndBannerElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndBannerProps
-  extends Omit<HTMLAttributes<UndBannerElement>, 'tone' | 'live' | 'dismissible' | 'sticky' | 'label' | 'dismissLabel' | 'heading' | 'container' | 'elevation' | 'onUndDismiss'> {
+  extends Omit<HTMLAttributes<UndBannerElement>, 'tone' | 'live' | 'dismissible' | 'sticky' | 'label' | 'dismissLabel' | 'heading' | 'container' | 'description' | 'collapsible' | 'open' | 'expandLabel' | 'elevation' | 'onUndOpenChange' | 'onUndDismiss'> {
   /** Color intent and default icon. */
   tone?: UndBannerElement['tone'];
   /** Live region behaviour. `off` for a banner that is there on load; `polite` (role `status`) or `assertive` (role `alert`) for one that appears or changes later. A live banner is not also a region. */
@@ -25,8 +25,18 @@ export interface UndBannerProps
   heading?: UndBannerElement['heading'];
   /** `section` (default): square, for the top of a page or section. `card`: rounded, for a banner inside the page flow. */
   container?: UndBannerElement['container'];
+  /** Secondary text under the heading (the default slot adds to it). */
+  description?: UndBannerElement['description'];
+  /** Adds a chevron button that shows and hides the `content` slot. */
+  collapsible?: UndBannerElement['collapsible'];
+  /** Whether the `content` slot is shown when `collapsible` (it always shows otherwise). */
+  open?: UndBannerElement['open'];
+  /** Accessible name of the expand and collapse button (localise it). */
+  expandLabel?: UndBannerElement['expandLabel'];
   /** Shadow depth (`none`, `low`, `med`, `high`), for a floating banner. */
   elevation?: UndBannerElement['elevation'];
+  /** The collapsible content was shown or hidden with the toggle. */
+  onUndOpenChange?: (event: UndEvent<CustomEvent<{ open: boolean }>, UndBannerElement>) => void;
   /** Before the banner hides after the dismiss button is pressed. Cancelable: call `preventDefault()` to keep it visible. */
   onUndDismiss?: (event: UndEvent<CustomEvent<unknown>, UndBannerElement>) => void;
   ref?: Ref<UndBannerElement>;
@@ -34,9 +44,10 @@ export interface UndBannerProps
 
 /** A full-width, page-level message bar. */
 export function UndBanner(props: UndBannerProps): ReactElement {
-  const { onUndDismiss, ...rest } = props;
+  const { onUndOpenChange, onUndDismiss, ...rest } = props;
   return createElement('und-banner', {
     ...rest,
+    'onund-open-change': onUndOpenChange,
     'onund-dismiss': onUndDismiss,
   });
 }

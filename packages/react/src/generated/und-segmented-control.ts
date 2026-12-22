@@ -8,9 +8,13 @@ import type { UndSegmentedControl as UndSegmentedControlElement } from '@und-ui/
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndSegmentedControlProps
-  extends Omit<HTMLAttributes<UndSegmentedControlElement>, 'orientation' | 'label' | 'description' | 'error' | 'value' | 'defaultValue' | 'name' | 'required' | 'disabled' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndSegmentedControlElement>, 'orientation' | 'size' | 'layout' | 'label' | 'description' | 'error' | 'value' | 'defaultValue' | 'name' | 'required' | 'disabled' | 'onInput' | 'onChange'> {
   /** Layout of the segments. Unlike a plain radio group, a segmented control is horizontal by default. The arrow keys work in both directions either way. */
   orientation?: UndSegmentedControlElement['orientation'];
+  /** `md` (default) or `sm` (20px segments, 12px text). */
+  size?: UndSegmentedControlElement['size'];
+  /** `hug` (default) sizes segments to their content; `fill` stretches the control to its container and shares the width equally. */
+  layout?: UndSegmentedControlElement['layout'];
   /** Visible group label (referenced by `aria-labelledby`). */
   label?: UndSegmentedControlElement['label'];
   /** Help text for the group, referenced by `aria-describedby`. */

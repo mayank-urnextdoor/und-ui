@@ -14,6 +14,15 @@ import type { UndSegmentedControlItem as UndSegmentedControlItemElement } from '
 export class UndSegmentedControlItem {
   readonly #el: UndSegmentedControlItemElement = inject<ElementRef<UndSegmentedControlItemElement>>(ElementRef).nativeElement;
 
+  /** Shows only the icon; the label still names the segment for assistive technology. */
+  @Input({ transform: booleanAttribute })
+  set labelHidden(value: boolean) {
+    this.#el.labelHidden = value;
+  }
+  get labelHidden(): UndSegmentedControlItemElement['labelHidden'] {
+    return this.#el.labelHidden;
+  }
+
   /** Value submitted, and the group's `value`, when this option is checked. */
   @Input()
   set value(value: UndSegmentedControlItemElement['value']) {

@@ -23,13 +23,22 @@ export class UndCodeBlock {
     return this.#el.code;
   }
 
-  /** Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar, and exposed to styles and a future highlighter; it does not change how the code is rendered in v1. */
+  /** Language name (`ts`, `json`, `bash`...). Reflected, shown in the toolbar and used by the built-in highlighter (unknown languages stay plain text). */
   @Input()
   set language(value: UndCodeBlockElement['language']) {
     this.#el.language = value;
   }
   get language(): UndCodeBlockElement['language'] {
     return this.#el.language;
+  }
+
+  /** Hides the language name in the header (the code is still highlighted). */
+  @Input({ transform: booleanAttribute })
+  set hideLanguage(value: boolean) {
+    this.#el.hideLanguage = value;
+  }
+  get hideLanguage(): UndCodeBlockElement['hideLanguage'] {
+    return this.#el.hideLanguage;
   }
 
   /** Title shown in the header (a file name, "Example"), before the language (which is not added again when the title already ends with it). */

@@ -7,7 +7,9 @@ import '@und-ui/core/segmented-control-item.js';
 import type { UndSegmentedControlItem as UndSegmentedControlItemElement } from '@und-ui/core';
 
 export interface UndSegmentedControlItemProps
-  extends Omit<HTMLAttributes<UndSegmentedControlItemElement>, 'value' | 'label' | 'description' | 'checked' | 'disabled'> {
+  extends Omit<HTMLAttributes<UndSegmentedControlItemElement>, 'labelHidden' | 'value' | 'label' | 'description' | 'checked' | 'disabled'> {
+  /** Shows only the icon; the label still names the segment for assistive technology. */
+  labelHidden?: UndSegmentedControlItemElement['labelHidden'];
   /** Value submitted, and the group's `value`, when this option is checked. */
   value?: UndSegmentedControlItemElement['value'];
   /** Visible label text (or pass the label as children). */

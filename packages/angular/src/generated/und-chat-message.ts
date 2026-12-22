@@ -23,6 +23,33 @@ export class UndChatMessage {
     return this.#el.variant;
   }
 
+  /** Alias of `variant` (the Astryx name): who the message is from. */
+  @Input()
+  set sender(value: UndChatMessageElement['sender']) {
+    this.#el.sender = value;
+  }
+  get sender(): UndChatMessageElement['sender'] {
+    return this.#el.sender;
+  }
+
+  /** Name shown above a composed message. */
+  @Input()
+  set name(value: UndChatMessageElement['name']) {
+    this.#el.name = value;
+  }
+  get name(): UndChatMessageElement['name'] {
+    return this.#el.name;
+  }
+
+  /** Spacing preset; inherits the list's when unset. */
+  @Input()
+  set density(value: UndChatMessageElement['density']) {
+    this.#el.density = value;
+  }
+  get density(): UndChatMessageElement['density'] {
+    return this.#el.density;
+  }
+
   /** Display name of the author, shown in the metadata row after the time. */
   @Input()
   set author(value: UndChatMessageElement['author']) {

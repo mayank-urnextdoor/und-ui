@@ -83,6 +83,16 @@
             },
             {
               "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label (read as the editing area's description).",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
               "name": "placeholder",
               "privacy": "public",
               "type": {
@@ -174,6 +184,24 @@
               "type": {
                 "text": "HTMLElement | undefined"
               }
+            },
+            {
+              "kind": "field",
+              "name": "#descEl",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#canUndo",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "True once the content was edited, so undo and redo have something to do."
             },
             {
               "kind": "field",
@@ -882,6 +910,29 @@
               "privacy": "private"
             },
             {
+              "kind": "field",
+              "name": "#onBlockChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderBlock",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
               "kind": "method",
               "name": "#renderTool",
               "privacy": "private",
@@ -938,6 +989,15 @@
               "description": "Accessible name (and visible label) of the editing area.",
               "fieldName": "label",
               "attribute": "label"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text under the label (read as the editing area's description).",
+              "fieldName": "description",
+              "attribute": "description"
             },
             {
               "name": "placeholder",

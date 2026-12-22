@@ -26,6 +26,24 @@ export class UndSegmentedControl {
     return this.#el.orientation;
   }
 
+  /** `md` (default) or `sm` (20px segments, 12px text). */
+  @Input()
+  set size(value: UndSegmentedControlElement['size']) {
+    this.#el.size = value;
+  }
+  get size(): UndSegmentedControlElement['size'] {
+    return this.#el.size;
+  }
+
+  /** `hug` (default) sizes segments to their content; `fill` stretches the control to its container and shares the width equally. */
+  @Input()
+  set layout(value: UndSegmentedControlElement['layout']) {
+    this.#el.layout = value;
+  }
+  get layout(): UndSegmentedControlElement['layout'] {
+    return this.#el.layout;
+  }
+
   /** Visible group label (referenced by `aria-labelledby`). */
   @Input()
   set label(value: UndSegmentedControlElement['label']) {

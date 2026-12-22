@@ -15,6 +15,8 @@ export const UndThumbnail = defineComponent({
     src: { type: String as PropType<UndThumbnailElement['src']>, default: undefined },
     /** Text alternative. Required; `""` marks the image decorative. */
     alt: { type: String as PropType<UndThumbnailElement['alt']>, default: undefined },
+    /** Accessible name when there is no `alt` (a placeholder or file chip, for example the file name). Shown to assistive technology only. */
+    label: { type: String as PropType<UndThumbnailElement['label']>, default: undefined },
     /** Aspect ratio as `16/9`, `4:3` or a number (width over height). Default 1. */
     ratio: { type: String as PropType<UndThumbnailElement['ratio']>, default: undefined },
     /** How the image fills the box. */

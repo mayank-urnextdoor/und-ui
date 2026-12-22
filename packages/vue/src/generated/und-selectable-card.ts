@@ -11,6 +11,10 @@ export const UndSelectableCard = defineComponent({
   name: 'UndSelectableCard',
   props: {
     ...nativeListenerProps,
+    /** Resting shadow depth: `none` (default), `low`, `med` or `high`. The selection ring layers on top. */
+    elevation: { type: String as PropType<UndSelectableCardElement['elevation']>, default: undefined },
+    /** Fills the card with a tone (`blue`, `cyan`, `green`, `orange`, `pink`, `purple`, `red`, `teal`, `yellow`, `gray`); the selection ring takes the tone's edge colour. */
+    color: { type: String as PropType<UndSelectableCardElement['color']>, default: undefined },
     /** `checkbox` toggles on its own; `radio` selects one card of those that share a `name`. */
     type: { type: String as PropType<UndSelectableCardElement['type']>, default: undefined },
     /** Hides the check circle or box: the selected ring alone shows the state. The native input stays for keyboard, forms and assistive technology. */
@@ -29,7 +33,7 @@ export const UndSelectableCard = defineComponent({
     error: { type: String as PropType<UndSelectableCardElement['error']>, default: undefined },
     /** Requires a value before the form submits (native constraint validation). */
     required: { type: Boolean as PropType<UndSelectableCardElement['required']>, default: undefined },
-    /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+    /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
     optional: { type: Boolean as PropType<UndSelectableCardElement['optional']>, default: undefined },
     /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
     disabled: { type: Boolean as PropType<UndSelectableCardElement['disabled']>, default: undefined },

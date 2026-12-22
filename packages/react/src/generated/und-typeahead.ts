@@ -8,13 +8,27 @@ import type { UndTypeahead as UndTypeaheadElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndTypeaheadProps
-  extends Omit<HTMLAttributes<UndTypeaheadElement>, 'minLength' | 'filter' | 'debounce' | 'value' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'allowCustomValue' | 'loading' | 'noResultsText' | 'loadingText' | 'options' | 'inputValue' | 'resultsMessage' | 'onUndSearch' | 'onChange' | 'onInput' | 'onUndOpenChange'> {
+  extends Omit<HTMLAttributes<UndTypeaheadElement>, 'minLength' | 'filter' | 'debounce' | 'openOnFocus' | 'maxResults' | 'labelHidden' | 'optional' | 'status' | 'statusMessage' | 'statusVariant' | 'value' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'allowCustomValue' | 'loading' | 'noResultsText' | 'loadingText' | 'options' | 'inputValue' | 'resultsMessage' | 'onUndSearch' | 'onChange' | 'onInput' | 'onUndOpenChange'> {
   /** Fewest characters that start a search and open the popup. */
   minLength?: UndTypeaheadElement['minLength'];
   /** How typed text filters the options. `none` shows every option, for filtering on the server through `und-search`. */
   filter?: UndTypeaheadElement['filter'];
   /** Delay in ms before `und-search` fires after typing (0 fires at once). */
   debounce?: UndTypeaheadElement['debounce'];
+  /** Opens the list (unfiltered) when the input is clicked or focused with the pointer, before anything is typed. */
+  openOnFocus?: UndTypeaheadElement['openOnFocus'];
+  /** Most options shown at once (0: no limit). */
+  maxResults?: UndTypeaheadElement['maxResults'];
+  /** Hides the label (and description) visually; the label stays the accessible name. */
+  labelHidden?: UndTypeaheadElement['labelHidden'];
+  /** Shows an "optional" marker after the label. */
+  optional?: UndTypeaheadElement['optional'];
+  /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, shows a status icon and `status-message`. */
+  status?: UndTypeaheadElement['status'];
+  /** Message shown for `status`. */
+  statusMessage?: UndTypeaheadElement['statusMessage'];
+  /** Where the status or error message sits: `attached` (default, tucked under the field), `detached`, or `tooltip` (only the icon). */
+  statusVariant?: UndTypeaheadElement['statusVariant'];
   /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
   value?: UndTypeaheadElement['value'];
   /** Visible label text, shown above the input as on `und-text-field`. It is also the accessible name; a `<label for>`, `aria-labelledby` or `aria-label` on the element works too. */

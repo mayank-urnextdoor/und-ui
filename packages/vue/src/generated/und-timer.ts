@@ -15,6 +15,10 @@ export const UndTimer = defineComponent({
     mode: { type: String as PropType<UndTimerElement['mode']>, default: undefined },
     /** Countdown length in seconds. */
     duration: { type: Number as PropType<UndTimerElement['duration']>, default: undefined },
+    /** Counts up from this moment (an ISO 8601 string or epoch milliseconds) and starts on its own, so `elapsed` shows the time since then. */
+    startTime: { type: String as PropType<UndTimerElement['startTime']>, default: undefined },
+    /** Text format: `digital` (default, `05:09`), `clock` (`5:09`, `1:05:09`) or `elapsed` (`5m 09s`, `1h 05m`). */
+    format: { type: String as PropType<UndTimerElement['format']>, default: undefined },
     /** Starts when connected. */
     autostart: { type: Boolean as PropType<UndTimerElement['autostart']>, default: undefined },
     /** Accessible name. */

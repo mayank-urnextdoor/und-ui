@@ -8,11 +8,19 @@ import type { UndDateTimeInput as UndDateTimeInputElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndDateTimeInputProps
-  extends Omit<HTMLAttributes<UndDateTimeInputElement>, 'value' | 'defaultValue' | 'label' | 'description' | 'error' | 'required' | 'disabled' | 'readOnly' | 'name' | 'min' | 'max' | 'locale' | 'hourCycle' | 'size' | 'weekStart' | 'isDateDisabled' | 'onUndChange'> {
+  extends Omit<HTMLAttributes<UndDateTimeInputElement>, 'value' | 'defaultValue' | 'status' | 'statusMessage' | 'clearable' | 'format' | 'label' | 'description' | 'error' | 'required' | 'disabled' | 'readOnly' | 'name' | 'min' | 'max' | 'locale' | 'hourCycle' | 'size' | 'weekStart' | 'isDateDisabled' | 'onUndChange'> {
   /** The local date and time, `YYYY-MM-DDTHH:MM`, or empty. */
   value?: UndDateTimeInputElement['value'];
   /** Value restored on form reset (defaults to the initial `value`). */
   defaultValue?: UndDateTimeInputElement['defaultValue'];
+  /** Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a tab under the row. */
+  status?: UndDateTimeInputElement['status'];
+  /** Message shown for `status`. */
+  statusMessage?: UndDateTimeInputElement['statusMessage'];
+  /** Shows a clear button in the date part while there is a value; it clears both parts. */
+  clearable?: UndDateTimeInputElement['clearable'];
+  /** Display format of the date part (`locale`, `iso`, `date`, `date_long`, `date_weekday`, `system_date`). */
+  format?: UndDateTimeInputElement['format'];
   /** Visible label of the group. */
   label?: UndDateTimeInputElement['label'];
   /** Help text, referenced by `aria-describedby`. */

@@ -17,6 +17,8 @@ export const UndButtonGroup = defineComponent({
     variant: { type: String as PropType<UndButtonGroupElement['variant']>, default: undefined },
     /** Direction the buttons are laid out in. */
     orientation: { type: String as PropType<UndButtonGroupElement['orientation']>, default: undefined },
+    /** Resting elevation of the whole group (`low`, `med` or `high`): one raised surface, such as a floating action bar. */
+    elevation: { type: String as PropType<UndButtonGroupElement['elevation']>, default: undefined },
   },
   emits: {
   },

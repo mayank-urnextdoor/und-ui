@@ -19,6 +19,8 @@ export const UndSpinner = defineComponent({
     label: { type: String as PropType<UndSpinnerElement['label']>, default: undefined },
     /** Hides the spinner from assistive technology, for places that already expose the busy state (a loading button, an `aria-busy` region). */
     decorative: { type: Boolean as PropType<UndSpinnerElement['decorative']>, default: undefined },
+    /** Shows the `label` text under the ring. Rich content (a title and a hint) can be slotted instead; the `label` attribute stays the spoken name. */
+    showLabel: { type: Boolean as PropType<UndSpinnerElement['showLabel']>, default: undefined },
   },
   emits: {
   },

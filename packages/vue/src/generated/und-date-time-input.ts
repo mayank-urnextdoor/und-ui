@@ -15,6 +15,14 @@ export const UndDateTimeInput = defineComponent({
     value: { type: String as PropType<UndDateTimeInputElement['value']>, default: undefined },
     /** Value restored on form reset (defaults to the initial `value`). */
     defaultValue: { type: String as PropType<UndDateTimeInputElement['defaultValue']>, default: undefined },
+    /** Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a tab under the row. */
+    status: { type: String as PropType<UndDateTimeInputElement['status']>, default: undefined },
+    /** Message shown for `status`. */
+    statusMessage: { type: String as PropType<UndDateTimeInputElement['statusMessage']>, default: undefined },
+    /** Shows a clear button in the date part while there is a value; it clears both parts. */
+    clearable: { type: Boolean as PropType<UndDateTimeInputElement['clearable']>, default: undefined },
+    /** Display format of the date part (`locale`, `iso`, `date`, `date_long`, `date_weekday`, `system_date`). */
+    format: { type: String as PropType<UndDateTimeInputElement['format']>, default: undefined },
     /** Visible label of the group. */
     label: { type: String as PropType<UndDateTimeInputElement['label']>, default: undefined },
     /** Help text, referenced by `aria-describedby`. */

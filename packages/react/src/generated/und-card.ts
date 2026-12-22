@@ -7,9 +7,11 @@ import '@und-ui/core/card.js';
 import type { UndCard as UndCardElement } from '@und-ui/core';
 
 export interface UndCardProps
-  extends Omit<HTMLAttributes<UndCardElement>, 'variant' | 'elevation' | 'headingLevel' | 'href' | 'target' | 'rel'> {
+  extends Omit<HTMLAttributes<UndCardElement>, 'variant' | 'padding' | 'elevation' | 'headingLevel' | 'href' | 'target' | 'rel'> {
   /** Surface style. `default` (and its alias `outlined`) is a surface with a hairline border; `muted` (alias `filled`) is a tinted surface without a border; `transparent` has neither; `elevated` is `default` with a low shadow. */
   variant?: UndCardElement['variant'];
+  /** Inner padding as a space step (`0`, `0.5`, `1` ... `10`), the same scale as `und-stack`. Unset keeps `--und-card-padding`. */
+  padding?: UndCardElement['padding'];
   /** Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`. */
   elevation?: UndCardElement['elevation'];
   /** Level of the heading (1 to 6), so the card fits the page outline. */

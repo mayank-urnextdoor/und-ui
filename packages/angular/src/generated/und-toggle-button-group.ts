@@ -86,6 +86,15 @@ export class UndToggleButtonGroup {
     return this.#el.orientation;
   }
 
+  /** Resting elevation of the whole group (`low`, `med` or `high`): one raised surface, such as a floating action bar. */
+  @Input()
+  set elevation(value: UndToggleButtonGroupElement['elevation']) {
+    this.#el.elevation = value;
+  }
+  get elevation(): UndToggleButtonGroupElement['elevation'] {
+    return this.#el.elevation;
+  }
+
   /** The user changed the selection. */
   @Output() readonly undChange = new EventEmitter<CustomEvent<unknown>>();
 

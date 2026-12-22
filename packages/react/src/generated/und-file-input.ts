@@ -25,7 +25,7 @@ export interface UndFileInputProps
   error?: UndFileInputElement['error'];
   /** Requires a value before the form submits (native constraint validation). */
   required?: UndFileInputElement['required'];
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   optional?: UndFileInputElement['optional'];
   /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
   disabled?: UndFileInputElement['disabled'];

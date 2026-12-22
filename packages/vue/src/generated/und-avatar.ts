@@ -25,10 +25,23 @@ export const UndAvatar = defineComponent({
     statusLabel: { type: String as PropType<UndAvatarElement['statusLabel']>, default: undefined },
     /** Hides the avatar from assistive technology (it sits next to a visible name). */
     decorative: { type: Boolean as PropType<UndAvatarElement['decorative']>, default: undefined },
+    /** Image tried when `src` fails to load; the initials show when it fails too. */
+    fallbackSrc: { type: String as PropType<UndAvatarElement['fallbackSrc']>, default: undefined },
+    /** Makes the avatar a link to this URL (named by `name`). */
+    href: { type: String as PropType<UndAvatarElement['href']>, default: undefined },
+    /** Link target (with `href`). A new-context target adds `noopener noreferrer`. */
+    target: { type: String as PropType<UndAvatarElement['target']>, default: undefined },
+    /** Link `rel` (with `href`). */
+    rel: { type: String as PropType<UndAvatarElement['rel']>, default: undefined },
+    /** Makes the avatar a button (named by `name`); listen for `click`. */
+    interactive: { type: Boolean as PropType<UndAvatarElement['interactive']>, default: undefined },
+    /** Tooltip on hover and keyboard focus: the name when the attribute is present and empty, otherwise its text. Omit it for no tooltip. */
+    tooltip: { type: String as PropType<UndAvatarElement['tooltip']>, default: undefined },
     /** Image loading strategy. */
     loading: { type: String as PropType<UndAvatarElement['loading']>, default: undefined },
     /** Referrer policy for the image request. */
     referrerPolicy: { type: String as PropType<UndAvatarElement['referrerPolicy']>, default: undefined },
+    drawInitials: { type: Boolean as PropType<UndAvatarElement['drawInitials']>, default: undefined },
   },
   emits: {
   },

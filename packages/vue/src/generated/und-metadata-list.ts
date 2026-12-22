@@ -23,6 +23,8 @@ export const UndMetadataList = defineComponent({
     showMoreLabel: { type: String as PropType<UndMetadataListElement['showMoreLabel']>, default: undefined },
     /** Text of the button that hides the extra rows again (localise it). */
     showLessLabel: { type: String as PropType<UndMetadataListElement['showLessLabel']>, default: undefined },
+    /** A title above the list (Astryx `title`); it also names the list. */
+    heading: { type: String as PropType<UndMetadataListElement['heading']>, default: undefined },
   },
   emits: {
   },

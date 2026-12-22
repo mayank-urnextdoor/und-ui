@@ -14,6 +14,24 @@ import type { UndCommandPalette as UndCommandPaletteElement } from '@und-ui/core
 export class UndCommandPalette {
   readonly #el: UndCommandPaletteElement = inject<ElementRef<UndCommandPaletteElement>>(ElementRef).nativeElement;
 
+  /** Renders the palette in the page flow, always open, instead of as a modal dialog. Choosing a command fires `und-select` and keeps it open. */
+  @Input({ transform: booleanAttribute })
+  set inline(value: boolean) {
+    this.#el.inline = value;
+  }
+  get inline(): UndCommandPaletteElement['inline'] {
+    return this.#el.inline;
+  }
+
+  /** The current choice in picker mode: the command with this value shows a check mark and is active when the palette opens. */
+  @Input()
+  set value(value: UndCommandPaletteElement['value']) {
+    this.#el.value = value;
+  }
+  get value(): UndCommandPaletteElement['value'] {
+    return this.#el.value;
+  }
+
   /** The commands, instead of `<option>` children. */
   @Input()
   set commands(value: UndCommandPaletteElement['commands']) {
@@ -39,6 +57,15 @@ export class UndCommandPalette {
   }
   get hints(): UndCommandPaletteElement['hints'] {
     return this.#el.hints;
+  }
+
+  /** Replaces the footer hints with your own key caps and labels, such as `[{ keys: ['↵'], label: 'Ask' }]`. */
+  @Input()
+  set hintItems(value: UndCommandPaletteElement['hintItems']) {
+    this.#el.hintItems = value;
+  }
+  get hintItems(): UndCommandPaletteElement['hintItems'] {
+    return this.#el.hintItems;
   }
 
   /** Builds the spoken result count ("3 results"), announced as the search text changes. */
@@ -122,13 +149,49 @@ export class UndCommandPalette {
     return this.#el.modal;
   }
 
-  /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+  /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. `fullscreen` fills the viewport (the same as `size="full"`). */
   @Input()
   set variant(value: UndCommandPaletteElement['variant']) {
     this.#el.variant = value;
   }
   get variant(): UndCommandPaletteElement['variant'] {
     return this.#el.variant;
+  }
+
+  /** What the dialog asks of the user, which sets how it can be dismissed: `info` (default: Escape, backdrop and close button), `form` (Escape and the close button; a stray backdrop click does not lose the input) or `required` (no close button, Escape and backdrop do nothing: the user must pick an action). An explicit `closedby` wins. */
+  @Input()
+  set purpose(value: UndCommandPaletteElement['purpose']) {
+    this.#el.purpose = value;
+  }
+  get purpose(): UndCommandPaletteElement['purpose'] {
+    return this.#el.purpose;
+  }
+
+  /** Draws a hairline between the header (title and description) and the body. */
+  @Input({ transform: booleanAttribute })
+  set headerDivider(value: boolean) {
+    this.#el.headerDivider = value;
+  }
+  get headerDivider(): UndCommandPaletteElement['headerDivider'] {
+    return this.#el.headerDivider;
+  }
+
+  /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
+  @Input()
+  set width(value: UndCommandPaletteElement['width']) {
+    this.#el.width = value;
+  }
+  get width(): UndCommandPaletteElement['width'] {
+    return this.#el.width;
+  }
+
+  /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */
+  @Input()
+  set maxHeight(value: UndCommandPaletteElement['maxHeight']) {
+    this.#el.maxHeight = value;
+  }
+  get maxHeight(): UndCommandPaletteElement['maxHeight'] {
+    return this.#el.maxHeight;
   }
 
   /** Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full` for a full-screen dialog that fades in without moving. */
@@ -158,7 +221,7 @@ export class UndCommandPalette {
     return this.#el.description;
   }
 
-  /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+  /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the title. */
   @Input()
   set initialFocus(value: UndCommandPaletteElement['initialFocus']) {
     this.#el.initialFocus = value;

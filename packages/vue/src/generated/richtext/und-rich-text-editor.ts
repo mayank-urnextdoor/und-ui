@@ -13,6 +13,8 @@ export const UndRichTextEditor = defineComponent({
     ...nativeListenerProps,
     /** Accessible name (and visible label) of the editing area. */
     label: { type: String as PropType<UndRichTextEditorElement['label']>, default: undefined },
+    /** Help text under the label (read as the editing area's description). */
+    description: { type: String as PropType<UndRichTextEditorElement['description']>, default: undefined },
     /** Text shown while the editor is empty. */
     placeholder: { type: String as PropType<UndRichTextEditorElement['placeholder']>, default: undefined },
     /** Form field name for the sanitized HTML. */

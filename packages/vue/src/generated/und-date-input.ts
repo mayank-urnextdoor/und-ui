@@ -21,7 +21,11 @@ export const UndDateInput = defineComponent({
     max: { type: String as PropType<UndDateInputElement['max']>, default: undefined },
     /** BCP 47 tag for the text format and the calendar. Defaults to the page language. */
     locale: { type: String as PropType<UndDateInputElement['locale']>, default: undefined },
-    /** `locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`. */
+    /** Shows a clear button while the field has a value. */
+    clearable: { type: Boolean as PropType<UndDateInputElement['clearable']>, default: undefined },
+    /** Formats the date shown while the field is not focused. Receives `YYYY-MM-DD`. Typing still uses the locale text. */
+    formatDate: { type: null as unknown as PropType<UndDateInputElement['formatDate']>, default: undefined },
+    /** `locale` shows and parses the locale order (`en-IN`: `dd/mm/yyyy`); `iso` shows `yyyy-mm-dd`. `date` (`Mar 21, 2026`), `date_long` (`March 21, 2026`), `date_weekday` (`Sat, Mar 21, 2026`) and `system_date` (`2026-03-21`) are display formats: the field shows them while it is not focused and switches to the editable locale text on focus. */
     format: { type: String as PropType<UndDateInputElement['format']>, default: undefined },
     /** Size of the field. */
     size: { type: String as PropType<UndDateInputElement['size']>, default: undefined },
@@ -45,7 +49,7 @@ export const UndDateInput = defineComponent({
     error: { type: String as PropType<UndDateInputElement['error']>, default: undefined },
     /** Requires a value before the form submits (native constraint validation). */
     required: { type: Boolean as PropType<UndDateInputElement['required']>, default: undefined },
-    /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+    /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
     optional: { type: Boolean as PropType<UndDateInputElement['optional']>, default: undefined },
     /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
     disabled: { type: Boolean as PropType<UndDateInputElement['disabled']>, default: undefined },

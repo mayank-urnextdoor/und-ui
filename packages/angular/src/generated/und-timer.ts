@@ -32,6 +32,24 @@ export class UndTimer {
     return this.#el.duration;
   }
 
+  /** Counts up from this moment (an ISO 8601 string or epoch milliseconds) and starts on its own, so `elapsed` shows the time since then. */
+  @Input()
+  set startTime(value: UndTimerElement['startTime']) {
+    this.#el.startTime = value;
+  }
+  get startTime(): UndTimerElement['startTime'] {
+    return this.#el.startTime;
+  }
+
+  /** Text format: `digital` (default, `05:09`), `clock` (`5:09`, `1:05:09`) or `elapsed` (`5m 09s`, `1h 05m`). */
+  @Input()
+  set format(value: UndTimerElement['format']) {
+    this.#el.format = value;
+  }
+  get format(): UndTimerElement['format'] {
+    return this.#el.format;
+  }
+
   /** Starts when connected. */
   @Input({ transform: booleanAttribute })
   set autostart(value: boolean) {

@@ -44,6 +44,69 @@ export class UndTypeahead {
     return this.#el.debounce;
   }
 
+  /** Opens the list (unfiltered) when the input is clicked or focused with the pointer, before anything is typed. */
+  @Input({ transform: booleanAttribute })
+  set openOnFocus(value: boolean) {
+    this.#el.openOnFocus = value;
+  }
+  get openOnFocus(): UndTypeaheadElement['openOnFocus'] {
+    return this.#el.openOnFocus;
+  }
+
+  /** Most options shown at once (0: no limit). */
+  @Input()
+  set maxResults(value: UndTypeaheadElement['maxResults']) {
+    this.#el.maxResults = value;
+  }
+  get maxResults(): UndTypeaheadElement['maxResults'] {
+    return this.#el.maxResults;
+  }
+
+  /** Hides the label (and description) visually; the label stays the accessible name. */
+  @Input({ transform: booleanAttribute })
+  set labelHidden(value: boolean) {
+    this.#el.labelHidden = value;
+  }
+  get labelHidden(): UndTypeaheadElement['labelHidden'] {
+    return this.#el.labelHidden;
+  }
+
+  /** Shows an "optional" marker after the label. */
+  @Input({ transform: booleanAttribute })
+  set optional(value: boolean) {
+    this.#el.optional = value;
+  }
+  get optional(): UndTypeaheadElement['optional'] {
+    return this.#el.optional;
+  }
+
+  /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, shows a status icon and `status-message`. */
+  @Input()
+  set status(value: UndTypeaheadElement['status']) {
+    this.#el.status = value;
+  }
+  get status(): UndTypeaheadElement['status'] {
+    return this.#el.status;
+  }
+
+  /** Message shown for `status`. */
+  @Input()
+  set statusMessage(value: UndTypeaheadElement['statusMessage']) {
+    this.#el.statusMessage = value;
+  }
+  get statusMessage(): UndTypeaheadElement['statusMessage'] {
+    return this.#el.statusMessage;
+  }
+
+  /** Where the status or error message sits: `attached` (default, tucked under the field), `detached`, or `tooltip` (only the icon). */
+  @Input()
+  set statusVariant(value: UndTypeaheadElement['statusVariant']) {
+    this.#el.statusVariant = value;
+  }
+  get statusVariant(): UndTypeaheadElement['statusVariant'] {
+    return this.#el.statusVariant;
+  }
+
   /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
   @Input()
   set value(value: UndTypeaheadElement['value']) {

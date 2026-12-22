@@ -131,6 +131,24 @@ export class UndToggleButton {
     return this.#el.fullWidth;
   }
 
+  /** Resting elevation for a floating button (such as a floating action button): `low`, `med` or `high` take the matching shadow token. For a floating group, set `elevation` on `und-button-group` instead. */
+  @Input()
+  set elevation(value: UndToggleButtonElement['elevation']) {
+    this.#el.elevation = value;
+  }
+  get elevation(): UndToggleButtonElement['elevation'] {
+    return this.#el.elevation;
+  }
+
+  /** Draws an icon-only button: square, no inline padding, the icon at the icon size of the button size. Name it with `label`. (`und-icon-button` is always icon-only.) */
+  @Input({ transform: booleanAttribute })
+  set iconOnly(value: boolean) {
+    this.#el.iconOnly = value;
+  }
+  get iconOnly(): UndToggleButtonElement['iconOnly'] {
+    return this.#el.iconOnly;
+  }
+
   /** Pressed state of a toggle button. Setting it also exposes `aria-pressed`. */
   @Input({ transform: booleanAttribute })
   set pressed(value: boolean) {

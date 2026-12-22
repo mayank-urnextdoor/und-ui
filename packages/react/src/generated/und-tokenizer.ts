@@ -8,7 +8,25 @@ import type { UndTokenizer as UndTokenizerElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndTokenizerProps
-  extends Omit<HTMLAttributes<UndTokenizerElement>, 'value' | 'options' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'max' | 'allowCustom' | 'allowDuplicates' | 'addOnBlur' | 'separators' | 'removeLabel' | 'addedMessage' | 'removedMessage' | 'maxMessage' | 'inputValue' | 'onInput' | 'onChange' | 'onUndChange' | 'onUndOpenChange'> {
+  extends Omit<HTMLAttributes<UndTokenizerElement>, 'labelHidden' | 'optional' | 'status' | 'statusMessage' | 'statusVariant' | 'clearable' | 'clearLabel' | 'overflow' | 'moreLabel' | 'value' | 'options' | 'label' | 'description' | 'error' | 'placeholder' | 'name' | 'size' | 'disabled' | 'required' | 'open' | 'max' | 'allowCustom' | 'allowDuplicates' | 'addOnBlur' | 'separators' | 'removeLabel' | 'addedMessage' | 'removedMessage' | 'maxMessage' | 'inputValue' | 'onInput' | 'onChange' | 'onUndChange' | 'onUndOpenChange'> {
+  /** Hides the label (and description) visually; the label stays the accessible name. */
+  labelHidden?: UndTokenizerElement['labelHidden'];
+  /** Shows an "optional" marker after the label. */
+  optional?: UndTokenizerElement['optional'];
+  /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, shows a status icon and `status-message`. */
+  status?: UndTokenizerElement['status'];
+  /** Message shown for `status`. */
+  statusMessage?: UndTokenizerElement['statusMessage'];
+  /** Where the status or error message sits: `attached` (default, tucked under the field), `detached`, or `tooltip` (only the icon). */
+  statusVariant?: UndTokenizerElement['statusVariant'];
+  /** Shows a button that removes every token while there are tokens. */
+  clearable?: UndTokenizerElement['clearable'];
+  /** Accessible name of the clear-all button. */
+  clearLabel?: UndTokenizerElement['clearLabel'];
+  /** Tokens that do not fit on one line while the field is not focused: `wrap` (default, every token shows), `inline` (one line and a "+N more" count; focusing expands the field in place) or `layer` (the same, but the expanded field overlays the content below instead of pushing it down). */
+  overflow?: UndTokenizerElement['overflow'];
+  /** Text of the hidden-token count; `{count}` is replaced. */
+  moreLabel?: UndTokenizerElement['moreLabel'];
   /** The token values. Set it to replace the tokens; the form gets one entry per value. Until it is set, `<option selected>` children are the first tokens. */
   value?: UndTokenizerElement['value'];
   /** Suggestions as data. When set, light-DOM options are ignored. */

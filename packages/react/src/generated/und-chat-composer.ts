@@ -8,7 +8,7 @@ import type { UndChatComposer as UndChatComposerElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndChatComposerProps
-  extends Omit<HTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'sendLabel' | 'stopLabel' | 'maxLength' | 'elevation' | 'dictation' | 'listening' | 'dictationLabel' | 'value' | 'onUndSend' | 'onUndStop' | 'onUndDictation'> {
+  extends Omit<HTMLAttributes<UndChatComposerElement>, 'label' | 'placeholder' | 'name' | 'disabled' | 'loading' | 'generating' | 'sendKey' | 'sendLabel' | 'stopLabel' | 'maxLength' | 'elevation' | 'dictation' | 'listening' | 'dictationLabel' | 'initialValue' | 'status' | 'statusMessage' | 'statusPosition' | 'value' | 'onUndSend' | 'onUndStop' | 'onUndDictation'> {
   /** Accessible name of the textarea (it has no visible label). */
   label?: UndChatComposerElement['label'];
   /** Placeholder hint. */
@@ -37,6 +37,14 @@ export interface UndChatComposerProps
   listening?: UndChatComposerElement['listening'];
   /** Accessible name of the dictation button. */
   dictationLabel?: UndChatComposerElement['dictationLabel'];
+  /** Initial text of the message box (the `value` attribute). */
+  initialValue?: UndChatComposerElement['initialValue'];
+  /** Shows a status bar tucked behind the composer: `error` or `warning`. */
+  status?: UndChatComposerElement['status'];
+  /** Text of the status bar. */
+  statusMessage?: UndChatComposerElement['statusMessage'];
+  /** Where the status bar sits: `bottom` (default) or `top`. */
+  statusPosition?: UndChatComposerElement['statusPosition'];
   /** The current text. */
   value?: UndChatComposerElement['value'];
   /** The user sent a message (cancelable). */

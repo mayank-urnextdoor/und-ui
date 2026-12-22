@@ -17,6 +17,24 @@ import type { UndSelectableCard as UndSelectableCardElement } from '@und-ui/core
 export class UndSelectableCard {
   readonly #el: UndSelectableCardElement = inject<ElementRef<UndSelectableCardElement>>(ElementRef).nativeElement;
 
+  /** Resting shadow depth: `none` (default), `low`, `med` or `high`. The selection ring layers on top. */
+  @Input()
+  set elevation(value: UndSelectableCardElement['elevation']) {
+    this.#el.elevation = value;
+  }
+  get elevation(): UndSelectableCardElement['elevation'] {
+    return this.#el.elevation;
+  }
+
+  /** Fills the card with a tone (`blue`, `cyan`, `green`, `orange`, `pink`, `purple`, `red`, `teal`, `yellow`, `gray`); the selection ring takes the tone's edge colour. */
+  @Input()
+  set color(value: UndSelectableCardElement['color']) {
+    this.#el.color = value;
+  }
+  get color(): UndSelectableCardElement['color'] {
+    return this.#el.color;
+  }
+
   /** `checkbox` toggles on its own; `radio` selects one card of those that share a `name`. */
   @Input()
   set type(value: UndSelectableCardElement['type']) {
@@ -98,7 +116,7 @@ export class UndSelectableCard {
     return this.#el.required;
   }
 
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   @Input({ transform: booleanAttribute })
   set optional(value: boolean) {
     this.#el.optional = value;

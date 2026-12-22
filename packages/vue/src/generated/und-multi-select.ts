@@ -11,6 +11,34 @@ export const UndMultiSelect = defineComponent({
   name: 'UndMultiSelect',
   props: {
     ...nativeListenerProps,
+    /** Where the list opens: `popover` (default), `bottom-sheet` (a sheet from the bottom edge, where the list or the search field owns the keyboard) or `adaptive` (a sheet on a narrow screen with a coarse pointer). */
+    presentation: { type: String as PropType<UndMultiSelectElement['presentation']>, default: undefined },
+    /** Look of the trigger: `default` (bordered field) or `ghost` (borderless, sized to its text, for toolbars). */
+    variant: { type: String as PropType<UndMultiSelectElement['variant']>, default: undefined },
+    /** Hides the label (and description) visually; the label stays the accessible name. */
+    labelHidden: { type: Boolean as PropType<UndMultiSelectElement['labelHidden']>, default: undefined },
+    /** Shows an "optional" marker after the label. */
+    optional: { type: Boolean as PropType<UndMultiSelectElement['optional']>, default: undefined },
+    /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, swaps the chevron for a status icon and shows `status-message`. */
+    status: { type: String as PropType<UndMultiSelectElement['status']>, default: undefined },
+    /** Message shown for `status`. */
+    statusMessage: { type: String as PropType<UndMultiSelectElement['statusMessage']>, default: undefined },
+    /** Where the status or error message sits: `attached` (default), `detached`, or `tooltip` (only the icon; the message is its tooltip and part of the trigger's description). */
+    statusVariant: { type: String as PropType<UndMultiSelectElement['statusVariant']>, default: undefined },
+    /** Adds a "Select all" option at the top of the list. It is checked when every enabled option is chosen and mixed when some are. */
+    selectAll: { type: Boolean as PropType<UndMultiSelectElement['selectAll']>, default: undefined },
+    /** Text of the "Select all" option. */
+    selectAllLabel: { type: String as PropType<UndMultiSelectElement['selectAllLabel']>, default: undefined },
+    /** Adds a search field at the top of the popup that filters the options by label. Focus moves into it when the popup opens. */
+    search: { type: Boolean as PropType<UndMultiSelectElement['search']>, default: undefined },
+    /** Accessible name of the search field. */
+    searchLabel: { type: String as PropType<UndMultiSelectElement['searchLabel']>, default: undefined },
+    /** Placeholder of the search field. */
+    searchPlaceholder: { type: String as PropType<UndMultiSelectElement['searchPlaceholder']>, default: undefined },
+    /** Text shown when the search matches no option. */
+    noResultsText: { type: String as PropType<UndMultiSelectElement['noResultsText']>, default: undefined },
+    /** What the trigger shows: `auto` (labels up to `summary-max`, then a count), `count`, `labels` (every label, truncated) or `badges`. */
+    triggerDisplay: { type: String as PropType<UndMultiSelectElement['triggerDisplay']>, default: undefined },
     /** The chosen values. Until it is set, options marked `selected` are the chosen ones. */
     value: { type: null as unknown as PropType<UndMultiSelectElement['value']>, default: undefined },
     /** Options as data. When set, light-DOM options are ignored. */

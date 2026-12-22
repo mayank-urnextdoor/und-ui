@@ -10,9 +10,11 @@ import type { UndRichTextEditor as UndRichTextEditorElement } from '@und-ui/rich
 
 declare module 'svelte/elements' {
   export interface SvelteHTMLElements {
-    'und-rich-text-editor': Omit<SvelteHTMLAttributes<UndRichTextEditorElement>, 'label' | 'placeholder' | 'name' | 'markdownName' | 'markdown-name' | 'disabled' | 'readOnly' | 'readonly' | 'required' | 'noToolbar' | 'no-toolbar' | 'value'> & {
+    'und-rich-text-editor': Omit<SvelteHTMLAttributes<UndRichTextEditorElement>, 'label' | 'description' | 'placeholder' | 'name' | 'markdownName' | 'markdown-name' | 'disabled' | 'readOnly' | 'readonly' | 'required' | 'noToolbar' | 'no-toolbar' | 'value'> & {
       /** Accessible name (and visible label) of the editing area. */
       label?: UndRichTextEditorElement['label'];
+      /** Help text under the label (read as the editing area's description). */
+      description?: UndRichTextEditorElement['description'];
       /** Text shown while the editor is empty. */
       placeholder?: UndRichTextEditorElement['placeholder'];
       /** Form field name for the sanitized HTML. */

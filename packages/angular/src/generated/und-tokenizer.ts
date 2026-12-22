@@ -17,6 +17,87 @@ import type { UndTokenizer as UndTokenizerElement } from '@und-ui/core';
 export class UndTokenizer {
   readonly #el: UndTokenizerElement = inject<ElementRef<UndTokenizerElement>>(ElementRef).nativeElement;
 
+  /** Hides the label (and description) visually; the label stays the accessible name. */
+  @Input({ transform: booleanAttribute })
+  set labelHidden(value: boolean) {
+    this.#el.labelHidden = value;
+  }
+  get labelHidden(): UndTokenizerElement['labelHidden'] {
+    return this.#el.labelHidden;
+  }
+
+  /** Shows an "optional" marker after the label. */
+  @Input({ transform: booleanAttribute })
+  set optional(value: boolean) {
+    this.#el.optional = value;
+  }
+  get optional(): UndTokenizerElement['optional'] {
+    return this.#el.optional;
+  }
+
+  /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, shows a status icon and `status-message`. */
+  @Input()
+  set status(value: UndTokenizerElement['status']) {
+    this.#el.status = value;
+  }
+  get status(): UndTokenizerElement['status'] {
+    return this.#el.status;
+  }
+
+  /** Message shown for `status`. */
+  @Input()
+  set statusMessage(value: UndTokenizerElement['statusMessage']) {
+    this.#el.statusMessage = value;
+  }
+  get statusMessage(): UndTokenizerElement['statusMessage'] {
+    return this.#el.statusMessage;
+  }
+
+  /** Where the status or error message sits: `attached` (default, tucked under the field), `detached`, or `tooltip` (only the icon). */
+  @Input()
+  set statusVariant(value: UndTokenizerElement['statusVariant']) {
+    this.#el.statusVariant = value;
+  }
+  get statusVariant(): UndTokenizerElement['statusVariant'] {
+    return this.#el.statusVariant;
+  }
+
+  /** Shows a button that removes every token while there are tokens. */
+  @Input({ transform: booleanAttribute })
+  set clearable(value: boolean) {
+    this.#el.clearable = value;
+  }
+  get clearable(): UndTokenizerElement['clearable'] {
+    return this.#el.clearable;
+  }
+
+  /** Accessible name of the clear-all button. */
+  @Input()
+  set clearLabel(value: UndTokenizerElement['clearLabel']) {
+    this.#el.clearLabel = value;
+  }
+  get clearLabel(): UndTokenizerElement['clearLabel'] {
+    return this.#el.clearLabel;
+  }
+
+  /** Tokens that do not fit on one line while the field is not focused: `wrap` (default, every token shows), `inline` (one line and a "+N more" count; focusing expands the field in place) or `layer` (the same, but the expanded field overlays the content below instead of pushing it down). */
+  @Input()
+  set overflow(value: UndTokenizerElement['overflow']) {
+    this.#el.overflow = value;
+  }
+  get overflow(): UndTokenizerElement['overflow'] {
+    return this.#el.overflow;
+  }
+
+  /** Text of the hidden-token count; `{count}` is replaced. */
+  @Input()
+  set moreLabel(value: UndTokenizerElement['moreLabel']) {
+    this.#el.moreLabel = value;
+  }
+  get moreLabel(): UndTokenizerElement['moreLabel'] {
+    return this.#el.moreLabel;
+  }
+
   /** The token values. Set it to replace the tokens; the form gets one entry per value. Until it is set, `<option selected>` children are the first tokens. */
   @Input()
   set value(value: UndTokenizerElement['value']) {

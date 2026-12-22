@@ -39,6 +39,14 @@ export const UndChatComposer = defineComponent({
     listening: { type: Boolean as PropType<UndChatComposerElement['listening']>, default: undefined },
     /** Accessible name of the dictation button. */
     dictationLabel: { type: String as PropType<UndChatComposerElement['dictationLabel']>, default: undefined },
+    /** Initial text of the message box (the `value` attribute). */
+    initialValue: { type: String as PropType<UndChatComposerElement['initialValue']>, default: undefined },
+    /** Shows a status bar tucked behind the composer: `error` or `warning`. */
+    status: { type: String as PropType<UndChatComposerElement['status']>, default: undefined },
+    /** Text of the status bar. */
+    statusMessage: { type: String as PropType<UndChatComposerElement['statusMessage']>, default: undefined },
+    /** Where the status bar sits: `bottom` (default) or `top`. */
+    statusPosition: { type: String as PropType<UndChatComposerElement['statusPosition']>, default: undefined },
     /** The current text. */
     value: { type: String as PropType<UndChatComposerElement['value']>, default: undefined },
   },

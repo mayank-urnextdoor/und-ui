@@ -8,7 +8,7 @@ import type { UndIconButton as UndIconButtonElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndIconButtonProps
-  extends Omit<HTMLAttributes<UndIconButtonElement>, 'variant' | 'tone' | 'size' | 'type' | 'disabled' | 'disabledFocusable' | 'loading' | 'loadingLabel' | 'label' | 'name' | 'value' | 'fullWidth' | 'toggle' | 'pressed' | 'href' | 'target' | 'rel' | 'download' | 'command' | 'commandFor' | 'onUndPressedChange'> {
+  extends Omit<HTMLAttributes<UndIconButtonElement>, 'variant' | 'tone' | 'size' | 'type' | 'disabled' | 'disabledFocusable' | 'loading' | 'loadingLabel' | 'label' | 'name' | 'value' | 'fullWidth' | 'elevation' | 'iconOnly' | 'toggle' | 'pressed' | 'href' | 'target' | 'rel' | 'download' | 'command' | 'commandFor' | 'onUndPressedChange'> {
   /** Visual style. */
   variant?: UndIconButtonElement['variant'];
   /** Color intent. */
@@ -33,6 +33,10 @@ export interface UndIconButtonProps
   value?: UndIconButtonElement['value'];
   /** Stretches the button to the inline size of its container. */
   fullWidth?: UndIconButtonElement['fullWidth'];
+  /** Resting elevation for a floating button (such as a floating action button): `low`, `med` or `high` take the matching shadow token. For a floating group, set `elevation` on `und-button-group` instead. */
+  elevation?: UndIconButtonElement['elevation'];
+  /** Draws an icon-only button: square, no inline padding, the icon at the icon size of the button size. Name it with `label`. (`und-icon-button` is always icon-only.) */
+  iconOnly?: UndIconButtonElement['iconOnly'];
   /** Makes it a toggle button: it exposes `aria-pressed` and flips `pressed` on activation, after a cancelable `und-pressed-change`. */
   toggle?: UndIconButtonElement['toggle'];
   /** Pressed state of a toggle button. Setting it also exposes `aria-pressed`. */

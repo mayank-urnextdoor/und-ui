@@ -7,7 +7,7 @@ import '@und-ui/core/markdown.js';
 import type { UndMarkdown as UndMarkdownElement } from '@und-ui/core';
 
 export interface UndMarkdownProps
-  extends Omit<HTMLAttributes<UndMarkdownElement>, 'value' | 'linkTarget' | 'headingOffset' | 'maxLength' | 'streaming' | 'density' | 'codeLabel' | 'tableLabel'> {
+  extends Omit<HTMLAttributes<UndMarkdownElement>, 'value' | 'linkTarget' | 'headingOffset' | 'maxLength' | 'streaming' | 'sources' | 'density' | 'codeLabel' | 'tableLabel'> {
   /** The Markdown source. */
   value?: UndMarkdownElement['value'];
   /** `target` for links. `_blank` (default) also adds `noopener noreferrer`. */
@@ -18,6 +18,8 @@ export interface UndMarkdownProps
   maxLength?: UndMarkdownElement['maxLength'];
   /** Shows a typing cursor and batches re-renders to one per frame. */
   streaming?: UndMarkdownElement['streaming'];
+  /** Sources for citation markers: `[key]` in the text becomes a source pill (`und-citation`) with the title, linked to the URL. Set it as a property. Markers whose key is not listed stay plain text. */
+  sources?: UndMarkdownElement['sources'];
   /** Space between blocks: `default`, or `compact` for chat bubbles and other tight places. */
   density?: UndMarkdownElement['density'];
   /** Accessible name of scrollable code blocks. */

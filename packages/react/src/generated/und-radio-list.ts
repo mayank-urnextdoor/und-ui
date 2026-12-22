@@ -8,7 +8,9 @@ import type { UndRadioList as UndRadioListElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndRadioListProps
-  extends Omit<HTMLAttributes<UndRadioListElement>, 'label' | 'description' | 'error' | 'value' | 'defaultValue' | 'name' | 'required' | 'disabled' | 'orientation' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndRadioListElement>, 'dividers' | 'label' | 'description' | 'error' | 'value' | 'defaultValue' | 'name' | 'required' | 'disabled' | 'orientation' | 'onInput' | 'onChange'> {
+  /** Draws a hairline between rows. */
+  dividers?: UndRadioListElement['dividers'];
   /** Visible group label (referenced by `aria-labelledby`). */
   label?: UndRadioListElement['label'];
   /** Help text for the group, referenced by `aria-describedby`. */

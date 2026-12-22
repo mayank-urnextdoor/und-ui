@@ -35,6 +35,10 @@ export const UndButton = defineComponent({
     value: { type: String as PropType<UndButtonElement['value']>, default: undefined },
     /** Stretches the button to the inline size of its container. */
     fullWidth: { type: Boolean as PropType<UndButtonElement['fullWidth']>, default: undefined },
+    /** Resting elevation for a floating button (such as a floating action button): `low`, `med` or `high` take the matching shadow token. For a floating group, set `elevation` on `und-button-group` instead. */
+    elevation: { type: String as PropType<UndButtonElement['elevation']>, default: undefined },
+    /** Draws an icon-only button: square, no inline padding, the icon at the icon size of the button size. Name it with `label`. (`und-icon-button` is always icon-only.) */
+    iconOnly: { type: Boolean as PropType<UndButtonElement['iconOnly']>, default: undefined },
     /** Makes it a toggle button: it exposes `aria-pressed` and flips `pressed` on activation, after a cancelable `und-pressed-change`. */
     toggle: { type: Boolean as PropType<UndButtonElement['toggle']>, default: undefined },
     /** Pressed state of a toggle button. Setting it also exposes `aria-pressed`. */

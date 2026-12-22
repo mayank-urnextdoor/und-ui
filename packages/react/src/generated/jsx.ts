@@ -4,7 +4,7 @@
 // Types for the raw `<und-*>` tags in TSX. The wrappers are still preferred:
 // they map `onUndOpenChange` to `und-open-change` and support controlled props.
 import type { HTMLAttributes } from 'react';
-import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndCenter as UndCenterElement, UndChatComposer as UndChatComposerElement, UndChatLayout as UndChatLayoutElement, UndChatMessage as UndChatMessageElement, UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCitation as UndCitationElement, UndClickableCard as UndClickableCardElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndContextMenu as UndContextMenuElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFileInput as UndFileInputElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndHoverCard as UndHoverCardElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndIndicator as UndIndicatorElement, UndInfoTip as UndInfoTipElement, UndInputGroup as UndInputGroupElement, UndItem as UndItemElement, UndKbd as UndKbdElement, UndLayout as UndLayoutElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndList as UndListElement, UndListItem as UndListItemElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMobileNav as UndMobileNavElement, UndMoreMenu as UndMoreMenuElement, UndMultiSelect as UndMultiSelectElement, UndNavIcon as UndNavIconElement, UndNavItem as UndNavItemElement, UndNavMenu as UndNavMenuElement, UndNavMenuItem as UndNavMenuItemElement, UndNumberInput as UndNumberInputElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndPowerSearch as UndPowerSearchElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSegmentedControl as UndSegmentedControlElement, UndSegmentedControlItem as UndSegmentedControlItemElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSnapPaging as UndSnapPagingElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndStep as UndStepElement, UndStepper as UndStepperElement, UndSwipe as UndSwipeElement, UndSwipeAction as UndSwipeActionElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimeInput as UndTimeInputElement, UndTimer as UndTimerElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButton as UndToggleButtonElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
+import type { UndAccordion as UndAccordionElement, UndAlert as UndAlertElement, UndAppShell as UndAppShellElement, UndAspectRatio as UndAspectRatioElement, UndAvatar as UndAvatarElement, UndAvatarGroup as UndAvatarGroupElement, UndAvatarGroupOverflow as UndAvatarGroupOverflowElement, UndBadge as UndBadgeElement, UndBanner as UndBannerElement, UndBlockquote as UndBlockquoteElement, UndBottomSheet as UndBottomSheetElement, UndBreadcrumb as UndBreadcrumbElement, UndBreadcrumbItem as UndBreadcrumbItemElement, UndButton as UndButtonElement, UndButtonGroup as UndButtonGroupElement, UndCalendar as UndCalendarElement, UndCard as UndCardElement, UndCarousel as UndCarouselElement, UndCenter as UndCenterElement, UndChatComposer as UndChatComposerElement, UndChatComposerDrawer as UndChatComposerDrawerElement, UndChatDictationButton as UndChatDictationButtonElement, UndChatLayout as UndChatLayoutElement, UndChatLayoutScrollButton as UndChatLayoutScrollButtonElement, UndChatMessage as UndChatMessageElement, UndChatMessageBubble as UndChatMessageBubbleElement, UndChatMessageList as UndChatMessageListElement, UndChatMessageMetadata as UndChatMessageMetadataElement, UndChatSendButton as UndChatSendButtonElement, UndChatSystemMessage as UndChatSystemMessageElement, UndChatTokenizedText as UndChatTokenizedTextElement, UndChatToolCalls as UndChatToolCallsElement, UndCheckbox as UndCheckboxElement, UndCheckboxList as UndCheckboxListElement, UndCitation as UndCitationElement, UndClickableCard as UndClickableCardElement, UndCode as UndCodeElement, UndCodeBlock as UndCodeBlockElement, UndCodeDiff as UndCodeDiffElement, UndCollapsible as UndCollapsibleElement, UndCombobox as UndComboboxElement, UndCommandPalette as UndCommandPaletteElement, UndCommentPin as UndCommentPinElement, UndComplexSelect as UndComplexSelectElement, UndContextMenu as UndContextMenuElement, UndDateInput as UndDateInputElement, UndDateRangeInput as UndDateRangeInputElement, UndDateTimeInput as UndDateTimeInputElement, UndDialog as UndDialogElement, UndDivider as UndDividerElement, UndDrawer as UndDrawerElement, UndEmptyState as UndEmptyStateElement, UndFileInput as UndFileInputElement, UndFormField as UndFormFieldElement, UndFormLayout as UndFormLayoutElement, UndGrid as UndGridElement, UndGridItem as UndGridItemElement, UndHeading as UndHeadingElement, UndHoverCard as UndHoverCardElement, UndIcon as UndIconElement, UndIconButton as UndIconButtonElement, UndIndicator as UndIndicatorElement, UndInfoTip as UndInfoTipElement, UndInputGroup as UndInputGroupElement, UndItem as UndItemElement, UndKbd as UndKbdElement, UndLayout as UndLayoutElement, UndLightbox as UndLightboxElement, UndLink as UndLinkElement, UndList as UndListElement, UndListInput as UndListInputElement, UndListItem as UndListItemElement, UndMarkdown as UndMarkdownElement, UndMenu as UndMenuElement, UndMenuGroup as UndMenuGroupElement, UndMenuItem as UndMenuItemElement, UndMenuSeparator as UndMenuSeparatorElement, UndMetadataItem as UndMetadataItemElement, UndMetadataList as UndMetadataListElement, UndMobileNav as UndMobileNavElement, UndMoreMenu as UndMoreMenuElement, UndMultiSelect as UndMultiSelectElement, UndNavIcon as UndNavIconElement, UndNavItem as UndNavItemElement, UndNavMenu as UndNavMenuElement, UndNavMenuItem as UndNavMenuItemElement, UndNumberInput as UndNumberInputElement, UndOutline as UndOutlineElement, UndOverflowList as UndOverflowListElement, UndOverlay as UndOverlayElement, UndPagination as UndPaginationElement, UndPopover as UndPopoverElement, UndPowerSearch as UndPowerSearchElement, UndProgress as UndProgressElement, UndRadio as UndRadioElement, UndRadioGroup as UndRadioGroupElement, UndRadioList as UndRadioListElement, UndResizeHandle as UndResizeHandleElement, UndScrollArea as UndScrollAreaElement, UndSection as UndSectionElement, UndSegmentedControl as UndSegmentedControlElement, UndSegmentedControlItem as UndSegmentedControlItemElement, UndSelect as UndSelectElement, UndSelectableCard as UndSelectableCardElement, UndSelectableCardGroup as UndSelectableCardGroupElement, UndSideNav as UndSideNavElement, UndSideNavHeading as UndSideNavHeadingElement, UndSideNavItem as UndSideNavItemElement, UndSideNavSection as UndSideNavSectionElement, UndSkeleton as UndSkeletonElement, UndSlider as UndSliderElement, UndSnapPaging as UndSnapPagingElement, UndSpinner as UndSpinnerElement, UndStack as UndStackElement, UndStatusDot as UndStatusDotElement, UndStep as UndStepElement, UndStepper as UndStepperElement, UndSwipe as UndSwipeElement, UndSwipeAction as UndSwipeActionElement, UndSwitch as UndSwitchElement, UndTab as UndTabElement, UndTabMenu as UndTabMenuElement, UndTabPanel as UndTabPanelElement, UndTable as UndTableElement, UndTabs as UndTabsElement, UndText as UndTextElement, UndTextField as UndTextFieldElement, UndTextarea as UndTextareaElement, UndThumbnail as UndThumbnailElement, UndTimeInput as UndTimeInputElement, UndTimer as UndTimerElement, UndTimestamp as UndTimestampElement, UndToast as UndToastElement, UndToaster as UndToasterElement, UndToggleButton as UndToggleButtonElement, UndToggleButtonGroup as UndToggleButtonGroupElement, UndToken as UndTokenElement, UndTokenizer as UndTokenizerElement, UndToolbar as UndToolbarElement, UndTooltip as UndTooltipElement, UndTopNav as UndTopNavElement, UndTopNavItem as UndTopNavItemElement, UndTopNavMenu as UndTopNavMenuElement, UndTransferList as UndTransferListElement, UndTreeItem as UndTreeItemElement, UndTreeList as UndTreeListElement, UndTypeahead as UndTypeaheadElement, UndVisuallyHidden as UndVisuallyHiddenElement } from '@und-ui/core';
 import type { UndEvent } from './shared.js';
 import type { UndAccordionProps } from './und-accordion.js';
 import type { UndAlertProps } from './und-alert.js';
@@ -12,6 +12,7 @@ import type { UndAppShellProps } from './und-app-shell.js';
 import type { UndAspectRatioProps } from './und-aspect-ratio.js';
 import type { UndAvatarProps } from './und-avatar.js';
 import type { UndAvatarGroupProps } from './und-avatar-group.js';
+import type { UndAvatarGroupOverflowProps } from './und-avatar-group-overflow.js';
 import type { UndBadgeProps } from './und-badge.js';
 import type { UndBannerProps } from './und-banner.js';
 import type { UndBlockquoteProps } from './und-blockquote.js';
@@ -25,17 +26,30 @@ import type { UndCardProps } from './und-card.js';
 import type { UndCarouselProps } from './und-carousel.js';
 import type { UndCenterProps } from './und-center.js';
 import type { UndChatComposerProps } from './und-chat-composer.js';
+import type { UndChatComposerDrawerProps } from './und-chat-composer-drawer.js';
+import type { UndChatDictationButtonProps } from './und-chat-dictation-button.js';
 import type { UndChatLayoutProps } from './und-chat-layout.js';
+import type { UndChatLayoutScrollButtonProps } from './und-chat-layout-scroll-button.js';
 import type { UndChatMessageProps } from './und-chat-message.js';
+import type { UndChatMessageBubbleProps } from './und-chat-message-bubble.js';
+import type { UndChatMessageListProps } from './und-chat-message-list.js';
+import type { UndChatMessageMetadataProps } from './und-chat-message-metadata.js';
+import type { UndChatSendButtonProps } from './und-chat-send-button.js';
+import type { UndChatSystemMessageProps } from './und-chat-system-message.js';
+import type { UndChatTokenizedTextProps } from './und-chat-tokenized-text.js';
+import type { UndChatToolCallsProps } from './und-chat-tool-calls.js';
 import type { UndCheckboxProps } from './und-checkbox.js';
 import type { UndCheckboxListProps } from './und-checkbox-list.js';
 import type { UndCitationProps } from './und-citation.js';
 import type { UndClickableCardProps } from './und-clickable-card.js';
 import type { UndCodeProps } from './und-code.js';
 import type { UndCodeBlockProps } from './und-code-block.js';
+import type { UndCodeDiffProps } from './und-code-diff.js';
 import type { UndCollapsibleProps } from './und-collapsible.js';
 import type { UndComboboxProps } from './und-combobox.js';
 import type { UndCommandPaletteProps } from './und-command-palette.js';
+import type { UndCommentPinProps } from './und-comment-pin.js';
+import type { UndComplexSelectProps } from './und-complex-select.js';
 import type { UndContextMenuProps } from './und-context-menu.js';
 import type { UndDateInputProps } from './und-date-input.js';
 import type { UndDateRangeInputProps } from './und-date-range-input.js';
@@ -62,6 +76,7 @@ import type { UndLayoutProps } from './und-layout.js';
 import type { UndLightboxProps } from './und-lightbox.js';
 import type { UndLinkProps } from './und-link.js';
 import type { UndListProps } from './und-list.js';
+import type { UndListInputProps } from './und-list-input.js';
 import type { UndListItemProps } from './und-list-item.js';
 import type { UndMarkdownProps } from './und-markdown.js';
 import type { UndMenuProps } from './und-menu.js';
@@ -80,6 +95,7 @@ import type { UndNavMenuItemProps } from './und-nav-menu-item.js';
 import type { UndNumberInputProps } from './und-number-input.js';
 import type { UndOutlineProps } from './und-outline.js';
 import type { UndOverflowListProps } from './und-overflow-list.js';
+import type { UndOverlayProps } from './und-overlay.js';
 import type { UndPaginationProps } from './und-pagination.js';
 import type { UndPopoverProps } from './und-popover.js';
 import type { UndPowerSearchProps } from './und-power-search.js';
@@ -94,6 +110,7 @@ import type { UndSegmentedControlProps } from './und-segmented-control.js';
 import type { UndSegmentedControlItemProps } from './und-segmented-control-item.js';
 import type { UndSelectProps } from './und-select.js';
 import type { UndSelectableCardProps } from './und-selectable-card.js';
+import type { UndSelectableCardGroupProps } from './und-selectable-card-group.js';
 import type { UndSideNavProps } from './und-side-nav.js';
 import type { UndSideNavHeadingProps } from './und-side-nav-heading.js';
 import type { UndSideNavItemProps } from './und-side-nav-item.js';
@@ -132,6 +149,7 @@ import type { UndTooltipProps } from './und-tooltip.js';
 import type { UndTopNavProps } from './und-top-nav.js';
 import type { UndTopNavItemProps } from './und-top-nav-item.js';
 import type { UndTopNavMenuProps } from './und-top-nav-menu.js';
+import type { UndTransferListProps } from './und-transfer-list.js';
 import type { UndTreeItemProps } from './und-tree-item.js';
 import type { UndTreeListProps } from './und-tree-list.js';
 import type { UndTypeaheadProps } from './und-typeahead.js';
@@ -151,8 +169,11 @@ export interface UndIntrinsicElements {
   'und-aspect-ratio': UndAspectRatioProps;
   'und-avatar': UndAvatarProps;
   'und-avatar-group': UndAvatarGroupProps;
+  'und-avatar-group-overflow': UndAvatarGroupOverflowProps;
   'und-badge': UndBadgeProps;
-  'und-banner': Omit<UndBannerProps, 'onUndDismiss'> & {
+  'und-banner': Omit<UndBannerProps, 'onUndOpenChange' | 'onUndDismiss'> & {
+    /** The collapsible content was shown or hidden with the toggle. */
+    'onund-open-change'?: (event: UndEvent<CustomEvent<{ open: boolean }>, UndBannerElement>) => void;
     /** Before the banner hides after the dismiss button is pressed. Cancelable: call `preventDefault()` to keep it visible. */
     'onund-dismiss'?: (event: UndEvent<CustomEvent<unknown>, UndBannerElement>) => void;
   };
@@ -194,15 +215,44 @@ export interface UndIntrinsicElements {
     /** The user toggled dictation; `listening` is the requested state (cancelable). */
     'onund-dictation'?: (event: UndEvent<CustomEvent<{ listening: boolean }>, UndChatComposerElement>) => void;
   };
+  'und-chat-composer-drawer': Omit<UndChatComposerDrawerProps, 'onUndToggle'> & {
+    /** The drawer was collapsed or expanded. */
+    'onund-toggle'?: (event: UndEvent<CustomEvent<{ collapsed: boolean }>, UndChatComposerDrawerElement>) => void;
+  };
+  'und-chat-dictation-button': Omit<UndChatDictationButtonProps, 'onUndDictationResult' | 'onUndDictation'> & {
+    /** Speech was recognised. */
+    'onund-dictation-result'?: (event: UndEvent<CustomEvent<{ text: string, final: boolean }>, UndChatDictationButtonElement>) => void;
+    /** Listening started or stopped. */
+    'onund-dictation'?: (event: UndEvent<CustomEvent<{ listening: boolean }>, UndChatDictationButtonElement>) => void;
+  };
   'und-chat-layout': Omit<UndChatLayoutProps, 'onUndScrollState'> & {
     /** The reader scrolled away from or back to the bottom. */
     'onund-scroll-state'?: (event: UndEvent<CustomEvent<{ pinned: boolean }>, UndChatLayoutElement>) => void;
+  };
+  'und-chat-layout-scroll-button': Omit<UndChatLayoutScrollButtonProps, 'onUndScrollBottom'> & {
+    /** The button was pressed. */
+    'onund-scroll-bottom'?: (event: UndEvent<CustomEvent<unknown>, UndChatLayoutScrollButtonElement>) => void;
   };
   'und-chat-message': Omit<UndChatMessageProps, 'onUndMessageStreaming' | 'onUndMessageComplete'> & {
     /** `streaming` changed. */
     'onund-message-streaming'?: (event: UndEvent<CustomEvent<{ streaming: boolean }>, UndChatMessageElement>) => void;
     /** Streaming finished. */
     'onund-message-complete'?: (event: UndEvent<CustomEvent<{ author: string, text: string }>, UndChatMessageElement>) => void;
+  };
+  'und-chat-message-bubble': UndChatMessageBubbleProps;
+  'und-chat-message-list': UndChatMessageListProps;
+  'und-chat-message-metadata': UndChatMessageMetadataProps;
+  'und-chat-send-button': Omit<UndChatSendButtonProps, 'onUndSend' | 'onUndStop'> & {
+    /** The send button was pressed. */
+    'onund-send'?: (event: UndEvent<CustomEvent<unknown>, UndChatSendButtonElement>) => void;
+    /** The stop button was pressed. */
+    'onund-stop'?: (event: UndEvent<CustomEvent<unknown>, UndChatSendButtonElement>) => void;
+  };
+  'und-chat-system-message': UndChatSystemMessageProps;
+  'und-chat-tokenized-text': UndChatTokenizedTextProps;
+  'und-chat-tool-calls': Omit<UndChatToolCallsProps, 'onUndToggle'> & {
+    /** The group was expanded or collapsed. */
+    'onund-toggle'?: (event: UndEvent<CustomEvent<{ expanded: boolean }>, UndChatToolCallsElement>) => void;
   };
   'und-checkbox': Omit<UndCheckboxProps, 'onInput' | 'onChange'> &
     Pick<HTMLAttributes<UndCheckboxElement>, 'onInput' | 'onChange'>;
@@ -216,6 +266,12 @@ export interface UndIntrinsicElements {
     'onund-copy'?: (event: UndEvent<CustomEvent<unknown>, UndCodeBlockElement>) => void;
     /** The wrap toggle changed `wrap`. */
     'onund-wrap-change'?: (event: UndEvent<CustomEvent<unknown>, UndCodeBlockElement>) => void;
+  };
+  'und-code-diff': Omit<UndCodeDiffProps, 'onUndToggle' | 'onUndLineClick'> & {
+    /** The header chevron folded or unfolded the file. */
+    'onund-toggle'?: (event: UndEvent<CustomEvent<{ collapsed: boolean }>, UndCodeDiffElement>) => void;
+    /** A line number was pressed (with `line-actions`). */
+    'onund-line-click'?: (event: UndEvent<CustomEvent<unknown>, UndCodeDiffElement>) => void;
   };
   'und-collapsible': Omit<UndCollapsibleProps, 'onUndToggle'> & {
     /** The section opened or closed. */
@@ -239,6 +295,11 @@ export interface UndIntrinsicElements {
     'onund-after-open'?: (event: UndEvent<CustomEvent<undefined>, UndCommandPaletteElement>) => void;
     /** The dialog closed and its exit animation finished. */
     'onund-after-close'?: (event: UndEvent<CustomEvent<undefined>, UndCommandPaletteElement>) => void;
+  };
+  'und-comment-pin': UndCommentPinProps;
+  'und-complex-select': Omit<UndComplexSelectProps, 'onUndOpenChange'> & {
+    /** The popup opened or closed. */
+    'onund-open-change'?: (event: UndEvent<CustomEvent<unknown>, UndComplexSelectElement>) => void;
   };
   'und-context-menu': Omit<UndContextMenuProps, 'onUndOpenChange' | 'onUndSelect'> & {
     /** The menu opened or closed. */
@@ -322,6 +383,8 @@ export interface UndIntrinsicElements {
   };
   'und-link': UndLinkProps;
   'und-list': UndListProps;
+  'und-list-input': Omit<UndListInputProps, 'onChange'> &
+    Pick<HTMLAttributes<UndListInputElement>, 'onChange'>;
   'und-list-item': UndListItemProps;
   'und-markdown': UndMarkdownProps;
   'und-menu': Omit<UndMenuProps, 'onUndOpenChange' | 'onUndSelect'> & {
@@ -370,6 +433,7 @@ export interface UndIntrinsicElements {
     /** The number of collapsed items changed. */
     'onund-overflow-change'?: (event: UndEvent<CustomEvent<unknown>, UndOverflowListElement>) => void;
   };
+  'und-overlay': UndOverlayProps;
   'und-pagination': Omit<UndPaginationProps, 'onUndPageChange'> & {
     /** Before the page changes. Cancelable: call `preventDefault()` to handle navigation yourself. */
     'onund-page-change'?: (event: UndEvent<CustomEvent<unknown>, UndPaginationElement>) => void;
@@ -411,6 +475,8 @@ export interface UndIntrinsicElements {
   };
   'und-selectable-card': Omit<UndSelectableCardProps, 'onInput' | 'onChange'> &
     Pick<HTMLAttributes<UndSelectableCardElement>, 'onInput' | 'onChange'>;
+  'und-selectable-card-group': Omit<UndSelectableCardGroupProps, 'onChange'> &
+    Pick<HTMLAttributes<UndSelectableCardGroupElement>, 'onChange'>;
   'und-side-nav': Omit<UndSideNavProps, 'onUndCollapseChange'> & {
     /** The user collapsed or expanded the nav. */
     'onund-collapse-change'?: (event: UndEvent<CustomEvent<unknown>, UndSideNavElement>) => void;
@@ -526,6 +592,11 @@ export interface UndIntrinsicElements {
   'und-top-nav-menu': Omit<UndTopNavMenuProps, 'onUndOpenChange'> & {
     /** The panel opened or closed (user action). */
     'onund-open-change'?: (event: UndEvent<CustomEvent<{ open: boolean }>, UndTopNavMenuElement>) => void;
+  };
+  'und-transfer-list': Omit<UndTransferListProps, 'onInput' | 'onChange' | 'onUndChange'> &
+    Pick<HTMLAttributes<UndTransferListElement>, 'onInput' | 'onChange'> & {
+    /** The selection changed; says how. */
+    'onund-change'?: (event: UndEvent<CustomEvent<unknown>, UndTransferListElement>) => void;
   };
   'und-tree-item': Omit<UndTreeItemProps, 'onUndExpandChange' | 'onUndLoadChildren' | 'onUndActivate'> & {
     /** The user opened or closed the branch. */

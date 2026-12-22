@@ -8,7 +8,11 @@ import type { UndSwitch as UndSwitchElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndSwitchProps
-  extends Omit<HTMLAttributes<UndSwitchElement>, 'checked' | 'defaultChecked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndSwitchElement>, 'labelPosition' | 'labelSpacing' | 'checked' | 'defaultChecked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange'> {
+  /** Which side of the switch the label sits on: `end` (default) or `start`. */
+  labelPosition?: UndSwitchElement['labelPosition'];
+  /** `hug` (default) keeps the label next to the switch; `spread` pushes the label and the switch to opposite ends of the row (settings lists). */
+  labelSpacing?: UndSwitchElement['labelSpacing'];
   /** Whether the control is checked. The `checked` attribute also sets the default restored by a form reset, as on a native checkbox. */
   checked?: UndSwitchElement['checked'];
   /** Initial checked state, restored on form reset (defaults to the initial `checked`). */
@@ -23,7 +27,7 @@ export interface UndSwitchProps
   error?: UndSwitchElement['error'];
   /** Requires a value before the form submits (native constraint validation). */
   required?: UndSwitchElement['required'];
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   optional?: UndSwitchElement['optional'];
   /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
   disabled?: UndSwitchElement['disabled'];

@@ -8,7 +8,7 @@ import type { UndCalendar as UndCalendarElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndCalendarProps
-  extends Omit<HTMLAttributes<UndCalendarElement>, 'mode' | 'value' | 'start' | 'end' | 'min' | 'max' | 'months' | 'locale' | 'weekStart' | 'hideOutsideDays' | 'today' | 'isDateDisabled' | 'onUndChange' | 'onUndViewChange'> {
+  extends Omit<HTMLAttributes<UndCalendarElement>, 'mode' | 'value' | 'start' | 'end' | 'min' | 'max' | 'months' | 'locale' | 'weekStart' | 'hideOutsideDays' | 'today' | 'focusDate' | 'isDateDisabled' | 'onUndChange' | 'onUndViewChange'> {
   /** `single` selects one date, `range` selects a start and an end. */
   mode?: UndCalendarElement['mode'];
   /** Selected date in single mode, `YYYY-MM-DD`. */
@@ -27,10 +27,12 @@ export interface UndCalendarProps
   locale?: UndCalendarElement['locale'];
   /** First day of the week, 0 (Sunday) to 6 (Saturday). Defaults to the locale's. */
   weekStart?: UndCalendarElement['weekStart'];
-  /** Hides the days of neighbouring months (always hidden with more than one month). */
+  /** Hides the days of neighbouring months. */
   hideOutsideDays?: UndCalendarElement['hideOutsideDays'];
   /** Overrides "today" (`YYYY-MM-DD`), for tests and server rendering. */
   today?: UndCalendarElement['today'];
+  /** Date (`YYYY-MM-DD`) whose month is shown, and which holds the focus, while nothing is selected. Defaults to today. */
+  focusDate?: UndCalendarElement['focusDate'];
   /** Return `true` for a date that cannot be chosen. Receives `YYYY-MM-DD`. Disabled days stay reachable by keyboard and are exposed as `aria-disabled`. */
   isDateDisabled?: UndCalendarElement['isDateDisabled'];
   /** A date was chosen. In range mode it fires after each of the two clicks. */

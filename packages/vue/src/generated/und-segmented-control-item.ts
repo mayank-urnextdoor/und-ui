@@ -11,6 +11,8 @@ export const UndSegmentedControlItem = defineComponent({
   name: 'UndSegmentedControlItem',
   props: {
     ...nativeListenerProps,
+    /** Shows only the icon; the label still names the segment for assistive technology. */
+    labelHidden: { type: Boolean as PropType<UndSegmentedControlItemElement['labelHidden']>, default: undefined },
     /** Value submitted, and the group's `value`, when this option is checked. */
     value: { type: String as PropType<UndSegmentedControlItemElement['value']>, default: undefined },
     /** Visible label text (or pass the label as children). */

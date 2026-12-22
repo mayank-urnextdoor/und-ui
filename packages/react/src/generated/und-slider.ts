@@ -8,7 +8,13 @@ import type { UndSlider as UndSliderElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndSliderProps
-  extends Omit<HTMLAttributes<UndSliderElement>, 'value' | 'valueEnd' | 'min' | 'max' | 'step' | 'largeStep' | 'range' | 'startLabel' | 'endLabel' | 'formatOptions' | 'valueText' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndSliderElement>, 'valueDisplay' | 'unit' | 'marks' | 'value' | 'valueEnd' | 'min' | 'max' | 'step' | 'largeStep' | 'range' | 'startLabel' | 'endLabel' | 'formatOptions' | 'valueText' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange'> {
+  /** `text` shows the formatted value after the track (`none`, the default, shows nothing). */
+  valueDisplay?: UndSliderElement['valueDisplay'];
+  /** Unit for the shown and announced value, as an `Intl.NumberFormat` unit (`percent`, `fahrenheit`, `kilobyte`): "72°F". Ignored when `formatOptions` is set. */
+  unit?: UndSliderElement['unit'];
+  /** Tick marks along the track: comma-separated values, each optionally `value:label` (`0,25,50,75,100` labels each tick with its value; `0:Low,100:High`). */
+  marks?: UndSliderElement['marks'];
   /** The value (single mode) or the start of the range (range mode). */
   value?: UndSliderElement['value'];
   /** The end of the range (range mode). Defaults to `max`. */
@@ -39,7 +45,7 @@ export interface UndSliderProps
   error?: UndSliderElement['error'];
   /** Requires a value before the form submits (native constraint validation). */
   required?: UndSliderElement['required'];
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   optional?: UndSliderElement['optional'];
   /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
   disabled?: UndSliderElement['disabled'];

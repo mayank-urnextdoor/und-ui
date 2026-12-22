@@ -7,7 +7,7 @@ import '@und-ui/core/menu-item.js';
 import type { UndMenuItem as UndMenuItemElement } from '@und-ui/core';
 
 export interface UndMenuItemProps
-  extends Omit<HTMLAttributes<UndMenuItemElement>, 'type' | 'value' | 'checked' | 'disabled' | 'name' | 'keepOpen'> {
+  extends Omit<HTMLAttributes<UndMenuItemElement>, 'type' | 'value' | 'checked' | 'disabled' | 'name' | 'keepOpen' | 'description' | 'variant'> {
   /** `normal` runs a command; `checkbox` toggles; `radio` picks one of the items that share a `name` (or an `und-menu-group`). */
   type?: UndMenuItemElement['type'];
   /** Value reported by `und-select`. Defaults to the label text. */
@@ -20,6 +20,10 @@ export interface UndMenuItemProps
   name?: UndMenuItemElement['name'];
   /** Keeps the menu open after a normal item is chosen. Checkbox and radio items always keep it open. */
   keepOpen?: UndMenuItemElement['keepOpen'];
+  /** Secondary text under the label (plain text), announced as the item's description. */
+  description?: UndMenuItemElement['description'];
+  /** `destructive` colours the label, description and icon as a dangerous action. The hover and focus fill stay neutral. */
+  variant?: UndMenuItemElement['variant'];
   ref?: Ref<UndMenuItemElement>;
 }
 

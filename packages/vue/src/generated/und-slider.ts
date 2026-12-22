@@ -11,6 +11,12 @@ export const UndSlider = defineComponent({
   name: 'UndSlider',
   props: {
     ...nativeListenerProps,
+    /** `text` shows the formatted value after the track (`none`, the default, shows nothing). */
+    valueDisplay: { type: String as PropType<UndSliderElement['valueDisplay']>, default: undefined },
+    /** Unit for the shown and announced value, as an `Intl.NumberFormat` unit (`percent`, `fahrenheit`, `kilobyte`): "72°F". Ignored when `formatOptions` is set. */
+    unit: { type: String as PropType<UndSliderElement['unit']>, default: undefined },
+    /** Tick marks along the track: comma-separated values, each optionally `value:label` (`0,25,50,75,100` labels each tick with its value; `0:Low,100:High`). */
+    marks: { type: String as PropType<UndSliderElement['marks']>, default: undefined },
     /** The value (single mode) or the start of the range (range mode). */
     value: { type: Number as PropType<UndSliderElement['value']>, default: undefined },
     /** The end of the range (range mode). Defaults to `max`. */
@@ -41,7 +47,7 @@ export const UndSlider = defineComponent({
     error: { type: String as PropType<UndSliderElement['error']>, default: undefined },
     /** Requires a value before the form submits (native constraint validation). */
     required: { type: Boolean as PropType<UndSliderElement['required']>, default: undefined },
-    /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+    /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
     optional: { type: Boolean as PropType<UndSliderElement['optional']>, default: undefined },
     /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
     disabled: { type: Boolean as PropType<UndSliderElement['disabled']>, default: undefined },

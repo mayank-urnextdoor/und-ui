@@ -17,6 +17,20 @@ export const UndTypeahead = defineComponent({
     filter: { type: String as PropType<UndTypeaheadElement['filter']>, default: undefined },
     /** Delay in ms before `und-search` fires after typing (0 fires at once). */
     debounce: { type: Number as PropType<UndTypeaheadElement['debounce']>, default: undefined },
+    /** Opens the list (unfiltered) when the input is clicked or focused with the pointer, before anything is typed. */
+    openOnFocus: { type: Boolean as PropType<UndTypeaheadElement['openOnFocus']>, default: undefined },
+    /** Most options shown at once (0: no limit). */
+    maxResults: { type: Number as PropType<UndTypeaheadElement['maxResults']>, default: undefined },
+    /** Hides the label (and description) visually; the label stays the accessible name. */
+    labelHidden: { type: Boolean as PropType<UndTypeaheadElement['labelHidden']>, default: undefined },
+    /** Shows an "optional" marker after the label. */
+    optional: { type: Boolean as PropType<UndTypeaheadElement['optional']>, default: undefined },
+    /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, shows a status icon and `status-message`. */
+    status: { type: String as PropType<UndTypeaheadElement['status']>, default: undefined },
+    /** Message shown for `status`. */
+    statusMessage: { type: String as PropType<UndTypeaheadElement['statusMessage']>, default: undefined },
+    /** Where the status or error message sits: `attached` (default, tucked under the field), `detached`, or `tooltip` (only the icon). */
+    statusVariant: { type: String as PropType<UndTypeaheadElement['statusVariant']>, default: undefined },
     /** The committed value: the selected option's `value`, or the typed text with `allow-custom-value`. The attribute sets the initial (and reset) value. */
     value: { type: String as PropType<UndTypeaheadElement['value']>, default: undefined },
     /** Visible label text, shown above the input as on `und-text-field`. It is also the accessible name; a `<label for>`, `aria-labelledby` or `aria-label` on the element works too. */

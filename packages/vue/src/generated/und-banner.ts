@@ -27,10 +27,19 @@ export const UndBanner = defineComponent({
     heading: { type: String as PropType<UndBannerElement['heading']>, default: undefined },
     /** `section` (default): square, for the top of a page or section. `card`: rounded, for a banner inside the page flow. */
     container: { type: String as PropType<UndBannerElement['container']>, default: undefined },
+    /** Secondary text under the heading (the default slot adds to it). */
+    description: { type: String as PropType<UndBannerElement['description']>, default: undefined },
+    /** Adds a chevron button that shows and hides the `content` slot. */
+    collapsible: { type: Boolean as PropType<UndBannerElement['collapsible']>, default: undefined },
+    /** Whether the `content` slot is shown when `collapsible` (it always shows otherwise). */
+    open: { type: Boolean as PropType<UndBannerElement['open']>, default: undefined },
+    /** Accessible name of the expand and collapse button (localise it). */
+    expandLabel: { type: String as PropType<UndBannerElement['expandLabel']>, default: undefined },
     /** Shadow depth (`none`, `low`, `med`, `high`), for a floating banner. */
     elevation: { type: String as PropType<UndBannerElement['elevation']>, default: undefined },
   },
   emits: {
+    'und-open-change': (_event: CustomEvent<{ open: boolean }>) => true,
     'und-dismiss': (_event: CustomEvent<unknown>) => true,
   },
   setup(props, { slots, emit }) {
@@ -43,6 +52,7 @@ export const UndBanner = defineComponent({
         'und-banner',
         {
           ...defined,
+        onUndOpenChange: (event: CustomEvent<{ open: boolean }>) => emit('und-open-change', event),
         onUndDismiss: (event: CustomEvent<unknown>) => emit('und-dismiss', event),
         },
         slots.default?.(),

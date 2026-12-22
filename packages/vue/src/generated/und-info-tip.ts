@@ -13,7 +13,7 @@ export const UndInfoTip = defineComponent({
     ...nativeListenerProps,
     /** Accessible name of the button and the popover (localise it). */
     label: { type: String as PropType<UndInfoTipElement['label']>, default: undefined },
-    /** Preferred side of the popover relative to the button. */
+    /** Preferred side of the bubble relative to the button (default `top`). */
     placement: { type: String as PropType<UndInfoTipElement['placement']>, default: undefined },
     /** Icon size: `xsm` (12px), `sm` (16px, default), `md` (20px), `lg` (24px). The hit area stays at least 24px. */
     size: { type: String as PropType<UndInfoTipElement['size']>, default: undefined },

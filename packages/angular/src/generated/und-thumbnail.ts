@@ -32,6 +32,15 @@ export class UndThumbnail {
     return this.#el.alt;
   }
 
+  /** Accessible name when there is no `alt` (a placeholder or file chip, for example the file name). Shown to assistive technology only. */
+  @Input()
+  set label(value: UndThumbnailElement['label']) {
+    this.#el.label = value;
+  }
+  get label(): UndThumbnailElement['label'] {
+    return this.#el.label;
+  }
+
   /** Aspect ratio as `16/9`, `4:3` or a number (width over height). Default 1. */
   @Input()
   set ratio(value: UndThumbnailElement['ratio']) {

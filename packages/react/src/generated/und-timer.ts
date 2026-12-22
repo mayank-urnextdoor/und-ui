@@ -8,11 +8,15 @@ import type { UndTimer as UndTimerElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndTimerProps
-  extends Omit<HTMLAttributes<UndTimerElement>, 'mode' | 'duration' | 'autostart' | 'label' | 'completeLabel' | 'announceEvery' | 'onUndTick' | 'onUndComplete'> {
+  extends Omit<HTMLAttributes<UndTimerElement>, 'mode' | 'duration' | 'startTime' | 'format' | 'autostart' | 'label' | 'completeLabel' | 'announceEvery' | 'onUndTick' | 'onUndComplete'> {
   /** `elapsed` counts up from zero; `countdown` counts down from `duration`. */
   mode?: UndTimerElement['mode'];
   /** Countdown length in seconds. */
   duration?: UndTimerElement['duration'];
+  /** Counts up from this moment (an ISO 8601 string or epoch milliseconds) and starts on its own, so `elapsed` shows the time since then. */
+  startTime?: UndTimerElement['startTime'];
+  /** Text format: `digital` (default, `05:09`), `clock` (`5:09`, `1:05:09`) or `elapsed` (`5m 09s`, `1h 05m`). */
+  format?: UndTimerElement['format'];
   /** Starts when connected. */
   autostart?: UndTimerElement['autostart'];
   /** Accessible name. */

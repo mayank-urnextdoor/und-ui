@@ -8,7 +8,7 @@ import type { UndToggleButton as UndToggleButtonElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndToggleButtonProps
-  extends Omit<HTMLAttributes<UndToggleButtonElement>, 'toggle' | 'variant' | 'tone' | 'size' | 'type' | 'disabled' | 'disabledFocusable' | 'loading' | 'loadingLabel' | 'label' | 'name' | 'value' | 'fullWidth' | 'pressed' | 'href' | 'target' | 'rel' | 'download' | 'command' | 'commandFor' | 'onUndPressedChange'> {
+  extends Omit<HTMLAttributes<UndToggleButtonElement>, 'toggle' | 'variant' | 'tone' | 'size' | 'type' | 'disabled' | 'disabledFocusable' | 'loading' | 'loadingLabel' | 'label' | 'name' | 'value' | 'fullWidth' | 'elevation' | 'iconOnly' | 'pressed' | 'href' | 'target' | 'rel' | 'download' | 'command' | 'commandFor' | 'onUndPressedChange'> {
   /** Makes it a toggle button: it exposes `aria-pressed` and flips `pressed` on activation, after a cancelable `und-pressed-change`. */
   toggle?: UndToggleButtonElement['toggle'];
   /** Visual style. */
@@ -35,6 +35,10 @@ export interface UndToggleButtonProps
   value?: UndToggleButtonElement['value'];
   /** Stretches the button to the inline size of its container. */
   fullWidth?: UndToggleButtonElement['fullWidth'];
+  /** Resting elevation for a floating button (such as a floating action button): `low`, `med` or `high` take the matching shadow token. For a floating group, set `elevation` on `und-button-group` instead. */
+  elevation?: UndToggleButtonElement['elevation'];
+  /** Draws an icon-only button: square, no inline padding, the icon at the icon size of the button size. Name it with `label`. (`und-icon-button` is always icon-only.) */
+  iconOnly?: UndToggleButtonElement['iconOnly'];
   /** Pressed state of a toggle button. Setting it also exposes `aria-pressed`. */
   pressed?: UndToggleButtonElement['pressed'];
   /** Renders a native link (`<a href>`) styled as a button. Only http(s), mailto, tel and relative URLs are linked (opt in to more with `setAllowedUrlSchemes()`). */

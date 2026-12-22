@@ -23,6 +23,10 @@ export const UndMenuItem = defineComponent({
     name: { type: String as PropType<UndMenuItemElement['name']>, default: undefined },
     /** Keeps the menu open after a normal item is chosen. Checkbox and radio items always keep it open. */
     keepOpen: { type: Boolean as PropType<UndMenuItemElement['keepOpen']>, default: undefined },
+    /** Secondary text under the label (plain text), announced as the item's description. */
+    description: { type: String as PropType<UndMenuItemElement['description']>, default: undefined },
+    /** `destructive` colours the label, description and icon as a dangerous action. The hover and focus fill stay neutral. */
+    variant: { type: String as PropType<UndMenuItemElement['variant']>, default: undefined },
   },
   emits: {
   },

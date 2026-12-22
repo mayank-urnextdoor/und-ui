@@ -8,7 +8,11 @@ import type { UndSelectableCard as UndSelectableCardElement } from '@und-ui/core
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndSelectableCardProps
-  extends Omit<HTMLAttributes<UndSelectableCardElement>, 'type' | 'hideIndicator' | 'checked' | 'defaultChecked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndSelectableCardElement>, 'elevation' | 'color' | 'type' | 'hideIndicator' | 'checked' | 'defaultChecked' | 'value' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange'> {
+  /** Resting shadow depth: `none` (default), `low`, `med` or `high`. The selection ring layers on top. */
+  elevation?: UndSelectableCardElement['elevation'];
+  /** Fills the card with a tone (`blue`, `cyan`, `green`, `orange`, `pink`, `purple`, `red`, `teal`, `yellow`, `gray`); the selection ring takes the tone's edge colour. */
+  color?: UndSelectableCardElement['color'];
   /** `checkbox` toggles on its own; `radio` selects one card of those that share a `name`. */
   type?: UndSelectableCardElement['type'];
   /** Hides the check circle or box: the selected ring alone shows the state. The native input stays for keyboard, forms and assistive technology. */
@@ -27,7 +31,7 @@ export interface UndSelectableCardProps
   error?: UndSelectableCardElement['error'];
   /** Requires a value before the form submits (native constraint validation). */
   required?: UndSelectableCardElement['required'];
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   optional?: UndSelectableCardElement['optional'];
   /** Disables the control. A disabled ancestor `<fieldset>` also disables it. */
   disabled?: UndSelectableCardElement['disabled'];

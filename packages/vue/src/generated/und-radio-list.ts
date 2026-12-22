@@ -11,6 +11,8 @@ export const UndRadioList = defineComponent({
   name: 'UndRadioList',
   props: {
     ...nativeListenerProps,
+    /** Draws a hairline between rows. */
+    dividers: { type: Boolean as PropType<UndRadioListElement['dividers']>, default: undefined },
     /** Visible group label (referenced by `aria-labelledby`). */
     label: { type: String as PropType<UndRadioListElement['label']>, default: undefined },
     /** Help text for the group, referenced by `aria-describedby`. */

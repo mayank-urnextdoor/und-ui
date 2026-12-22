@@ -8,7 +8,7 @@ import type { UndPowerSearch as UndPowerSearchElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndPowerSearchProps
-  extends Omit<HTMLAttributes<UndPowerSearchElement>, 'fields' | 'filters' | 'label' | 'placeholder' | 'name' | 'size' | 'disabled' | 'readOnly' | 'strict' | 'noClear' | 'contentField' | 'maxResults' | 'open' | 'inputValue' | 'value' | 'onInput' | 'onChange' | 'onUndChange' | 'onUndOpenChange'> {
+  extends Omit<HTMLAttributes<UndPowerSearchElement>, 'fields' | 'filters' | 'label' | 'placeholder' | 'name' | 'size' | 'disabled' | 'readOnly' | 'strict' | 'noClear' | 'contentField' | 'maxResults' | 'resultCount' | 'editMode' | 'open' | 'inputValue' | 'value' | 'onInput' | 'onChange' | 'onUndChange' | 'onUndOpenChange'> {
   /** The fields the user can filter by. */
   fields?: UndPowerSearchElement['fields'];
   /** The applied filters. Set it to replace them. */
@@ -33,6 +33,10 @@ export interface UndPowerSearchProps
   contentField?: UndPowerSearchElement['contentField'];
   /** Maximum suggestions for typed text (the empty input lists every field). */
   maxResults?: UndPowerSearchElement['maxResults'];
+  /** Number of results the current filters match, shown at the end of the field ("5 results"). Unset: nothing is shown. */
+  resultCount?: UndPowerSearchElement['resultCount'];
+  /** How a token is edited when activated: `popover` (default) opens a filter editor with field, operator and value selectors and Delete, Cancel and Apply; `inline` puts the filter back into the input to retype it. Free-text filters are always edited inline. */
+  editMode?: UndPowerSearchElement['editMode'];
   /** Whether the suggestions are open. */
   open?: UndPowerSearchElement['open'];
   /** The text currently in the input. */

@@ -11,6 +11,26 @@ export const UndSelect = defineComponent({
   name: 'UndSelect',
   props: {
     ...nativeListenerProps,
+    /** Where the custom listbox opens: `popover` (default), `bottom-sheet` (a sheet from the bottom edge, where the list owns the keyboard) or `adaptive` (a sheet on a narrow screen with a coarse pointer). */
+    presentation: { type: String as PropType<UndSelectElement['presentation']>, default: undefined },
+    /** Look of the custom trigger: `default` (bordered field) or `ghost` (borderless, sized to its text, for toolbars). */
+    variant: { type: String as PropType<UndSelectElement['variant']>, default: undefined },
+    /** Hides the label (and description) visually; the label stays the accessible name. */
+    labelHidden: { type: Boolean as PropType<UndSelectElement['labelHidden']>, default: undefined },
+    /** Shows an "optional" marker after the label. */
+    optional: { type: Boolean as PropType<UndSelectElement['optional']>, default: undefined },
+    /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, swaps the chevron for a status icon and shows `status-message`. */
+    status: { type: String as PropType<UndSelectElement['status']>, default: undefined },
+    /** Message shown for `status`. */
+    statusMessage: { type: String as PropType<UndSelectElement['statusMessage']>, default: undefined },
+    /** Where the status or error message sits: `attached` (default, tucked under the trigger), `detached`, or `tooltip` (only the icon; the status message is its tooltip and part of the trigger's description). */
+    statusVariant: { type: String as PropType<UndSelectElement['statusVariant']>, default: undefined },
+    /** Shows a clear button while a non-empty option is selected (custom mode). Clearing selects the option with an empty value, or none. */
+    clearable: { type: Boolean as PropType<UndSelectElement['clearable']>, default: undefined },
+    /** Accessible name of the clear button. */
+    clearLabel: { type: String as PropType<UndSelectElement['clearLabel']>, default: undefined },
+    /** How the custom trigger shows an option with a `data-description`: `label` (default, the label only), `inline` (label and description on one line) or `stacked` (the description on a second line). */
+    valueLayout: { type: String as PropType<UndSelectElement['valueLayout']>, default: undefined },
     /** `auto` chooses per browser; `native` always keeps the native select; `custom` always renders the ARIA listbox. */
     mode: { type: String as PropType<UndSelectElement['mode']>, default: undefined },
     /** Size of the control. */

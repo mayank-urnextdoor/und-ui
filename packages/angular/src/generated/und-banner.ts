@@ -86,6 +86,42 @@ export class UndBanner {
     return this.#el.container;
   }
 
+  /** Secondary text under the heading (the default slot adds to it). */
+  @Input()
+  set description(value: UndBannerElement['description']) {
+    this.#el.description = value;
+  }
+  get description(): UndBannerElement['description'] {
+    return this.#el.description;
+  }
+
+  /** Adds a chevron button that shows and hides the `content` slot. */
+  @Input({ transform: booleanAttribute })
+  set collapsible(value: boolean) {
+    this.#el.collapsible = value;
+  }
+  get collapsible(): UndBannerElement['collapsible'] {
+    return this.#el.collapsible;
+  }
+
+  /** Whether the `content` slot is shown when `collapsible` (it always shows otherwise). */
+  @Input({ transform: booleanAttribute })
+  set open(value: boolean) {
+    this.#el.open = value;
+  }
+  get open(): UndBannerElement['open'] {
+    return this.#el.open;
+  }
+
+  /** Accessible name of the expand and collapse button (localise it). */
+  @Input()
+  set expandLabel(value: UndBannerElement['expandLabel']) {
+    this.#el.expandLabel = value;
+  }
+  get expandLabel(): UndBannerElement['expandLabel'] {
+    return this.#el.expandLabel;
+  }
+
   /** Shadow depth (`none`, `low`, `med`, `high`), for a floating banner. */
   @Input()
   set elevation(value: UndBannerElement['elevation']) {
@@ -95,11 +131,16 @@ export class UndBanner {
     return this.#el.elevation;
   }
 
+  /** The collapsible content was shown or hidden with the toggle. */
+  @Output() readonly undOpenChange = new EventEmitter<CustomEvent<{ open: boolean }>>();
   /** Before the banner hides after the dismiss button is pressed. Cancelable: call `preventDefault()` to keep it visible. */
   @Output() readonly undDismiss = new EventEmitter<CustomEvent<unknown>>();
 
   constructor() {
     const zone = inject(NgZone);
+    this.#el.addEventListener('und-open-change', (event) =>
+      zone.run(() => this.undOpenChange.emit(event as CustomEvent<{ open: boolean }>)),
+    );
     this.#el.addEventListener('und-dismiss', (event) =>
       zone.run(() => this.undDismiss.emit(event as CustomEvent<unknown>)),
     );

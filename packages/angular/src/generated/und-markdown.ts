@@ -59,6 +59,15 @@ export class UndMarkdown {
     return this.#el.streaming;
   }
 
+  /** Sources for citation markers: `[key]` in the text becomes a source pill (`und-citation`) with the title, linked to the URL. Set it as a property. Markers whose key is not listed stay plain text. */
+  @Input()
+  set sources(value: UndMarkdownElement['sources']) {
+    this.#el.sources = value;
+  }
+  get sources(): UndMarkdownElement['sources'] {
+    return this.#el.sources;
+  }
+
   /** Space between blocks: `default`, or `compact` for chat bubbles and other tight places. */
   @Input()
   set density(value: UndMarkdownElement['density']) {

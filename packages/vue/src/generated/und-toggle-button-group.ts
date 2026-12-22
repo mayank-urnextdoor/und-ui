@@ -27,6 +27,8 @@ export const UndToggleButtonGroup = defineComponent({
     label: { type: String as PropType<UndToggleButtonGroupElement['label']>, default: undefined },
     /** Direction the buttons are laid out in. */
     orientation: { type: String as PropType<UndToggleButtonGroupElement['orientation']>, default: undefined },
+    /** Resting elevation of the whole group (`low`, `med` or `high`): one raised surface, such as a floating action bar. */
+    elevation: { type: String as PropType<UndToggleButtonGroupElement['elevation']>, default: undefined },
   },
   emits: {
     'und-change': (_event: CustomEvent<unknown>) => true,

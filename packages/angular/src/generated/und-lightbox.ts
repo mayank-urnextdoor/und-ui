@@ -140,13 +140,58 @@ export class UndLightbox {
     return this.#el.modal;
   }
 
-  /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. */
+  /** `alert` renders an alert dialog (`role="alertdialog"`) for confirmations: no close button, and the backdrop does not dismiss it. `fullscreen` fills the viewport (the same as `size="full"`). */
   @Input()
   set variant(value: UndLightboxElement['variant']) {
     this.#el.variant = value;
   }
   get variant(): UndLightboxElement['variant'] {
     return this.#el.variant;
+  }
+
+  /** What the dialog asks of the user, which sets how it can be dismissed: `info` (default: Escape, backdrop and close button), `form` (Escape and the close button; a stray backdrop click does not lose the input) or `required` (no close button, Escape and backdrop do nothing: the user must pick an action). An explicit `closedby` wins. */
+  @Input()
+  set purpose(value: UndLightboxElement['purpose']) {
+    this.#el.purpose = value;
+  }
+  get purpose(): UndLightboxElement['purpose'] {
+    return this.#el.purpose;
+  }
+
+  /** Renders the open dialog in the page flow as a static preview (docs, showcases): never modal, no backdrop, no focus move, Escape and outside presses do nothing. Not for production flows. */
+  @Input({ transform: booleanAttribute })
+  set inline(value: boolean) {
+    this.#el.inline = value;
+  }
+  get inline(): UndLightboxElement['inline'] {
+    return this.#el.inline;
+  }
+
+  /** Draws a hairline between the header (title and description) and the body. */
+  @Input({ transform: booleanAttribute })
+  set headerDivider(value: boolean) {
+    this.#el.headerDivider = value;
+  }
+  get headerDivider(): UndLightboxElement['headerDivider'] {
+    return this.#el.headerDivider;
+  }
+
+  /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
+  @Input()
+  set width(value: UndLightboxElement['width']) {
+    this.#el.width = value;
+  }
+  get width(): UndLightboxElement['width'] {
+    return this.#el.width;
+  }
+
+  /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */
+  @Input()
+  set maxHeight(value: UndLightboxElement['maxHeight']) {
+    this.#el.maxHeight = value;
+  }
+  get maxHeight(): UndLightboxElement['maxHeight'] {
+    return this.#el.maxHeight;
   }
 
   /** Which user actions close the dialog, as on the native attribute: `any` (Escape, backdrop click or outside click), `closerequest` (Escape only) or `none`. Defaults to `any`, or `closerequest` for `variant="alert"`. */
@@ -167,7 +212,7 @@ export class UndLightbox {
     return this.#el.description;
   }
 
-  /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the first focusable element. */
+  /** CSS selector (inside the dialog content) of the element to focus on open. Defaults to an `[autofocus]` element, then the title. */
   @Input()
   set initialFocus(value: UndLightboxElement['initialFocus']) {
     this.#el.initialFocus = value;

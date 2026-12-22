@@ -13,6 +13,10 @@ export const UndSegmentedControl = defineComponent({
     ...nativeListenerProps,
     /** Layout of the segments. Unlike a plain radio group, a segmented control is horizontal by default. The arrow keys work in both directions either way. */
     orientation: { type: String as PropType<UndSegmentedControlElement['orientation']>, default: undefined },
+    /** `md` (default) or `sm` (20px segments, 12px text). */
+    size: { type: String as PropType<UndSegmentedControlElement['size']>, default: undefined },
+    /** `hug` (default) sizes segments to their content; `fill` stretches the control to its container and shares the width equally. */
+    layout: { type: String as PropType<UndSegmentedControlElement['layout']>, default: undefined },
     /** Visible group label (referenced by `aria-labelledby`). */
     label: { type: String as PropType<UndSegmentedControlElement['label']>, default: undefined },
     /** Help text for the group, referenced by `aria-describedby`. */

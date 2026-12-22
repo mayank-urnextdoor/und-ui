@@ -11,6 +11,24 @@ export const UndTokenizer = defineComponent({
   name: 'UndTokenizer',
   props: {
     ...nativeListenerProps,
+    /** Hides the label (and description) visually; the label stays the accessible name. */
+    labelHidden: { type: Boolean as PropType<UndTokenizerElement['labelHidden']>, default: undefined },
+    /** Shows an "optional" marker after the label. */
+    optional: { type: Boolean as PropType<UndTokenizerElement['optional']>, default: undefined },
+    /** Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, shows a status icon and `status-message`. */
+    status: { type: String as PropType<UndTokenizerElement['status']>, default: undefined },
+    /** Message shown for `status`. */
+    statusMessage: { type: String as PropType<UndTokenizerElement['statusMessage']>, default: undefined },
+    /** Where the status or error message sits: `attached` (default, tucked under the field), `detached`, or `tooltip` (only the icon). */
+    statusVariant: { type: String as PropType<UndTokenizerElement['statusVariant']>, default: undefined },
+    /** Shows a button that removes every token while there are tokens. */
+    clearable: { type: Boolean as PropType<UndTokenizerElement['clearable']>, default: undefined },
+    /** Accessible name of the clear-all button. */
+    clearLabel: { type: String as PropType<UndTokenizerElement['clearLabel']>, default: undefined },
+    /** Tokens that do not fit on one line while the field is not focused: `wrap` (default, every token shows), `inline` (one line and a "+N more" count; focusing expands the field in place) or `layer` (the same, but the expanded field overlays the content below instead of pushing it down). */
+    overflow: { type: String as PropType<UndTokenizerElement['overflow']>, default: undefined },
+    /** Text of the hidden-token count; `{count}` is replaced. */
+    moreLabel: { type: String as PropType<UndTokenizerElement['moreLabel']>, default: undefined },
     /** The token values. Set it to replace the tokens; the form gets one entry per value. Until it is set, `<option selected>` children are the first tokens. */
     value: { type: null as unknown as PropType<UndTokenizerElement['value']>, default: undefined },
     /** Suggestions as data. When set, light-DOM options are ignored. */

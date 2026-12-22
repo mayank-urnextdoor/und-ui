@@ -14,6 +14,15 @@ import type { UndToken as UndTokenElement } from '@und-ui/core';
 export class UndToken {
   readonly #el: UndTokenElement = inject<ElementRef<UndTokenElement>>(ElementRef).nativeElement;
 
+  /** Makes the token a button (icon and text): listen for `click`. The remove button stays a separate button after it. */
+  @Input({ transform: booleanAttribute })
+  set clickable(value: boolean) {
+    this.#el.clickable = value;
+  }
+  get clickable(): UndTokenElement['clickable'] {
+    return this.#el.clickable;
+  }
+
   /** Identifies the token in `und-remove`; defaults to its text. */
   @Input()
   set value(value: UndTokenElement['value']) {

@@ -11,6 +11,8 @@ export const UndToken = defineComponent({
   name: 'UndToken',
   props: {
     ...nativeListenerProps,
+    /** Makes the token a button (icon and text): listen for `click`. The remove button stays a separate button after it. */
+    clickable: { type: Boolean as PropType<UndTokenElement['clickable']>, default: undefined },
     /** Identifies the token in `und-remove`; defaults to its text. */
     value: { type: String as PropType<UndTokenElement['value']>, default: undefined },
     /** Shows the remove button. */

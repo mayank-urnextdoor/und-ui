@@ -8,11 +8,13 @@ import type { UndCodeBlock as UndCodeBlockElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndCodeBlockProps
-  extends Omit<HTMLAttributes<UndCodeBlockElement>, 'code' | 'language' | 'heading' | 'size' | 'container' | 'highlightLines' | 'diff' | 'lineNumbers' | 'startLine' | 'wrap' | 'wrapToggle' | 'copyable' | 'label' | 'copyLabel' | 'copiedLabel' | 'copyFailedLabel' | 'wrapLabel' | 'onUndCopy' | 'onUndWrapChange'> {
+  extends Omit<HTMLAttributes<UndCodeBlockElement>, 'code' | 'language' | 'hideLanguage' | 'heading' | 'size' | 'container' | 'highlightLines' | 'diff' | 'lineNumbers' | 'startLine' | 'wrap' | 'wrapToggle' | 'copyable' | 'label' | 'copyLabel' | 'copiedLabel' | 'copyFailedLabel' | 'wrapLabel' | 'onUndCopy' | 'onUndWrapChange'> {
   /** The code as a string. Wins over the element's text. */
   code?: UndCodeBlockElement['code'];
-  /** Language name (`js`, `html`, `hi`...). Reflected, shown in the toolbar, and exposed to styles and a future highlighter; it does not change how the code is rendered in v1. */
+  /** Language name (`ts`, `json`, `bash`...). Reflected, shown in the toolbar and used by the built-in highlighter (unknown languages stay plain text). */
   language?: UndCodeBlockElement['language'];
+  /** Hides the language name in the header (the code is still highlighted). */
+  hideLanguage?: UndCodeBlockElement['hideLanguage'];
   /** Title shown in the header (a file name, "Example"), before the language (which is not added again when the title already ends with it). */
   heading?: UndCodeBlockElement['heading'];
   /** Code size: `md` (default, 14 px) or `sm` (12 px). */

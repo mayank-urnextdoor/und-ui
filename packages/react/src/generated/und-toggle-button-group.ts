@@ -8,7 +8,7 @@ import type { UndToggleButtonGroup as UndToggleButtonGroupElement } from '@und-u
 import { type UndEvent } from './shared.js';
 
 export interface UndToggleButtonGroupProps
-  extends Omit<HTMLAttributes<UndToggleButtonGroupElement>, 'multiple' | 'value' | 'name' | 'required' | 'disabled' | 'variant' | 'label' | 'orientation' | 'onUndChange'> {
+  extends Omit<HTMLAttributes<UndToggleButtonGroupElement>, 'multiple' | 'value' | 'name' | 'required' | 'disabled' | 'variant' | 'label' | 'orientation' | 'elevation' | 'onUndChange'> {
   /** Allows more than one pressed item. */
   multiple?: UndToggleButtonGroupElement['multiple'];
   /** Values of the pressed items. As an attribute: space-separated values (use the property for values that contain spaces). The initial value is what a form reset restores. */
@@ -25,6 +25,8 @@ export interface UndToggleButtonGroupProps
   label?: UndToggleButtonGroupElement['label'];
   /** Direction the buttons are laid out in. */
   orientation?: UndToggleButtonGroupElement['orientation'];
+  /** Resting elevation of the whole group (`low`, `med` or `high`): one raised surface, such as a floating action bar. */
+  elevation?: UndToggleButtonGroupElement['elevation'];
   /** The user changed the selection. */
   onUndChange?: (event: UndEvent<CustomEvent<unknown>, UndToggleButtonGroupElement>) => void;
   ref?: Ref<UndToggleButtonGroupElement>;

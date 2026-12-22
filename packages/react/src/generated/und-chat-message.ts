@@ -8,9 +8,15 @@ import type { UndChatMessage as UndChatMessageElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndChatMessageProps
-  extends Omit<HTMLAttributes<UndChatMessageElement>, 'variant' | 'author' | 'time' | 'status' | 'text' | 'format' | 'bubble' | 'group' | 'divider' | 'streaming' | 'citations' | 'toolCalls' | 'strings' | 'onUndMessageStreaming' | 'onUndMessageComplete'> {
+  extends Omit<HTMLAttributes<UndChatMessageElement>, 'variant' | 'sender' | 'name' | 'density' | 'author' | 'time' | 'status' | 'text' | 'format' | 'bubble' | 'group' | 'divider' | 'streaming' | 'citations' | 'toolCalls' | 'strings' | 'onUndMessageStreaming' | 'onUndMessageComplete'> {
   /** Who the message is from. System messages are centred and muted. */
   variant?: UndChatMessageElement['variant'];
+  /** Alias of `variant` (the Astryx name): who the message is from. */
+  sender?: UndChatMessageElement['sender'];
+  /** Name shown above a composed message. */
+  name?: UndChatMessageElement['name'];
+  /** Spacing preset; inherits the list's when unset. */
+  density?: UndChatMessageElement['density'];
   /** Display name of the author, shown in the metadata row after the time. */
   author?: UndChatMessageElement['author'];
   /** When the message was sent: an ISO 8601 string or epoch milliseconds. Formatted with `Intl.DateTimeFormat` in the page language. */

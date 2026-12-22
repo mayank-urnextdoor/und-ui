@@ -125,6 +125,24 @@ export class UndPowerSearch {
     return this.#el.maxResults;
   }
 
+  /** Number of results the current filters match, shown at the end of the field ("5 results"). Unset: nothing is shown. */
+  @Input()
+  set resultCount(value: UndPowerSearchElement['resultCount']) {
+    this.#el.resultCount = value;
+  }
+  get resultCount(): UndPowerSearchElement['resultCount'] {
+    return this.#el.resultCount;
+  }
+
+  /** How a token is edited when activated: `popover` (default) opens a filter editor with field, operator and value selectors and Delete, Cancel and Apply; `inline` puts the filter back into the input to retype it. Free-text filters are always edited inline. */
+  @Input()
+  set editMode(value: UndPowerSearchElement['editMode']) {
+    this.#el.editMode = value;
+  }
+  get editMode(): UndPowerSearchElement['editMode'] {
+    return this.#el.editMode;
+  }
+
   /** Whether the suggestions are open. */
   @Input({ transform: booleanAttribute })
   set open(value: boolean) {

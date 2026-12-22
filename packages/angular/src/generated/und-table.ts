@@ -68,13 +68,22 @@ export class UndTable {
     return this.#el.stickyHeader;
   }
 
-  /** Drops the rounded card (border, radius, surface) around the table, for a table that sits inside another card. */
+  /** Keeps the table without a card even when `framed` is set (the default look since 0.5). */
   @Input({ transform: booleanAttribute })
   set bare(value: boolean) {
     this.#el.bare = value;
   }
   get bare(): UndTableElement['bare'] {
     return this.#el.bare;
+  }
+
+  /** Draws a rounded card (border, radius, surface) around the table. Off by default, as in Astryx: the table sits on its container. */
+  @Input({ transform: booleanAttribute })
+  set framed(value: boolean) {
+    this.#el.framed = value;
+  }
+  get framed(): UndTableElement['framed'] {
+    return this.#el.framed;
   }
 
   /** Keeps the first column visible while the region scrolls horizontally. */

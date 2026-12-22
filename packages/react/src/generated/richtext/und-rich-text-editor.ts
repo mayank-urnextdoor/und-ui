@@ -8,9 +8,11 @@ import type { UndRichTextEditor as UndRichTextEditorElement } from '@und-ui/rich
 import { useControlledProp, type UndEvent } from '../shared.js';
 
 export interface UndRichTextEditorProps
-  extends Omit<HTMLAttributes<UndRichTextEditorElement>, 'label' | 'placeholder' | 'name' | 'markdownName' | 'disabled' | 'readOnly' | 'required' | 'noToolbar' | 'value' | 'onInput' | 'onChange'> {
+  extends Omit<HTMLAttributes<UndRichTextEditorElement>, 'label' | 'description' | 'placeholder' | 'name' | 'markdownName' | 'disabled' | 'readOnly' | 'required' | 'noToolbar' | 'value' | 'onInput' | 'onChange'> {
   /** Accessible name (and visible label) of the editing area. */
   label?: UndRichTextEditorElement['label'];
+  /** Help text under the label (read as the editing area's description). */
+  description?: UndRichTextEditorElement['description'];
   /** Text shown while the editor is empty. */
   placeholder?: UndRichTextEditorElement['placeholder'];
   /** Form field name for the sanitized HTML. */

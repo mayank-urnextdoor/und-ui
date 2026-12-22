@@ -17,6 +17,24 @@ import type { UndTimeInput as UndTimeInputElement } from '@und-ui/core';
 export class UndTimeInput {
   readonly #el: UndTimeInputElement = inject<ElementRef<UndTimeInputElement>>(ElementRef).nativeElement;
 
+  /** Shows a clear button while the field has a value. */
+  @Input({ transform: booleanAttribute })
+  set clearable(value: boolean) {
+    this.#el.clearable = value;
+  }
+  get clearable(): UndTimeInputElement['clearable'] {
+    return this.#el.clearable;
+  }
+
+  /** Shows and accepts seconds. The value is then `HH:MM:SS`. */
+  @Input({ transform: booleanAttribute })
+  set seconds(value: boolean) {
+    this.#el.seconds = value;
+  }
+  get seconds(): UndTimeInputElement['seconds'] {
+    return this.#el.seconds;
+  }
+
   /** The time, `HH:MM` (24-hour), or empty. */
   @Input()
   set value(value: UndTimeInputElement['value']) {
@@ -152,7 +170,7 @@ export class UndTimeInput {
     return this.#el.required;
   }
 
-  /** Shows an "(optional)" marker after the label (GOV.UK style). Ignored when `required` is set. */
+  /** Shows an "Optional" marker after the label. Ignored when `required` is set. */
   @Input({ transform: booleanAttribute })
   set optional(value: boolean) {
     this.#el.optional = value;
