@@ -2,7 +2,7 @@ import type { PropertyValues } from 'lit';
 import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';
 import {
   createPart,
-  createStatusGlyph,
+  createClearGlyph,
   getFieldStrings,
   PART_ATTRIBUTE,
   syncStatusGlyph,
@@ -237,7 +237,7 @@ export class UndTextField extends UndFieldElement {
     const clear = createPart('button', 'und-text-field__clear', 'clear');
     clear.type = 'button';
     clear.hidden = true;
-    clear.append(clearGlyph());
+    clear.append(createClearGlyph());
     clear.addEventListener('click', () => {
       input.value = '';
       this.value = '';
@@ -311,18 +311,6 @@ export class UndTextField extends UndFieldElement {
       clear.hidden = !this.clearable || !this.value || this.disabled || this.readOnly;
     }
   }
-}
-
-function clearGlyph(): SVGSVGElement {
-  const svg = createStatusGlyph('error');
-  svg.replaceChildren();
-  for (const d of ['M18 6 6 18', 'm6 6 12 12']) {
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', d);
-    svg.append(path);
-  }
-  svg.dataset['glyph'] = 'clear';
-  return svg;
 }
 
 declare global {
