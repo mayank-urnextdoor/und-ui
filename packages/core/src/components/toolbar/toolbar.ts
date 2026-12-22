@@ -27,16 +27,72 @@ const EDITABLE =
 export const toolbarStyles = css`
   @layer und.components {
     :host {
+      --_h: 2rem;
+
       box-sizing: border-box;
       display: flex;
       flex-flow: row wrap;
       gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem));
       align-items: center;
-      padding: var(--und-toolbar-padding, 0);
+      min-block-size: calc(var(--_h) + 2 * var(--und-space-2, 0.5rem));
+      padding: var(--und-toolbar-padding, var(--und-space-2, 0.5rem) var(--und-space-3, 0.75rem));
       border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd);
       border-radius: var(--und-toolbar-radius, 0);
       background: var(--und-toolbar-bg, transparent);
       color: var(--und-fg-default, #23252c);
+    }
+
+    :host([size='sm']) {
+      --_h: 1.75rem;
+    }
+
+    :host([size='lg']) {
+      --_h: 2.25rem;
+    }
+
+    :host([variant='muted']) {
+      background: var(--und-toolbar-bg, var(--und-bg-canvas, #f1f1f1));
+    }
+
+    :host([dividers~='top']) {
+      border-block-start: 1px solid color-mix(in srgb, var(--und-fg-default, #000) 8%, transparent);
+    }
+
+    :host([dividers~='bottom']) {
+      border-block-end: 1px solid color-mix(in srgb, var(--und-fg-default, #000) 8%, transparent);
+    }
+
+    .start,
+    .center,
+    .end {
+      display: flex;
+      gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem));
+      align-items: center;
+      min-inline-size: 0;
+    }
+
+    .end {
+      margin-inline-start: auto;
+    }
+
+    :host([has-center]) .start,
+    :host([has-center]) .end {
+      flex: 1 1 0;
+    }
+
+    :host([has-center]) .end {
+      justify-content: flex-end;
+    }
+
+    :host([has-center]) .center {
+      flex: none;
+      justify-content: center;
+    }
+
+    .start:not(:has(::slotted(*))),
+    .center:not(:has(::slotted(*))),
+    .end:not(:has(::slotted(*))) {
+      display: none;
     }
 
     :host([orientation='vertical']) {
@@ -75,6 +131,9 @@ export const toolbarStyles = css`
  * @tag und-toolbar
  *
  * @slot - The controls and `und-divider` separators.
+ * @slot start - Content at the start edge (a heading, a back button).
+ * @slot center - Content in the middle.
+ * @slot end - Content at the end edge (actions).
  *
  * @cssprop [--und-toolbar-gap] - Gap between controls.
  * @cssprop [--und-toolbar-padding] - Inner padding.
@@ -89,7 +148,29 @@ export class UndToolbar extends UndElement {
   static override properties = {
     label: {},
     orientation: { reflect: true },
+    size: { reflect: true },
+    variant: { reflect: true },
+    dividers: { reflect: true },
   };
+
+  /**
+   * Height of the bar and of its controls: `sm`, `md` (default) or `lg`.
+   * Give the controls the same `size`.
+   * @attr size
+   */
+  declare size: 'sm' | 'md' | 'lg';
+
+  /**
+   * `muted` fills the bar with the canvas colour.
+   * @attr variant
+   */
+  declare variant: 'default' | 'muted';
+
+  /**
+   * Space-separated edges that get a divider line: `top`, `bottom`.
+   * @attr dividers
+   */
+  declare dividers: string | undefined;
 
   /**
    * Accessible name of the toolbar (`aria-label`). Required when a page has
@@ -113,6 +194,8 @@ export class UndToolbar extends UndElement {
   constructor() {
     super();
     this.orientation = 'horizontal';
+    this.size = 'md';
+    this.variant = 'default';
     // Registered before the roving controller's listener, so it runs first.
     this.addEventListener('keydown', this.#onKeydown);
     this.#roving = new RovingTabindexController(this, {
@@ -159,7 +242,21 @@ export class UndToolbar extends UndElement {
   }
 
   protected override render(): TemplateResult {
-    return html`<slot @slotchange=${(): void => this.#roving.sync()}></slot>`;
+    const sync = (): void => this.#roving.sync();
+    return html`<div class="start"><slot name="start" @slotchange=${sync}></slot></div
+      ><div class="center"
+        ><slot
+          name="center"
+          @slotchange=${(event: Event): void => {
+            this.toggleAttribute(
+              'has-center',
+              (event.target as HTMLSlotElement).assignedNodes().length > 0,
+            );
+            sync();
+          }}
+        ></slot></div
+      ><slot @slotchange=${sync}></slot
+      ><div class="end"><slot name="end" @slotchange=${sync}></slot></div>`;
   }
 
   #onKeydown = (event: KeyboardEvent): void => {

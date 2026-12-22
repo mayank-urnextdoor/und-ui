@@ -25,13 +25,13 @@ export const tabsStyles = css`
       display: flex;
       flex: none;
       gap: var(--und-tabs-gap, 0.125rem);
-      padding-block-end: var(--und-space-1, 0.25rem);
       /* The horizontal rail is drawn only with the divider attribute (as Astryx
          hasDivider); the transparent border keeps the geometry the same. */
       border-block-end: var(--und-border-width, 1px) solid transparent;
     }
 
     :host([divider]) .tablist {
+      padding-block-end: var(--und-space-1, 0.25rem);
       border-block-end-color: var(--und-border-subtle, #d4d6dd);
     }
 
