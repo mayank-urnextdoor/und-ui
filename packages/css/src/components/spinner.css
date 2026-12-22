@@ -10,6 +10,13 @@
  * (--subtle, --on-media for dark or photo backgrounds, --inherit for the
  * current text colour). A 135 degree arc with round caps turns on a track;
  * under reduced motion it turns slowly (one turn in three seconds).
+ *
+ * A visible label under the ring (show-label): wrap both.
+ *
+ *   <span class="und-spinner-labelled" role="status" aria-label="Loading">
+ *     <span class="und-spinner" aria-hidden="true"></span>
+ *     <span class="und-spinner__label" aria-hidden="true">Loading</span>
+ *   </span>
  */
 @layer und.components {
   .und-spinner {
@@ -118,5 +125,20 @@
     .und-spinner::before {
       forced-color-adjust: none;
     }
+  }
+
+  .und-spinner-labelled {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--und-space-2, 0.5rem);
+    align-items: center;
+  }
+
+  .und-spinner__label {
+    color: var(--und-fg-default, #000);
+    font-size: var(--und-text-body-size, 0.875rem);
+    font-weight: var(--und-font-weight-bold, 700);
+    line-height: var(--und-text-body-lh, 1.4286);
+    text-align: center;
   }
 }

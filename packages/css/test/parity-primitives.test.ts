@@ -23,6 +23,7 @@ import progressCss from '../src/components/progress.css?raw';
 import skeletonCss from '../src/components/skeleton.css?raw';
 import spinnerCss from '../src/components/spinner.css?raw';
 import visuallyHiddenCss from '../src/components/visually-hidden.css?raw';
+import { SPACE_STEPS, spaceValue } from '../../core/src/components/shared/layout.js';
 import avatarSource from '../../core/src/components/avatar/avatar.ts?raw';
 import avatarGroupSource from '../../core/src/components/avatar/avatar-group.ts?raw';
 import badgeSource from '../../core/src/components/badge/badge.ts?raw';
@@ -62,6 +63,25 @@ afterEach(cleanupFixtures);
 const publicProperties = (css: string): string[] =>
   [...new Set(css.match(/--und-[a-z0-9-]+/g) ?? [])].sort();
 
+/** und-card builds its tint and padding rules in code: expand them for the comparison. */
+const CARD_TINTS = [
+  'blue',
+  'cyan',
+  'gray',
+  'green',
+  'orange',
+  'pink',
+  'purple',
+  'red',
+  'teal',
+  'yellow',
+];
+const cardExpanded = [
+  cardSource.replace(/--und-tone-\$\{[^}]*\}-bg/g, ''),
+  ...CARD_TINTS.map((tint) => `--und-tone-${tint}-bg`),
+  ...SPACE_STEPS.map((step) => spaceValue(step)),
+].join('\n');
+
 describe('custom property API', () => {
   it.each([
     ['link', linkCss, linkSource],
@@ -70,7 +90,7 @@ describe('custom property API', () => {
     ['spinner', spinnerCss, spinnerSource],
     ['skeleton', skeletonCss, skeletonSource],
     ['avatar', avatarCss, `${avatarSource}\n${avatarGroupSource}`],
-    ['card', cardCss, cardSource],
+    ['card', cardCss, cardExpanded],
   ])('.und-%s reads the same --und-* properties as the component', (_name, css, source) => {
     expect(publicProperties(css)).toEqual(publicProperties(source));
   });

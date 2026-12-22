@@ -19,6 +19,9 @@
  *              <li class="und-pagination__status">Page 5 of 10</li> between previous and next.
  *   count    - same status item with the range text: "21–40 of 200".
  *
+ * Size: .und-pagination--sm (size="sm"). A page-size select: wrap the list and
+ * a <select class="und-pagination__size-select"> in <div class="und-pagination__root">.
+ *
  * At the first or last page, render previous/next as
  * <a class="und-pagination__item" role="link" aria-disabled="true"> without href.
  */
@@ -97,17 +100,26 @@
     white-space: nowrap;
   }
 
-  /* Dots: one small dot per page, the current one filled. */
+  /* Dots: one small dot per page, the current one in the accent colour. */
   /* stylelint-disable no-descending-specificity */
   .und-pagination--dots .und-pagination__list {
-    gap: 0;
+    gap: var(--und-space-1, 0.25rem);
   }
 
   .und-pagination--dots .und-pagination__item:has(.und-pagination__dot) {
-    min-inline-size: var(--und-target-min, 24px);
-    min-block-size: var(--und-target-min, 24px);
+    position: relative;
+    min-inline-size: 0;
+    min-block-size: 0;
     padding: 0;
+    border: 0;
     border-radius: var(--und-radius-full, 9999px);
+  }
+
+  /* A larger hit area around the small dot. */
+  .und-pagination--dots .und-pagination__item:has(.und-pagination__dot)::after {
+    content: '';
+    position: absolute;
+    inset: -8px -2px;
   }
 
   .und-pagination--dots .und-pagination__item:has(.und-pagination__dot):hover,
@@ -116,25 +128,73 @@
   }
 
   .und-pagination__dot {
+    display: block;
     inline-size: var(--und-pagination-dot-size, var(--und-space-2, 0.5rem));
     block-size: var(--und-pagination-dot-size, var(--und-space-2, 0.5rem));
     border-radius: var(--und-radius-full, 9999px);
-    background: var(--und-border-strong, #8b8f98);
+    background: var(--und-border-default, #d4d4d4);
     transition: background-color var(--und-duration-fast, 120ms) ease;
   }
 
+  .und-pagination--sm.und-pagination--dots .und-pagination__dot {
+    inline-size: var(--und-space-1-5, 0.375rem);
+    block-size: var(--und-space-1-5, 0.375rem);
+  }
+
   .und-pagination__item:hover .und-pagination__dot {
-    background: var(--und-fg-muted, #4a5059);
+    background: var(--und-border-strong, #8b8f98);
   }
 
   .und-pagination__item[aria-current='page'] .und-pagination__dot {
     background: var(--und-accent-solid, #1b1b1b);
   }
 
+  /* size="sm": smaller page buttons and status text. */
+  .und-pagination--sm .und-pagination__item {
+    min-inline-size: var(--und-pagination-item-size, var(--und-size-element-sm, 1.75rem));
+    min-block-size: var(--und-pagination-item-size, var(--und-size-element-sm, 1.75rem));
+    font-size: var(--und-text-label-sm-size, 0.75rem);
+  }
+
+  .und-pagination--sm .und-pagination__status {
+    font-size: var(--und-text-label-sm-size, 0.75rem);
+  }
+
   /* stylelint-enable no-descending-specificity */
 
+  /* With a page-size select: the list and the select share a row. */
+  .und-pagination__root {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--und-space-4, 1rem);
+  }
+
+  .und-pagination__size-select {
+    box-sizing: border-box;
+    inline-size: 80px;
+    block-size: var(--und-size-element-md, 2rem);
+    padding-inline: var(--und-space-3, 0.75rem) var(--und-space-8, 2rem);
+    border: var(--und-border-width, 1px) solid var(--und-border-default, #d4d4d4);
+    border-radius: var(--und-radius-element, 0.5rem);
+    background: var(--und-bg-card, Canvas)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+      no-repeat right 0.5rem center / 1rem;
+    appearance: none;
+    color: var(--und-fg-default, #1a1d21);
+    font: inherit;
+    font-size: var(--und-text-body-md-size, 0.875rem);
+    cursor: pointer;
+  }
+
+  .und-pagination__size-select:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: var(--und-focus-ring-offset, 2px);
+  }
+
   .und-pagination__gap {
-    min-inline-size: 1.5rem;
+    min-inline-size: var(--und-size-element-md, 2rem);
     color: var(--und-fg-muted, #4a5059);
     cursor: default;
     font-weight: var(--und-text-body-md-weight, 400);

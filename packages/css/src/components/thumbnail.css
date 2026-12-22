@@ -73,6 +73,7 @@
   }
 
   .und-thumbnail--skeleton {
+    background-color: var(--und-skeleton-color, var(--und-bg-skeleton, #d4d4d4));
     background-image: linear-gradient(
       90deg,
       transparent 0%,

@@ -22,13 +22,18 @@
  *   </ol>
  *
  * Clickable steps: use <button class="und-step__control" type="button"> as the control.
- * Modifiers: .und-stepper--vertical; on a step --complete, --current, --error.
+ * Modifiers: .und-stepper--vertical, .und-stepper--numbered (numbers on done
+ * and current steps, like indicator="number"); on a step --complete, --current, --error.
+ * Step status: .und-step--status-success, --status-error, --status-accent.
+ * Collapsed steppers can put .und-stepper__nav buttons around the steps.
+ * By default the done and current markers are drawn icons: put a check or a
+ * dot glyph (or an inline SVG) in .und-step__marker.
  */
 @layer und.components {
   .und-stepper {
     display: flex;
     flex-flow: row wrap;
-    gap: var(--und-stepper-gap, var(--und-space-2, 0.5rem));
+    gap: var(--und-stepper-gap, var(--und-space-1, 0.25rem));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -39,25 +44,24 @@
   }
 
   .und-step {
-    --_rail: var(--und-border-default, #c8c9d1);
-    --_marker-bg: var(--und-stepper-marker-bg, var(--und-bg-muted, #eceef2));
-    --_marker-fg: var(--und-fg-muted, #62646e);
+    --_rail: color-mix(in srgb, var(--und-fg-default, #000) 8%, transparent);
+    --_mark: var(--und-color-neutral, #1b1b1b);
 
     box-sizing: border-box;
     display: block;
-    flex: 1 1 var(--und-step-min-inline-size, 6rem);
+    flex: 1 1 var(--und-step-min-inline-size, 0);
     min-inline-size: 0;
     position: relative;
-    padding-block-start: calc(var(--und-stepper-rail-width, 0.25rem) + var(--und-space-2, 0.5rem));
-    color: var(--und-fg-muted, #62646e);
-    font-size: var(--und-text-body-md-size, 1rem);
-    line-height: var(--und-text-body-md-lh, 1.5);
+    padding-block-start: calc(var(--und-stepper-rail-width, 0.25rem) + 2px);
+    color: var(--und-fg-muted, #474747);
+    font-size: var(--und-text-label-md-size, 0.875rem);
+    line-height: 1.4286;
   }
 
   .und-stepper--vertical > .und-step {
     flex: none;
     padding-block: 0;
-    padding-inline-start: calc(var(--und-stepper-rail-width, 0.25rem) + var(--und-space-2, 0.5rem));
+    padding-inline-start: calc(var(--und-stepper-rail-width, 0.25rem) + 2px);
   }
 
   .und-step::before {
@@ -78,39 +82,26 @@
   }
 
   .und-step--complete,
-  .und-step--current {
-    --_rail: var(--und-bg-inverse, #23252c);
-  }
-
-  .und-step--complete {
-    --_marker-bg: var(--und-bg-inverse, #23252c);
-    --_marker-fg: var(--und-fg-inverse, #fcfdfe);
-  }
-
-  .und-step--current {
-    --_marker-bg: var(--und-bg-inverse, #23252c);
-    --_marker-fg: var(--und-fg-inverse, #fcfdfe);
-
-    color: var(--und-fg-default, #23252c);
-  }
-
+  .und-step--current,
   .und-step--error {
-    --_rail: var(--und-status-danger-fg, #b81e27);
-    --_marker-bg: var(--und-status-danger-fg, #b81e27);
-    --_marker-fg: var(--und-fg-inverse, #fcfdfe);
+    --_rail: var(--und-color-neutral, #1b1b1b);
+  }
 
-    color: var(--und-fg-default, #23252c);
+  .und-step--current,
+  .und-step--error {
+    color: var(--und-fg-default, #000);
   }
 
   .und-step__control {
     box-sizing: border-box;
     display: flex;
-    gap: var(--und-gap-inline-sm, 0.5rem);
+    gap: var(--und-space-2, 0.5rem);
     align-items: flex-start;
     inline-size: 100%;
     margin: 0;
-    padding: 0;
+    padding: var(--und-space-2, 0.5rem);
     border: 0;
+    border-radius: var(--und-radius-element, 0.625rem);
     background: transparent;
     color: inherit;
     font: inherit;
@@ -121,9 +112,13 @@
     cursor: pointer;
   }
 
+  button.und-step__control:hover {
+    background: var(--und-bg-hover, rgb(0 0 0 / 5%));
+  }
+
   button.und-step__control:focus-visible {
-    outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #4b4dd5);
-    outline-offset: var(--und-focus-offset, 2px);
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #4b4dd5);
+    outline-offset: var(--und-focus-ring-offset, 2px);
   }
 
   .und-step__marker {
@@ -133,21 +128,54 @@
     place-items: center;
     inline-size: var(--und-step-marker-size, 1rem);
     block-size: var(--und-step-marker-size, 1rem);
-    border: 0;
+    margin-block-start: 2px;
     border-radius: 50%;
-    background: var(--_marker-bg);
-    color: var(--_marker-fg);
-    font-size: var(--und-step-marker-font-size, 0.625rem);
+    background: var(--und-bg-canvas, #f1f1f1);
+    color: var(--und-fg-muted, #474747);
+    font-size: 0.625rem;
     font-variant-numeric: tabular-nums;
     font-weight: var(--und-font-weight-semibold, 600);
-    line-height: 1.4286;
+    line-height: 1;
+  }
+
+  /* Done and current steps draw an icon marker in the neutral colour. */
+  .und-step--complete .und-step__marker,
+  .und-step--current .und-step__marker {
+    background: transparent;
+    color: var(--_mark);
+  }
+
+  /* status="success" / "error" / "accent" on a step. */
+  .und-step--status-success,
+  .und-step--status-accent {
+    color: var(--und-fg-default, #000);
+  }
+
+  .und-step--status-success .und-step__marker {
+    background: transparent;
+    color: var(--und-status-success-fg, #2f7d33);
+  }
+
+  .und-step--status-error .und-step__marker {
+    background: transparent;
+    color: var(--und-status-danger-fg, #c9303a);
+  }
+
+  .und-stepper--numbered .und-step--complete .und-step__marker,
+  .und-stepper--numbered .und-step--current .und-step__marker {
+    background: var(--und-color-neutral, #1b1b1b);
+    color: var(--und-color-on-neutral, #fff);
+  }
+
+  .und-step__marker svg {
+    inline-size: 1rem;
+    block-size: 1rem;
   }
 
   .und-step__text {
     display: flex;
     flex-direction: column;
     min-inline-size: 0;
-    padding-block-start: 0;
   }
 
   .und-step__label {
@@ -155,18 +183,15 @@
     overflow-wrap: anywhere;
   }
 
-  .und-step--current .und-step__label {
+  .und-step--current .und-step__label,
+  .und-step--status-accent .und-step__label {
     font-weight: var(--und-font-weight-semibold, 600);
   }
 
-  button.und-step__control:hover .und-step__label {
-    text-decoration: underline;
-  }
-
   .und-step__description {
-    color: var(--und-fg-muted, #62646e);
-    font-size: var(--und-text-body-sm-size, 0.875rem);
-    line-height: var(--und-text-body-sm-lh, 1.45);
+    color: var(--und-fg-muted, #474747);
+    font-size: var(--und-text-caption-size, 0.75rem);
+    line-height: 1.3333;
     overflow-wrap: anywhere;
   }
 
@@ -182,8 +207,23 @@
     white-space: nowrap;
   }
 
-  .und-stepper--vertical .und-step__control {
-    padding-block: var(--und-space-2, 0.5rem);
+  /* Previous and next buttons of a collapsed horizontal stepper. */
+  .und-stepper__nav {
+    display: grid;
+    place-items: center;
+    inline-size: var(--und-size-element-sm, 1.75rem);
+    block-size: var(--und-size-element-sm, 1.75rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--und-radius-element, 0.5rem);
+    background: transparent;
+    color: var(--und-fg-default, #1a1d21);
+    cursor: pointer;
+  }
+
+  .und-stepper__nav:disabled {
+    opacity: var(--und-disabled-opacity, 0.55);
+    cursor: default;
   }
 
   @media (pointer: coarse) {
@@ -203,21 +243,13 @@
     }
 
     .und-step__marker {
-      outline: 1px solid CanvasText;
-      outline-offset: -1px;
-      background: Canvas;
-      color: CanvasText;
       forced-color-adjust: none;
+      color: CanvasText;
     }
 
-    .und-step--complete .und-step__marker {
-      background: Highlight;
-      color: HighlightText;
-    }
-
+    .und-step--complete .und-step__marker,
     .und-step--current .und-step__marker {
-      outline: var(--und-border-width-thick, 2px) solid Highlight;
-      outline-offset: calc(-1 * var(--und-border-width-thick, 2px) * 2);
+      color: Highlight;
     }
 
     button.und-step__control:focus-visible {

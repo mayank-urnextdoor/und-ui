@@ -14,16 +14,66 @@
  */
 @layer und.components {
   .und-toolbar {
+    --_h: 2rem;
+
     box-sizing: border-box;
     display: flex;
     flex-flow: row wrap;
     gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem));
     align-items: center;
-    padding: var(--und-toolbar-padding, 0);
+    min-block-size: calc(var(--_h) + 2 * var(--und-space-2, 0.5rem));
+    padding: var(--und-toolbar-padding, var(--und-space-2, 0.5rem) var(--und-space-3, 0.75rem));
     border: var(--und-toolbar-border-width, 0) solid var(--und-border-subtle, #d6d8dd);
     border-radius: var(--und-toolbar-radius, 0);
     background: var(--und-toolbar-bg, transparent);
     color: var(--und-fg-default, #23252c);
+  }
+
+  .und-toolbar--sm {
+    --_h: 1.75rem;
+  }
+
+  .und-toolbar--lg {
+    --_h: 2.25rem;
+  }
+
+  .und-toolbar--muted {
+    background: var(--und-toolbar-bg, var(--und-bg-canvas, #f1f1f1));
+  }
+
+  .und-toolbar--divider-top {
+    border-block-start: 1px solid color-mix(in srgb, var(--und-fg-default, #000) 8%, transparent);
+  }
+
+  .und-toolbar--divider-bottom {
+    border-block-end: 1px solid color-mix(in srgb, var(--und-fg-default, #000) 8%, transparent);
+  }
+
+  /* Optional edge groups (the start, center and end slots of <und-toolbar>). */
+  .und-toolbar__start,
+  .und-toolbar__center,
+  .und-toolbar__end {
+    display: flex;
+    gap: var(--und-toolbar-gap, var(--und-space-1, 0.25rem));
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .und-toolbar__end {
+    margin-inline-start: auto;
+  }
+
+  .und-toolbar:has(> .und-toolbar__center) > :is(.und-toolbar__start, .und-toolbar__end) {
+    flex: 1 1 0;
+  }
+
+  .und-toolbar:has(> .und-toolbar__center) > .und-toolbar__end {
+    justify-content: flex-end;
+  }
+
+  .und-toolbar__center {
+    flex: none;
+    justify-content: center;
   }
 
   .und-toolbar--vertical {
