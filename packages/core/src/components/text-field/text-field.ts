@@ -301,7 +301,7 @@ export class UndTextField extends UndFieldElement {
     for (const type of ['error', 'warning', 'success'] as const) {
       this.#box?.classList.toggle(`und-text-field--${type}`, status === type);
     }
-    if (this.#status) syncStatusGlyph(this.#status, this.loading ? undefined : status);
+    if (this.#status) syncStatusGlyph(this.#status, this.loading ? undefined : this.boxStatus);
     if (this.#spinner) this.#spinner.hidden = !this.loading;
     if (input) input.setAttribute('aria-busy', String(this.loading));
     const clear = this.#clear;

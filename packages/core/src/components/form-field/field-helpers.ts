@@ -27,8 +27,8 @@ export interface FieldStrings {
 
 const strings: FieldStrings = {
   errorPrefix: 'Error:',
-  required: '(required)',
-  optional: '(optional)',
+  required: 'Required',
+  optional: 'Optional',
   warningPrefix: 'Warning:',
   successPrefix: 'Success:',
   clear: 'Clear',

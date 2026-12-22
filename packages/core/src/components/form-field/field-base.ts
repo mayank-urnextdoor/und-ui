@@ -113,7 +113,7 @@ export abstract class UndFieldElement extends UndElement {
   declare required: boolean;
 
   /**
-   * Shows an "(optional)" marker after the label (GOV.UK style). Ignored when
+   * Shows an "Optional" marker after the label. Ignored when
    * `required` is set.
    * @attr optional
    */
@@ -288,6 +288,17 @@ export abstract class UndFieldElement extends UndElement {
   protected get shownStatus(): FieldStatusType | undefined {
     if (this.shownError) return 'error';
     return isStatus(this.status) ? this.status : undefined;
+  }
+
+  /**
+   * The status glyph to draw inside the control box: none while a detached
+   * message carries its own icon (Astryx draws the icon once).
+   */
+  protected get boxStatus(): FieldStatusType | undefined {
+    const status = this.shownStatus;
+    if (!status) return undefined;
+    const message = this.shownError || this.statusMessage;
+    return this.resolvedStatusVariant === 'detached' && message ? undefined : status;
   }
 
   /** The resolved status placement. */

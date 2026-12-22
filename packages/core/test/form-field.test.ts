@@ -22,7 +22,7 @@ import {
 
 afterEach(() => {
   cleanupFixtures();
-  setFieldStrings({ errorPrefix: 'Error:', required: '(required)', optional: '(optional)' });
+  setFieldStrings({ errorPrefix: 'Error:', required: 'Required', optional: 'Optional' });
 });
 
 describe('und-form-field', () => {
@@ -38,7 +38,7 @@ describe('und-form-field', () => {
     );
     const select = el.querySelector('select')!;
     expect(select.required).toBe(true);
-    expect(select.labels?.[0]?.textContent).toBe('State(required)');
+    expect(select.labels?.[0]?.textContent).toBe('StateRequired');
     const describedBy = select.getAttribute('aria-describedby')!.split(' ');
     expect(describedBy[0]).toBe('extra');
     expect(describedBy).toContain(el.querySelector('.und-field__description')!.id);
@@ -103,7 +103,7 @@ describe('und-form-field', () => {
     expect({ ...getFieldStrings() }).toEqual({
       errorPrefix: 'Error:',
       required: '(must)',
-      optional: '(optional)',
+      optional: 'Optional',
       warningPrefix: 'Warning:',
       successPrefix: 'Success:',
       clear: 'Clear',

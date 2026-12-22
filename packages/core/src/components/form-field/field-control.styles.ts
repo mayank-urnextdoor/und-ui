@@ -71,7 +71,7 @@ export const fieldControlStyles = css`
 
     :is(.und-field, und-form-field)
       > :is(input, select, textarea):not([class])[aria-invalid='true'] {
-      border-color: var(--und-status-danger-fg, #b81e27);
+      border-color: var(--und-status-danger-border, #c0262c);
     }
 
     :is(.und-field, und-form-field) > :is(input, select, textarea):not([class]):disabled {

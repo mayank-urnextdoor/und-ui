@@ -102,7 +102,7 @@ export class UndFormField extends UndElement {
   declare required: boolean;
 
   /**
-   * Shows an "(optional)" marker after the label.
+   * Shows an "Optional" marker after the label.
    * @attr optional
    */
   declare optional: boolean;
