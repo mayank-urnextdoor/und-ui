@@ -1,9 +1,12 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
-import { UndResizeHandle } from '../resize-handle/resize-handle.js';
 import { SlotPresenceController } from '../shared/slot-presence.js';
 import { spaceRules } from '../shared/layout.js';
+import { isServer } from '../../utils/ssr-safe.js';
+
+/** `und-resize-handle` loads on first use: only resizable panels need it. */
+let handleLoad: Promise<unknown> | undefined;
 
 export type LayoutHeight = 'fill' | 'auto';
 
@@ -50,12 +53,6 @@ export class UndLayout extends UndElement {
   static override tagName = 'und-layout';
   /** @internal Inherits the surrounding type, not the shared host type (`shared/host-type.ts`). */
   protected static override inheritsType = true;
-
-  /** Registers the element and `und-resize-handle`, which resizable panels use. */
-  static override define(this: typeof UndElement, tagName?: string): void {
-    super.define(tagName);
-    UndResizeHandle.define();
-  }
 
   static override properties = {
     height: { reflect: true },
@@ -179,6 +176,13 @@ export class UndLayout extends UndElement {
         min-block-size: 0;
       }
 
+      /* Holds the handle's line until it loads (on first use). */
+      und-resize-handle:not(:defined) {
+        display: block;
+        flex: none;
+        inline-size: var(--und-resize-handle-line, var(--und-border-width, 1px));
+      }
+
       .panel {
         box-sizing: border-box;
         flex: none;
@@ -290,6 +294,19 @@ export class UndLayout extends UndElement {
     this.dividers = false;
     this.startResizable = false;
     this.endResizable = false;
+  }
+
+  /** Resolves after the update and, with a resizable panel, once the handle is defined. */
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const result = await super.getUpdateComplete();
+    if (handleLoad && (this.startResizable || this.endResizable)) await handleLoad;
+    return result;
+  }
+
+  protected override willUpdate(): void {
+    if ((this.startResizable || this.endResizable) && !isServer) {
+      void (handleLoad ??= import('../../resize-handle.js'));
+    }
   }
 
   protected override updated(): void {
