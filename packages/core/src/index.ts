@@ -125,6 +125,7 @@ export * from './components/chat/chat-system-message.js';
 export * from './components/chat/chat-message-list.js';
 export * from './components/chat/chat-message-metadata.js';
 export * from './components/chat/chat-message-bubble.js';
+export type { ChatDensity, ChatSender } from './components/chat/chat-context.js';
 export * from './components/citation/citation.js';
 export * from './components/collapsible/collapsible.js';
 export * from './components/markdown/markdown.js';
