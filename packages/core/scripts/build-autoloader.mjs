@@ -21,6 +21,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { ELEMENT_MODULE, staticLazyImports } from './static-lazy-imports.mjs';
 
 const pkg = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(pkg, 'dist');
@@ -115,6 +116,23 @@ if (isMain) {
   // all.js is its own build: one file (plus the lazy fallbacks) instead of
   // splitting every element into a chunk shared with it, which would cost the
   // autoloader an extra request per element. Use one or the other on a page.
-  await build({ ...options, entryPoints: [join(dist, 'all.js')] });
+  // Its parts that load on first use are already in it, so they are bundled
+  // as static imports (see static-lazy-imports.mjs).
+  await build({
+    ...options,
+    entryPoints: [join(dist, 'all.js')],
+    plugins: [
+      {
+        name: 'und-static-lazy-imports',
+        setup(b) {
+          b.onLoad({ filter: ELEMENT_MODULE }, (args) => ({
+            contents: staticLazyImports(readFileSync(args.path, 'utf8'), args.path),
+            loader: 'js',
+            resolveDir: dirname(args.path),
+          }));
+        },
+      },
+    ],
+  });
   console.log(`Built dist/autoloader.js (${elements.length} elements) and dist/cdn/`);
 }
