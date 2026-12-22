@@ -19,13 +19,21 @@ import {
   valueMissingMessage,
   type ListboxOption,
 } from '../listbox/listbox.js';
-import { getFieldStrings } from '../form-field/field-helpers.js';
+import { getFieldStrings, type FieldStatusType } from '../form-field/field-helpers.js';
+import {
+  fieldExtraProperties,
+  renderStatusIcon,
+  shownStatus,
+  syncLabelParts,
+  syncStatusMessage,
+  type SelectStatusVariant,
+  type SelectVariant,
+} from '../listbox/field-extras.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
 import {
   createHostParts,
   idrefTargets,
-  syncHostParts,
   watchTargets,
   type HostFieldParts,
 } from '../shared/field-parts.js';
@@ -34,6 +42,11 @@ import { multiSelectStyles } from './multi-select.styles.js';
 
 export type { ListboxOption as MultiSelectOption } from '../listbox/listbox.js';
 export type MultiSelectSize = 'sm' | 'md' | 'lg';
+/** What the trigger shows for the chosen options. */
+export type MultiSelectTriggerDisplay = 'auto' | 'count' | 'labels' | 'badges';
+
+/** Active index of the "Select all" row. */
+const ALL = -2;
 
 export interface MultiSelectOpenChangeDetail {
   open: boolean;
@@ -65,7 +78,11 @@ export interface MultiSelectOpenChangeDetail {
  * @csspart value - The summary text in the trigger.
  * @csspart tokens - The list of tokens (with `tokens`).
  * @csspart token - Each `und-token`.
- * @csspart listbox - The listbox popup.
+ * @csspart popup - The popup (search field and listbox).
+ * @csspart search - The search field (with `search`).
+ * @csspart listbox - The listbox.
+ * @csspart select-all - The "Select all" option (with `select-all`).
+ * @csspart badge - Each chosen label in the trigger (`trigger-display="badges"`).
  * @csspart option - Each option.
  * @csspart group - An option group.
  * @csspart group-label - The label of an option group.
@@ -113,7 +130,102 @@ export class UndMultiSelect extends UndElement {
     summaryMax: { type: Number, attribute: 'summary-max' },
     selectedMessage: { attribute: 'selected-message' },
     removeLabel: { attribute: 'remove-label' },
+    ...fieldExtraProperties,
+    selectAll: { type: Boolean, attribute: 'select-all', reflect: true },
+    selectAllLabel: { attribute: 'select-all-label' },
+    search: { type: Boolean, reflect: true },
+    searchLabel: { attribute: 'search-label' },
+    searchPlaceholder: { attribute: 'search-placeholder' },
+    noResultsText: { attribute: 'no-results-text' },
+    triggerDisplay: { attribute: 'trigger-display', reflect: true },
   };
+
+  /**
+   * Look of the trigger: `default` (bordered field) or `ghost` (borderless,
+   * sized to its text, for toolbars).
+   * @attr variant
+   */
+  declare variant: SelectVariant;
+
+  /**
+   * Hides the label (and description) visually; the label stays the
+   * accessible name.
+   * @attr label-hidden
+   */
+  declare labelHidden: boolean;
+
+  /**
+   * Shows an "optional" marker after the label.
+   * @attr optional
+   */
+  declare optional: boolean;
+
+  /**
+   * Non-blocking status: `warning` or `success` (an error is the `error`
+   * property). Colours the border, swaps the chevron for a status icon and
+   * shows `status-message`.
+   * @attr status
+   */
+  declare status: FieldStatusType | undefined;
+
+  /**
+   * Message shown for `status`.
+   * @attr status-message
+   */
+  declare statusMessage: string | undefined;
+
+  /**
+   * Where the status or error message sits: `attached` (default), `detached`,
+   * or `tooltip` (only the icon; the message is its tooltip and part of the
+   * trigger's description).
+   * @attr status-variant
+   */
+  declare statusVariant: SelectStatusVariant;
+
+  /**
+   * Adds a "Select all" option at the top of the list. It is checked when
+   * every enabled option is chosen and mixed when some are.
+   * @attr select-all
+   */
+  declare selectAll: boolean;
+
+  /**
+   * Text of the "Select all" option.
+   * @attr select-all-label
+   */
+  declare selectAllLabel: string;
+
+  /**
+   * Adds a search field at the top of the popup that filters the options by
+   * label. Focus moves into it when the popup opens.
+   * @attr search
+   */
+  declare search: boolean;
+
+  /**
+   * Accessible name of the search field.
+   * @attr search-label
+   */
+  declare searchLabel: string;
+
+  /**
+   * Placeholder of the search field.
+   * @attr search-placeholder
+   */
+  declare searchPlaceholder: string;
+
+  /**
+   * Text shown when the search matches no option.
+   * @attr no-results-text
+   */
+  declare noResultsText: string;
+
+  /**
+   * What the trigger shows: `auto` (labels up to `summary-max`, then a
+   * count), `count`, `labels` (every label, truncated) or `badges`.
+   * @attr trigger-display
+   */
+  declare triggerDisplay: MultiSelectTriggerDisplay;
 
   /**
    * The chosen values. Until it is set, options marked `selected` are the
@@ -241,7 +353,7 @@ export class UndMultiSelect extends UndElement {
 
   readonly #positioner = new PositionerController(this, {
     getAnchor: () => this.renderRoot.querySelector<HTMLElement>('#trigger'),
-    getFloating: () => this.renderRoot.querySelector<HTMLElement>('#listbox'),
+    getFloating: () => this.renderRoot.querySelector<HTMLElement>('#popup'),
     placement: 'bottom-start',
     offset: 4,
     getDirection: () => this.#locale.dir,
@@ -249,7 +361,9 @@ export class UndMultiSelect extends UndElement {
 
   readonly #typeahead = new TypeaheadController(this, {
     listen: false,
-    getItems: () => [...this.renderRoot.querySelectorAll<HTMLElement>('[role="option"]')],
+    getItems: () => [
+      ...this.renderRoot.querySelectorAll<HTMLElement>('[role="option"]:not(#option-all)'),
+    ],
     getActiveIndex: () => this.active,
     getLabel: (item) => {
       const option = this.#all[Number(item.dataset['index'])];
@@ -272,6 +386,51 @@ export class UndMultiSelect extends UndElement {
     this.summaryMax = 2;
     this.selectedMessage = '{count} selected';
     this.removeLabel = 'Remove {label}';
+    this.variant = 'default';
+    this.labelHidden = false;
+    this.optional = false;
+    this.statusVariant = 'attached';
+    this.selectAll = false;
+    this.selectAllLabel = 'Select all';
+    this.search = false;
+    this.searchLabel = 'Search options';
+    this.searchPlaceholder = 'Search…';
+    this.noResultsText = 'No results found';
+    this.triggerDisplay = 'auto';
+  }
+
+  #query = '';
+
+  /**
+   * The options as navigated and rendered: with a search query, the ones that
+   * do not match are hidden and skipped.
+   */
+  get #view(): ListboxOption[] {
+    const query = this.#query.trim().toLocaleLowerCase();
+    if (!query) return this.#all;
+    return this.#all.map((option) =>
+      option.label.toLocaleLowerCase().includes(query)
+        ? option
+        : { ...option, disabled: true, hidden: true },
+    );
+  }
+
+  /** `true`, `false` or `'mixed'`: the state of the "Select all" option. */
+  get #allState(): boolean | 'mixed' {
+    const enabled = this.#all.filter((option) => !option.disabled);
+    const chosen = enabled.filter((option) => this.value.includes(option.value)).length;
+    if (chosen === 0) return false;
+    return chosen === enabled.length ? true : 'mixed';
+  }
+
+  #activeId(): string | undefined {
+    if (!this.open) return undefined;
+    if (this.active === ALL) return 'option-all';
+    return this.active >= 0 ? optionId(this.active) : undefined;
+  }
+
+  #searchInput(): HTMLInputElement | null {
+    return this.renderRoot.querySelector<HTMLInputElement>('#search');
   }
 
   /** Index of the highlighted option while open, or -1. */
@@ -375,7 +534,14 @@ export class UndMultiSelect extends UndElement {
       labelsText(hostLabels(this), this) ||
       this.getAttribute('aria-label') ||
       '';
-    this.#describedText = [labelsText(describedBy, this), this.description, this.#shownError]
+    this.#describedText = [
+      labelsText(describedBy, this),
+      this.description,
+      this.#shownError,
+      this.status && this.statusMessage
+        ? `${this.status === 'warning' ? getFieldStrings().warningPrefix : this.status === 'success' ? getFieldStrings().successPrefix : getFieldStrings().errorPrefix} ${this.statusMessage}`
+        : '',
+    ]
       .filter(Boolean)
       .join(' ');
     if (this.#refObserver) {
@@ -407,15 +573,33 @@ export class UndMultiSelect extends UndElement {
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('label')) this.#labelText = this.label || this.#labelText;
     if (this.#nativeError && this.value.length > 0) this.#nativeError = '';
-    if (changed.has('description') || changed.has('error')) this.#readLight();
+    if (
+      changed.has('description') ||
+      changed.has('error') ||
+      changed.has('status') ||
+      changed.has('statusMessage') ||
+      changed.has('labelHidden') ||
+      changed.has('optional')
+    ) {
+      this.#readLight();
+    }
     if (changed.has('open')) {
       this.#typeahead.reset();
       if (this.open && this.#isDisabled) this.open = false;
-      else if (this.open && this.active < 0) {
+      else if (this.open && this.active === -1) {
         const first = this.#all.findIndex((o) => !o.disabled && this.value.includes(o.value));
-        this.active = first >= 0 ? first : edgeEnabled(this.#all, 1);
+        this.active = this.search
+          ? -3
+          : first >= 0
+            ? first
+            : this.selectAll
+              ? ALL
+              : edgeEnabled(this.#all, 1);
       }
-      if (!this.open) this.active = -1;
+      if (!this.open) {
+        this.active = -1;
+        this.#query = '';
+      }
     }
   }
 
@@ -444,43 +628,56 @@ export class UndMultiSelect extends UndElement {
     }
     this.#syncParts();
     if (changed.has('open')) {
-      const listbox = this.renderRoot.querySelector<HTMLElement>('#listbox');
+      const popup = this.renderRoot.querySelector<HTMLElement>('#popup');
       const trigger = this.#trigger();
-      if (this.open && listbox && trigger) {
-        listbox.style.minInlineSize = `${trigger.offsetWidth}px`;
-        if (!listbox.matches(':popover-open')) listbox.showPopover();
+      if (this.open && popup && trigger) {
+        popup.style.minInlineSize = `${trigger.offsetWidth}px`;
+        if (!popup.matches(':popover-open')) popup.showPopover();
         void this.#positioner.start();
         this.#layer.activate();
+        this.#searchInput()?.focus();
       } else {
         this.#layer.deactivate();
         this.#positioner.stop();
-        if (listbox?.matches(':popover-open')) listbox.hidePopover();
+        if (popup?.matches(':popover-open')) popup.hidePopover();
+        if (this.search && (this.renderRoot as ShadowRoot).activeElement?.id === 'search') {
+          this.#trigger()?.focus();
+        }
       }
       if (changed.get('open') !== undefined) {
         this.emit<MultiSelectOpenChangeDetail>('und-open-change', { open: this.open });
       }
     }
-    if (this.open && changed.has('active') && this.active >= 0) {
-      this.renderRoot
-        .querySelector(`#${optionId(this.active)}`)
-        ?.scrollIntoView?.({ block: 'nearest' });
+    const activeId = this.#activeId();
+    if (this.open && changed.has('active') && activeId) {
+      this.renderRoot.querySelector(`#${activeId}`)?.scrollIntoView?.({ block: 'nearest' });
     }
   }
 
   #syncParts(): void {
-    if (!this.#parts && (this.label || this.description || this.error || this.#nativeError)) {
+    if (
+      !this.#parts &&
+      (this.label || this.description || this.error || this.#nativeError || this.statusMessage)
+    ) {
       this.#parts = createHostParts(this);
     }
     if (!this.#parts) return;
     this.id ||= createId('und-multi-select');
-    const error = this.error || this.#nativeError;
-    syncHostParts(this.#parts, {
-      label: this.label,
-      description: this.description,
-      error: this.label || this.description || this.error ? error : '',
-      marker: this.required ? 'required' : undefined,
+    const error =
+      this.label || this.description || this.error ? this.error || this.#nativeError : '';
+    syncLabelParts(this.#parts, {
+      label: this.labelHidden ? undefined : this.label,
+      description: this.labelHidden ? undefined : this.description,
+      marker: this.required ? 'required' : this.optional ? 'optional' : undefined,
       forId: this.id,
     });
+    syncStatusMessage(
+      this.#parts,
+      error,
+      shownStatus(error, this.status),
+      this.statusMessage ?? '',
+      this.statusVariant,
+    );
   }
 
   /** Toggles the option at `index` as the user, firing `input` and `change`. */
@@ -515,7 +712,10 @@ export class UndMultiSelect extends UndElement {
 
   #onKeydown = (event: KeyboardEvent): void => {
     if (this.#isDisabled || event.isComposing || event.metaKey) return;
-    const options = this.#all;
+    const options = this.#view;
+    const inSearch = event.target === this.#searchInput();
+    if (inSearch && ['Home', 'End', ' '].includes(event.key)) return;
+    if (inSearch && event.key.length === 1 && !event.ctrlKey && !event.altKey) return;
     const { key, altKey } = event;
     if (event.ctrlKey) {
       if (key.toLowerCase() === 'a' && this.open) {
@@ -541,7 +741,13 @@ export class UndMultiSelect extends UndElement {
     let next: number | undefined;
     switch (key) {
       case 'ArrowDown':
-        if (!altKey) next = nextEnabled(options, this.active, 1);
+        if (altKey) break;
+        next =
+          this.active < -2
+            ? this.selectAll && !this.#query.trim()
+              ? ALL
+              : edgeEnabled(options, 1)
+            : nextEnabled(options, this.active === ALL ? -1 : this.active, 1);
         break;
       case 'ArrowUp':
         if (altKey) {
@@ -549,10 +755,16 @@ export class UndMultiSelect extends UndElement {
           this.open = false;
           return;
         }
-        next = nextEnabled(options, this.active, -1);
+        next =
+          this.active === ALL
+            ? ALL
+            : this.active < -2
+              ? edgeEnabled(options, -1)
+              : nextEnabled(options, this.active, -1);
+        if (next === -1 && this.selectAll && !this.#query) next = ALL;
         break;
       case 'Home':
-        next = edgeEnabled(options, 1);
+        next = this.selectAll && !this.#query ? ALL : edgeEnabled(options, 1);
         break;
       case 'End':
         next = edgeEnabled(options, -1);
@@ -566,21 +778,37 @@ export class UndMultiSelect extends UndElement {
       case ' ':
         if (this.#typeahead.buffer && this.#typeahead.handleKeydown(event)) return;
         event.preventDefault();
-        this.#toggle(this.active);
+        this.#toggleActive();
         return;
       case 'Enter':
         event.preventDefault();
-        this.#toggle(this.active);
+        this.#toggleActive();
         return;
       case 'Tab':
         this.open = false;
         return;
       default:
-        this.#typeahead.handleKeydown(event);
+        if (!inSearch) this.#typeahead.handleKeydown(event);
         return;
     }
     event.preventDefault();
     if (next !== undefined && next !== -1) this.active = next;
+  };
+
+  #toggleActive(): void {
+    if (this.active === ALL) this.#toggleAll();
+    else this.#toggle(this.active);
+  }
+
+  #onSearchInput = (event: Event): void => {
+    this.#query = (event.target as HTMLInputElement).value;
+    const view = this.#view;
+    this.active = this.#query.trim()
+      ? edgeEnabled(view, 1)
+      : this.selectAll
+        ? ALL
+        : edgeEnabled(view, 1);
+    this.requestUpdate();
   };
 
   #onListboxMouseDown = (event: MouseEvent): void => {
@@ -589,15 +817,20 @@ export class UndMultiSelect extends UndElement {
 
   #onListboxPointerMove = (event: PointerEvent): void => {
     const index = indexFromEvent(event);
-    if (index !== -1 && !this.#all[index]?.disabled) this.active = index;
+    if (index === ALL || (index !== -1 && !this.#all[index]?.disabled)) this.active = index;
   };
 
   #onListboxClick = (event: MouseEvent): void => {
     const index = indexFromEvent(event);
-    if (index === -1 || this.#all[index]?.disabled) return;
-    this.active = index;
-    this.#toggle(index);
-    this.#trigger()?.focus();
+    if (index === ALL) {
+      this.active = ALL;
+      this.#toggleAll();
+    } else {
+      if (index === -1 || this.#all[index]?.disabled) return;
+      this.active = index;
+      this.#toggle(index);
+    }
+    (this.#searchInput() ?? this.#trigger())?.focus();
   };
 
   #onFocusOut = (event: FocusEvent): void => {
@@ -616,10 +849,19 @@ export class UndMultiSelect extends UndElement {
   get #summary(): string {
     const chosen = this.#chosen;
     if (chosen.length === 0) return '';
-    if (this.tokens || chosen.length > this.summaryMax) {
-      return this.selectedMessage.replace('{count}', String(chosen.length));
-    }
+    const display = this.triggerDisplay;
+    const count =
+      display === 'count' ||
+      (display === 'auto' && (this.tokens || chosen.length > this.summaryMax));
+    if (count) return this.selectedMessage.replace('{count}', String(chosen.length));
     return chosen.map((option) => option.label).join(', ');
+  }
+
+  #renderSummary(summary: string): TemplateResult | string {
+    if (this.triggerDisplay !== 'badges') return summary;
+    return html`<span class="badges"
+      >${this.#chosen.map((option) => html`<span part="badge" class="badge">${option.label}</span>`)}</span
+    >`;
   }
 
   protected override render(): TemplateResult {
@@ -628,11 +870,18 @@ export class UndMultiSelect extends UndElement {
     const placeholder = !summary && this.placeholder;
     const name = this.#labelText;
     const chosen = this.#chosen;
+    const error =
+      this.label || this.description || this.error ? this.error || this.#nativeError : '';
+    const status = shownStatus(error, this.status);
+    const view = this.#view;
+    const empty = view.every((option) => option.hidden);
+    const allState = this.#allState;
     return html`<slot name="label"></slot><slot name="description"></slot>
       <div
         id="trigger"
         part="trigger"
         class="trigger"
+        data-status=${status ?? nothing}
         role="combobox"
         tabindex=${disabled ? '-1' : '0'}
         aria-haspopup="listbox"
@@ -641,7 +890,7 @@ export class UndMultiSelect extends UndElement {
         aria-label=${name || nothing}
         aria-describedby=${this.#describedText ? 'description' : nothing}
         aria-invalid=${this.#invalid ? 'true' : nothing}
-        aria-activedescendant=${this.open && this.active >= 0 ? optionId(this.active) : nothing}
+        aria-activedescendant=${(!this.search && this.#activeId()) || nothing}
         aria-disabled=${disabled ? 'true' : nothing}
         aria-required=${this.required ? 'true' : nothing}
         @click=${this.#onTriggerClick}
@@ -649,8 +898,13 @@ export class UndMultiSelect extends UndElement {
         @focusout=${this.#onFocusOut}
       >
         <span part="value" class="value" ?data-placeholder=${placeholder}
-          >${placeholder ? this.placeholder : summary}</span
-        ><span class="chevron" aria-hidden="true"></span>
+          >${placeholder ? this.placeholder : this.#renderSummary(summary)}</span
+        ><span class="end"
+          >${renderStatusIcon(
+            status,
+            this.statusVariant === 'tooltip' ? (this.statusMessage ?? '') : '',
+          )}<span class="chevron" aria-hidden="true"></span
+        ></span>
       </div>
       ${
         this.tokens && chosen.length > 0
@@ -673,23 +927,66 @@ export class UndMultiSelect extends UndElement {
           : nothing
       }
       <span id="description" hidden>${this.#describedText}</span>
-      <div
-        id="listbox"
-        part="listbox"
-        class="popup"
-        role="listbox"
-        popover="manual"
-        tabindex="-1"
-        aria-multiselectable="true"
-        aria-label=${name || nothing}
-        @mousedown=${this.#onListboxMouseDown}
-        @pointermove=${this.#onListboxPointerMove}
-        @click=${this.#onListboxClick}
-      >
-        ${renderOptions(this.#all, {
-          active: this.active,
-          isSelected: (option) => this.value.includes(option.value),
-        })}
+      <div id="popup" part="popup" class="popup" popover="manual" @focusout=${this.#onFocusOut}>
+        ${
+          this.search
+            ? html`<div class="search">
+                <input
+                  id="search"
+                  part="search"
+                  class="search-input"
+                  type="text"
+                  role="combobox"
+                  aria-expanded="true"
+                  aria-controls="listbox"
+                  aria-autocomplete="list"
+                  aria-activedescendant=${this.#activeId() ?? nothing}
+                  aria-label=${this.searchLabel}
+                  placeholder=${this.searchPlaceholder}
+                  autocomplete="off"
+                  spellcheck="false"
+                  .value=${this.#query}
+                  @input=${this.#onSearchInput}
+                  @keydown=${this.#onKeydown}
+                />
+              </div>`
+            : nothing
+        }
+        <div
+          id="listbox"
+          part="listbox"
+          class="list"
+          role="listbox"
+          tabindex="-1"
+          aria-multiselectable="true"
+          aria-label=${name || nothing}
+          @mousedown=${this.#onListboxMouseDown}
+          @pointermove=${this.#onListboxPointerMove}
+          @click=${this.#onListboxClick}
+        >
+          ${
+            this.selectAll && !this.#query.trim()
+              ? html`<div
+                  id="option-all"
+                  part="option select-all"
+                  class="option select-all"
+                  role="option"
+                  data-index=${ALL}
+                  aria-selected=${allState === true ? 'true' : 'false'}
+                  ?data-mixed=${allState === 'mixed'}
+                  ?data-active=${this.active === ALL}
+                >
+                  <span class="check" aria-hidden="true"></span
+                  ><span class="label">${this.selectAllLabel}</span>
+                </div>`
+              : nothing
+          }
+          ${renderOptions(view, {
+            active: this.active,
+            isSelected: (option) => this.value.includes(option.value),
+          })}
+          ${empty ? html`<div class="message" role="presentation">${this.noResultsText}</div>` : nothing}
+        </div>
       </div>
       <slot name="error"></slot>`;
   }
