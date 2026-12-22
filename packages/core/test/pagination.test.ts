@@ -254,3 +254,27 @@ describe('und-pagination variants', () => {
     expect(el.page).toBe(4);
   });
 });
+
+describe('und-pagination page size', () => {
+  it('derives the page count and fires und-page-size-change', async () => {
+    const el = await fixture<UndPagination>(
+      html`<und-pagination
+        variant="count"
+        item-count="350"
+        page-size="10"
+        page-size-options="10,25,50"
+      ></und-pagination>`,
+    );
+    await el.updateComplete;
+    expect(root(el).querySelector('.status')!.textContent).toContain('1–10 of 350');
+    const onChange = vi.fn();
+    el.addEventListener('und-page-size-change', onChange);
+    const select = root(el).querySelector<HTMLSelectElement>('select')!;
+    select.value = '25';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    await el.updateComplete;
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(el.pageSize).toBe(25);
+    expect(el.page).toBe(1);
+  });
+});

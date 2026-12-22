@@ -156,7 +156,7 @@ describe('und-stepper', () => {
       UndStepper,
     ];
     await Promise.all([settle(row), settle(column)]);
-    expect(steps(row)[1]!.shadowRoot!.querySelector('.marker')!.textContent).toContain('२');
+    expect(steps(row)[2]!.shadowRoot!.querySelector('.marker')!.textContent).toContain('३');
     expect(row.getBoundingClientRect().right).toBeLessThanOrEqual(
       wrapper.getBoundingClientRect().right + 1,
     );
@@ -182,7 +182,7 @@ describe('und-stepper', () => {
     await emulateMedia({ forcedColors: 'active' });
     if (matchMedia('(forced-colors: active)').matches) {
       const marker = steps(stepper)[0]!.shadowRoot!.querySelector('.marker')!;
-      expect(getComputedStyle(marker).backgroundColor).toBe(systemColor('Highlight'));
+      expect(getComputedStyle(marker).color).toBe(systemColor('Highlight'));
     }
   });
 });

@@ -65,10 +65,10 @@ export class UndTab extends UndElement {
     return this.#menuItems().map((item) => item.value ?? item.labelText);
   }
 
-  #menuItems(): Array<HTMLElement & { value?: string; labelText: string }> {
+  #menuItems(): (HTMLElement & { value?: string; labelText: string })[] {
     const root = this.renderRoot as ParentNode | null;
     const menu = root?.querySelector?.('und-menu');
-    return [...(menu?.children ?? [])] as Array<HTMLElement & { value?: string; labelText: string }>;
+    return [...(menu?.children ?? [])] as (HTMLElement & { value?: string; labelText: string })[];
   }
 
   /**
@@ -129,7 +129,8 @@ export class UndTab extends UndElement {
       event.preventDefault();
       event.stopPropagation();
       (
-        this.renderRoot.querySelector('und-menu') as (HTMLElement & { show(f?: string): void }) | null
+        this.renderRoot.querySelector('und-menu') as
+          (HTMLElement & { show(f?: string): void }) | null
       )?.show('first');
     }
   };
@@ -176,15 +177,24 @@ export class UndTab extends UndElement {
         >
           <path d="m4 6 4 4 4-4" /></svg
         ><und-menu part="menu" class="menu" @und-select=${this.#onMenuSelect}
-          ><button slot="trigger" type="button" class="trigger" tabindex="-1" aria-label=${this.label}></button
-        ></und-menu><span class="indicator" aria-hidden="true"></span>`;
+          ><button
+            slot="trigger"
+            type="button"
+            class="trigger"
+            tabindex="-1"
+            aria-label=${this.label}
+          ></button></und-menu
+        ><span class="indicator" aria-hidden="true"></span>`;
     }
-    return html`${slots}<slot></slot><slot name="end"></slot><span class="indicator" aria-hidden="true"></span>`;
+    return html`${slots}<slot></slot><slot name="end"></slot
+      ><span class="indicator" aria-hidden="true"></span>`;
   }
 
   #onMenuSelect = (event: Event): void => {
     const value = (event as CustomEvent<{ value: string }>).detail.value;
-    this.dispatchEvent(new CustomEvent('und-tab-menu-select', { bubbles: true, detail: { value } }));
+    this.dispatchEvent(
+      new CustomEvent('und-tab-menu-select', { bubbles: true, detail: { value } }),
+    );
   };
 }
 

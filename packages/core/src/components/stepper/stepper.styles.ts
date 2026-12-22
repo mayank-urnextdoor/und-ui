@@ -30,7 +30,9 @@ export const stepperStyles = css`
     :host([collapsed]) {
       position: relative;
       flex-wrap: nowrap;
-      padding-block-start: calc(var(--und-stepper-rail-width, 0.25rem) + var(--und-space-2, 0.5rem));
+      padding-block-start: calc(
+        var(--und-stepper-rail-width, 0.25rem) + var(--und-space-2, 0.5rem)
+      );
     }
 
     .rails {
@@ -425,6 +427,17 @@ export const stepStyles = css`
       .marker {
         forced-color-adjust: none;
         color: CanvasText;
+      }
+
+      :host([state='complete']) .marker,
+      :host([state='current']) .marker,
+      :host([indicator='auto'][state='complete']) .marker:has(.icon),
+      :host([indicator='auto'][state='current']) .marker:has(.icon) {
+        color: Highlight;
+      }
+
+      .icon .check {
+        stroke: Canvas;
       }
 
       button.control:focus-visible {

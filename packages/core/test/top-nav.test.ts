@@ -170,7 +170,7 @@ describe('und-top-nav', () => {
     expect(layout.classList.contains('has-featured')).toBe(true);
     const featured = mega.shadowRoot!.querySelector('.featured')!;
     expect(getComputedStyle(featured).display).toBe('block');
-    expect(getComputedStyle(mega.shadowRoot!.querySelector('.body')!).display).toBe('grid');
+    expect(getComputedStyle(mega.shadowRoot!.querySelector('.body')!).display).toBe('flex');
     expect(mega.getAttribute('variant')).toBe('mega');
   });
 

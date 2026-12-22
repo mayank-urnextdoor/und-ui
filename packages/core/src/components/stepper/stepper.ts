@@ -163,26 +163,31 @@ export class UndStep extends UndElement {
 
   #marker(): TemplateResult | string {
     const number = new Intl.NumberFormat(this.#locale.lang || undefined).format(this.index + 1);
-    if (this.querySelector(':scope > [slot="indicator"]')) return html`<slot name="indicator"></slot>`;
+    if (this.querySelector(':scope > [slot="indicator"]'))
+      return html`<slot name="indicator"></slot>`;
     if (this.indicator === 'number') return number;
     if (this.status === 'error') {
       return html`<svg class="icon ring" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-        <circle cx="8" cy="8" r="6.5" /><path d="m6 6 4 4m0-4-4 4" />
+        <circle cx="8" cy="8" r="6.5" />
+        <path d="m6 6 4 4m0-4-4 4" />
       </svg>`;
     }
     if (this.status === 'success') {
       return html`<svg class="icon ring" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-        <circle cx="8" cy="8" r="6.5" /><path d="m5.3 8.2 1.9 1.9 3.5-3.9" />
+        <circle cx="8" cy="8" r="6.5" />
+        <path d="m5.3 8.2 1.9 1.9 3.5-3.9" />
       </svg>`;
     }
     if (this.status === 'accent' || this.state === 'current') {
       return html`<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-        <circle class="stroke" cx="8" cy="8" r="7" /><circle class="fill" cx="8" cy="8" r="3.5" />
+        <circle class="stroke" cx="8" cy="8" r="7" />
+        <circle class="fill" cx="8" cy="8" r="3.5" />
       </svg>`;
     }
     if (this.state === 'complete') {
       return html`<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-        <circle class="fill" cx="8" cy="8" r="8" /><path class="check" d="m4.9 8.3 2 2 4.2-4.4" />
+        <circle class="fill" cx="8" cy="8" r="8" />
+        <path class="check" d="m4.9 8.3 2 2 4.2-4.4" />
       </svg>`;
     }
     return number;
@@ -190,7 +195,9 @@ export class UndStep extends UndElement {
 
   #hasLabelNodes(): boolean {
     return [...this.childNodes].some((n) =>
-      n.nodeType === 3 ? (n.textContent ?? '').trim() !== '' : n.nodeType === 1 && !(n as Element).slot,
+      n.nodeType === 3
+        ? (n.textContent ?? '').trim() !== ''
+        : n.nodeType === 1 && !(n as Element).slot,
     );
   }
 
@@ -200,19 +207,26 @@ export class UndStep extends UndElement {
     const marker = hasIndicator
       ? html`<span part="marker" class="marker" aria-hidden="true">${this.#marker()}</span>`
       : nothing;
-    const content = html`${this.onTrack
-        ? html`<span class="track" aria-hidden="true"
-            ><span class="seg before" ?hidden=${this.index === 0}></span>${marker}<span
-              class="seg after"
-              ?hidden=${this.index >= this.total - 1}
-            ></span
-          ></span>`
-        : marker}<span class="text"
+    const content = html`${
+        this.onTrack
+          ? html`<span class="track" aria-hidden="true"
+              ><span class="seg before" ?hidden=${this.index === 0}></span>${marker}<span
+                class="seg after"
+                ?hidden=${this.index >= this.total - 1}
+              ></span
+            ></span>`
+          : marker
+      }<span class="text"
         ><span class="head"
-          ><span class="label">${this.#hasLabelNodes() ? html`<slot></slot>` : (this.label ?? nothing)}</span
-          >${this.optional
-            ? html`<span class="optional" aria-hidden="true"><span class="sep">\u2022</span>${this.optionalLabel}</span>`
-            : nothing}</span
+          ><span class="label"
+            >${this.#hasLabelNodes() ? html`<slot></slot>` : (this.label ?? nothing)}</span
+          >${
+            this.optional
+              ? html`<span class="optional" aria-hidden="true"
+                  ><span class="sep">•</span>${this.optionalLabel}</span
+                >`
+              : nothing
+          }</span
         ><span part="description" class="description">${this.description ?? nothing}</span
         ><span class="status"
           >, ${text[this.state]}.
@@ -227,7 +241,8 @@ export class UndStep extends UndElement {
           ${content}
         </button>`
       : html`<div part="control" class="control">${content}</div>`;
-    return html`${body}<div class="content"><slot name="content"></slot></div>`;
+    return html`${body}
+      <div class="content"><slot name="content"></slot></div>`;
   }
 
   #onClick = (): void => {
@@ -385,17 +400,33 @@ export class UndStepper extends UndElement {
   protected override render(): TemplateResult {
     const steps = this.steps;
     const current = Math.trunc(this.current) || 0;
-    return html`${this.collapsed
-        ? html`<div class="rails" aria-hidden="true">
-            ${steps.map((_, i) => html`<span class=${i <= current ? 'rail on' : 'rail'}></span>`)}
-          </div>
-          <button type="button" class="nav prev" aria-label="Previous step" ?disabled=${current <= 0} @click=${(): void => this.#go(-1)}>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3.5-4.5 4.5L10 12.5" /></svg>
-          </button>
-          <button type="button" class="nav next" aria-label="Next step" ?disabled=${current >= steps.length - 1} @click=${(): void => this.#go(1)}>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" /></svg>
-          </button>`
-        : nothing}<slot @slotchange=${(): void => this.#sync()}></slot>`;
+    return html`${
+        this.collapsed
+          ? html`<div class="rails" aria-hidden="true">
+                ${steps.map((_, i) => html`<span class=${i <= current ? 'rail on' : 'rail'}></span>`)}
+              </div>
+              <button
+                type="button"
+                class="nav prev"
+                aria-label="Previous step"
+                ?disabled=${current <= 0}
+                @click=${(): void => this.#go(-1)}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m10 3.5-4.5 4.5L10 12.5" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="nav next"
+                aria-label="Next step"
+                ?disabled=${current >= steps.length - 1}
+                @click=${(): void => this.#go(1)}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" /></svg>
+              </button>`
+          : nothing
+      }<slot @slotchange=${(): void => this.#sync()}></slot>`;
   }
 
   #sync(): void {

@@ -177,10 +177,30 @@ export class UndBreadcrumbItem extends UndElement {
     const glyph = sep === 'slash' ? '/' : sep === 'chevron' ? '›' : sep;
     const href = safeHref(this.href);
     const icon = html`<slot name="start"></slot>`;
-    const chevron = html`<svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>`;
+    const chevron = html`<svg
+      class="caret"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m4 6 4 4 4-4" />
+    </svg>`;
     const current = this.isCurrentPage;
     const label = this.menu
-      ? html`<und-menu part="menu"><button slot="trigger" type="button" class=${current ? 'link trigger current' : 'link trigger'} aria-current=${current ? 'page' : nothing}>${icon}<slot></slot>${chevron}</button></und-menu><slot name="menu" hidden></slot>`
+      ? html`<und-menu part="menu"
+            ><button
+              slot="trigger"
+              type="button"
+              class=${current ? 'link trigger current' : 'link trigger'}
+              aria-current=${current ? 'page' : nothing}
+            >
+              ${icon}<slot></slot>${chevron}
+            </button></und-menu
+          ><slot name="menu" hidden></slot>`
       : current
         ? html`<span part="current" class="current" aria-current="page">${icon}<slot></slot></span>`
         : href

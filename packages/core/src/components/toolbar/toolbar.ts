@@ -243,9 +243,9 @@ export class UndToolbar extends UndElement {
 
   protected override render(): TemplateResult {
     const sync = (): void => this.#roving.sync();
-    return html`<div class="start"><slot name="start" @slotchange=${sync}></slot></div
-      ><div class="center"
-        ><slot
+    return html`<div class="start"><slot name="start" @slotchange=${sync}></slot></div>
+      <div class="center">
+        <slot
           name="center"
           @slotchange=${(event: Event): void => {
             this.toggleAttribute(
@@ -254,9 +254,10 @@ export class UndToolbar extends UndElement {
             );
             sync();
           }}
-        ></slot></div
-      ><slot @slotchange=${sync}></slot
-      ><div class="end"><slot name="end" @slotchange=${sync}></slot></div>`;
+        ></slot>
+      </div>
+      <slot @slotchange=${sync}></slot>
+      <div class="end"><slot name="end" @slotchange=${sync}></slot></div>`;
   }
 
   #onKeydown = (event: KeyboardEvent): void => {

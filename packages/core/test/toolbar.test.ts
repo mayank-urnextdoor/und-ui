@@ -187,3 +187,21 @@ describe('und-toolbar', () => {
     }
   });
 });
+
+describe('und-toolbar slots', () => {
+  it('places start, center and end content and honours size and dividers', async () => {
+    const el = await fixture<UndToolbar>(
+      html`<und-toolbar label="Doc" size="sm" dividers="bottom">
+        <und-button slot="start" variant="ghost">Back</und-button>
+        <span slot="center">Title</span>
+        <und-button slot="end">Save</und-button>
+      </und-toolbar>`,
+    );
+    await el.updateComplete;
+    const start = el.querySelector('[slot="start"]')!.getBoundingClientRect();
+    const end = el.querySelector('[slot="end"]')!.getBoundingClientRect();
+    expect(start.left).toBeLessThan(end.left);
+    expect(el.hasAttribute('has-center')).toBe(true);
+    expect(getComputedStyle(el).borderBottomWidth).toBe('1px');
+  });
+});

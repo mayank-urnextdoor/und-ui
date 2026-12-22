@@ -155,7 +155,8 @@ export class UndSideNav extends UndElement {
       const prev = heading.previousElementSibling;
       heading.toggleAttribute(
         'first-group',
-        !prev || (prev.localName === 'und-side-nav-heading' && prev.getAttribute('variant') === 'title'),
+        !prev ||
+          (prev.localName === 'und-side-nav-heading' && prev.getAttribute('variant') === 'title'),
       );
     }
   };
@@ -507,27 +508,38 @@ export class UndSideNavHeading extends UndElement {
     return html`<slot name="icon"></slot
       ><span class="body"
         ><span class="row"
-          ><slot></slot
-          >${menu
-            ? html`<button
-                id=${this.#menuId}
-                class="menu-button"
-                type="button"
-                aria-label=${this.menuLabel}
-                aria-haspopup="menu"
-                @click=${this.#toggleMenu}
-              >
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
-              </button>`
-            : nothing}</span
-        >${this.subheading
-          ? html`<span class="sub">${this.subheading}</span>`
-          : nothing}</span
-      >${menu
-        ? html`<und-popover for=${this.#menuId} placement="bottom-start" padding="0"
-            ><slot name="menu"></slot
-          ></und-popover>`
-        : nothing}`;
+          ><slot></slot>${
+            menu
+              ? html`<button
+                  id=${this.#menuId}
+                  class="menu-button"
+                  type="button"
+                  aria-label=${this.menuLabel}
+                  aria-haspopup="menu"
+                  @click=${this.#toggleMenu}
+                >
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m4 6 4 4 4-4" />
+                  </svg>
+                </button>`
+              : nothing
+          }</span
+        >${this.subheading ? html`<span class="sub">${this.subheading}</span>` : nothing}</span
+      >${
+        menu
+          ? html`<und-popover for=${this.#menuId} placement="bottom-start" padding="0"
+              ><slot name="menu"></slot
+            ></und-popover>`
+          : nothing
+      }`;
   }
 }
 

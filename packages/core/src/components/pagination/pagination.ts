@@ -340,24 +340,27 @@ export class UndPagination extends UndElement {
           })}
         </li>
       </ul>
-      ${sizes.length
-        ? html`<select
-            part="page-size"
-            class="size-select"
-            aria-label=${this.pageSizeLabel}
-            @change=${(event: Event): void => {
-              const value = Number((event.target as HTMLSelectElement).value);
-              if (this.emit('und-page-size-change', { pageSize: value }, { cancelable: true })) {
-                this.pageSize = value;
-                this.page = 1;
-              }
-            }}
-          >
-            ${sizes.map(
-              (n) => html`<option value=${n} ?selected=${n === toInt(this.pageSize, 0)}>${n}</option>`,
-            )}
-          </select>`
-        : nothing}
+      ${
+        sizes.length
+          ? html`<select
+              part="page-size"
+              class="size-select"
+              aria-label=${this.pageSizeLabel}
+              @change=${(event: Event): void => {
+                const value = Number((event.target as HTMLSelectElement).value);
+                if (this.emit('und-page-size-change', { pageSize: value }, { cancelable: true })) {
+                  this.pageSize = value;
+                  this.page = 1;
+                }
+              }}
+            >
+              ${sizes.map(
+                (n) =>
+                  html`<option value=${n} ?selected=${n === toInt(this.pageSize, 0)}>${n}</option>`,
+              )}
+            </select>`
+          : nothing
+      }
     </nav>`;
   }
 

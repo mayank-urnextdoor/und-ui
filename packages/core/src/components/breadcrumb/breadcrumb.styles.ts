@@ -77,8 +77,6 @@ export const breadcrumbItemStyles = css`
       padding-block: var(--und-space-1, 0.25rem);
     }
 
-
-
     .separator {
       display: inline-flex;
       align-items: center;
