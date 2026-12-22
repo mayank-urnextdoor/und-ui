@@ -720,15 +720,34 @@ export const ${listName} = [${components.map((c) => c.className).join(', ')}] as
 
 // -------------------------------------------------- Svelte 5 (types only)
 
+/**
+ * Renders typed members, merging entries that share a key (a `value`
+ * property next to a `value` attribute reflecting another property) into one
+ * member typed as the union, since a type literal cannot repeat a key.
+ * @param {{ key: string, type: string, doc?: string }[]} entries
+ * @param {string} indent
+ */
+function memberEntries(entries, indent) {
+  /** @type {Map<string, { types: string[], doc: string }>} */
+  const merged = new Map();
+  for (const { key, type, doc: d = '' } of entries) {
+    const seen = merged.get(key);
+    if (!seen) merged.set(key, { types: [type], doc: d });
+    else if (!seen.types.includes(type)) seen.types.push(type);
+  }
+  return [...merged]
+    .map(([key, { types, doc: d }]) => `${d}${indent}${key}?: ${types.join(' | ')};\n`)
+    .join('');
+}
+
 /** @param {Component} c */
 function attributeEntries(c) {
   return c.props
     .filter((p) => p.attribute && p.attribute !== p.name)
-    .map(
-      (p) =>
-        `      ${quoteKey(/** @type {string} */ (p.attribute))}?: ${p.isBoolean ? 'boolean' : propType(c, p)};\n`,
-    )
-    .join('');
+    .map((p) => ({
+      key: quoteKey(/** @type {string} */ (p.attribute)),
+      type: p.isBoolean ? 'boolean' : propType(c, p),
+    }));
 }
 
 /**
@@ -744,9 +763,17 @@ export function svelte(components, options = {}) {
   const elements = components
     .map(
       (c) => `    '${c.tagName}': Omit<SvelteHTMLAttributes<${elementAlias(c)}>, ${omitted(c)}> & {
-${c.props.map((p) => `${doc(p.description, '      ')}      ${p.name}?: ${propType(c, p)};\n`).join('')}${attributeEntries(c)}${c.events
-        .map((e) => `      'on${e.name}'?: (event: ${e.type}) => void;\n`)
-        .join('')}    };`,
+${memberEntries(
+  [
+    ...c.props.map((p) => ({
+      key: p.name,
+      type: propType(c, p),
+      doc: doc(p.description, '      '),
+    })),
+    ...attributeEntries(c),
+  ],
+  '      ',
+)}${c.events.map((e) => `      'on${e.name}'?: (event: ${e.type}) => void;\n`).join('')}    };`,
     )
     .join('\n');
   return {
@@ -781,14 +808,17 @@ export function solid(components, options = {}) {
   const elements = components
     .map(
       (c) => `      '${c.tagName}': SolidJSX.HTMLAttributes<${elementAlias(c)}> & {
-${c.props
-  .map((p) => {
-    const attr = p.attribute ?? p.name;
-    return `${doc(p.description, '        ')}        ${quoteKey(attr)}?: ${p.isBoolean ? 'boolean' : propType(c, p)};\n        'prop:${p.name}'?: ${propType(c, p)};\n`;
-  })
-  .join(
-    '',
-  )}${c.events.map((e) => `        'on${e.handler[0]}${e.name.slice(1)}'?: (event: ${e.type}) => void;\n`).join('')}      };`,
+${memberEntries(
+  c.props.flatMap((p) => [
+    {
+      key: quoteKey(p.attribute ?? p.name),
+      type: p.isBoolean ? 'boolean' : propType(c, p),
+      doc: doc(p.description, '        '),
+    },
+    { key: `'prop:${p.name}'`, type: propType(c, p) },
+  ]),
+  '        ',
+)}${c.events.map((e) => `        'on${e.handler[0]}${e.name.slice(1)}'?: (event: ${e.type}) => void;\n`).join('')}      };`,
     )
     .join('\n');
   return {
