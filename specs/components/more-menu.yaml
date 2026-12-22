@@ -16,6 +16,12 @@ apg: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
 anatomy: [trigger, menu, item, checkboxItem, radioItem, group, separator, submenu]
 
 props:
+  variant:
+    type: enum
+    values: [ghost, secondary]
+    default: ghost
+    attribute: variant
+    description: 'Trigger style: ghost (no fill) or secondary (a muted fill).'
   open:
     type: boolean
     default: false

@@ -22,7 +22,7 @@ export const menuStyles = css`
 
       box-sizing: border-box;
       inset: auto;
-      min-inline-size: var(--und-menu-min-width, 6rem);
+      min-inline-size: max(var(--und-menu-min-width, 0px), var(--_trigger-width, 0px));
       max-inline-size: calc(100vw - 1rem);
       max-block-size: calc(100dvh - 1rem);
       margin: 0;
@@ -48,6 +48,9 @@ export const menuStyles = css`
     }
 
     .menu:popover-open {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
       opacity: 1;
       transition:
         opacity var(--und-motion-menu-enter, 230ms)
@@ -140,7 +143,25 @@ export const menuItemStyles = css`
       flex: 1 1 auto;
     }
 
+    .description {
+      display: block;
+      color: var(--und-fg-muted, #4b5060);
+      font-size: var(--und-text-caption-size, 0.75rem);
+      line-height: 1.4286;
+    }
+
+    :host([variant='destructive']),
+    :host([variant='destructive']) .description {
+      color: var(--und-status-danger-fg, #b3261e);
+    }
+
+    :host([disabled]) .description {
+      color: inherit;
+    }
+
+    /* No box of its own: an empty hint adds no gap. */
     .end {
+      display: contents;
       color: var(--und-fg-muted, #4b5060);
       font-size: 0.875em;
     }
@@ -148,6 +169,17 @@ export const menuItemStyles = css`
     .chevron {
       display: inline-grid;
       flex: none;
+      color: var(--und-fg-muted, #4b5060);
+    }
+
+    /* Leading icons read as secondary, as Astryx Item start content. */
+    ::slotted([slot='start']) {
+      flex: none;
+      color: var(--und-fg-muted, #4b5060);
+    }
+
+    :host([variant='destructive']) ::slotted([slot='start']) {
+      color: inherit;
     }
 
     :host(:dir(rtl)) .chevron {
@@ -186,8 +218,9 @@ export const menuGroupStyles = css`
       padding-block: var(--und-space-1, 0.25rem);
       padding-inline: var(--und-space-2, 0.5rem);
       color: var(--und-fg-muted, #4b5060);
-      font-size: 0.75rem;
-      font-weight: var(--und-font-weight-semibold, 600);
+      font-size: var(--und-text-caption-size, 0.75rem);
+      font-weight: var(--und-font-weight-regular, 400);
+      line-height: 1.25rem;
     }
   }
 `;
