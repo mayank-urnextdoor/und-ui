@@ -93,7 +93,9 @@ export class UndTypeahead extends UndCombobox {
 
   protected override willUpdate(changed: PropertyValues<this>): void {
     super.willUpdate(changed);
-    if (this.open && this.inputValue.trim().length < this.minLength) this.open = false;
+    const typed = this.inputValue.trim().length;
+    const browsing = this.openOnFocus && typed === 0;
+    if (this.open && typed < this.minLength && !browsing) this.open = false;
   }
 
   protected override updated(changed: PropertyValues): void {

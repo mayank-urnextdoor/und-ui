@@ -1,5 +1,6 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
+import { fieldExtraStyles } from '../listbox/field-extras.js';
 import { chevronGlyph, controlBox, listboxStyles } from '../listbox/listbox.styles.js';
 
 /**
@@ -9,6 +10,7 @@ import { chevronGlyph, controlBox, listboxStyles } from '../listbox/listbox.styl
  */
 export const comboboxStyles = [
   listboxStyles,
+  fieldExtraStyles,
   css`
     @layer und.components {
       :host {
@@ -44,6 +46,32 @@ export const comboboxStyles = [
         --_pad: var(--und-input-padding-inline-lg, 1rem);
 
         font-size: var(--und-input-font-size-lg, 1rem);
+      }
+
+      .field {
+        z-index: 1;
+        gap: var(--und-space-2, 0.5rem);
+      }
+
+      .field[data-status='error'] {
+        border-color: var(--und-status-danger-fg, #b81e27);
+      }
+
+      .field[data-status='warning'] {
+        border-color: var(--und-status-warning-fg, #a35200);
+      }
+
+      .field[data-status='success'] {
+        border-color: var(--und-status-success-fg, #18794e);
+      }
+
+      .field[data-status] .toggle {
+        display: none;
+      }
+
+      ::slotted([slot='start']) {
+        flex: none;
+        color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
       }
 
       .field:hover {
@@ -160,6 +188,18 @@ export const comboboxStyles = [
           opacity: 1;
         }
       }
+    }
+  `,
+  // Unlayered, like the shared popup rule it overrides: the listbox carries
+  // the inset, so it is the popup's full surface (as in Astryx).
+  css`
+    .popup {
+      padding: 0;
+    }
+
+    #listbox {
+      padding-block: var(--und-space-1, 0.25rem);
+      padding-inline: calc(var(--und-space-1, 0.25rem) + var(--und-border-width, 1px));
     }
   `,
 ];

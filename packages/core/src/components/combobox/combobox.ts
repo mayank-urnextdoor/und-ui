@@ -22,11 +22,18 @@ import { adoptLightStyles } from '../shared/light-styles.js';
 import {
   createHostParts,
   idrefTargets,
-  syncHostParts,
   watchTargets,
   type HostFieldParts,
 } from '../shared/field-parts.js';
 import { comboboxStyles } from './combobox.styles.js';
+import type { FieldStatusType } from '../form-field/field-helpers.js';
+import {
+  renderStatusIcon,
+  shownStatus,
+  syncLabelParts,
+  syncStatusMessage,
+  type SelectStatusVariant,
+} from '../listbox/field-extras.js';
 
 export type { ListboxOption as ComboboxOption } from '../listbox/listbox.js';
 export type ComboboxFilter = 'contains' | 'starts-with' | 'none';
@@ -122,7 +129,60 @@ export class UndCombobox extends UndElement {
     loadingText: { attribute: 'loading-text' },
     options: { attribute: false },
     inputValue: { attribute: false },
+    openOnFocus: { type: Boolean, attribute: 'open-on-focus', reflect: true },
+    maxResults: { type: Number, attribute: 'max-results' },
+    labelHidden: { type: Boolean, attribute: 'label-hidden', reflect: true },
+    optional: { type: Boolean, reflect: true },
+    status: { reflect: true },
+    statusMessage: { attribute: 'status-message' },
+    statusVariant: { attribute: 'status-variant', reflect: true },
   };
+
+  /**
+   * Opens the list (unfiltered) when the input is clicked or focused with the
+   * pointer, before anything is typed.
+   * @attr open-on-focus
+   */
+  declare openOnFocus: boolean;
+
+  /**
+   * Most options shown at once (0: no limit).
+   * @attr max-results
+   */
+  declare maxResults: number;
+
+  /**
+   * Hides the label (and description) visually; the label stays the
+   * accessible name.
+   * @attr label-hidden
+   */
+  declare labelHidden: boolean;
+
+  /**
+   * Shows an "optional" marker after the label.
+   * @attr optional
+   */
+  declare optional: boolean;
+
+  /**
+   * Non-blocking status: `warning` or `success` (an error is the `error`
+   * property). Colours the border, shows a status icon and `status-message`.
+   * @attr status
+   */
+  declare status: FieldStatusType | undefined;
+
+  /**
+   * Message shown for `status`.
+   * @attr status-message
+   */
+  declare statusMessage: string | undefined;
+
+  /**
+   * Where the status or error message sits: `attached` (default, tucked under
+   * the field), `detached`, or `tooltip` (only the icon).
+   * @attr status-variant
+   */
+  declare statusVariant: SelectStatusVariant;
 
   /**
    * The committed value: the selected option's `value`, or the typed text
@@ -285,6 +345,11 @@ export class UndCombobox extends UndElement {
 
   constructor() {
     super();
+    this.openOnFocus = false;
+    this.maxResults = 0;
+    this.labelHidden = false;
+    this.optional = false;
+    this.statusVariant = 'attached';
     this.value = '';
     this.inputValue = '';
     this.size = 'md';
@@ -430,19 +495,32 @@ export class UndCombobox extends UndElement {
   #visible(): ListboxOption[] {
     const options = this.#all;
     const query = this.#query;
-    if (!query || this.filter === 'none') return options;
+    const limit = (list: ListboxOption[]): ListboxOption[] =>
+      this.maxResults > 0 ? list.slice(0, this.maxResults) : list;
+    if (!query || this.filter === 'none') return limit(options);
     const locale = this.#locale.lang || undefined;
     const needle = query.toLocaleLowerCase(locale);
-    return options.filter((option) => {
-      const label = option.label.toLocaleLowerCase(locale);
-      return this.filter === 'starts-with' ? label.startsWith(needle) : label.includes(needle);
-    });
+    return limit(
+      options.filter((option) => {
+        const label = option.label.toLocaleLowerCase(locale);
+        return this.filter === 'starts-with' ? label.startsWith(needle) : label.includes(needle);
+      }),
+    );
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('label')) this.#labelText = this.label || this.#labelText;
     if (this.#nativeError && this.value) this.#nativeError = '';
-    if (changed.has('description') || changed.has('error')) this.#readLight();
+    if (
+      changed.has('description') ||
+      changed.has('error') ||
+      changed.has('status') ||
+      changed.has('statusMessage') ||
+      changed.has('labelHidden') ||
+      changed.has('optional')
+    ) {
+      this.#readLight();
+    }
     if (changed.has('value') && this.#query === null) this.inputValue = this.#labelFor(this.value);
     if (changed.has('open')) {
       if (this.open && this.#isDisabled) this.open = false;
@@ -496,19 +574,28 @@ export class UndCombobox extends UndElement {
 
   /** Label, description and error as light-DOM parts, created on first use. */
   #syncParts(): void {
-    if (!this.#parts && (this.label || this.description || this.error || this.#nativeError)) {
+    if (
+      !this.#parts &&
+      (this.label || this.description || this.error || this.#nativeError || this.statusMessage)
+    ) {
       this.#parts = createHostParts(this);
     }
     if (!this.#parts) return;
     this.id ||= createId('und-combobox');
-    const error = this.error || this.#nativeError;
-    syncHostParts(this.#parts, {
-      label: this.label,
-      description: this.description,
-      error: this.label || this.description || this.error ? error : '',
-      marker: this.required ? 'required' : undefined,
+    const error = this.#statusError;
+    syncLabelParts(this.#parts, {
+      label: this.labelHidden ? undefined : this.label,
+      description: this.labelHidden ? undefined : this.description,
+      marker: this.required ? 'required' : this.optional ? 'optional' : undefined,
       forId: this.id,
     });
+    syncStatusMessage(
+      this.#parts,
+      error,
+      shownStatus(error, this.status),
+      this.statusMessage ?? '',
+      this.statusVariant,
+    );
   }
 
   #setValue(value: string): void {
@@ -656,6 +743,15 @@ export class UndCombobox extends UndElement {
     this.#commitText();
   };
 
+  get #statusError(): string {
+    return this.label || this.description || this.error ? this.error || this.#nativeError : '';
+  }
+
+  #onInputClick = (): void => {
+    if (this.#isDisabled || !this.openOnFocus || this.open) return;
+    this.#openAt(1);
+  };
+
   #onToggleClick = (): void => {
     if (this.#isDisabled) return;
     if (this.open) this.open = false;
@@ -689,8 +785,10 @@ export class UndCombobox extends UndElement {
       : visible.length === 0
         ? this.noResultsText
         : '';
+    const status = shownStatus(this.#statusError, this.status);
     return html`<slot name="label"></slot><slot name="description"></slot>
-      <div part="base" class="field" ?data-disabled=${disabled}>
+      <div part="base" class="field" ?data-disabled=${disabled} data-status=${status ?? nothing}>
+        <slot name="start"></slot>
         <input
           id="input"
           part="input"
@@ -716,8 +814,12 @@ export class UndCombobox extends UndElement {
           @compositionend=${this.#onCompositionEnd}
           @keydown=${this.#onKeydown}
           @focusout=${this.#onFocusOut}
+          @click=${this.#onInputClick}
         />
-        ${this.loading ? html`<span class="spinner" aria-hidden="true"></span>` : nothing}
+        ${this.loading ? html`<span class="spinner" aria-hidden="true"></span>` : nothing}${renderStatusIcon(
+          status,
+          this.statusVariant === 'tooltip' ? (this.statusMessage ?? '') : '',
+        )}
         <span
           part="toggle"
           class="toggle"
