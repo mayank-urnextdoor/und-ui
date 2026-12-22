@@ -179,7 +179,14 @@
 
   .und-field__error-prefix,
   .und-field__label--hidden,
-  .und-field--label-hidden > :is(.und-field__label, .und-field__description),
+  .und-field--label-hidden
+    > :is(
+      .und-field__label,
+      .und-checkbox__label,
+      .und-radio__label,
+      .und-switch__label,
+      .und-field__description
+    ),
   .und-field--label-hidden > .und-field__label-row:not(:focus-within) {
     position: absolute;
     inline-size: 1px;
