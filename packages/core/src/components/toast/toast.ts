@@ -114,6 +114,7 @@ export class UndToast extends UndElement {
   #drag: { id: number; x: number; dx: number; moved: boolean } | undefined;
   #suppressClick = false;
   #hasAction = false;
+  #hasDescription = false;
 
   constructor() {
     super();
@@ -271,6 +272,14 @@ export class UndToast extends UndElement {
     }
   };
 
+  #onDescriptionSlotChange = (event: Event): void => {
+    const nodes = (event.target as HTMLSlotElement).assignedNodes({ flatten: true });
+    this.#hasDescription = nodes.some(
+      (node) => node.nodeType === Node.ELEMENT_NODE || Boolean(node.textContent?.trim()),
+    );
+    this.requestUpdate();
+  };
+
   #onActionSlotChange = (event: Event): void => {
     this.#hasAction = (event.target as HTMLSlotElement).assignedElements().length > 0;
     this.requestUpdate();
@@ -279,9 +288,11 @@ export class UndToast extends UndElement {
   protected override render(): TemplateResult {
     return html`<div part="base" class="toast">
       <slot name="icon"></slot>
-      <div class="content">
+      <div class="content ${this.#hasDescription ? 'described' : ''}">
         <div part="title" class="title"><slot name="label">${this.label}</slot></div>
-        <div part="description" class="description"><slot></slot></div>
+        <div part="description" class="description">
+          <slot @slotchange=${this.#onDescriptionSlotChange}></slot>
+        </div>
       </div>
       <div class="end">
         <div part="actions" class="actions" ?hidden=${!this.#hasAction}>
