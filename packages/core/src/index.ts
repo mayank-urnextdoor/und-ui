@@ -66,6 +66,8 @@ export * from './components/toolbar/toolbar.js';
 export * from './components/token/token.js';
 export * from './components/tokenizer/tokenizer.js';
 export * from './components/multi-select/multi-select.js';
+export * from './components/complex-select/complex-select.js';
+export * from './components/transfer-list/transfer-list.js';
 export * from './components/typeahead/typeahead.js';
 export * from './components/stack/stack.js';
 export * from './components/grid/grid.js';

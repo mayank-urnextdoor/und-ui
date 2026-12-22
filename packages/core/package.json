@@ -320,6 +320,14 @@
       "types": "./dist/multi-select.d.ts",
       "default": "./dist/multi-select.js"
     },
+    "./complex-select.js": {
+      "types": "./dist/complex-select.d.ts",
+      "default": "./dist/complex-select.js"
+    },
+    "./transfer-list.js": {
+      "types": "./dist/transfer-list.d.ts",
+      "default": "./dist/transfer-list.js"
+    },
     "./token.js": {
       "types": "./dist/token.d.ts",
       "default": "./dist/token.js"

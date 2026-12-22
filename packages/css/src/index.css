@@ -54,6 +54,8 @@
 @import url('./components/stepper.css');
 @import url('./components/toolbar.css');
 @import url('./components/multi-select.css');
+@import url('./components/complex-select.css');
+@import url('./components/transfer-list.css');
 @import url('./components/token.css');
 @import url('./components/stack.css');
 @import url('./components/grid.css');

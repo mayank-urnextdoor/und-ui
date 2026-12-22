@@ -1,0 +1,67 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
+/*
+ * .und-complex-select: the CSS-only twin of <und-complex-select>, built on
+ * <details>: the summary is the select-style trigger and the content opens
+ * below it in the page flow (no JavaScript, so no floating layer).
+ *
+ *   <details class="und-complex-select">
+ *     <summary>Apple · Juicy</summary>
+ *     <div class="und-complex-select__popup">…your controls…</div>
+ *   </details>
+ */
+@layer und.components {
+  .und-complex-select {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--und-space-1, 0.25rem);
+    max-inline-size: 100%;
+  }
+
+  .und-complex-select > summary {
+    --_pad: var(--und-input-padding-inline, var(--und-control-padding-x, 0.75rem));
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-block-size: var(--und-input-height, var(--und-size-element-md, 2rem));
+    min-inline-size: var(--und-input-min-inline-size, 10rem);
+    padding-inline: var(--_pad) calc(var(--_pad) + 1.5rem);
+    border: var(--und-border-width, 1px) solid
+      var(--und-input-border-color, var(--und-border-control, #80838d));
+    border-radius: var(--und-input-radius, var(--und-radius-control, 0.375rem));
+    background-color: var(--und-input-bg, var(--und-bg-surface, #fff));
+    color: var(--und-fg-default, #1c2024);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .und-complex-select > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .und-complex-select > summary::after {
+    position: absolute;
+    inset-inline-end: var(--_pad);
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    border-block-end: 1.5px solid currentcolor;
+    border-inline-end: 1.5px solid currentcolor;
+    color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
+    content: '';
+    transform: translateY(-25%) rotate(45deg);
+  }
+
+  .und-complex-select > summary:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: 2px;
+  }
+
+  .und-complex-select__popup {
+    padding: var(--und-space-2, 0.5rem);
+    border-radius: var(--und-radius-container, 0.75rem);
+    background: var(--und-bg-raised, #fff);
+    box-shadow: var(--und-shadow-1, 0 2px 4px #0000000d, 0 4px 8px #0000001a);
+  }
+}
