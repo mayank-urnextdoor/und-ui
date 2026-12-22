@@ -71,13 +71,17 @@ export class UndLayout extends UndElement {
   static override styles = css`
     @layer und.components {
       :host {
-        --_pad: var(--und-layout-padding, var(--und-space-4, 1rem));
+        --_pad: var(--und-layout-padding, var(--und-container-inset, var(--und-space-4, 1rem)));
+        --_bleed: var(--und-container-inset, 0px);
         --_cw: var(--und-layout-content-width, 100%);
         --_line: var(--und-layout-divider-color, var(--und-border-subtle, #d9d9e0));
 
         display: block;
         min-inline-size: 0;
-        block-size: 100%;
+        min-block-size: 0;
+        /* Inside a card (or section) the layout escapes its padding and reads it as the region inset. */
+        margin: calc(-1 * var(--_bleed));
+        block-size: calc(100% + 2 * var(--_bleed));
       }
 
       :host([hidden]) {
@@ -86,7 +90,7 @@ export class UndLayout extends UndElement {
 
       :host([height='auto']) {
         block-size: auto;
-        min-block-size: 100%;
+        min-block-size: calc(100% + 2 * var(--_bleed));
       }
 
       ${spaceRules((step) => `:host([padding='${step}'])`, '--_pad')}
@@ -97,6 +101,7 @@ export class UndLayout extends UndElement {
       }
 
       .layout {
+        --und-container-inset: 0px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;

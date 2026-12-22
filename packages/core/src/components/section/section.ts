@@ -68,6 +68,7 @@ export class UndSection extends UndElement {
 
       .section {
         --_bg: var(--und-bg-surface, #fff);
+        --und-container-inset: var(--und-section-padding, var(--und-space-5, 1.25rem));
 
         display: flex;
         flex-direction: column;

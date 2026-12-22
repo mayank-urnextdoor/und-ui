@@ -121,4 +121,16 @@ describe('und-timer', () => {
     await el.updateComplete;
     expect(getComputedStyle(el.shadowRoot!.querySelector('time')!).direction).toBe('ltr');
   });
+
+  it('formats elapsed time as text or as a clock and counts from start-time', async () => {
+    const start = String(Date.now() - 3_753_000);
+    const el = await fixture<UndTimer>(
+      html`<und-timer start-time=${start} format="elapsed"></und-timer>`,
+    );
+    await el.updateComplete;
+    await vi.waitFor(() => expect(text(el)).toBe('1h 02m'));
+    el.format = 'clock';
+    await el.updateComplete;
+    await vi.waitFor(() => expect(text(el)).toMatch(/^1:02:3\d$/));
+  });
 });

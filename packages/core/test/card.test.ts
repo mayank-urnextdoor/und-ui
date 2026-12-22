@@ -115,4 +115,16 @@ describe('und-card', () => {
     );
     await expectNoAxeViolations(wrapper);
   });
+
+  it('takes a space-step padding and a tinted variant', async () => {
+    const el = await fixture<UndCard>(
+      html`<und-card padding="5" variant="blue"><span slot="heading">A</span>Body</und-card>`,
+    );
+    const base = getComputedStyle(part(el, 'base'));
+    expect(base.paddingTop).toBe('19px');
+    expect(base.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    el.setAttribute('padding', '0');
+    await el.updateComplete;
+    expect(getComputedStyle(part(el, 'base')).paddingTop).toBe('0px');
+  });
 });

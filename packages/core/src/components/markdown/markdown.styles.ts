@@ -153,14 +153,11 @@ export const markdownStyles = css`
     .und-markdown__code-block {
       box-sizing: border-box;
       max-inline-size: 100%;
-      padding: var(
-        --und-markdown-code-padding,
-        var(--und-space-3, 0.75rem) var(--und-space-4, 1rem)
-      );
+      padding: var(--und-markdown-code-padding, var(--und-space-4, 1rem));
       overflow: auto;
       border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
       border-radius: var(--und-radius-element, 0.5rem);
-      background: var(--und-bg-subtle, #f4f5f7);
+      background: var(--und-bg-surface, #fff);
       color: var(--und-fg-default, #1b1d22);
       font-size: 1em;
       line-height: 1.4286;
@@ -192,8 +189,7 @@ export const markdownStyles = css`
     .und-markdown__quote {
       margin-inline: 0;
       padding-inline-start: var(--und-space-4, 1rem);
-      border-inline-start: var(--und-border-width-thick, 2px) solid
-        var(--und-border-default, #b9bdc7);
+      border-inline-start: var(--und-border-width, 1px) solid var(--und-border-default, #b9bdc7);
       color: var(--und-fg-muted, #4a5059);
     }
 

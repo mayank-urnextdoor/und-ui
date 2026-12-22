@@ -6,6 +6,8 @@ import { isServer } from '../../utils/ssr-safe.js';
 import { timerStyles } from './timer.styles.js';
 
 export type TimerMode = 'elapsed' | 'countdown';
+/** `digital` is 05:09 or 01:05:09; `clock` is 5:09 or 1:05:09; `elapsed` is 5m 09s or 1h 05m. */
+export type TimerFormat = 'digital' | 'clock' | 'elapsed';
 
 export interface TimerTickDetail {
   /** Whole seconds elapsed. */
@@ -41,6 +43,8 @@ export class UndTimer extends UndElement {
   static override properties = {
     mode: { reflect: true },
     duration: { type: Number },
+    startTime: { attribute: 'start-time' },
+    format: { reflect: true },
     autostart: { type: Boolean },
     label: {},
     completeLabel: { attribute: 'complete-label' },
@@ -60,6 +64,20 @@ export class UndTimer extends UndElement {
    * @attr duration
    */
   declare duration: number;
+
+  /**
+   * Counts up from this moment (an ISO 8601 string or epoch milliseconds) and
+   * starts on its own, so `elapsed` shows the time since then.
+   * @attr start-time
+   */
+  declare startTime: string | undefined;
+
+  /**
+   * Text format: `digital` (default, `05:09`), `clock` (`5:09`, `1:05:09`) or
+   * `elapsed` (`5m 09s`, `1h 05m`).
+   * @attr format
+   */
+  declare format: TimerFormat;
 
   /**
    * Starts when connected.
@@ -98,6 +116,7 @@ export class UndTimer extends UndElement {
     super();
     this.mode = 'elapsed';
     this.duration = 0;
+    this.format = 'digital';
     this.autostart = false;
     this.label = 'Timer';
     this.completeLabel = 'Time is up';
@@ -220,6 +239,15 @@ export class UndTimer extends UndElement {
     const h = Math.floor(totalSeconds / 3600);
     const m = Math.floor((totalSeconds % 3600) / 60);
     const s = totalSeconds % 60;
+    if (this.format === 'clock') {
+      return h > 0
+        ? `${String(h)}:${nf.format(m)}:${nf.format(s)}`
+        : `${String(m)}:${nf.format(s)}`;
+    }
+    if (this.format === 'elapsed') {
+      if (h > 0) return `${String(h)}h ${nf.format(m)}m`;
+      return m > 0 ? `${String(m)}m ${nf.format(s)}s` : `${String(s)}s`;
+    }
     const mmss = `${nf.format(m)}:${nf.format(s)}`;
     return h > 0 ? `${nf.format(h)}:${mmss}` : mmss;
   }
@@ -232,6 +260,16 @@ export class UndTimer extends UndElement {
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('startTime') && this.startTime !== undefined && this.startTime !== '') {
+      const parsed = /^\d+$/.test(this.startTime)
+        ? Number(this.startTime)
+        : Date.parse(this.startTime);
+      if (Number.isFinite(parsed)) {
+        this.#accumulated = Math.max(0, Date.now() - parsed);
+        this.shown = this.#seconds();
+        if (!this.running && !isServer) this.start();
+      }
+    }
     if ((changed.has('mode') || changed.has('duration')) && !this.running) {
       this.shown = this.#seconds();
     }
