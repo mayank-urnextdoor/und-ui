@@ -805,6 +805,8 @@
     "./dist/timer.js",
     "./dist/cdn/**",
     "./dist/multi-select.js",
+    "./dist/complex-select.js",
+    "./dist/transfer-list.js",
     "./dist/token.js",
     "./dist/tokenizer.js",
     "./dist/typeahead.js",
