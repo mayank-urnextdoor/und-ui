@@ -218,8 +218,9 @@ export const topNavMenuStyles = css`
       inset-inline-start: 0;
       z-index: var(--und-z-dropdown, 10);
       min-inline-size: var(--und-top-nav-panel-min-width, 14rem);
-      max-inline-size: 100vw;
-      padding: var(--und-top-nav-panel-padding, var(--und-space-1, 0.25rem));
+      inline-size: max-content;
+      max-inline-size: min(24rem, 100vw);
+      padding: var(--und-top-nav-panel-padding, var(--und-space-2, 0.5rem));
       border: var(--und-top-nav-panel-border-width, 0) solid var(--und-border-subtle, #d9dbe3);
       border-radius: var(--und-top-nav-panel-radius, var(--und-radius-container, 0.75rem));
       background: var(--und-bg-raised, #fff);
@@ -237,7 +238,7 @@ export const topNavMenuStyles = css`
     .body {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: var(--und-space-4, 1rem);
     }
 
     :host([variant='mega']) .panel {
@@ -260,8 +261,8 @@ export const topNavMenuStyles = css`
     }
 
     :host([variant='mega']) ::slotted(*) {
-      flex: 1 1 var(--und-top-nav-mega-column-min, 15rem);
-      min-inline-size: 0;
+      flex: 1 1 auto;
+      min-inline-size: var(--und-top-nav-mega-column-min, 12rem);
     }
 
     .featured {
@@ -270,14 +271,12 @@ export const topNavMenuStyles = css`
 
     :host([variant='mega']) .featured.has-content {
       display: block;
-      padding: var(--und-top-nav-mega-padding, 1.5rem);
-      border-radius: var(--und-top-nav-panel-radius, var(--und-radius-container, 0.75rem));
-      background: var(--und-bg-subtle, #f3f4f7);
+      padding: 0;
     }
 
     @media (min-width: 48em) {
       :host([variant='mega']) .layout.has-featured {
-        grid-template-columns: minmax(0, 1fr) var(--und-top-nav-featured-width, 16rem);
+        grid-template-columns: minmax(0, 1fr) var(--und-top-nav-featured-width, 18.5rem);
       }
     }
 
@@ -422,12 +421,8 @@ export const topNavMenuItemStyles = css`
       display: none;
     }
 
-    ::slotted([slot='icon']) {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
-    }
-
     .text {
+      gap: var(--und-space-1, 0.25rem);
       display: flex;
       flex-direction: column;
       min-inline-size: 0;
@@ -442,7 +437,7 @@ export const topNavMenuItemStyles = css`
     .description {
       color: var(--und-fg-muted, #474747);
       font-size: var(--und-text-caption-size, 0.75rem);
-      line-height: 1.3333;
+      line-height: 1.6667;
     }
 
     @media (pointer: coarse) {
@@ -462,9 +457,13 @@ export const topNavMenuItemStyles = css`
 export const topNavFeaturedStyles = css`
   @layer und.components {
     :host {
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
       gap: var(--und-space-3, 0.75rem);
+      padding: var(--und-space-4, 1rem);
+      border-radius: var(--und-radius-container, 0.75rem);
+      background: var(--und-bg-canvas, #f1f1f1);
     }
 
     :host([hidden]) {
@@ -491,13 +490,18 @@ export const topNavFeaturedStyles = css`
 
     .description {
       color: var(--und-fg-muted, #474747);
-      font-size: var(--und-text-label-md-size, 0.875rem);
+      font-size: 0.8125rem;
+    }
+
+    .link::after {
+      content: ' →';
     }
 
     .link {
       color: var(--und-fg-default, #000);
-      font-size: var(--und-text-label-md-size, 0.875rem);
+      font-size: 0.8125rem;
       font-weight: 600;
+      text-decoration: none;
     }
 
     .link:focus-visible {

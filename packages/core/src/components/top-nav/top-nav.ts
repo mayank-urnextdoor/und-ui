@@ -278,12 +278,17 @@ export class UndTopNavMenu extends UndElement {
   /** A mega panel starts at the bar's start edge and is as wide as the bar at most. */
   #alignMega(): void {
     const bar = this.closest('und-top-nav');
-    if (!bar) return;
+    const panel = this.renderRoot.querySelector<HTMLElement>('.panel');
+    if (!bar || !panel) return;
+    // The panel's containing block is not this element, so measure from where
+    // the panel sits with no offset.
+    this.style.setProperty('--_mega-offset', '0px');
     const b = bar.getBoundingClientRect();
-    const h = this.getBoundingClientRect();
+    const p = panel.getBoundingClientRect();
     const rtl = getComputedStyle(this).direction === 'rtl';
-    this.style.setProperty('--_mega-offset', `${rtl ? h.right - b.right : b.left - h.left}px`);
-    this.style.setProperty('--_mega-max', `${b.width}px`);
+    this.style.setProperty('--_mega-offset', `${rtl ? p.right - b.right : b.left - p.left}px`);
+    const room = bar.parentElement?.getBoundingClientRect().width ?? b.width;
+    this.style.setProperty('--_mega-max', `${Math.max(b.width, Math.min(848, room))}px`);
   }
 
   #request(open: boolean): void {
