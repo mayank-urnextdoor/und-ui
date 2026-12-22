@@ -132,7 +132,20 @@ export const markdownStyles = css`
       outline-offset: var(--und-focus-ring-offset, 2px);
     }
 
-    .und-markdown__inline-code,
+    .und-markdown__inline-code {
+      padding: 0 var(--und-space-1, 0.25rem);
+      border-radius: var(--und-radius-sm, 0.25rem);
+      background: var(--und-bg-muted, #eceef2);
+      font-family: var(--und-typeface-code, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
+      font-size: 1em;
+      word-break: break-word;
+    }
+
+    td .und-markdown__inline-code,
+    th .und-markdown__inline-code {
+      word-break: normal;
+    }
+
     und-code-block.und-markdown__code-block {
       display: block;
       max-inline-size: 100%;
