@@ -32,7 +32,9 @@ export class UndIconButton extends UndButton {
 
           inline-size: var(--_height);
           padding-inline: 0;
-          font-size: var(--und-icon-button-icon-size, var(--und-size-icon-md, 1.25rem));
+          --_icon: var(--und-icon-button-icon-size, 1rem);
+
+          font-size: var(--_icon);
           line-height: 1;
         }
 
@@ -40,19 +42,18 @@ export class UndIconButton extends UndButton {
           --_height: var(--und-icon-button-size-sm, var(--und-size-element-sm, 1.75rem));
 
           padding-inline: 0;
-          font-size: var(--und-icon-button-icon-size-sm, var(--und-size-icon-sm, 1rem));
+          --_icon: var(--und-icon-button-icon-size-sm, 1rem);
+
+          font-size: var(--_icon);
         }
 
         :host([size='lg']) .button {
           --_height: var(--und-icon-button-size-lg, var(--und-size-element-lg, 2.25rem));
 
           padding-inline: 0;
-          font-size: var(--und-icon-button-icon-size-lg, var(--und-size-icon-lg, 1.5rem));
-        }
+          --_icon: var(--und-icon-button-icon-size-lg, 1.25rem);
 
-        ::slotted(svg) {
-          inline-size: 1em;
-          block-size: 1em;
+          font-size: var(--_icon);
         }
 
         @media (pointer: coarse) {

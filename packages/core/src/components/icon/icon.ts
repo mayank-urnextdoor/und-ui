@@ -118,19 +118,19 @@ export class UndIcon extends UndElement {
       }
 
       :host([tone='primary']) .svg {
-        --_color: var(--und-fg-default, #0a1317);
+        --_color: var(--und-icon-default, var(--und-fg-default, #0a1317));
       }
 
       :host([tone='secondary']) .svg {
-        --_color: var(--und-fg-subtle, #4e606f);
+        --_color: var(--und-icon-muted, var(--und-fg-subtle, #4e606f));
       }
 
       :host([tone='tertiary']) .svg {
-        --_color: var(--und-fg-subtle, #4e606f);
+        --_color: var(--und-icon-muted, var(--und-fg-subtle, #4e606f));
       }
 
       :host([tone='disabled']) .svg {
-        --_color: var(--und-fg-disabled, #a4b0bc);
+        --_color: var(--und-icon-disabled, var(--und-fg-disabled, #a4b0bc));
       }
 
       :host([tone='accent']) .svg {
@@ -138,63 +138,63 @@ export class UndIcon extends UndElement {
       }
 
       :host([tone='info']) .svg {
-        --_color: var(--und-status-info-fg, #042f97);
+        --_color: var(--und-status-info-icon, var(--und-status-info-fg, #042f97));
       }
 
       :host([tone='success']) .svg {
-        --_color: var(--und-status-success-fg, #09441f);
+        --_color: var(--und-status-success-icon, var(--und-status-success-fg, #09441f));
       }
 
       :host([tone='warning']) .svg {
-        --_color: var(--und-status-warning-fg, #753f07);
+        --_color: var(--und-status-warning-icon, var(--und-status-warning-fg, #753f07));
       }
 
       :host([tone='danger']) .svg {
-        --_color: var(--und-status-danger-fg, #7b0210);
+        --_color: var(--und-status-danger-icon, var(--und-status-danger-fg, #7b0210));
       }
 
       :host([tone='error']) .svg {
-        --_color: var(--und-status-danger-fg, #7b0210);
+        --_color: var(--und-status-danger-icon, var(--und-status-danger-fg, #7b0210));
       }
 
       :host([tone='blue']) .svg {
-        --_color: var(--und-color-blue-9, #0064e0);
+        --_color: var(--und-tone-blue-icon, var(--und-color-blue-9, #0064e0));
       }
 
       :host([tone='red']) .svg {
-        --_color: var(--und-color-red-9, #d31130);
+        --_color: var(--und-tone-red-icon, var(--und-color-red-9, #d31130));
       }
 
       :host([tone='green']) .svg {
-        --_color: var(--und-color-green-9, #0d8626);
+        --_color: var(--und-tone-green-icon, var(--und-color-green-9, #0d8626));
       }
 
       :host([tone='gray']) .svg {
-        --_color: var(--und-color-gray-11, #4e606f);
+        --_color: var(--und-tone-gray-icon, var(--und-color-gray-11, #4e606f));
       }
 
       :host([tone='cyan']) .svg {
-        --_color: var(--und-color-teal-9, #00acc1);
+        --_color: var(--und-tone-cyan-icon, var(--und-color-teal-9, #00acc1));
       }
 
       :host([tone='teal']) .svg {
-        --_color: var(--und-color-teal-10, #009688);
+        --_color: var(--und-tone-teal-icon, var(--und-color-teal-10, #009688));
       }
 
       :host([tone='yellow']) .svg {
-        --_color: var(--und-color-amber-9, #fbc02d);
+        --_color: var(--und-tone-yellow-icon, var(--und-color-amber-9, #fbc02d));
       }
 
       :host([tone='orange']) .svg {
-        --_color: var(--und-color-saffron-9, #e9690b);
+        --_color: var(--und-tone-orange-icon, var(--und-color-saffron-9, #e9690b));
       }
 
       :host([tone='pink']) .svg {
-        --_color: var(--und-color-pink-9, #c2185b);
+        --_color: var(--und-tone-pink-icon, var(--und-color-pink-9, #c2185b));
       }
 
       :host([tone='purple']) .svg {
-        --_color: var(--und-color-indigo-9, #5b08d8);
+        --_color: var(--und-tone-purple-icon, var(--und-color-indigo-9, #5b08d8));
       }
 
       :host([filled]) .svg {

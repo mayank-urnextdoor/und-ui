@@ -80,6 +80,16 @@ props:
     attribute: full-width
     description: Stretches to the inline size of the container (rarely useful for icon buttons).
     platforms: [web, css]
+  elevation:
+    type: enum
+    values: [none, low, med, high]
+    attribute: elevation
+    description: Resting shadow depth for a floating button (shadow tokens 1-3); for a floating group set it on the group.
+  iconOnly:
+    type: boolean
+    default: false
+    attribute: icon-only
+    description: Square icon-only button with no inline padding; name it with label.
   toggle:
     type: boolean
     default: false

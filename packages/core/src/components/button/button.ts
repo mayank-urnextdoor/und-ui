@@ -13,6 +13,8 @@ export type ButtonVariant =
 export type ButtonTone = 'neutral' | 'primary' | 'danger' | 'success' | 'warning';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 export type ButtonType = 'button' | 'submit' | 'reset';
+/** Resting shadow depth, for floating buttons. */
+export type ButtonElevation = 'none' | 'low' | 'med' | 'high';
 
 /** Detail of `und-pressed-change`. */
 export interface PressedChangeDetail {
@@ -51,6 +53,8 @@ export interface PressedChangeDetail {
  * @cssprop [--und-button-gap] - Gap between icon slots and label.
  * @cssprop [--und-button-font-size] - Font size (md).
  * @cssprop [--und-button-font-weight] - Font weight.
+ * @cssprop [--und-button-icon-size] - Size of slotted icons (sm and md; 1rem).
+ * @cssprop [--und-button-icon-size-lg] - Size of slotted icons (lg; 1.25rem).
  */
 export class UndButton extends UndElement {
   static override tagName = 'und-button';
@@ -81,6 +85,8 @@ export class UndButton extends UndElement {
     name: { reflect: true },
     value: { reflect: true },
     fullWidth: { type: Boolean, reflect: true, attribute: 'full-width' },
+    elevation: { reflect: true },
+    iconOnly: { type: Boolean, reflect: true, attribute: 'icon-only' },
     toggle: { type: Boolean, reflect: true },
     pressed: { type: Boolean, reflect: true },
     href: {},
@@ -168,6 +174,22 @@ export class UndButton extends UndElement {
   declare fullWidth: boolean;
 
   /**
+   * Resting elevation for a floating button (such as a floating action
+   * button): `low`, `med` or `high` take the matching shadow token. For a
+   * floating group, set `elevation` on `und-button-group` instead.
+   * @attr elevation
+   */
+  declare elevation: ButtonElevation | undefined;
+
+  /**
+   * Draws an icon-only button: square, no inline padding, the icon at the
+   * icon size of the button size. Name it with `label`. (`und-icon-button`
+   * is always icon-only.)
+   * @attr icon-only
+   */
+  declare iconOnly: boolean;
+
+  /**
    * Makes it a toggle button: it exposes `aria-pressed` and flips `pressed`
    * on activation, after a cancelable `und-pressed-change`.
    * @attr toggle
@@ -233,6 +255,7 @@ export class UndButton extends UndElement {
     this.disabledFocusable = false;
     this.loading = false;
     this.fullWidth = false;
+    this.iconOnly = false;
     this.toggle = false;
     this.pressed = false;
   }
@@ -367,11 +390,17 @@ export class UndButton extends UndElement {
   }
 
   #content(): TemplateResult {
-    return html`<slot name="start"></slot><slot></slot><slot name="end"></slot>${
+    return html`${
         this.loading
-          ? html`<span part="spinner" class="spinner" aria-hidden="true"></span>`
+          ? html`<span part="spinner" class="spinner" aria-hidden="true"
+              ><svg viewBox="0 0 14 14">
+                <circle class="track" cx="7" cy="7" r="5"></circle>
+                <circle class="arc" cx="7" cy="7" r="5"></circle></svg
+            ></span>`
           : nothing
-      }`;
+      }<span class="content"
+        ><slot name="start"></slot><slot></slot><slot name="end"></slot
+      ></span>`;
   }
 
   #renderLink(): TemplateResult {

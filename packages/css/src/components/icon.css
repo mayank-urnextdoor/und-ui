@@ -53,19 +53,19 @@
   }
 
   .und-icon--primary {
-    --_color: var(--und-fg-default, #0a1317);
+    --_color: var(--und-icon-default, var(--und-fg-default, #0a1317));
   }
 
   .und-icon--secondary {
-    --_color: var(--und-fg-subtle, #4e606f);
+    --_color: var(--und-icon-muted, var(--und-fg-subtle, #4e606f));
   }
 
   .und-icon--tertiary {
-    --_color: var(--und-fg-subtle, #4e606f);
+    --_color: var(--und-icon-muted, var(--und-fg-subtle, #4e606f));
   }
 
   .und-icon--disabled {
-    --_color: var(--und-fg-disabled, #a4b0bc);
+    --_color: var(--und-icon-disabled, var(--und-fg-disabled, #a4b0bc));
   }
 
   .und-icon--accent {
@@ -73,63 +73,63 @@
   }
 
   .und-icon--info {
-    --_color: var(--und-status-info-fg, #042f97);
+    --_color: var(--und-status-info-icon, var(--und-status-info-fg, #042f97));
   }
 
   .und-icon--success {
-    --_color: var(--und-status-success-fg, #09441f);
+    --_color: var(--und-status-success-icon, var(--und-status-success-fg, #09441f));
   }
 
   .und-icon--warning {
-    --_color: var(--und-status-warning-fg, #753f07);
+    --_color: var(--und-status-warning-icon, var(--und-status-warning-fg, #753f07));
   }
 
   .und-icon--danger {
-    --_color: var(--und-status-danger-fg, #7b0210);
+    --_color: var(--und-status-danger-icon, var(--und-status-danger-fg, #7b0210));
   }
 
   .und-icon--error {
-    --_color: var(--und-status-danger-fg, #7b0210);
+    --_color: var(--und-status-danger-icon, var(--und-status-danger-fg, #7b0210));
   }
 
   .und-icon--blue {
-    --_color: var(--und-color-blue-9, #0064e0);
+    --_color: var(--und-tone-blue-icon, var(--und-color-blue-9, #0064e0));
   }
 
   .und-icon--red {
-    --_color: var(--und-color-red-9, #d31130);
+    --_color: var(--und-tone-red-icon, var(--und-color-red-9, #d31130));
   }
 
   .und-icon--green {
-    --_color: var(--und-color-green-9, #0d8626);
+    --_color: var(--und-tone-green-icon, var(--und-color-green-9, #0d8626));
   }
 
   .und-icon--gray {
-    --_color: var(--und-color-gray-11, #4e606f);
+    --_color: var(--und-tone-gray-icon, var(--und-color-gray-11, #4e606f));
   }
 
   .und-icon--cyan {
-    --_color: var(--und-color-teal-9, #00acc1);
+    --_color: var(--und-tone-cyan-icon, var(--und-color-teal-9, #00acc1));
   }
 
   .und-icon--teal {
-    --_color: var(--und-color-teal-10, #009688);
+    --_color: var(--und-tone-teal-icon, var(--und-color-teal-10, #009688));
   }
 
   .und-icon--yellow {
-    --_color: var(--und-color-amber-9, #fbc02d);
+    --_color: var(--und-tone-yellow-icon, var(--und-color-amber-9, #fbc02d));
   }
 
   .und-icon--orange {
-    --_color: var(--und-color-saffron-9, #e9690b);
+    --_color: var(--und-tone-orange-icon, var(--und-color-saffron-9, #e9690b));
   }
 
   .und-icon--pink {
-    --_color: var(--und-color-pink-9, #c2185b);
+    --_color: var(--und-tone-pink-icon, var(--und-color-pink-9, #c2185b));
   }
 
   .und-icon--purple {
-    --_color: var(--und-color-indigo-9, #5b08d8);
+    --_color: var(--und-tone-purple-icon, var(--und-color-indigo-9, #5b08d8));
   }
 
   .und-icon--filled {

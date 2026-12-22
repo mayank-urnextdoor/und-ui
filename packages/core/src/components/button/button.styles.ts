@@ -52,6 +52,8 @@ export const buttonStyles = css`
       --_ghost: var(--und-button-tone-text, var(--und-fg-default, #000));
       --_ghost-hover: var(--und-bg-hover, #0000000d);
       --_height: var(--und-button-height, var(--und-size-element-md, 2rem));
+      /* Icon size by button size (Astryx): 16px for sm and md, 20px for lg. */
+      --_icon: var(--und-button-icon-size, 1rem);
 
       position: relative;
       box-sizing: border-box;
@@ -188,19 +190,14 @@ export const buttonStyles = css`
       --_ghost-hover: var(--_subtle-hover);
     }
 
-    /* Disabled (native or disabled-focusable); loading keeps its colors. */
+    /* Disabled (native or disabled-focusable): the variant at half opacity (Astryx);
+       loading keeps full strength. */
     .button:disabled,
     .button[aria-disabled='true']:not([aria-busy='true']) {
-      --_n-bg: var(--und-bg-muted, #f1f2f6);
-      --_n-fg: var(--und-fg-disabled, #b2b4bd);
-      --_solid: var(--und-bg-muted, #f1f2f6);
-      --_solid-hover: var(--und-bg-muted, #f1f2f6);
-      --_on: var(--und-fg-disabled, #b2b4bd);
-      --_text: var(--und-fg-disabled, #b2b4bd);
-      --_ghost: var(--und-fg-disabled, #b2b4bd);
-      --_subtle: var(--und-bg-muted, #f1f2f6);
-      --_tone-border: var(--und-border-subtle, #d6d8dd);
+      --_bg-hover: var(--_bg);
+      --_ghost-hover: transparent;
 
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
@@ -237,13 +234,6 @@ export const buttonStyles = css`
       --_fg: var(--und-button-tone-text, var(--und-status-danger-fg-strong, #76000c));
     }
 
-    :host([variant='destructive'])
-      .button:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
-      --_bg: var(--und-bg-muted, #f1f2f6);
-      --_bg-hover: var(--und-bg-muted, #f1f2f6);
-      --_fg: var(--und-fg-disabled, #b2b4bd);
-    }
-
     :host([variant='ghost']) .button,
     :host([variant='link']) .button {
       --_bg: transparent;
@@ -276,6 +266,19 @@ export const buttonStyles = css`
       font-weight: var(--und-font-weight-semibold, 600);
     }
 
+    /* Elevation (floating buttons) */
+    :host([elevation='low']) .button {
+      box-shadow: var(--und-shadow-1, 0 2px 4px #0000000d, 0 4px 8px #0000001a);
+    }
+
+    :host([elevation='med']) .button {
+      box-shadow: var(--und-shadow-2, 0 2px 4px #0000000d, 0 4px 12px #0000001a);
+    }
+
+    :host([elevation='high']) .button {
+      box-shadow: var(--und-shadow-3, 0 4px 6px #0000001a, 0 12px 24px #00000026);
+    }
+
     /* Sizes */
     :host([size='sm']) .button {
       --_height: var(--und-button-height-sm, var(--und-size-element-sm, 1.75rem));
@@ -286,22 +289,83 @@ export const buttonStyles = css`
 
     :host([size='lg']) .button {
       --_height: var(--und-button-height-lg, var(--und-size-element-lg, 2.25rem));
+      --_icon: var(--und-button-icon-size-lg, 1.25rem);
 
-      padding-inline: var(--und-button-padding-inline-lg, 1rem);
-      font-size: var(--und-button-font-size-lg, 0.9375rem);
+      padding-inline: var(--und-button-padding-inline-lg, 0.75rem);
+      font-size: var(--und-button-font-size-lg, 0.875rem);
+    }
+
+    /* Slotted icons take the icon size of the button size; they take no pointer
+       events, so a press on the glyph targets the button. */
+    ::slotted(und-icon) {
+      --und-icon-size: var(--_icon);
+
+      pointer-events: none;
+    }
+
+    ::slotted(svg) {
+      flex: none;
+      inline-size: var(--_icon);
+      block-size: var(--_icon);
+      pointer-events: none;
+    }
+
+    /* Icon-only (Astryx isIconOnly): square, no inline padding. */
+    :host([icon-only]) .button {
+      inline-size: var(--_height);
+      padding-inline: 0;
+      line-height: 1;
     }
 
     .button[aria-busy='true'] {
       cursor: progress;
     }
 
+    /* Loading (Astryx): the content keeps its space and its accessible name but is not
+       painted; a small ring spinner in the button's text color sits over the middle. */
+    .content {
+      display: contents;
+    }
+
+    .button[aria-busy='true'] .content {
+      color: transparent;
+    }
+
+    .button[aria-busy='true'] ::slotted(*) {
+      opacity: 0;
+    }
+
     .spinner {
-      inline-size: 1em;
-      block-size: 1em;
-      border: 2px solid currentcolor;
-      border-inline-end-color: transparent;
-      border-radius: 50%;
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .spinner svg {
+      inline-size: 14px;
+      block-size: 14px;
+      overflow: visible;
       animation: und-button-spin var(--und-motion-spinner, 800ms) linear infinite;
+    }
+
+    .spinner circle {
+      fill: none;
+      stroke: var(--_fg);
+      stroke-width: 2px;
+      stroke-linecap: round;
+    }
+
+    .spinner .track {
+      opacity: 0.3;
+    }
+
+    .spinner .arc {
+      transform: rotate(-90deg);
+      transform-origin: center;
+      transform-box: fill-box;
+      stroke-dasharray: 11.781 19.635;
     }
 
     @keyframes und-button-spin {
@@ -330,7 +394,7 @@ export const buttonStyles = css`
       }
 
       /* No rotation: a slow opacity pulse still shows that work is going on. */
-      .spinner {
+      .spinner svg {
         animation: und-button-pulse var(--und-motion-spinner, 1600ms) ease-in-out infinite;
       }
     }
