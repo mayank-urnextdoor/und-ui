@@ -116,6 +116,7 @@ export * from './components/chat/chat-composer.js';
 export * from './components/chat/chat-layout.js';
 export * from './components/chat/chat-message.js';
 export * from './components/chat/chat-dictation-button.js';
+export * from './components/chat/chat-suggestions.js';
 export * from './components/chat/chat-layout-scroll-button.js';
 export * from './components/chat/chat-composer-drawer.js';
 export * from './components/chat/chat-send-button.js';

@@ -5,6 +5,14 @@ import { isServer, supportsCss } from '../../utils/ssr-safe.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
 import { chatComposerLightStyles, chatComposerStyles } from './chat-composer.styles.js';
 import { CHAT_GLYPHS, chatIcon } from './chat-icons.js';
+import type {
+  ChatComposerEditor,
+  ChatComposerStrings,
+  ChatComposerTokenInfo,
+} from './chat-composer-editor.js';
+import type { ChatComposerToken } from './chat-suggestions.js';
+
+export type { ChatComposerStrings, ChatComposerTokenInfo } from './chat-composer-editor.js';
 
 /** Which key sends: `enter` (Shift+Enter is a newline), `mod-enter` (Ctrl or Cmd+Enter), `none` (button only). */
 export type ChatSendKey = 'enter' | 'mod-enter' | 'none';
@@ -17,7 +25,25 @@ export type ChatComposerStatus = 'error' | 'warning';
 
 export interface ChatSendDetail {
   value: string;
+  /** The inline tokens of the message (token editor only; empty otherwise). */
+  tokens: ChatComposerTokenInfo[];
 }
+
+export interface ChatInputDetail {
+  value: string;
+  tokens: ChatComposerTokenInfo[];
+}
+
+/** Paste threshold used by a bare `paste-as-token` attribute. */
+const PASTE_THRESHOLD = 200;
+
+const pasteConverter = {
+  fromAttribute(value: string | null): number | undefined {
+    if (value === null) return undefined;
+    const number = Number(value);
+    return value.trim() === '' || !Number.isFinite(number) ? PASTE_THRESHOLD : number;
+  },
+};
 
 export interface ChatDictationDetail {
   listening: boolean;
@@ -36,6 +62,17 @@ export interface ChatDictationDetail {
  *
  * `und-send` is cancelable: the composer clears itself after it unless the
  * handler calls `preventDefault()`.
+ *
+ * Inline tokens: add `und-chat-suggestions` children (`trigger="@"` for
+ * mentions, `trigger="/"` for commands) and the input becomes a token
+ * editor (a light-DOM contenteditable, loaded on demand): typing a trigger
+ * opens a listbox of suggestions at the caret (arrows move, Enter or Tab
+ * picks, Escape closes), picking inserts an atomic chip that Backspace
+ * removes whole, and `value` serialises text plus each token's value.
+ * `paste-as-token` turns long pastes into a chip too. The editor is a
+ * combobox (`aria-expanded`, `aria-activedescendant`), never opens a menu
+ * while an IME composes, and reduces pasted or dropped content to plain text.
+ * A consumer-provided `<textarea slot="input">` keeps the plain textarea.
  *
  * The input sits on top and a toolbar below it: `leading` controls at the
  * start (attach, a model picker), `trailing` controls and the round send
@@ -57,8 +94,14 @@ export interface ChatDictationDetail {
  * @slot header-context - Context at the end of the header row (a context-window meter).
  * @slot drawer - A panel tucked behind the top edge (attachments, suggestions).
  * @slot hint - Helper text below the composer.
+ * @slot suggestions-menu - Internal: the suggestions listbox of the token editor (created for you).
  *
- * @fires {CustomEvent<{ value: string }>} und-send - The user sent a message (cancelable).
+ * @fires {CustomEvent<{ value: string, tokens: ChatComposerTokenInfo[] }>} und-send - The user sent a message (cancelable).
+ * @fires {CustomEvent<{ value: string, tokens: ChatComposerTokenInfo[] }>} und-input - The user changed the text or tokens.
+ * @fires {CustomEvent<{ trigger: string, query: string, suggestions: Element, respond: Function }>} und-chat-trigger - A trigger query changed; call `respond(items | Promise)` synchronously to supply the suggestions.
+ * @fires {CustomEvent<{ trigger: string, query: string, item: ChatSuggestion, token: ChatComposerToken, insert: string }>} und-chat-select - A suggestion was picked (cancelable; edit `token` or `insert` to change what is inserted).
+ * @fires {CustomEvent<{ text: string, token: ChatComposerToken }>} und-chat-paste - A paste longer than `paste-as-token` becomes a token (cancelable: pastes as text).
+ * @fires {CustomEvent<{ files: File[] }>} und-chat-files - Files were pasted or dropped on the token editor.
  * @fires {CustomEvent} und-stop - The user pressed the stop-generation button.
  * @fires {CustomEvent<{ listening: boolean }>} und-dictation - The user toggled dictation; `listening` is the requested state (cancelable).
  *
@@ -105,6 +148,9 @@ export class UndChatComposer extends UndElement {
     status: { reflect: true },
     statusMessage: { attribute: 'status-message' },
     statusPosition: { attribute: 'status-position', reflect: true },
+    pasteAsToken: { attribute: 'paste-as-token', converter: pasteConverter },
+    strings: { attribute: false },
+    richEmpty: { state: true, attribute: false },
     hasHeader: { state: true, attribute: false },
     bareDrawer: { state: true, attribute: false },
     hasText: { state: true, attribute: false },
@@ -226,6 +272,18 @@ export class UndChatComposer extends UndElement {
    */
   declare statusPosition: 'top' | 'bottom';
 
+  /**
+   * Turns pastes longer than this many characters into a token chip (token
+   * editor). A bare attribute means 200.
+   * @attr paste-as-token
+   */
+  declare pasteAsToken: number | undefined;
+
+  /** Texts of the token editor (listbox name, empty and loading rows, announcements). */
+  declare strings: Partial<ChatComposerStrings>;
+
+  declare private richEmpty: boolean;
+
   declare private hasHeader: boolean;
   declare private bareDrawer: boolean;
   declare private hasText: boolean;
@@ -237,6 +295,11 @@ export class UndChatComposer extends UndElement {
 
   #textarea: HTMLTextAreaElement | undefined;
   #composing = false;
+  #editor: ChatComposerEditor | undefined;
+  #editorLoad: Promise<void> | undefined;
+  #ownTextarea = false;
+  #observer: MutationObserver | undefined;
+  #hidden: HTMLInputElement | undefined;
 
   constructor() {
     super();
@@ -261,27 +324,137 @@ export class UndChatComposer extends UndElement {
     this.bareDrawer = false;
     this.statusPosition = 'bottom';
     this.placeholder = 'Type a message...';
+    this.strings = {};
+    this.richEmpty = true;
   }
 
-  /** The native `<textarea>`. */
+  /** The native `<textarea>` (undefined once the token editor replaced it). */
   get textarea(): HTMLTextAreaElement | undefined {
     return this.#textarea;
   }
 
-  /** The current text. */
+  /** The contenteditable of the token editor (undefined while it is a textarea). */
+  get editable(): HTMLElement | undefined {
+    return this.#editor?.editable;
+  }
+
+  /** The current text; with the token editor, text plus each token's value. */
   get value(): string {
+    if (this.#editor) return this.#editor.value;
     return this.#textarea?.value ?? '';
   }
 
   set value(next: string) {
+    if (this.#editor) {
+      this.#editor.value = next;
+      return;
+    }
     const textarea = this.#ensureTextarea();
     if (!textarea) return;
     textarea.value = next;
     this.#afterChange();
   }
 
+  /** The inline tokens in order (token editor; empty for the textarea). */
+  get tokens(): ChatComposerTokenInfo[] {
+    return this.#editor?.tokens ?? [];
+  }
+
+  /** Inserts a token chip at the caret (token editor); returns its id. */
+  insertToken(token: ChatComposerToken): string | undefined {
+    return this.#editor?.insertToken(token);
+  }
+
+  /** Inserts plain text at the caret. */
+  insertText(text: string): void {
+    if (this.#editor) {
+      this.#editor.insertText(text);
+      return;
+    }
+    const textarea = this.#textarea;
+    if (!textarea || this.disabled) return;
+    textarea.setRangeText(text, textarea.selectionStart, textarea.selectionEnd, 'end');
+    this.#afterChange();
+  }
+
+  /** Replaces a token with its value as editable text. */
+  expandToken(id: string): void {
+    this.#editor?.expandToken(id);
+  }
+
+  /** Removes a token. */
+  removeToken(id: string): void {
+    this.#editor?.removeToken(id);
+  }
+
   override focus(options?: FocusOptions): void {
-    this.#textarea?.focus(options);
+    if (this.#editor) this.#editor.focus(options);
+    else this.#textarea?.focus(options);
+  }
+
+  /** Resolves after the update and, when it is loading, the token editor. */
+  protected override async getUpdateComplete(): Promise<boolean> {
+    const result = await super.getUpdateComplete();
+    if (this.#editorLoad) {
+      await this.#editorLoad;
+      await super.getUpdateComplete();
+    }
+    return result;
+  }
+
+  /** Re-checks whether the token editor is needed (a suggestions child appeared). */
+  refreshInput(): void {
+    this.#maybeUpgrade();
+    this.requestUpdate();
+  }
+
+  #wantsEditor(): boolean {
+    if (this.#ownTextarea || isServer) return false;
+    return (
+      this.pasteAsToken != null ||
+      [...this.children].some((child) => child.localName === 'und-chat-suggestions')
+    );
+  }
+
+  #maybeUpgrade(): void {
+    if (this.#editor || this.#editorLoad || !this.isConnected || !this.#wantsEditor()) return;
+    this.#editorLoad = import('./chat-composer-editor.js').then(
+      ({ ChatComposerEditor, CHAT_COMPOSER_STRINGS }) => {
+        this.#editorLoad = undefined;
+        if (this.#editor || !this.isConnected || !this.#wantsEditor()) return;
+        const textarea = this.#textarea;
+        const hadFocus = textarea != null && textarea === this.ownerDocument.activeElement;
+        const text = textarea?.value ?? this.initialValue ?? '';
+        const editor = new ChatComposerEditor({
+          host: this,
+          isDisabled: () => this.disabled,
+          sendKey: () => this.sendKey,
+          pasteThreshold: () => this.pasteAsToken,
+          maxLength: () => this.maxLength,
+          strings: () => ({ ...CHAT_COMPOSER_STRINGS, ...this.strings }),
+          submit: () => this.submit(),
+          changed: (user) => {
+            this.#afterChange(user);
+          },
+          emit: (name, detail, cancelable) =>
+            this.emit(name as `und-${string}`, detail, { cancelable }),
+        });
+        if (textarea) {
+          textarea.removeEventListener('keydown', this.#onKeydown);
+          textarea.removeEventListener('input', this.#onInput);
+          textarea.remove();
+          this.#textarea = undefined;
+        }
+        this.#editor = editor;
+        editor.sync({ label: this.label, placeholder: this.placeholder, disabled: this.disabled });
+        editor.value = text;
+        if (hadFocus) editor.focus();
+        this.requestUpdate();
+      },
+      () => {
+        this.#editorLoad = undefined;
+      },
+    );
   }
 
   /**
@@ -291,14 +464,22 @@ export class UndChatComposer extends UndElement {
    */
   submit(): boolean {
     const textarea = this.#textarea;
-    if (!textarea || this.#composing) return false;
-    const value = textarea.value;
+    const editor = this.#editor;
+    if ((!textarea && !editor) || this.#composing || editor?.composing) return false;
+    const value = this.value;
     if (this.disabled || this.loading || this.generating || value.trim() === '') return false;
-    const proceed = this.emit<ChatSendDetail>('und-send', { value }, { cancelable: true });
+    const tokens = this.tokens;
+    const proceed = this.emit<ChatSendDetail>('und-send', { value, tokens }, { cancelable: true });
     if (proceed) {
-      textarea.value = '';
-      this.#afterChange();
-      textarea.focus();
+      if (editor) {
+        editor.close();
+        editor.value = '';
+        editor.focus();
+      } else if (textarea) {
+        textarea.value = '';
+        this.#afterChange();
+        textarea.focus();
+      }
     }
     return proceed;
   }
@@ -306,13 +487,27 @@ export class UndChatComposer extends UndElement {
   override connectedCallback(): void {
     super.connectedCallback();
     adoptLightStyles(this, chatComposerLightStyles);
-    this.#ensureTextarea();
+    if (!this.#editor) this.#ensureTextarea();
+    this.#maybeUpgrade();
+    if (!isServer && typeof MutationObserver !== 'undefined') {
+      this.#observer ??= new MutationObserver(() => {
+        this.refreshInput();
+      });
+      this.#observer.observe(this, { childList: true });
+    }
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#observer?.disconnect();
+    this.#editor?.close();
   }
 
   #ensureTextarea(): HTMLTextAreaElement | undefined {
     if (this.#textarea || isServer) return this.#textarea;
     let textarea = this.querySelector<HTMLTextAreaElement>(':scope > textarea');
-    if (!textarea) {
+    if (textarea) this.#ownTextarea = true;
+    else {
       textarea = this.ownerDocument.createElement('textarea');
       textarea.rows = 1;
       this.append(textarea);
@@ -346,14 +541,17 @@ export class UndChatComposer extends UndElement {
   };
 
   #onInput = (): void => {
-    this.#afterChange();
+    this.#afterChange(true);
   };
 
-  #afterChange(): void {
+  #afterChange(user = false): void {
     const textarea = this.#textarea;
-    if (!textarea) return;
-    this.hasText = textarea.value.trim() !== '';
-    this.#grow(textarea);
+    const value = this.value;
+    this.hasText = value.trim() !== '';
+    this.richEmpty = value === '' && this.tokens.length === 0;
+    if (textarea) this.#grow(textarea);
+    if (this.#hidden) this.#hidden.value = value;
+    if (user) this.emit<ChatInputDetail>('und-input', { value, tokens: this.tokens });
   }
 
   /** Fallback auto-grow for engines without `field-sizing` (CSSOM, CSP-safe). */
@@ -388,25 +586,32 @@ export class UndChatComposer extends UndElement {
       if (node instanceof Element && node.matches('button, a, input, select, textarea, [tabindex]'))
         return;
     }
-    this.#textarea?.focus();
+    if (this.#editor) this.#editor.focus(undefined, true);
+    else this.#textarea?.focus();
   };
 
   protected override willUpdate(changed: PropertyValues<this>): void {
-    if (
-      changed.has('initialValue') &&
-      this.initialValue != null &&
-      this.#textarea &&
-      !this.hasText
-    ) {
-      this.#textarea.value = this.initialValue;
-      this.#afterChange();
+    if (changed.has('initialValue') && this.initialValue != null && !this.hasText) {
+      if (this.#editor) this.#editor.value = this.initialValue;
+      else if (this.#textarea) {
+        this.#textarea.value = this.initialValue;
+        this.#afterChange();
+      }
     }
+    if (changed.has('pasteAsToken')) this.#maybeUpgrade();
     if (changed.has('sendKey') && !['enter', 'mod-enter', 'none'].includes(this.sendKey)) {
       this.sendKey = 'enter';
     }
   }
 
   protected override updated(): void {
+    const editor = this.#editor;
+    if (editor) {
+      editor.sync({ label: this.label, placeholder: this.placeholder, disabled: this.disabled });
+      editor.editable.setAttribute('aria-busy', this.loading ? 'true' : 'false');
+      this.#syncHidden();
+      return;
+    }
     const textarea = this.#textarea;
     if (!textarea) return;
     textarea.setAttribute('aria-label', this.label);
@@ -423,6 +628,22 @@ export class UndChatComposer extends UndElement {
     textarea.setAttribute('dir', 'auto');
     textarea.setAttribute('autocomplete', 'off');
     textarea.setAttribute('aria-busy', this.loading ? 'true' : 'false');
+  }
+
+  /** With the token editor, `name` submits the serialised value through a hidden input. */
+  #syncHidden(): void {
+    if (!this.name) {
+      this.#hidden?.remove();
+      this.#hidden = undefined;
+      return;
+    }
+    if (!this.#hidden) {
+      this.#hidden = this.ownerDocument.createElement('input');
+      this.#hidden.type = 'hidden';
+      this.append(this.#hidden);
+    }
+    this.#hidden.name = this.name;
+    this.#hidden.value = this.value;
   }
 
   #slotFlag =
@@ -506,7 +727,13 @@ export class UndChatComposer extends UndElement {
         <div class="attachments ${this.hasAttachments ? 'has-content' : ''}" part="attachments">
           <slot name="attachments" @slotchange=${this.#slotFlag('hasAttachments')}></slot>
         </div>
-        <div class="field"><slot name="input"></slot></div>
+        <div class="field">
+          ${
+            this.#editor && this.richEmpty && this.placeholder
+              ? html`<span class="placeholder" aria-hidden="true">${this.placeholder}</span>`
+              : nothing
+          }<slot name="input"></slot><slot name="suggestions-menu"></slot>
+        </div>
         <div class="footer" part="footer">
           <div class="leading ${this.hasLeading ? 'has-content' : ''}" part="leading">
             <slot name="leading" @slotchange=${this.#slotFlag('hasLeading')}></slot
