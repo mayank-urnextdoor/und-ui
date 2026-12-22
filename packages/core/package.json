@@ -484,6 +484,14 @@
       "types": "./dist/chat-message.d.ts",
       "default": "./dist/chat-message.js"
     },
+    "./chat-tokenized-text.js": {
+      "types": "./dist/chat-tokenized-text.d.ts",
+      "default": "./dist/chat-tokenized-text.js"
+    },
+    "./chat-tool-calls.js": {
+      "types": "./dist/chat-tool-calls.d.ts",
+      "default": "./dist/chat-tool-calls.js"
+    },
     "./chat-system-message.js": {
       "types": "./dist/chat-system-message.d.ts",
       "default": "./dist/chat-system-message.js"
@@ -707,6 +715,8 @@
     "./dist/chat-composer.js",
     "./dist/chat-layout.js",
     "./dist/chat-message.js",
+    "./dist/chat-tokenized-text.js",
+    "./dist/chat-tool-calls.js",
     "./dist/chat-system-message.js",
     "./dist/chat-message-list.js",
     "./dist/chat-message-metadata.js",

@@ -239,6 +239,7 @@ export const chatMessageStyles = css`
 
     :host([variant='system']) .base.composed .main {
       max-inline-size: 90%;
+      text-align: start;
     }
 
     .base.composed .name {

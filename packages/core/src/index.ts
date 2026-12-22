@@ -107,6 +107,8 @@ export * from './components/carousel/carousel.js';
 export * from './components/chat/chat-composer.js';
 export * from './components/chat/chat-layout.js';
 export * from './components/chat/chat-message.js';
+export * from './components/chat/chat-tokenized-text.js';
+export * from './components/chat/chat-tool-calls.js';
 export * from './components/chat/chat-system-message.js';
 export * from './components/chat/chat-message-list.js';
 export * from './components/chat/chat-message-metadata.js';
