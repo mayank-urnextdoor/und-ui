@@ -39,6 +39,8 @@ const strings = createStrings({
   filters: 'Filters',
   text: 'Text',
   searchFor: 'Search for “{text}”',
+  results: '{count} results',
+  result: '1 result',
   fieldsGroup: 'Filter by',
   valuesGroup: 'Values',
   valuePlaceholder: 'Value…',
@@ -97,6 +99,7 @@ const SEARCH_GLYPH = svg`<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"
  * @csspart pending - The field and operator chosen for the filter being built.
  * @csspart input - The text input.
  * @csspart clear - The clear-all button.
+ * @csspart result-count - The result count (with `result-count`).
  * @csspart popup - The suggestions popup.
  * @csspart listbox - The suggestions listbox.
  * @csspart option - Each suggestion.
@@ -140,6 +143,7 @@ export class UndPowerSearch extends UndElement {
     noClear: { type: Boolean, attribute: 'no-clear' },
     contentField: { attribute: 'content-field' },
     maxResults: { type: Number, attribute: 'max-results' },
+    resultCount: { type: Number, attribute: 'result-count' },
     open: { type: Boolean, reflect: true },
     inputValue: { attribute: false },
   };
@@ -209,6 +213,13 @@ export class UndPowerSearch extends UndElement {
    * @attr max-results
    */
   declare maxResults: number;
+
+  /**
+   * Number of results the current filters match, shown at the end of the
+   * field ("5 results"). Unset: nothing is shown.
+   * @attr result-count
+   */
+  declare resultCount: number | undefined;
 
   /**
    * Whether the suggestions are open.
@@ -420,7 +431,12 @@ export class UndPowerSearch extends UndElement {
     for (const field of this.fields) {
       if (count >= limit) break;
       if (!text || this.#matches(text, field.label, field.key, ...(field.aliases ?? []))) {
-        push(field.label, { kind: 'field', field: field.key }, field.group ?? s.fieldsGroup);
+        // The plain field list needs no heading; typed text mixes in values.
+        push(
+          field.label,
+          { kind: 'field', field: field.key },
+          field.group ?? (text ? s.fieldsGroup : undefined),
+        );
         count += 1;
       }
     }
@@ -900,6 +916,16 @@ export class UndPowerSearch extends UndElement {
                 ${strokeIcon(CLOSE_GLYPH)}
               </button>`
             : nothing
+        }${
+          this.resultCount === undefined
+            ? nothing
+            : html`<span part="result-count" class="result-count"
+                >${
+                  this.resultCount === 1
+                    ? s.result
+                    : formatString(s.results, { count: String(this.resultCount) })
+                }</span
+              >`
         }
       </div>
       <div

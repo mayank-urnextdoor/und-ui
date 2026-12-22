@@ -12,6 +12,14 @@ export const powerSearchStyles = [
   listboxStyles,
   css`
     @layer und.components {
+      .result-count {
+        flex: none;
+        margin-inline-end: var(--und-space-1, 0.25rem);
+        color: var(--und-fg-muted, #60646c);
+        font-size: var(--und-text-caption-size, 0.75rem);
+        white-space: nowrap;
+      }
+
       :host {
         display: inline-flex;
         flex-direction: column;
