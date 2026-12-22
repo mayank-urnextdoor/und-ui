@@ -151,10 +151,7 @@ export const calendarStyles = css`
       outline-offset: calc(var(--und-focus-width, 2px) * -1);
     }
 
-    /* Adjacent-month days stay selectable, so they keep full AA contrast (Astryx fades them). */
-    .outside {
-      color: var(--und-fg-muted, #62646e);
-    }
+    /* Adjacent-month days are inactive copies (aria-disabled, never picked), faded like Astryx (.disabled). */
 
     .today {
       box-shadow: inset 0 0 0 1px var(--und-border-default, #d4d4d4);
