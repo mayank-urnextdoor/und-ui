@@ -128,4 +128,22 @@ describe('und-info-tip', () => {
       '@media (pointer: coarse)',
     );
   });
+
+  it('shows on hover like a tooltip (inverted bubble above) and a click pins it', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div style="padding:120px"><und-info-tip label="Help">Text</und-info-tip></div>`,
+    );
+    const el = wrapper.querySelector<UndInfoTip>('und-info-tip')!;
+    await popover(el).updateComplete;
+    await userEvent.hover(trigger(el));
+    await vi.waitFor(() => expect(isOpen(el)).toBe(true));
+    const bubble = popover(el).getBoundingClientRect();
+    expect(bubble.bottom).toBeLessThanOrEqual(trigger(el).getBoundingClientRect().top);
+    expect(getComputedStyle(popover(el)).boxShadow).toBe('none');
+    await userEvent.click(trigger(el));
+    expect(trigger(el).getAttribute('aria-expanded')).toBe('true');
+    await userEvent.unhover(trigger(el));
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    expect(isOpen(el)).toBe(true);
+  });
 });

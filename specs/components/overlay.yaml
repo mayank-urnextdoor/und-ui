@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: overlay
+name: Overlay
+tag: und-overlay
+specVersion: 0.1.0
+summary: Content laid over media, always shown or revealed on hover and focus.
+status:
+  web: experimental
+  css: experimental
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [container, media, scrim, content]
+
+props:
+  scrim:
+    type: enum
+    values: [dark, light, none]
+    default: dark
+    attribute: scrim
+    description: The scrim behind the content. dark puts the content in the dark colour scheme, light in the light one.
+  position:
+    type: enum
+    values: [fill, bottom, top]
+    default: fill
+    attribute: position
+    description: 'Where the content layer sits: the whole media, or a strip at the bottom or top that hugs its content.'
+  align:
+    type: enum
+    values: [start, center, end]
+    default: end
+    attribute: align
+    description: Horizontal alignment of the content; center also centres it vertically in a fill layer.
+  showOn:
+    type: enum
+    values: [always, hover, focus, hover-or-focus]
+    default: always
+    attribute: show-on
+    description: When the content shows. hover also reveals it while focus is inside, so keyboard users reach the actions.
+  open:
+    type: boolean
+    attribute: open
+    description: Controls visibility from code; open="false" hides the content and makes it inert. Unset follows show-on.
+
+slots:
+  default: The media (an image, a video, an und-aspect-ratio).
+  content: What to lay over the media.
+
+states: [enabled]
+
+tokens:
+  scrim.color: bg.overlay
+  motion.fade: duration.fast
+
+a11y:
+  role: none (layout only)
+  name: Not named; the media and the content keep their own names.
+  keyboard: []
+  notes:
+    - Hover-revealed content stays focusable (faded and clipped, not hidden), and focus inside reveals it.
+    - Touch screens cannot hover; content revealed on hover shows on focus there.
+    - open="false" makes the content inert so hidden actions are not reachable.
+    - Reduced motion removes the fade and slide.
+
+platforms:
+  web:
+    element: und-overlay
+    cssClass: .und-overlay
+    notes: The CSS twin is .und-overlay with an .und-overlay__scrim child (set data-und-mode on it) and --bottom, --top, --start, --center, --light, --no-scrim, --hover modifiers.

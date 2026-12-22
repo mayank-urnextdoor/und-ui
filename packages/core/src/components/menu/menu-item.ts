@@ -26,6 +26,7 @@ const ROLES: Record<MenuItemType, string> = {
  *
  * @csspart check - The checkbox or radio indicator.
  * @csspart label - Wraps the label.
+ * @csspart description - The secondary text under the label.
  * @csspart chevron - The submenu indicator.
  *
  * @cssstate checked - A checked checkbox or radio item.
@@ -42,6 +43,8 @@ export class UndMenuItem extends UndElement {
     disabled: { type: Boolean, reflect: true },
     name: { reflect: true },
     keepOpen: { type: Boolean, attribute: 'keep-open' },
+    description: {},
+    variant: { reflect: true },
   };
 
   /**
@@ -82,6 +85,20 @@ export class UndMenuItem extends UndElement {
    */
   declare keepOpen: boolean;
 
+  /**
+   * Secondary text under the label (plain text), announced as the item's
+   * description.
+   * @attr description
+   */
+  declare description: string | undefined;
+
+  /**
+   * `destructive` colours the label, description and icon as a dangerous
+   * action. The hover and focus fill stay neutral.
+   * @attr variant
+   */
+  declare variant: 'default' | 'destructive';
+
   #hasSubmenu = false;
 
   constructor() {
@@ -90,6 +107,7 @@ export class UndMenuItem extends UndElement {
     this.checked = false;
     this.disabled = false;
     this.keepOpen = false;
+    this.variant = 'default';
   }
 
   /** The label text (excluding slotted icons, hints and submenus). */
@@ -123,6 +141,7 @@ export class UndMenuItem extends UndElement {
     setAria(this, 'aria-checked', this.type === 'normal' ? null : String(this.checked));
     setAria(this, 'aria-disabled', this.disabled ? 'true' : null);
     setAria(this, 'aria-haspopup', this.#hasSubmenu ? 'menu' : null);
+    setAria(this, 'aria-description', this.description || null);
     // A slotted submenu is part of the item's subtree: name the item from its
     // own label so the submenu's text does not leak into it.
     if (this.#hasSubmenu) setAria(this, 'aria-label', this.labelText);
@@ -152,7 +171,13 @@ export class UndMenuItem extends UndElement {
 
   protected override render(): TemplateResult {
     return html`${this.#renderCheck()}<slot name="start"></slot>
-      <span part="label" class="label"><slot></slot></span>
+      <span part="label" class="label"
+        ><slot></slot>${
+          this.description
+            ? html`<span part="description" class="description">${this.description}</span>`
+            : nothing
+        }</span
+      >
       <span class="end"><slot name="end"></slot></span>
       ${
         this.#hasSubmenu

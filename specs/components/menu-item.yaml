@@ -16,6 +16,16 @@ apg: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
 anatomy: [check, startIcon, label, endHint, chevron]
 
 props:
+  description:
+    type: string
+    attribute: description
+    description: Secondary text under the label, announced as the item's description.
+  variant:
+    type: enum
+    values: [default, destructive]
+    default: default
+    attribute: variant
+    description: destructive colours the label, description and icon as a dangerous action; the hover fill stays neutral.
   type:
     type: enum
     values: [normal, checkbox, radio]

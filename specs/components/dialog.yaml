@@ -16,6 +16,31 @@ apg: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 anatomy: [backdrop, panel, header, title, description, body, footer, closeButton]
 
 props:
+  purpose:
+    type: enum
+    values: [info, form, required]
+    default: info
+    attribute: purpose
+    description: 'How it can be dismissed: info (Escape, backdrop, close button), form (Escape and close button only) or required (no close button; Escape and backdrop do nothing). An explicit closedby wins.'
+  inline:
+    type: boolean
+    default: false
+    attribute: inline
+    description: Renders the open dialog in the page flow as a static preview (docs, showcases); never modal, never takes focus.
+    platforms: [web]
+  headerDivider:
+    type: boolean
+    default: false
+    attribute: header-divider
+    description: A hairline between the header (title and description) and the body.
+  width:
+    type: string
+    attribute: width
+    description: Preferred width, a CSS length or a number of pixels; overrides size.
+  maxHeight:
+    type: string
+    attribute: max-height
+    description: Maximum height before the body scrolls, a CSS length or a number of pixels (default 75dvh).
   description:
     type: string
     attribute: description
@@ -33,10 +58,10 @@ props:
     description: Modal dialogs make the page inert and lock scrolling. modal="false" gives a non-modal dialog.
   variant:
     type: enum
-    values: [default, alert]
+    values: [default, alert, fullscreen]
     default: default
     attribute: variant
-    description: alert renders role=alertdialog, with no close button and no backdrop dismissal.
+    description: alert renders role=alertdialog, with no close button and no backdrop dismissal; fullscreen fills the viewport (as size=full).
   size:
     type: enum
     values: [sm, md, lg, full]
@@ -55,7 +80,7 @@ props:
   initialFocus:
     type: string
     attribute: initial-focus
-    description: Selector of the element to focus on open (default autofocus, then the first focusable element).
+    description: Selector of the element to focus on open (default an autofocus element, then the title, as Astryx).
     platforms: [web]
   closeLabel:
     type: string
@@ -83,6 +108,7 @@ slots:
   label: Rich title.
   description: Short description, announced with the title.
   footer: Actions.
+  header-end: Content at the end of the header, before the close button (a badge, an action).
 
 states: [open]
 

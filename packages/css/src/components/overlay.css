@@ -1,0 +1,119 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
+/*
+ * .und-overlay: the CSS-only twin of <und-overlay>. Content laid over media.
+ *
+ *   <div class="und-overlay">
+ *     <img src="..." alt="..." />
+ *     <div class="und-overlay__scrim" data-und-mode="dark">Caption</div>
+ *   </div>
+ *
+ * Modifiers on .und-overlay: --bottom / --top (a strip instead of the whole
+ * media), --start / --center (alignment; end is the default), --light /
+ * --no-scrim, and --hover (revealed while hovered or while focus is inside).
+ * Put data-und-mode="dark" (or "light" with --light) on the scrim so its
+ * content uses the matching colour scheme.
+ */
+@layer und.components {
+  .und-overlay {
+    position: relative;
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow: clip;
+    vertical-align: top;
+    border-radius: var(--und-overlay-radius, 0);
+  }
+
+  .und-overlay > :not(.und-overlay__scrim) {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  .und-overlay__scrim {
+    --_fade: var(--und-duration-fast, 175ms);
+
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--und-space-2, 0.5rem);
+    align-items: flex-end;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    padding: var(--und-overlay-padding, var(--und-space-3, 0.75rem));
+    background: var(--und-overlay-scrim, var(--und-bg-overlay, #0b0d1673));
+    color: var(--und-fg-default, #fff);
+    transition:
+      opacity var(--_fade) var(--und-motion-ease-move, cubic-bezier(0.4, 0, 0.2, 1)),
+      visibility var(--_fade) allow-discrete,
+      transform var(--_fade) var(--und-motion-ease-move, cubic-bezier(0.4, 0, 0.2, 1));
+  }
+
+  .und-overlay--light .und-overlay__scrim {
+    background: var(--und-overlay-scrim, color-mix(in srgb, white 60%, transparent));
+  }
+
+  .und-overlay--no-scrim .und-overlay__scrim {
+    background: var(--und-overlay-scrim, transparent);
+  }
+
+  .und-overlay--bottom .und-overlay__scrim {
+    inset: auto 0 0;
+  }
+
+  .und-overlay--top .und-overlay__scrim {
+    inset: 0 0 auto;
+  }
+
+  .und-overlay--start .und-overlay__scrim {
+    align-items: flex-start;
+  }
+
+  .und-overlay--center .und-overlay__scrim {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .und-overlay--hover .und-overlay__scrim {
+    opacity: 0;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  .und-overlay--hover.und-overlay--bottom .und-overlay__scrim {
+    transform: translateY(100%);
+  }
+
+  .und-overlay--hover.und-overlay--top .und-overlay__scrim {
+    transform: translateY(-100%);
+  }
+
+  @media (hover: hover) {
+    .und-overlay--hover:hover .und-overlay__scrim {
+      opacity: 1;
+      clip-path: none;
+      pointer-events: auto;
+      transform: none;
+    }
+  }
+
+  .und-overlay--hover:focus-within .und-overlay__scrim {
+    opacity: 1;
+    clip-path: none;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .und-overlay__scrim {
+      --_fade: 0ms;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .und-overlay__scrim {
+      background: Canvas;
+      color: CanvasText;
+    }
+  }
+}

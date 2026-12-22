@@ -120,19 +120,14 @@ export const toastStyles = css`
       color: var(--und-status-warning-fg, #753f07);
     }
 
+    /* Danger paints the card in the solid danger colour (Astryx error-inverted). */
     :host([tone='danger']:not([variant='surface'])) {
-      --_tone: var(--und-status-danger-icon, #7b0210);
-      --und-button-tone-text: var(--und-status-danger-fg, #7b0210);
-      --und-bg-hover: color-mix(in srgb, var(--und-status-danger-fg, #7b0210) 12%, transparent);
+      --_tone: var(--und-status-danger-on-solid, #fff);
+      --und-button-tone-text: var(--und-status-danger-on-solid, #fff);
+      --und-bg-hover: color-mix(in srgb, var(--und-status-danger-on-solid, #fff) 12%, transparent);
 
-      border: var(--und-border-width, 1px) solid var(--und-status-danger-border, #7b0210);
-      /* The tinted status layer sits on an opaque surface so a floating toast stays legible. */
-      background-color: var(--und-bg-raised, #fff);
-      background-image: linear-gradient(
-        var(--und-status-danger-bg, #e3193b33),
-        var(--und-status-danger-bg, #e3193b33)
-      );
-      color: var(--und-status-danger-fg, #7b0210);
+      background: var(--und-bg-inverse-danger, var(--und-status-danger-solid, #af1320));
+      color: var(--und-status-danger-on-solid, #fff);
     }
 
     :host([variant='surface']) {
@@ -179,7 +174,8 @@ export const toastStyles = css`
       overflow-wrap: anywhere;
     }
 
-    .title {
+    /* A lone message reads as body text (Astryx body); a title over a description is bold. */
+    .described .title {
       font-weight: var(--und-font-weight-semibold, 600);
     }
 

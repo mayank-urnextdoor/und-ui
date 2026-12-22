@@ -78,11 +78,11 @@ describe('und-dialog', () => {
     await expectNoAxeViolations(el);
   });
 
-  it('opens from an invoker command, focuses the first field and returns focus on Escape', async () => {
+  it('opens from an invoker command, focuses an autofocus field and returns focus on Escape', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       page(
         html`<und-dialog id="dlg" label="Edit profile">
-          <label>Name <input id="name" /></label>
+          <label>Name <input id="name" autofocus /></label>
           <button type="button">Save</button>
         </und-dialog>`,
       ),
@@ -113,11 +113,28 @@ describe('und-dialog', () => {
     ]);
   });
 
+  it('focuses the title by default, as Astryx does, then Tab reaches the controls', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      page(
+        html`<und-dialog id="dlg" label="Edit profile">
+          <label>Name <input id="name" /></label>
+        </und-dialog>`,
+      ),
+    );
+    const el = wrapper.querySelector<UndDialog>('und-dialog')!;
+    await openDialog(el);
+    expect(el.shadowRoot!.activeElement?.getAttribute('part')).toBe('title');
+    await userEvent.keyboard('{Tab}');
+    expect(el.shadowRoot!.activeElement?.getAttribute('part')).toBe('close-button');
+    await userEvent.keyboard('{Tab}');
+    expect(document.activeElement?.id).toBe('name');
+  });
+
   it('keeps Tab inside the dialog', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       page(
         html`<und-dialog id="dlg" label="Tabbing">
-          <button type="button" id="a">A</button>
+          <button type="button" id="a" autofocus>A</button>
           <button type="button" id="b">B</button>
         </und-dialog>`,
       ),
@@ -411,5 +428,61 @@ describe('und-drawer', () => {
     const rect = native(el).getBoundingClientRect();
     expect(Math.round(rect.bottom)).toBe(window.innerHeight);
     expect(Math.round(rect.width)).toBe(document.documentElement.clientWidth);
+  });
+
+  it('purpose sets dismissal: form keeps the backdrop, required has no close button and ignores Escape', async () => {
+    const form = await fixture<UndDialog>(
+      html`<und-dialog label="Edit" purpose="form"><button type="button">Save</button></und-dialog>`,
+    );
+    await openDialog(form);
+    clickBackdrop(form);
+    expect(form.open).toBe(true);
+    await userEvent.keyboard('{Escape}');
+    expect(form.open).toBe(false);
+
+    const required = await fixture<UndDialog>(
+      html`<und-dialog label="Accept" purpose="required"><button type="button">OK</button></und-dialog>`,
+    );
+    await openDialog(required);
+    expect(required.shadowRoot!.querySelector('.close')).toBeNull();
+    await userEvent.keyboard('{Escape}');
+    expect(required.open).toBe(true);
+  });
+
+  it('width and max-height take pixels or CSS lengths; inline renders in the page flow', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div style="display:flex;justify-content:center;padding:40px">
+        <und-dialog open inline width="240" max-height="10rem" label="Preview">
+          <p style="block-size:400px">Long</p>
+        </und-dialog>
+      </div>`,
+    );
+    const el = wrapper.querySelector<UndDialog>('und-dialog')!;
+    await vi.waitFor(() => expect(native(el).open).toBe(true));
+    const rect = native(el).getBoundingClientRect();
+    expect(Math.round(rect.width)).toBe(240);
+    expect(Math.round(rect.height)).toBe(160);
+    expect(native(el).matches(':modal')).toBe(false);
+    const box = wrapper.getBoundingClientRect();
+    expect(Math.round(rect.top - box.top)).toBe(40);
+    // An inline preview does not take focus.
+    expect(deepActiveElement()).not.toBe(el.shadowRoot!.querySelector('#title'));
+  });
+
+  it('variant="fullscreen" fills the viewport; description and header-end render', async () => {
+    const el = await fixture<UndDialog>(
+      html`<und-dialog variant="fullscreen" label="Docs" description="Everything" header-divider>
+        <span slot="header-end" id="badge">Beta</span>
+        <p>Body</p>
+      </und-dialog>`,
+    );
+    await openDialog(el);
+    const rect = native(el).getBoundingClientRect();
+    expect(Math.round(rect.width)).toBe(document.documentElement.clientWidth);
+    const description = el.shadowRoot!.querySelector<HTMLElement>('[part="description"]')!;
+    expect(getComputedStyle(description).fontSize).toBe('12px');
+    const body = el.shadowRoot!.querySelector<HTMLElement>('[part="body"]')!;
+    expect(getComputedStyle(body).borderTopWidth).toBe('1px');
+    expect(el.querySelector('#badge')!.assignedSlot?.name).toBe('header-end');
   });
 });

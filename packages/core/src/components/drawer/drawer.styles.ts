@@ -106,6 +106,15 @@ export const drawerStyles = css`
       border: 0;
     }
 
+    /* Inline preview: a bordered panel in the page flow. */
+    :host([inline]) .dialog {
+      block-size: auto;
+      max-block-size: none;
+      border: var(--_edge);
+      box-shadow: none;
+      transform: none;
+    }
+
     @media (max-width: 40rem) {
       :host(:not([placement='top'], [placement='bottom'], [size='full'])) .dialog {
         inline-size: min(var(--_size), calc(100vw - var(--und-drawer-reveal, 56px)));

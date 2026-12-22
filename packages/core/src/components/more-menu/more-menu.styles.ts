@@ -19,6 +19,11 @@ export const moreMenuStyles = css`
       cursor: pointer;
     }
 
+    :host([variant='secondary']) .trigger {
+      background: var(--und-bg-muted, #f1f2f6);
+      color: var(--und-fg-default, #1b1d26);
+    }
+
     .trigger:hover,
     .trigger[aria-expanded='true'] {
       background: var(--und-bg-hover, #e4e6ee);

@@ -14,9 +14,12 @@
  *     <div class="und-dialog__footer">…</div>
  *   </dialog>
  *
- * Sizes: --sm (320px), default 400px, --lg (640px), --full. --alert gives the
- * confirmation layout (stacked actions on narrow screens). An optional
- * .und-dialog__description goes after the header. It reads the same --und-*
+ * Sizes: --sm (320px), default 400px, --lg (640px), --full (or --fullscreen).
+ * --alert gives the confirmation layout (stacked actions on narrow screens).
+ * An optional .und-dialog__description goes after the header (12px under a
+ * dialog title, body size in an alert); .und-dialog__header-end holds a badge
+ * or action before the close button; --header-divider draws a hairline
+ * between the header and the body. It reads the same --und-*
  * custom properties as the component; a test keeps the lists identical and compares computed styles.
  */
 @layer und.components {
@@ -106,7 +109,8 @@
     --_width: 40rem;
   }
 
-  .und-dialog--full {
+  .und-dialog--full,
+  .und-dialog--fullscreen {
     --_spatial: 0;
 
     inline-size: 100vw;
@@ -146,6 +150,19 @@
     color: var(--und-fg-muted, #4b5060);
   }
 
+  .und-dialog:not(.und-dialog--alert) .und-dialog__description {
+    font-size: var(--und-text-caption-size, 0.75rem);
+    line-height: 1.4286;
+  }
+
+  .und-dialog__header-end {
+    display: flex;
+    flex: none;
+    gap: var(--und-space-2, 0.5rem);
+    align-items: center;
+    align-self: center;
+  }
+
   .und-dialog__body {
     flex: 1 1 auto;
     min-block-size: 0;
@@ -153,6 +170,12 @@
     padding-inline: var(--und-space-4, 1rem);
     overflow: auto;
     overscroll-behavior: contain;
+  }
+
+  .und-dialog--header-divider .und-dialog__body {
+    margin-block-start: var(--und-space-3, 0.75rem);
+    padding-block-start: var(--und-space-4, 1rem);
+    border-block-start: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
   }
 
   .und-dialog__body:last-child,
@@ -235,7 +258,8 @@
       border: 1px solid CanvasText;
     }
 
-    .und-dialog--full {
+    .und-dialog--full,
+    .und-dialog--fullscreen {
       border: 0;
     }
 

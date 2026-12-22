@@ -37,7 +37,15 @@ export class UndMoreMenu extends UndMenu {
   static override properties = {
     ...UndMenu.properties,
     triggerLabel: { attribute: 'trigger-label' },
+    variant: { reflect: true },
   };
+
+  /**
+   * Trigger style: `ghost` (default, no fill) or `secondary` (a muted fill,
+   * like a secondary button).
+   * @attr variant
+   */
+  declare variant: 'ghost' | 'secondary';
 
   /**
    * Accessible name of the icon button.
@@ -48,6 +56,7 @@ export class UndMoreMenu extends UndMenu {
   constructor() {
     super();
     this.triggerLabel = 'More actions';
+    this.variant = 'ghost';
     this.placement = 'bottom-end';
   }
 

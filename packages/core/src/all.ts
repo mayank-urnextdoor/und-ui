@@ -57,6 +57,7 @@ export * from './stack.js';
 export * from './grid.js';
 export * from './center.js';
 export * from './aspect-ratio.js';
+export * from './overlay.js';
 export * from './section.js';
 export * from './scroll-area.js';
 export * from './app-shell.js';

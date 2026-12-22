@@ -115,4 +115,11 @@ describe('und-more-menu', () => {
       })
       .toBe(true);
   });
+
+  it('variant="secondary" fills the trigger', async () => {
+    const menu = await fixture<UndMoreMenu>(
+      html`<und-more-menu variant="secondary"><und-menu-item>One</und-menu-item></und-more-menu>`,
+    );
+    expect(getComputedStyle(trigger(menu)).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+  });
 });

@@ -106,6 +106,20 @@ export const dialogStyles = css`
       }
     }
 
+    /* Inline preview: a surface in the page flow, no top layer, no motion. */
+    :host([inline]) .dialog {
+      position: relative;
+      inset: auto;
+      z-index: auto;
+      margin: 0;
+      transition: none;
+    }
+
+    :host(:not([variant='alert'])) .description {
+      font-size: var(--und-text-caption-size, 0.75rem);
+      line-height: 1.4286;
+    }
+
     :host([size='sm']) .dialog {
       --_width: 20rem;
     }
@@ -114,7 +128,8 @@ export const dialogStyles = css`
       --_width: 40rem;
     }
 
-    :host([size='full']) .dialog {
+    :host([size='full']) .dialog,
+    :host([variant='fullscreen']) .dialog {
       --_spatial: 0;
 
       inline-size: 100vw;
@@ -137,6 +152,14 @@ export const dialogStyles = css`
 
     :host([variant='alert']) .header {
       padding-block-start: var(--und-space-4, 1rem);
+    }
+
+    .header-end {
+      display: flex;
+      flex: none;
+      gap: var(--und-space-2, 0.5rem);
+      align-items: center;
+      align-self: center;
     }
 
     .title {
@@ -170,6 +193,12 @@ export const dialogStyles = css`
 
     .body:has(+ [hidden]) {
       padding-block-end: var(--und-space-4, 1rem);
+    }
+
+    :host([header-divider]) .body {
+      margin-block-start: var(--und-space-3, 0.75rem);
+      padding-block-start: var(--und-space-4, 1rem);
+      border-block-start: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
     }
 
     :host([variant='alert']) .body {
@@ -251,7 +280,8 @@ export const dialogStyles = css`
         border: 1px solid CanvasText;
       }
 
-      :host([size='full']) .dialog {
+      :host([size='full']) .dialog,
+      :host([variant='fullscreen']) .dialog {
         border: 0;
       }
 

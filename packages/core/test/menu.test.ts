@@ -308,4 +308,24 @@ describe('und-menu', () => {
     move(quit, from.x - 10, from.y + 80);
     await expect.poll(() => isOpen(submenu), { timeout: 1000 }).toBe(false);
   });
+
+  it('sizes a root menu to at least its trigger, with 2px between rows; items take a description and a destructive variant', async () => {
+    const menu = await fixture<UndMenu>(
+      html`<und-menu>
+        <button slot="trigger" type="button" style="inline-size:240px">Actions</button>
+        <und-menu-item description="Modify this item">Edit</und-menu-item>
+        <und-menu-item variant="destructive">Delete</und-menu-item>
+      </und-menu>`,
+    );
+    menu.open = true;
+    await menu.updateComplete;
+    expect(isOpen(menu)).toBe(true);
+    expect(Math.round(surface(menu).getBoundingClientRect().width)).toBeGreaterThanOrEqual(240);
+    const [edit, remove] = menu.querySelectorAll<UndMenuItem>('und-menu-item');
+    expect(edit!.getAttribute('aria-description')).toBe('Modify this item');
+    const description = edit!.shadowRoot!.querySelector<HTMLElement>('[part="description"]')!;
+    expect(description.textContent).toBe('Modify this item');
+    expect(remove!.getBoundingClientRect().top - edit!.getBoundingClientRect().bottom).toBeCloseTo(2, 0);
+    expect(getComputedStyle(remove!).color).not.toBe(getComputedStyle(edit!).color);
+  });
 });
