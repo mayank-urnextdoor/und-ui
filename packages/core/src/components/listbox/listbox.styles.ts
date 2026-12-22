@@ -57,8 +57,10 @@ export const controlBox = css`
   line-height: var(--und-text-body-md-lh, 1.4286);
   text-align: start;
   transition:
-    border-color var(--und-duration-fast, 175ms) ease,
-    box-shadow var(--und-duration-fast, 175ms) ease;
+    border-color var(--und-duration-fast, 175ms)
+      var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1)),
+    box-shadow var(--und-duration-fast, 175ms)
+      var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
 `;
 
 /** Listbox popup and options, rendered in the component's shadow root. */

@@ -108,7 +108,7 @@ export class UndBottomSheet extends UndDrawer {
   /**
    * Height budget without snap points: `hug` (fits the content, at most 92%
    * of the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset
-   * keeps the drawer size (`--und-drawer-size`, 50% of the viewport).
+   * is `capped` (`--und-drawer-size` overrides it).
    * @attr height
    */
   declare height: string | undefined;
