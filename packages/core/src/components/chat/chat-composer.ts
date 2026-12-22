@@ -12,6 +12,9 @@ export type ChatSendKey = 'enter' | 'mod-enter' | 'none';
 /** `low` floats the composer on a soft shadow; `none` draws a text-field border instead. */
 export type ChatComposerElevation = 'low' | 'none';
 
+/** Severity of the composer status bar. */
+export type ChatComposerStatus = 'error' | 'warning';
+
 export interface ChatSendDetail {
   value: string;
 }
@@ -47,7 +50,11 @@ export interface ChatDictationDetail {
  * @slot input - The `<textarea>`. Created for you; provide your own `<textarea slot="input">` to take control.
  * @slot attachments - Attachment chips or tokens shown above the input.
  * @slot leading - Controls at the start of the toolbar (attach, a model picker).
+ * @slot footer-actions - Same as `leading` (the Astryx name).
  * @slot trailing - Controls at the end of the toolbar, before the send button.
+ * @slot send-actions - Same as `trailing` (the Astryx name).
+ * @slot header-actions - Buttons in a header row above the input (mention, attach).
+ * @slot header-context - Context at the end of the header row (a context-window meter).
  * @slot drawer - A panel tucked behind the top edge (attachments, suggestions).
  * @slot hint - Helper text below the composer.
  *
@@ -65,6 +72,8 @@ export interface ChatDictationDetail {
  * @csspart send - The send button.
  * @csspart stop - The stop button.
  * @csspart hint - The helper text.
+ * @csspart header - The header row.
+ * @csspart status - The status bar (`status-message`).
  *
  * @cssprop [--und-chat-composer-min-height] - Minimum block size of the textarea.
  * @cssprop [--und-chat-composer-max-height] - Block size at which the textarea scrolls.
@@ -92,6 +101,12 @@ export class UndChatComposer extends UndElement {
     dictation: { type: Boolean, reflect: true },
     listening: { type: Boolean, reflect: true },
     dictationLabel: { attribute: 'dictation-label' },
+    initialValue: { attribute: 'value' },
+    status: { reflect: true },
+    statusMessage: { attribute: 'status-message' },
+    statusPosition: { attribute: 'status-position', reflect: true },
+    hasHeader: { state: true, attribute: false },
+    bareDrawer: { state: true, attribute: false },
     hasText: { state: true, attribute: false },
     hasAttachments: { state: true, attribute: false },
     hasLeading: { state: true, attribute: false },
@@ -187,6 +202,32 @@ export class UndChatComposer extends UndElement {
    */
   declare dictationLabel: string;
 
+  /**
+   * Initial text of the message box (the `value` attribute).
+   * @attr value
+   */
+  declare initialValue: string | undefined;
+
+  /**
+   * Shows a status bar tucked behind the composer: `error` or `warning`.
+   * @attr status
+   */
+  declare status: ChatComposerStatus | undefined;
+
+  /**
+   * Text of the status bar.
+   * @attr status-message
+   */
+  declare statusMessage: string | undefined;
+
+  /**
+   * Where the status bar sits: `bottom` (default) or `top`.
+   * @attr status-position
+   */
+  declare statusPosition: 'top' | 'bottom';
+
+  declare private hasHeader: boolean;
+  declare private bareDrawer: boolean;
   declare private hasText: boolean;
   declare private hasAttachments: boolean;
   declare private hasLeading: boolean;
@@ -216,6 +257,10 @@ export class UndChatComposer extends UndElement {
     this.hasAttachments = false;
     this.hasLeading = false;
     this.hasHint = false;
+    this.hasHeader = false;
+    this.bareDrawer = false;
+    this.statusPosition = 'bottom';
+    this.placeholder = 'Type a message...';
   }
 
   /** The native `<textarea>`. */
@@ -277,6 +322,7 @@ export class UndChatComposer extends UndElement {
     textarea.addEventListener('input', this.#onInput);
     textarea.addEventListener('compositionstart', () => (this.#composing = true));
     textarea.addEventListener('compositionend', () => (this.#composing = false));
+    if (this.initialValue && !textarea.value) textarea.value = this.initialValue;
     this.#textarea = textarea;
     this.hasText = textarea.value.trim() !== '';
     return textarea;
@@ -346,6 +392,10 @@ export class UndChatComposer extends UndElement {
   };
 
   protected override willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('initialValue') && this.initialValue != null && this.#textarea && !this.hasText) {
+      this.#textarea.value = this.initialValue;
+      this.#afterChange();
+    }
     if (changed.has('sendKey') && !['enter', 'mod-enter', 'none'].includes(this.sendKey)) {
       this.sendKey = 'enter';
     }
@@ -373,8 +423,35 @@ export class UndChatComposer extends UndElement {
   #slotFlag =
     (key: 'hasAttachments' | 'hasLeading' | 'hasHint' | 'hasTrailing' | 'hasDrawer') =>
     (event: Event): void => {
-      this[key] = (event.target as HTMLSlotElement).assignedNodes().length > 0;
+      const root = (event.target as HTMLSlotElement).parentElement;
+      this[key] = [...(root?.querySelectorAll('slot') ?? [])].some(
+        (slot) => slot.assignedNodes().length > 0,
+      );
+      if (key === 'hasDrawer') {
+        this.bareDrawer = (event.target as HTMLSlotElement)
+          .assignedElements()
+          .some((element) => element.localName === 'und-chat-composer-drawer');
+      }
     };
+
+  #onHeader = (): void => {
+    this.hasHeader = [...this.renderRoot.querySelectorAll<HTMLSlotElement>('.header slot')].some(
+      (slot) => slot.assignedNodes().length > 0,
+    );
+  };
+
+  #renderStatus(): TemplateResult | typeof nothing {
+    if (!this.status) return nothing;
+    const glyph = this.status === 'warning' ? CHAT_GLYPHS.warning : CHAT_GLYPHS.failed;
+    return html`<div
+      class="status ${this.statusPosition === 'top' ? 'top' : 'bottom'}"
+      part="status"
+      data-type=${this.status}
+      role=${this.status === 'error' ? 'alert' : 'status'}
+    >
+      ${chatIcon(glyph)}<span>${this.statusMessage ?? ''}</span>
+    </div>`;
+  }
 
   protected override render(): TemplateResult {
     const sendDisabled = this.disabled || !this.hasText;
@@ -387,7 +464,7 @@ export class UndChatComposer extends UndElement {
           ?disabled=${this.disabled}
           @click=${this.#onStop}
         >
-          ${svg`<svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"></rect></svg>`}
+          ${svg`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect></svg>`}
         </button>`
       : html`<button
           class="action send"
@@ -405,21 +482,30 @@ export class UndChatComposer extends UndElement {
               : chatIcon(CHAT_GLYPHS.arrowUp)
           }
         </button>`;
-    return html`<div class="drawer ${this.hasDrawer ? 'has-content' : ''}" part="drawer">
+    return html`${this.statusPosition === 'top' ? this.#renderStatus() : nothing}<div
+        class="drawer ${this.hasDrawer ? 'has-content' : ''} ${this.bareDrawer ? 'bare' : ''}"
+        part="drawer"
+      >
         <slot name="drawer" @slotchange=${this.#slotFlag('hasDrawer')}></slot>
       </div>
       <div class="base" part="base" @click=${this.#onSurface}>
+        <div class="header ${this.hasHeader ? 'has-content' : ''}" part="header">
+          <div class="header-actions"><slot name="header-actions" @slotchange=${this.#onHeader}></slot></div>
+          <div class="header-context"><slot name="header-context" @slotchange=${this.#onHeader}></slot></div>
+        </div>
         <div class="attachments ${this.hasAttachments ? 'has-content' : ''}" part="attachments">
           <slot name="attachments" @slotchange=${this.#slotFlag('hasAttachments')}></slot>
         </div>
         <div class="field"><slot name="input"></slot></div>
         <div class="footer" part="footer">
           <div class="leading ${this.hasLeading ? 'has-content' : ''}" part="leading">
-            <slot name="leading" @slotchange=${this.#slotFlag('hasLeading')}></slot>
+            <slot name="leading" @slotchange=${this.#slotFlag('hasLeading')}></slot
+            ><slot name="footer-actions" @slotchange=${this.#slotFlag('hasLeading')}></slot>
           </div>
           <div class="trailing" part="trailing">
             <span class="trailing-slot ${this.hasTrailing ? 'has-content' : ''}"
               ><slot name="trailing" @slotchange=${this.#slotFlag('hasTrailing')}></slot
+              ><slot name="send-actions" @slotchange=${this.#slotFlag('hasTrailing')}></slot
             ></span>
             ${
               this.dictation
@@ -442,7 +528,8 @@ export class UndChatComposer extends UndElement {
       </div>
       <div class="hint ${this.hasHint ? 'has-content' : ''}" part="hint">
         <slot name="hint" @slotchange=${this.#slotFlag('hasHint')}></slot>
-      </div>`;
+      </div>
+      ${this.statusPosition === 'top' ? nothing : this.#renderStatus()}`;
   }
 }
 
