@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: avatar-group-overflow
+name: Avatar group overflow
+tag: und-avatar-group-overflow
+specVersion: 0.1.0
+summary: The "+N" overflow counter of an avatar group.
+status:
+  web: experimental
+  css: planned
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [container]
+
+props:
+  count:
+    type: number
+    default: 0
+    attribute: count
+    description: Number of people the group does not show.
+  label:
+    type: string
+    default: '{count} more'
+    attribute: label
+    description: Accessible name; {count} is replaced by the locale-formatted count. Localize it.
+  interactive:
+    type: boolean
+    default: false
+    attribute: interactive
+    description: Renders the counter as a button; listen for click (for example to open the full list).
+
+slots:
+  default: Custom content in place of +{count} (such as "12+" or an icon).
+
+states: [enabled, hovered, pressed, focused]
+
+tokens:
+  ring: bg.surface
+  background: bg.muted
+  foreground: fg.muted
+
+a11y:
+  role: img (button when interactive)
+  name: The label prop with the count.
+  keyboard:
+    - key: 'Enter / Space'
+      action: 'Activates the counter (with interactive)'
+  notes:
+    - It takes the size, shape and overlap of its und-avatar-group.
+
+platforms:
+  web:
+    element: und-avatar-group-overflow
+  flutter:
+    mapping: A circular counter at the end of the avatar row.
+  swiftui:
+    mapping: A circular Text counter in the HStack.
+  compose:
+    mapping: A circular Box with the count text.
+  react-native:
+    mapping: A circular View with the count text.

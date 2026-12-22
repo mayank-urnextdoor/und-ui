@@ -12,7 +12,8 @@ import type { AvatarShape, AvatarSize } from './avatar.js';
  * @summary Overlapping avatars with an overflow counter.
  * @tag und-avatar-group
  *
- * @slot - `und-avatar` elements.
+ * @slot - `und-avatar` elements, then an optional `und-avatar-group-overflow`
+ *   for people the group does not show (the group's size wins over each avatar's).
  *
  * @csspart base - The group wrapper.
  * @csspart overflow - The "+N" counter.
@@ -50,7 +51,8 @@ export class UndAvatarGroup extends UndElement {
         display: none;
       }
 
-      :host([size='xs']) {
+      :host([size='xs']),
+      :host([size='xsm']) {
         --_size: var(--und-avatar-size-xs, 20px);
       }
 
@@ -75,11 +77,18 @@ export class UndAvatarGroup extends UndElement {
       }
 
       .group {
+        --_und-avatar-group-size: var(--_size);
+        --_und-avatar-group-radius: var(--_radius);
+
         display: inline-flex;
         align-items: center;
+        /* The 2px rings sit inside the group's box, as in Astryx. */
+        padding: 2px;
       }
 
-      ::slotted(*) {
+      ::slotted(und-avatar) {
+        --und-avatar-size: var(--_und-avatar-group-size);
+
         border-radius: var(--_radius);
         box-shadow: 0 0 0 2px var(--und-avatar-ring, var(--und-bg-surface, #fff));
       }
@@ -87,6 +96,15 @@ export class UndAvatarGroup extends UndElement {
       ::slotted(:not(:first-child)),
       .overflow {
         margin-inline-start: var(--und-avatar-group-overlap, calc(4px - var(--_size) * 0.25));
+      }
+
+      /* The overflow element draws its ring as a border, so it sits 2px out. */
+      ::slotted(und-avatar-group-overflow) {
+        margin-block: -2px;
+      }
+
+      ::slotted(und-avatar-group-overflow:not(:first-child)) {
+        margin-inline-start: var(--und-avatar-group-overlap, calc(2px - var(--_size) * 0.25));
       }
 
       .overflow {
@@ -171,7 +189,9 @@ export class UndAvatarGroup extends UndElement {
   /** Hides avatars beyond `max`; returns true when the hidden count changed. */
   #applyMax(): boolean {
     const items = [...this.children].filter(
-      (child) => !child.hasAttribute('hidden') || this.#hiddenByGroup.has(child),
+      (child) =>
+        child.localName !== 'und-avatar-group-overflow' &&
+        (!child.hasAttribute('hidden') || this.#hiddenByGroup.has(child)),
     );
     const max = this.max != null && this.max >= 0 ? Math.floor(this.max) : Infinity;
     let hidden = 0;

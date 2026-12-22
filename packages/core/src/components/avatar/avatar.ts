@@ -1,9 +1,10 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
-import { safeImageSrc } from '../../utils/safe-url.js';
+import { linkRel, safeHref, safeImageSrc } from '../../utils/safe-url.js';
+import { isServer } from '../../utils/ssr-safe.js';
 
-export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type AvatarSize = 'xs' | 'xsm' | 'sm' | 'md' | 'lg' | 'xl';
 export type AvatarShape = 'circle' | 'rounded' | 'square';
 export type AvatarStatus = 'online' | 'away' | 'busy' | 'offline';
 
@@ -41,10 +42,16 @@ export function initialsOf(name: string, locale?: string): string {
  * The avatar is an image named by `name` (plus the status, if any). Next to a
  * visible name, set `decorative` so the name is not read twice.
  *
+ * With `href` it is a link and with `interactive` a button (listen for
+ * `click`); both are named by `name` and show a focus ring. `fallback-src` is
+ * tried when `src` fails. `tooltip` shows the name (or the given text) on
+ * hover and keyboard focus; a static avatar with a tooltip becomes a Tab stop
+ * so keyboard users can reach it.
+ *
  * @summary Picture, initials or icon for a person.
  * @tag und-avatar
  *
- * @csspart base - The avatar box (`role="img"`).
+ * @csspart base - The avatar box (`role="img"`, or the `<a>`/`<button>` when interactive).
  * @csspart image - The `<img>`.
  * @csspart initials - The initials fallback.
  * @csspart icon - The generic person icon fallback.
@@ -71,6 +78,13 @@ export class UndAvatar extends UndElement {
     status: { reflect: true },
     statusLabel: { attribute: 'status-label' },
     decorative: { type: Boolean, reflect: true },
+    fallbackSrc: { attribute: 'fallback-src' },
+    href: {},
+    target: {},
+    rel: {},
+    interactive: { type: Boolean, reflect: true },
+    tooltip: {},
+    drawInitials: { type: Boolean, attribute: false },
     loading: {},
     referrerPolicy: { attribute: 'referrerpolicy' },
   };
@@ -93,7 +107,8 @@ export class UndAvatar extends UndElement {
         display: none;
       }
 
-      :host([size='xs']) {
+      :host([size='xs']),
+      :host([size='xsm']) {
         --_size: var(--und-avatar-size, var(--und-avatar-size-xs, 20px));
       }
 
@@ -163,6 +178,52 @@ export class UndAvatar extends UndElement {
       .icon {
         inline-size: 60%;
         block-size: 60%;
+      }
+
+      .initials.drawn::before {
+        content: attr(data-initials);
+        content: attr(data-initials) / '';
+      }
+
+      a.avatar,
+      button.avatar {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        font-family: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        appearance: none;
+      }
+
+      .avatar:focus-visible {
+        outline: var(--und-focus-width, 2px) solid var(--und-focus-ring, #0064e0);
+        outline-offset: var(--und-focus-offset, 2px);
+      }
+
+      /* A hover and press tint over the picture of a link or button avatar. */
+      a.avatar .clip::after,
+      button.avatar .clip::after {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-color: transparent;
+        content: '';
+        transition: background-color var(--und-motion-hover, 150ms) ease-out;
+      }
+
+      a.avatar:hover .clip::after,
+      button.avatar:hover .clip::after {
+        background-color: var(--und-bg-hover, #0000000d);
+      }
+
+      a.avatar:active .clip::after,
+      button.avatar:active .clip::after {
+        background-color: var(--und-bg-pressed, #0000001a);
+      }
+
+      .clip {
+        position: relative;
       }
 
       .status {
@@ -281,6 +342,50 @@ export class UndAvatar extends UndElement {
   declare decorative: boolean;
 
   /**
+   * Image tried when `src` fails to load; the initials show when it fails too.
+   * @attr fallback-src
+   */
+  declare fallbackSrc: string | undefined;
+
+  /**
+   * Makes the avatar a link to this URL (named by `name`).
+   * @attr href
+   */
+  declare href: string | undefined;
+
+  /**
+   * Link target (with `href`). A new-context target adds `noopener noreferrer`.
+   * @attr target
+   */
+  declare target: string | undefined;
+
+  /**
+   * Link `rel` (with `href`).
+   * @attr rel
+   */
+  declare rel: string | undefined;
+
+  /**
+   * Makes the avatar a button (named by `name`); listen for `click`.
+   * @attr interactive
+   */
+  declare interactive: boolean;
+
+  /**
+   * Tooltip on hover and keyboard focus: the name when the attribute is
+   * present and empty, otherwise its text. Omit it for no tooltip.
+   * @attr tooltip
+   */
+  declare tooltip: string | undefined;
+
+  /**
+   * Draws the initials as generated content (no text), for an avatar inside
+   * another control, whose name must contain its visible text.
+   * @internal
+   */
+  declare drawInitials: boolean;
+
+  /**
    * Image loading strategy.
    * @attr loading
    */
@@ -292,7 +397,8 @@ export class UndAvatar extends UndElement {
    */
   declare referrerPolicy: string | undefined;
 
-  #failed = false;
+  /** 0: `src`, 1: `fallback-src`, 2: neither loaded. */
+  #stage = 0;
 
   constructor() {
     super();
@@ -300,11 +406,16 @@ export class UndAvatar extends UndElement {
     this.shape = 'circle';
     this.decorative = false;
     this.loading = 'lazy';
+    this.interactive = false;
+    this.drawInitials = false;
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
-    if (changed.has('src')) {
-      this.#failed = false;
+    if (changed.has('tooltip') && this.tooltip != null && !isServer) {
+      void import('../../tooltip.js');
+    }
+    if (changed.has('src') || changed.has('fallbackSrc')) {
+      this.#stage = 0;
       if (this.src && safeImageSrc(this.src) === undefined) {
         warnOnce('unsafe-src:und-avatar', '<und-avatar> ignored an unsafe src.');
       }
@@ -322,7 +433,7 @@ export class UndAvatar extends UndElement {
   }
 
   #onError = (): void => {
-    this.#failed = true;
+    this.#stage += 1;
     this.requestUpdate();
   };
 
@@ -338,8 +449,12 @@ export class UndAvatar extends UndElement {
     const hidden = this.decorative || !label;
     const initials = this.name ? initialsOf(this.name, this.lang || undefined) : '';
     let content: TemplateResult;
-    const src = safeImageSrc(this.src);
-    if (src && !this.#failed) {
+    const primary = safeImageSrc(this.src);
+    const fallback = safeImageSrc(this.fallbackSrc);
+    if (this.#stage === 0 && !primary) this.#stage = 1;
+    if (this.#stage === 1 && !fallback) this.#stage = 2;
+    const src = this.#stage === 0 ? primary : this.#stage === 1 ? fallback : undefined;
+    if (src) {
       content = html`<img
         part="image"
         class="image"
@@ -351,23 +466,59 @@ export class UndAvatar extends UndElement {
         @error=${this.#onError}
       />`;
     } else if (initials) {
-      content = html`<span part="initials" class="initials">${initials}</span>`;
+      // On a link or button the initials are drawn (alt text ""), so they are
+      // part of the picture, not text that must appear in the control's name.
+      content =
+        this.href || this.interactive || this.drawInitials
+          ? html`<span part="initials" class="initials drawn" data-initials=${initials}></span>`
+          : html`<span part="initials" class="initials">${initials}</span>`;
     } else {
       content = html`<svg part="icon" class="icon" viewBox="0 0 24 24" fill="currentColor">
         <circle cx="12" cy="8" r="4.5"></circle>
         <path d="M3 21.5c0-4.6 4-8 9-8s9 3.4 9 8z"></path>
       </svg>`;
     }
-    return html`<span
-      part="base"
-      class="avatar"
-      role=${hidden ? nothing : 'img'}
-      aria-label=${hidden ? nothing : label}
-      aria-hidden=${hidden ? 'true' : nothing}
-      ><span class="clip">${content}</span>${
+    const inner = html`<span class="clip">${content}</span>${
         this.status ? html`<span part="status" class="status"></span>` : nothing
-      }</span
-    >`;
+      }`;
+    const tip =
+      this.tooltip != null && (this.tooltip || this.name?.trim())
+        ? html`<und-tooltip for="avatar">${this.tooltip || this.name}</und-tooltip>`
+        : nothing;
+    const href = safeHref(this.href);
+    if (href !== undefined) {
+      return html`<a
+          part="base"
+          class="avatar"
+          id="avatar"
+          href=${href}
+          target=${this.target || nothing}
+          rel=${linkRel(this.target, this.rel) ?? nothing}
+          aria-label=${label || nothing}
+          >${inner}</a
+        >${tip}`;
+    }
+    if (this.interactive) {
+      return html`<button
+          part="base"
+          class="avatar"
+          id="avatar"
+          type="button"
+          aria-label=${label || nothing}
+        >
+          ${inner}</button
+        >${tip}`;
+    }
+    return html`<span
+        part="base"
+        class="avatar"
+        id="avatar"
+        role=${hidden ? nothing : 'img'}
+        aria-label=${hidden ? nothing : label}
+        aria-hidden=${hidden ? 'true' : nothing}
+        tabindex=${tip !== nothing && !hidden ? '0' : nothing}
+        >${inner}</span
+      >${tip}`;
   }
 }
 
