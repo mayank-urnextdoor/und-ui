@@ -23,6 +23,15 @@ afterEach(async () => {
 const inputOf = (el: UndCheckbox): HTMLInputElement => el.querySelector('input')!;
 
 describe('und-checkbox', () => {
+  it('hides the label visually with label-hidden', async () => {
+    const el = await fixture<UndCheckbox>(
+      html`<und-checkbox label="Select row" label-hidden></und-checkbox>`,
+    );
+    const label = el.querySelector<HTMLLabelElement>('.und-checkbox__label')!;
+    expect(label.getBoundingClientRect().width).toBeLessThanOrEqual(1);
+    expect(inputOf(el).labels?.[0]).toBe(label);
+  });
+
   it('renders a native checkbox labelled by its children', async () => {
     const el = await fixture<UndCheckbox>(
       html`<und-checkbox>I accept the <a href="#terms">terms</a></und-checkbox>`,
