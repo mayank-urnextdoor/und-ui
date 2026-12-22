@@ -211,7 +211,9 @@ export class UndChatLayout extends UndElement {
   #onJump = (): void => {
     this.scrollToBottom({ smooth: true });
     // The button hides itself; keep keyboard focus in the conversation.
-    const list = this.listMode ? this.querySelector<HTMLElement>(':scope > und-chat-message-list') : null;
+    const list = this.listMode
+      ? this.querySelector<HTMLElement>(':scope > und-chat-message-list')
+      : null;
     (list ?? this.#scroller)?.focus({ preventScroll: true });
   };
 

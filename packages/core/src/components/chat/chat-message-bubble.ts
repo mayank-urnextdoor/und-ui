@@ -222,7 +222,11 @@ export class UndChatMessageBubble extends UndElement {
 
   protected override render(): TemplateResult {
     const showName = this.hasName || Boolean(this.name);
-    return html`<div class="name ${showName ? '' : 'empty'}" part="name" data-chat-name=${showName ? '' : nothing}>
+    return html`<div
+        class="name ${showName ? '' : 'empty'}"
+        part="name"
+        data-chat-name=${showName ? '' : nothing}
+      >
         <slot name="name" @slotchange=${this.#onName}>${this.name ?? ''}</slot>
       </div>
       <div class="bubble ${this.width ? 'sized' : ''}" part="bubble"><slot></slot></div>

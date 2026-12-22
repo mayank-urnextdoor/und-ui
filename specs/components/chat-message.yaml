@@ -79,6 +79,20 @@ props:
     default: false
     attribute: divider
     description: 'System messages only: draws a rule on both sides (a date separator).'
+  sender:
+    type: enum
+    values: [user, assistant, system]
+    attribute: sender
+    description: 'Alias of variant (the Astryx name); selects the composed model where the message only lays out its parts.'
+  name:
+    type: string
+    attribute: name
+    description: 'Name shown above a composed message.'
+  density:
+    type: enum
+    values: [compact, balanced, spacious]
+    attribute: density
+    description: 'Spacing preset; inherits the list density when unset.'
 
 events:
   - name: und-message-streaming

@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-layout-scroll-button
+name: Chat layout scroll button
+tag: und-chat-layout-scroll-button
+specVersion: 0.1.0
+summary: 'Floating scroll-to-bottom button that widens with a label.'
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [pill, button, icon, label]
+
+props:
+  visible:
+    type: boolean
+    default: false
+    attribute: visible
+    description: 'Shows the button (the reader scrolled away from the latest message).'
+  label:
+    type: string
+    attribute: label
+    description: 'Visible text that widens the button, for example New messages.'
+  scrollLabel:
+    type: string
+    default: 'Scroll to bottom'
+    attribute: scroll-label
+    description: 'Accessible name without a label.'
+
+events:
+  - name: und-scroll-bottom
+    description: 'The button was pressed.'
+
+states: [enabled, hovered, focused]
+
+a11y:
+  role: 'button'
+  name: 'label or scroll-label'
+  keyboard:
+    - key: 'Enter / Space'
+      action: 'Scrolls to the latest message.'
+  notes:
+    - 'Inert while hidden.'
+
+platforms:
+  web:
+    element: und-chat-layout-scroll-button
+    notes: Ported from the Astryx Chat layout scroll button (composition API, light-DOM children).
+  flutter:
+    mapping: 'A floating pill button.'
+  swiftui:
+    mapping: 'A floating pill button.'
+  compose:
+    mapping: 'A floating pill button.'
+  react-native:
+    mapping: 'A floating pill button.'

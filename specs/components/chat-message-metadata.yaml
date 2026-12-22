@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-message-metadata
+name: Chat message metadata
+tag: und-chat-message-metadata
+specVersion: 0.1.0
+summary: 'Timestamp, footer and delivery status under a chat bubble.'
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [timestamp, footer, status]
+
+props:
+  timestamp:
+    type: string
+    attribute: timestamp
+    description: 'Plain-text time; use the timestamp slot for und-timestamp.'
+  status:
+    type: enum
+    values: [sending, sent, delivered, read, error]
+    attribute: status
+    description: 'Delivery state shown with an icon.'
+  sender:
+    type: enum
+    values: [user, assistant, system]
+    default: 'assistant'
+    attribute: data-sender
+    description: 'Read from the enclosing und-chat-message (user metadata is mirrored).'
+
+slots:
+  timestamp: 'The time.'
+  default: 'Footer: a model name, action buttons.'
+
+states: [enabled]
+
+a11y:
+  role: 'none; the status is role img'
+  name: 'The status has an accessible name ("Message read").'
+  keyboard: []
+  notes:
+    - 'Parts are joined by decorative middle dots.'
+
+platforms:
+  web:
+    element: und-chat-message-metadata
+    notes: Ported from the Astryx Chat message metadata (composition API, light-DOM children).
+  flutter:
+    mapping: 'A caption row of text and icons.'
+  swiftui:
+    mapping: 'A caption row of text and icons.'
+  compose:
+    mapping: 'A caption row of text and icons.'
+  react-native:
+    mapping: 'A caption row of text and icons.'

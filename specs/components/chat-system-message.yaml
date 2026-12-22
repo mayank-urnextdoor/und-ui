@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-system-message
+name: Chat system message
+tag: und-chat-system-message
+specVersion: 0.1.0
+summary: 'A centred system notice or date divider in a chat.'
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [line, icon, content]
+
+props:
+  variant:
+    type: enum
+    values: [default, divider]
+    default: 'default'
+    attribute: variant
+    description: 'default is a centred muted line; divider draws rules on both sides.'
+
+slots:
+  default: 'The notice text.'
+  icon: 'An icon before the text.'
+
+states: [enabled]
+
+a11y:
+  role: 'note'
+  name: 'Its text.'
+  keyboard: []
+
+platforms:
+  web:
+    element: und-chat-system-message
+    notes: Ported from the Astryx Chat system message (composition API, light-DOM children).
+  flutter:
+    mapping: 'A centred caption row.'
+  swiftui:
+    mapping: 'A centred caption row.'
+  compose:
+    mapping: 'A centred caption row.'
+  react-native:
+    mapping: 'A centred caption row.'

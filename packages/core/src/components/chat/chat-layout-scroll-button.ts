@@ -148,7 +148,11 @@ export class UndChatLayoutScrollButton extends UndElement {
   };
 
   protected override render(): TemplateResult {
-    return html`<div class="pill ${this.label ? 'labelled' : ''}" part="pill" ?inert=${!this.visible}>
+    return html`<div
+      class="pill ${this.label ? 'labelled' : ''}"
+      part="pill"
+      ?inert=${!this.visible}
+    >
       <button
         part="button"
         type="button"

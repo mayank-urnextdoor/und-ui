@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-message-list
+name: Chat message list
+tag: und-chat-message-list
+specVersion: 0.1.0
+summary: 'A log of chat messages with density presets.'
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [inner, spacer, empty]
+
+props:
+  density:
+    type: enum
+    values: [compact, balanced, spacious]
+    default: 'balanced'
+    attribute: density
+    description: 'Spacing preset for the list and every message in it.'
+  gap:
+    type: string
+    attribute: gap
+    description: 'Row gap override, a spacing step (0 to 10).'
+  align:
+    type: enum
+    values: [top, bottom]
+    default: 'bottom'
+    attribute: align
+    description: 'bottom keeps a short conversation next to the composer; top starts it at the top.'
+  streaming:
+    type: boolean
+    default: false
+    attribute: streaming
+    description: 'A reply is streaming; the log reports aria-busy.'
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name of the log.'
+
+slots:
+  default: 'Messages, oldest first.'
+  empty: 'Shown while there are no messages.'
+
+states: [enabled, focused]
+
+a11y:
+  role: 'log (polite)'
+  name: 'label attribute'
+  keyboard:
+    - key: 'Tab'
+      action: 'Focuses the log so arrow keys scroll it.'
+
+platforms:
+  web:
+    element: und-chat-message-list
+    notes: Ported from the Astryx Chat message list (composition API, light-DOM children).
+  flutter:
+    mapping: 'A lazy column of messages.'
+  swiftui:
+    mapping: 'A lazy column of messages.'
+  compose:
+    mapping: 'A lazy column of messages.'
+  react-native:
+    mapping: 'A lazy column of messages.'

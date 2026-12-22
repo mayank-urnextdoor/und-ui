@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-tokenized-text
+name: Chat tokenized text
+tag: und-chat-tokenized-text
+specVersion: 0.1.0
+summary: 'Plain text with inline token badges.'
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [text, token]
+
+props:
+  tokens:
+    type: string
+    attribute: tokens
+    description: 'Runs to draw as badges (JSON array of { value, label, color }, or the property).'
+
+slots:
+  default: 'The plain text.'
+
+states: [enabled]
+
+a11y:
+  role: 'none (text)'
+  name: 'Its text; badges read as their labels.'
+  keyboard: []
+
+platforms:
+  web:
+    element: und-chat-tokenized-text
+    notes: Ported from the Astryx Chat tokenized text (composition API, light-DOM children).
+  flutter:
+    mapping: 'Text spans with inline chips.'
+  swiftui:
+    mapping: 'Text spans with inline chips.'
+  compose:
+    mapping: 'Text spans with inline chips.'
+  react-native:
+    mapping: 'Text spans with inline chips.'

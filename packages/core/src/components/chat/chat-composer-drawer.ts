@@ -45,7 +45,10 @@ export class UndChatComposerDrawer extends UndElement {
         border-start-start-radius: var(--_r);
         border-start-end-radius: var(--_r);
         background-color: var(--und-bg-surface, #fff);
-        background-image: linear-gradient(var(--und-bg-muted, rgb(0 0 0 / 6%)), var(--und-bg-muted, rgb(0 0 0 / 6%)));
+        background-image: linear-gradient(
+          var(--und-bg-muted, rgb(0 0 0 / 6%)),
+          var(--und-bg-muted, rgb(0 0 0 / 6%))
+        );
         color: var(--und-fg-default, #000);
         font-size: var(--und-type-body-size, 0.875rem);
         line-height: var(--und-type-body-leading, 1.25rem);
@@ -210,27 +213,29 @@ export class UndChatComposerDrawer extends UndElement {
     const collapsible = this.count != null;
     const collapsed = collapsible && this.collapsed;
     return html`${
-      collapsible
-        ? html`<div
-            class="toggle"
-            part="toggle"
-            role="button"
-            tabindex="0"
-            aria-expanded=${collapsed ? 'false' : 'true'}
-            aria-controls="content"
-            aria-label=${`${collapsed ? 'Expand' : 'Collapse'} ${this.label}`}
-            @click=${this.#toggle}
-            @keydown=${this.#onKey}
-          >
-            <div class="summary" aria-hidden="true">
-              <slot name="summary"
-                ><span class="count">${this.count}</span><span class="label">${this.label}</span></slot
-              >
-            </div>
-            <div class="handle"></div>
-          </div>`
-        : nothing
-    }<div id="content" class="grid" ?inert=${collapsed}>
+        collapsible
+          ? html`<div
+              class="toggle"
+              part="toggle"
+              role="button"
+              tabindex="0"
+              aria-expanded=${collapsed ? 'false' : 'true'}
+              aria-controls="content"
+              aria-label=${`${collapsed ? 'Expand' : 'Collapse'} ${this.label}`}
+              @click=${this.#toggle}
+              @keydown=${this.#onKey}
+            >
+              <div class="summary" aria-hidden="true">
+                <slot name="summary"
+                  ><span class="count">${this.count}</span
+                  ><span class="label">${this.label}</span></slot
+                >
+              </div>
+              <div class="handle"></div>
+            </div>`
+          : nothing
+      }
+      <div id="content" class="grid" ?inert=${collapsed}>
         <div class="content" part="content"><slot></slot></div>
       </div>`;
   }

@@ -84,6 +84,25 @@ props:
     default: 'Dictate'
     attribute: dictation-label
     description: 'Accessible name of the dictation button.'
+  initialValue:
+    type: string
+    attribute: value
+    description: 'Initial text of the message box.'
+  status:
+    type: enum
+    values: [error, warning]
+    attribute: status
+    description: 'Shows a status bar tucked behind the composer.'
+  statusMessage:
+    type: string
+    attribute: status-message
+    description: 'Text of the status bar.'
+  statusPosition:
+    type: enum
+    values: [top, bottom]
+    default: 'bottom'
+    attribute: status-position
+    description: 'Where the status bar sits.'
 
 events:
   - name: und-send

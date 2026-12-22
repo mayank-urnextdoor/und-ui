@@ -392,7 +392,12 @@ export class UndChatComposer extends UndElement {
   };
 
   protected override willUpdate(changed: PropertyValues<this>): void {
-    if (changed.has('initialValue') && this.initialValue != null && this.#textarea && !this.hasText) {
+    if (
+      changed.has('initialValue') &&
+      this.initialValue != null &&
+      this.#textarea &&
+      !this.hasText
+    ) {
       this.#textarea.value = this.initialValue;
       this.#afterChange();
     }
@@ -482,7 +487,8 @@ export class UndChatComposer extends UndElement {
               : chatIcon(CHAT_GLYPHS.arrowUp)
           }
         </button>`;
-    return html`${this.statusPosition === 'top' ? this.#renderStatus() : nothing}<div
+    return html`${this.statusPosition === 'top' ? this.#renderStatus() : nothing}
+      <div
         class="drawer ${this.hasDrawer ? 'has-content' : ''} ${this.bareDrawer ? 'bare' : ''}"
         part="drawer"
       >
@@ -490,8 +496,12 @@ export class UndChatComposer extends UndElement {
       </div>
       <div class="base" part="base" @click=${this.#onSurface}>
         <div class="header ${this.hasHeader ? 'has-content' : ''}" part="header">
-          <div class="header-actions"><slot name="header-actions" @slotchange=${this.#onHeader}></slot></div>
-          <div class="header-context"><slot name="header-context" @slotchange=${this.#onHeader}></slot></div>
+          <div class="header-actions">
+            <slot name="header-actions" @slotchange=${this.#onHeader}></slot>
+          </div>
+          <div class="header-context">
+            <slot name="header-context" @slotchange=${this.#onHeader}></slot>
+          </div>
         </div>
         <div class="attachments ${this.hasAttachments ? 'has-content' : ''}" part="attachments">
           <slot name="attachments" @slotchange=${this.#slotFlag('hasAttachments')}></slot>

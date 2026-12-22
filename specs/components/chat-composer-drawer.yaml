@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-composer-drawer
+name: Chat composer drawer
+tag: und-chat-composer-drawer
+specVersion: 0.1.0
+summary: 'Collapsible panel tucked behind the top of a chat composer.'
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [toggle, summary, handle, content]
+
+props:
+  count:
+    type: number
+    attribute: count
+    description: 'Number of items; makes the drawer collapsible and shows in the summary.'
+  label:
+    type: string
+    default: 'Attachments'
+    attribute: label
+    description: 'What the items are, for the summary and the handle name.'
+  collapsed:
+    type: boolean
+    default: false
+    attribute: collapsed
+    description: 'The drawer is collapsed to its summary.'
+
+events:
+  - name: und-toggle
+    description: 'Collapsed or expanded; detail { collapsed }.'
+
+slots:
+  default: 'Drawer content.'
+  summary: 'Replaces the collapsed summary.'
+
+states: [enabled, hovered, focused, expanded]
+
+a11y:
+  role: 'button (the handle) with aria-expanded'
+  name: 'Expand or Collapse plus the label.'
+  keyboard:
+    - key: 'Enter / Space'
+      action: 'Collapses or expands the drawer.'
+
+platforms:
+  web:
+    element: und-chat-composer-drawer
+    notes: Ported from the Astryx Chat composer drawer (composition API, light-DOM children).
+  flutter:
+    mapping: 'A panel above the composer with a drag-handle toggle.'
+  swiftui:
+    mapping: 'A panel above the composer with a drag-handle toggle.'
+  compose:
+    mapping: 'A panel above the composer with a drag-handle toggle.'
+  react-native:
+    mapping: 'A panel above the composer with a drag-handle toggle.'

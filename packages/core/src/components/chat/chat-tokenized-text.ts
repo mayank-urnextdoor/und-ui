@@ -105,7 +105,10 @@ export class UndChatTokenizedText extends UndElement {
     if (tokens.length === 0) parts.push(text);
     else {
       const map = new Map(tokens.map((token) => [token.value, token]));
-      const regex = new RegExp(`(${tokens.map((token) => escapeRegExp(token.value)).join('|')})`, 'g');
+      const regex = new RegExp(
+        `(${tokens.map((token) => escapeRegExp(token.value)).join('|')})`,
+        'g',
+      );
       let last = 0;
       for (const match of text.matchAll(regex)) {
         const index = match.index;
@@ -113,7 +116,9 @@ export class UndChatTokenizedText extends UndElement {
         const token = map.get(match[0]);
         parts.push(
           html`<span class="token" part="token"
-            ><und-badge color=${token?.color ?? 'gray'}>${token?.label ?? match[0]}</und-badge></span
+            ><und-badge color=${token?.color ?? 'gray'}
+              >${token?.label ?? match[0]}</und-badge
+            ></span
           >`,
         );
         last = index + match[0].length;

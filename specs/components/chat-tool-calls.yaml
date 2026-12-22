@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-tool-calls
+name: Chat tool calls
+tag: und-chat-tool-calls
+specVersion: 0.1.0
+summary: 'Collapsible rows of agent tool calls with status, target and stats.'
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [header, row, statusIcon, name, target, stats, detail]
+
+props:
+  calls:
+    type: string
+    attribute: calls
+    description: 'The calls (JSON array in the attribute, or the property): name, status, target, duration, node, additions, deletions, errorMessage, key, detail.'
+  label:
+    type: string
+    attribute: label
+    description: 'Group header text (default "{count} tool calls").'
+  expanded:
+    type: boolean
+    default: false
+    attribute: expanded
+    description: 'The group of two or more calls is expanded.'
+
+events:
+  - name: und-toggle
+    description: 'The group was expanded or collapsed; detail { expanded }.'
+
+slots:
+  'detail-<key>': 'The expandable result of the call with that key (or index).'
+
+states: [enabled, hovered, focused, expanded]
+
+a11y:
+  role: 'button (header and expandable rows) with aria-expanded'
+  name: 'Header text; rows by their content.'
+  keyboard:
+    - key: 'Enter / Space'
+      action: 'Toggles the group or a call result.'
+  notes:
+    - 'Each status icon carries a visually hidden status word for screen readers.'
+
+platforms:
+  web:
+    element: und-chat-tool-calls
+    notes: Ported from the Astryx Chat tool calls (composition API, light-DOM children).
+  flutter:
+    mapping: 'An expandable list of rows.'
+  swiftui:
+    mapping: 'An expandable list of rows.'
+  compose:
+    mapping: 'An expandable list of rows.'
+  react-native:
+    mapping: 'An expandable list of rows.'

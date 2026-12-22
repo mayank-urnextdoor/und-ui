@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-send-button
+name: Chat send button
+tag: und-chat-send-button
+specVersion: 0.1.0
+summary: 'Round send / stop-generating button for a chat composer.'
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [button, icon]
+
+props:
+  stop:
+    type: boolean
+    default: false
+    attribute: stop
+    description: 'Shows the stop-generating button instead of send.'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Disables the send button (stop stays usable).'
+  size:
+    type: enum
+    values: [sm, md]
+    default: 'md'
+    attribute: size
+    description: 'md (32px) or sm.'
+  sendLabel:
+    type: string
+    default: 'Send'
+    attribute: send-label
+    description: 'Accessible name of the send button.'
+  stopLabel:
+    type: string
+    default: 'Stop'
+    attribute: stop-label
+    description: 'Accessible name of the stop button.'
+
+events:
+  - name: und-send
+    description: 'The send button was pressed.'
+  - name: und-stop
+    description: 'The stop button was pressed.'
+
+slots:
+  send-icon: 'Replaces the arrow.'
+  stop-icon: 'Replaces the square.'
+
+states: [enabled, hovered, focused, pressed, disabled]
+
+a11y:
+  role: 'button'
+  name: 'send-label or stop-label'
+  keyboard:
+    - key: 'Enter / Space'
+      action: 'Sends or stops.'
+
+platforms:
+  web:
+    element: und-chat-send-button
+    notes: Ported from the Astryx Chat send button (composition API, light-DOM children).
+  flutter:
+    mapping: 'A circular icon button.'
+  swiftui:
+    mapping: 'A circular icon button.'
+  compose:
+    mapping: 'A circular icon button.'
+  react-native:
+    mapping: 'A circular icon button.'

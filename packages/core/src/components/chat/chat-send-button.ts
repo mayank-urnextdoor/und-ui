@@ -77,7 +77,8 @@ export class UndChatSendButton extends UndElement {
 
       @media (prefers-reduced-motion: no-preference) {
         button {
-          transition: background-color var(--und-motion-hover, 130ms) ease,
+          transition:
+            background-color var(--und-motion-hover, 130ms) ease,
             transform var(--und-motion-press, 90ms) ease;
         }
 

@@ -183,7 +183,10 @@ export class UndChatMessageMetadata extends UndElement {
     const label = status ? strings[status] : '';
     const dot = html`<span aria-hidden="true">·</span>`;
     return html`<span class="part ${time ? '' : 'empty'}" part="timestamp"
-        ><span><slot name="timestamp" @slotchange=${this.#onTimestamp}>${this.timestamp ?? ''}</slot></span
+        ><span
+          ><slot name="timestamp" @slotchange=${this.#onTimestamp}
+            >${this.timestamp ?? ''}</slot
+          ></span
         >${time && (footer || status) ? dot : nothing}</span
       ><span class="part ${footer ? '' : 'empty'}" part="footer"
         ><slot @slotchange=${this.#onFooter}></slot>${footer && status ? dot : nothing}</span

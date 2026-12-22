@@ -423,7 +423,8 @@ export class UndChatToolCalls extends UndElement {
     const status = call.status ?? 'complete';
     const key = call.key ?? String(index);
     const hasDetail =
-      call.detail != null || this.querySelector(`:scope > [slot="detail-${CSS.escape(key)}"]`) !== null;
+      call.detail != null ||
+      this.querySelector(`:scope > [slot="detail-${CSS.escape(key)}"]`) !== null;
     const isOpen = this.open.has(key);
     const toggle = (): void => this.#toggleCall(key);
     const content = html`${this.#statusIcon(call)}<span class="name" dir="auto">${call.name}</span
@@ -438,7 +439,11 @@ export class UndChatToolCalls extends UndElement {
             >`
           : nothing
       }${call.duration && status === 'complete' ? html`<span class="duration">${call.duration}</span>` : nothing}${
-        hasDetail ? html`<span class="chevron end ${isOpen ? 'up' : ''}">${chatIcon(CHAT_GLYPHS.chevron)}</span>` : nothing
+        hasDetail
+          ? html`<span class="chevron end ${isOpen ? 'up' : ''}"
+              >${chatIcon(CHAT_GLYPHS.chevron)}</span
+            >`
+          : nothing
       }`;
     if (!hasDetail) return html`<div class="row" part="row">${content}</div>`;
     return html`<div>
@@ -481,14 +486,20 @@ export class UndChatToolCalls extends UndElement {
         ${
           expanded
             ? html`<span class="group-icon">${chatIcon(CHAT_GLYPHS.wrench)}</span
-                ><span class="group-label">${this.label ?? formatString(strings.groupLabel, { count: calls.length })}</span>`
+                ><span class="group-label"
+                  >${this.label ?? formatString(strings.groupLabel, { count: calls.length })}</span
+                >`
             : html`${this.#statusIcon(latest)}<span class="name" dir="auto">${latest.name}</span>${
-                latest.target ? html`<span class="target" dir="auto">${latest.target}</span>` : nothing
-              }<span class="count">${chatIcon(CHAT_GLYPHS.wrench)}${calls.length}</span>`
+                  latest.target
+                    ? html`<span class="target" dir="auto">${latest.target}</span>`
+                    : nothing
+                }<span class="count">${chatIcon(CHAT_GLYPHS.wrench)}${calls.length}</span>`
         }<span class="chevron ${expanded ? 'up' : ''}">${chatIcon(CHAT_GLYPHS.chevron)}</span>
       </div>
       <div id="calls" class="group ${expanded ? 'open' : ''}" ?inert=${!expanded}>
-        <div class="group-inner"><div class="list">${calls.map((call, index) => this.#row(call, index))}</div></div>
+        <div class="group-inner">
+          <div class="list">${calls.map((call, index) => this.#row(call, index))}</div>
+        </div>
       </div>`;
   }
 }
