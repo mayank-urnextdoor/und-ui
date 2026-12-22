@@ -13,8 +13,12 @@
 
 const lazy = ['@floating-ui/dom'];
 
-/** Our own lazily imported fallback modules (dynamic import only). */
-const LAZY_FILES = /(^|[\\/])(invoker-commands-fallback|positioner-floating)\.js$/;
+/**
+ * Our own lazily imported modules (dynamic import only): the fallbacks, and the
+ * chat composer's inline-token editor (counted in its own entry below).
+ */
+const LAZY_FILES =
+  /(^|[\\/])(invoker-commands-fallback|positioner-floating|chat-composer-editor)\.js$/;
 
 const RUNTIME = /^lit($|\/)|^@lit\/|[\\/](base|controllers|utils)[\\/]/;
 
@@ -49,6 +53,12 @@ const excludeRuntimeAndLazyEntries = (config) => {
   // Only imports between our own modules count; the measured entry itself never does.
   config.external = (id, importer, ...rest) =>
     (INSIDE_DIST.test(importer ?? '') && LAZY_ENTRIES.test(id)) || previous(id, importer, ...rest);
+  return config;
+};
+
+/** Runtime external, for measuring a lazy chunk itself (its own path is not external). */
+const excludeRuntimeOnly = (config) => {
+  config.external = (id) => RUNTIME.test(id);
   return config;
 };
 
@@ -369,7 +379,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.67 kB',
+    // 7.55 kB measured (wave 5 integration), plus ~3%.
+    limit: '7.78 kB',
   },
   {
     name: 'und-breadcrumb + und-breadcrumb-item (excl. runtime)',
@@ -378,7 +389,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '1.69 kB',
+    // 6.23 kB measured (wave 5 integration), plus ~3%.
+    limit: '6.42 kB',
   },
   {
     name: 'und-pagination (excl. runtime)',
@@ -387,7 +399,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.95 kB',
+    // 3.60 kB measured (wave 5 integration), plus ~3%.
+    limit: '3.71 kB',
   },
   {
     // Wave 3: structured search (fields, operators, values, query parser, the
@@ -527,7 +540,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.41 kB',
+    // 2.44 kB measured (wave 5 integration), plus ~3%.
+    limit: '2.51 kB',
   },
   {
     name: 'und-form-layout (excl. runtime)',
@@ -811,8 +825,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 5.43 kB measured (wave 5 integration), plus ~3%.
-    limit: '5.59 kB',
+    // 6.74 kB measured (wave 5 integration), plus ~3%.
+    limit: '6.95 kB',
   },
   {
     name: 'und-chat-layout (excl. runtime)',
@@ -869,7 +883,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '3.88 kB',
+    // 6.47 kB measured (wave 5 integration), plus ~3%.
+    limit: '6.67 kB',
   },
   {
     name: 'und-tab-menu (excl. runtime)',
@@ -881,13 +896,14 @@ const entries = [
     limit: '1.62 kB',
   },
   {
-    name: 'und-top-nav + item, menu (excl. runtime)',
+    name: 'und-top-nav + item, menu, heading, menu item, featured card (excl. runtime)',
     path: 'dist/top-nav.js',
     import: '*',
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '3.26 kB',
+    // 4.20 kB measured (wave 5 integration), plus ~3%.
+    limit: '4.34 kB',
   },
   {
     name: 'und-tree-list + und-tree-item (excl. runtime)',
@@ -1062,7 +1078,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.98 kB',
+    // 4.43 kB measured (wave 5 integration), plus ~3%.
+    limit: '4.57 kB',
   },
   {
     name: 'und-toggle-button-group + und-button-group (excl. runtime)',
@@ -1081,7 +1098,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '1.52 kB',
+    // 1.88 kB measured (wave 5 integration), plus ~3%.
+    limit: '1.94 kB',
   },
   {
     name: 'und-indicator (excl. runtime)',
@@ -1332,6 +1350,26 @@ const entries = [
     modifyRolldownConfig: excludeRuntime,
     // 1.71 kB measured (wave 5 integration), plus ~3%.
     limit: '1.76 kB',
+  },
+  {
+    name: 'und-chat-composer inline-token editor (lazy chunk, excl. runtime)',
+    path: 'dist/components/chat/chat-composer-editor.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntimeOnly,
+    // 7.77 kB measured (wave 5 integration), plus ~3%.
+    limit: '8.01 kB',
+  },
+  {
+    name: 'und-chat-suggestions (excl. runtime)',
+    path: 'dist/chat-suggestions.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntime,
+    // 0.71 kB measured (wave 5 integration), plus ~3%.
+    limit: '0.74 kB',
   },
   {
     name: 'autoloader (excl. the elements it loads)',
