@@ -55,6 +55,12 @@ export const selectStyles = [
           color-mix(in srgb, var(--und-border-default, #d4d4d4) 30%, transparent);
       }
 
+      /* Pressed and open: the strong border at once, as focus lands (Astryx). */
+      .trigger:active:not([aria-disabled='true']),
+      .trigger[aria-expanded='true'] {
+        border-color: var(--und-fg-default, #1b1b1b);
+      }
+
       .trigger:focus-visible {
         border-color: var(--und-accent-solid, #4b4dd5);
         box-shadow: inset 0 0 0 2px var(--und-field-focus-ring, var(--und-accent-bg, #d4d4d4));
@@ -105,7 +111,11 @@ export const selectStyles = [
         flex-direction: column;
         gap: 0;
         align-items: stretch;
-        padding-block: var(--und-space-1-5, 0.375rem);
+      }
+
+      /* A stacked value pads the trigger, not the text (Astryx 5px block, 52px tall). */
+      .trigger:has([data-stacked]) {
+        padding-block: calc(var(--und-space-1-5, 0.375rem) - var(--und-border-width, 1px));
       }
 
       .value-label,
@@ -122,7 +132,17 @@ export const selectStyles = [
 
       .value:has([data-stacked]) .icon {
         align-self: flex-start;
-        margin-block-start: calc(var(--und-space-1-5, 0.375rem) + 0.125rem);
+        margin-block-start: 0.125rem;
+      }
+
+      /* The sheet hugs its options, inset like the popup (8px plus the edge). */
+      .sheet::part(body) {
+        padding-inline: 0;
+      }
+
+      .sheet::part(title) {
+        font-size: var(--und-text-heading-sm-size, 1rem);
+        line-height: 1.5rem;
       }
 
       .value[data-placeholder] {
@@ -176,7 +196,7 @@ export const selectStyles = [
   // viewport (WCAG 1.4.10 at 400% zoom); the popup scrolls inside.
   css`
     .popup {
-      max-block-size: min(var(--und-listbox-max-height, 18rem), calc(100dvh - 1rem));
+      max-block-size: min(var(--und-listbox-max-height, 300px), calc(100dvh - 1rem));
     }
   `,
 ];
