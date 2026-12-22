@@ -31,6 +31,22 @@ import { radioListStyles } from './radio-list.styles.js';
 export class UndRadioList extends UndRadioGroup {
   static override tagName = 'und-radio-list';
   static override lightStyles = [fieldStyles, errorSummaryStyles, radioStyles, radioListStyles];
+
+  static override properties = {
+    ...UndRadioGroup.properties,
+    dividers: { type: Boolean, reflect: true },
+  };
+
+  /**
+   * Draws a hairline between rows.
+   * @attr dividers
+   */
+  declare dividers: boolean;
+
+  constructor() {
+    super();
+    this.dividers = false;
+  }
 }
 
 declare global {

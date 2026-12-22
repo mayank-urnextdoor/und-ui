@@ -60,6 +60,10 @@ export class UndCheckboxList extends UndElement {
     .items {
       display: flex;
       flex-direction: column;
+      gap: var(--und-checkbox-list-gap, 2px);
+    }
+
+    :host([dividers]) .items {
       gap: var(--und-checkbox-list-gap, 0);
     }
   `;
@@ -71,7 +75,14 @@ export class UndCheckboxList extends UndElement {
     name: { reflect: true },
     required: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
+    dividers: { type: Boolean, reflect: true },
   };
+
+  /**
+   * Draws a hairline between rows.
+   * @attr dividers
+   */
+  declare dividers: boolean;
 
   /**
    * Visible group label (referenced by `aria-labelledby`).
@@ -121,6 +132,7 @@ export class UndCheckboxList extends UndElement {
     super();
     this.required = false;
     this.disabled = false;
+    this.dividers = false;
   }
 
   /** The `<und-checkbox>` options, in DOM order. */

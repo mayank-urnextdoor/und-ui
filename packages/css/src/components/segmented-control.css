@@ -68,9 +68,10 @@
     min-block-size: calc(var(--und-segmented-control-height, 2rem) - 2 * var(--_inset));
     padding-inline: var(--und-segmented-control-padding-inline, var(--und-space-3, 0.75rem));
     border-radius: max(0px, calc(var(--_radius) - var(--_inset)));
-    color: var(--und-fg-muted, #62646e);
+    gap: var(--und-space-1, 0.25rem);
+    color: var(--und-fg-muted, #474747);
     font-size: var(--und-text-label-md-size, 0.875rem);
-    font-weight: var(--und-font-weight-medium, 500);
+    font-weight: var(--und-font-weight-regular, 400);
     line-height: var(--und-text-label-md-lh, 1.4286);
     white-space: nowrap;
     text-align: center;
@@ -78,6 +79,42 @@
     transition-duration: var(--und-duration-fast, 125ms);
     transition-property: color, background-color, box-shadow;
     transition-timing-function: var(--und-ease-enter, ease);
+  }
+
+  /* Icon before the text (slot="icon"); icon-only with label-hidden. */
+  .und-segmented-item__icon {
+    --und-icon-size: 1rem;
+
+    display: inline-flex;
+    order: -1;
+  }
+
+  .und-segmented-item--label-hidden .und-segmented-item__label {
+    gap: 0;
+    font-size: 0;
+  }
+
+  /* Small: 20px segments, 12px text, 14px icons. */
+  :is(.und-segmented-control--sm, und-segmented-control[size='sm']) {
+    --und-segmented-control-height: 1.75rem;
+    --und-segmented-control-padding-inline: var(--und-space-2, 0.5rem);
+  }
+
+  :is(.und-segmented-control--sm, und-segmented-control[size='sm']) .und-segmented-item__label {
+    font-size: var(--und-text-caption-size, 0.75rem);
+  }
+
+  :is(.und-segmented-control--sm, und-segmented-control[size='sm']) .und-segmented-item__icon {
+    --und-icon-size: 0.875rem;
+  }
+
+  /* Fill: segments share the control's width. */
+  .und-segmented-control--fill {
+    display: flex;
+  }
+
+  .und-segmented-control--fill > .und-segmented-item {
+    flex: 1 1 0;
   }
 
   @media (hover: hover) and (forced-colors: none) {
@@ -89,7 +126,6 @@
 
   .und-segmented-item:has(.und-segmented-item__input:checked) .und-segmented-item__label {
     background: var(--und-bg-surface, #fff);
-    box-shadow: var(--und-shadow-1, 0 1px 2px rgb(19 21 31 / 12%));
     color: var(--und-fg-default, #23252c);
     font-weight: var(--und-font-weight-semibold, 600);
   }

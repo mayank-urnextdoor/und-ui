@@ -60,6 +60,11 @@ props:
     attribute: orientation
     description: 'Layout of the options.'
 
+  dividers:
+    type: boolean
+    default: false
+    attribute: dividers
+    description: 'Draws a hairline between rows.'
 events:
   - name: input
     description: 'Native input event from the option that became checked.'

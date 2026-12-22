@@ -94,6 +94,18 @@ props:
     description: "Help text for an info button after the label (an und-info-tip named 'About {label}')."
     platforms: [web, css]
 
+  labelPosition:
+    type: enum
+    values: [start, end]
+    default: end
+    attribute: label-position
+    description: 'Which side of the switch the label sits on.'
+  labelSpacing:
+    type: enum
+    values: [hug, spread]
+    default: hug
+    attribute: label-spacing
+    description: 'spread pushes the label and the switch to opposite ends of the row.'
 events:
   - name: input
     description: Native input event from the light-DOM control, bubbling through the host.

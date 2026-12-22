@@ -72,6 +72,66 @@ export const formLayoutStyles = css`
       grid-auto-flow: column;
     }
 
+    /*
+   * direction="horizontal-labels" with field elements (und-text-field,
+   * und-textarea, und-number-input, und-select...): one grid for the whole
+   * form, labels in an auto-width column (Astryx), each field's parts placed
+   * through subgrids. Collapses to one column on narrow viewports (480px, as Astryx).
+   */
+    und-form-layout[direction='horizontal-labels'] > und-select > * {
+      grid-column: 2;
+    }
+
+    und-form-layout[direction='horizontal-labels'] > * > .und-field > * {
+      grid-column: 2;
+    }
+
+    und-form-layout[direction='horizontal-labels']
+      > *
+      > .und-field
+      > :is(.und-field__label, .und-field__label-row),
+    und-form-layout[direction='horizontal-labels'] > und-select > [slot='label'] {
+      grid-row: 1;
+      grid-column: 1;
+      padding-block-start: max(0px, calc((var(--und-size-element-md, 2rem) - 1lh) / 2));
+    }
+
+    und-form-layout[direction='horizontal-labels']:has(> * > .und-field, > und-select) {
+      display: grid;
+      grid-template-columns: var(--und-form-layout-label-size, auto) minmax(0, 1fr);
+      gap: var(--und-space-3, 0.75rem) var(--und-form-layout-column-gap, var(--und-space-4, 1rem));
+      align-items: start;
+    }
+
+    und-form-layout[direction='horizontal-labels']:has(> * > .und-field, > und-select) > * {
+      grid-column: 1 / -1;
+    }
+
+    und-form-layout[direction='horizontal-labels'] > :is(:has(> .und-field), und-select),
+    und-form-layout[direction='horizontal-labels'] > * > .und-field {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      row-gap: var(--und-field-gap, var(--und-space-1, 0.25rem));
+    }
+
+    @media (width <= 480px) {
+      und-form-layout[direction='horizontal-labels']:has(> * > .und-field, > und-select),
+      und-form-layout[direction='horizontal-labels'] > :is(:has(> .und-field), und-select),
+      und-form-layout[direction='horizontal-labels'] > * > .und-field {
+        display: flex;
+        flex-direction: column;
+      }
+
+      und-form-layout[direction='horizontal-labels']
+        > *
+        > .und-field
+        > :is(.und-field__label, .und-field__label-row),
+      und-form-layout[direction='horizontal-labels'] > und-select > [slot='label'] {
+        padding-block-start: 0;
+      }
+    }
+
     @container (max-inline-size: 36em) {
       :is(.und-form-layout, und-form-layout) > :is(.und-form-layout__row, und-form-field) {
         grid-template-columns: minmax(0, 1fr);

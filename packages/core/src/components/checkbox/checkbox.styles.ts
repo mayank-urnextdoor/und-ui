@@ -36,6 +36,24 @@ export const checkboxStyles = css`
       grid-column: 2;
     }
 
+    /* The status message spans the whole row, under the box too (Astryx). */
+    .und-checkbox > .und-field__error {
+      grid-column: 1 / -1;
+    }
+
+    /* End content (slot="end"): a third column spanning the row. */
+    .und-checkbox--has-end {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .und-checkbox > .und-checkbox__end {
+      display: flex;
+      grid-row: 1 / span 4;
+      grid-column: 3;
+      align-items: center;
+      align-self: center;
+    }
+
     .und-checkbox__control {
       display: inline-grid;
       place-items: center;
@@ -90,10 +108,6 @@ export const checkboxStyles = css`
       background: var(--und-bg-muted, #f1f2f6);
     }
 
-    .und-checkbox__input[aria-invalid='true'] {
-      border-color: var(--und-status-danger-fg, #b81e27);
-    }
-
     /* Astryx draws the mark at 14/24 of the box. */
     .und-checkbox__icon {
       grid-area: 1 / 1;
@@ -132,7 +146,8 @@ export const checkboxStyles = css`
 
     .und-checkbox__label {
       padding-block: max(0px, calc((var(--und-target-min, 24px) - 1lh) / 2));
-      font-weight: var(--und-font-weight-semibold, 600);
+      color: var(--und-field-label-color, var(--und-fg-muted, #474747));
+      font-weight: var(--und-field-label-weight, var(--und-font-weight-medium, 500));
       cursor: pointer;
       overflow-wrap: anywhere;
     }

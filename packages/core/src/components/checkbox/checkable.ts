@@ -93,6 +93,14 @@ export abstract class UndCheckableElement extends UndFieldElement {
     // Consumer children (text, links) become the label content.
     this.hasLabelContent = adoptChildren(this, parts.label);
     root.append(control, parts.label, parts.description, parts.error);
+    // Elements with slot="end" (a price, a badge) sit at the row's end.
+    const ends = [...this.querySelectorAll(':scope > [slot="end"]')];
+    if (ends.length > 0) {
+      const end = createPart('span', `${this.block}__end`, 'end');
+      end.append(...ends);
+      root.append(end);
+      root.classList.add(`${this.block}--has-end`);
+    }
     this.prepend(root);
     input.addEventListener('change', () => this.syncFromInput());
     input.addEventListener('input', () => this.syncFromInput());

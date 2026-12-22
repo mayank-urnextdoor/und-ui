@@ -129,6 +129,21 @@ props:
     description: "Help text for an info button after the label (an und-info-tip named 'About {label}')."
     platforms: [web, css]
 
+  valueDisplay:
+    type: enum
+    values: [none, text]
+    default: none
+    attribute: value-display
+    description: 'text shows the formatted value after the track.'
+  unit:
+    type: string
+    attribute: unit
+    description: 'Intl.NumberFormat unit for the shown and announced value (percent, fahrenheit).'
+    platforms: [web]
+  marks:
+    type: string
+    attribute: marks
+    description: 'Tick marks: comma-separated values, each optionally value:label.'
 events:
   - name: input
     description: Native input event from the light-DOM control, bubbling through the host.

@@ -29,6 +29,7 @@ const THUMB_INSET = 10;
  * @cssprop [--und-slider-thumb-size] - Thumb size (fine pointers).
  * @cssprop [--und-slider-thumb-size-coarse] - Thumb size on touch screens.
  * @cssprop [--und-slider-track-size] - Track thickness.
+ * @cssprop [--und-slider-track-bg] - Colour of the unfilled track.
  */
 export class UndSlider extends UndFieldElement {
   static override tagName = 'und-slider';
@@ -46,7 +47,30 @@ export class UndSlider extends UndFieldElement {
     endLabel: { attribute: 'end-label' },
     formatOptions: { attribute: false },
     valueText: { attribute: false },
+    valueDisplay: { attribute: 'value-display', reflect: true },
+    unit: {},
+    marks: {},
   };
+
+  /**
+   * `text` shows the formatted value after the track (`none`, the default, shows nothing).
+   * @attr value-display
+   */
+  declare valueDisplay: 'none' | 'text';
+
+  /**
+   * Unit for the shown and announced value, as an `Intl.NumberFormat` unit
+   * (`percent`, `fahrenheit`, `kilobyte`): "72°F". Ignored when `formatOptions` is set.
+   * @attr unit
+   */
+  declare unit: string | undefined;
+
+  /**
+   * Tick marks along the track: comma-separated values, each optionally
+   * `value:label` (`0,25,50,75,100` labels each tick with its value; `0:Low,100:High`).
+   * @attr marks
+   */
+  declare marks: string | undefined;
 
   /**
    * The value (single mode) or the start of the range (range mode).
@@ -114,6 +138,8 @@ export class UndSlider extends UndFieldElement {
 
   readonly #locale = new LocaleDirController(this);
   #track: HTMLElement | undefined;
+  #output: HTMLElement | undefined;
+  #marks: HTMLElement | undefined;
   #end: HTMLInputElement | undefined;
   #startName: HTMLElement | undefined;
   #endName: HTMLElement | undefined;
@@ -127,6 +153,7 @@ export class UndSlider extends UndFieldElement {
     this.range = false;
     this.startLabel = 'Minimum';
     this.endLabel = 'Maximum';
+    this.valueDisplay = 'none';
   }
 
   /** The start (or only) native range input. */
@@ -160,15 +187,19 @@ export class UndSlider extends UndFieldElement {
     this.#endName = createPart('span', 'und-slider__thumb-name', 'end-name');
     this.#endName.id = `${this.baseId}-end-name`;
     this.#endName.hidden = true;
+    const marks = createPart('div', 'und-slider__marks', 'marks');
+    marks.setAttribute('aria-hidden', 'true');
+    marks.hidden = true;
+    track.append(marks);
+    this.#marks = marks;
+    const row = createPart('div', 'und-slider__row', 'row');
+    const output = createPart('span', 'und-slider__value', 'value');
+    output.setAttribute('aria-hidden', 'true');
+    output.hidden = true;
+    this.#output = output;
+    row.append(track, output);
     const field = createPart('div', 'und-field', 'field');
-    field.append(
-      parts.label,
-      parts.description,
-      track,
-      parts.error,
-      this.#startName,
-      this.#endName,
-    );
+    field.append(parts.label, parts.description, row, parts.error, this.#startName, this.#endName);
     this.prepend(field);
     for (const input of [start, end]) {
       input.addEventListener('input', this.#onNativeInput);
@@ -225,6 +256,8 @@ export class UndSlider extends UndFieldElement {
       }
       track.classList.toggle('und-slider--range', this.range);
       this.#updateVisuals();
+      this.#updateMarks();
+      this.#updateOutput();
     }
     super.updated(changed);
     this.#updateNames();
@@ -263,11 +296,11 @@ export class UndSlider extends UndFieldElement {
 
   #format(value: number): string | undefined {
     if (this.valueText) return this.valueText(value);
-    if (!this.formatOptions) return undefined;
+    const options: Intl.NumberFormatOptions | undefined =
+      this.formatOptions ?? (this.unit ? { style: 'unit', unit: this.unit } : undefined);
+    if (!options) return undefined;
     try {
-      return new Intl.NumberFormat(this.#locale.lang || undefined, this.formatOptions).format(
-        value,
-      );
+      return new Intl.NumberFormat(this.#locale.lang || undefined, options).format(value);
     } catch {
       return String(value);
     }
@@ -292,6 +325,50 @@ export class UndSlider extends UndFieldElement {
       const text = this.#format(value);
       if (text === undefined) input?.removeAttribute('aria-valuetext');
       else input?.setAttribute('aria-valuetext', text);
+    }
+  }
+
+  #updateOutput(): void {
+    const output = this.#output;
+    if (!output) return;
+    const show = this.valueDisplay === 'text';
+    output.hidden = !show;
+    if (!show) return;
+    const text = (value: number): string => this.#format(value) ?? String(value);
+    output.textContent = this.range
+      ? `${text(this.value)} – ${text(this.valueEnd ?? this.#max)}`
+      : text(this.value);
+  }
+
+  #updateMarks(): void {
+    const holder = this.#marks;
+    const track = this.#track;
+    if (!holder || !track) return;
+    const marks = (this.marks ?? '')
+      .split(',')
+      .map((entry) => entry.trim())
+      .filter(Boolean)
+      .map((entry) => {
+        const [raw = '', ...rest] = entry.split(':');
+        const value = Number(raw);
+        return { value, label: rest.length > 0 ? rest.join(':') : raw };
+      })
+      .filter((mark) => Number.isFinite(mark.value));
+    holder.hidden = marks.length === 0;
+    track.classList.toggle('und-slider--marks', marks.length > 0);
+    holder.replaceChildren();
+    const span = this.#max - this.#min || 1;
+    const low = this.range ? this.value : this.#min;
+    const high = this.range ? (this.valueEnd ?? this.#max) : this.value;
+    for (const mark of marks) {
+      const tick = createPart('span', 'und-slider__mark', 'mark');
+      const at = Math.min(1, Math.max(0, (mark.value - this.#min) / span));
+      tick.style.setProperty('--_at', String(at));
+      tick.classList.toggle('und-slider__mark--active', mark.value >= low && mark.value <= high);
+      const label = createPart('span', 'und-slider__mark-label', 'mark-label');
+      label.textContent = mark.label;
+      tick.append(label);
+      holder.append(tick);
     }
   }
 
