@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: comment-pin
+name: 'Comment pin'
+tag: und-comment-pin
+specVersion: 0.1.0
+summary: 'A speech-bubble button that marks a comment thread.'
+status:
+  web: experimental
+  css: planned
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [button, faces, overflow, count, unreadDot]
+
+props:
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name of the button and its tooltip; include grouped or unread context.'
+  size:
+    type: enum
+    values: [sm, md, lg]
+    default: sm
+    attribute: size
+    description: 'Pin height: sm 28px, md 32px, lg 36px (20, 24, 28px faces).'
+  threadCount:
+    type: number
+    default: 1
+    attribute: thread-count
+    description: 'Threads the pin stands for; above one, up to three faces and the total.'
+  unreadCount:
+    type: number
+    default: 0
+    attribute: unread-count
+    description: 'Threads with unread activity; above zero, an accent dot (capped at thread-count).'
+  highlighted:
+    type: boolean
+    default: false
+    attribute: highlighted
+    description: 'Draws the pin as the current target (a 2px accent ring). Visual only.'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Unavailable: stays focusable, announced as disabled, takes no activation.'
+
+slots:
+  default: 'und-avatar elements naming the participants, lead first (read as data).'
+
+states: [enabled, hovered, pressed, focused, selected, disabled]
+
+tokens:
+  background: bg.raised
+  shadow: shadow.med
+  foreground: fg.muted
+  ring: color.accent
+  unread: color.accent
+
+a11y:
+  role: button
+  name: 'The label prop'
+  keyboard:
+    - key: 'Enter / Space'
+      action: 'Activates the pin (open its thread)'
+  notes:
+    - 'The faces, count and dot are hidden from assistive technology; the label carries that context.'
+    - 'disabled uses aria-disabled so the pin keeps its Tab stop.'
+    - 'The bottom-start corner is the anchor; it mirrors in RTL.'
+
+platforms:
+  web:
+    element: und-comment-pin
+  flutter:
+    mapping: 'A small Material button with a speech-bubble ShapeBorder and CircleAvatars.'
+  swiftui:
+    mapping: 'A Button with an UnevenRoundedRectangle background and avatar images.'
+  compose:
+    mapping: 'A Surface with an asymmetric RoundedCornerShape and avatar images, clickable.'
+  react-native:
+    mapping: 'A Pressable with per-corner border radii and avatar Images.'

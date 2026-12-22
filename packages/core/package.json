@@ -124,6 +124,10 @@
       "types": "./dist/avatar-group.d.ts",
       "default": "./dist/avatar-group.js"
     },
+    "./avatar-group-overflow.js": {
+      "types": "./dist/avatar-group-overflow.d.ts",
+      "default": "./dist/avatar-group-overflow.js"
+    },
     "./card.js": {
       "types": "./dist/card.d.ts",
       "default": "./dist/card.js"
@@ -388,6 +392,14 @@
       "types": "./dist/code-block.d.ts",
       "default": "./dist/code-block.js"
     },
+    "./code-diff.js": {
+      "types": "./dist/code-diff.d.ts",
+      "default": "./dist/code-diff.js"
+    },
+    "./comment-pin.js": {
+      "types": "./dist/comment-pin.d.ts",
+      "default": "./dist/comment-pin.js"
+    },
     "./empty-state.js": {
       "types": "./dist/empty-state.d.ts",
       "default": "./dist/empty-state.js"
@@ -605,6 +617,7 @@
     "./dist/skeleton.js",
     "./dist/avatar.js",
     "./dist/avatar-group.js",
+    "./dist/avatar-group-overflow.js",
     "./dist/card.js",
     "./dist/form-field.js",
     "./dist/text-field.js",
@@ -667,6 +680,8 @@
     "./dist/blockquote.js",
     "./dist/code.js",
     "./dist/code-block.js",
+    "./dist/code-diff.js",
+    "./dist/comment-pin.js",
     "./dist/empty-state.js",
     "./dist/heading.js",
     "./dist/icon.js",

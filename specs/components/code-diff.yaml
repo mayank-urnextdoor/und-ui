@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: code-diff
+name: 'Code diff'
+tag: und-code-diff
+specVersion: 0.1.0
+summary: 'Unified or split diff of two texts with word-level marks.'
+status:
+  web: experimental
+  css: planned
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy:
+  [root, header, toggle, path, status, stats, body, hunkHeader, lineNumber, marker, code, wordMark]
+
+props:
+  original:
+    type: string
+    attribute: original
+    description: 'The original text; leave it out for an added file.'
+  modified:
+    type: string
+    attribute: modified
+    description: 'The changed text; leave it out for a deleted file.'
+  path:
+    type: string
+    attribute: path
+    description: 'File path shown in the header; its extension picks the highlighter.'
+  oldPath:
+    type: string
+    attribute: old-path
+    description: 'Path before a rename (shown as old → new).'
+  language:
+    type: string
+    attribute: language
+    description: 'Highlighter language when the path does not tell (ts, json, bash...).'
+  viewMode:
+    type: enum
+    values: [unified, split]
+    default: unified
+    attribute: view-mode
+    description: 'unified (one column) or split (old and new side by side).'
+  contextLines:
+    type: number
+    default: 3
+    attribute: context-lines
+    description: 'Unchanged lines around each change; changes closer than twice this share a hunk.'
+  collapsed:
+    type: boolean
+    default: false
+    attribute: collapsed
+    description: 'Folds the file to its header.'
+  lineActions:
+    type: boolean
+    default: false
+    attribute: line-actions
+    description: 'Makes line numbers buttons that fire und-line-click.'
+  wrap:
+    type: boolean
+    default: false
+    attribute: wrap
+    description: 'Wraps long lines instead of scrolling sideways.'
+  toggleLabel:
+    type: string
+    default: Changes
+    attribute: toggle-label
+    description: 'Accessible name of the fold button when there is no path. Localize it.'
+
+events:
+  - name: und-toggle
+    description: 'The header chevron folded or unfolded the file.'
+    detail: '{ collapsed: boolean }'
+  - name: und-line-click
+    description: 'A line number was pressed (with line-actions).'
+    detail: '{ side: "old" | "new", lineNumber: number }'
+
+slots:
+  end: 'Controls at the end of the header (a "Viewed" checkbox, actions).'
+
+states: [enabled, expanded, focused]
+
+tokens:
+  border: border.subtle
+  background: syntax.background
+  addedRow: status.success.bg (25%)
+  removedRow: status.danger.bg (25%)
+  marker.added: syntax.added-marker
+  marker.removed: syntax.removed-marker
+  fontFamily: typeface.code
+
+a11y:
+  role: 'table inside a focusable scrolling group'
+  name: 'The path'
+  keyboard:
+    - key: 'Tab'
+      action: 'Moves to the fold button, line-number buttons (line-actions), end controls and the code area'
+    - key: 'Enter / Space'
+      action: 'Folds or unfolds the file; activates a line number'
+    - key: 'Arrow keys'
+      action: 'Scroll the focused code area'
+  notes:
+    - 'Column headers (old line, new line, change, code) are visually hidden; each changed row carries a visually hidden "Added" or "Removed".'
+    - 'Stats are read as a sentence ("7 lines added, 6 lines removed"); the +/- glyphs are hidden from assistive technology.'
+    - 'Code, paths and hunk headers read left to right in every page direction; the chevron mirrors in RTL.'
+    - 'The texts are diffed in the browser (Myers) and rendered as text, never as HTML.'
+
+platforms:
+  web:
+    element: und-code-diff
+  flutter:
+    mapping: 'A Table of diff rows with monospace text.'
+  swiftui:
+    mapping: 'A LazyVStack of diff rows with monospace Text.'
+  compose:
+    mapping: 'A LazyColumn of diff rows with monospace Text.'
+  react-native:
+    mapping: 'A FlatList of diff rows with monospace Text.'
