@@ -9,6 +9,7 @@ import { dirname, join } from 'node:path';
 import { TokenFiles, resolveContext } from '../dtcg/engine.js';
 import type { Context } from '../dtcg/engine.js';
 import { DEFAULT_THEME, THEMES } from '../themes/definitions.js';
+import { SYNTAX_PRESETS } from '../themes/syntax-presets.js';
 import { colorContextKeys, variantName } from './contexts.js';
 import { buildCssBlocks, filterMotion, renderBlocks } from './formats/css.js';
 import type { CssBlock } from './formats/css.js';
@@ -113,6 +114,11 @@ export async function buildAll(root: string): Promise<BuildResult> {
       'Motion only: durations x tempo (--und-motion-tempo), easings, spring linear() curves with cubic-bezier fallback, and reduced-motion rules. Included in tokens.css.',
     ),
   );
+  out['css/syntax.css'] = renderSyntaxPresets(
+    cssHeader(
+      'Syntax presets: data-und-syntax="<name>" on any element repaints the code blocks inside it (colour values from the official VS Code extension of each theme, MIT).',
+    ),
+  );
   const cssProperties = new Set<string>();
   for (const b of blocks) for (const k of b.decls.keys()) cssProperties.add(k);
 
@@ -215,4 +221,15 @@ export async function buildAll(root: string): Promise<BuildResult> {
       cssProperties: cssProperties.size,
     },
   };
+}
+
+/** css/syntax.css: one `[data-und-syntax]` rule per preset, setting the syntax roles. */
+function renderSyntaxPresets(head: string): string {
+  const rules = SYNTAX_PRESETS.map((p) => {
+    const decls = Object.entries(p.tokens)
+      .map(([k, v]) => `  --und-syntax-${k}: ${v};`)
+      .join('\n');
+    return `/* ${p.credit} */\n[data-und-syntax='${p.name}'] {\n${decls}\n}`;
+  });
+  return `${head}\n\n${rules.join('\n\n')}\n`;
 }
