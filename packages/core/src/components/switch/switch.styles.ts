@@ -87,6 +87,16 @@ export const switchStyles = css`
       }
     }
 
+    /* Pressed: the 10% pressed overlay over the track (Astryx --color-overlay-pressed). */
+    @media (forced-colors: none) {
+      .und-switch__input:active:not(:disabled) {
+        background-image: linear-gradient(
+          var(--und-bg-pressed, #0000001a),
+          var(--und-bg-pressed, #0000001a)
+        );
+      }
+    }
+
     .und-switch__thumb {
       position: absolute;
       inset-block-start: 50%;

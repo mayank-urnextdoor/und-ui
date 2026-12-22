@@ -108,7 +108,8 @@ export const checkboxListStyles = css`
       z-index: 1;
     }
 
-    /* A disabled row dims its control and label, not its description (which stays readable). */
+    /* A disabled row dims its control and label (Astryx: 0.5). Astryx also fades the description;
+     ours stays readable (AA 1.4.3), a deliberate deviation. */
     :is(.und-checkbox-list, und-checkbox-list) .und-checkbox:has(.und-checkbox__input:disabled) {
       background: transparent;
       opacity: 1;
@@ -117,7 +118,13 @@ export const checkboxListStyles = css`
     :is(.und-checkbox-list, und-checkbox-list)
       .und-checkbox:has(.und-checkbox__input:disabled)
       :is(.und-checkbox__control, .und-checkbox__label) {
-      opacity: var(--und-disabled-opacity, 0.55);
+      opacity: var(--und-disabled-opacity, 0.5);
+    }
+
+    :is(.und-checkbox-list, und-checkbox-list)
+      .und-checkbox:has(.und-checkbox__input:disabled)
+      > .und-checkbox__label {
+      color: var(--und-fg-default, #23252c);
     }
 
     @media (prefers-reduced-motion: reduce) {

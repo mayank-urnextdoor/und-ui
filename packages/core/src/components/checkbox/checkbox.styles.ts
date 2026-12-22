@@ -89,6 +89,16 @@ export const checkboxStyles = css`
       }
     }
 
+    /* Pressed: the 10% pressed overlay over the box (Astryx --color-overlay-pressed). */
+    @media (forced-colors: none) {
+      .und-checkbox__input:active:not(:disabled) {
+        background-image: linear-gradient(
+          var(--und-bg-pressed, #0000001a),
+          var(--und-bg-pressed, #0000001a)
+        );
+      }
+    }
+
     .und-checkbox__input:checked,
     .und-checkbox__input:indeterminate {
       border-color: var(--und-accent-solid, #504bf2);
@@ -165,8 +175,13 @@ export const checkboxStyles = css`
       padding-block: 0;
     }
 
-    .und-checkbox:has(.und-checkbox__input:disabled) {
+    /* Disabled (Astryx CheckboxInput): the box fades and the label greys; the description stays readable. */
+    .und-checkbox:has(.und-checkbox__input:disabled) > .und-checkbox__control {
       opacity: var(--und-disabled-opacity, 0.5);
+    }
+
+    .und-checkbox:has(.und-checkbox__input:disabled) > .und-checkbox__label {
+      color: var(--und-fg-disabled, #919191);
     }
 
     .und-checkbox:has(.und-checkbox__input:disabled) .und-checkbox__input,
@@ -210,7 +225,7 @@ export const checkboxStyles = css`
         color: HighlightText;
       }
 
-      .und-checkbox:has(.und-checkbox__input:disabled) {
+      .und-checkbox:has(.und-checkbox__input:disabled) > .und-checkbox__control {
         opacity: 1;
       }
     }
