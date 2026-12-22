@@ -37,6 +37,40 @@ export const tokenStyles = css`
       unicode-bidi: plaintext;
     }
 
+    .action {
+      display: inline-flex;
+      gap: inherit;
+      align-items: center;
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .action:focus-visible {
+      outline: none;
+    }
+
+    .token:has(.action:focus-visible) {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: var(--und-focus-ring-offset, 2px);
+    }
+
+    :host([clickable]:not([disabled])) .token:hover {
+      background-image: linear-gradient(
+        var(--und-bg-hover, #0000000d),
+        var(--und-bg-hover, #0000000d)
+      );
+    }
+
+    ::slotted([slot='end']) {
+      flex: none;
+    }
+
     :host([size='sm']) .token {
       --_h: 1.25rem;
     }
@@ -135,8 +169,9 @@ export const tokenStyles = css`
     .remove::before,
     .remove::after {
       position: absolute;
-      inline-size: 0.625em;
-      block-size: 2px;
+      /* Lucide x at 12px: 8.5px arms, 1px stroke. */
+      inline-size: 0.53125rem;
+      block-size: 1px;
       background: currentcolor;
       content: '';
     }
