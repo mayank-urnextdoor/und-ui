@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../schema/component.schema.json
+$schema: ../schema/component.schema.json
+id: chat-suggestions
+name: Chat suggestions
+tag: und-chat-suggestions
+specVersion: 0.1.0
+summary: 'Trigger (@ mentions, / commands) and suggestions for the chat composer.'
+status:
+  web: experimental
+  css: n/a
+  flutter: planned
+  swiftui: planned
+  compose: planned
+  react-native: planned
+anatomy: [listbox, option, group, token]
+
+props:
+  trigger:
+    type: string
+    default: '@'
+    attribute: trigger
+    description: 'Character that opens the suggestions after a space or at the start of a line.'
+  items:
+    type: string
+    attribute: items
+    description: 'Static suggestions (JSON array of { value, label, description, group, disabled, token }, or the property); filtered by label.'
+  color:
+    type: string
+    attribute: color
+    description: 'Chip colour of the inserted tokens (blue, cyan, gray, green, orange, pink, purple, red, teal, yellow).'
+  insert:
+    type: enum
+    values: [token, text]
+    default: token
+    attribute: insert
+    description: 'token inserts an atomic chip; text inserts the value as plain text.'
+  showTrigger:
+    type: boolean
+    default: false
+    attribute: show-trigger
+    description: 'Prefixes the chip label with the trigger (/summarize).'
+  multiWord:
+    type: boolean
+    default: false
+    attribute: multi-word
+    description: 'The query continues past spaces (up to a line break or 64 characters); the listbox hides when nothing matches unless empty-text is set.'
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name of the listbox (default Suggestions).'
+  emptyText:
+    type: string
+    attribute: empty-text
+    description: 'Row shown when nothing matches (default No results).'
+  loadingText:
+    type: string
+    attribute: loading-text
+    description: 'Row shown while an async search runs (default Searching…).'
+  debounce:
+    type: number
+    default: 150
+    attribute: debounce
+    description: 'Delay in ms before calling an async source function.'
+  disabled:
+    type: boolean
+    default: false
+    attribute: disabled
+    description: 'Turns this trigger off.'
+
+states: [enabled, open, loading, disabled]
+
+tokens:
+  listbox.background: bg.raised
+  listbox.shadow: shadow.2
+  option.highlight: bg.hover
+  token.background: tone.<color>.bg
+  token.foreground: tone.<color>.fg
+
+a11y:
+  role: 'none (configuration); the composer editable becomes a combobox and the suggestions a listbox in the same tree.'
+  name: 'label, else Suggestions, on the listbox.'
+  keyboard:
+    - key: ArrowDown / ArrowUp
+      action: Moves the highlighted option (wraps, skips disabled), announced through aria-activedescendant.
+    - key: Enter / Tab
+      action: Inserts the highlighted suggestion.
+    - key: Escape
+      action: Closes the listbox; it stays closed while the same query grows.
+    - key: Backspace / Delete
+      action: Removes a whole token next to the caret.
+  notes:
+    - Focus never leaves the editable (DOM focus stays, mousedown on options is prevented).
+    - No trigger opens while an IME composes; detection runs after compositionend.
+    - Tokens are contenteditable=false chips with role img and their label as accessible name; insertion and removal are announced politely.
+    - The listbox sits in the top layer above the trigger character, start-aligned (right edge in RTL), and flips below when there is no room; it follows the visual viewport for soft keyboards.
+
+platforms:
+  web:
+    element: und-chat-suggestions
+    notes: 'Ported from Astryx ChatComposerInput triggers and useTriggerMenu. Data element (renders nothing); the composer lazy-loads its token editor when a suggestions child is present.'
+  flutter:
+    mapping: 'TextField with an overlay of suggestions driven by the text before the cursor; WidgetSpan chips.'
+  swiftui:
+    mapping: 'TextField with a suggestions popover; AttributedString chips.'
+  compose:
+    mapping: 'BasicTextField with a DropdownMenu; inline content chips.'
+  react-native:
+    mapping: 'TextInput with a suggestions list above the keyboard.'

@@ -183,7 +183,23 @@ export const chatComposerStyles = css`
     }
 
     .field {
+      position: relative;
       min-inline-size: 0;
+    }
+
+    /* Placeholder of the token editor (a contenteditable has none of its own). */
+    .placeholder {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      padding-inline: var(--und-space-1, 0.25rem);
+      overflow: hidden;
+      color: var(--und-fg-muted, #4a5059);
+      line-height: 1.375rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
     }
 
     .footer {

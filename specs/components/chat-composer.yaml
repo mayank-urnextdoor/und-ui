@@ -103,12 +103,37 @@ props:
     default: 'bottom'
     attribute: status-position
     description: 'Where the status bar sits.'
+  pasteAsToken:
+    type: number
+    attribute: paste-as-token
+    description: 'Token editor: pastes longer than this many characters become a chip (bare attribute = 200).'
+  strings:
+    type: string
+    attribute: null
+    description: 'Property only (object). Token editor texts: suggestions, noResults, searching, tokenAdded, tokenRemoved, pastedChars, pastedLines.'
 
 events:
   - name: und-send
     description: The user sent a message. Cancelable; the composer clears itself afterwards unless the handler calls preventDefault().
     cancelable: true
-    detail: '{ value: string }'
+    detail: '{ value: string, tokens: ChatComposerTokenInfo[] }'
+  - name: und-input
+    description: The user changed the text or tokens.
+    detail: '{ value: string, tokens: ChatComposerTokenInfo[] }'
+  - name: und-chat-trigger
+    description: A trigger query changed (token editor). Call respond(items or Promise) synchronously to supply suggestions.
+    detail: '{ trigger: string, query: string, suggestions: Element, respond: Function }'
+  - name: und-chat-select
+    description: A suggestion was picked. Cancelable; edit token or insert to change what is inserted.
+    cancelable: true
+    detail: '{ trigger: string, query: string, item: ChatSuggestion, token: ChatComposerToken, insert: token | text }'
+  - name: und-chat-paste
+    description: A long paste becomes a token. Cancelable (pastes as text); edit token to relabel it.
+    cancelable: true
+    detail: '{ text: string, token: ChatComposerToken }'
+  - name: und-chat-files
+    description: Files were pasted or dropped on the token editor.
+    detail: '{ files: File[] }'
   - name: und-stop
     description: The user pressed the stop-generation button.
 
@@ -117,6 +142,7 @@ slots:
   attachments: Attachment chips shown above the input.
   leading: Controls before the input, for example an attach button.
   hint: Helper text below the input.
+  suggestions-menu: Internal; the token editor's suggestions listbox (created for you).
 
 states: [enabled, hovered, focused, disabled, loading]
 
@@ -150,7 +176,7 @@ a11y:
     - The focus ring is drawn on the whole box (focus-within), 2px.
     - The send button is natively disabled while the text is empty or blank. In the loading state it uses aria-disabled instead, so keyboard focus is not lost.
     - Text direction follows the content (dir auto) for mixed Hindi, Arabic and English.
-    - Planned - a rich text editor variant and voice dictation are deferred; this element stays plain text.
+    - Token editor - with und-chat-suggestions children or paste-as-token the textarea is replaced (lazy-loaded module) by a light-DOM contenteditable (plaintext-only where supported) that is a combobox with aria-expanded, aria-controls and aria-activedescendant, or a multiline textbox without triggers. Tokens are atomic chips; value serialises text plus token values; tokens, insertToken, insertText, expandToken and removeToken are the API. Paste and drop are reduced to plain text, formatting input types are refused, the DOM is built with nodes only. name submits through a hidden input. A consumer textarea keeps the textarea path.
 
 platforms:
   web:
