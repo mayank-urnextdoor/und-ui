@@ -106,6 +106,7 @@ export class UndCard extends UndElement {
           --_inset: max(0px, calc(var(--_pad) - var(--_bw)));
           /* Read by a nested und-layout, which bleeds to the card edges and keeps this inset. */
           --und-container-inset: var(--_inset);
+          --und-container-pad: var(--_pad);
           --_gap: var(--und-gap-stack-sm, var(--und-space-2, 0.5rem));
           --_border: var(--und-border-subtle, #05365919);
 
