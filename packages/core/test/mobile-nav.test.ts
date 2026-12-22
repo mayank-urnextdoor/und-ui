@@ -57,7 +57,10 @@ describe('und-mobile-nav', () => {
     expect(toggle(el).getAttribute('aria-expanded')).toBe('true');
     const native = drawer(el).shadowRoot!.querySelector('dialog')!;
     await vi.waitFor(() => expect(native.open).toBe(true));
-    await vi.waitFor(() => expect(deepActiveElement()).toBe(el.querySelector('#home')));
+    // Like every dialog, the drawer focuses its title on open (screen readers start at the name).
+    await vi.waitFor(() =>
+      expect(deepActiveElement()).toBe(drawer(el).shadowRoot!.querySelector('[part="title"]')),
+    );
     expect(drawer(el).getAttribute('placement')).toBe('start');
   });
 

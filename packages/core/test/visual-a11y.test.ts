@@ -119,7 +119,7 @@ describe('reduced motion loops', () => {
     const [bar, ring] = wrapper.querySelectorAll('und-progress');
     const targets = [
       inner(wrapper.querySelector('und-spinner')!, '[part="base"]'),
-      inner(wrapper.querySelector('und-button')!, '.spinner'),
+      inner(wrapper.querySelector('und-button')!, '.spinner svg'),
       inner(bar!, '.bar'),
       inner(ring!, '.ring'),
     ];
