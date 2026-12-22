@@ -244,6 +244,18 @@
       "types": "./dist/top-nav-menu.d.ts",
       "default": "./dist/top-nav-menu.js"
     },
+    "./top-nav-heading.js": {
+      "types": "./dist/top-nav-heading.d.ts",
+      "default": "./dist/top-nav-heading.js"
+    },
+    "./top-nav-menu-item.js": {
+      "types": "./dist/top-nav-menu-item.d.ts",
+      "default": "./dist/top-nav-menu-item.js"
+    },
+    "./top-nav-featured-card.js": {
+      "types": "./dist/top-nav-featured-card.d.ts",
+      "default": "./dist/top-nav-featured-card.js"
+    },
     "./tree-list.js": {
       "types": "./dist/tree-list.d.ts",
       "default": "./dist/tree-list.js"
@@ -707,6 +719,9 @@
     "./dist/top-nav.js",
     "./dist/top-nav-item.js",
     "./dist/top-nav-menu.js",
+    "./dist/top-nav-heading.js",
+    "./dist/top-nav-menu-item.js",
+    "./dist/top-nav-featured-card.js",
     "./dist/tree-list.js",
     "./dist/tree-item.js",
     "./dist/pagination.js",
