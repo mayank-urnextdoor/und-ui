@@ -484,6 +484,22 @@
       "types": "./dist/chat-message.d.ts",
       "default": "./dist/chat-message.js"
     },
+    "./chat-system-message.js": {
+      "types": "./dist/chat-system-message.d.ts",
+      "default": "./dist/chat-system-message.js"
+    },
+    "./chat-message-list.js": {
+      "types": "./dist/chat-message-list.d.ts",
+      "default": "./dist/chat-message-list.js"
+    },
+    "./chat-message-metadata.js": {
+      "types": "./dist/chat-message-metadata.d.ts",
+      "default": "./dist/chat-message-metadata.js"
+    },
+    "./chat-message-bubble.js": {
+      "types": "./dist/chat-message-bubble.d.ts",
+      "default": "./dist/chat-message-bubble.js"
+    },
     "./citation.js": {
       "types": "./dist/citation.d.ts",
       "default": "./dist/citation.js"
@@ -691,6 +707,10 @@
     "./dist/chat-composer.js",
     "./dist/chat-layout.js",
     "./dist/chat-message.js",
+    "./dist/chat-system-message.js",
+    "./dist/chat-message-list.js",
+    "./dist/chat-message-metadata.js",
+    "./dist/chat-message-bubble.js",
     "./dist/citation.js",
     "./dist/collapsible.js",
     "./dist/markdown.js",
