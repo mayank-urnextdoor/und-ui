@@ -34,6 +34,11 @@ export interface PaletteCommand {
   icon?: string;
   /** Shows a chevron at the end of the row: choosing it opens more commands. */
   submenu?: boolean;
+  /**
+   * Shows the label as code (a monospace chip) with the row in supporting
+   * size, for typed syntax such as a `status:overdue` filter.
+   */
+  code?: boolean;
   disabled?: boolean;
 }
 
@@ -181,8 +186,16 @@ export class UndCommandPalette extends UndDialog {
     hotkey: { type: Boolean },
     hotkeyCombo: { attribute: 'hotkey-combo' },
     inline: { type: Boolean, reflect: true },
+    highlightFirst: { type: Boolean, attribute: 'highlight-first' },
     value: {},
   };
+
+  /**
+   * Inline: starts with the first command active, so Enter runs it straight
+   * away (a modal palette always does).
+   * @attr highlight-first
+   */
+  declare highlightFirst: boolean;
 
   /**
    * Renders the palette in the page flow, always open, instead of as a modal
@@ -268,6 +281,7 @@ export class UndCommandPalette extends UndDialog {
     this.label = 'Command palette';
     this.commands = undefined;
     this.filter = defaultPaletteFilter;
+    this.highlightFirst = false;
     this.hints = { navigate: 'Navigate', run: 'Select', close: 'Close' };
     this.inline = false;
     this.resultCountLabel = (count) => (count === 1 ? '1 result' : `${count} results`);
@@ -301,6 +315,7 @@ export class UndCommandPalette extends UndDialog {
         'data-meta',
         'data-icon',
         'data-submenu',
+        'data-code',
       ],
     });
     document.addEventListener('keydown', this.#onHotkey);
@@ -327,6 +342,7 @@ export class UndCommandPalette extends UndDialog {
         ...(option.dataset['meta'] ? { meta: option.dataset['meta'] } : {}),
         ...(option.dataset['icon'] ? { icon: option.dataset['icon'] } : {}),
         ...(option.hasAttribute('data-submenu') ? { submenu: true } : {}),
+        ...(option.hasAttribute('data-code') ? { code: true } : {}),
       };
     });
   }
@@ -357,7 +373,10 @@ export class UndCommandPalette extends UndDialog {
     // Keep an active command, or start on the first one that can run. Inline,
     // nothing is active until the keyboard or pointer picks a command.
     if (this.#shown[this.#active]?.disabled !== false) {
-      this.#active = this.inline && !this.#query.trim() ? -1 : edgeEnabled(this.#shown, 1);
+      this.#active =
+        this.inline && !this.highlightFirst && !this.#query.trim()
+          ? -1
+          : edgeEnabled(this.#shown, 1);
     }
   }
 
@@ -460,9 +479,14 @@ export class UndCommandPalette extends UndDialog {
       aria-current=${current ? 'true' : nothing}
       aria-disabled=${command.disabled ? 'true' : nothing}
       ?data-active=${index === this.#active}
+      ?data-code=${command.code === true}
     >
       ${command.icon ? iconSvg(command.icon) : nothing}<span class="label"
-        >${command.label}${
+        >${
+          command.code
+            ? html`<code part="code" class="cmd-code">${command.label}</code>`
+            : command.label
+        }${
           command.description
             ? html` <span part="description" class="cmd-description">${command.description}</span>`
             : nothing

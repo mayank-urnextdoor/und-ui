@@ -63,10 +63,7 @@ export const commandPaletteStyles = css`
       color: var(--und-fg-muted, #4b5060);
     }
 
-    .search:focus-within {
-      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
-      outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
-    }
+    /* The palette's only field always holds focus: the caret marks it, no ring (Astryx). */
 
     .list {
       flex: 1 1 auto;
@@ -148,6 +145,21 @@ export const commandPaletteStyles = css`
       color: var(--und-fg-muted, #4b5060);
     }
 
+    /* Typed syntax (a filter such as status:overdue): a code chip, the row in supporting size. */
+    .option[data-code] .label {
+      font-size: var(--und-text-caption-size, 0.75rem);
+      line-height: var(--und-text-caption-lh, 1rem);
+    }
+
+    .cmd-code {
+      padding-inline: var(--und-code-padding-inline, var(--und-space-1, 0.25rem));
+      border-radius: var(--und-code-radius, var(--und-radius-element, 6px));
+      background-color: var(--und-code-bg, var(--und-bg-subtle, #f1f1f1));
+      color: var(--und-fg-default, #1b1d26);
+      font-family: var(--und-typeface-code, 'SF Mono', Monaco, Consolas, monospace);
+      font-size: inherit;
+    }
+
     .cmd-meta {
       flex: none;
       color: var(--und-fg-muted, #4b5060);
@@ -165,10 +177,12 @@ export const commandPaletteStyles = css`
       ${checkGlyph}
     }
 
+    /* A 20px chevron in a 28px trailing slot, so drill-in rows are 44px (Astryx). */
     .submenu {
       flex: none;
-      inline-size: 1rem;
-      block-size: 1rem;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      margin: var(--und-space-1, 0.25rem);
       background: var(--und-icon-muted, var(--und-fg-muted, #4b5060));
       clip-path: polygon(
         34.56% 27.94%,
@@ -178,6 +192,11 @@ export const commandPaletteStyles = css`
         68.39% 50%,
         40.44% 22.06%
       );
+    }
+
+    /* The drill-in chevron marks the active row only (Astryx). */
+    .option:not([data-active]) > .submenu {
+      visibility: hidden;
     }
 
     :dir(rtl) .submenu {
@@ -239,12 +258,15 @@ export const commandPaletteStyles = css`
     }
 
     @media (pointer: coarse) {
+      /* 16px text on touch: iOS zooms into smaller fields on focus (Astryx 16/24). */
+      .input,
       .option {
-        min-block-size: var(--und-target-min-coarse, 44px);
+        font-size: max(1rem, var(--und-text-body-size, 1rem));
+        line-height: 1.5rem;
       }
 
-      .cmd-footer:has(.hints) {
-        display: none;
+      .option {
+        min-block-size: var(--und-target-min-coarse, 44px);
       }
     }
 
@@ -257,10 +279,6 @@ export const commandPaletteStyles = css`
 
       .option[aria-disabled='true'] {
         color: GrayText;
-      }
-
-      .search:focus-within {
-        outline-color: Highlight;
       }
     }
   }
