@@ -1,6 +1,6 @@
 import { cleanupFixtures, expectNoAxeViolations, fixture } from '@und-ui/test-utils';
 import { html } from 'lit';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import '../src/select.js';
 import '../src/multi-select.js';
@@ -9,6 +9,8 @@ import '../src/token.js';
 import '../src/command-palette.js';
 import '../src/complex-select.js';
 import '../src/typeahead.js';
+import '../src/power-search.js';
+import type { UndPowerSearch } from '../src/power-search.js';
 import type { UndSelect } from '../src/select.js';
 import type { UndMultiSelect } from '../src/multi-select.js';
 import type { UndTokenizer } from '../src/tokenizer.js';
@@ -234,5 +236,94 @@ describe('und-typeahead open-on-focus', () => {
     await el.updateComplete;
     expect(el.open).toBe(true);
     expect(el.shadowRoot!.querySelectorAll('[role="option"]').length).toBe(2);
+  });
+});
+
+describe('und-power-search filter editor', () => {
+  it('opens the editor from a token and applies a new value', async () => {
+    const el = await fixture<UndPowerSearch>(
+      html`<und-power-search label="Search"></und-power-search>`,
+    );
+    el.fields = [
+      {
+        key: 'status',
+        label: 'Status',
+        type: 'enum',
+        operators: ['is'],
+        values: [
+          { value: 'open', label: 'Open' },
+          { value: 'closed', label: 'Closed' },
+        ],
+      },
+    ];
+    el.filters = [{ field: 'status', operator: 'is', value: 'open' }];
+    await el.updateComplete;
+    el.shadowRoot!.querySelector<HTMLButtonElement>('.token-edit')!.click();
+    await vi.waitFor(() =>
+      expect(el.shadowRoot!.querySelector('#editor')!.matches(':popover-open')).toBe(true),
+    );
+    const editor = el.shadowRoot!.querySelector<HTMLElement>('#editor')!;
+    expect(editor.getAttribute('role')).toBe('dialog');
+    const value = editor.querySelector<UndSelect>('.editor-value')!;
+    value.value = 'closed';
+    value.dispatchEvent(new Event('change', { bubbles: true }));
+    await el.updateComplete;
+    const apply = [...editor.querySelectorAll('und-button')].at(-1)!;
+    (apply as HTMLElement).click();
+    await el.updateComplete;
+    expect(el.filters).toEqual([{ field: 'status', operator: 'is', value: 'closed' }]);
+    expect(editor.matches(':popover-open')).toBe(false);
+  });
+
+  it('keeps inline editing with edit-mode="inline"', async () => {
+    const el = await fixture<UndPowerSearch>(
+      html`<und-power-search label="Search" edit-mode="inline"></und-power-search>`,
+    );
+    el.fields = [{ key: 'title', label: 'Title', type: 'text', operators: ['contains'] }];
+    el.filters = [{ field: 'title', operator: 'contains', value: 'abc' }];
+    await el.updateComplete;
+    el.shadowRoot!.querySelector<HTMLButtonElement>('.token-edit')!.click();
+    await el.updateComplete;
+    expect(el.inputValue).toBe('abc');
+    expect(el.shadowRoot!.querySelector('#editor')!.matches(':popover-open')).toBe(false);
+  });
+});
+
+describe('bottom-sheet presentation', () => {
+  it('opens und-select choices in a sheet where the list owns the keyboard', async () => {
+    const el = await fixture<UndSelect>(
+      html`<und-select label="Team" mode="custom" presentation="bottom-sheet"
+        ><select>
+          <option value="a">A</option>
+          <option value="b">B</option>
+        </select></und-select
+      >`,
+    );
+    await el.updateComplete;
+    el.shadowRoot!.querySelector<HTMLElement>('#trigger')!.click();
+    await vi.waitFor(() => expect(el.shadowRoot!.activeElement?.id).toBe('listbox'));
+    const sheet = el.shadowRoot!.querySelector('und-bottom-sheet')!;
+    expect(sheet).not.toBeNull();
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await el.updateComplete;
+    expect(el.value).toBe('b');
+    expect(el.open).toBe(false);
+  });
+
+  it('opens und-multi-select in a sheet', async () => {
+    const el = await fixture<UndMultiSelect>(
+      html`<und-multi-select label="Teams" presentation="bottom-sheet">
+        <option>A</option>
+        <option>B</option>
+      </und-multi-select>`,
+    );
+    await el.updateComplete;
+    el.shadowRoot!.querySelector<HTMLElement>('#trigger')!.click();
+    await vi.waitFor(() => expect(el.shadowRoot!.activeElement?.id).toBe('listbox'));
+    await userEvent.keyboard('{Enter}');
+    await el.updateComplete;
+    expect(el.value).toEqual(['A']);
+    await userEvent.keyboard('{Escape}');
+    await vi.waitFor(() => expect(el.open).toBe(false));
   });
 });

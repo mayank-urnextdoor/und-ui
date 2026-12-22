@@ -1,6 +1,7 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { isServer } from '../../utils/ssr-safe.js';
+import { CLOSE_GLYPH, strokeIcon } from '../shared/status-icons.js';
 import { tokenStyles } from './token.styles.js';
 
 export type TokenSize = 'sm' | 'md' | 'lg';
@@ -172,7 +173,9 @@ export class UndToken extends UndElement {
               aria-label=${this.removeLabel.replace('{label}', this.#text || this.label)}
               ?disabled=${this.disabled}
               @click=${this.#onRemove}
-            ></button>`
+            >
+              ${strokeIcon(CLOSE_GLYPH)}
+            </button>`
           : nothing
       }</span
     >`;

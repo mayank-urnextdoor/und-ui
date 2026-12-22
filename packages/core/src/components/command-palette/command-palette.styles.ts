@@ -79,6 +79,16 @@ export const commandPaletteStyles = css`
       overscroll-behavior: contain;
     }
 
+    .list > [role='group'] {
+      display: flex;
+      flex-direction: column;
+      gap: var(--und-space-0-5, 0.125rem);
+    }
+
+    .list > [role='group'] + [role='group'] {
+      margin-block-start: var(--und-space-1, 0.25rem);
+    }
+
     .group-label {
       padding-block: var(--und-space-2, 0.5rem) var(--und-space-1, 0.25rem);
       padding-inline: var(--und-space-3, 0.75rem);
@@ -205,7 +215,7 @@ export const commandPaletteStyles = css`
     }
 
     .cmd-footer {
-      padding-block: 0.4375rem;
+      padding-block: var(--und-space-2, 0.5rem);
       padding-inline: var(--und-space-4, 1rem);
       border-block-start: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
       color: var(--und-fg-muted, #4b5060);

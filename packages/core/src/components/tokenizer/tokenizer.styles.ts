@@ -142,6 +142,11 @@ export const tokenizerStyles = [
         margin-inline-end: calc(var(--_pad) - 3px);
       }
 
+      /* End content (a small button) sits inside the 32px field. */
+      ::slotted([slot='end']) {
+        margin-block: -0.125rem;
+      }
+
       ::slotted([slot='start']) {
         flex: none;
         margin-inline: calc(var(--_pad) - 3px - 0.25rem) 0;
@@ -152,12 +157,17 @@ export const tokenizerStyles = [
         flex: none;
         padding-inline: var(--und-space-1, 0.25rem);
         color: var(--und-fg-muted, #60646c);
+        font-size: var(--und-text-caption-size, 0.75rem);
         white-space: nowrap;
       }
 
       .more[hidden],
       .tokens > li[hidden] {
         display: none;
+      }
+
+      .field[data-collapsed] {
+        padding-inline-end: 3px;
       }
 
       .field[data-collapsed] .input {

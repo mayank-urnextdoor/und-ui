@@ -69,6 +69,11 @@ export const comboboxStyles = [
         display: none;
       }
 
+      .status-icon svg {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+      }
+
       ::slotted([slot='start']) {
         flex: none;
         color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
