@@ -30,6 +30,7 @@
     .und-code-block,
     .und-collapsible,
     .und-combobox,
+    .und-complex-select,
     .und-date-field,
     .und-dialog,
     .und-divider,
@@ -41,6 +42,7 @@
     .und-input-group,
     .und-item,
     .und-list,
+    .und-list-input,
     .und-metadata-list,
     .und-multi-select,
     .und-nav-icon,
@@ -55,6 +57,7 @@
     .und-segmented-control,
     .und-select,
     .und-selectable-card,
+    .und-selectable-card-group,
     .und-side-nav,
     .und-skeleton,
     .und-slider,
@@ -70,7 +73,8 @@
     .und-token,
     .und-toolbar,
     .und-tooltip,
-    .und-top-nav
+    .und-top-nav,
+    .und-transfer-list
   ) {
     font-family: var(--und-text-body-md-family);
     font-size: var(--und-text-body-md-size);

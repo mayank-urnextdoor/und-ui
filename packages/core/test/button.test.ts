@@ -185,4 +185,34 @@ describe('und-button', () => {
     const el = await fixture<UndButton>(html`<und-button loading>Save</und-button>`);
     expectNoBrokenIdRefs(el);
   });
+
+  it('raises a floating button with elevation and draws icon-only buttons square', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div>
+        <und-button elevation="med">Add</und-button>
+        <und-button icon-only label="Add">+</und-button>
+      </div>`,
+    );
+    const [raised, square] = wrapper.querySelectorAll<UndButton>('und-button');
+    await raised!.updateComplete;
+    expect(getComputedStyle(inner(raised!)).boxShadow).not.toBe('none');
+    const box = inner(square!).getBoundingClientRect();
+    expect(Math.round(box.width)).toBe(Math.round(box.height));
+    await expectRoleAndName(square!, 'button', 'Add');
+  });
+
+  it('keeps the label as the name while loading and shows a centred spinner', async () => {
+    const el = await fixture<UndButton>(html`<und-button loading>Save</und-button>`);
+    await expectRoleAndName(el, 'button', 'Save');
+    const spinner = el.shadowRoot!.querySelector<HTMLElement>('.spinner')!;
+    expect(getComputedStyle(spinner).position).toBe('absolute');
+    expect(spinner.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('dims a disabled button to half opacity', async () => {
+    const el = await fixture<UndButton>(
+      html`<und-button disabled variant="primary">Save</und-button>`,
+    );
+    expect(getComputedStyle(inner(el)).opacity).toBe('0.5');
+  });
 });

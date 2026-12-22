@@ -11,10 +11,11 @@
  *
  * Modifiers: variant (--solid, --soft, --outline, --ghost, --link; secondary is the default), tone (--neutral,
  * --danger, --success, --warning; primary is the default), size (--sm, --lg),
- * --full-width, --icon (square icon-only button).
+ * --full-width, --icon (square icon-only button), --elevation-low|med|high (floating).
  * States come from ARIA, as on the component: disabled (:disabled, or
  * aria-disabled="true" to stay focusable), toggle (aria-pressed), loading
- * (aria-busy="true" + aria-disabled="true" and a
+ * (aria-busy="true" + aria-disabled="true", the label in
+ * <span class="und-button__content"> and a
  * <span class="und-button__spinner" aria-hidden="true"></span>).
  *
  * It reads the same --und-* custom properties as the components; tests keep
@@ -46,6 +47,9 @@
     --_ghost: var(--und-button-tone-text, var(--und-fg-default, #000));
     --_ghost-hover: var(--und-bg-hover, #0000000d);
     --_height: var(--und-button-height, var(--und-size-element-md, 2rem));
+
+    /* Icon size by button size (Astryx): 16px for sm and md, 20px for lg. */
+    --_icon: var(--und-button-icon-size, 1rem);
 
     position: relative;
     box-sizing: border-box;
@@ -177,19 +181,14 @@
     --_ghost-hover: var(--_subtle-hover);
   }
 
-  /* Disabled (native or disabled-focusable); loading keeps its colors. */
+  /* Disabled (native or disabled-focusable): the variant at half opacity (Astryx);
+     loading keeps full strength. */
   .und-button:disabled,
   .und-button[aria-disabled='true']:not([aria-busy='true']) {
-    --_n-bg: var(--und-bg-muted, #f1f2f6);
-    --_n-fg: var(--und-fg-disabled, #b2b4bd);
-    --_solid: var(--und-bg-muted, #f1f2f6);
-    --_solid-hover: var(--und-bg-muted, #f1f2f6);
-    --_on: var(--und-fg-disabled, #b2b4bd);
-    --_text: var(--und-fg-disabled, #b2b4bd);
-    --_ghost: var(--und-fg-disabled, #b2b4bd);
-    --_subtle: var(--und-bg-muted, #f1f2f6);
-    --_tone-border: var(--und-border-subtle, #d6d8dd);
+    --_bg-hover: var(--_bg);
+    --_ghost-hover: transparent;
 
+    opacity: 0.5;
     cursor: not-allowed;
   }
 
@@ -224,12 +223,6 @@
     --_bg: var(--und-button-tone-subtle, var(--und-status-danger-bg, #ffc4be));
     --_bg-hover: var(--und-button-tone-subtle-hover, var(--und-status-danger-bg-hover, #f2bab4));
     --_fg: var(--und-button-tone-text, var(--und-status-danger-fg-strong, #76000c));
-  }
-
-  .und-button--destructive:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
-    --_bg: var(--und-bg-muted, #f1f2f6);
-    --_bg-hover: var(--und-bg-muted, #f1f2f6);
-    --_fg: var(--und-fg-disabled, #b2b4bd);
   }
 
   .und-button--ghost,
@@ -274,21 +267,58 @@
 
   .und-button--lg {
     --_height: var(--und-button-height-lg, var(--und-size-element-lg, 2.25rem));
+    --_icon: var(--und-button-icon-size-lg, 1.25rem);
 
-    padding-inline: var(--und-button-padding-inline-lg, 1rem);
-    font-size: var(--und-button-font-size-lg, 0.9375rem);
+    padding-inline: var(--und-button-padding-inline-lg, 0.75rem);
+    font-size: var(--und-button-font-size-lg, 0.875rem);
+  }
+
+  /* Elevation (floating buttons) */
+  .und-button--elevation-low {
+    box-shadow: var(--und-shadow-1, 0 2px 4px #0000000d, 0 4px 8px #0000001a);
+  }
+
+  .und-button--elevation-med {
+    box-shadow: var(--und-shadow-2, 0 2px 4px #0000000d, 0 4px 12px #0000001a);
+  }
+
+  .und-button--elevation-high {
+    box-shadow: var(--und-shadow-3, 0 4px 6px #0000001a, 0 12px 24px #00000026);
+  }
+
+  /* Icons take the icon size of the button size and no pointer events. */
+  .und-button > svg,
+  .und-button > .und-icon {
+    --und-icon-size: var(--_icon);
+
+    flex: none;
+    inline-size: var(--_icon);
+    block-size: var(--_icon);
+    pointer-events: none;
   }
 
   .und-button[aria-busy='true'] {
     cursor: progress;
   }
 
+  /* Loading (Astryx): the label keeps its space and accessible name but is not
+     painted (wrap it in .und-button__content); a small ring spinner sits over the middle. */
+  .und-button[aria-busy='true'] > .und-button__content {
+    opacity: 0;
+  }
+
   .und-button__spinner {
-    inline-size: 1em;
-    block-size: 1em;
-    border: 2px solid currentcolor;
-    border-inline-end-color: transparent;
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    box-sizing: border-box;
+    inline-size: 12px;
+    block-size: 12px;
+    margin: -6px;
+    border: 2px solid color-mix(in srgb, var(--_fg) 30%, transparent);
+    border-block-start-color: var(--_fg);
     border-radius: 50%;
+    pointer-events: none;
     animation: und-button-spin var(--und-motion-spinner, 800ms) linear infinite;
   }
 
@@ -316,6 +346,8 @@
     .und-button::after {
       transition: none;
     }
+
+    /* No rotation: a slow opacity pulse still shows that work is going on. */
 
     /* No rotation: a slow opacity pulse still shows that work is going on. */
     .und-button__spinner {
@@ -376,7 +408,10 @@
 
     inline-size: var(--_height);
     padding-inline: 0;
-    font-size: var(--und-icon-button-icon-size, var(--und-size-icon-md, 1.25rem));
+
+    --_icon: var(--und-icon-button-icon-size, 1rem);
+
+    font-size: var(--_icon);
     line-height: 1;
   }
 
@@ -384,19 +419,20 @@
     --_height: var(--und-icon-button-size-sm, var(--und-size-element-sm, 1.75rem));
 
     padding-inline: 0;
-    font-size: var(--und-icon-button-icon-size-sm, var(--und-size-icon-sm, 1rem));
+
+    --_icon: var(--und-icon-button-icon-size-sm, 1rem);
+
+    font-size: var(--_icon);
   }
 
   .und-button--icon.und-button--lg {
     --_height: var(--und-icon-button-size-lg, var(--und-size-element-lg, 2.25rem));
 
     padding-inline: 0;
-    font-size: var(--und-icon-button-icon-size-lg, var(--und-size-icon-lg, 1.5rem));
-  }
 
-  .und-button--icon > svg {
-    inline-size: 1em;
-    block-size: 1em;
+    --_icon: var(--und-icon-button-icon-size-lg, 1.25rem);
+
+    font-size: var(--_icon);
   }
 
   @media (pointer: coarse) {

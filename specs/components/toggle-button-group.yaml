@@ -32,6 +32,11 @@ props:
     default: horizontal
     attribute: orientation
     description: 'Direction the buttons are laid out in.'
+  elevation:
+    type: enum
+    values: [none, low, med, high]
+    attribute: elevation
+    description: 'Resting shadow depth of the whole group: one raised surface, such as a floating action bar.'
   multiple:
     type: boolean
     default: false

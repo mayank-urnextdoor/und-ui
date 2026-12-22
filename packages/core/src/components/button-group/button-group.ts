@@ -3,6 +3,8 @@ import { UndElement } from '../../base/UndElement.js';
 
 export type ButtonGroupVariant = 'attached' | 'separated';
 export type ButtonGroupOrientation = 'horizontal' | 'vertical';
+/** Resting shadow depth of the whole group, for a floating action bar. */
+export type ButtonGroupElevation = 'none' | 'low' | 'med' | 'high';
 
 export const buttonGroupStyles = css`
   @layer und.components {
@@ -21,6 +23,25 @@ export const buttonGroupStyles = css`
 
     :host([hidden]) {
       display: none;
+    }
+
+    /* Elevation: the whole group is one raised surface (a floating action bar). */
+    :host([elevation='low']),
+    :host([elevation='med']),
+    :host([elevation='high']) {
+      border-radius: var(--_r);
+    }
+
+    :host([elevation='low']) {
+      box-shadow: var(--und-shadow-1, 0 2px 4px #0000000d, 0 4px 8px #0000001a);
+    }
+
+    :host([elevation='med']) {
+      box-shadow: var(--und-shadow-2, 0 2px 4px #0000000d, 0 4px 12px #0000001a);
+    }
+
+    :host([elevation='high']) {
+      box-shadow: var(--und-shadow-3, 0 4px 6px #0000001a, 0 12px 24px #00000026);
     }
 
     :host([variant='separated']) {
@@ -112,6 +133,7 @@ export class UndButtonGroup extends UndElement {
     label: {},
     variant: { reflect: true },
     orientation: { reflect: true },
+    elevation: { reflect: true },
   };
 
   /**
@@ -132,6 +154,13 @@ export class UndButtonGroup extends UndElement {
    * @attr orientation
    */
   declare orientation: ButtonGroupOrientation;
+
+  /**
+   * Resting elevation of the whole group (`low`, `med` or `high`): one raised
+   * surface, such as a floating action bar.
+   * @attr elevation
+   */
+  declare elevation: ButtonGroupElevation | undefined;
 
   constructor() {
     super();

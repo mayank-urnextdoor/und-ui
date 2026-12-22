@@ -10,7 +10,7 @@
  *   </div>
  *
  * Modifiers: .und-button-group--separated (gap instead of a joined strip),
- * .und-button-group--vertical. For the toggle look (4px gaps, every button
+ * .und-button-group--vertical, .und-button-group--elevation-low|med|high. For the toggle look (4px gaps, every button
  * rounded) add .und-toggle-button-group and .und-button-group--separated.
  */
 @layer und.components {
@@ -25,6 +25,25 @@
 
   .und-button-group--vertical {
     flex-direction: column;
+  }
+
+  /* Elevation: the whole group is one raised surface (a floating action bar). */
+  .und-button-group--elevation-low,
+  .und-button-group--elevation-med,
+  .und-button-group--elevation-high {
+    border-radius: var(--_r);
+  }
+
+  .und-button-group--elevation-low {
+    box-shadow: var(--und-shadow-1, 0 2px 4px #0000000d, 0 4px 8px #0000001a);
+  }
+
+  .und-button-group--elevation-med {
+    box-shadow: var(--und-shadow-2, 0 2px 4px #0000000d, 0 4px 12px #0000001a);
+  }
+
+  .und-button-group--elevation-high {
+    box-shadow: var(--und-shadow-3, 0 4px 6px #0000001a, 0 12px 24px #00000026);
   }
 
   .und-button-group--separated {
