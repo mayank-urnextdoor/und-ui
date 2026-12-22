@@ -21,6 +21,9 @@ import {
 } from '../listbox/listbox.js';
 import { getFieldStrings, type FieldStatusType } from '../form-field/field-helpers.js';
 import {
+  ensureSheet,
+  usesSheet,
+  type SelectPresentation,
   fieldExtraProperties,
   renderStatusIcon,
   shownStatus,
@@ -138,6 +141,22 @@ export class UndMultiSelect extends UndElement {
     searchPlaceholder: { attribute: 'search-placeholder' },
     noResultsText: { attribute: 'no-results-text' },
     triggerDisplay: { attribute: 'trigger-display', reflect: true },
+    presentation: { reflect: true },
+  };
+
+  /**
+   * Where the list opens: `popover` (default), `bottom-sheet` (a sheet from
+   * the bottom edge, where the list or the search field owns the keyboard)
+   * or `adaptive` (a sheet on a narrow screen with a coarse pointer).
+   * @attr presentation
+   */
+  declare presentation: SelectPresentation;
+
+  #sheet = false;
+
+  #onSheetOpenChange = (event: CustomEvent<{ open: boolean }>): void => {
+    event.stopPropagation();
+    if (!event.detail.open) this.open = false;
   };
 
   /**
@@ -397,6 +416,7 @@ export class UndMultiSelect extends UndElement {
     this.searchPlaceholder = 'Search…';
     this.noResultsText = 'No results found';
     this.triggerDisplay = 'auto';
+    this.presentation = 'popover';
   }
 
   #query = '';
@@ -585,6 +605,7 @@ export class UndMultiSelect extends UndElement {
     }
     if (changed.has('open')) {
       this.#typeahead.reset();
+      if (this.open) this.#sheet = usesSheet(this.presentation);
       if (this.open && this.#isDisabled) this.open = false;
       else if (this.open && this.active === -1) {
         const first = this.#all.findIndex((o) => !o.disabled && this.value.includes(o.value));
@@ -630,7 +651,16 @@ export class UndMultiSelect extends UndElement {
     if (changed.has('open')) {
       const popup = this.renderRoot.querySelector<HTMLElement>('#popup');
       const trigger = this.#trigger();
-      if (this.open && popup && trigger) {
+      if (this.#sheet) {
+        if (this.open) {
+          void ensureSheet().then(() => {
+            this.requestUpdate();
+            return this.updateComplete.then(() =>
+              requestAnimationFrame(() => (this.#searchInput() ?? this.#list())?.focus()),
+            );
+          });
+        }
+      } else if (this.open && popup && trigger) {
         popup.style.minInlineSize = `${trigger.offsetWidth}px`;
         if (!popup.matches(':popover-open')) popup.showPopover();
         void this.#positioner.start();
@@ -830,8 +860,12 @@ export class UndMultiSelect extends UndElement {
       this.active = index;
       this.#toggle(index);
     }
-    (this.#searchInput() ?? this.#trigger())?.focus();
+    (this.#searchInput() ?? (this.#sheet ? this.#list() : this.#trigger()))?.focus();
   };
+
+  #list(): HTMLElement | null {
+    return this.renderRoot.querySelector<HTMLElement>('#listbox');
+  }
 
   #onFocusOut = (event: FocusEvent): void => {
     const next = event.relatedTarget;
@@ -876,6 +910,67 @@ export class UndMultiSelect extends UndElement {
     const view = this.#view;
     const empty = view.every((option) => option.hidden);
     const allState = this.#allState;
+    const panel = html`${
+        this.search
+          ? html`<div class="search">
+              <input
+                id="search"
+                part="search"
+                class="search-input"
+                type="text"
+                role="combobox"
+                aria-expanded="true"
+                aria-controls="listbox"
+                aria-autocomplete="list"
+                aria-activedescendant=${this.#activeId() ?? nothing}
+                aria-label=${this.searchLabel}
+                placeholder=${this.searchPlaceholder}
+                autocomplete="off"
+                spellcheck="false"
+                .value=${this.#query}
+                @input=${this.#onSearchInput}
+                @keydown=${this.#onKeydown}
+              />
+            </div>`
+          : nothing
+      }
+      <div
+        id="listbox"
+        part="listbox"
+        class="list"
+        role="listbox"
+        tabindex=${this.#sheet && !this.search ? '0' : '-1'}
+        aria-multiselectable="true"
+        aria-activedescendant=${(this.#sheet && !this.search && this.#activeId()) || nothing}
+        @keydown=${this.#sheet && !this.search ? this.#onKeydown : nothing}
+        aria-label=${name || nothing}
+        @mousedown=${this.#onListboxMouseDown}
+        @pointermove=${this.#onListboxPointerMove}
+        @click=${this.#onListboxClick}
+      >
+        ${
+          this.selectAll && !this.#query.trim()
+            ? html`<div
+                id="option-all"
+                part="option select-all"
+                class="option select-all"
+                role="option"
+                data-index=${ALL}
+                aria-selected=${allState === true ? 'true' : 'false'}
+                ?data-mixed=${allState === 'mixed'}
+                ?data-active=${this.active === ALL}
+              >
+                <span class="check" aria-hidden="true"></span
+                ><span class="label">${this.selectAllLabel}</span>
+              </div>`
+            : nothing
+        }
+        ${renderOptions(view, {
+          active: this.active,
+          isSelected: (option) => this.value.includes(option.value),
+        })}
+        ${empty ? html`<div class="message" role="presentation">${this.noResultsText}</div>` : nothing}
+      </div>`;
     return html`<slot name="label"></slot><slot name="description"></slot>
       <div
         id="trigger"
@@ -927,67 +1022,25 @@ export class UndMultiSelect extends UndElement {
           : nothing
       }
       <span id="description" hidden>${this.#describedText}</span>
-      <div id="popup" part="popup" class="popup" popover="manual" @focusout=${this.#onFocusOut}>
-        ${
-          this.search
-            ? html`<div class="search">
-                <input
-                  id="search"
-                  part="search"
-                  class="search-input"
-                  type="text"
-                  role="combobox"
-                  aria-expanded="true"
-                  aria-controls="listbox"
-                  aria-autocomplete="list"
-                  aria-activedescendant=${this.#activeId() ?? nothing}
-                  aria-label=${this.searchLabel}
-                  placeholder=${this.searchPlaceholder}
-                  autocomplete="off"
-                  spellcheck="false"
-                  .value=${this.#query}
-                  @input=${this.#onSearchInput}
-                  @keydown=${this.#onKeydown}
-                />
-              </div>`
-            : nothing
-        }
-        <div
-          id="listbox"
-          part="listbox"
-          class="list"
-          role="listbox"
-          tabindex="-1"
-          aria-multiselectable="true"
-          aria-label=${name || nothing}
-          @mousedown=${this.#onListboxMouseDown}
-          @pointermove=${this.#onListboxPointerMove}
-          @click=${this.#onListboxClick}
-        >
-          ${
-            this.selectAll && !this.#query.trim()
-              ? html`<div
-                  id="option-all"
-                  part="option select-all"
-                  class="option select-all"
-                  role="option"
-                  data-index=${ALL}
-                  aria-selected=${allState === true ? 'true' : 'false'}
-                  ?data-mixed=${allState === 'mixed'}
-                  ?data-active=${this.active === ALL}
-                >
-                  <span class="check" aria-hidden="true"></span
-                  ><span class="label">${this.selectAllLabel}</span>
-                </div>`
-              : nothing
-          }
-          ${renderOptions(view, {
-            active: this.active,
-            isSelected: (option) => this.value.includes(option.value),
-          })}
-          ${empty ? html`<div class="message" role="presentation">${this.noResultsText}</div>` : nothing}
-        </div>
-      </div>
+      ${
+        this.#sheet
+          ? html`<und-bottom-sheet
+              class="sheet"
+              label=${name}
+              .open=${this.open}
+              @und-open-change=${this.#onSheetOpenChange}
+              >${panel}</und-bottom-sheet
+            >`
+          : html`<div
+              id="popup"
+              part="popup"
+              class="popup"
+              popover="manual"
+              @focusout=${this.#onFocusOut}
+            >
+              ${panel}
+            </div>`
+      }
       <slot name="error"></slot>`;
   }
 }

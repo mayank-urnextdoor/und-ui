@@ -91,6 +91,12 @@ props:
     default: attached
     attribute: status-variant
     description: 'Where the status or error message sits: `attached`, `detached` or `tooltip`.'
+  presentation:
+    type: enum
+    values: [popover, bottom-sheet, adaptive]
+    default: popover
+    attribute: presentation
+    description: 'Where the choices open: `popover`, `bottom-sheet` (a sheet from the bottom edge, where the list owns the keyboard) or `adaptive` (a sheet on a narrow screen with a coarse pointer).'
 
 events:
   - name: und-open-change

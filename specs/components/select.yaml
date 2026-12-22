@@ -117,6 +117,12 @@ props:
     default: label
     attribute: value-layout
     description: 'How the custom trigger shows an option with a `data-description`: `label` (default, the label only), `inline` (label and description on one line) or `stacked` (the description on a second line).'
+  presentation:
+    type: enum
+    values: [popover, bottom-sheet, adaptive]
+    default: popover
+    attribute: presentation
+    description: 'Where the choices open: `popover`, `bottom-sheet` (a sheet from the bottom edge, where the list owns the keyboard) or `adaptive` (a sheet on a narrow screen with a coarse pointer).'
 
 events:
   - name: change

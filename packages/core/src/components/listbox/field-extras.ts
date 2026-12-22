@@ -15,6 +15,32 @@ import { syncHostParts, type HostFieldParts, type HostFieldState } from '../shar
 import { CLOSE_GLYPH, strokeIcon } from '../shared/status-icons.js';
 
 export type SelectVariant = 'default' | 'ghost';
+/**
+ * Where the choices open: `popover` (anchored to the trigger), `bottom-sheet`
+ * (always a sheet from the bottom edge) or `adaptive` (a sheet on a narrow
+ * screen with a coarse pointer, a popover elsewhere).
+ */
+export type SelectPresentation = 'popover' | 'bottom-sheet' | 'adaptive';
+
+/**
+ * Loads `und-bottom-sheet` for the sheet presentation. The element entries
+ * (`select.js`, `multi-select.js`, `complex-select.js`) set it to a dynamic
+ * import, so the sheet loads only when a sheet first opens.
+ */
+export const sheetSupport: { load: (() => Promise<unknown>) | undefined } = { load: undefined };
+
+/** True when `presentation` resolves to a bottom sheet right now. */
+export function usesSheet(presentation: SelectPresentation | undefined): boolean {
+  if (presentation === 'bottom-sheet') return true;
+  if (presentation !== 'adaptive' || typeof matchMedia !== 'function') return false;
+  return matchMedia('(pointer: coarse) and (max-width: 40rem)').matches;
+}
+
+/** Makes sure `und-bottom-sheet` is defined before a sheet renders. */
+export async function ensureSheet(): Promise<void> {
+  if (typeof customElements === 'undefined' || customElements.get('und-bottom-sheet')) return;
+  await sheetSupport.load?.();
+}
 /** `tooltip` shows only the status icon; its message is the icon's tooltip and the description. */
 export type SelectStatusVariant = FieldStatusVariant | 'tooltip';
 
@@ -141,6 +167,16 @@ export const fieldExtraStyles = css`
       gap: var(--und-space-2, 0.5rem);
       align-items: center;
       translate: 0 -50%;
+    }
+
+    .sheet-list {
+      padding-inline: var(--und-space-2, 0.5rem);
+      outline: none;
+    }
+
+    .sheet-list:focus-visible {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: -2px;
     }
 
     .end .chevron {

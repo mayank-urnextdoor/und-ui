@@ -150,6 +150,12 @@ props:
     default: auto
     attribute: trigger-display
     description: 'What the trigger shows: `auto` (labels up to `summary-max`, then a count), `count`, `labels` (every label, truncated) or `badges`.'
+  presentation:
+    type: enum
+    values: [popover, bottom-sheet, adaptive]
+    default: popover
+    attribute: presentation
+    description: 'Where the choices open: `popover`, `bottom-sheet` (a sheet from the bottom edge, where the list owns the keyboard) or `adaptive` (a sheet on a narrow screen with a coarse pointer).'
 
 events:
   - name: input

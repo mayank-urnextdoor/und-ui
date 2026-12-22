@@ -22,8 +22,11 @@ import {
 } from '../listbox/listbox.js';
 import { getFieldStrings, idList, type FieldStatusType } from '../form-field/field-helpers.js';
 import {
+  ensureSheet,
   fieldExtraProperties,
   renderClearButton,
+  usesSheet,
+  type SelectPresentation,
   renderStatusIcon,
   shownStatus,
   syncLabelParts,
@@ -44,7 +47,11 @@ import { selectLightStyles, selectStyles } from './select.styles.js';
 export type SelectMode = 'auto' | 'native' | 'custom';
 export type SelectSize = 'sm' | 'md' | 'lg';
 export type SelectValueLayout = 'label' | 'inline' | 'stacked';
-export type { SelectStatusVariant, SelectVariant } from '../listbox/field-extras.js';
+export type {
+  SelectPresentation,
+  SelectStatusVariant,
+  SelectVariant,
+} from '../listbox/field-extras.js';
 
 export interface SelectOpenChangeDetail {
   open: boolean;
@@ -127,7 +134,16 @@ export class UndSelect extends UndElement {
     clearable: { type: Boolean, reflect: true },
     clearLabel: { attribute: 'clear-label' },
     valueLayout: { attribute: 'value-layout', reflect: true },
+    presentation: { reflect: true },
   };
+
+  /**
+   * Where the custom listbox opens: `popover` (default), `bottom-sheet` (a
+   * sheet from the bottom edge, where the list owns the keyboard) or
+   * `adaptive` (a sheet on a narrow screen with a coarse pointer).
+   * @attr presentation
+   */
+  declare presentation: SelectPresentation;
 
   /**
    * Look of the custom trigger: `default` (bordered field) or `ghost`
@@ -337,6 +353,7 @@ export class UndSelect extends UndElement {
     this.clearable = false;
     this.clearLabel = 'Clear';
     this.valueLayout = 'label';
+    this.presentation = 'popover';
   }
 
   /** The current value: the `value` of the selected option. */
@@ -630,6 +647,7 @@ export class UndSelect extends UndElement {
     if (changed.has('open')) this.#typeahead.reset();
     if (changed.has('open') && !this.open) this.active = -1;
     if (changed.has('open') && this.open) {
+      this.#sheet = usesSheet(this.presentation);
       if (this.#isDisabled || this.#resolved !== 'custom') this.open = false;
       else if (this.active < 0) {
         this.active =
@@ -694,10 +712,26 @@ export class UndSelect extends UndElement {
     return top - box.bottom;
   }
 
+  #sheet = false;
+
+  #onSheetOpenChange = (event: CustomEvent<{ open: boolean }>): void => {
+    event.stopPropagation();
+    if (!event.detail.open) this.open = false;
+  };
+
   #toggleListbox(notify: boolean): void {
     const listbox = this.#listbox();
     const trigger = this.#trigger();
-    if (this.open && listbox && trigger) {
+    if (this.#sheet) {
+      if (this.open) {
+        void ensureSheet().then(() => {
+          this.requestUpdate();
+          return this.updateComplete.then(() =>
+            requestAnimationFrame(() => this.#listbox()?.focus()),
+          );
+        });
+      }
+    } else if (this.open && listbox && trigger) {
       listbox.style.minInlineSize = `${trigger.offsetWidth}px`;
       if (!listbox.matches(':popover-open')) listbox.showPopover();
       this.#positionerOptions.offset = this.#overlayOffset(trigger) ?? 4;
@@ -874,6 +908,10 @@ export class UndSelect extends UndElement {
     const name = this.#labelText;
     const status = shownStatus(this.#shownError, this.status);
     const clear = this.clearable && !empty && !disabled;
+    const options = renderOptions(this.#options, {
+      active: this.active,
+      isSelected: (_option, index) => index === this.#selectedIndex,
+    });
     return html`<slot name="label"></slot><slot name="description"></slot>
       <div
         id="trigger"
@@ -906,23 +944,44 @@ export class UndSelect extends UndElement {
         ></span>
       </div>
       <span id="description" hidden>${this.#describedText}</span>
-      <div
-        id="listbox"
-        part="listbox"
-        class="popup"
-        role="listbox"
-        popover="manual"
-        tabindex="-1"
-        aria-label=${name || nothing}
-        @mousedown=${this.#onListboxMouseDown}
-        @pointermove=${this.#onListboxPointerMove}
-        @click=${this.#onListboxClick}
-      >
-        ${renderOptions(this.#options, {
-          active: this.active,
-          isSelected: (_option, index) => index === this.#selectedIndex,
-        })}
-      </div>
+      ${
+        this.#sheet
+          ? html`<und-bottom-sheet
+              class="sheet"
+              label=${name}
+              .open=${this.open}
+              @und-open-change=${this.#onSheetOpenChange}
+            >
+              <div
+                id="listbox"
+                part="listbox"
+                class="sheet-list"
+                role="listbox"
+                tabindex="0"
+                aria-label=${name || nothing}
+                aria-activedescendant=${this.open && this.active >= 0 ? optionId(this.active) : nothing}
+                @keydown=${this.#onKeydown}
+                @pointermove=${this.#onListboxPointerMove}
+                @click=${this.#onListboxClick}
+              >
+                ${options}
+              </div>
+            </und-bottom-sheet>`
+          : html`<div
+              id="listbox"
+              part="listbox"
+              class="popup"
+              role="listbox"
+              popover="manual"
+              tabindex="-1"
+              aria-label=${name || nothing}
+              @mousedown=${this.#onListboxMouseDown}
+              @pointermove=${this.#onListboxPointerMove}
+              @click=${this.#onListboxClick}
+            >
+              ${options}
+            </div>`
+      }
       <slot name="error"></slot>`;
   }
 }

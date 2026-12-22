@@ -9,6 +9,9 @@ import { containsComposed, isServer } from '../../utils/ssr-safe.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import type { FieldStatusType } from '../form-field/field-helpers.js';
 import {
+  ensureSheet,
+  usesSheet,
+  type SelectPresentation,
   fieldExtraProperties,
   renderStatusIcon,
   shownStatus,
@@ -79,7 +82,23 @@ export class UndComplexSelect extends UndElement {
     required: { type: Boolean, reflect: true },
     open: { type: Boolean, reflect: true },
     placement: {},
+    presentation: { reflect: true },
     ...fieldExtraProperties,
+  };
+
+  /**
+   * Where the content opens: `popover` (default), `bottom-sheet` (a modal
+   * sheet from the bottom edge) or `adaptive` (a sheet on a narrow screen
+   * with a coarse pointer).
+   * @attr presentation
+   */
+  declare presentation: SelectPresentation;
+
+  #sheet = false;
+
+  #onSheetOpenChange = (event: CustomEvent<{ open: boolean }>): void => {
+    event.stopPropagation();
+    if (!event.detail.open) this.#setOpen(false);
   };
 
   /**
@@ -206,6 +225,7 @@ export class UndComplexSelect extends UndElement {
     this.required = false;
     this.open = false;
     this.placement = 'bottom-start';
+    this.presentation = 'popover';
     this.variant = 'default';
     this.labelHidden = false;
     this.optional = false;
@@ -235,6 +255,7 @@ export class UndComplexSelect extends UndElement {
 
   #setOpen(open: boolean): void {
     if (open === this.open || (open && this.disabled)) return;
+    if (open) this.#sheet = usesSheet(this.presentation);
     this.open = open;
     this.emit<ComplexSelectOpenChangeDetail>('und-open-change', { open });
   }
@@ -249,22 +270,36 @@ export class UndComplexSelect extends UndElement {
     if (changed.has('open')) {
       const popup = this.renderRoot.querySelector<HTMLElement>('#popup');
       const trigger = this.#trigger();
-      if (this.open && popup && trigger) {
+      if (this.#sheet) {
+        if (this.open) {
+          void ensureSheet().then(() => {
+            this.requestUpdate();
+            return this.updateComplete.then(() =>
+              requestAnimationFrame(() => this.#focusContent()),
+            );
+          });
+        }
+      } else if (this.open && popup && trigger) {
         popup.style.minInlineSize = `${trigger.offsetWidth}px`;
         if (!popup.matches(':popover-open')) popup.showPopover();
         this.#positionerOptions.placement = this.placement;
         void this.#positioner.start();
         this.#layer.activate();
-        const first = [...this.children].flatMap((child) =>
-          child.matches(FOCUSABLE) ? [child] : [...child.querySelectorAll(FOCUSABLE)],
-        )[0];
-        if (first instanceof HTMLElement) first.focus();
+        this.#focusContent();
       } else {
         this.#layer.deactivate();
         this.#positioner.stop();
         if (popup?.matches(':popover-open')) popup.hidePopover();
       }
     }
+  }
+
+  /** Focuses the first focusable element of the content. */
+  #focusContent(): void {
+    const first = [...this.children].flatMap((child) =>
+      child.matches(FOCUSABLE) ? [child] : [...child.querySelectorAll(FOCUSABLE)],
+    )[0];
+    if (first instanceof HTMLElement) first.focus();
   }
 
   #syncParts(): void {
@@ -335,17 +370,27 @@ export class UndComplexSelect extends UndElement {
           )}<span class="chevron" aria-hidden="true"></span
         ></span>
       </div>
-      <div
-        id="popup"
-        part="popup"
-        class="popup"
-        popover="manual"
-        role="dialog"
-        aria-label=${this.label || nothing}
-        @focusout=${this.#onFocusOut}
-      >
-        <slot></slot>
-      </div>
+      ${
+        this.#sheet
+          ? html`<und-bottom-sheet
+              class="sheet"
+              label=${this.label ?? ''}
+              .open=${this.open}
+              @und-open-change=${this.#onSheetOpenChange}
+              ><slot></slot
+            ></und-bottom-sheet>`
+          : html`<div
+              id="popup"
+              part="popup"
+              class="popup"
+              popover="manual"
+              role="dialog"
+              aria-label=${this.label || nothing}
+              @focusout=${this.#onFocusOut}
+            >
+              <slot></slot>
+            </div>`
+      }
       <slot name="error"></slot>`;
   }
 }
