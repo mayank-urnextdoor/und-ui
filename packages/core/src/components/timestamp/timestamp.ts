@@ -5,11 +5,45 @@ import { LocaleDirController } from '../../controllers/locale-dir.js';
 import { isServer } from '../../utils/ssr-safe.js';
 
 export type TimestampMode = 'absolute' | 'relative';
-export type TimestampFormat = 'datetime' | 'date' | 'time';
+export type TimestampFormat =
+  | 'datetime'
+  | 'date'
+  | 'time'
+  | 'date-long'
+  | 'date-weekday'
+  | 'system-date'
+  | 'system-datetime'
+  | 'system-time'
+  | 'unix-seconds';
 export type TimestampStyle = 'full' | 'long' | 'medium' | 'short';
 export type TimestampRelativeStyle = 'long' | 'short' | 'narrow';
-export type TimestampType = 'supporting' | 'body' | 'inherit';
+export type TimestampType = 'supporting' | 'body' | 'code' | 'inherit';
 export type TimestampColor = 'secondary' | 'primary' | 'inherit';
+
+/** Named date shapes (Astryx `date_long`, `date_weekday`): "February 19, 2026", "Thu, Feb 19, 2026". */
+const DATE_SHAPES: Partial<Record<TimestampFormat, Intl.DateTimeFormatOptions>> = {
+  'date-long': { year: 'numeric', month: 'long', day: 'numeric' },
+  'date-weekday': { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' },
+};
+
+const pad = (n: number): string => String(n).padStart(2, '0');
+
+/** The wall clock of a moment in a zone (the viewer's when `timeZone` is unset). */
+function wallClock(date: Date, timeZone: string | undefined): Record<string, number> {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    second: 'numeric',
+  }).formatToParts(date);
+  const out: Record<string, number> = {};
+  for (const part of parts) if (part.type !== 'literal') out[part.type] = Number(part.value);
+  return out;
+}
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -72,6 +106,7 @@ export class UndTimestamp extends UndElement {
     format: {},
     dateStyle: { attribute: 'date-style' },
     timeStyle: { attribute: 'time-style' },
+    showTimeZone: { type: Boolean, attribute: 'show-time-zone' },
     relativeStyle: { attribute: 'relative-style' },
     numeric: {},
     timeZone: { attribute: 'time-zone' },
@@ -96,11 +131,16 @@ export class UndTimestamp extends UndElement {
         font-style: normal;
         font-weight: inherit;
         line-height: 1.6667;
-        font-variant-numeric: tabular-nums;
       }
 
       :host([type='body']) time {
         font-size: var(--und-text-body-sm-size, 0.875rem);
+        line-height: 1.4286;
+      }
+
+      :host([type='code']) time {
+        font-family: var(--und-typeface-code, ui-monospace, 'SF Mono', Monaco, Consolas, monospace);
+        font-size: var(--und-type-code-size, 0.875rem);
         line-height: 1.4286;
       }
 
@@ -133,7 +173,12 @@ export class UndTimestamp extends UndElement {
   declare mode: TimestampMode;
 
   /**
-   * What an absolute timestamp shows.
+   * What an absolute timestamp shows: `datetime` ("Feb 19, 2026, 10:30 PM"),
+   * `date` ("Feb 19, 2026"), `time` ("10:30 PM"), `date-long`
+   * ("February 19, 2026"), `date-weekday` ("Thu, Feb 19, 2026"), or the
+   * locale-independent `system-date` ("2026-02-19"), `system-datetime`
+   * ("2026-02-19 22:30:00"), `system-time` ("22:30:00") and `unix-seconds`.
+   * `date-style` and `time-style` refine `datetime`, `date` and `time`.
    * @attr format
    */
   declare format: TimestampFormat;
@@ -163,6 +208,13 @@ export class UndTimestamp extends UndElement {
   declare numeric: 'auto' | 'always';
 
   /**
+   * Adds the short zone name ("GMT+5:30") to a user-facing time. System
+   * formats never carry a zone.
+   * @attr show-time-zone
+   */
+  declare showTimeZone: boolean;
+
+  /**
    * IANA time zone for absolute text (`Asia/Kolkata`). Default: the viewer's.
    * @attr time-zone
    */
@@ -175,8 +227,8 @@ export class UndTimestamp extends UndElement {
   declare locale: string | undefined;
 
   /**
-   * Text style: `supporting` (12px), `body` (14px) or `inherit` (the
-   * surrounding text).
+   * Text style: `supporting` (12px), `body` (14px), `code` (14px monospace,
+   * for system formats) or `inherit` (the surrounding text).
    * @attr type
    */
   declare type: TimestampType;
@@ -198,6 +250,7 @@ export class UndTimestamp extends UndElement {
     this.format = 'datetime';
     this.relativeStyle = 'long';
     this.numeric = 'auto';
+    this.showTimeZone = false;
     this.type = 'supporting';
     this.color = 'secondary';
   }
@@ -284,16 +337,48 @@ export class UndTimestamp extends UndElement {
         // Under five seconds it is simply "now".
         return Math.abs(diff) < 5 * SECOND ? rtf.format(0, 'second') : rtf.format(value, unit);
       }
-      const dateStyle = this.dateStyle ?? 'medium';
-      const timeStyle = this.timeStyle ?? 'short';
+      const format = this.format;
+      if (format === 'unix-seconds') return String(Math.floor(date.getTime() / 1000));
+      if (format.startsWith('system-')) {
+        const w = wallClock(date, this.timeZone);
+        const day = `${w['year'] ?? 0}-${pad(w['month'] ?? 0)}-${pad(w['day'] ?? 0)}`;
+        const time = `${pad(w['hour'] ?? 0)}:${pad(w['minute'] ?? 0)}:${pad(w['second'] ?? 0)}`;
+        return format === 'system-date' ? day : format === 'system-time' ? time : `${day} ${time}`;
+      }
+      const shape = DATE_SHAPES[format];
+      if (shape) return new Intl.DateTimeFormat(lang, { ...shape, timeZone: this.timeZone }).format(date);
+      const hasDate = format !== 'time';
+      const hasTime = format !== 'date';
       const options: Intl.DateTimeFormatOptions = { timeZone: this.timeZone };
-      if (this.format !== 'time') options.dateStyle = dateStyle;
-      if (this.format !== 'date') options.timeStyle = timeStyle;
+      if (this.showTimeZone && hasTime && !this.timeStyle) {
+        // Styles cannot be mixed with a zone name, so spell the default out.
+        if (hasDate && (this.dateStyle ?? 'medium') === 'medium') {
+          Object.assign(options, { year: 'numeric', month: 'short', day: 'numeric' });
+        } else if (hasDate) {
+          return this.#withZone(date, lang, { ...options, dateStyle: this.dateStyle });
+        }
+        Object.assign(options, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+        return new Intl.DateTimeFormat(lang, options).format(date);
+      }
+      if (hasDate) options.dateStyle = this.dateStyle ?? 'medium';
+      if (hasTime) options.timeStyle = this.timeStyle ?? 'short';
       return new Intl.DateTimeFormat(lang, options).format(date);
     } catch {
       // An invalid `locale` or `time-zone`: fall back to the ISO text.
       return date.toISOString();
     }
+  }
+
+  /** A date style followed by the time with its short zone name. */
+  #withZone(date: Date, lang: string | undefined, options: Intl.DateTimeFormatOptions): string {
+    const day = new Intl.DateTimeFormat(lang, options).format(date);
+    const time = new Intl.DateTimeFormat(lang, {
+      timeZone: options.timeZone,
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZoneName: 'short',
+    }).format(date);
+    return `${day}, ${time}`;
   }
 
   /** The full absolute date and time, for the title of a relative timestamp. */
