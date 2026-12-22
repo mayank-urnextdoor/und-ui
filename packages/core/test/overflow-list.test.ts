@@ -47,6 +47,42 @@ describe('und-overflow-list', () => {
     expect(el.count).toBe(0);
   });
 
+  it('caps visible items with max-visible and collapses from the start', async () => {
+    const el = await mount(1200);
+    el.maxVisible = 2;
+    await vi.waitFor(() => expect(collapsed(el)).toEqual(names.slice(2)));
+    el.collapseFrom = 'start';
+    await vi.waitFor(() => expect(collapsed(el)).toEqual(names.slice(0, 4)));
+    expect(getComputedStyle(el.shadowRoot!.querySelector('.more')!).order).toBe('-1');
+  });
+
+  it('wraps up to max-rows before collapsing, with the button in the flow', async () => {
+    const one = await mount(200);
+    await vi.waitFor(() => expect(collapsed(one).length).toBeGreaterThan(0));
+    const el = await mount(200);
+    el.maxRows = 2;
+    await vi.waitFor(() =>
+      expect(el.shadowRoot!.querySelector('.list.wrap .more')).not.toBeNull(),
+    );
+    await vi.waitFor(() => expect(collapsed(el).length).toBeLessThan(collapsed(one).length));
+    const visible = [...el.querySelectorAll('a')].filter((a) => !a.slot);
+    const tops = new Set(visible.map((a) => Math.round(a.getBoundingClientRect().top)));
+    expect(tops.size).toBe(2);
+  });
+
+  it('reads "+N" with indicator="count" or "menu" and keeps the full name', async () => {
+    const el = await mount(200);
+    el.indicator = 'menu';
+    await vi.waitFor(() => expect(el.count).toBeGreaterThan(0));
+    await el.updateComplete;
+    expect(trigger(el).textContent!.trim()).toBe(`+${el.count}`);
+    expect(trigger(el).getAttribute('aria-label')).toBe(`+${el.count} more`);
+    expect(el.shadowRoot!.querySelector('.chevron')).not.toBeNull();
+    el.indicator = 'count';
+    await el.updateComplete;
+    expect(el.shadowRoot!.querySelector('.chevron')).toBeNull();
+  });
+
   it('collapses what does not fit into a "+N more" disclosure', async () => {
     const el = await mount(200);
     await vi.waitFor(() => expect(collapsed(el).length).toBeGreaterThan(0));

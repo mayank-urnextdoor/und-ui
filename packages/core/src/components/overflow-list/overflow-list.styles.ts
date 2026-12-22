@@ -17,15 +17,25 @@ export const overflowListStyles = css`
 
     .list {
       display: flex;
-      flex: 1 1 auto;
+      flex: 0 1 auto;
       gap: var(--und-overflow-list-gap, 0.5rem);
       align-items: center;
       min-inline-size: 0;
       overflow: hidden;
     }
 
+    /* max-rows > 1: items wrap and the button follows the last visible one. */
+    .list.wrap {
+      flex-wrap: wrap;
+      overflow: visible;
+    }
+
     ::slotted(*) {
       flex: none;
+    }
+
+    :host([collapse-from='start']) .more {
+      order: -1;
     }
 
     .more {
@@ -40,18 +50,23 @@ export const overflowListStyles = css`
     .trigger {
       box-sizing: border-box;
       display: inline-flex;
-      gap: 0.25em;
       align-items: center;
-      min-block-size: var(--und-target-min, 24px);
+      gap: var(--und-space-2, 0.5rem);
+      min-block-size: var(--und-size-element-sm, 1.75rem);
       min-inline-size: var(--und-target-min, 24px);
       padding-block: 0;
       padding-inline: var(--und-overflow-list-trigger-padding-inline, 0.75rem);
       border: 0;
-      border-radius: var(--und-overflow-list-trigger-radius, var(--und-radius-element, 0.5rem));
+      border-radius: var(
+        --und-overflow-list-trigger-radius,
+        var(--und-radius-element, var(--und-shape-control, 0.5rem))
+      );
       background: transparent;
       color: var(--und-fg-default, #1a1d21);
       font: inherit;
-      line-height: 1.5;
+      font-size: var(--und-text-body-sm-size, 0.875rem);
+      font-weight: var(--und-font-weight-medium, 500);
+      line-height: 1.4286;
       white-space: nowrap;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
@@ -60,6 +75,37 @@ export const overflowListStyles = css`
     .trigger:hover,
     .trigger[aria-expanded='true'] {
       background: var(--und-overflow-list-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
+    }
+
+    .chevron {
+      flex: none;
+      inline-size: 1rem;
+      block-size: 1rem;
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* indicator="count": a neutral "+N" chip, like a tag. */
+    :host([indicator='count']) .trigger {
+      min-block-size: var(--und-space-5, 1.25rem);
+      padding-inline: var(--und-space-2, 0.5rem);
+      border-radius: var(--und-radius-full, 9999px);
+      background: var(--und-badge-neutral-bg, var(--und-tone-gray-bg, #e2e2e2));
+      color: var(--und-tone-gray-fg, #1b1b1b);
+      font-size: var(--und-text-caption-size, 0.75rem);
+      line-height: 1.6667;
+    }
+
+    :host([indicator='count']) .trigger:hover,
+    :host([indicator='count']) .trigger[aria-expanded='true'] {
+      background: color-mix(
+        in srgb,
+        var(--und-badge-neutral-bg, var(--und-tone-gray-bg, #e2e2e2)),
+        currentcolor 8%
+      );
     }
 
     .trigger:focus-visible {
