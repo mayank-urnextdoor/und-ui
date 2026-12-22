@@ -187,6 +187,8 @@ describe('und-power-search', () => {
       { field: 'status', operator: 'is', value: 'open' },
       { field: 'priority', operator: 'gte', value: '3' },
     ]);
+    el.editMode = 'inline';
+    await el.updateComplete;
     const edit = el.shadowRoot!.querySelectorAll<HTMLButtonElement>('.token-edit')[0]!;
     expect(edit.getAttribute('aria-label')).toBe('Edit filter: Status is Open');
     await userEvent.click(edit);

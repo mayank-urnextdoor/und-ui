@@ -39,6 +39,13 @@ const strings = createStrings({
   filters: 'Filters',
   text: 'Text',
   searchFor: 'Search for “{text}”',
+  editorTitle: 'Edit filter',
+  editorField: 'Field',
+  editorOperator: 'Operator',
+  editorValue: 'Value',
+  editorDelete: 'Delete',
+  editorCancel: 'Cancel',
+  editorApply: 'Apply',
   results: '{count} results',
   result: '1 result',
   fieldsGroup: 'Filter by',
@@ -99,6 +106,7 @@ const SEARCH_GLYPH = svg`<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"
  * @csspart pending - The field and operator chosen for the filter being built.
  * @csspart input - The text input.
  * @csspart clear - The clear-all button.
+ * @csspart editor - The filter editor popover (field, operator and value, with Delete, Cancel and Apply).
  * @csspart result-count - The result count (with `result-count`).
  * @csspart popup - The suggestions popup.
  * @csspart listbox - The suggestions listbox.
@@ -144,6 +152,7 @@ export class UndPowerSearch extends UndElement {
     contentField: { attribute: 'content-field' },
     maxResults: { type: Number, attribute: 'max-results' },
     resultCount: { type: Number, attribute: 'result-count' },
+    editMode: { attribute: 'edit-mode', reflect: true },
     open: { type: Boolean, reflect: true },
     inputValue: { attribute: false },
   };
@@ -222,6 +231,22 @@ export class UndPowerSearch extends UndElement {
   declare resultCount: number | undefined;
 
   /**
+   * How a token is edited when activated: `popover` (default) opens a filter
+   * editor with field, operator and value selectors and Delete, Cancel and
+   * Apply; `inline` puts the filter back into the input to retype it.
+   * Free-text filters are always edited inline.
+   * @attr edit-mode
+   */
+  declare editMode: 'popover' | 'inline';
+
+  /**
+   * Loads the elements the filter editor uses (`und-select`, `und-text-field`,
+   * `und-button`). The `power-search.js` entry sets it to dynamic imports, so
+   * they load the first time the editor opens.
+   */
+  static editorLoader: (() => Promise<unknown>) | undefined;
+
+  /**
    * Whether the suggestions are open.
    * @attr open
    */
@@ -233,6 +258,8 @@ export class UndPowerSearch extends UndElement {
   #pendingField: string | undefined;
   #pendingOp: string | undefined;
   #editIndex = -1;
+  /** The filter being edited in the popover, as a draft. */
+  #editor: { index: number; field: string; operator: string; value: string } | undefined;
   #active = -1;
   #invalid = false;
   #formDisabled = false;
@@ -255,9 +282,25 @@ export class UndPowerSearch extends UndElement {
     getDirection: () => this.#locale.dir,
   });
 
+  readonly #editorLayer = new DismissableLayerController(this, {
+    onDismiss: () => this.#closeEditor(true),
+  });
+
+  readonly #editorPositioner = new PositionerController(this, {
+    getAnchor: () =>
+      this.renderRoot.querySelector<HTMLElement>(
+        `.token[data-index="${this.#editor?.index ?? -1}"]`,
+      ),
+    getFloating: () => this.renderRoot.querySelector<HTMLElement>('#editor'),
+    placement: 'bottom-start',
+    offset: 4,
+    getDirection: () => this.#locale.dir,
+  });
+
   constructor() {
     super();
     this.fields = [];
+    this.editMode = 'popover';
     this.filters = [];
     this.size = 'md';
     this.disabled = false;
@@ -601,6 +644,10 @@ export class UndPowerSearch extends UndElement {
   #edit(index: number): void {
     const filter = this.filters[index];
     if (!filter || filter.readOnly || this.#locked) return;
+    if (this.editMode !== 'inline' && !this.#isFreeText(filter)) {
+      void this.#openEditor(index);
+      return;
+    }
     this.#editIndex = index;
     if (this.#isFreeText(filter)) {
       this.#pendingField = undefined;
@@ -783,6 +830,204 @@ export class UndPowerSearch extends UndElement {
     }
   }
 
+  // ---------------------------------------------------------------- editor
+
+  async #openEditor(index: number): Promise<void> {
+    const filter = this.filters[index];
+    if (!filter) return;
+    this.open = false;
+    this.#editor = { index, field: filter.field, operator: filter.operator, value: filter.value };
+    await UndPowerSearch.editorLoader?.();
+    this.requestUpdate();
+    await this.updateComplete;
+    const editor = this.renderRoot.querySelector<HTMLElement>('#editor');
+    if (!editor || !this.#editor) return;
+    if (!editor.matches(':popover-open')) editor.showPopover();
+    void this.#editorPositioner.start();
+    this.#editorLayer.activate();
+    // Focus starts on the value, the part people usually change.
+    const value = editor.querySelector<HTMLElement>('.editor-value');
+    await (value as (HTMLElement & { updateComplete?: Promise<unknown> }) | null)?.updateComplete;
+    (value?.querySelector<HTMLElement>('input') ?? value)?.focus();
+  }
+
+  #closeEditor(restoreFocus: boolean): void {
+    const index = this.#editor?.index ?? -1;
+    if (!this.#editor) return;
+    this.#editor = undefined;
+    this.#editorLayer.deactivate();
+    this.#editorPositioner.stop();
+    const editor = this.renderRoot.querySelector<HTMLElement>('#editor');
+    if (editor?.matches(':popover-open')) editor.hidePopover();
+    this.requestUpdate();
+    if (restoreFocus) {
+      void this.updateComplete.then(() => {
+        const token = this.renderRoot.querySelector<HTMLElement>(
+          `.token[data-index="${index}"] .token-edit`,
+        );
+        (token ?? this.#input())?.focus();
+      });
+    }
+  }
+
+  #editorApply = (): void => {
+    const draft = this.#editor;
+    if (!draft || draft.value.trim() === '') return;
+    const field = this.#field(draft.field);
+    const value = normalizeValue(field, draft.value.trim());
+    if (value === null) {
+      this.#invalid = true;
+      this.requestUpdate();
+      return;
+    }
+    this.#editIndex = draft.index;
+    this.#closeEditor(true);
+    this.#commit({ field: draft.field, operator: draft.operator, value });
+  };
+
+  #editorDelete = (): void => {
+    const draft = this.#editor;
+    if (!draft) return;
+    this.#closeEditor(false);
+    this.#removeAt(draft.index);
+    void this.updateComplete.then(() => this.#input()?.focus());
+  };
+
+  #onEditorField = (event: Event): void => {
+    const draft = this.#editor;
+    const key = (event.currentTarget as HTMLElement & { value: string }).value;
+    if (!draft || key === draft.field) return;
+    const field = this.#field(key);
+    this.#editor = {
+      ...draft,
+      field: key,
+      operator: fieldOperators(field)[0]?.key ?? 'is',
+      value: '',
+    };
+    this.requestUpdate();
+  };
+
+  #onEditorOperator = (event: Event): void => {
+    if (!this.#editor) return;
+    this.#editor = {
+      ...this.#editor,
+      operator: (event.currentTarget as HTMLElement & { value: string }).value,
+    };
+    this.requestUpdate();
+  };
+
+  #onEditorValue = (event: Event): void => {
+    if (!this.#editor) return;
+    this.#invalid = false;
+    this.#editor = {
+      ...this.#editor,
+      value: (event.currentTarget as HTMLElement & { value: string }).value,
+    };
+    this.requestUpdate();
+  };
+
+  #onEditorKeydown = (event: KeyboardEvent): void => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    const path = event.composedPath();
+    if (
+      path.some((node) => node instanceof HTMLElement && node.classList.contains('editor-text'))
+    ) {
+      event.preventDefault();
+      this.#editorApply();
+    }
+  };
+
+  #renderEditor(): TemplateResult | typeof nothing {
+    const draft = this.#editor;
+    if (!draft) return nothing;
+    const s = strings.get();
+    const field = this.#field(draft.field);
+    const ops = fieldOperators(field);
+    const fields = this.fields.filter((f) => f.key !== this.contentField);
+    const valueControl =
+      field.type === 'enum'
+        ? html`<und-select
+            class="editor-value"
+            label=${s.editorValue}
+            label-hidden
+            mode="custom"
+            .value=${draft.value}
+            @change=${this.#onEditorValue}
+            ><select>
+              ${draft.value === '' ? html`<option value="" hidden></option>` : nothing}
+              ${(field.values ?? []).map(
+                (v) =>
+                  html`<option value=${v.value} ?selected=${v.value === draft.value}>
+                    ${v.label}
+                  </option>`,
+              )}
+            </select></und-select
+          >`
+        : html`<und-text-field
+            class="editor-value editor-text"
+            label=${s.editorValue}
+            label-hidden
+            type=${field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : 'text'}
+            .value=${draft.value}
+            ?error=${this.#invalid}
+            @input=${this.#onEditorValue}
+          ></und-text-field>`;
+    return html`<div class="editor-row">
+        <und-select
+          class="editor-field"
+          label=${s.editorField}
+          label-hidden
+          mode="custom"
+          .value=${draft.field}
+          @change=${this.#onEditorField}
+          ><select>
+            ${fields.map(
+              (f) =>
+                html`<option value=${f.key} ?selected=${f.key === draft.field}>${f.label}</option>`,
+            )}
+          </select></und-select
+        >
+        ${
+          ops.length > 1 || ops[0]?.key !== 'contains'
+            ? html`<und-select
+                class="editor-operator"
+                label=${s.editorOperator}
+                label-hidden
+                mode="custom"
+                .value=${draft.operator}
+                @change=${this.#onEditorOperator}
+                ><select>
+                  ${ops.map(
+                    (o) =>
+                      html`<option value=${o.key} ?selected=${o.key === draft.operator}>
+                        ${this.#opLabel(field, o.key)}
+                      </option>`,
+                  )}
+                </select></und-select
+              >`
+            : nothing
+        }
+        ${valueControl}
+      </div>
+      <div class="editor-footer">
+        <und-button variant="ghost" size="sm" @click=${this.#editorDelete}
+          >${s.editorDelete}</und-button
+        >
+        <span class="editor-actions">
+          <und-button variant="ghost" size="sm" @click=${() => this.#closeEditor(true)}
+            >${s.editorCancel}</und-button
+          >
+          <und-button
+            variant="primary"
+            size="sm"
+            ?disabled=${draft.value.trim() === ''}
+            @click=${this.#editorApply}
+            >${s.editorApply}</und-button
+          >
+        </span>
+      </div>`;
+  }
+
   #renderToken(filter: PowerSearchFilter, index: number): TemplateResult {
     const s = strings.get();
     const described = this.#describe(filter);
@@ -797,7 +1042,8 @@ export class UndPowerSearch extends UndElement {
     return html`<li
       part="token"
       class="token"
-      ?data-editing=${index === this.#editIndex}
+      data-index=${index}
+      ?data-editing=${index === this.#editIndex || index === this.#editor?.index}
       ?data-readonly=${filter.readOnly}
     >
       ${
@@ -940,6 +1186,17 @@ export class UndPowerSearch extends UndElement {
         <div id="listbox" part="listbox" role="listbox" aria-label=${label} ?hidden=${!hasPopup}>
           ${renderOptions(options, { active: this.active, isSelected: () => false })}
         </div>
+      </div>
+      <div
+        id="editor"
+        part="editor"
+        class="editor"
+        popover="manual"
+        role="dialog"
+        aria-label=${s.editorTitle}
+        @keydown=${this.#onEditorKeydown}
+      >
+        ${this.#renderEditor()}
       </div>`;
   }
 }
