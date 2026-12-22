@@ -48,6 +48,10 @@ props:
     values: [none, low, med, high]
     attribute: elevation
     description: 'Resting shadow depth (`none`, `low`, `med`, `high`). Overrides the shadow of `variant="elevated"`.'
+  padding:
+    type: string
+    attribute: padding
+    description: 'Inner padding as a space step (`0`, `0.5`, `1` ... `10`), the same scale as `und-stack`. Unset keeps `--und-card-padding`.'
 
 slots:
   default: 'Body content (text only; keep links and buttons in the footer).'

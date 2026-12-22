@@ -46,6 +46,16 @@ props:
     default: 0
     attribute: announce-every
     description: Speak the time every this many seconds while running. 0 never speaks (the default).
+  startTime:
+    type: string
+    attribute: start-time
+    description: 'Counts up from this moment (an ISO 8601 string or epoch milliseconds) and starts on its own, so `elapsed` shows the time since then.'
+  format:
+    type: enum
+    values: [digital, clock, elapsed]
+    default: digital
+    attribute: format
+    description: 'Text format: `digital` (default, `05:09`), `clock` (`5:09`, `1:05:09`) or `elapsed` (`5m 09s`, `1h 05m`).'
 
 events:
   - name: und-tick

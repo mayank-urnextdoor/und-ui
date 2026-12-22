@@ -64,6 +64,10 @@ props:
     type: string
     attribute: remove-label
     description: 'Accessible name of the remove button (localise it, and name the file, for example "Remove beach.jpg").'
+  label:
+    type: string
+    attribute: label
+    description: 'Accessible name when there is no `alt` (a placeholder or file chip, for example the file name). Shown to assistive technology only.'
 
 events:
   - name: und-load

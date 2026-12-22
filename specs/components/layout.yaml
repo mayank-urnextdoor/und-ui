@@ -52,6 +52,10 @@ props:
     default: false
     attribute: end-resizable
     description: Adds a draggable, keyboard-operable handle that resizes the end panel.
+  contentPadding:
+    type: string
+    attribute: content-padding
+    description: 'Inset of the content region only (a space step). `0` lets children such as `und-section` run edge to edge while the header and footer keep `padding`.'
 
 slots:
   default: The main content.
