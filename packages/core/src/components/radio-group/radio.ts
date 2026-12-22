@@ -21,6 +21,7 @@ const GROUPS = 'und-radio-group, und-radio-list, und-segmented-control';
  * @tag und-radio
  *
  * @slot - Label content (used when the `label` attribute is not set).
+ * @slot end - Content at the end of the row (a price, a badge).
  *
  * @cssprop [--und-radio-size] - Size of the radio circle.
  */
@@ -130,6 +131,14 @@ export class UndRadio extends UndElement {
     const control = createPart('span', `${block}__control`, 'box');
     control.append(input);
     root.append(control, label, description);
+    // Elements with slot="end" (a price, a badge) sit at the row's end.
+    const ends = [...this.querySelectorAll(':scope > [slot="end"]')];
+    if (ends.length > 0) {
+      const end = createPart('span', `${block}__end`, 'end');
+      end.append(...ends);
+      root.append(end);
+      root.classList.add(`${block}--has-end`);
+    }
     this.prepend(root);
   }
 

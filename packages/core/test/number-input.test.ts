@@ -231,7 +231,7 @@ describe('und-number-input', () => {
     await el.updateComplete;
     const input = inputOf(el);
     expect(input.getAttribute('aria-invalid')).toBe('true');
-    expect(el.querySelector('.und-field__indicator')?.textContent).toBe('(required)');
+    expect(el.querySelector('.und-field__indicator')?.textContent).toBe('Required');
     const describedBy = input.getAttribute('aria-describedby')!;
     expect(describedBy.split(' ').length).toBe(2);
     expectNoBrokenIdRefs(el);

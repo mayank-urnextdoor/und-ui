@@ -105,6 +105,17 @@ props:
     description: "Help text for an info button after the label (an und-info-tip named 'About {label}')."
     platforms: [web, css]
 
+  elevation:
+    type: enum
+    values: [none, low, med, high]
+    default: none
+    attribute: elevation
+    description: 'Resting shadow depth; the selection ring layers on top.'
+  color:
+    type: enum
+    values: [blue, cyan, green, orange, pink, purple, red, teal, yellow, gray]
+    attribute: color
+    description: 'Fills the card with a tone; the selection ring takes the tone edge colour.'
 events:
   - name: input
     description: 'Native input event from the inner input.'

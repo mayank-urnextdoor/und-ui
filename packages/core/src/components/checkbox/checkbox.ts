@@ -19,6 +19,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
  * @tag und-checkbox
  *
  * @slot - Label content (used when the `label` attribute is not set).
+ * @slot end - Content at the end of the row (a price, a badge).
  *
  * @fires {InputEvent} input - Native `input` from the inner checkbox.
  * @fires {Event} change - Native `change` after the user toggles the checkbox.

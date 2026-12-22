@@ -304,6 +304,14 @@
       "types": "./dist/selectable-card.d.ts",
       "default": "./dist/selectable-card.js"
     },
+    "./selectable-card-group.js": {
+      "types": "./dist/selectable-card-group.d.ts",
+      "default": "./dist/selectable-card-group.js"
+    },
+    "./list-input.js": {
+      "types": "./dist/list-input.d.ts",
+      "default": "./dist/list-input.js"
+    },
     "./step.js": {
       "types": "./dist/step.d.ts",
       "default": "./dist/step.js"
@@ -706,6 +714,8 @@
     "./dist/segmented-control.js",
     "./dist/segmented-control-item.js",
     "./dist/selectable-card.js",
+    "./dist/selectable-card-group.js",
+    "./dist/list-input.js",
     "./dist/step.js",
     "./dist/stepper.js",
     "./dist/toggle-button-group.js",

@@ -21,7 +21,7 @@ export const textFieldStyles = css`
       gap: var(--und-space-2, 0.5rem);
       align-items: center;
       min-block-size: var(--_height);
-      padding-block: var(--und-space-1, 0.25rem);
+      padding-block: 0;
       padding-inline: var(--und-space-2, 0.5rem);
       border: var(--und-border-width, 1px) solid var(--_border);
       border-radius: var(--und-shape-control, 0.375rem);
@@ -47,17 +47,17 @@ export const textFieldStyles = css`
 
     .und-text-field--error,
     .und-text-field:has(.und-text-field__input[aria-invalid='true']) {
-      --_border: var(--und-status-danger-fg, #b81e27);
+      --_border: var(--und-status-danger-border, #c0262c);
       --_focus-border: var(--_border);
     }
 
     .und-text-field--warning {
-      --_border: var(--und-status-warning-fg, #a35200);
+      --_border: var(--und-status-warning-border, #836700);
       --_focus-border: var(--_border);
     }
 
     .und-text-field--success {
-      --_border: var(--und-status-success-fg, #18794e);
+      --_border: var(--und-status-success-border, #2f7d33);
       --_focus-border: var(--_border);
     }
 
@@ -74,7 +74,6 @@ export const textFieldStyles = css`
       box-sizing: border-box;
       flex: 1 1 auto;
       min-inline-size: 0;
-      inline-size: 100%;
       margin: 0;
       padding: 0;
       border: 0;
@@ -82,7 +81,7 @@ export const textFieldStyles = css`
       color: inherit;
       font: inherit;
       font-size: var(--und-text-field-font-size, var(--und-text-body-sm-size, 0.875rem));
-      line-height: var(--und-text-body-md-lh, 1.5);
+      line-height: var(--und-field-label-lh, 1.4286);
       text-overflow: ellipsis;
     }
 
@@ -112,10 +111,20 @@ export const textFieldStyles = css`
       color: var(--und-fg-muted, #62646e);
     }
 
-    .und-text-field__adornment svg,
-    .und-text-field__status-icon svg {
+    .und-text-field__adornment svg {
       inline-size: 1rem;
       block-size: 1rem;
+    }
+
+    .und-text-field__adornment {
+      --und-icon-size: 1rem;
+
+      color: var(--und-icon-muted, #6a6a6a);
+    }
+
+    .und-text-field__status-icon svg {
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
     }
 
     .und-text-field__status-icon[hidden],
@@ -131,8 +140,8 @@ export const textFieldStyles = css`
     .und-text-field__spinner::before {
       content: '';
       box-sizing: border-box;
-      inline-size: 1rem;
-      block-size: 1rem;
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
       border: 2px solid var(--und-border-subtle, #d9dbe1);
       border-block-start-color: var(--und-fg-default, #23252c);
       border-radius: var(--und-radius-full, 9999px);
@@ -182,16 +191,8 @@ export const textFieldStyles = css`
       --_height: var(--und-text-field-height-sm, var(--und-size-element-sm, 1.75rem));
     }
 
-    .und-text-field--sm .und-text-field__input {
-      font-size: 0.8125rem;
-    }
-
     .und-text-field--lg {
       --_height: var(--und-text-field-height-lg, var(--und-size-element-lg, 2.25rem));
-    }
-
-    .und-text-field--lg .und-text-field__input {
-      font-size: var(--und-text-body-md-size, 1rem);
     }
 
     @keyframes und-text-field-spin {

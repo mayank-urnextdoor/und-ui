@@ -65,17 +65,17 @@
 
   .und-textarea--error,
   .und-textarea[aria-invalid='true'] {
-    --_border: var(--und-status-danger-fg, #b81e27);
+    --_border: var(--und-status-danger-border, #c0262c);
     --_focus-border: var(--_border);
   }
 
   .und-textarea--warning {
-    --_border: var(--und-status-warning-fg, #a35200);
+    --_border: var(--und-status-warning-border, #836700);
     --_focus-border: var(--_border);
   }
 
   .und-textarea--success {
-    --_border: var(--und-status-success-fg, #18794e);
+    --_border: var(--und-status-success-border, #2f7d33);
     --_focus-border: var(--_border);
   }
 
@@ -117,13 +117,16 @@
     position: relative;
     z-index: 2;
     align-self: flex-end;
-    margin-block-start: calc(
-      -1 *
-        (
-          var(--und-field-gap, var(--und-space-1, 0.25rem)) + var(--und-space-1, 0.25rem) +
-            1.25rem + var(--und-border-width, 1px)
-        )
-    );
+
+    /* Starts and ends inside the box, so the field ends at the box edge. */
+    margin-block: calc(
+        -1 *
+          (
+            var(--und-field-gap, var(--und-space-1, 0.25rem)) + var(--und-space-1, 0.25rem) +
+              1.25rem + var(--und-border-width, 1px)
+          )
+      )
+      calc(var(--und-space-1, 0.25rem) + var(--und-border-width, 1px));
     margin-inline-end: calc(var(--und-space-2, 0.5rem) + var(--und-border-width, 1px));
     color: var(--und-fg-muted, #62646e);
     font-size: var(--und-text-caption-size, 0.75rem);
@@ -132,15 +135,101 @@
     pointer-events: none;
   }
 
-  .und-textarea__counter + .und-field__error--attached {
-    margin-block-start: calc(
+  /*
+   * Icons drawn inside the box (start icon; status icon or spinner at the end):
+   * a row placed before the textarea that overlaps its first line.
+   */
+  .und-textarea__adornments {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    block-size: 1.25rem;
+    margin-block-end: calc(
       -1 *
         (
-          var(--und-space-4, 1rem) + var(--und-space-1, 0.25rem) + var(--und-border-width, 1px) +
-            var(--und-field-gap, var(--und-space-1, 0.25rem))
+          1.25rem + var(--und-field-gap, var(--und-space-1, 0.25rem)) + var(--und-space-2, 0.5rem) +
+            var(--und-border-width, 1px)
         )
     );
-    padding-block-start: calc(var(--und-space-4, 1rem) + var(--und-space-2, 0.5rem));
+    padding-block-start: calc(var(--und-space-2, 0.5rem) + var(--und-border-width, 1px));
+    padding-inline: calc(var(--und-space-2, 0.5rem) + var(--und-border-width, 1px));
+    color: var(--und-fg-muted, #62646e);
+    pointer-events: none;
+  }
+
+  .und-textarea__adornments[hidden],
+  .und-textarea__status-icon[hidden],
+  .und-textarea__spinner[hidden] {
+    display: none;
+  }
+
+  .und-textarea__start,
+  .und-textarea__status-icon,
+  .und-textarea__spinner {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .und-textarea__start {
+    --und-icon-size: 1rem;
+
+    color: var(--und-icon-muted, #6a6a6a);
+  }
+
+  .und-textarea__start svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .und-textarea__end {
+    display: inline-flex;
+    margin-inline-start: auto;
+  }
+
+  .und-textarea__status-icon svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .und-textarea__status-icon[data-status='error'] {
+    color: var(--und-status-danger-border, #c0262c);
+  }
+
+  .und-textarea__status-icon[data-status='warning'] {
+    color: var(--und-status-warning-border, #836700);
+  }
+
+  .und-textarea__status-icon[data-status='success'] {
+    color: var(--und-status-success-border, #2f7d33);
+  }
+
+  .und-textarea__spinner::before {
+    content: '';
+    box-sizing: border-box;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    border: 2px solid var(--und-border-subtle, #d9dbe1);
+    border-block-start-color: var(--und-fg-default, #23252c);
+    border-radius: var(--und-radius-full, 9999px);
+    animation: und-textarea-spin var(--und-motion-spinner, 0.8s) linear infinite;
+  }
+
+  .und-textarea--start {
+    padding-inline-start: calc(var(--und-space-2, 0.5rem) + 1.5rem);
+  }
+
+  .und-textarea--end {
+    padding-inline-end: calc(var(--und-space-2, 0.5rem) + 1.5rem);
+  }
+
+  @keyframes und-textarea-spin {
+    to {
+      transform: rotate(1turn);
+    }
   }
 
   .und-textarea__counter[hidden] {
@@ -148,7 +237,7 @@
   }
 
   .und-textarea__counter--over {
-    color: var(--und-status-danger-fg, #b81e27);
+    color: var(--und-status-danger-border, #c0262c);
   }
 
   @media (pointer: coarse) {
@@ -161,6 +250,10 @@
   @media (prefers-reduced-motion: reduce) {
     .und-textarea {
       transition: none;
+    }
+
+    .und-textarea__spinner::before {
+      animation-duration: 2.4s;
     }
   }
 

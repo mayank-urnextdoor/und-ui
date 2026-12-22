@@ -50,7 +50,7 @@ describe('und-text-field', () => {
     const input = inputOf(el);
     expect(input.required).toBe(true);
     const marker = el.querySelector('.und-field__indicator')!;
-    expect(marker.textContent).toBe('(required)');
+    expect(marker.textContent).toBe('Required');
     expect(marker.getAttribute('aria-hidden')).toBe('true');
     await expectRoleAndName(el, 'textbox', 'Name');
   });

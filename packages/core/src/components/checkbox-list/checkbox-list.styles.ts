@@ -50,17 +50,27 @@ export const checkboxListStyles = css`
         var(--und-space-2, 0.5rem) var(--und-space-2, 0.5rem)
       );
       border: 0;
-      border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d2d4dc);
-      border-radius: var(--und-checkbox-list-radius, 0);
+      border-radius: var(--und-checkbox-list-radius, var(--und-shape-control, 0.625rem));
       background: transparent;
       transition: background-color var(--und-motion-hover, 95ms) var(--und-ease-enter, ease);
     }
 
-    /* Rows divide with a hairline; the last row has none (Astryx ListItem). */
-    :is(
-      .und-checkbox-list__items > .und-checkbox:last-child,
-      und-checkbox:last-of-type > .und-checkbox
-    ) {
+    /* With dividers, rows divide with a hairline; the last row has none (Astryx ListItem). */
+    :is(.und-checkbox-list--dividers, und-checkbox-list[dividers]) .und-checkbox {
+      border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d2d4dc);
+      border-radius: 0;
+    }
+
+    /* Without dividers, rows sit 2px apart with rounded corners (Astryx List). */
+    .und-checkbox-list:not(.und-checkbox-list--dividers) .und-checkbox-list__items {
+      gap: var(--und-checkbox-list-gap, 2px);
+    }
+
+    :is(.und-checkbox-list--dividers, und-checkbox-list[dividers])
+      :is(
+        .und-checkbox-list__items > .und-checkbox:last-child,
+        und-checkbox:last-of-type > .und-checkbox
+      ) {
       border-block-end-width: 0;
     }
 
@@ -72,7 +82,7 @@ export const checkboxListStyles = css`
     }
 
     :is(.und-checkbox-list, und-checkbox-list) .und-checkbox:has(.und-checkbox__input:checked) {
-      background: var(--und-accent-bg, #eff2fe);
+      background: var(--und-bg-muted, #0000000f);
     }
 
     :is(.und-checkbox-list, und-checkbox-list)
@@ -81,6 +91,7 @@ export const checkboxListStyles = css`
     }
 
     :is(.und-checkbox-list, und-checkbox-list) .und-checkbox__label {
+      color: var(--und-fg-default, #23252c);
       font-weight: var(--und-font-weight-normal, 400);
     }
 

@@ -32,6 +32,12 @@ export const switchStyles = css`
       grid-column: 2;
     }
 
+    /* The status message spans the whole row, 8px under it (Astryx). */
+    .und-switch > p.und-field__error {
+      grid-column: 1 / -1;
+      margin-block-start: var(--und-space-2, 0.5rem);
+    }
+
     .und-switch__control {
       --_track-w: var(--und-switch-width, 2.5rem);
       --_track-h: var(--und-switch-height, 1.5rem);
@@ -81,10 +87,6 @@ export const switchStyles = css`
       }
     }
 
-    .und-switch__input[aria-invalid='true'] {
-      box-shadow: 0 0 0 var(--und-border-width, 1px) var(--und-status-danger-fg, #b81e27);
-    }
-
     .und-switch__thumb {
       position: absolute;
       inset-block-start: 50%;
@@ -94,7 +96,6 @@ export const switchStyles = css`
       block-size: var(--_thumb);
       border-radius: 50%;
       background: var(--und-bg-surface, #fff);
-      box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 20%));
       pointer-events: none;
       translate: 0 -50%;
       transition-duration: var(--und-duration-fast, 175ms);
@@ -112,9 +113,39 @@ export const switchStyles = css`
 
     .und-switch__label {
       padding-block: max(0px, calc((var(--und-target-min, 24px) - 1lh) / 2));
-      font-weight: var(--und-font-weight-semibold, 600);
+      color: var(--und-field-label-color, var(--und-fg-muted, #474747));
+      font-weight: var(--und-field-label-weight, var(--und-font-weight-medium, 500));
       cursor: pointer;
       overflow-wrap: anywhere;
+    }
+
+    /* Label before the switch (label-position="start"). */
+    .und-switch--label-start {
+      grid-template-columns: auto auto;
+      justify-content: start;
+    }
+
+    .und-switch--label-start > .und-switch__control {
+      grid-row: 1;
+      grid-column: 2;
+    }
+
+    .und-switch--label-start > :not(.und-switch__control) {
+      grid-column: 1;
+    }
+
+    /* Label and switch at opposite ends of the row (label-spacing="spread"). */
+    .und-switch--spread {
+      grid-template-columns: auto minmax(0, 1fr);
+      justify-content: stretch;
+    }
+
+    .und-switch--spread.und-switch--label-start {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .und-switch--spread:not(.und-switch--label-start) > .und-switch__label {
+      justify-self: end;
     }
 
     /* With a description the control centres across both lines (Astryx align=center). */

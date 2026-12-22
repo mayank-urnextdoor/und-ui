@@ -15,11 +15,52 @@ import { segmentedControlStyles } from './segmented-control.styles.js';
  * @tag und-segmented-control-item
  *
  * @slot - Label content (used when the `label` attribute is not set).
+ * @slot icon - An icon shown before the label (`<und-icon slot="icon" name="...">`).
  */
 export class UndSegmentedControlItem extends UndRadio {
   static override tagName = 'und-segmented-control-item';
   static override block = 'und-segmented-item';
   static override lightStyles = [fieldStyles, segmentedControlStyles];
+
+  static override properties = {
+    ...UndRadio.properties,
+    labelHidden: { type: Boolean, attribute: 'label-hidden', reflect: true },
+  };
+
+  /**
+   * Shows only the icon; the label still names the segment for assistive technology.
+   * @attr label-hidden
+   */
+  declare labelHidden: boolean;
+
+  constructor() {
+    super();
+    this.labelHidden = false;
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    if (isServer) return;
+    const label = this.querySelector<HTMLElement>(
+      ':scope > .und-segmented-item > .und-segmented-item__label',
+    );
+    const icons = [...this.querySelectorAll<HTMLElement>(':scope > [slot="icon"]')];
+    if (!label || icons.length === 0) return;
+    const holder = document.createElement('span');
+    holder.className = 'und-segmented-item__icon';
+    holder.setAttribute('data-und-part', 'icon');
+    holder.setAttribute('aria-hidden', 'true');
+    holder.append(...icons);
+    label.append(holder);
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated(changed);
+    this.querySelector(':scope > .und-segmented-item')?.classList.toggle(
+      'und-segmented-item--label-hidden',
+      this.labelHidden,
+    );
+  }
 }
 
 /**
@@ -86,6 +127,15 @@ export class UndSegmentedControl extends UndRadioGroup {
       flex-direction: column;
     }
 
+    :host([layout='fill']) .items {
+      display: flex;
+      align-self: stretch;
+    }
+
+    :host([layout='fill']) ::slotted(und-segmented-control-item) {
+      flex: 1 1 0;
+    }
+
     ::slotted(und-segmented-control-item) {
       display: flex;
       flex: 1 1 auto;
@@ -101,7 +151,6 @@ export class UndSegmentedControl extends UndRadioGroup {
       block-size: var(--_h, 0);
       border-radius: max(0px, calc(var(--_radius) - var(--_inset)));
       background: var(--und-bg-surface, #fff);
-      box-shadow: var(--und-shadow-1, 0 1px 2px rgb(19 21 31 / 12%));
       transform: translate(var(--_x, 0), var(--_y, 0));
       pointer-events: none;
     }
@@ -141,12 +190,33 @@ export class UndSegmentedControl extends UndRadioGroup {
    */
   declare orientation: RadioGroupOrientation;
 
+  /**
+   * `md` (default) or `sm` (20px segments, 12px text).
+   * @attr size
+   */
+  declare size: 'sm' | 'md';
+
+  /**
+   * `hug` (default) sizes segments to their content; `fill` stretches the
+   * control to its container and shares the width equally.
+   * @attr layout
+   */
+  declare layout: 'hug' | 'fill';
+
   #resizeObserver: ResizeObserver | undefined;
   #animateFrame = 0;
+
+  static override properties = {
+    ...UndRadioGroup.properties,
+    size: { reflect: true },
+    layout: { reflect: true },
+  };
 
   constructor() {
     super();
     this.orientation = 'horizontal';
+    this.size = 'md';
+    this.layout = 'hug';
   }
 
   override connectedCallback(): void {

@@ -8,6 +8,20 @@ import { UndCheckableElement } from '../checkbox/checkable.js';
 import { selectableCardStyles } from './selectable-card.styles.js';
 
 export type SelectableCardType = 'checkbox' | 'radio';
+export type SelectableCardElevation = 'none' | 'low' | 'med' | 'high';
+export type SelectableCardColor =
+  | 'blue'
+  | 'cyan'
+  | 'green'
+  | 'orange'
+  | 'pink'
+  | 'purple'
+  | 'red'
+  | 'teal'
+  | 'yellow'
+  | 'gray';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
 /**
  * A card that is a checkbox (pick any number) or a radio (pick one among
@@ -17,14 +31,17 @@ export type SelectableCardType = 'checkbox' | 'radio';
  * the whole card, so a click anywhere selects it; the input's circle or box
  * is the visible state, with an accent border and inset ring on top (never
  * colour alone). With `hide-indicator` the circle or box is not drawn and the
- * ring alone shows the state. Children become the label (the card title); put supporting text in
- * `description`. Do not put links or buttons inside: a label must not
+ * ring alone shows the state. Children become the card's content (inside
+ * the label, so the whole card is the click target); with `label` set as well,
+ * `label` is the input's accessible name and the children are the visible
+ * content. Without children, `label` is the visible title; put supporting text
+ * in `description`. Do not put links or buttons inside: a label must not
  * contain interactive content. Use `und-clickable-card` for navigation.
  *
  * @summary A card that is a checkbox or radio, selectable anywhere on the card.
  * @tag und-selectable-card
  *
- * @slot - Card title (used as the label when the `label` attribute is not set).
+ * @slot - Card content (the title, or richer content when `label` names the card).
  *
  * @fires {InputEvent} input - Native `input` from the inner input.
  * @fires {Event} change - Native `change` after the user selects or clears the card.
@@ -43,7 +60,22 @@ export class UndSelectableCard extends UndCheckableElement {
   static override properties = {
     type: { reflect: true },
     hideIndicator: { type: Boolean, reflect: true, attribute: 'hide-indicator' },
+    elevation: { reflect: true },
+    color: { reflect: true },
   };
+
+  /**
+   * Resting shadow depth: `none` (default), `low`, `med` or `high`. The selection ring layers on top.
+   * @attr elevation
+   */
+  declare elevation: SelectableCardElevation | undefined;
+
+  /**
+   * Fills the card with a tone (`blue`, `cyan`, `green`, `orange`, `pink`, `purple`,
+   * `red`, `teal`, `yellow`, `gray`); the selection ring takes the tone's edge colour.
+   * @attr color
+   */
+  declare color: SelectableCardColor | undefined;
 
   /**
    * `checkbox` toggles on its own; `radio` selects one card of those that share a `name`.
@@ -79,8 +111,17 @@ export class UndSelectableCard extends UndCheckableElement {
     return input;
   }
 
-  protected override decorate(): void {
-    // The input itself is the indicator; nothing to add.
+  protected override decorate(control: HTMLElement): void {
+    // The input is the indicator; a checkbox card also draws its check mark.
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'und-selectable-card__icon');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', 'M2.4 8l4 4 7.2-8');
+    svg.append(path);
+    control.append(svg);
   }
 
   protected override syncFromInput(): void {
@@ -96,9 +137,21 @@ export class UndSelectableCard extends UndCheckableElement {
     }
     super.updated(changed);
     if (changed.has('checked')) this.#syncSiblings();
+    const root = this.querySelector<HTMLElement>(':scope > .und-selectable-card');
+    root?.classList.toggle('und-selectable-card--content', this.#hasRichContent());
+    // With rich content, `label` names the input and the content is what shows.
+    if (input) {
+      if (this.label && this.hasLabelContent) input.setAttribute('aria-label', this.label);
+      else input.removeAttribute('aria-label');
+    }
   }
 
   /** The enabled radio cards that share this card's name and form, in DOM order. */
+  #hasRichContent(): boolean {
+    const label = this.querySelector(':scope > .und-selectable-card > .und-selectable-card__label');
+    return Boolean(label?.querySelector(':scope > :not([data-und-part])'));
+  }
+
   #radioGroup(): UndSelectableCard[] {
     const root = this.getRootNode() as Document | ShadowRoot;
     return [...root.querySelectorAll<UndSelectableCard>('und-selectable-card')].filter(

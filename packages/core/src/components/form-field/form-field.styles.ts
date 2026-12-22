@@ -22,9 +22,9 @@ export const fieldStyles = css`
       display: flex;
       gap: var(--und-space-1, 0.25rem);
       align-items: baseline;
-      color: var(--und-fg-default, #23252c);
+      color: var(--und-field-label-color, var(--und-fg-muted, #474747));
       font-size: var(--und-text-label-md-size, 0.875rem);
-      font-weight: var(--und-field-label-weight, var(--und-font-weight-semibold, 600));
+      font-weight: var(--und-field-label-weight, var(--und-font-weight-medium, 500));
       line-height: var(--und-field-label-lh, 1.4286);
       overflow-wrap: anywhere;
       cursor: pointer;
@@ -50,7 +50,7 @@ export const fieldStyles = css`
     }
 
     .und-field:has(:is(input, textarea, select):disabled) > .und-field__label {
-      color: var(--und-fg-muted, #62646e);
+      color: var(--und-fg-disabled, #919191);
       cursor: default;
     }
 
@@ -59,6 +59,12 @@ export const fieldStyles = css`
       font-size: var(--und-text-caption-size, 0.75rem);
       font-weight: var(--und-font-weight-regular, 400);
       line-height: var(--und-field-supporting-lh, 1.6667);
+      white-space: nowrap;
+    }
+
+    /* Astryx separates the marker from the label with a middle dot. */
+    .und-field__indicator::before {
+      content: '∙ ' / '';
     }
 
     .und-field__description,
@@ -81,7 +87,7 @@ export const fieldStyles = css`
 
     /* Status message box (Astryx FieldStatus): tinted fill, status text colour. */
     .und-field__error {
-      --_status-bg: var(--und-field-status-error-bg, var(--und-status-danger-bg-hover, #fdd8d8));
+      --_status-bg: var(--und-field-status-error-bg, var(--und-status-danger-bg, #ffc4be));
       --_status-fg: var(--und-status-danger-fg-strong, #5c0d12);
 
       display: flex;
@@ -95,12 +101,12 @@ export const fieldStyles = css`
     }
 
     .und-field__error[data-status='warning'] {
-      --_status-bg: var(--und-field-status-warning-bg, var(--und-status-warning-bg-hover, #ffe7b3));
+      --_status-bg: var(--und-field-status-warning-bg, var(--und-status-warning-bg, #fae19e));
       --_status-fg: var(--und-status-warning-fg-strong, #4f3422);
     }
 
     .und-field__error[data-status='success'] {
-      --_status-bg: var(--und-field-status-success-bg, var(--und-status-success-bg-hover, #d6f1df));
+      --_status-bg: var(--und-field-status-success-bg, var(--und-status-success-bg, #bce0bb));
       --_status-fg: var(--und-status-success-fg-strong, #193b2d);
     }
 
@@ -112,8 +118,8 @@ export const fieldStyles = css`
     }
 
     .und-field__status-icon svg {
-      inline-size: 1em;
-      block-size: 1em;
+      inline-size: 1rem;
+      block-size: 1rem;
     }
 
     /* Attached: the box slides under the lower half of the bordered control. */

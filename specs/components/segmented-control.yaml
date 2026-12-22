@@ -60,6 +60,18 @@ props:
     attribute: orientation
     description: 'Layout of the segments (horizontal by default); the arrow keys work in both directions either way.'
 
+  size:
+    type: enum
+    values: [sm, md]
+    default: md
+    attribute: size
+    description: 'sm draws 20px segments with 12px text.'
+  layout:
+    type: enum
+    values: [hug, fill]
+    default: hug
+    attribute: layout
+    description: 'fill stretches the control to its container and shares the width equally.'
 events:
   - name: input
     description: 'Native input event from the segment that became checked.'

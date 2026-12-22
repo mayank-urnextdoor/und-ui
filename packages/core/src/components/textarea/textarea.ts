@@ -1,7 +1,7 @@
 import type { PropertyValues } from 'lit';
 import { supportsCss } from '../../utils/ssr-safe.js';
 import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';
-import { createPart, PART_ATTRIBUTE } from '../form-field/field-helpers.js';
+import { createPart, PART_ATTRIBUTE, syncStatusGlyph } from '../form-field/field-helpers.js';
 
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
@@ -25,6 +25,8 @@ const PASS_THROUGH = [
  *
  * @summary A labelled multi-line text input that can grow with its content.
  * @tag und-textarea
+ *
+ * @slot start - Elements with `slot="start"` (an icon) drawn inside the box, before the first line.
  *
  * @fires {InputEvent} input - Native `input` from the inner `<textarea>`. `event.isComposing` is true during IME composition.
  * @fires {Event} change - Native `change`: fires when the value is committed, never in the middle of IME composition.
@@ -51,6 +53,7 @@ export class UndTextarea extends UndFieldElement {
     maxLength: { type: Number, attribute: 'maxlength' },
     size: { reflect: true },
     showCount: { type: Boolean, attribute: 'show-count', reflect: true },
+    loading: { type: Boolean, reflect: true },
   };
 
   /**
@@ -129,9 +132,21 @@ export class UndTextarea extends UndFieldElement {
    */
   declare maxLength: number | undefined;
 
+  /**
+   * Shows a spinner inside the box and marks the textarea `aria-busy`.
+   * @attr loading
+   */
+  declare loading: boolean;
+
+  #adornments: HTMLElement | undefined;
+  #statusIcon: HTMLElement | undefined;
+  #spinner: HTMLElement | undefined;
+  #hasStart = false;
+
   constructor() {
     super();
     this.value = '';
+    this.loading = false;
     this.rows = 3;
     this.autoResize = false;
     this.resize = 'vertical';
@@ -174,7 +189,26 @@ export class UndTextarea extends UndFieldElement {
     counter.hidden = true;
     counter.setAttribute('aria-hidden', 'true');
     this.#counter = counter;
-    field.append(parts.label, parts.description, textarea, counter, parts.error);
+    const adornments = createPart('span', 'und-textarea__adornments', 'adornments');
+    const starts = [...this.querySelectorAll(':scope > [slot="start"]')];
+    if (starts.length > 0) {
+      const start = createPart('span', 'und-textarea__start', 'start');
+      start.append(...starts);
+      adornments.append(start);
+      this.#hasStart = true;
+    }
+    const end = createPart('span', 'und-textarea__end', 'end');
+    end.setAttribute('aria-hidden', 'true');
+    const statusIcon = createPart('span', 'und-textarea__status-icon', 'status-icon');
+    statusIcon.hidden = true;
+    const spinner = createPart('span', 'und-textarea__spinner', 'spinner');
+    spinner.hidden = true;
+    end.append(statusIcon, spinner);
+    adornments.append(end);
+    this.#adornments = adornments;
+    this.#statusIcon = statusIcon;
+    this.#spinner = spinner;
+    field.append(parts.label, parts.description, adornments, textarea, counter, parts.error);
     this.prepend(field);
     textarea.addEventListener('input', () => {
       this.value = textarea.value;
@@ -219,6 +253,20 @@ export class UndTextarea extends UndFieldElement {
     const status = this.shownStatus;
     for (const type of ['error', 'warning', 'success'] as const) {
       textarea?.classList.toggle(`und-textarea--${type}`, status === type);
+    }
+    const glyph = this.loading ? undefined : this.boxStatus;
+    const statusIcon = this.#statusIcon;
+    if (statusIcon) {
+      syncStatusGlyph(statusIcon, glyph);
+      if (glyph) statusIcon.dataset['status'] = glyph;
+    }
+    if (this.#spinner) this.#spinner.hidden = !this.loading;
+    const hasEnd = this.loading || glyph !== undefined;
+    if (this.#adornments) this.#adornments.hidden = !this.#hasStart && !hasEnd;
+    if (textarea) {
+      textarea.classList.toggle('und-textarea--start', this.#hasStart);
+      textarea.classList.toggle('und-textarea--end', hasEnd);
+      textarea.setAttribute('aria-busy', String(this.loading));
     }
   }
 

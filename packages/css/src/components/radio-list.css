@@ -41,6 +41,16 @@
     }
   }
 
+  /* Optional hairline between rows (dividers attribute / --dividers modifier). */
+  :is(.und-radio-list--dividers, und-radio-list[dividers]) .und-radio {
+    border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d2d4dc);
+  }
+
+  :is(.und-radio-list--dividers, und-radio-list[dividers])
+    :is(.und-radio-group__items > .und-radio:last-child, und-radio:last-of-type > .und-radio) {
+    border-block-end-width: 0;
+  }
+
   :is(.und-radio-list, und-radio-list) .und-radio:has(.und-radio__input[aria-invalid='true']) {
     box-shadow: inset 0 0 0 var(--und-border-width, 1px) var(--und-status-danger-fg, #b81e27);
   }

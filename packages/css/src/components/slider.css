@@ -24,7 +24,7 @@
     position: relative;
     display: grid;
     align-items: center;
-    min-block-size: max(var(--_thumb), var(--und-target-min, 24px));
+    min-block-size: var(--_thumb);
     touch-action: pan-y;
   }
 
@@ -41,7 +41,7 @@
 
   .und-slider::before {
     inset-inline: 0;
-    background: var(--und-slider-track-bg, var(--und-border-subtle, #d2d4dc));
+    background: var(--und-slider-track-bg, var(--und-accent-bg-hover, #c9c9c9));
   }
 
   .und-slider::after {
@@ -53,14 +53,82 @@
     background: var(--und-accent-solid, #504bf2);
   }
 
+  /* The track and the optional value text (value-display="text"). */
+  .und-slider__row {
+    display: flex;
+    gap: var(--und-space-2, 0.5rem);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .und-slider__row > .und-slider {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .und-slider__value {
+    flex: none;
+    min-inline-size: 2.8125rem;
+    color: var(--und-fg-default, #000);
+    font-size: var(--und-text-body-sm-size, 0.875rem);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--und-field-label-lh, 1.4286);
+  }
+
+  .und-slider__value[hidden],
+  .und-slider__marks[hidden] {
+    display: none;
+  }
+
+  /* Marks: ticks on the track, labels under it (room made below the slider). */
+  .und-slider--marks {
+    margin-block-end: 1.5rem;
+  }
+
+  .und-slider__marks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .und-slider__mark {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(var(--_thumb) / 2 + (100% - var(--_thumb)) * var(--_at, 0) - 1px);
+    inline-size: 2px;
+    block-size: 0.5rem;
+    border-radius: 999px;
+    background: var(--und-slider-track-bg, var(--und-accent-bg-hover, #c9c9c9));
+    translate: 0 -50%;
+  }
+
+  .und-slider__mark--active {
+    background: var(--und-accent-solid, #1b1b1b);
+  }
+
+  .und-slider__mark-label {
+    position: absolute;
+    inset-block-start: calc(50% + 0.5rem + 0.375rem);
+    inset-inline-start: 50%;
+    inline-size: 4rem;
+    margin-inline-start: -2rem;
+    color: var(--und-fg-muted, #474747);
+    font-size: var(--und-text-caption-size, 0.75rem);
+    line-height: var(--und-field-supporting-lh, 1.6667);
+    text-align: center;
+    white-space: nowrap;
+  }
+
   .und-slider__input {
     position: relative;
     z-index: 1;
     grid-area: 1 / 1;
     box-sizing: border-box;
     inline-size: 100%;
+
+    /* A 24px hit target (WCAG 2.5.8) that overhangs the 20px row equally. */
     block-size: max(var(--_thumb), var(--und-target-min, 24px));
-    margin: 0;
+    margin: calc((var(--_thumb) - max(var(--_thumb), var(--und-target-min, 24px))) / 2) 0;
     background: transparent;
     cursor: pointer;
     appearance: none;
@@ -87,7 +155,6 @@
     border: 0;
     border-radius: 50%;
     background: var(--und-accent-solid, #504bf2);
-    box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 20%));
     transition: background-color var(--und-duration-fast, 175ms) ease;
     cursor: grab;
     pointer-events: auto;
@@ -101,7 +168,6 @@
     border: 0;
     border-radius: 50%;
     background: var(--und-accent-solid, #504bf2);
-    box-shadow: var(--und-shadow-1, 0 1px 2px rgb(0 0 0 / 20%));
     transition: background-color var(--und-duration-fast, 175ms) ease;
     cursor: grab;
     pointer-events: auto;

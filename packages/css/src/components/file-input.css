@@ -68,7 +68,7 @@
   }
 
   .und-file-input:has(.und-file-input__input[aria-invalid='true']) {
-    border-color: var(--und-status-danger-fg, #b81e27);
+    border-color: var(--und-status-danger-border, #c0262c);
   }
 
   .und-file-input:has(.und-file-input__input:disabled) {

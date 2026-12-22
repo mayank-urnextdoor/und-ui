@@ -1,3 +1,4 @@
+import type { PropertyValues } from 'lit';
 import { UndCheckableElement } from '../checkbox/checkable.js';
 import type { NativeControl } from '../form-field/field-base.js';
 import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
@@ -26,7 +27,38 @@ export class UndSwitch extends UndCheckableElement {
   static override tagName = 'und-switch';
   static override lightStyles = [fieldStyles, errorSummaryStyles, switchStyles];
 
+  static override properties = {
+    labelPosition: { attribute: 'label-position', reflect: true },
+    labelSpacing: { attribute: 'label-spacing', reflect: true },
+  };
+
+  /**
+   * Which side of the switch the label sits on: `end` (default) or `start`.
+   * @attr label-position
+   */
+  declare labelPosition: 'start' | 'end';
+
+  /**
+   * `hug` (default) keeps the label next to the switch; `spread` pushes the
+   * label and the switch to opposite ends of the row (settings lists).
+   * @attr label-spacing
+   */
+  declare labelSpacing: 'hug' | 'spread';
+
   protected readonly block = 'und-switch';
+
+  constructor() {
+    super();
+    this.labelPosition = 'end';
+    this.labelSpacing = 'hug';
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    super.updated(changed);
+    const root = this.querySelector<HTMLElement>(':scope > .und-switch');
+    root?.classList.toggle('und-switch--label-start', this.labelPosition === 'start');
+    root?.classList.toggle('und-switch--spread', this.labelSpacing === 'spread');
+  }
 
   protected override createControl(): NativeControl {
     const input = super.createControl();
