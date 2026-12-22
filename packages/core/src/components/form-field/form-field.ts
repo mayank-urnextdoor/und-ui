@@ -8,6 +8,7 @@ import {
   PART_ATTRIBUTE,
   renderError,
   renderLabel,
+  syncLabelTooltip,
   type FieldStatusType,
   type FieldStatusVariant,
 } from './field-helpers.js';
@@ -37,10 +38,14 @@ const LABELABLE = new Set(['input', 'select', 'textarea', 'meter', 'output', 'pr
  * value is valid. Pair it with `validateForm()` for a GOV.UK-style error
  * summary.
  *
+ * Without a control it renders the label, marker and description on their
+ * own (a standalone field label, for a control labelled some other way).
+ *
  * @summary Label, description and error wiring for any form control.
  * @tag und-form-field
  *
  * @slot - The form control (and anything around it).
+ * @slot label-icon - An icon shown before the label text.
  *
  * @cssprop [--und-field-gap] - Gap between label, description, control and error.
  */
@@ -62,6 +67,10 @@ export class UndFormField extends UndElement {
     :host([hidden]) {
       display: none;
     }
+
+    :host([disabled]) {
+      --und-field-label-color: var(--und-fg-disabled, #919191);
+    }
   `;
 
   static override properties = {
@@ -74,6 +83,8 @@ export class UndFormField extends UndElement {
     statusMessage: { attribute: 'status-message' },
     statusVariant: { attribute: 'status-variant', reflect: true },
     labelHidden: { type: Boolean, attribute: 'label-hidden', reflect: true },
+    labelTooltip: { attribute: 'label-tooltip' },
+    disabled: { type: Boolean, reflect: true },
   };
 
   /**
@@ -134,6 +145,20 @@ export class UndFormField extends UndElement {
    */
   declare labelHidden: boolean;
 
+  /**
+   * Help text for an info button after the label (an `und-info-tip` named
+   * "About {label}"). Register `und-info-tip` yourself (import
+   * `@und-ui/core/info-tip.js` or use the autoloader).
+   * @attr label-tooltip
+   */
+  declare labelTooltip: string | undefined;
+
+  /**
+   * Shows the label as disabled (and disables a native control inside).
+   * @attr disabled
+   */
+  declare disabled: boolean;
+
   readonly #id = createId('und-form-field');
   #label: HTMLElement | undefined;
   #description: HTMLElement | undefined;
@@ -147,6 +172,7 @@ export class UndFormField extends UndElement {
     this.required = false;
     this.optional = false;
     this.labelHidden = false;
+    this.disabled = false;
   }
 
   /** The wrapped control. */
@@ -182,18 +208,25 @@ export class UndFormField extends UndElement {
     super.updated(changed);
     if (!this.#description || !this.#error) return;
     const control = this.querySelector<Validatable>(CONTROL_SELECTOR) ?? undefined;
-    if (control !== this.#control) this.#adopt(control);
+    if (control !== this.#control || !this.#label) this.#adopt(control);
     const label = this.#label;
-    if (!control || !label) return;
-    const required = this.required || control.required === true;
+    if (!label) return;
+    label.prepend(...this.querySelectorAll(':scope > [slot="label-icon"]'));
+    const required = this.required || control?.required === true;
     const marker = required ? 'required' : this.optional ? 'optional' : undefined;
     renderLabel(label, this.label ?? '', marker);
     label.hidden = !this.label;
-    if (this.required && 'required' in control) control.required = true;
+    syncLabelTooltip(label, this.labelTooltip, this.label ?? '');
+    const row = label.parentElement === this ? undefined : label.parentElement;
+    if (row) row.slot = 'label';
+    if (control && this.required && 'required' in control) control.required = true;
+    if (control && this.disabled && 'disabled' in control) {
+      (control as HTMLInputElement).disabled = true;
+    }
     const description = this.description ?? '';
     this.#description.textContent = description;
     this.#description.hidden = !description;
-    control.setCustomValidity?.(this.error ?? '');
+    control?.setCustomValidity?.(this.error ?? '');
     const error = this.error || this.#nativeError;
     const status: FieldStatusType | undefined = error
       ? 'error'
@@ -211,17 +244,18 @@ export class UndFormField extends UndElement {
       part.classList.toggle('und-field__label--hidden', this.labelHidden);
     }
     const describedBy = idList(
-      this.#authorDescribedBy.get(control),
+      control ? this.#authorDescribedBy.get(control) : '',
       description ? this.#description.id : '',
       message ? this.#error.id : '',
     );
+    this.setCustomState('invalid', status === 'error');
+    if (!control) return;
     if (describedBy) control.setAttribute('aria-describedby', describedBy);
     else control.removeAttribute('aria-describedby');
     if (status === 'error') control.setAttribute('aria-invalid', 'true');
     else control.removeAttribute('aria-invalid');
     if (label instanceof HTMLLabelElement) label.htmlFor = control.id;
     else if (this.label) control.setAttribute('aria-labelledby', label.id);
-    this.setCustomState('invalid', status === 'error');
   }
 
   /** @internal Form reset: the native control resets itself; clear its message. */
@@ -231,23 +265,29 @@ export class UndFormField extends UndElement {
   }
 
   #adopt(control: Validatable | undefined): void {
-    this.#label?.remove();
+    const previous = this.#label;
+    const icons = previous ? [...previous.querySelectorAll(':scope > [slot="label-icon"]')] : [];
+    const row = previous?.parentElement === this ? undefined : previous?.parentElement;
+    (row ?? previous)?.remove();
     this.#label = undefined;
     this.#control = control;
-    if (!control) {
+    if (control) {
+      control.id ||= `${this.#id}-control`;
+      if (!this.#authorDescribedBy.has(control)) {
+        this.#authorDescribedBy.set(control, control.getAttribute('aria-describedby') ?? '');
+      }
+    } else if (!this.label) {
       warnOnce('control:und-form-field', '<und-form-field> found no form control to label.');
       return;
     }
-    control.id ||= `${this.#id}-control`;
-    if (!this.#authorDescribedBy.has(control)) {
-      this.#authorDescribedBy.set(control, control.getAttribute('aria-describedby') ?? '');
-    }
-    const labelable = LABELABLE.has(control.localName);
-    const label = labelable
-      ? createPart('label', 'und-field__label', 'label')
-      : createPart('div', 'und-field__label', 'label');
+    // A standalone label (no control) is a plain block: nothing to point `for` at.
+    const label =
+      control && LABELABLE.has(control.localName)
+        ? createPart('label', 'und-field__label', 'label')
+        : createPart('div', 'und-field__label', 'label');
     label.id = `${this.#id}-label`;
     label.slot = 'label';
+    label.append(...icons);
     this.#label = label;
     this.prepend(label);
   }
