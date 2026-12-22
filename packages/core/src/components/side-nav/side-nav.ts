@@ -1,7 +1,6 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
-import '../../popover.js';
 import { safeHref } from '../../utils/safe-url.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import {
@@ -10,6 +9,9 @@ import {
   sideNavSectionStyles,
   sideNavStyles,
 } from './side-nav.styles.js';
+
+/** `und-popover` loads on first use: only a title heading with a menu needs it. */
+let popoverLoad: Promise<unknown> | undefined;
 
 export interface SideNavCollapseDetail {
   collapsed: boolean;
@@ -495,6 +497,12 @@ export class UndSideNavHeading extends UndElement {
   override connectedCallback(): void {
     super.connectedCallback();
     if (!this.hasAttribute('role')) this.setAttribute('role', 'listitem');
+  }
+
+  protected override updated(): void {
+    if (!isServer && this.renderRoot.querySelector('und-popover')) {
+      void (popoverLoad ??= import('../../popover.js'));
+    }
   }
 
   #toggleMenu = (): void => {

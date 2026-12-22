@@ -444,6 +444,11 @@ export const sideNavHeadingStyles = css`
       display: none;
     }
 
+    /* Until und-popover loads (on first use), the menu stays hidden. */
+    und-popover:not(:defined) {
+      display: none;
+    }
+
     :host([first-group]) {
       margin-block-start: 0;
     }
