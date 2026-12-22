@@ -15,6 +15,46 @@ export const paginationStyles = css`
       display: none;
     }
 
+    .root {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--und-space-4, 1rem);
+    }
+
+    :host([size='sm']) .item {
+      min-inline-size: var(--und-pagination-item-size, var(--und-size-element-sm, 1.75rem));
+      min-block-size: var(--und-pagination-item-size, var(--und-size-element-sm, 1.75rem));
+      font-size: var(--und-text-label-sm-size, 0.75rem);
+    }
+
+    :host([size='sm']) .status {
+      font-size: var(--und-text-label-sm-size, 0.75rem);
+    }
+
+    .size-select {
+      box-sizing: border-box;
+      inline-size: 80px;
+      block-size: var(--und-size-element-md, 2rem);
+      padding-inline: var(--und-space-3, 0.75rem) var(--und-space-8, 2rem);
+      border: var(--und-border-width, 1px) solid var(--und-border-default, #d4d4d4);
+      border-radius: var(--und-radius-element, 0.5rem);
+      background: var(--und-bg-card, Canvas)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+        no-repeat right 0.5rem center / 1rem;
+      appearance: none;
+      color: var(--und-fg-default, #1a1d21);
+      font: inherit;
+      font-size: var(--und-text-body-md-size, 0.875rem);
+      cursor: pointer;
+    }
+
+    .size-select:focus-visible {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: var(--und-focus-ring-offset, 2px);
+    }
+
     .list {
       display: flex;
       flex-wrap: wrap;
@@ -84,16 +124,24 @@ export const paginationStyles = css`
       white-space: nowrap;
     }
 
-    /* Dots: one small dot per page, the current one filled. */
+    /* Dots: one small dot per page, the current one in the accent colour. */
     :host([variant='dots']) .list {
-      gap: 0;
+      gap: var(--und-space-1, 0.25rem);
     }
 
     :host([variant='dots']) .item[part='dot'] {
-      min-inline-size: var(--und-target-min, 24px);
-      min-block-size: var(--und-target-min, 24px);
+      position: relative;
+      min-inline-size: 0;
+      min-block-size: 0;
       padding: 0;
+      border: 0;
       border-radius: var(--und-radius-full, 9999px);
+    }
+
+    :host([variant='dots']) .item[part='dot']::after {
+      content: '';
+      position: absolute;
+      inset: -8px -2px;
     }
 
     :host([variant='dots']) .item[part='dot']:hover,
@@ -102,15 +150,21 @@ export const paginationStyles = css`
     }
 
     .dot {
+      display: block;
       inline-size: var(--und-pagination-dot-size, var(--und-space-2, 0.5rem));
       block-size: var(--und-pagination-dot-size, var(--und-space-2, 0.5rem));
       border-radius: var(--und-radius-full, 9999px);
-      background: var(--und-border-strong, #8b8f98);
+      background: var(--und-border-default, #d4d4d4);
       transition: background-color var(--und-duration-fast, 120ms) ease;
     }
 
+    :host([size='sm'][variant='dots']) .dot {
+      inline-size: var(--und-space-1-5, 0.375rem);
+      block-size: var(--und-space-1-5, 0.375rem);
+    }
+
     .item:hover .dot {
-      background: var(--und-fg-muted, #4a5059);
+      background: var(--und-border-strong, #8b8f98);
     }
 
     .item[aria-current='page'] .dot {
@@ -118,7 +172,7 @@ export const paginationStyles = css`
     }
 
     .gap {
-      min-inline-size: 1.5rem;
+      min-inline-size: var(--und-size-element-md, 2rem);
       color: var(--und-fg-muted, #4a5059);
       cursor: default;
       font-weight: var(--und-text-body-md-weight, 400);

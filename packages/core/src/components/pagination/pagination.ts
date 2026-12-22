@@ -108,6 +108,9 @@ export class UndPagination extends UndElement {
     pageLabel: { attribute: 'page-label' },
     variant: { reflect: true },
     pageSize: { type: Number, attribute: 'page-size' },
+    pageSizeOptions: { attribute: 'page-size-options' },
+    size: { reflect: true },
+    pageSizeLabel: { attribute: 'page-size-label' },
     itemCount: { type: Number, attribute: 'item-count' },
     compactLabel: { attribute: 'compact-label' },
     countLabel: { attribute: 'count-label' },
@@ -182,6 +185,25 @@ export class UndPagination extends UndElement {
   declare pageSize: number | undefined;
 
   /**
+   * Comma-separated page sizes (`10,25,50`). Shows a page-size select;
+   * choosing a size fires `und-page-size-change` and resets to page 1.
+   * @attr page-size-options
+   */
+  declare pageSizeOptions: string | undefined;
+
+  /**
+   * Control size: `md` (default) or `sm`.
+   * @attr size
+   */
+  declare size: 'sm' | 'md';
+
+  /**
+   * Accessible name of the page-size select.
+   * @attr page-size-label
+   */
+  declare pageSizeLabel: string;
+
+  /**
    * Total items, for the `count` variant.
    * @attr item-count
    */
@@ -213,6 +235,8 @@ export class UndPagination extends UndElement {
     this.nextLabel = 'Next page';
     this.pageLabel = 'Page {page}';
     this.variant = 'pages';
+    this.size = 'md';
+    this.pageSizeLabel = 'Items per page';
     this.compactLabel = 'Page {page} of {total}';
     this.countLabel = '{start}–{end} of {count}';
   }
@@ -282,7 +306,11 @@ export class UndPagination extends UndElement {
   }
 
   protected override render(): TemplateResult {
-    const total = Math.max(1, toInt(this.total, 1));
+    const derived =
+      !this.hasAttribute('total') && this.itemCount !== undefined
+        ? Math.ceil(toInt(this.itemCount, 0) / Math.max(1, toInt(this.pageSize, 1)))
+        : toInt(this.total, 1);
+    const total = Math.max(1, derived);
     const page = clamp(toInt(this.page, 1), 1, total);
     const items = paginationItems(
       page,
@@ -290,7 +318,11 @@ export class UndPagination extends UndElement {
       Math.max(0, toInt(this.siblings, 1)),
       Math.max(1, toInt(this.boundaries, 1)),
     );
-    return html`<nav part="nav" aria-label=${this.label}>
+    const sizes = (this.pageSizeOptions ?? '')
+      .split(',')
+      .map((n) => Number.parseInt(n, 10))
+      .filter((n) => n > 0);
+    return html`<nav part="nav" class="root" aria-label=${this.label}>
       <ul part="list" class="list">
         <li>
           ${this.#control(page - 1, chevron('m15 18-6-6 6-6'), {
@@ -308,6 +340,24 @@ export class UndPagination extends UndElement {
           })}
         </li>
       </ul>
+      ${sizes.length
+        ? html`<select
+            part="page-size"
+            class="size-select"
+            aria-label=${this.pageSizeLabel}
+            @change=${(event: Event): void => {
+              const value = Number((event.target as HTMLSelectElement).value);
+              if (this.emit('und-page-size-change', { pageSize: value }, { cancelable: true })) {
+                this.pageSize = value;
+                this.page = 1;
+              }
+            }}
+          >
+            ${sizes.map(
+              (n) => html`<option value=${n} ?selected=${n === toInt(this.pageSize, 0)}>${n}</option>`,
+            )}
+          </select>`
+        : nothing}
     </nav>`;
   }
 
