@@ -38,11 +38,7 @@ export const textareaStyles = css`
 
     .und-textarea:focus {
       border-color: var(--_focus-border);
-      box-shadow: inset 0 0 0 2px
-        var(
-          --und-field-focus-ring,
-          color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
-        );
+      box-shadow: inset 0 0 0 2px var(--und-field-focus-ring, var(--und-accent-bg, #0000000e));
       outline: 2px solid transparent;
     }
 

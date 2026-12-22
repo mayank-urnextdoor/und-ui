@@ -9,10 +9,7 @@ export const textFieldStyles = css`
       --_border: var(--und-border-control, #898c96);
       --_ring: color-mix(in srgb, var(--_border) 30%, transparent);
       --_focus-border: var(--und-accent-solid, #4b4dd5);
-      --_focus-ring: var(
-        --und-field-focus-ring,
-        color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
-      );
+      --_focus-ring: var(--und-field-focus-ring, var(--und-accent-bg, #0000000e));
       --_height: var(--und-text-field-height, var(--und-size-element-md, 2rem));
 
       position: relative;
