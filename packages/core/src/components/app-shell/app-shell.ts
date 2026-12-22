@@ -23,6 +23,7 @@ export type PanelRole = 'navigation' | 'complementary';
  * @fires {CustomEvent<{open: boolean}>} und-panel-toggle - The panel was opened or closed on a narrow layout.
  *
  * @slot - The main content.
+ * @slot banner - A page-wide notice above the header (an `und-banner`).
  * @slot header - Content of the banner.
  * @slot panel - Content of the side panel (navigation links, filters).
  * @slot footer - Content of the footer.
@@ -53,6 +54,7 @@ export class UndAppShell extends UndElement {
     _hasHeader: { state: true, attribute: false },
     _hasPanel: { state: true, attribute: false },
     _hasFooter: { state: true, attribute: false },
+    _hasBanner: { state: true, attribute: false },
   };
 
   static override styles = css`
@@ -72,6 +74,7 @@ export class UndAppShell extends UndElement {
       .shell {
         display: grid;
         grid-template:
+          'banner' auto
           'header' auto
           'panel' auto
           'main' minmax(0, 1fr)
@@ -98,6 +101,15 @@ export class UndAppShell extends UndElement {
         transform: none;
         outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
         outline-offset: var(--und-focus-ring-offset, 2px);
+      }
+
+      .banner {
+        grid-area: banner;
+        min-inline-size: 0;
+      }
+
+      .banner:not(.has-banner) {
+        display: none;
       }
 
       .header {
@@ -169,6 +181,7 @@ export class UndAppShell extends UndElement {
       @container (min-inline-size: 48em) {
         .shell.with-panel {
           grid-template:
+            'banner banner' auto
             'header header' auto
             'panel main' minmax(0, 1fr)
             'footer footer' auto / var(--und-app-shell-panel-size, 16rem) minmax(0, 1fr);
@@ -205,7 +218,12 @@ export class UndAppShell extends UndElement {
       }
 
       :host([variant='elevated']) .header {
-        border-color: transparent;
+        padding: 0;
+        border-block-end: 0;
+      }
+
+      :host([variant='elevated']) ::slotted(und-top-nav) {
+        --und-top-nav-bg: transparent;
       }
 
       @container (min-inline-size: 48em) {
@@ -272,6 +290,9 @@ export class UndAppShell extends UndElement {
   declare _hasPanel: boolean;
   declare _hasFooter: boolean;
 
+  /** @internal */
+  declare _hasBanner: boolean;
+
   readonly #ids = new IdController(this, 'und-app-shell');
 
   constructor() {
@@ -284,6 +305,7 @@ export class UndAppShell extends UndElement {
     this._hasHeader = false;
     this._hasPanel = false;
     this._hasFooter = false;
+    this._hasBanner = false;
   }
 
   override connectedCallback(): void {
@@ -292,6 +314,7 @@ export class UndAppShell extends UndElement {
     this._hasHeader = this.#has('header');
     this._hasPanel = this.#has('panel');
     this._hasFooter = this.#has('footer');
+    this._hasBanner = this.#has('banner');
   }
 
   #has(slot: string): boolean {
@@ -306,6 +329,7 @@ export class UndAppShell extends UndElement {
     if (slot.name === 'header') this._hasHeader = filled;
     else if (slot.name === 'panel') this._hasPanel = filled;
     else if (slot.name === 'footer') this._hasFooter = filled;
+    else if (slot.name === 'banner') this._hasBanner = filled;
   };
 
   #skip = (event: Event): void => {
@@ -338,6 +362,9 @@ export class UndAppShell extends UndElement {
     const hasPanel = this._hasPanel;
     return html`<div class="shell ${hasPanel ? 'with-panel' : ''}" @keydown=${this.#onKeydown}>
       <a part="skip-link" class="skip" href="#" @click=${this.#skip}>${this.skipLabel}</a>
+      <div part="banner" class="banner ${this._hasBanner ? 'has-banner' : ''}">
+        <slot name="banner" @slotchange=${this.#onSlot}></slot>
+      </div>
       <header
         part="header"
         class="header ${this._hasHeader ? 'has-header' : ''} ${hasPanel ? 'has-panel' : ''}"

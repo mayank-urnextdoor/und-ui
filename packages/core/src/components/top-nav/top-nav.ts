@@ -4,7 +4,14 @@ import { DismissableLayerController } from '../../controllers/dismissable-layer.
 import { IdController } from '../../controllers/id.js';
 import { safeHref } from '../../utils/safe-url.js';
 import { containsComposed, deepActiveElement, isServer } from '../../utils/ssr-safe.js';
-import { topNavItemStyles, topNavMenuStyles, topNavStyles } from './top-nav.styles.js';
+import {
+  topNavFeaturedStyles,
+  topNavHeadingStyles,
+  topNavItemStyles,
+  topNavMenuItemStyles,
+  topNavMenuStyles,
+  topNavStyles,
+} from './top-nav.styles.js';
 
 export type TopNavMenuVariant = 'dropdown' | 'mega';
 
@@ -35,7 +42,8 @@ const chevron = (): TemplateResult =>
  * @tag und-top-nav
  *
  * @slot - `und-top-nav-item` and `und-top-nav-menu` elements.
- * @slot start - Content before the links, such as the product name and logo.
+ * @slot start - Content before the links, such as the product name and logo (an `und-top-nav-heading`).
+ * @slot center - Links or other content centred in the bar (the links stay in the default slot otherwise).
  * @slot end - Content after the links, pushed to the end of the bar (search, account).
  *
  * @csspart nav - The `<nav>` landmark.
@@ -85,6 +93,10 @@ export class UndTopNav extends UndElement {
     if (!nav) return;
     const regions = [...nav.querySelectorAll<HTMLElement>('.region')].some((r) => !r.hidden);
     nav.classList.toggle('has-regions', regions);
+    nav.classList.toggle(
+      'has-center',
+      !(nav.querySelector<HTMLElement>('.center')?.hidden ?? true),
+    );
   };
 
   protected override render(): TemplateResult {
@@ -95,6 +107,9 @@ export class UndTopNav extends UndElement {
       <ul part="list" class="list">
         <slot></slot>
       </ul>
+      <div part="center" class="region center" hidden>
+        <slot name="center" @slotchange=${this.#onRegionChange}></slot>
+      </div>
       <div part="end" class="region end" hidden>
         <slot name="end" @slotchange=${this.#onRegionChange}></slot>
       </div>
@@ -255,8 +270,25 @@ export class UndTopNavMenu extends UndElement {
   protected override updated(changed: PropertyValues<this>): void {
     if (!changed.has('open')) return;
     this.setCustomState('open', this.open);
+    if (this.open && this.variant === 'mega') this.#alignMega();
     if (this.open) this.#layer.activate();
     else this.#layer.deactivate();
+  }
+
+  /** A mega panel starts at the bar's start edge and is as wide as the bar at most. */
+  #alignMega(): void {
+    const bar = this.closest('und-top-nav');
+    const panel = this.renderRoot.querySelector<HTMLElement>('.panel');
+    if (!bar || !panel) return;
+    // The panel's containing block is not this element, so measure from where
+    // the panel sits with no offset.
+    this.style.setProperty('--_mega-offset', '0px');
+    const b = bar.getBoundingClientRect();
+    const p = panel.getBoundingClientRect();
+    const rtl = getComputedStyle(this).direction === 'rtl';
+    this.style.setProperty('--_mega-offset', `${rtl ? p.right - b.right : b.left - p.left}px`);
+    const room = bar.parentElement?.getBoundingClientRect().width ?? b.width;
+    this.style.setProperty('--_mega-max', `${Math.max(b.width, Math.min(848, room))}px`);
   }
 
   #request(open: boolean): void {
@@ -314,10 +346,176 @@ export class UndTopNavMenu extends UndElement {
   }
 }
 
+/**
+ * The product name and logo at the start of an `und-top-nav` (put it in the
+ * `start` slot). With `href` the whole heading is a link.
+ *
+ * @summary A navigation bar heading with an optional logo.
+ * @tag und-top-nav-heading
+ *
+ * @slot - The heading text (or use the `heading` attribute).
+ * @slot logo - A logo mark, for example an `und-nav-icon`.
+ *
+ * @csspart link - The wrapper (an `<a>` with `href`).
+ */
+export class UndTopNavHeading extends UndElement {
+  static override tagName = 'und-top-nav-heading';
+  static override styles = topNavHeadingStyles;
+
+  static override properties = {
+    href: { reflect: true },
+    heading: {},
+  };
+
+  /**
+   * Link target of the whole heading.
+   * @attr href
+   */
+  declare href: string | undefined;
+
+  /**
+   * The heading text (or put text in the default slot).
+   * @attr heading
+   */
+  declare heading: string | undefined;
+
+  protected override render(): TemplateResult {
+    const content = html`<slot name="logo"></slot
+      ><span class="title"><slot>${this.heading ?? nothing}</slot></span>`;
+    const href = safeHref(this.href);
+    return href
+      ? html`<a part="link" class="heading" href=${href}>${content}</a>`
+      : html`<span part="link" class="heading">${content}</span>`;
+  }
+}
+
+/**
+ * A rich link for the panel of an `und-top-nav-menu`: an icon tile, a title
+ * and a short description. Several of them fill the columns of a mega panel.
+ *
+ * @summary A titled link with icon and description for a navigation panel.
+ * @tag und-top-nav-menu-item
+ *
+ * @slot - The title (or use the `label` attribute).
+ * @slot icon - The icon, shown in a tile.
+ *
+ * @csspart link - The `<a>`.
+ */
+export class UndTopNavMenuItem extends UndElement {
+  static override tagName = 'und-top-nav-menu-item';
+  static override styles = topNavMenuItemStyles;
+
+  static override properties = {
+    href: { reflect: true },
+    label: {},
+    description: {},
+    current: { type: Boolean, reflect: true },
+  };
+
+  /**
+   * Link target.
+   * @attr href
+   */
+  declare href: string | undefined;
+
+  /**
+   * The title (or put text in the default slot).
+   * @attr label
+   */
+  declare label: string | undefined;
+
+  /**
+   * One line under the title.
+   * @attr description
+   */
+  declare description: string | undefined;
+
+  /**
+   * Marks the item as the current page.
+   * @attr current
+   */
+  declare current: boolean;
+
+  constructor() {
+    super();
+    this.current = false;
+  }
+
+  protected override render(): TemplateResult {
+    return html`<a
+      part="link"
+      class="item"
+      href=${safeHref(this.href) ?? nothing}
+      aria-current=${this.current ? 'page' : nothing}
+      ><span class="tile"><slot name="icon"></slot></span
+      ><span class="text"
+        ><span class="title"><slot>${this.label ?? nothing}</slot></span
+        >${
+          this.description ? html`<span class="description">${this.description}</span>` : nothing
+        }</span
+      ></a
+    >`;
+  }
+}
+
+/**
+ * A promotional card for the `featured` slot of a mega `und-top-nav-menu`:
+ * an image, a title, a line of text and a link.
+ *
+ * @summary A featured card for a mega menu panel.
+ * @tag und-top-nav-featured-card
+ *
+ * @csspart link - The link at the bottom.
+ */
+export class UndTopNavFeaturedCard extends UndElement {
+  static override tagName = 'und-top-nav-featured-card';
+  static override styles = topNavFeaturedStyles;
+
+  static override properties = {
+    heading: {},
+    description: {},
+    image: {},
+    imageAlt: { attribute: 'image-alt' },
+    linkLabel: { attribute: 'link-label' },
+    linkHref: { attribute: 'link-href' },
+  };
+
+  /** @attr heading */
+  declare heading: string | undefined;
+  /** @attr description */
+  declare description: string | undefined;
+  /** Image URL. @attr image */
+  declare image: string | undefined;
+  /** Alternative text of the image (empty for a decorative one). @attr image-alt */
+  declare imageAlt: string | undefined;
+  /** Text of the link. @attr link-label */
+  declare linkLabel: string | undefined;
+  /** Target of the link. @attr link-href */
+  declare linkHref: string | undefined;
+
+  protected override render(): TemplateResult {
+    const src = safeHref(this.image);
+    const href = safeHref(this.linkHref);
+    return html`${src ? html`<img class="image" src=${src} alt=${this.imageAlt ?? ''} />` : nothing}
+      <div class="body">
+        <span class="title">${this.heading}</span>
+        ${this.description ? html`<span class="description">${this.description}</span>` : nothing}
+        ${
+          href && this.linkLabel
+            ? html`<a part="link" class="link" href=${href}>${this.linkLabel}</a>`
+            : nothing
+        }
+      </div>`;
+  }
+}
+
 declare global {
   interface HTMLElementTagNameMap {
     'und-top-nav': UndTopNav;
     'und-top-nav-item': UndTopNavItem;
     'und-top-nav-menu': UndTopNavMenu;
+    'und-top-nav-heading': UndTopNavHeading;
+    'und-top-nav-menu-item': UndTopNavMenuItem;
+    'und-top-nav-featured-card': UndTopNavFeaturedCard;
   }
 }

@@ -321,7 +321,15 @@ export class UndTreeList extends UndElement {
     label: {},
     selection: { reflect: true },
     density: { reflect: true },
+    variant: { reflect: true },
   };
+
+  /**
+   * `line-guides` (default) draws a hairline under each parent's chevron;
+   * `no-guides` leaves the nested items without one.
+   * @attr variant
+   */
+  declare variant: 'line-guides' | 'no-guides';
 
   /**
    * Accessible name of the tree (localise it).
@@ -360,6 +368,7 @@ export class UndTreeList extends UndElement {
     super();
     this.selection = 'single';
     this.density = 'balanced';
+    this.variant = 'line-guides';
   }
 
   /** The values of the selected items. Setting it selects the items with those values. */

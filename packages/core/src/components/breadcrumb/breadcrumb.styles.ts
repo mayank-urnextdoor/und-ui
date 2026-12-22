@@ -25,8 +25,14 @@ export const breadcrumbStyles = css`
       padding: 0;
       list-style: none;
       color: var(--und-fg-muted, #4a5059);
-      font-size: var(--und-breadcrumb-font-size, 0.875rem);
+      font-size: var(--und-breadcrumb-font-size, var(--und-text-body-md-size, 0.875rem));
       line-height: var(--und-text-body-md-lh, 1.4286);
+    }
+
+    :host([variant='supporting']) .list {
+      font-size: var(--und-breadcrumb-font-size, var(--und-text-body-sm-size, 0.75rem));
+      line-height: var(--und-text-body-sm-lh, 1.3333);
+      --_bc-current: var(--und-fg-muted, #4a5059);
     }
   }
 `;
@@ -64,23 +70,55 @@ export const breadcrumbItemStyles = css`
     }
 
     .current {
-      color: var(--und-fg-default, #1a1d21);
+      display: inline-flex;
+      align-items: center;
+      color: var(--_bc-current, var(--und-fg-default, #1a1d21));
       font-weight: var(--und-breadcrumb-current-font-weight, 600);
       padding-block: var(--und-space-1, 0.25rem);
     }
 
     .separator {
       display: inline-flex;
+      align-items: center;
+      padding-block: var(--und-space-1, 0.25rem);
       color: var(--und-fg-muted, #4a5059);
+      user-select: none;
     }
 
-    .separator svg {
+    :host(:dir(rtl)) .separator {
+      transform: scaleX(-1);
+    }
+
+    .plain,
+    .current,
+    .link {
+      gap: var(--und-space-1, 0.25rem);
+    }
+
+    .plain {
+      display: inline-flex;
+      align-items: center;
+      padding-block: var(--und-space-1, 0.25rem);
+    }
+
+    button.link {
+      border: 0;
+      background: none;
+      margin: 0;
+      padding-inline: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .caret {
       inline-size: 1em;
       block-size: 1em;
+      flex: none;
     }
 
-    :host(:dir(rtl)) .separator svg {
-      transform: scaleX(-1);
+    ::slotted([slot='start']) {
+      display: inline-flex;
+      flex: none;
     }
 
     @media (pointer: coarse) {

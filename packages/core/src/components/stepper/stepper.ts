@@ -6,6 +6,7 @@ import { createStrings, formatString } from '../shared/strings.js';
 import { stepperStyles, stepStyles } from './stepper.styles.js';
 
 export type StepperOrientation = 'horizontal' | 'vertical';
+export type StepIndicator = 'auto' | 'number' | 'none';
 export type StepState = 'complete' | 'current' | 'upcoming' | 'error';
 
 /** Detail of `und-step-select`. */
@@ -40,6 +41,8 @@ export const setStepperStrings = strings.set;
  * @tag und-step
  *
  * @slot - The step label.
+ * @slot indicator - A custom indicator (an icon) that replaces the built-in one.
+ * @slot content - Content shown under the step (a form, a panel). Gate it yourself, for example to the current step.
  *
  * @csspart control - The step content wrapper (a button when the step is clickable).
  * @csspart marker - The numbered circle.
@@ -56,6 +59,10 @@ export class UndStep extends UndElement {
     label: {},
     description: {},
     status: { reflect: true },
+    indicator: { reflect: true },
+    optional: { type: Boolean, reflect: true },
+    optionalLabel: { attribute: 'optional-label' },
+    onTrack: { type: Boolean, reflect: true, attribute: 'on-track' },
     state: { reflect: true },
     orientation: { reflect: true },
     index: { type: Number },
@@ -76,10 +83,33 @@ export class UndStep extends UndElement {
   declare description: string | undefined;
 
   /**
-   * Set to `error` to flag the step. Otherwise the stepper derives the state.
+   * Flags the step: `error` (red cross), `success` (green check) or `accent`
+   * (current-step mark). Otherwise the stepper derives the look from `current`.
    * @attr status
    */
-  declare status: 'error' | undefined;
+  declare status: 'error' | 'success' | 'accent' | undefined;
+
+  /**
+   * The indicator: `auto` (check, current mark or number), `number`, or `none`.
+   * Put an icon in `slot="indicator"` for a custom one.
+   * @attr indicator
+   */
+  declare indicator: StepIndicator;
+
+  /**
+   * Marks the step as optional and shows `optional-label` next to the label.
+   * @attr optional
+   */
+  declare optional: boolean;
+
+  /**
+   * Text shown next to the label of an optional step.
+   * @attr optional-label
+   */
+  declare optionalLabel: string;
+
+  /** @internal Whether the indicator sits on the track between steps, managed by `und-stepper`. */
+  declare onTrack: boolean;
 
   /**
    * The step's state, managed by `und-stepper`.
@@ -107,6 +137,10 @@ export class UndStep extends UndElement {
   constructor() {
     super();
     this.state = 'upcoming';
+    this.indicator = 'auto';
+    this.optional = false;
+    this.optionalLabel = 'Optional';
+    this.onTrack = false;
     this.orientation = 'horizontal';
     this.index = 0;
     this.total = 1;
@@ -128,25 +162,71 @@ export class UndStep extends UndElement {
   }
 
   #marker(): TemplateResult | string {
+    const number = new Intl.NumberFormat(this.#locale.lang || undefined).format(this.index + 1);
+    if (this.querySelector(':scope > [slot="indicator"]'))
+      return html`<slot name="indicator"></slot>`;
+    if (this.indicator === 'number') return number;
+    if (this.status === 'error') {
+      return html`<svg class="icon ring" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <circle cx="8" cy="8" r="6.5" />
+        <path d="m6 6 4 4m0-4-4 4" />
+      </svg>`;
+    }
+    if (this.status === 'success') {
+      return html`<svg class="icon ring" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <circle cx="8" cy="8" r="6.5" />
+        <path d="m5.3 8.2 1.9 1.9 3.5-3.9" />
+      </svg>`;
+    }
+    if (this.status === 'accent' || this.state === 'current') {
+      return html`<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <circle class="stroke" cx="8" cy="8" r="7" />
+        <circle class="fill" cx="8" cy="8" r="3.5" />
+      </svg>`;
+    }
     if (this.state === 'complete') {
       return html`<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-        <path d="M3.5 8.5l3 3 6-7" />
+        <circle class="fill" cx="8" cy="8" r="8" />
+        <path class="check" d="m4.9 8.3 2 2 4.2-4.4" />
       </svg>`;
     }
-    if (this.state === 'error') {
-      return html`<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-        <path d="M8 3.5v5M8 12v.01" />
-      </svg>`;
-    }
-    return new Intl.NumberFormat(this.#locale.lang || undefined).format(this.index + 1);
+    return number;
+  }
+
+  #hasLabelNodes(): boolean {
+    return [...this.childNodes].some((n) =>
+      n.nodeType === 3
+        ? (n.textContent ?? '').trim() !== ''
+        : n.nodeType === 1 && !(n as Element).slot,
+    );
   }
 
   protected override render(): TemplateResult {
     const text = strings.get();
-    const content = html`<span part="marker" class="marker" aria-hidden="true"
-        >${this.#marker()}</span
-      ><span class="text"
-        ><span class="label"><slot>${this.label ?? nothing}</slot></span
+    const hasIndicator = this.indicator !== 'none';
+    const marker = hasIndicator
+      ? html`<span part="marker" class="marker" aria-hidden="true">${this.#marker()}</span>`
+      : nothing;
+    const content = html`${
+        this.onTrack
+          ? html`<span class="track" aria-hidden="true"
+              ><span class="seg before" ?hidden=${this.index === 0}></span>${marker}<span
+                class="seg after"
+                ?hidden=${this.index >= this.total - 1}
+              ></span
+            ></span>`
+          : marker
+      }<span class="text"
+        ><span class="head"
+          ><span class="label"
+            >${this.#hasLabelNodes() ? html`<slot></slot>` : (this.label ?? nothing)}</span
+          >${
+            this.optional
+              ? html`<span class="optional" aria-hidden="true"
+                  ><span class="sep">•</span>${this.optionalLabel}</span
+                >`
+              : nothing
+          }</span
         ><span part="description" class="description">${this.description ?? nothing}</span
         ><span class="status"
           >, ${text[this.state]}.
@@ -156,11 +236,13 @@ export class UndStep extends UndElement {
           })}</span
         ></span
       >`;
-    return this.clickable
+    const body = this.clickable
       ? html`<button part="control" class="control" type="button" @click=${this.#onClick}>
           ${content}
         </button>`
       : html`<div part="control" class="control">${content}</div>`;
+    return html`${body}
+      <div class="content"><slot name="content"></slot></div>`;
   }
 
   #onClick = (): void => {
@@ -198,7 +280,32 @@ export class UndStepper extends UndElement {
     label: {},
     clickable: { type: Boolean, reflect: true },
     nonLinear: { type: Boolean, reflect: true, attribute: 'non-linear' },
+    indicatorPosition: { reflect: true, attribute: 'indicator-position' },
+    minimumStepWidth: { type: Number, attribute: 'minimum-step-width' },
+    collapsed: { type: Boolean, reflect: true },
   };
+
+  /**
+   * Where the indicator sits: `inline` (default, a rail above or beside each
+   * step) or `on-track` (indicators joined by a connector line).
+   * @attr indicator-position
+   */
+  declare indicatorPosition: 'inline' | 'on-track';
+
+  /**
+   * Horizontal only: when the steps would each get less than this width (px),
+   * the stepper collapses to the current step with previous and next buttons.
+   * @attr minimum-step-width
+   */
+  declare minimumStepWidth: number | undefined;
+
+  /**
+   * Set while the horizontal stepper is collapsed to the current step.
+   * @attr collapsed
+   */
+  declare collapsed: boolean;
+
+  #resize: ResizeObserver | undefined;
 
   /**
    * Zero-based position of the current step. A value past the last step
@@ -237,6 +344,8 @@ export class UndStepper extends UndElement {
     this.orientation = 'horizontal';
     this.clickable = false;
     this.nonLinear = false;
+    this.indicatorPosition = 'inline';
+    this.collapsed = false;
     this.addEventListener('und-step-click', this.#onStepClick);
   }
 
@@ -249,6 +358,34 @@ export class UndStepper extends UndElement {
   override connectedCallback(): void {
     super.connectedCallback();
     if (!this.hasAttribute('role')) this.setAttribute('role', 'list');
+    if (!isServer && typeof ResizeObserver !== 'undefined') {
+      this.#resize = new ResizeObserver(() => this.#measure());
+      this.#resize.observe(this);
+    }
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#resize?.disconnect();
+  }
+
+  #measure(): void {
+    const min = this.minimumStepWidth;
+    if (!min || this.orientation === 'vertical') {
+      this.collapsed = false;
+      return;
+    }
+    // While collapsed the host keeps its width, so the same test applies.
+    const width = this.getBoundingClientRect().width;
+    this.collapsed = width < min * this.steps.length;
+  }
+
+  #go(delta: number): void {
+    const steps = this.steps;
+    const index = Math.min(steps.length - 1, Math.max(0, Math.trunc(this.current) + delta));
+    if (index === this.current) return;
+    const proceed = this.emit<StepSelectDetail>('und-step-select', { index }, { cancelable: true });
+    if (proceed) this.current = index;
   }
 
   protected override updated(changed: PropertyValues<this>): void {
@@ -261,7 +398,35 @@ export class UndStepper extends UndElement {
   }
 
   protected override render(): TemplateResult {
-    return html`<slot @slotchange=${(): void => this.#sync()}></slot>`;
+    const steps = this.steps;
+    const current = Math.trunc(this.current) || 0;
+    return html`${
+        this.collapsed
+          ? html`<div class="rails" aria-hidden="true">
+                ${steps.map((_, i) => html`<span class=${i <= current ? 'rail on' : 'rail'}></span>`)}
+              </div>
+              <button
+                type="button"
+                class="nav prev"
+                aria-label="Previous step"
+                ?disabled=${current <= 0}
+                @click=${(): void => this.#go(-1)}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m10 3.5-4.5 4.5L10 12.5" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="nav next"
+                aria-label="Next step"
+                ?disabled=${current >= steps.length - 1}
+                @click=${(): void => this.#go(1)}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5" /></svg>
+              </button>`
+          : nothing
+      }<slot @slotchange=${(): void => this.#sync()}></slot>`;
   }
 
   #sync(): void {
@@ -271,6 +436,9 @@ export class UndStepper extends UndElement {
       step.index = index;
       step.total = steps.length;
       step.orientation = this.orientation;
+      step.onTrack = this.indicatorPosition === 'on-track';
+      step.toggleAttribute('hidden-step', this.collapsed && index !== current);
+      step.toggleAttribute('collapsed-host', this.collapsed);
       step.state =
         step.status === 'error'
           ? 'error'

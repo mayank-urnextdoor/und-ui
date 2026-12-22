@@ -107,11 +107,11 @@ describe('und-breadcrumb', () => {
   it('mirrors the separator in RTL', async () => {
     const wrapper = await fixture<HTMLDivElement>(html`<div dir="rtl">${trail}</div>`);
     const first = items(wrapper.querySelector('und-breadcrumb')!)[0]!;
-    const svg = first.shadowRoot!.querySelector('[part="separator"] svg')!;
-    expect(getComputedStyle(svg).transform).not.toBe('none');
+    const glyph = first.shadowRoot!.querySelector('[part="separator"]')!;
+    expect(getComputedStyle(glyph).transform).not.toBe('none');
     const ltr = await fixture<UndBreadcrumb>(trail);
-    const ltrSvg = items(ltr)[0]!.shadowRoot!.querySelector('[part="separator"] svg')!;
-    expect(getComputedStyle(ltrSvg).transform).toBe('none');
+    const ltrGlyph = items(ltr)[0]!.shadowRoot!.querySelector('[part="separator"]')!;
+    expect(getComputedStyle(ltrGlyph).transform).toBe('none');
   });
 
   it('defines forced-colors and coarse-pointer styles', () => {
@@ -135,11 +135,12 @@ describe('und-breadcrumb separator', () => {
     );
     const item = crumb.querySelector<UndBreadcrumbItem>('und-breadcrumb-item')!;
     await item.updateComplete;
-    return item.shadowRoot!.querySelector('.separator path')!.getAttribute('d')!;
+    return item.shadowRoot!.querySelector('.separator')!.textContent!.trim();
   };
 
-  it('is a slash by default and a chevron on request', async () => {
-    expect(await paths()).toContain('M10.5');
-    expect(await paths('chevron')).toContain('m6 3.5');
+  it('is a slash by default, a chevron on request, or any glyph', async () => {
+    expect(await paths()).toBe('/');
+    expect(await paths('chevron')).toBe('›');
+    expect(await paths('·')).toBe('·');
   });
 });

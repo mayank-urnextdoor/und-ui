@@ -1,4 +1,5 @@
 import { html, nothing, type TemplateResult } from 'lit';
+import '../../menu.js';
 import { UndElement } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
@@ -24,6 +25,10 @@ export interface TabsChangeDetail {
  * @summary A tab in a tab list.
  * @tag und-tab
  * @slot - The tab label.
+ * @slot icon - An icon before the label.
+ * @slot selected-icon - Replaces `icon` while the tab is selected.
+ * @slot end - A badge or status dot after the label.
+ * @slot menu - With `menu`: `und-menu-item` elements the tab opens.
  */
 export class UndTab extends UndElement {
   static override tagName = 'und-tab';
@@ -33,7 +38,38 @@ export class UndTab extends UndElement {
     value: { reflect: true },
     disabled: { type: Boolean, reflect: true },
     selected: { type: Boolean, reflect: true },
+    menu: { type: Boolean, reflect: true },
+    label: {},
+    selectedLabel: { state: true },
   };
+
+  /**
+   * Makes the tab a menu button: `und-menu-item` children with `slot="menu"`
+   * become its options. The tab is selected while the tabs' `value` is one
+   * of the item values, and then shows that item's label.
+   * @attr menu
+   */
+  declare menu: boolean;
+
+  /**
+   * Label of a `menu` tab while none of its items is selected.
+   * @attr label
+   */
+  declare label: string;
+
+  /** @internal */
+  declare selectedLabel: string;
+
+  /** Values of the items of a `menu` tab. */
+  get menuValues(): string[] {
+    return this.#menuItems().map((item) => item.value ?? item.labelText);
+  }
+
+  #menuItems(): (HTMLElement & { value?: string; labelText: string })[] {
+    const root = this.renderRoot as ParentNode | null;
+    const menu = root?.querySelector?.('und-menu');
+    return [...(menu?.children ?? [])] as (HTMLElement & { value?: string; labelText: string })[];
+  }
 
   /**
    * Identifies the tab and its panel (the `und-tab-panel` with the same
@@ -60,6 +96,9 @@ export class UndTab extends UndElement {
     this.value = '';
     this.disabled = false;
     this.selected = false;
+    this.menu = false;
+    this.label = '';
+    this.selectedLabel = '';
   }
 
   override connectedCallback(): void {
@@ -70,7 +109,50 @@ export class UndTab extends UndElement {
     this.setAttribute('role', 'tab');
   }
 
-  protected override updated(): void {
+  protected override firstUpdated(): void {
+    this.#adoptMenuItems();
+    this.addEventListener('keydown', this.#onMenuKey);
+  }
+
+  #adoptMenuItems(): void {
+    const menu = this.renderRoot.querySelector('und-menu');
+    if (!menu) return;
+    for (const el of this.querySelectorAll(':scope > [slot="menu"]')) {
+      el.removeAttribute('slot');
+      menu.append(el);
+    }
+  }
+
+  #onMenuKey = (event: KeyboardEvent): void => {
+    if (!this.menu || event.target !== this) return;
+    if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      event.stopPropagation();
+      (
+        this.renderRoot.querySelector('und-menu') as
+          (HTMLElement & { show(f?: string): void }) | null
+      )?.show('first');
+    }
+  };
+
+  #onIconSlot = (event: Event): void => {
+    const slot = event.target as HTMLSlotElement;
+    if (slot.name === 'selected-icon') {
+      this.toggleAttribute('has-selected-icon', slot.assignedNodes().length > 0);
+    }
+  };
+
+  /**
+   * Shows the chosen item's label on a `menu` tab.
+   * @internal
+   */
+  syncMenuLabel(value: string): void {
+    const item = this.#menuItems().find((el) => (el.value ?? el.labelText) === value);
+    this.selectedLabel = item ? item.labelText : '';
+  }
+
+  protected override updated(changed: Map<PropertyKey, unknown>): void {
+    if (changed.has('menu') && this.menu) this.#adoptMenuItems();
     this.setAttribute('aria-selected', String(this.selected));
     if (this.disabled) this.setAttribute('aria-disabled', 'true');
     else this.removeAttribute('aria-disabled');
@@ -78,8 +160,42 @@ export class UndTab extends UndElement {
   }
 
   protected override render(): TemplateResult {
-    return html`<slot></slot>`;
+    const slots = html`<slot name="icon"></slot
+      ><slot name="selected-icon" @slotchange=${this.#onIconSlot}></slot>`;
+    if (this.menu) {
+      return html`${slots}<span class="label"
+          >${this.selected && this.selectedLabel ? this.selectedLabel : this.label}</span
+        ><svg
+          class="caret"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m4 6 4 4 4-4" /></svg
+        ><und-menu part="menu" class="menu" @und-select=${this.#onMenuSelect}
+          ><button
+            slot="trigger"
+            type="button"
+            class="trigger"
+            tabindex="-1"
+            aria-label=${this.label}
+          ></button></und-menu
+        ><span class="indicator" aria-hidden="true"></span>`;
+    }
+    return html`${slots}<slot></slot><slot name="end"></slot
+      ><span class="indicator" aria-hidden="true"></span>`;
   }
+
+  #onMenuSelect = (event: Event): void => {
+    const value = (event as CustomEvent<{ value: string }>).detail.value;
+    this.dispatchEvent(
+      new CustomEvent('und-tab-menu-select', { bubbles: true, detail: { value } }),
+    );
+  };
 }
 
 /**
@@ -161,7 +277,22 @@ export class UndTabs extends UndElement {
     activation: { reflect: true },
     label: {},
     divider: { type: Boolean, reflect: true },
+    layout: { reflect: true },
+    size: { reflect: true },
   };
+
+  /**
+   * `hug` (default) sizes tabs to their content; `fill` shares the width
+   * equally.
+   * @attr layout
+   */
+  declare layout: 'hug' | 'fill';
+
+  /**
+   * Tab size: `md` (default) or `lg`.
+   * @attr size
+   */
+  declare size: 'md' | 'lg';
 
   /**
    * Value of the selected tab (its `value`, or its position). Defaults to the
@@ -212,6 +343,9 @@ export class UndTabs extends UndElement {
     this.orientation = 'horizontal';
     this.activation = 'automatic';
     this.divider = false;
+    this.layout = 'hug';
+    this.size = 'md';
+    this.addEventListener('und-tab-menu-select', this.#onMenuSelect);
     // Registered before the roving controller's listener, so it runs first.
     this.addEventListener('keydown', this.#onKeydown);
     this.addEventListener('click', this.#onClick);
@@ -232,7 +366,7 @@ export class UndTabs extends UndElement {
   }
 
   #select(tab: UndTab): void {
-    if (tab.disabled) return;
+    if (tab.disabled || tab.menu) return;
     const value = tabKey(tab, this.#tabs().indexOf(tab));
     if (value === this.value) return;
     this.value = value;
@@ -253,7 +387,14 @@ export class UndTabs extends UndElement {
 
   #onClick = (event: MouseEvent): void => {
     const tab = this.#ownTab((event.target as Element).closest?.('und-tab') ?? null);
-    if (tab) this.#select(tab);
+    if (tab && !tab.menu) this.#select(tab);
+  };
+
+  #onMenuSelect = (event: Event): void => {
+    const value = (event as CustomEvent<{ value: string }>).detail.value;
+    if (value === this.value) return;
+    this.value = value;
+    this.emit<TabsChangeDetail>('und-change', { value });
   };
 
   #onFocusOut = (event: FocusEvent): void => {
@@ -269,8 +410,15 @@ export class UndTabs extends UndElement {
   protected override willUpdate(): void {
     if (isServer) return;
     const tabs = this.#tabs();
-    if (tabs.length === 0 || tabs.some((tab, i) => tabKey(tab, i) === this.value)) return;
-    const first = tabs.find((tab) => !tab.disabled);
+    if (
+      tabs.length === 0 ||
+      tabs.some((tab, i) =>
+        tab.menu ? tab.menuValues.includes(this.value) : tabKey(tab, i) === this.value,
+      )
+    ) {
+      return;
+    }
+    const first = tabs.find((tab) => !tab.disabled && !tab.menu);
     if (first) this.value = tabKey(first, tabs.indexOf(first));
   }
 
@@ -280,8 +428,9 @@ export class UndTabs extends UndElement {
     const used = new Set<UndTabPanel>();
     tabs.forEach((tab, index) => {
       const key = tabKey(tab, index);
-      const selected = key === this.value;
+      const selected = tab.menu ? tab.menuValues.includes(this.value) : key === this.value;
       tab.selected = selected;
+      if (tab.menu) tab.syncMenuLabel(this.value);
       tab.id ||= createId('und-tab');
       const panel =
         panels.find((p) => p.value !== '' && p.value === key) ??
@@ -316,6 +465,7 @@ export class UndTabs extends UndElement {
         aria-label=${this.label || nothing}
       >
         <slot name="tab" @slotchange=${this.#onSlotChange}></slot>
+        <div class="actions"><slot name="actions"></slot></div>
       </div>
       <div part="panels" class="panels"><slot @slotchange=${this.#onSlotChange}></slot></div>`;
   }

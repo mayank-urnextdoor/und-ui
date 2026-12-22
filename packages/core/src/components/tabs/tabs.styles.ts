@@ -24,13 +24,14 @@ export const tabsStyles = css`
     .tablist {
       display: flex;
       flex: none;
-      gap: var(--und-tabs-gap, 0.25rem);
+      gap: var(--und-tabs-gap, 0.125rem);
       /* The horizontal rail is drawn only with the divider attribute (as Astryx
          hasDivider); the transparent border keeps the geometry the same. */
       border-block-end: var(--und-border-width, 1px) solid transparent;
     }
 
     :host([divider]) .tablist {
+      padding-block-end: var(--und-space-1, 0.25rem);
       border-block-end-color: var(--und-border-subtle, #d4d6dd);
     }
 
@@ -38,6 +39,20 @@ export const tabsStyles = css`
       flex-direction: column;
       border-block-end: 0;
       border-inline-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      margin-inline-start: auto;
+    }
+
+    :host([layout='fill']) ::slotted(und-tab) {
+      flex: 1 1 0;
+    }
+
+    :host([size='lg']) ::slotted(und-tab) {
+      --und-tabs-tab-height: var(--und-size-element-lg, 2.25rem);
     }
 
     .panels {
@@ -53,8 +68,16 @@ export const tabsStyles = css`
       justify-content: flex-start;
       margin-block-end: 0;
       margin-inline-end: calc(-1 * var(--und-border-width, 1px));
+      --_bar-display: none;
       background-position: right center;
       background-size: var(--und-tabs-indicator-width, 2px) calc(100% - 1rem);
+    }
+
+    :host([orientation='vertical']) ::slotted(und-tab[selected]) {
+      --_vgrad: linear-gradient(
+        var(--und-tabs-indicator-color, var(--und-fg-default, #1b1d22)),
+        var(--und-tabs-indicator-color, var(--und-fg-default, #1b1d22))
+      );
     }
 
     :host([orientation='vertical']:dir(rtl)) ::slotted(und-tab[selected]) {
@@ -77,17 +100,18 @@ export const tabStyles = css`
       box-sizing: border-box;
       display: inline-flex;
       flex: none;
-      gap: 0.5em;
+      gap: var(--und-space-1, 0.25rem);
       align-items: center;
       justify-content: center;
       min-block-size: var(--und-tabs-tab-height, var(--und-size-element-md, 2rem));
       min-inline-size: var(--und-target-min, 24px);
-      margin-block-end: calc(-1 * var(--und-border-width, 1px));
+      margin-block-end: 0;
       padding-block: 0;
       padding-inline: var(--und-tabs-tab-padding-inline, var(--und-space-3, 0.75rem));
       border-block-end: 0;
       border-radius: var(--und-tabs-tab-radius, var(--und-radius-element, 0.5rem));
       background-color: transparent;
+      background-image: var(--_vgrad, none);
       background-repeat: no-repeat;
       background-position: center bottom;
       background-size: calc(
@@ -111,6 +135,61 @@ export const tabStyles = css`
       display: none;
     }
 
+    :host {
+      position: relative;
+    }
+
+    .trigger {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .menu {
+      display: contents;
+    }
+
+    .indicator {
+      position: absolute;
+      inset-inline: var(--und-tabs-tab-padding-inline, var(--und-space-3, 0.75rem));
+      inset-block-end: -3px;
+      block-size: var(--und-tabs-indicator-width, 2px);
+      background: var(--_indicator);
+      display: var(--_bar-display, block);
+      pointer-events: none;
+    }
+
+    .caret {
+      inline-size: 1em;
+      block-size: 1em;
+      flex: none;
+      margin-inline-start: -0.25em;
+    }
+
+    ::slotted([slot='icon']),
+    ::slotted([slot='selected-icon']) {
+      display: inline-flex;
+      flex: none;
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    ::slotted([slot='selected-icon']) {
+      display: none;
+    }
+
+    :host([selected][has-selected-icon]) ::slotted([slot='icon']) {
+      display: none;
+    }
+
+    :host([selected]) ::slotted([slot='selected-icon']) {
+      display: inline-flex;
+    }
+
     :host(:hover) {
       background-color: var(--und-tabs-hover-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
       color: var(--und-fg-default, #1b1d22);
@@ -123,7 +202,6 @@ export const tabStyles = css`
     :host([selected]) {
       --_indicator: var(--und-tabs-indicator-color, var(--und-fg-default, #1b1d22));
 
-      background-image: linear-gradient(var(--_indicator), var(--_indicator));
       color: var(--und-fg-default, #1b1d22);
       font-weight: var(--und-tabs-selected-font-weight, 600);
     }

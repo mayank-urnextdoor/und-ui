@@ -12,6 +12,10 @@ export const treeListStyles = css`
       display: none;
     }
 
+    :host([variant='no-guides']) {
+      --und-tree-list-guide-color: transparent;
+    }
+
     :host([density='compact']) {
       --_row-pad: var(--und-space-1, 0.25rem);
     }
@@ -67,8 +71,7 @@ export const treeItemStyles = css`
     }
 
     :host([selected]) > .row {
-      background: var(--und-tree-list-selected-bg, var(--und-accent-bg, #e6e5fd));
-      font-weight: 600;
+      background: var(--und-tree-list-selected-bg, var(--und-bg-hover, rgb(0 0 0 / 6%)));
     }
 
     :host(:focus-visible) > .row {

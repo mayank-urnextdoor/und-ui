@@ -1,5 +1,5 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-import { html, type PropertyValues, type TemplateResult } from 'lit';
+import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { safeHref } from '../../utils/safe-url.js';
 import { isServer } from '../../utils/ssr-safe.js';
@@ -28,13 +28,21 @@ export class UndBreadcrumb extends UndElement {
   static override properties = {
     label: {},
     separator: { reflect: true },
+    variant: { reflect: true },
   };
 
   /**
-   * Glyph between the steps: `slash` (default) or `chevron`.
+   * Text size and tone: `default` or `supporting` (smaller, secondary).
+   * @attr variant
+   */
+  declare variant: 'default' | 'supporting';
+
+  /**
+   * Glyph between the steps: `slash` (default), `chevron`, or any short
+   * text such as `→` or `·`.
    * @attr separator
    */
-  declare separator: 'slash' | 'chevron';
+  declare separator: string;
 
   /**
    * Accessible name of the navigation landmark (localise it).
@@ -46,10 +54,11 @@ export class UndBreadcrumb extends UndElement {
     super();
     this.label = 'Breadcrumb';
     this.separator = 'slash';
+    this.variant = 'default';
   }
 
   protected override updated(changed: PropertyValues<this>): void {
-    if (changed.has('separator')) this.#onSlotChange();
+    if (changed.has('separator') || changed.has('variant')) this.#onSlotChange();
   }
 
   #onSlotChange = (): void => {
@@ -91,7 +100,15 @@ export class UndBreadcrumbItem extends UndElement {
   static override properties = {
     href: { reflect: true },
     current: { type: Boolean, reflect: true },
+    menu: { type: Boolean, reflect: true },
   };
+
+  /**
+   * Turns the item into a menu button. Put `und-menu-item` children with
+   * `slot="menu"` inside the item; the label is the trigger.
+   * @attr menu
+   */
+  declare menu: boolean;
 
   /**
    * Link target. Without it the item renders as plain text. Only http(s),
@@ -109,6 +126,7 @@ export class UndBreadcrumbItem extends UndElement {
   constructor() {
     super();
     this.current = false;
+    this.menu = false;
   }
 
   override connectedCallback(): void {
@@ -118,7 +136,22 @@ export class UndBreadcrumbItem extends UndElement {
     if (!this.hasAttribute('role')) this.setAttribute('role', 'listitem');
   }
 
+  protected override firstUpdated(): void {
+    this.#adoptMenuItems();
+  }
+
+  /** The menu lives in the shadow tree, so its items move into it. */
+  #adoptMenuItems(): void {
+    const menu = this.renderRoot.querySelector('und-menu');
+    if (!menu) return;
+    for (const el of this.querySelectorAll(':scope > [slot="menu"]')) {
+      el.removeAttribute('slot');
+      menu.append(el);
+    }
+  }
+
   protected override updated(changed: PropertyValues<this>): void {
+    if (changed.has('menu') && this.menu) this.#adoptMenuItems();
     // Another item's current page may now be implied (or no longer).
     if (changed.has('current') && changed.get('current') !== undefined) {
       for (const el of this.#siblings()) if (el !== this) (el as UndBreadcrumbItem).requestUpdate();
@@ -140,28 +173,43 @@ export class UndBreadcrumbItem extends UndElement {
 
   protected override render(): TemplateResult {
     const isLast = !isServer && this.#siblings().at(-1) === this;
-    const chevron = this.parentElement?.getAttribute('separator') === 'chevron';
+    const sep = this.parentElement?.getAttribute('separator') ?? 'slash';
+    const glyph = sep === 'slash' ? '/' : sep === 'chevron' ? '›' : sep;
     const href = safeHref(this.href);
-    const label = this.isCurrentPage
-      ? html`<span part="current" class="current" aria-current="page"><slot></slot></span>`
-      : href
-        ? html`<a part="link" class="link" href=${href}><slot></slot></a>`
-        : html`<span><slot></slot></span>`;
+    const icon = html`<slot name="start"></slot>`;
+    const chevron = html`<svg
+      class="caret"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m4 6 4 4 4-4" />
+    </svg>`;
+    const current = this.isCurrentPage;
+    const label = this.menu
+      ? html`<und-menu part="menu"
+            ><button
+              slot="trigger"
+              type="button"
+              class=${current ? 'link trigger current' : 'link trigger'}
+              aria-current=${current ? 'page' : nothing}
+            >
+              ${icon}<slot></slot>${chevron}
+            </button></und-menu
+          ><slot name="menu" hidden></slot>`
+      : current
+        ? html`<span part="current" class="current" aria-current="page">${icon}<slot></slot></span>`
+        : href
+          ? html`<a part="link" class="link" href=${href}>${icon}<slot></slot></a>`
+          : html`<span class="plain">${icon}<slot></slot></span>`;
     return html`${label}${
       isLast
         ? null
-        : html`<span part="separator" class="separator" aria-hidden="true"
-            ><svg
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              focusable="false"
-            >
-              <path d=${chevron ? 'm6 3.5 4.5 4.5L6 12.5' : 'M10.5 2.5 5.5 13.5'} /></svg
-          ></span>`
+        : html`<span part="separator" class="separator" aria-hidden="true">${glyph}</span>`
     }`;
   }
 }

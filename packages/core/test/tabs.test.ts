@@ -297,3 +297,41 @@ describe('und-tabs', () => {
     expect(getComputedStyle(tab).outlineWidth).toBe('2px');
   });
 });
+
+describe('und-tabs parity features', () => {
+  it('fills the width with layout="fill"', async () => {
+    const el = await fixture<UndTabs>(
+      html`<und-tabs layout="fill" style="inline-size: 400px">
+        <und-tab value="a">A</und-tab>
+        <und-tab value="b">B</und-tab>
+      </und-tabs>`,
+    );
+    await settled(el);
+    const [a, b] = tabsOf(el) as [UndTab, UndTab];
+    expect(
+      Math.abs(a.getBoundingClientRect().width - b.getBoundingClientRect().width),
+    ).toBeLessThan(1);
+    expect(a.getBoundingClientRect().width).toBeGreaterThan(150);
+  });
+
+  it('selects through a menu tab and shows the chosen label', async () => {
+    const el = await fixture<UndTabs>(
+      html`<und-tabs value="home">
+        <und-tab value="home">Home</und-tab>
+        <und-tab menu label="More">
+          <und-menu-item slot="menu" value="billing">Billing</und-menu-item>
+        </und-tab>
+      </und-tabs>`,
+    );
+    await settled(el);
+    const menuTab = tabsOf(el)[1]!;
+    expect(menuTab.selected).toBe(false);
+    menuTab.dispatchEvent(
+      new CustomEvent('und-tab-menu-select', { bubbles: true, detail: { value: 'billing' } }),
+    );
+    await settled(el);
+    expect(el.value).toBe('billing');
+    expect(menuTab.selected).toBe(true);
+    expect(menuTab.shadowRoot!.querySelector('.label')!.textContent).toBe('Billing');
+  });
+});

@@ -60,7 +60,11 @@ export const mobileNavStyles = css`
     }
 
     und-drawer::part(body) {
-      padding: var(--und-space-2, 0.5rem);
+      padding: 0.1875rem 0 0;
+    }
+
+    ::slotted(und-side-nav) {
+      inline-size: 100%;
     }
 
     .icon {

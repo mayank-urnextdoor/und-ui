@@ -54,8 +54,8 @@ export class UndNavIcon extends UndElement {
 
       ::slotted(*) {
         flex: none;
-        inline-size: var(--und-size-icon-sm, 1rem);
-        block-size: var(--und-size-icon-sm, 1rem);
+        inline-size: var(--und-size-icon-md, 1.25rem);
+        block-size: var(--und-size-icon-md, 1.25rem);
       }
 
       @media (forced-colors: active) {
