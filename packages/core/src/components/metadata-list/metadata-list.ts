@@ -276,7 +276,8 @@ export class UndMetadataList extends UndElement {
     const limit = this.maxItems > 0 ? this.maxItems : this.#items.length;
     const overflow = this.#items.length > limit;
     const titled =
-      Boolean(this.heading) || Boolean(this.querySelector(':scope > [slot="heading"]'));
+      Boolean(this.heading) ||
+      (!isServer && Boolean(this.querySelector(':scope > [slot="heading"]')));
     return html`${
         titled
           ? html`<div part="heading" class="heading" id="heading">

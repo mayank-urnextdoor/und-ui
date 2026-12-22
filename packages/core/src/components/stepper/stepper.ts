@@ -163,7 +163,7 @@ export class UndStep extends UndElement {
 
   #marker(): TemplateResult | string {
     const number = new Intl.NumberFormat(this.#locale.lang || undefined).format(this.index + 1);
-    if (this.querySelector(':scope > [slot="indicator"]'))
+    if (!isServer && this.querySelector(':scope > [slot="indicator"]'))
       return html`<slot name="indicator"></slot>`;
     if (this.indicator === 'number') return number;
     if (this.status === 'error') {
@@ -194,6 +194,7 @@ export class UndStep extends UndElement {
   }
 
   #hasLabelNodes(): boolean {
+    if (isServer) return false;
     return [...this.childNodes].some((n) =>
       n.nodeType === 3
         ? (n.textContent ?? '').trim() !== ''
