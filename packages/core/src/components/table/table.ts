@@ -469,8 +469,10 @@ export class UndTable extends UndElement {
     const all = this.querySelector<HTMLElement>('button[data-expand-all]');
     if (all) {
       const toggles = [...this.querySelectorAll<HTMLElement>('button[data-expand]')];
-      const open = toggles.length > 0 && toggles.every((t) => t.getAttribute('aria-expanded') === 'true');
-      if (all.getAttribute('aria-expanded') !== String(open)) all.setAttribute('aria-expanded', String(open));
+      const open =
+        toggles.length > 0 && toggles.every((t) => t.getAttribute('aria-expanded') === 'true');
+      if (all.getAttribute('aria-expanded') !== String(open))
+        all.setAttribute('aria-expanded', String(open));
     }
   }
 

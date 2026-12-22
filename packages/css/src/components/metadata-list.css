@@ -47,7 +47,7 @@
 
   .und-metadata-list__row {
     display: grid;
-    gap: var(--und-space-1, 0.25rem);
+    row-gap: calc(var(--und-space-1, 0.25rem) / 2);
     min-inline-size: 0;
   }
 
@@ -70,7 +70,10 @@
   }
 
   .und-metadata-list--inline {
-    grid-template-columns: fit-content(var(--und-metadata-list-label-width, 40%)) minmax(0, 1fr);
+    grid-template-columns: minmax(auto, var(--und-metadata-list-label-width, max-content)) minmax(
+        0,
+        1fr
+      );
     gap: var(--und-metadata-list-gap, var(--und-space-2, 0.5rem)) var(--und-space-4, 1rem);
   }
 

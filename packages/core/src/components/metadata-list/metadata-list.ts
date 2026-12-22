@@ -36,7 +36,7 @@ const ROW_SLOT = 'row-';
  * @slot heading - Rich title content; replaces the `heading` text.
  * @cssprop [--und-metadata-list-gap] - Space between rows.
  * @cssprop [--und-metadata-list-column-min] - Narrowest a column gets with `columns="multi"`.
- * @cssprop [--und-metadata-list-label-width] - Widest the label column grows (inline layout).
+ * @cssprop [--und-metadata-list-label-width] - Widest the label column grows (inline layout; unset: its longest label, as Astryx).
  * @cssprop [--und-metadata-list-label-color] - Label color.
  * @cssprop [--und-metadata-list-label-weight] - Label font weight (default 500).
  * @cssprop [--und-metadata-list-divider] - Color of the rules (with `divided`).
@@ -86,7 +86,7 @@ export class UndMetadataList extends UndElement {
 
       .row {
         display: grid;
-        gap: var(--und-space-1, 0.25rem);
+        row-gap: calc(var(--und-space-1, 0.25rem) / 2);
         min-inline-size: 0;
       }
 
@@ -113,10 +113,10 @@ export class UndMetadataList extends UndElement {
       }
 
       :host([layout='inline']) .list {
-        grid-template-columns: fit-content(var(--und-metadata-list-label-width, 40%)) minmax(
-            0,
-            1fr
-          );
+        grid-template-columns: minmax(
+            auto,
+            var(--und-metadata-list-label-width, max-content)
+          ) minmax(0, 1fr);
         gap: var(--und-metadata-list-gap, var(--und-space-2, 0.5rem)) var(--und-space-4, 1rem);
       }
 
@@ -276,14 +276,16 @@ export class UndMetadataList extends UndElement {
   protected override render(): TemplateResult {
     const limit = this.maxItems > 0 ? this.maxItems : this.#items.length;
     const overflow = this.#items.length > limit;
-    const titled = Boolean(this.heading) || Boolean(this.querySelector(':scope > [slot="heading"]'));
+    const titled =
+      Boolean(this.heading) || Boolean(this.querySelector(':scope > [slot="heading"]'));
     return html`${
         titled
           ? html`<div part="heading" class="heading" id="heading">
               <slot name="heading">${this.heading}</slot>
             </div>`
           : nothing
-      }<dl part="list" class="list" aria-labelledby=${titled ? 'heading' : nothing}>
+      }
+      <dl part="list" class="list" aria-labelledby=${titled ? 'heading' : nothing}>
         ${this.#items.map(
           (item, index) =>
             html`<div part="row" class="row" ?hidden=${overflow && !this.#more && index >= limit}>

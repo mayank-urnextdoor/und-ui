@@ -241,17 +241,21 @@ export class UndSpinner extends UndElement {
 
   protected override render(): TemplateResult {
     return html`<span
-      part="base"
-      class="spinner"
-      role=${this.decorative ? nothing : 'status'}
-      aria-label=${this.decorative ? nothing : this.label}
-      aria-hidden=${this.decorative ? 'true' : nothing}
-    ></span
-    ><span part="label" class="label" aria-hidden="true" ?hidden=${!this.showLabel && !this.#slotted}
-      >${this.showLabel && !this.#slotted ? this.label : nothing}<slot
-        @slotchange=${this.#onSlotChange}
-      ></slot
-    ></span>`;
+        part="base"
+        class="spinner"
+        role=${this.decorative ? nothing : 'status'}
+        aria-label=${this.decorative ? nothing : this.label}
+        aria-hidden=${this.decorative ? 'true' : nothing}
+      ></span
+      ><span
+        part="label"
+        class="label"
+        aria-hidden="true"
+        ?hidden=${!this.showLabel && !this.#slotted}
+        >${this.showLabel && !this.#slotted ? this.label : nothing}<slot
+          @slotchange=${this.#onSlotChange}
+        ></slot
+      ></span>`;
   }
 }
 

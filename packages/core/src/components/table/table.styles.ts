@@ -119,7 +119,7 @@ export const tableLightStyles = css`
       color: var(--und-fg-muted, #4a5059);
       font-size: var(--und-text-label-md-size, 0.875rem);
       font-weight: var(--und-font-weight-semibold, 600);
-      vertical-align: top;
+      vertical-align: middle;
     }
 
     :where(und-table[density='compact']) > table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
@@ -214,12 +214,13 @@ export const tableLightStyles = css`
       transition: background-color var(--und-duration-fast, 120ms) ease;
     }
 
-    :where(und-table) > table > thead > tr > th[aria-sort] > button > [data-und-sort-icon] > svg {
-      inline-size: 1rem;
-      block-size: 1rem;
-    }
-
-    :where(und-table) > table > thead > tr > th:is([aria-sort='ascending'], [aria-sort='descending']) > button > [data-und-sort-icon] {
+    :where(und-table)
+      > table
+      > thead
+      > tr
+      > th:is([aria-sort='ascending'], [aria-sort='descending'])
+      > button
+      > [data-und-sort-icon] {
       color: var(--und-fg-default, #1b1d21);
     }
 
@@ -237,6 +238,15 @@ export const tableLightStyles = css`
       text-align: end;
     }
 
+    :where(und-table)
+      > table
+      > :is(thead, tbody, tfoot)
+      > tr:is([data-valign='top'], :not([data-valign]))
+      > [data-valign='top'],
+    :where(und-table) > table > :is(thead, tbody, tfoot) > tr[data-valign='top'] > * {
+      vertical-align: top;
+    }
+
     :where(und-table) > table > :is(thead, tbody, tfoot) > tr > [data-align='center'] {
       text-align: center;
     }
@@ -251,7 +261,12 @@ export const tableLightStyles = css`
     }
 
     /* Rich cell content sits at the top of the line box, so a 20px badge does not grow the row. */
-    :where(und-table) > table > :is(thead, tbody, tfoot) > tr > :is(th, td) > :is(und-badge, und-avatar, und-icon) {
+    :where(und-table)
+      > table
+      > :is(thead, tbody, tfoot)
+      > tr
+      > :is(th, td)
+      > :is(und-badge, und-avatar, und-icon) {
       vertical-align: top;
     }
 
@@ -261,7 +276,8 @@ export const tableLightStyles = css`
     }
 
     /* A selection column is as narrow as its checkbox. */
-    :where(und-table) > table
+    :where(und-table)
+      > table
       > :is(thead, tbody, tfoot)
       > tr
       > :is(th, td):has(> :is([data-select-row], [data-select-all])) {
@@ -371,8 +387,16 @@ export const tableLightStyles = css`
       transform: scaleX(-1);
     }
 
-    :where(und-table) > table :is(button[data-expand], button[data-expand-all])[aria-expanded='true'] > svg {
+    :where(und-table)
+      > table
+      :is(button[data-expand], button[data-expand-all])[aria-expanded='true']
+      > svg {
       transform: rotate(90deg);
+    }
+
+    :where(und-table) > table > thead > tr > th[aria-sort] > button > [data-und-sort-icon] > svg {
+      inline-size: 1rem;
+      block-size: 1rem;
     }
 
     /* Holds a leaf row's text in line with its expandable siblings. */
@@ -392,7 +416,8 @@ export const tableLightStyles = css`
     }
 
     /* A selection column's und-checkbox is a 20px box; any selection checkbox's label is only spoken. */
-    :where(und-table) > table
+    :where(und-table)
+      > table
       > :is(thead, tbody, tfoot)
       > tr
       > :is(th, td)
@@ -403,7 +428,8 @@ export const tableLightStyles = css`
       display: block;
     }
 
-    :where(und-table) > table
+    :where(und-table)
+      > table
       :is(und-checkbox[data-select-row], und-checkbox[data-select-all])
       .und-checkbox
       > :not(.und-checkbox__control) {
@@ -437,11 +463,16 @@ export const tableLightStyles = css`
     }
 
     :where(und-table) > table > thead > tr > th:hover > [data-und-resizer]::after,
-    :where(und-table) > table [data-und-resizer]:focus-visible::after {
+    :where(und-table) > table > thead > tr > th > [data-und-resizer]:focus-visible::after {
       background: var(--und-table-resizer-color, var(--und-border-default, #b9bec6));
     }
 
-    :where(und-table) > table [data-und-resizer]:is(:hover, [data-dragging])::after {
+    :where(und-table)
+      > table
+      > thead
+      > tr
+      > th
+      > [data-und-resizer]:is(:hover, [data-dragging])::after {
       background: var(--und-focus-ring-color, #1f4fd1);
     }
 
@@ -461,7 +492,12 @@ export const tableLightStyles = css`
     }
 
     @media (forced-colors: active) {
-      :where(und-table) > table [data-und-resizer]::after {
+      :where(und-table)
+        > table
+        > thead
+        > tr
+        > th
+        > [data-und-resizer]:is(*, :hover, [data-dragging])::after {
         background: CanvasText;
       }
 

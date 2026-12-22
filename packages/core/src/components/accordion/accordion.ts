@@ -35,6 +35,7 @@ export class UndAccordion extends UndElement {
   static override properties = {
     type: { reflect: true },
     variant: { reflect: true },
+    density: { reflect: true },
   };
 
   /**
@@ -50,6 +51,13 @@ export class UndAccordion extends UndElement {
    * @attr variant
    */
   declare variant: AccordionVariant;
+
+  /**
+   * Header spacing of divided rows: `compact` (4px), `balanced` (8px, the
+   * default) or `spacious` (12px), as Astryx CollapsibleGroup density.
+   * @attr density
+   */
+  declare density: 'compact' | 'balanced' | 'spacious' | undefined;
 
   readonly #name = createId('und-accordion');
 

@@ -90,7 +90,7 @@
     color: var(--und-fg-muted, #4a5059);
     font-size: var(--und-text-label-md-size, 0.875rem);
     font-weight: var(--und-font-weight-semibold, 600);
-    vertical-align: top;
+    vertical-align: middle;
   }
 
   .und-table--compact > :is(thead, tbody, tfoot) > tr > :is(th, td) {
@@ -177,12 +177,12 @@
     transition: background-color var(--und-duration-fast, 120ms) ease;
   }
 
-  .und-table > thead > tr > th[aria-sort] > button > [data-und-sort-icon] > svg {
-    inline-size: 1rem;
-    block-size: 1rem;
-  }
-
-  .und-table > thead > tr > th:is([aria-sort='ascending'], [aria-sort='descending']) > button > [data-und-sort-icon] {
+  .und-table
+    > thead
+    > tr
+    > th:is([aria-sort='ascending'], [aria-sort='descending'])
+    > button
+    > [data-und-sort-icon] {
     color: var(--und-fg-default, #1b1d21);
   }
 
@@ -198,6 +198,14 @@
   /* Alignment per cell (numbers at the end), as the Astryx column align. */
   .und-table > :is(thead, tbody, tfoot) > tr > [data-align='end'] {
     text-align: end;
+  }
+
+  .und-table
+    > :is(thead, tbody, tfoot)
+    > tr:is([data-valign='top'], :not([data-valign]))
+    > [data-valign='top'],
+  .und-table > :is(thead, tbody, tfoot) > tr[data-valign='top'] > * {
+    vertical-align: top;
   }
 
   .und-table > :is(thead, tbody, tfoot) > tr > [data-align='center'] {
@@ -314,6 +322,11 @@
     transform: rotate(90deg);
   }
 
+  .und-table > thead > tr > th[aria-sort] > button > [data-und-sort-icon] > svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
   /* Holds a leaf row's text in line with its expandable siblings. */
   .und-table [data-tree-spacer] {
     display: inline-block;
@@ -376,11 +389,11 @@
   }
 
   .und-table > thead > tr > th:hover > [data-und-resizer]::after,
-  .und-table [data-und-resizer]:focus-visible::after {
+  .und-table > thead > tr > th > [data-und-resizer]:focus-visible::after {
     background: var(--und-table-resizer-color, var(--und-border-default, #b9bec6));
   }
 
-  .und-table [data-und-resizer]:is(:hover, [data-dragging])::after {
+  .und-table > thead > tr > th > [data-und-resizer]:is(:hover, [data-dragging])::after {
     background: var(--und-focus-ring-color, #1f4fd1);
   }
 
@@ -400,7 +413,7 @@
   }
 
   @media (forced-colors: active) {
-    .und-table [data-und-resizer]::after {
+    .und-table > thead > tr > th > [data-und-resizer]:is(*, :hover, [data-dragging])::after {
       background: CanvasText;
     }
 
