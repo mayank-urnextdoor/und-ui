@@ -17,6 +17,31 @@ anatomy:
   [backdrop, panel, bar, counter, previous, next, zoom, viewport, image, caption, closeButton]
 
 props:
+  purpose:
+    type: enum
+    values: [info, form, required]
+    default: info
+    attribute: purpose
+    description: 'How it can be dismissed: info (Escape, backdrop, close button), form (Escape and close button only) or required (no close button; Escape and backdrop do nothing). An explicit closedby wins.'
+  inline:
+    type: boolean
+    default: false
+    attribute: inline
+    description: Renders the open dialog in the page flow as a static preview (docs, showcases); never modal, never takes focus.
+    platforms: [web]
+  headerDivider:
+    type: boolean
+    default: false
+    attribute: header-divider
+    description: A hairline between the header (title and description) and the body.
+  width:
+    type: string
+    attribute: width
+    description: Preferred width, a CSS length or a number of pixels; overrides size.
+  maxHeight:
+    type: string
+    attribute: max-height
+    description: Maximum height before the body scrolls, a CSS length or a number of pixels (default 75dvh).
   description:
     type: string
     attribute: description

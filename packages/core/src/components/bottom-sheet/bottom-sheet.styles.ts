@@ -21,6 +21,19 @@ export const bottomSheetStyles = css`
       border-start-end-radius: var(--und-bottom-sheet-radius, var(--und-radius-container, 12px));
     }
 
+    :host([height='capped']) .dialog {
+      --_size: var(--und-drawer-size, 62dvh);
+    }
+
+    :host([height='tall']) .dialog {
+      --_size: var(--und-drawer-size, 92dvh);
+    }
+
+    :host([height='hug']) .dialog {
+      block-size: fit-content;
+      max-block-size: min(var(--und-drawer-size, 92dvh), 100dvh);
+    }
+
     .dialog.settling {
       transition:
         transform var(--_enter) var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1)),

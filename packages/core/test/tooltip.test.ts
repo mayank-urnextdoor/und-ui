@@ -91,7 +91,7 @@ describe('und-tooltip', () => {
   it('closes the tooltip before a dialog on Escape', async () => {
     const dialog = await fixture<UndDialog>(
       html`<und-dialog label="Editor">
-        <button type="button" id="bold" aria-label="Bold">B</button>
+        <button type="button" id="bold" aria-label="Bold" autofocus>B</button>
         <und-tooltip for="bold">Bold (Ctrl+B)</und-tooltip>
       </und-dialog>`,
     );

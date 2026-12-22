@@ -14,7 +14,8 @@ import {
 } from '../../internal/overlay.js';
 import { dialogStyles } from './dialog.styles.js';
 
-export type DialogVariant = 'default' | 'alert';
+export type DialogVariant = 'default' | 'alert' | 'fullscreen';
+export type DialogPurpose = 'info' | 'form' | 'required';
 export type DialogSize = 'sm' | 'md' | 'lg' | 'full';
 export type DialogClosedBy = 'any' | 'closerequest' | 'none';
 export type DialogChangeReason =
@@ -23,6 +24,13 @@ export type DialogChangeReason =
 export interface DialogOpenChangeDetail {
   open: boolean;
   reason: DialogChangeReason;
+}
+
+/** Writes a length attribute (a CSS length, or a number of pixels) to a custom property. */
+function syncLength(host: HTMLElement, property: string, value: string | undefined): void {
+  const text = String(value ?? '').trim();
+  if (!text) host.style.removeProperty(property);
+  else host.style.setProperty(property, /^\d+(\.\d+)?$/.test(text) ? `${text}px` : text);
 }
 
 const OPEN_COMMANDS = new Set(['--und-open', 'show-modal']);
@@ -51,6 +59,7 @@ if (!isServer) {
  * @slot label - The title (overrides the `label` attribute).
  * @slot description - A short description under the title, announced with it (overrides the `description` attribute).
  * @slot footer - Actions, aligned to the inline end.
+ * @slot header-end - Content at the end of the header, before the close button (a badge, an action).
  *
  * @csspart dialog - The native `<dialog>` element (the panel).
  * @csspart header - Wraps the title and the close button.
@@ -60,8 +69,8 @@ if (!isServer) {
  * @csspart footer - Wraps the footer slot.
  * @csspart close-button - The close button.
  *
- * @cssprop [--und-dialog-width] - Preferred inline size (overrides `size`).
- * @cssprop [--und-dialog-max-height] - Maximum block size (default 75dvh, never taller than the viewport less 2rem).
+ * @cssprop [--und-dialog-width] - Preferred inline size (overrides `size`; set by the `width` attribute).
+ * @cssprop [--und-dialog-max-height] - Maximum block size (default 75dvh, never taller than the viewport less 2rem; set by the `max-height` attribute).
  * @cssprop [--und-dialog-radius] - Corner radius.
  *
  * @cssstate open - The dialog is open.
@@ -91,6 +100,11 @@ export class UndDialog extends UndElement {
     initialFocus: { attribute: 'initial-focus' },
     closeLabel: { attribute: 'close-label' },
     noCloseButton: { type: Boolean, attribute: 'no-close-button' },
+    purpose: { reflect: true },
+    inline: { type: Boolean, reflect: true },
+    headerDivider: { type: Boolean, reflect: true, attribute: 'header-divider' },
+    width: {},
+    maxHeight: { attribute: 'max-height' },
   };
 
   /**
@@ -109,10 +123,49 @@ export class UndDialog extends UndElement {
 
   /**
    * `alert` renders an alert dialog (`role="alertdialog"`) for confirmations:
-   * no close button, and the backdrop does not dismiss it.
+   * no close button, and the backdrop does not dismiss it. `fullscreen` fills
+   * the viewport (the same as `size="full"`).
    * @attr variant
    */
   declare variant: DialogVariant;
+
+  /**
+   * What the dialog asks of the user, which sets how it can be dismissed:
+   * `info` (default: Escape, backdrop and close button), `form` (Escape and
+   * the close button; a stray backdrop click does not lose the input) or
+   * `required` (no close button, Escape and backdrop do nothing: the user must
+   * pick an action). An explicit `closedby` wins.
+   * @attr purpose
+   */
+  declare purpose: DialogPurpose;
+
+  /**
+   * Renders the open dialog in the page flow as a static preview (docs,
+   * showcases): never modal, no backdrop, no focus move, Escape and outside
+   * presses do nothing. Not for production flows.
+   * @attr inline
+   */
+  declare inline: boolean;
+
+  /**
+   * Draws a hairline between the header (title and description) and the body.
+   * @attr header-divider
+   */
+  declare headerDivider: boolean;
+
+  /**
+   * Preferred width: a CSS length, or a number of pixels (`width="480"`).
+   * Overrides `size`; never wider than the viewport less 2rem.
+   * @attr width
+   */
+  declare width: string | undefined;
+
+  /**
+   * Maximum height before the body scrolls: a CSS length or a number of
+   * pixels. Defaults to 75dvh.
+   * @attr max-height
+   */
+  declare maxHeight: string | undefined;
 
   /**
    * Preferred width: `sm` 320px, `md` 400px (default), `lg` 640px, or `full`
@@ -145,7 +198,7 @@ export class UndDialog extends UndElement {
 
   /**
    * CSS selector (inside the dialog content) of the element to focus on open.
-   * Defaults to an `[autofocus]` element, then the first focusable element.
+   * Defaults to an `[autofocus]` element, then the title.
    * @attr initial-focus
    */
   declare initialFocus: string | undefined;
@@ -161,6 +214,12 @@ export class UndDialog extends UndElement {
    * @attr no-close-button
    */
   declare noCloseButton: boolean;
+
+  /**
+   * The custom property the `width` attribute writes.
+   * @internal
+   */
+  protected widthProperty = '--und-dialog-width';
 
   /** The value passed to `close(value)` or submitted by a `method="dialog"` form. */
   returnValue = '';
@@ -198,6 +257,9 @@ export class UndDialog extends UndElement {
     this.size = 'md';
     this.closeLabel = 'Close';
     this.noCloseButton = false;
+    this.purpose = 'info';
+    this.inline = false;
+    this.headerDivider = false;
   }
 
   /** Whether the description slot or attribute has content. */
@@ -206,7 +268,9 @@ export class UndDialog extends UndElement {
   }
 
   get #closedBy(): DialogClosedBy {
-    return this.closedBy ?? (this.variant === 'alert' ? 'closerequest' : 'any');
+    if (this.closedBy) return this.closedBy;
+    if (this.purpose === 'required') return 'none';
+    return this.variant === 'alert' || this.purpose === 'form' ? 'closerequest' : 'any';
   }
 
   /** The native `<dialog>` in the shadow root. */
@@ -242,6 +306,8 @@ export class UndDialog extends UndElement {
   }
 
   protected override updated(changed: PropertyValues<this>): void {
+    if (changed.has('width')) syncLength(this, this.widthProperty, this.width);
+    if (changed.has('maxHeight')) syncLength(this, '--und-dialog-max-height', this.maxHeight);
     if (changed.has('open')) void this.#syncOpen();
   }
 
@@ -268,16 +334,19 @@ export class UndDialog extends UndElement {
       this.#previousFocus =
         active instanceof HTMLElement && active !== document.body ? active : this.#invoker;
       this.#invoker = null;
-      if (this.modal && dialog.isConnected) {
+      if (this.modal && !this.inline && dialog.isConnected) {
         dialog.showModal();
         this.#unlockScroll ??= lockScroll();
         trackModal(this, true);
+      } else if (this.inline) {
+        // The open attribute, not show(): an inline preview never takes focus.
+        dialog.setAttribute('open', '');
       } else {
         dialog.show();
       }
-      this.#layer.activate();
+      if (!this.inline) this.#layer.activate();
       this.setCustomState('open', true);
-      this.#focusInitial(dialog);
+      if (!this.inline) this.#focusInitial(dialog);
       await animationsSettled(dialog);
       if (this.open) this.emit('und-after-open');
     } else if (!this.open && dialog.open) {
@@ -301,16 +370,34 @@ export class UndDialog extends UndElement {
     if (previous?.isConnected && lost) previous.focus();
   }
 
+  /**
+   * Where focus goes on open without `initial-focus` or `[autofocus]`. A
+   * dialog focuses its title (as Astryx does): screen readers start at the
+   * name and no field shows a focus ring on open. Subclasses that replace
+   * the content (search-like dialogs, lightboxes) focus their first control.
+   * @internal
+   */
+  protected defaultFocusTarget(dialog: HTMLDialogElement): HTMLElement | null {
+    const title = this.renderRoot.querySelector<HTMLElement>('[part="title"]');
+    return title ?? this.firstTabbable(dialog);
+  }
+
+  /**
+   * The first tabbable element other than the close button.
+   * @internal
+   */
+  protected firstTabbable(dialog: HTMLDialogElement): HTMLElement | null {
+    const close = this.renderRoot.querySelector('.close');
+    const tabbables = getTabbables(dialog);
+    return tabbables.find((el) => el !== close) ?? tabbables[0] ?? null;
+  }
+
   #focusInitial(dialog: HTMLDialogElement): void {
     const selector = this.initialFocus;
     let target =
       (selector ? this.querySelector<HTMLElement>(selector) : null) ??
       this.querySelector<HTMLElement>('[autofocus]');
-    if (!target) {
-      const close = this.renderRoot.querySelector('.close');
-      const tabbables = getTabbables(dialog);
-      target = tabbables.find((el) => el !== close) ?? tabbables[0] ?? null;
-    }
+    target ??= this.defaultFocusTarget(dialog);
     // A pointer or programmatic open must not draw a focus ring on the
     // element that takes focus; a keyboard open keeps the native ring.
     (target ?? this.renderRoot.querySelector<HTMLElement>('#title'))?.focus({
@@ -416,7 +503,7 @@ export class UndDialog extends UndElement {
 
   /** The close button; `variant="alert"` and `no-close-button` omit it. */
   protected renderCloseButton(): TemplateResult | typeof nothing {
-    if (this.noCloseButton || this.variant === 'alert') return nothing;
+    if (this.noCloseButton || this.variant === 'alert' || this.purpose === 'required') return nothing;
     return html`<button
       type="button"
       part="close-button"
@@ -446,6 +533,7 @@ export class UndDialog extends UndElement {
         <h2 id="title" part="title" class="title" tabindex="-1">
           <slot name="label">${this.label}</slot>
         </h2>
+        <slot name="header-end" class="header-end"></slot>
         ${this.renderCloseButton()}
       </div>
       <div id="description" part="description" class="description" ?hidden=${!this.#describes}>

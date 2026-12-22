@@ -251,4 +251,18 @@ describe('und-bottom-sheet', () => {
     expect(box.right).toBeLessThanOrEqual(document.documentElement.clientWidth + 1);
     expect(grab(el).getAttribute('role')).toBeNull();
   });
+
+  it('height="capped" and "tall" set the budget; "hug" fits the content', async () => {
+    const capped = await fixture<UndBottomSheet>(
+      html`<und-bottom-sheet label="Capped" height="capped"><p>Short</p></und-bottom-sheet>`,
+    );
+    await openSheet(capped);
+    expect(Math.abs(height(capped) - 0.62 * vh())).toBeLessThanOrEqual(2);
+    capped.open = false;
+    const hug = await fixture<UndBottomSheet>(
+      html`<und-bottom-sheet label="Hug" height="hug"><p>Short</p></und-bottom-sheet>`,
+    );
+    await openSheet(hug);
+    expect(height(hug)).toBeLessThan(0.4 * vh());
+  });
 });

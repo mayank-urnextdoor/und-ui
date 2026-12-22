@@ -18,6 +18,7 @@ export type DrawerPlacement = 'start' | 'end' | 'top' | 'bottom';
  * @slot label - The title (overrides the `label` attribute).
  * @slot description - A short description under the title, announced with it (overrides the `description` attribute).
  * @slot footer - Actions.
+ * @slot header-end - Content at the end of the header, before the close button (a badge, an action).
  *
  * @csspart dialog - The native `<dialog>` element (the panel).
  * @csspart header - Wraps the title and the close button.
@@ -27,7 +28,7 @@ export type DrawerPlacement = 'start' | 'end' | 'top' | 'bottom';
  * @csspart footer - Wraps the footer slot.
  * @csspart close-button - The close button.
  *
- * @cssprop [--und-drawer-size] - Inline size (start/end, default 400px; `size` sm 320px, lg 640px) or block size (top/bottom).
+ * @cssprop [--und-drawer-size] - Inline size (start/end, default 400px; `size` sm 320px, lg 640px) or block size (top/bottom). Set by the `width` attribute.
  * @cssprop [--und-drawer-reveal] - Strip of the page a start/end drawer leaves visible on narrow screens (default 56px).
  *
  * @cssstate open - The drawer is open.
@@ -51,6 +52,8 @@ export class UndDrawer extends UndDialog {
    * @attr placement
    */
   declare placement: DrawerPlacement;
+
+  protected override widthProperty = '--und-drawer-size';
 
   constructor() {
     super();

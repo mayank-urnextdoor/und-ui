@@ -122,7 +122,7 @@ describe('modal dialog Tab order', () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div>
         <und-dialog label="Edit profile">
-          <label>Name <input id="name" /></label>
+          <label>Name <input id="name" autofocus /></label>
           <button type="button" id="save" slot="footer">Save</button>
         </und-dialog>
       </div>`,

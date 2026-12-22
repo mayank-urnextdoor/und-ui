@@ -53,6 +53,7 @@ function toSnapPoints(value: unknown): number[] {
  * @slot label - The title (overrides the `label` attribute).
  * @slot description - A short description under the title, announced with it (overrides the `description` attribute).
  * @slot footer - Actions.
+ * @slot header-end - Content at the end of the header, before the close button (a badge, an action).
  *
  * @csspart dialog - The native `<dialog>` element (the panel).
  * @csspart grab - The drag zone that holds the handle.
@@ -87,6 +88,7 @@ export class UndBottomSheet extends UndDrawer {
     },
     snap: { type: Number, reflect: true },
     handleLabel: { attribute: 'handle-label' },
+    height: { reflect: true },
   };
 
   /**
@@ -104,10 +106,20 @@ export class UndBottomSheet extends UndDrawer {
   declare snap: number;
 
   /**
+   * Height budget without snap points: `hug` (fits the content, at most 92%
+   * of the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset
+   * keeps the drawer size (`--und-drawer-size`, 50% of the viewport).
+   * @attr height
+   */
+  declare height: string | undefined;
+
+  /**
    * Accessible name of the resize handle (shown only with several snap points).
    * @attr handle-label
    */
   declare handleLabel: string;
+
+  protected override widthProperty = '--und-bottom-sheet-max-width';
 
   #drag: DragState | undefined;
   #settleTimer: ReturnType<typeof setTimeout> | undefined;
@@ -139,6 +151,12 @@ export class UndBottomSheet extends UndDrawer {
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
+    if (changed.has('height')) {
+      const named = ['hug', 'capped', 'tall'].includes(this.height ?? '');
+      const value = named ? '' : String(this.height ?? '').trim();
+      if (!value) this.style.removeProperty('--und-drawer-size');
+      else this.style.setProperty('--und-drawer-size', /^\d+(\.\d+)?$/.test(value) ? `${value}px` : value);
+    }
     if (changed.has('open') && this.open) this.#applySnap(false);
     else if (changed.has('snap') || changed.has('snapPoints')) this.#applySnap(this.open);
   }
