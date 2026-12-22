@@ -87,6 +87,25 @@ props:
     type: string
     attribute: name
     description: Name submitted with the form data (YYYY-MM-DDTHH:MM).
+  status:
+    type: enum
+    values: [error, warning, success]
+    attribute: status
+    description: 'Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a tab under the row.'
+  statusMessage:
+    type: string
+    attribute: status-message
+    description: 'Message shown for `status`.'
+  clearable:
+    type: boolean
+    default: false
+    attribute: clearable
+    description: Shows a clear button in the date part while there is a value; it clears both parts.
+  format:
+    type: enum
+    values: [locale, iso, date, date_long, date_weekday, system_date]
+    attribute: format
+    description: 'Display format of the date part (`locale`, `iso`, `date`, `date_long`, `date_weekday`, `system_date`).'
 
 events:
   - name: und-change

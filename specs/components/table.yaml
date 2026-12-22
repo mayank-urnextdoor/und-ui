@@ -105,6 +105,11 @@ props:
     type: string
     attribute: hidden-columns
     description: Zero-based indexes of columns to hide, comma separated. Build a column picker with the columns getter and setColumnHidden(); this stays headless.
+  framed:
+    type: boolean
+    default: false
+    attribute: framed
+    description: 'Draws a rounded card (border, radius, surface) around the table. Off by default, as in Astryx: the table sits on its container.'
 
 events:
   - name: und-sort

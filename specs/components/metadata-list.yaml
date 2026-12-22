@@ -47,6 +47,10 @@ props:
     default: 'Show less'
     attribute: show-less-label
     description: 'Text of the button that hides the extra rows again (localise it).'
+  heading:
+    type: string
+    attribute: heading
+    description: 'A title above the list (Astryx `title`); it also names the list.'
 
 slots:
   default: 'The und-metadata-item elements. The list gives them slot names (row-0, row-1 and so on); do not set slot yourself.'

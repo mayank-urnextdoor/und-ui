@@ -37,6 +37,11 @@ props:
     default: default
     attribute: shade
     description: 'Colour: `default` (accent), `subtle` (secondary text colour), `on-media` (white, for dark or photo backgrounds) or `inherit` (the current text colour, such as inside a button).'
+  showLabel:
+    type: boolean
+    default: false
+    attribute: show-label
+    description: 'Shows the `label` text under the ring. Rich content (a title and a hint) can be slotted instead; the `label` attribute stays the spoken name.'
 
 states: [loading]
 

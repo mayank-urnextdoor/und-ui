@@ -72,6 +72,10 @@ props:
     attribute: null
     description: Callback returning true for a date that cannot be chosen (property only).
     platforms: [web]
+  focusDate:
+    type: string
+    attribute: focus-date
+    description: 'Date (`YYYY-MM-DD`) whose month is shown, and which holds the focus, while nothing is selected. Defaults to today.'
 
 events:
   - name: und-change
