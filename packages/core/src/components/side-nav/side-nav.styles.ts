@@ -195,6 +195,10 @@ export const sideNavItemStyles = css`
       display: none;
     }
 
+    :host(:not([current])) .icon {
+      color: color-mix(in srgb, var(--und-fg-default, #000) 58%, transparent);
+    }
+
     .label {
       flex: 1 1 auto;
       min-inline-size: 0;
@@ -347,6 +351,10 @@ export const sideNavSectionStyles = css`
       display: none;
     }
 
+    .icon {
+      color: color-mix(in srgb, var(--und-fg-default, #000) 58%, transparent);
+    }
+
     .label {
       flex: 1 1 auto;
       min-inline-size: 0;
@@ -367,8 +375,8 @@ export const sideNavSectionStyles = css`
     .panel {
       display: flex;
       flex-direction: column;
-      gap: var(--und-side-nav-gap, 0.25rem);
-      margin-block-start: var(--und-side-nav-gap, 0.125rem);
+      gap: 0;
+      margin-block-start: 0;
       padding-inline-start: var(--und-side-nav-nested-indent, 1.5rem);
     }
 
@@ -428,6 +436,7 @@ export const sideNavHeadingStyles = css`
       font-size: var(--und-text-label-sm-size, 0.75rem);
       font-weight: 600;
       line-height: var(--und-text-caption-lh, 1.6667);
+      margin-block: calc(var(--und-space-2, 0.5rem) - 2px) -2px;
     }
 
     :host([hidden]),
@@ -435,17 +444,81 @@ export const sideNavHeadingStyles = css`
       display: none;
     }
 
+    :host([first-group]) {
+      margin-block-start: 0;
+    }
+
+    /* A blank gap that sets a trailing group (help, settings) apart. */
+    :host([variant='spacer']) {
+      display: block;
+      block-size: 0;
+      margin-block: calc(var(--und-space-3, 0.75rem) + 2px) -2px;
+      padding: 0;
+    }
+
     :host([variant='title']) {
       display: flex;
       gap: var(--und-space-2, 0.5rem);
       align-items: center;
       min-block-size: var(--und-size-element-md, 2rem);
-      margin-block-end: var(--und-space-4, 1rem);
+      margin-block: 0 calc(var(--und-space-4, 1rem) - 2px);
       padding: 0;
       color: var(--und-fg-default, #000);
       font-size: var(--und-type-large-size, 1.0625rem);
       font-weight: var(--und-type-large-weight, 600);
       line-height: var(--und-type-large-leading, 1.4118);
+    }
+
+    :host([variant='title']) .body {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-inline-size: 0;
+    }
+
+    :host([variant='title']) .row {
+      display: flex;
+      align-items: center;
+      gap: var(--und-space-1, 0.25rem);
+    }
+
+    :host([variant='title'][subheading]) {
+      min-block-size: 3rem;
+    }
+
+    .sub {
+      color: var(--und-fg-muted, #474747);
+      font-size: var(--und-text-label-sm-size, 0.75rem);
+      font-weight: 400;
+      line-height: 1.6667;
+    }
+
+    .menu-button {
+      display: inline-grid;
+      flex: none;
+      place-items: center;
+      inline-size: var(--und-size-element-sm, 1.75rem);
+      block-size: var(--und-size-element-sm, 1.75rem);
+      padding: 0;
+      border: 0;
+      border-radius: var(--und-radius-element, 0.625rem);
+      background: transparent;
+      color: color-mix(in srgb, var(--und-fg-default, #000) 58%, transparent);
+      cursor: pointer;
+    }
+
+    .menu-button:hover {
+      background: var(--und-bg-hover, rgb(0 0 0 / 5%));
+    }
+
+    .menu-button:focus-visible {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: var(--und-focus-ring-offset, 2px);
+    }
+
+    .menu-button svg {
+      inline-size: 1rem;
+      block-size: 1rem;
     }
 
     @media (forced-colors: active) {

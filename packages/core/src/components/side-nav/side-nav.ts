@@ -1,6 +1,7 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { createId } from '../../controllers/id.js';
+import '../../popover.js';
 import { safeHref } from '../../utils/safe-url.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import {
@@ -148,6 +149,14 @@ export class UndSideNav extends UndElement {
   #syncRail = (): void => {
     for (const part of this.querySelectorAll<HTMLElement & { rail: boolean }>(NAV_PARTS)) {
       part.rail = this.collapsed;
+    }
+    // A group heading right after the title sits flush: the title spaces it.
+    for (const heading of this.querySelectorAll<HTMLElement>(':scope > und-side-nav-heading')) {
+      const prev = heading.previousElementSibling;
+      heading.toggleAttribute(
+        'first-group',
+        !prev || (prev.localName === 'und-side-nav-heading' && prev.getAttribute('variant') === 'title'),
+      );
     }
   };
 
@@ -437,6 +446,7 @@ export class UndSideNavSection extends UndElement {
  * @tag und-side-nav-heading
  * @slot - The heading text.
  * @slot icon - Leading icon or logo (shown with `variant="title"`).
+ * @slot menu - With `variant="title"`: an `und-nav-menu` opened by a chevron button after the title (for example an account switcher).
  */
 export class UndSideNavHeading extends UndElement {
   static override tagName = 'und-side-nav-heading';
@@ -445,7 +455,23 @@ export class UndSideNavHeading extends UndElement {
   static override properties = {
     rail: { type: Boolean, reflect: true },
     variant: { reflect: true },
+    subheading: {},
+    menuLabel: { attribute: 'menu-label' },
   };
+
+  /**
+   * Smaller text under a `title` heading (an account name, a plan).
+   * @attr subheading
+   */
+  declare subheading: string | undefined;
+
+  /**
+   * Accessible name of the chevron button that opens the `menu` slot.
+   * @attr menu-label
+   */
+  declare menuLabel: string;
+
+  readonly #menuId = createId('und-heading-menu');
 
   /**
    * Set by the parent `und-side-nav` while it is collapsed to the rail.
@@ -462,6 +488,7 @@ export class UndSideNavHeading extends UndElement {
   constructor() {
     super();
     this.rail = false;
+    this.menuLabel = 'Switch';
   }
 
   override connectedCallback(): void {
@@ -469,8 +496,38 @@ export class UndSideNavHeading extends UndElement {
     if (!this.hasAttribute('role')) this.setAttribute('role', 'listitem');
   }
 
+  #toggleMenu = (): void => {
+    const popover = this.renderRoot.querySelector('und-popover');
+    if (popover) popover.open = !popover.open;
+  };
+
   protected override render(): TemplateResult {
-    return html`<slot name="icon"></slot><slot></slot>`;
+    if (this.variant !== 'title') return html`<slot name="icon"></slot><slot></slot>`;
+    const menu = this.querySelector(':scope > [slot="menu"]') !== null;
+    return html`<slot name="icon"></slot
+      ><span class="body"
+        ><span class="row"
+          ><slot></slot
+          >${menu
+            ? html`<button
+                id=${this.#menuId}
+                class="menu-button"
+                type="button"
+                aria-label=${this.menuLabel}
+                aria-haspopup="menu"
+                @click=${this.#toggleMenu}
+              >
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+              </button>`
+            : nothing}</span
+        >${this.subheading
+          ? html`<span class="sub">${this.subheading}</span>`
+          : nothing}</span
+      >${menu
+        ? html`<und-popover for=${this.#menuId} placement="bottom-start" padding="0"
+            ><slot name="menu"></slot
+          ></und-popover>`
+        : nothing}`;
   }
 }
 
