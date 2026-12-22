@@ -60,7 +60,7 @@ export const markdownStyles = css`
     }
 
     blockquote,
-    pre,
+    und-code-block,
     .und-markdown__table-wrap {
       margin-block: var(--und-markdown-block-gap, var(--_md-gap-box));
     }
@@ -133,57 +133,9 @@ export const markdownStyles = css`
     }
 
     .und-markdown__inline-code,
-    .und-markdown__code-block {
-      font-family: var(--und-typeface-code, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
-    }
-
-    .und-markdown__inline-code {
-      padding: 0 var(--und-space-1, 0.25rem);
-      border-radius: var(--und-radius-sm, 0.25rem);
-      background: var(--und-bg-muted, #eceef2);
-      font-size: 1em;
-      word-break: break-word;
-    }
-
-    td .und-markdown__inline-code,
-    th .und-markdown__inline-code {
-      word-break: normal;
-    }
-
-    /* -------------------------------------------------------- code block */
-
-    .und-markdown__code-block {
-      box-sizing: border-box;
-      max-inline-size: 100%;
-      padding: var(--und-markdown-code-padding, var(--und-space-4, 1rem));
-      overflow: auto;
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
-      border-radius: var(--und-radius-element, 0.5rem);
-      background: var(--und-bg-surface, #fff);
-      color: var(--und-fg-default, #1b1d22);
-      font-size: 1em;
-      line-height: 1.4286;
-      white-space: pre;
-      overflow-wrap: normal;
-      unicode-bidi: plaintext;
-      tab-size: 2;
-    }
-
-    /* Language label from the fence info: attribute text, never markup. */
-    .und-markdown__code-block[data-language]::before {
-      position: sticky;
-      inset-inline-start: 0;
+    und-code-block.und-markdown__code-block {
       display: block;
-      margin-block-end: var(--und-space-2, 0.5rem);
-      color: var(--und-fg-muted, #4a5059);
-      font-size: var(--und-text-caption-size, 0.75rem);
-      font-weight: var(--und-font-weight-medium, 500);
-      line-height: 1.6667;
-      content: attr(data-language);
-    }
-
-    .und-markdown__code-block code {
-      font: inherit;
+      max-inline-size: 100%;
     }
 
     /* ---------------------------------------------- quote, lists, rule */
@@ -214,6 +166,46 @@ export const markdownStyles = css`
 
     li + li {
       margin-block-start: var(--und-space-px, 1px);
+    }
+
+    li.und-markdown__task {
+      display: flex;
+      gap: var(--und-space-2, 0.5rem);
+      align-items: flex-start;
+      margin-inline-start: calc(-1 * var(--und-markdown-list-indent, var(--und-space-6, 1.5rem)));
+      list-style: none;
+    }
+
+    .und-markdown__task-box {
+      flex: none;
+      box-sizing: border-box;
+      inline-size: 1rem;
+      block-size: 1rem;
+      margin: 0.125rem 0 0;
+      appearance: none;
+      border: var(--und-border-width, 1px) solid var(--und-border-strong, #8b8f99);
+      border-radius: var(--und-radius-xs, 4px);
+      background: var(--und-bg-surface, #fff);
+    }
+
+    .und-markdown__task-box:checked {
+      border-color: var(--und-fg-default, #1b1d22);
+      background: var(--und-fg-default, #1b1d22);
+    }
+
+    .und-markdown__task-box:checked::after {
+      display: block;
+      inline-size: 0.3rem;
+      block-size: 0.55rem;
+      margin: 0.0625rem auto 0;
+      border: solid var(--und-bg-surface, #fff);
+      border-width: 0 2px 2px 0;
+      content: '';
+      transform: rotate(45deg);
+    }
+
+    li.und-markdown__task > div > p {
+      margin-block: 0;
     }
 
     li > p {
