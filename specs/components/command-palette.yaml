@@ -93,6 +93,15 @@ props:
     default: mod+k
     attribute: hotkey-combo
     description: The shortcut used when hotkey is set; mod is Ctrl or Cmd.
+  inline:
+    type: boolean
+    default: false
+    attribute: inline
+    description: 'Renders the palette in the page flow, always open, instead of as a modal dialog. Choosing a command fires `und-select` and keeps it open.'
+  value:
+    type: string
+    attribute: value
+    description: 'The current choice in picker mode: the command with this value shows a check mark and is active when the palette opens.'
 
 events:
   - name: und-select
