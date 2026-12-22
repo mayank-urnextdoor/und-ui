@@ -24,9 +24,7 @@ import { createId } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import {
   createPart,
-  getFieldStrings,
   idList,
-  PART_ATTRIBUTE,
   renderError,
   renderLabel,
   syncLabelTooltip,
