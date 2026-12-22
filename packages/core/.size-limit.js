@@ -32,6 +32,26 @@ const excludeRuntime = (config) => {
   return config;
 };
 
+/**
+ * Element entries that some entries import only dynamically, on first use: the
+ * bottom sheet (select-like `presentation="bottom-sheet"`) and the power-search
+ * filter editor's controls. They are counted in their own entries.
+ */
+const LAZY_ENTRIES = /[\\/]dist[\\/](bottom-sheet|select|text-field|button)\.js$/;
+
+/** Our own built modules (size-limit's generated entry lives elsewhere). */
+const INSIDE_DIST = /[\\/]dist[\\/]/;
+
+/** `excludeRuntime`, plus the entries loaded on first use. */
+const excludeRuntimeAndLazyEntries = (config) => {
+  excludeRuntime(config);
+  const previous = config.external;
+  // Only imports between our own modules count; the measured entry itself never does.
+  config.external = (id, importer, ...rest) =>
+    (INSIDE_DIST.test(importer ?? '') && LAZY_ENTRIES.test(id)) || previous(id, importer, ...rest);
+  return config;
+};
+
 /** Marks our lazily imported fallback modules as external. */
 const excludeLazyFiles = (config) => {
   const previous = config.external;
@@ -298,8 +318,8 @@ const entries = [
     import: '*',
     ignore: lazy,
     gzip: true,
-    modifyRolldownConfig: excludeRuntime,
-    limit: '8.96 kB',
+    modifyRolldownConfig: excludeRuntimeAndLazyEntries,
+    limit: '11.65 kB',
   },
   {
     name: 'und-combobox (excl. runtime)',
@@ -308,7 +328,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '8.43 kB',
+    limit: '10.25 kB',
   },
   {
     name: 'und-alert (excl. runtime)',
@@ -363,8 +383,8 @@ const entries = [
     import: '*',
     ignore: lazy,
     gzip: true,
-    modifyRolldownConfig: excludeRuntime,
-    limit: '8.73 kB',
+    modifyRolldownConfig: excludeRuntimeAndLazyEntries,
+    limit: '10.95 kB',
   },
   {
     // Wave 2 data pass: selection, resize, expandable rows and the sort helper
@@ -383,8 +403,26 @@ const entries = [
     import: '*',
     ignore: lazy,
     gzip: true,
+    modifyRolldownConfig: excludeRuntimeAndLazyEntries,
+    limit: '13.55 kB',
+  },
+  {
+    name: 'und-complex-select (excl. runtime; includes the und-select styles)',
+    path: 'dist/complex-select.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
+    modifyRolldownConfig: excludeRuntimeAndLazyEntries,
+    limit: '7.6 kB',
+  },
+  {
+    name: 'und-transfer-list (excl. runtime)',
+    path: 'dist/transfer-list.js',
+    import: '*',
+    ignore: lazy,
+    gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '10.31 kB',
+    limit: '6.1 kB',
   },
   {
     name: 'und-token (excl. runtime)',
@@ -393,7 +431,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '2.01 kB',
+    limit: '2.45 kB',
   },
   {
     name: 'und-tokenizer (excl. runtime; includes und-token)',
@@ -402,7 +440,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '9.81 kB',
+    limit: '12.3 kB',
   },
   {
     name: 'und-typeahead (excl. runtime; includes und-combobox)',
@@ -411,7 +449,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '8.67 kB',
+    limit: '10.5 kB',
   },
   {
     name: 'und-stack (excl. runtime)',
@@ -663,7 +701,7 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    limit: '7.47 kB',
+    limit: '9.45 kB',
   },
   {
     name: 'und-bottom-sheet (incl. und-drawer, und-dialog) (excl. runtime)',
@@ -1127,7 +1165,7 @@ const entries = [
     // Every element at once (130 elements, wave 4): 177.82 kB measured (parity integration), plus ~3%. This is the
     // 'everything' option; pages should use per-component entries or the autoloader, which
     // load only the elements a page uses.
-    limit: '183.16 kB',
+    limit: '194.5 kB',
   },
 ];
 

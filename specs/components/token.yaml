@@ -46,6 +46,11 @@ props:
     default: default
     attribute: color
     description: 'Colour: `default` (a neutral tint) or a categorical colour (a tinted fill with dark text).'
+  clickable:
+    type: boolean
+    default: false
+    attribute: clickable
+    description: 'Makes the token a button (icon and text): listen for `click`. The remove button stays a separate button after it.'
 
 events:
   - name: und-remove

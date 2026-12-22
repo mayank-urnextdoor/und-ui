@@ -8,6 +8,7 @@ import { TypeaheadController } from '../../controllers/typeahead.js';
 import { containsComposed, isServer, supportsCss } from '../../utils/ssr-safe.js';
 import {
   edgeEnabled,
+  iconSvg,
   indexFromEvent,
   jumpEnabled,
   hostLabels,
@@ -19,12 +20,24 @@ import {
   valueMissingMessage,
   type ListboxOption,
 } from '../listbox/listbox.js';
-import { idList } from '../form-field/field-helpers.js';
+import { getFieldStrings, idList, type FieldStatusType } from '../form-field/field-helpers.js';
+import {
+  ensureSheet,
+  fieldExtraProperties,
+  renderClearButton,
+  usesSheet,
+  type SelectPresentation,
+  renderStatusIcon,
+  shownStatus,
+  syncLabelParts,
+  syncStatusMessage,
+  type SelectStatusVariant,
+  type SelectVariant,
+} from '../listbox/field-extras.js';
 import { fieldStyles } from '../form-field/form-field.styles.js';
 import {
   createHostParts,
   idrefTargets,
-  syncHostParts,
   watchTargets,
   type HostFieldParts,
 } from '../shared/field-parts.js';
@@ -33,6 +46,12 @@ import { selectLightStyles, selectStyles } from './select.styles.js';
 
 export type SelectMode = 'auto' | 'native' | 'custom';
 export type SelectSize = 'sm' | 'md' | 'lg';
+export type SelectValueLayout = 'label' | 'inline' | 'stacked';
+export type {
+  SelectPresentation,
+  SelectStatusVariant,
+  SelectVariant,
+} from '../listbox/field-extras.js';
 
 export interface SelectOpenChangeDetail {
   open: boolean;
@@ -111,7 +130,83 @@ export class UndSelect extends UndElement {
     disabled: { type: Boolean, reflect: true },
     required: { type: Boolean, reflect: true },
     open: { type: Boolean, reflect: true },
+    ...fieldExtraProperties,
+    clearable: { type: Boolean, reflect: true },
+    clearLabel: { attribute: 'clear-label' },
+    valueLayout: { attribute: 'value-layout', reflect: true },
+    presentation: { reflect: true },
   };
+
+  /**
+   * Where the custom listbox opens: `popover` (default), `bottom-sheet` (a
+   * sheet from the bottom edge, where the list owns the keyboard) or
+   * `adaptive` (a sheet on a narrow screen with a coarse pointer).
+   * @attr presentation
+   */
+  declare presentation: SelectPresentation;
+
+  /**
+   * Look of the custom trigger: `default` (bordered field) or `ghost`
+   * (borderless, sized to its text, for toolbars).
+   * @attr variant
+   */
+  declare variant: SelectVariant;
+
+  /**
+   * Hides the label (and description) visually; the label stays the
+   * accessible name.
+   * @attr label-hidden
+   */
+  declare labelHidden: boolean;
+
+  /**
+   * Shows an "optional" marker after the label.
+   * @attr optional
+   */
+  declare optional: boolean;
+
+  /**
+   * Non-blocking status: `warning` or `success` (an error is the `error`
+   * property). Colours the border, swaps the chevron for a status icon and
+   * shows `status-message`.
+   * @attr status
+   */
+  declare status: FieldStatusType | undefined;
+
+  /**
+   * Message shown for `status`.
+   * @attr status-message
+   */
+  declare statusMessage: string | undefined;
+
+  /**
+   * Where the status or error message sits: `attached` (default, tucked under
+   * the trigger), `detached`, or `tooltip` (only the icon; the status message
+   * is its tooltip and part of the trigger's description).
+   * @attr status-variant
+   */
+  declare statusVariant: SelectStatusVariant;
+
+  /**
+   * Shows a clear button while a non-empty option is selected (custom mode).
+   * Clearing selects the option with an empty value, or none.
+   * @attr clearable
+   */
+  declare clearable: boolean;
+
+  /**
+   * Accessible name of the clear button.
+   * @attr clear-label
+   */
+  declare clearLabel: string;
+
+  /**
+   * How the custom trigger shows an option with a `data-description`:
+   * `label` (default, the label only), `inline` (label and description on one
+   * line) or `stacked` (the description on a second line).
+   * @attr value-layout
+   */
+  declare valueLayout: SelectValueLayout;
 
   /**
    * `auto` chooses per browser; `native` always keeps the native select;
@@ -251,6 +346,14 @@ export class UndSelect extends UndElement {
     this.disabled = false;
     this.required = false;
     this.open = false;
+    this.variant = 'default';
+    this.labelHidden = false;
+    this.optional = false;
+    this.statusVariant = 'attached';
+    this.clearable = false;
+    this.clearLabel = 'Clear';
+    this.valueLayout = 'label';
+    this.presentation = 'popover';
   }
 
   /** The current value: the `value` of the selected option. */
@@ -424,20 +527,34 @@ export class UndSelect extends UndElement {
    */
   #syncParts(select: HTMLSelectElement): void {
     if (this.#nativeError && select.value) this.#nativeError = '';
-    if (!this.#parts && (this.label || this.description || this.error || this.#nativeError)) {
+    if (
+      !this.#parts &&
+      (this.label || this.description || this.error || this.#nativeError || this.statusMessage)
+    ) {
       this.#parts = createHostParts(this);
     }
     const parts = this.#parts;
     const error = this.#shownError;
     if (parts) {
       select.id ||= createId('und-select');
-      syncHostParts(parts, {
-        label: this.label,
-        description: this.description,
-        error,
-        marker: this.required || this.#original.required ? 'required' : undefined,
+      syncLabelParts(parts, {
+        label: this.labelHidden ? undefined : this.label,
+        description: this.labelHidden ? undefined : this.description,
+        marker:
+          this.required || this.#original.required
+            ? 'required'
+            : this.optional
+              ? 'optional'
+              : undefined,
         forId: select.id,
       });
+      syncStatusMessage(
+        parts,
+        error,
+        shownStatus(error, this.status),
+        this.statusMessage ?? '',
+        this.statusVariant,
+      );
       // Keep the author's and und-form-field's ids; add ours.
       const own = idList(this.description ? parts.description.id : '', error ? parts.error.id : '');
       const others = idList(select.getAttribute('aria-describedby')).split(' ');
@@ -449,7 +566,9 @@ export class UndSelect extends UndElement {
         else select.removeAttribute('aria-describedby');
       }
       if (error) {
-        select.setAttribute('aria-invalid', 'true');
+        // Unconditional writes would queue mutation records and re-sync forever.
+        if (select.getAttribute('aria-invalid') !== 'true')
+          select.setAttribute('aria-invalid', 'true');
         this.#ownInvalid = true;
       } else if (this.#ownInvalid) {
         select.removeAttribute('aria-invalid');
@@ -469,10 +588,27 @@ export class UndSelect extends UndElement {
       labelsText([...select.labels, ...hostLabels(this)], this) ||
       this.getAttribute('aria-label') ||
       '';
-    this.#describedText = labelsText(describedBy, select);
+    this.#describedText = [
+      labelsText(describedBy, select),
+      this.labelHidden ? this.description : '',
+      this.statusVariant === 'tooltip' && this.status && this.statusMessage
+        ? `${this.#statusPrefix} ${this.statusMessage}`
+        : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
     if (this.#refObserver) {
       watchTargets(this.#refObserver, this, [...labelledBy, ...describedBy, ...hostLabels(this)]);
     }
+  }
+
+  get #statusPrefix(): string {
+    const strings = getFieldStrings();
+    return this.status === 'warning'
+      ? strings.warningPrefix
+      : this.status === 'success'
+        ? strings.successPrefix
+        : strings.errorPrefix;
   }
 
   get #invalid(): boolean {
@@ -498,7 +634,12 @@ export class UndSelect extends UndElement {
       changed.has('required') ||
       changed.has('label') ||
       changed.has('description') ||
-      changed.has('error')
+      changed.has('error') ||
+      changed.has('status') ||
+      changed.has('statusMessage') ||
+      changed.has('statusVariant') ||
+      changed.has('labelHidden') ||
+      changed.has('optional')
     ) {
       this.#syncing = false;
       this.#sync();
@@ -506,6 +647,7 @@ export class UndSelect extends UndElement {
     if (changed.has('open')) this.#typeahead.reset();
     if (changed.has('open') && !this.open) this.active = -1;
     if (changed.has('open') && this.open) {
+      this.#sheet = usesSheet(this.presentation);
       if (this.#isDisabled || this.#resolved !== 'custom') this.open = false;
       else if (this.active < 0) {
         this.active =
@@ -570,10 +712,26 @@ export class UndSelect extends UndElement {
     return top - box.bottom;
   }
 
+  #sheet = false;
+
+  #onSheetOpenChange = (event: CustomEvent<{ open: boolean }>): void => {
+    event.stopPropagation();
+    if (!event.detail.open) this.open = false;
+  };
+
   #toggleListbox(notify: boolean): void {
     const listbox = this.#listbox();
     const trigger = this.#trigger();
-    if (this.open && listbox && trigger) {
+    if (this.#sheet) {
+      if (this.open) {
+        void ensureSheet().then(() => {
+          this.requestUpdate();
+          return this.updateComplete.then(() =>
+            requestAnimationFrame(() => this.#listbox()?.focus()),
+          );
+        });
+      }
+    } else if (this.open && listbox && trigger) {
       listbox.style.minInlineSize = `${trigger.offsetWidth}px`;
       if (!listbox.matches(':popover-open')) listbox.showPopover();
       this.#positionerOptions.offset = this.#overlayOffset(trigger) ?? 4;
@@ -701,6 +859,36 @@ export class UndSelect extends UndElement {
     this.#trigger()?.focus();
   };
 
+  #onClear = (event: Event): void => {
+    event.stopPropagation();
+    const select = this.#select;
+    if (!select) return;
+    const empty = this.#options.findIndex((option) => option.value === '');
+    if (empty >= 0) this.#commit(empty);
+    else {
+      select.selectedIndex = -1;
+      this.#sync();
+      select.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    this.open = false;
+    this.#trigger()?.focus();
+  };
+
+  #renderValue(selected: ListboxOption | undefined): TemplateResult | string {
+    if (!selected) return '';
+    const layout = this.valueLayout;
+    const description = layout === 'label' ? undefined : selected.description;
+    if (!selected.icon && !description) return selected.label;
+    return html`${selected.icon ? iconSvg(selected.icon) : nothing}<span
+        class="value-text"
+        ?data-stacked=${layout === 'stacked'}
+        ><span class="value-label">${selected.label}</span>${
+          description ? html`<span class="value-description">${description}</span>` : nothing
+        }</span
+      >`;
+  }
+
   #onFocusOut = (event: FocusEvent): void => {
     const next = event.relatedTarget;
     if (this.open && !(next instanceof Node && containsComposed(this, next))) this.open = false;
@@ -718,11 +906,19 @@ export class UndSelect extends UndElement {
     const empty = !selected || selected.value === '';
     const placeholder = empty && this.placeholder;
     const name = this.#labelText;
+    const status = shownStatus(this.#shownError, this.status);
+    const clear = this.clearable && !empty && !disabled;
+    const options = renderOptions(this.#options, {
+      active: this.active,
+      isSelected: (_option, index) => index === this.#selectedIndex,
+    });
     return html`<slot name="label"></slot><slot name="description"></slot>
       <div
         id="trigger"
         part="trigger"
         class="trigger"
+        data-status=${status ?? nothing}
+        data-end=${clear ? '2' : nothing}
         role="combobox"
         tabindex=${disabled ? '-1' : '0'}
         aria-haspopup="listbox"
@@ -739,27 +935,53 @@ export class UndSelect extends UndElement {
         @focusout=${this.#onFocusOut}
       >
         <span part="value" class="value" ?data-placeholder=${placeholder}
-          >${placeholder ? this.placeholder : (selected?.label ?? '')}</span
-        ><span class="chevron" aria-hidden="true"></span>
+          >${placeholder ? this.placeholder : this.#renderValue(selected)}</span
+        ><span class="end"
+          >${clear ? renderClearButton(this.clearLabel, this.#onClear) : nothing}${renderStatusIcon(
+            status,
+            this.statusVariant === 'tooltip' ? (this.statusMessage ?? '') : '',
+          )}<span class="chevron" aria-hidden="true"></span
+        ></span>
       </div>
       <span id="description" hidden>${this.#describedText}</span>
-      <div
-        id="listbox"
-        part="listbox"
-        class="popup"
-        role="listbox"
-        popover="manual"
-        tabindex="-1"
-        aria-label=${name || nothing}
-        @mousedown=${this.#onListboxMouseDown}
-        @pointermove=${this.#onListboxPointerMove}
-        @click=${this.#onListboxClick}
-      >
-        ${renderOptions(this.#options, {
-          active: this.active,
-          isSelected: (_option, index) => index === this.#selectedIndex,
-        })}
-      </div>
+      ${
+        this.#sheet
+          ? html`<und-bottom-sheet
+              class="sheet"
+              label=${name}
+              .open=${this.open}
+              @und-open-change=${this.#onSheetOpenChange}
+            >
+              <div
+                id="listbox"
+                part="listbox"
+                class="sheet-list"
+                role="listbox"
+                tabindex="0"
+                aria-label=${name || nothing}
+                aria-activedescendant=${this.open && this.active >= 0 ? optionId(this.active) : nothing}
+                @keydown=${this.#onKeydown}
+                @pointermove=${this.#onListboxPointerMove}
+                @click=${this.#onListboxClick}
+              >
+                ${options}
+              </div>
+            </und-bottom-sheet>`
+          : html`<div
+              id="listbox"
+              part="listbox"
+              class="popup"
+              role="listbox"
+              popover="manual"
+              tabindex="-1"
+              aria-label=${name || nothing}
+              @mousedown=${this.#onListboxMouseDown}
+              @pointermove=${this.#onListboxPointerMove}
+              @click=${this.#onListboxClick}
+            >
+              ${options}
+            </div>`
+      }
       <slot name="error"></slot>`;
   }
 }

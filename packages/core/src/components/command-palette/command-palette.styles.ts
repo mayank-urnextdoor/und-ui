@@ -1,5 +1,6 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
+import { checkGlyph } from '../listbox/listbox.styles.js';
 
 /**
  * Shadow styles for `und-command-palette`, on top of the dialog styles: a
@@ -13,6 +14,7 @@ export const commandPaletteStyles = css`
 
     .dialog {
       margin-block: min(15dvh, 6rem) auto;
+      block-size: var(--und-command-palette-height, auto);
       max-block-size: min(32rem, calc(100dvh - 2rem));
     }
 
@@ -77,12 +79,22 @@ export const commandPaletteStyles = css`
       overscroll-behavior: contain;
     }
 
+    .list > [role='group'] {
+      display: flex;
+      flex-direction: column;
+      gap: var(--und-space-0-5, 0.125rem);
+    }
+
+    .list > [role='group'] + [role='group'] {
+      margin-block-start: var(--und-space-1, 0.25rem);
+    }
+
     .group-label {
-      padding-block: var(--und-space-1, 0.25rem);
+      padding-block: var(--und-space-2, 0.5rem) var(--und-space-1, 0.25rem);
       padding-inline: var(--und-space-3, 0.75rem);
       color: var(--und-fg-muted, #4b5060);
-      font-size: var(--und-text-body-sm-size, 0.875rem);
-      line-height: var(--und-text-body-sm-lh, 1.25);
+      font-size: var(--und-text-caption-size, 0.75rem);
+      line-height: var(--und-text-caption-lh, 1rem);
     }
 
     .option {
@@ -95,6 +107,7 @@ export const commandPaletteStyles = css`
       padding-inline: var(--und-space-3, 0.75rem);
       border-radius: var(--und-command-palette-item-radius, var(--und-radius-element, 0.5rem));
       font-size: var(--und-text-label-md-size, 0.875rem);
+      line-height: 1.25rem;
       cursor: pointer;
       user-select: none;
     }
@@ -114,39 +127,111 @@ export const commandPaletteStyles = css`
       overflow-wrap: anywhere;
     }
 
-    .shortcut {
+    :host([inline]) {
+      display: block;
+    }
+
+    :host([inline]) .dialog {
+      position: relative;
+      max-inline-size: 100%;
+      margin: 0;
+    }
+
+    .option > .icon {
+      flex: none;
+      inline-size: 1rem;
+      block-size: 1rem;
+      color: var(--und-icon-muted, var(--und-fg-muted, #4b5060));
+    }
+
+    .cmd-description {
+      color: var(--und-fg-muted, #4b5060);
+    }
+
+    .cmd-meta {
       flex: none;
       color: var(--und-fg-muted, #4b5060);
+      font-size: var(--und-text-caption-size, 0.75rem);
+    }
+
+    .shortcut {
+      display: flex;
+      flex: none;
+      gap: var(--und-space-1, 0.25rem);
+    }
+
+    .current {
+      flex: none;
+      ${checkGlyph}
+    }
+
+    .submenu {
+      flex: none;
+      inline-size: 1rem;
+      block-size: 1rem;
+      background: var(--und-icon-muted, var(--und-fg-muted, #4b5060));
+      clip-path: polygon(
+        34.56% 27.94%,
+        56.6% 50%,
+        34.56% 72.06%,
+        40.44% 77.94%,
+        68.39% 50%,
+        40.44% 22.06%
+      );
+    }
+
+    :dir(rtl) .submenu {
+      scale: -1 1;
+    }
+
+    .shortcut kbd,
+    .hints kbd {
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 1.25rem;
+      block-size: 1.25rem;
+      padding-inline: var(--und-space-1, 0.25rem);
+      border: 0;
+      border-radius: var(--und-radius-sm, 0.25rem);
+      background: var(--und-bg-muted, rgb(0 0 0 / 6%));
+      box-shadow: inset 0 -1px 0 var(--und-border-default, #d4d4d4);
+      color: var(--und-fg-default, #1b1d26);
       font-family: inherit;
-      font-size: 0.8125rem;
+      font-size: var(--und-text-caption-size, 0.75rem);
+      font-weight: var(--und-text-label-md-weight, 500);
+      line-height: 1;
     }
 
     .empty {
-      padding-block: var(--und-space-8, 2rem);
+      margin: 0;
+      padding-block: 2.25rem;
       padding-inline: var(--und-space-4, 1rem);
       color: var(--und-fg-muted, #4b5060);
-      font-size: var(--und-text-body-sm-size, 0.875rem);
+      font-size: var(--und-text-caption-size, 0.75rem);
+      line-height: var(--und-text-caption-lh, 1rem);
       text-align: center;
+    }
+
+    .cmd-footer {
+      padding-block: var(--und-space-2, 0.5rem);
+      padding-inline: var(--und-space-4, 1rem);
+      border-block-start: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
+      color: var(--und-fg-muted, #4b5060);
+      font-size: var(--und-text-caption-size, 0.75rem);
     }
 
     .hints {
       display: flex;
       flex-wrap: wrap;
       gap: var(--und-space-2, 0.5rem) var(--und-space-4, 1rem);
-      padding-block: var(--und-space-2, 0.5rem);
-      padding-inline: var(--und-space-4, 1rem);
-      border-block-start: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
-      color: var(--und-fg-muted, #4b5060);
-      font-size: var(--und-text-body-sm-size, 0.875rem);
     }
 
-    .hints kbd {
-      padding-inline: var(--und-space-1, 0.25rem);
-      border: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
-      border-radius: var(--und-radius-sm, 0.25rem);
-      background: var(--und-bg-muted, rgb(0 0 0 / 6%));
-      color: var(--und-fg-default, #1b1d26);
-      font-family: inherit;
+    .hints > span {
+      display: inline-flex;
+      gap: var(--und-space-1, 0.25rem);
+      align-items: center;
     }
 
     [hidden] {
@@ -158,7 +243,7 @@ export const commandPaletteStyles = css`
         min-block-size: var(--und-target-min-coarse, 44px);
       }
 
-      .hints {
+      .cmd-footer:has(.hints) {
         display: none;
       }
     }

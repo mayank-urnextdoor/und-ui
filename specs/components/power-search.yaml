@@ -105,6 +105,16 @@ props:
     type: string
     attribute: null
     description: The text currently in the input.
+  resultCount:
+    type: number
+    attribute: result-count
+    description: 'Number of results the current filters match, shown at the end of the field ("5 results"). Unset: nothing is shown.'
+  editMode:
+    type: enum
+    values: [popover, inline]
+    default: popover
+    attribute: edit-mode
+    description: 'How a token is edited: `popover` opens the filter editor (field, operator, value, Delete / Cancel / Apply); `inline` puts the filter back into the input.'
 
 events:
   - name: input

@@ -37,6 +37,40 @@ export const tokenStyles = css`
       unicode-bidi: plaintext;
     }
 
+    .action {
+      display: inline-flex;
+      gap: inherit;
+      align-items: center;
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .action:focus-visible {
+      outline: none;
+    }
+
+    .token:has(.action:focus-visible) {
+      outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+      outline-offset: var(--und-focus-ring-offset, 2px);
+    }
+
+    :host([clickable]:not([disabled])) .token:hover {
+      background-image: linear-gradient(
+        var(--und-bg-hover, #0000000d),
+        var(--und-bg-hover, #0000000d)
+      );
+    }
+
+    ::slotted([slot='end']) {
+      flex: none;
+    }
+
     :host([size='sm']) .token {
       --_h: 1.25rem;
     }
@@ -101,6 +135,7 @@ export const tokenStyles = css`
       white-space: nowrap;
     }
 
+    /* A 16px button (Astryx Token); its ::after widens the target to 24px. */
     .remove {
       position: relative;
       box-sizing: border-box;
@@ -108,19 +143,28 @@ export const tokenStyles = css`
       flex: none;
       align-items: center;
       justify-content: center;
-      inline-size: var(--und-target-min, 24px);
-      block-size: var(--und-target-min, 24px);
+      inline-size: 1rem;
+      block-size: 1rem;
       margin: 0;
-      margin-block: -0.25rem;
-      margin-inline-end: -0.5rem;
+      margin-inline-end: calc(-1 * var(--und-space-1, 0.25rem));
       padding: 0;
-      border: 0.25rem solid transparent;
-      border-radius: 50%;
+      border: 0;
+      border-radius: var(--und-radius-full, 9999px);
       background: transparent;
-      background-clip: padding-box;
       color: inherit;
       font: inherit;
       cursor: pointer;
+    }
+
+    .remove::after {
+      position: absolute;
+      inset: calc((var(--und-target-min, 24px) - 1rem) / -2);
+      content: '';
+    }
+
+    .remove svg {
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
     }
 
     .remove:hover {
@@ -132,33 +176,13 @@ export const tokenStyles = css`
       outline-offset: 0;
     }
 
-    .remove::before,
-    .remove::after {
-      position: absolute;
-      inline-size: 0.625em;
-      block-size: 2px;
-      background: currentcolor;
-      content: '';
-    }
-
-    .remove::before {
-      transform: rotate(45deg);
-    }
-
-    .remove::after {
-      transform: rotate(-45deg);
-    }
-
     :host([disabled]) .token {
       opacity: var(--und-disabled-opacity, 0.55);
     }
 
     @media (pointer: coarse) {
-      .remove {
-        inline-size: var(--und-target-min-coarse, 44px);
-        block-size: var(--und-target-min-coarse, 44px);
-        margin-block: -0.875rem;
-        border-width: 0.875rem;
+      .remove::after {
+        inset: calc((var(--und-target-min-coarse, 44px) - 1rem) / -2);
       }
     }
 

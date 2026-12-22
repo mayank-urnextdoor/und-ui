@@ -22,15 +22,25 @@ import { adoptLightStyles } from '../shared/light-styles.js';
 import {
   createHostParts,
   idrefTargets,
-  syncHostParts,
   watchTargets,
   type HostFieldParts,
 } from '../shared/field-parts.js';
 import type { TokenRemoveDetail } from '../token/token.js';
+import type { FieldStatusType } from '../form-field/field-helpers.js';
+import {
+  renderClearButton,
+  renderStatusIcon,
+  shownStatus,
+  syncLabelParts,
+  syncStatusMessage,
+  type SelectStatusVariant,
+} from '../listbox/field-extras.js';
 import { tokenizerStyles } from './tokenizer.styles.js';
 
 export type { ListboxOption as TokenizerOption } from '../listbox/listbox.js';
 export type TokenizerSize = 'sm' | 'md' | 'lg';
+/** How tokens that do not fit on one line show while the field is not focused. */
+export type TokenizerOverflow = 'wrap' | 'inline' | 'layer';
 
 export interface TokenizerChangeDetail {
   /** What happened. */
@@ -58,8 +68,13 @@ export interface TokenizerChangeDetail {
  * @slot label - The visible label (created from the `label` property).
  * @slot description - The description (created from the `description` property).
  * @slot error - The error message (created from the `error` property).
+ * @slot start - Content before the tokens, such as a search icon.
+ * @slot end - Content after the input, such as an action button.
  *
  * @csspart base - The field box around tokens and input.
+ * @csspart clear - The clear-all button (with `clearable`).
+ * @csspart status-icon - The status icon.
+ * @csspart more - The "+N more" count of hidden tokens (with `overflow`).
  * @csspart tokens - The list of tokens.
  * @csspart token - Each `und-token`.
  * @csspart input - The text input.
@@ -118,7 +133,76 @@ export class UndTokenizer extends UndElement {
     removedMessage: { attribute: 'removed-message' },
     maxMessage: { attribute: 'max-message' },
     inputValue: { attribute: false },
+    labelHidden: { type: Boolean, attribute: 'label-hidden', reflect: true },
+    optional: { type: Boolean, reflect: true },
+    status: { reflect: true },
+    statusMessage: { attribute: 'status-message' },
+    statusVariant: { attribute: 'status-variant', reflect: true },
+    clearable: { type: Boolean, reflect: true },
+    clearLabel: { attribute: 'clear-label' },
+    overflow: { reflect: true },
+    moreLabel: { attribute: 'more-label' },
   };
+
+  /**
+   * Hides the label (and description) visually; the label stays the
+   * accessible name.
+   * @attr label-hidden
+   */
+  declare labelHidden: boolean;
+
+  /**
+   * Shows an "optional" marker after the label.
+   * @attr optional
+   */
+  declare optional: boolean;
+
+  /**
+   * Non-blocking status: `warning` or `success` (an error is the `error`
+   * property). Colours the border, shows a status icon and `status-message`.
+   * @attr status
+   */
+  declare status: FieldStatusType | undefined;
+
+  /**
+   * Message shown for `status`.
+   * @attr status-message
+   */
+  declare statusMessage: string | undefined;
+
+  /**
+   * Where the status or error message sits: `attached` (default, tucked under
+   * the field), `detached`, or `tooltip` (only the icon).
+   * @attr status-variant
+   */
+  declare statusVariant: SelectStatusVariant;
+
+  /**
+   * Shows a button that removes every token while there are tokens.
+   * @attr clearable
+   */
+  declare clearable: boolean;
+
+  /**
+   * Accessible name of the clear-all button.
+   * @attr clear-label
+   */
+  declare clearLabel: string;
+
+  /**
+   * Tokens that do not fit on one line while the field is not focused:
+   * `wrap` (default, every token shows), `inline` (one line and a "+N more"
+   * count; focusing expands the field in place) or `layer` (the same, but the
+   * expanded field overlays the content below instead of pushing it down).
+   * @attr overflow
+   */
+  declare overflow: TokenizerOverflow;
+
+  /**
+   * Text of the hidden-token count; `{count}` is replaced.
+   * @attr more-label
+   */
+  declare moreLabel: string;
 
   /**
    * The token values. Set it to replace the tokens; the form gets one entry
@@ -272,6 +356,13 @@ export class UndTokenizer extends UndElement {
 
   constructor() {
     super();
+    this.labelHidden = false;
+    this.optional = false;
+    this.statusVariant = 'attached';
+    this.clearable = false;
+    this.clearLabel = 'Clear all';
+    this.overflow = 'wrap';
+    this.moreLabel = '+{count} more';
     this.value = [];
     this.inputValue = '';
     this.size = 'md';
@@ -469,6 +560,7 @@ export class UndTokenizer extends UndElement {
       }
     }
     this.#syncParts();
+    this.#fitTokens();
     if (changed.has('open')) {
       const popup = this.renderRoot.querySelector<HTMLElement>('#popup');
       const field = this.renderRoot.querySelector<HTMLElement>('.field');
@@ -494,20 +586,92 @@ export class UndTokenizer extends UndElement {
   }
 
   #syncParts(): void {
-    if (!this.#parts && (this.label || this.description || this.error || this.#nativeError)) {
+    if (
+      !this.#parts &&
+      (this.label || this.description || this.error || this.#nativeError || this.statusMessage)
+    ) {
       this.#parts = createHostParts(this);
     }
     if (!this.#parts) return;
     this.id ||= createId('und-tokenizer');
-    const error = this.error || this.#nativeError;
-    syncHostParts(this.#parts, {
-      label: this.label,
-      description: this.description,
-      error: this.label || this.description || this.error ? error : '',
-      marker: this.required ? 'required' : undefined,
+    const error = this.#shownErrorText;
+    syncLabelParts(this.#parts, {
+      label: this.labelHidden ? undefined : this.label,
+      description: this.labelHidden ? undefined : this.description,
+      marker: this.required ? 'required' : this.optional ? 'optional' : undefined,
       forId: this.id,
     });
+    syncStatusMessage(
+      this.#parts,
+      error,
+      shownStatus(error, this.status),
+      this.statusMessage ?? '',
+      this.statusVariant,
+    );
   }
+
+  get #shownErrorText(): string {
+    return this.label || this.description || this.error ? this.error || this.#nativeError : '';
+  }
+
+  #focused = false;
+
+  #onFocusIn = (): void => {
+    if (this.#focused) return;
+    this.#focused = true;
+    this.requestUpdate();
+  };
+
+  #onFieldFocusOut = (event: FocusEvent): void => {
+    const next = event.relatedTarget;
+    if (next instanceof Node && containsComposed(this, next)) return;
+    this.#focused = false;
+    this.requestUpdate();
+  };
+
+  /**
+   * With `overflow`, keeps the unfocused field to one line: hides the tokens
+   * that would wrap and shows how many are hidden.
+   */
+  #fitTokens(): void {
+    const field = this.renderRoot.querySelector<HTMLElement>('.field');
+    const more = this.renderRoot.querySelector<HTMLElement>('.more');
+    if (!field || !more) return;
+    const items = [...this.renderRoot.querySelectorAll<HTMLElement>('.tokens > li')];
+    for (const item of items) item.hidden = false;
+    more.hidden = true;
+    const collapse = this.overflow !== 'wrap' && !this.#focused && items.length > 0;
+    field.toggleAttribute('data-collapsed', collapse);
+    if (!collapse) return;
+    const first = items[0];
+    // A row starts below the middle of the first token (shorter items are centered).
+    const limit = (first?.offsetTop ?? 0) + (first?.offsetHeight ?? 0) / 2;
+    const wrapped = (element: HTMLElement): boolean => element.offsetTop > limit;
+    if (!items.some(wrapped)) return;
+    more.hidden = false;
+    let hidden = 0;
+    const label = (): void => {
+      more.textContent = this.moreLabel.replace('{count}', String(hidden));
+    };
+    label();
+    while (hidden < items.length) {
+      const wraps = wrapped(more) || items.some((item) => !item.hidden && wrapped(item));
+      if (!wraps) break;
+      const item = items[items.length - 1 - hidden];
+      if (item) item.hidden = true;
+      hidden += 1;
+      label();
+    }
+  }
+
+  #onClearAll = (event: Event): void => {
+    event.stopPropagation();
+    if (this.value.length === 0) return;
+    this.value = [];
+    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event('change', { bubbles: true }));
+    this.renderRoot.querySelector<HTMLInputElement>('#input')?.focus();
+  };
 
   /** Splits `text` at the separators and line breaks, dropping empty parts. */
   #split(text: string): string[] {
@@ -743,8 +907,20 @@ export class UndTokenizer extends UndElement {
     const visible = this.#visible();
     const name = this.#labelText || nothing;
     const hasOptions = this.#all.length > 0;
+    const status = shownStatus(this.#shownErrorText, this.status);
+    const clear = this.clearable && this.value.length > 0 && !disabled;
     return html`<slot name="label"></slot><slot name="description"></slot>
-      <div part="base" class="field" ?data-disabled=${disabled} @click=${this.#onFieldClick}>
+      <div
+        part="base"
+        class="field"
+        ?data-disabled=${disabled}
+        data-status=${status ?? nothing}
+        data-overflow=${this.overflow}
+        @click=${this.#onFieldClick}
+        @focusin=${this.#onFocusIn}
+        @focusout=${this.#onFieldFocusOut}
+      >
+        <slot name="start"></slot>
         ${
           this.value.length > 0
             ? html`<ul
@@ -761,7 +937,7 @@ export class UndTokenizer extends UndElement {
                         data-index=${index}
                         .value=${value}
                         remove-label=${this.removeLabel}
-                        removable
+                        ?removable=${!disabled}
                         ?disabled=${disabled}
                         @und-remove=${this.#onTokenRemove}
                         >${this.#labelFor(value)}</und-token
@@ -798,6 +974,15 @@ export class UndTokenizer extends UndElement {
           @paste=${this.#onPaste}
           @focusout=${this.#onFocusOut}
         />
+        <span part="more" class="more" hidden></span>
+        <span class="end"
+          ><slot name="end"></slot>${
+            clear ? renderClearButton(this.clearLabel, this.#onClearAll) : nothing
+          }${renderStatusIcon(
+            status,
+            this.statusVariant === 'tooltip' ? (this.statusMessage ?? '') : '',
+          )}</span
+        >
       </div>
       <span id="description" hidden>${this.#describedText}</span>
       <div

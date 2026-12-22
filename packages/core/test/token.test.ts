@@ -59,9 +59,12 @@ describe('und-token', () => {
 
   it('keeps a 24 px target for the remove button', async () => {
     const el = await fixture<UndToken>(html`<und-token removable>x</und-token>`);
-    const box = button(el)!.getBoundingClientRect();
-    expect(box.width).toBeGreaterThanOrEqual(24);
-    expect(box.height).toBeGreaterThanOrEqual(24);
+    // A 16 px button whose ::after widens the pointer target.
+    const remove = button(el)!;
+    const box = remove.getBoundingClientRect();
+    const reach = -parseFloat(getComputedStyle(remove, '::after').top);
+    expect(box.width + 2 * reach).toBeGreaterThanOrEqual(24);
+    expect(box.height + 2 * reach).toBeGreaterThanOrEqual(24);
   });
 
   it('truncates long text instead of overflowing a narrow container', async () => {

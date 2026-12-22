@@ -55,6 +55,8 @@ export * from './toolbar.js';
 export * from './token.js';
 export * from './tokenizer.js';
 export * from './multi-select.js';
+export * from './complex-select.js';
+export * from './transfer-list.js';
 export * from './typeahead.js';
 export * from './stack.js';
 export * from './grid.js';

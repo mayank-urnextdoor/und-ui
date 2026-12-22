@@ -71,6 +71,58 @@ props:
     type: string
     attribute: null
     description: Value of the selected option (property; the native select holds the default).
+  variant:
+    type: enum
+    values: [default, ghost]
+    default: default
+    attribute: variant
+    description: 'Look of the custom trigger: `default` (bordered field) or `ghost` (borderless, sized to its text, for toolbars).'
+  labelHidden:
+    type: boolean
+    default: false
+    attribute: label-hidden
+    description: 'Hides the label (and description) visually; the label stays the accessible name.'
+  optional:
+    type: boolean
+    default: false
+    attribute: optional
+    description: 'Shows an "optional" marker after the label.'
+  status:
+    type: enum
+    values: [error, warning, success]
+    attribute: status
+    description: 'Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, swaps the chevron for a status icon and shows `status-message`.'
+  statusMessage:
+    type: string
+    attribute: status-message
+    description: 'Message shown for `status`.'
+  statusVariant:
+    type: enum
+    values: [attached, detached, tooltip]
+    default: attached
+    attribute: status-variant
+    description: "Where the status or error message sits: `attached` (default, tucked under the trigger), `detached`, or `tooltip` (only the icon; the status message is its tooltip and part of the trigger's description)."
+  clearable:
+    type: boolean
+    default: false
+    attribute: clearable
+    description: 'Shows a clear button while a non-empty option is selected (custom mode). Clearing selects the option with an empty value, or none.'
+  clearLabel:
+    type: string
+    attribute: clear-label
+    description: 'Accessible name of the clear button.'
+  valueLayout:
+    type: enum
+    values: [label, inline, stacked]
+    default: label
+    attribute: value-layout
+    description: 'How the custom trigger shows an option with a `data-description`: `label` (default, the label only), `inline` (label and description on one line) or `stacked` (the description on a second line).'
+  presentation:
+    type: enum
+    values: [popover, bottom-sheet, adaptive]
+    default: popover
+    attribute: presentation
+    description: 'Where the choices open: `popover`, `bottom-sheet` (a sheet from the bottom edge, where the list owns the keyboard) or `adaptive` (a sheet on a narrow screen with a coarse pointer).'
 
 events:
   - name: change

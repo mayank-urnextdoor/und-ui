@@ -12,6 +12,75 @@ export const powerSearchStyles = [
   listboxStyles,
   css`
     @layer und.components {
+      .editor {
+        position: fixed;
+        inset: auto;
+        box-sizing: border-box;
+        inline-size: min(25rem, calc(100vw - 1rem));
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: var(--und-radius-container, var(--und-shape-popover, 0.75rem));
+        background: var(--und-bg-raised, #fff);
+        color: var(--und-fg-default, #1c2024);
+        box-shadow: var(--und-shadow-1, 0 2px 4px #0000000d, 0 4px 8px #0000001a);
+        font: inherit;
+      }
+
+      .editor:not(:popover-open) {
+        display: none;
+      }
+
+      .editor-row {
+        display: flex;
+        gap: var(--und-space-2, 0.5rem);
+        padding: var(--und-space-4, 1rem);
+        --und-input-min-inline-size: 0;
+      }
+
+      .editor-field {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+      }
+
+      .editor-operator {
+        flex: 1 0 auto;
+        max-inline-size: 100%;
+      }
+
+      .editor-value {
+        flex: 2 1 auto;
+        min-inline-size: 0;
+      }
+
+      .editor-footer {
+        display: flex;
+        gap: var(--und-space-2, 0.5rem);
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 var(--und-space-3, 0.75rem) var(--und-space-3, 0.75rem);
+      }
+
+      .editor-actions {
+        display: flex;
+        gap: var(--und-space-2, 0.5rem);
+      }
+
+      @media (max-width: 30rem) {
+        .editor-row {
+          flex-wrap: wrap;
+        }
+      }
+
+      .result-count {
+        flex: none;
+        margin-inline-end: var(--und-space-1, 0.25rem);
+        color: var(--und-fg-muted, #60646c);
+        font-size: var(--und-text-caption-size, 0.75rem);
+        white-space: nowrap;
+      }
+
       :host {
         display: inline-flex;
         flex-direction: column;

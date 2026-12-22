@@ -1,6 +1,7 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { isServer } from '../../utils/ssr-safe.js';
+import { CLOSE_GLYPH, strokeIcon } from '../shared/status-icons.js';
 import { tokenStyles } from './token.styles.js';
 
 export type TokenSize = 'sm' | 'md' | 'lg';
@@ -34,10 +35,12 @@ export interface TokenRemoveDetail {
  *
  * @slot - The token text.
  * @slot icon - Optional decorative icon before the text.
+ * @slot end - Content after the text, such as a count badge.
  *
  * @csspart base - The token box.
  * @csspart label - The text.
  * @csspart remove - The remove button.
+ * @csspart action - The button around icon and text (with `clickable`).
  *
  * @cssprop [--und-token-bg] - Background color.
  * @cssprop [--und-token-fg] - Text color.
@@ -60,7 +63,15 @@ export class UndToken extends UndElement {
     removeLabel: { attribute: 'remove-label' },
     size: { reflect: true },
     color: { reflect: true },
+    clickable: { type: Boolean, reflect: true },
   };
+
+  /**
+   * Makes the token a button (icon and text): listen for `click`. The
+   * remove button stays a separate button after it.
+   * @attr clickable
+   */
+  declare clickable: boolean;
 
   /**
    * Identifies the token in `und-remove`; defaults to its text.
@@ -108,6 +119,7 @@ export class UndToken extends UndElement {
     this.removeLabel = 'Remove {label}';
     this.size = 'md';
     this.color = 'default';
+    this.clickable = false;
   }
 
   /** The token text. */
@@ -142,9 +154,17 @@ export class UndToken extends UndElement {
   };
 
   protected override render(): TemplateResult {
+    const content = html`<slot name="icon"></slot
+      ><span part="label" class="label"><slot @slotchange=${this.#onSlotChange}></slot></span
+      ><slot name="end"></slot>`;
     return html`<span part="base" class="token" ?data-removable=${this.removable}
-      ><slot name="icon"></slot
-      ><span part="label" class="label"><slot @slotchange=${this.#onSlotChange}></slot></span>${
+      >${
+        this.clickable
+          ? html`<button part="action" class="action" type="button" ?disabled=${this.disabled}>
+              ${content}
+            </button>`
+          : content
+      }${
         this.removable
           ? html`<button
               part="remove"
@@ -153,7 +173,9 @@ export class UndToken extends UndElement {
               aria-label=${this.removeLabel.replace('{label}', this.#text || this.label)}
               ?disabled=${this.disabled}
               @click=${this.#onRemove}
-            ></button>`
+            >
+              ${strokeIcon(CLOSE_GLYPH)}
+            </button>`
           : nothing
       }</span
     >`;

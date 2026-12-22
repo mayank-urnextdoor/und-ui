@@ -87,6 +87,75 @@ props:
     attribute: null
     description: Options as data (value, label, disabled, group); replaces light-DOM options when set.
     platforms: [web]
+  variant:
+    type: enum
+    values: [default, ghost]
+    default: default
+    attribute: variant
+    description: 'Look of the trigger: `default` (bordered field) or `ghost` (borderless, sized to its text, for toolbars).'
+  labelHidden:
+    type: boolean
+    default: false
+    attribute: label-hidden
+    description: 'Hides the label (and description) visually; the label stays the accessible name.'
+  optional:
+    type: boolean
+    default: false
+    attribute: optional
+    description: 'Shows an "optional" marker after the label.'
+  status:
+    type: enum
+    values: [error, warning, success]
+    attribute: status
+    description: 'Non-blocking status: `warning` or `success` (an error is the `error` property). Colours the border, swaps the chevron for a status icon and shows `status-message`.'
+  statusMessage:
+    type: string
+    attribute: status-message
+    description: 'Message shown for `status`.'
+  statusVariant:
+    type: enum
+    values: [attached, detached, tooltip]
+    default: attached
+    attribute: status-variant
+    description: "Where the status or error message sits: `attached` (default), `detached`, or `tooltip` (only the icon; the message is its tooltip and part of the trigger's description)."
+  selectAll:
+    type: boolean
+    default: false
+    attribute: select-all
+    description: 'Adds a "Select all" option at the top of the list. It is checked when every enabled option is chosen and mixed when some are.'
+  selectAllLabel:
+    type: string
+    attribute: select-all-label
+    description: 'Text of the "Select all" option.'
+  search:
+    type: boolean
+    default: false
+    attribute: search
+    description: 'Adds a search field at the top of the popup that filters the options by label. Focus moves into it when the popup opens.'
+  searchLabel:
+    type: string
+    attribute: search-label
+    description: 'Accessible name of the search field.'
+  searchPlaceholder:
+    type: string
+    attribute: search-placeholder
+    description: 'Placeholder of the search field.'
+  noResultsText:
+    type: string
+    attribute: no-results-text
+    description: 'Text shown when the search matches no option.'
+  triggerDisplay:
+    type: enum
+    values: [auto, count, labels, badges]
+    default: auto
+    attribute: trigger-display
+    description: 'What the trigger shows: `auto` (labels up to `summary-max`, then a count), `count`, `labels` (every label, truncated) or `badges`.'
+  presentation:
+    type: enum
+    values: [popover, bottom-sheet, adaptive]
+    default: popover
+    attribute: presentation
+    description: 'Where the choices open: `popover`, `bottom-sheet` (a sheet from the bottom edge, where the list owns the keyboard) or `adaptive` (a sheet on a narrow screen with a coarse pointer).'
 
 events:
   - name: input

@@ -1,5 +1,6 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
+import { fieldExtraStyles } from '../listbox/field-extras.js';
 import { controlBox, listboxStyles } from '../listbox/listbox.styles.js';
 
 /**
@@ -9,6 +10,7 @@ import { controlBox, listboxStyles } from '../listbox/listbox.styles.js';
  */
 export const tokenizerStyles = [
   listboxStyles,
+  fieldExtraStyles,
   css`
     @layer und.components {
       :host {
@@ -93,6 +95,85 @@ export const tokenizerStyles = [
         color: inherit;
         font: inherit;
         line-height: inherit;
+      }
+
+      .field {
+        position: relative;
+        z-index: 1;
+      }
+
+      .field[data-status='error'] {
+        border-color: var(--und-status-danger-fg, #b81e27);
+      }
+
+      .field[data-status='warning'] {
+        border-color: var(--und-status-warning-fg, #a35200);
+      }
+
+      .field[data-status='success'] {
+        border-color: var(--und-status-success-fg, #18794e);
+      }
+
+      .field:has(.end > :not(slot)) {
+        padding-inline-end: 3px;
+      }
+
+      :host(:has(> [slot='end'])) .field {
+        padding-inline-end: 3px;
+      }
+
+      .end > .status-icon svg {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+      }
+
+      .end {
+        position: static;
+        display: flex;
+        flex: none;
+        gap: var(--und-space-2, 0.5rem);
+        align-items: center;
+        margin-inline-start: auto;
+        translate: none;
+      }
+
+      .end > .clear,
+      .end > .status-icon {
+        margin-inline-end: calc(var(--_pad) - 3px);
+      }
+
+      /* End content (a small button) sits inside the 32px field. */
+      ::slotted([slot='end']) {
+        margin-block: -0.125rem;
+      }
+
+      ::slotted([slot='start']) {
+        flex: none;
+        margin-inline: calc(var(--_pad) - 3px - 0.25rem) 0;
+        color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
+      }
+
+      .more {
+        flex: none;
+        padding-inline: var(--und-space-1, 0.25rem);
+        color: var(--und-fg-muted, #60646c);
+        font-size: var(--und-text-caption-size, 0.75rem);
+        white-space: nowrap;
+      }
+
+      .more[hidden],
+      .tokens > li[hidden] {
+        display: none;
+      }
+
+      .field[data-collapsed] {
+        padding-inline-end: 3px;
+      }
+
+      .field[data-collapsed] .input {
+        flex: 0 0 0;
+        min-inline-size: 0;
+        padding: 0;
       }
 
       .input::placeholder {

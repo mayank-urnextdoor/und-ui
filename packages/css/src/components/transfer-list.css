@@ -1,0 +1,106 @@
+/* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
+
+/*
+ * .und-transfer-list: the CSS-only layout twin of <und-transfer-list>, for
+ * server-rendered markup where each row's button posts a form (add / remove)
+ * and the page re-renders. Two unframed panels beside one divider, stacked
+ * in narrow containers.
+ *
+ *   <div class="und-transfer-list" role="group" aria-labelledby="fields">
+ *     <div class="und-transfer-list__panel">
+ *       <div class="und-transfer-list__header"><span>Selected</span></div>
+ *       <ul class="und-transfer-list__list">
+ *         <li class="und-transfer-list__row"><span>Name</span>
+ *           <button class="und-transfer-list__button" name="remove" value="name" aria-label="Remove Name">×</button></li>
+ *       </ul>
+ *     </div>
+ *     <div class="und-transfer-list__panel">…Available…</div>
+ *   </div>
+ */
+@layer und.components {
+  .und-transfer-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-inline-size: 0;
+    container-type: inline-size;
+    color: var(--und-fg-default, #1c2024);
+    font-size: var(--und-text-body-md-size, 0.875rem);
+    line-height: var(--und-text-body-md-lh, 1.25rem);
+  }
+
+  .und-transfer-list__panel {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .und-transfer-list__panel + .und-transfer-list__panel {
+    border-inline-start: var(--und-border-width, 1px) solid var(--und-border-subtle, #00000014);
+  }
+
+  .und-transfer-list__header {
+    display: flex;
+    gap: var(--und-space-2, 0.5rem);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--und-space-2, 0.5rem);
+    padding-inline: var(--und-space-3, 0.75rem);
+    border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #00000014);
+    color: var(--und-fg-muted, #60646c);
+    font-weight: var(--und-text-label-md-weight, 500);
+  }
+
+  .und-transfer-list__list {
+    min-block-size: var(--und-transfer-list-panel-min-block-size, 12rem);
+    max-block-size: var(--und-transfer-list-panel-max-block-size, 20rem);
+    margin: 0;
+    padding: var(--und-space-1, 0.25rem) 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  .und-transfer-list__row {
+    display: flex;
+    gap: var(--und-space-2, 0.5rem);
+    align-items: center;
+    min-block-size: 2.25rem;
+    padding-inline: var(--und-space-3, 0.75rem) var(--und-space-2, 0.5rem);
+  }
+
+  .und-transfer-list__row > :first-child {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .und-transfer-list__button {
+    inline-size: var(--und-size-element-sm, 1.75rem);
+    block-size: var(--und-size-element-sm, 1.75rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--und-radius-element, 0.375rem);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .und-transfer-list__button:hover {
+    background: var(--und-bg-hover, #0000000d);
+  }
+
+  .und-transfer-list__button:focus-visible {
+    outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
+    outline-offset: 1px;
+  }
+
+  @container (max-width: 30rem) {
+    .und-transfer-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .und-transfer-list__panel + .und-transfer-list__panel {
+      border-inline-start: 0;
+      border-block-start: var(--und-border-width, 1px) solid var(--und-border-subtle, #00000014);
+    }
+  }
+}

@@ -6,6 +6,7 @@ import { UndDialog } from '../dialog/dialog.js';
 import { dialogStyles } from '../dialog/dialog.styles.js';
 import {
   edgeEnabled,
+  iconSvg,
   indexFromEvent,
   jumpEnabled,
   nextEnabled,
@@ -23,8 +24,16 @@ export interface PaletteCommand {
   group?: string;
   /** Extra words that find the command ("create" for "New file"). */
   keywords?: string;
-  /** Shortcut text shown at the end of the row ("Ctrl+N"). Display only. */
+  /** Shortcut shown at the end of the row as key caps ("Ctrl+N"). Display only. */
   shortcut?: string;
+  /** Secondary text after the label (also searched). */
+  description?: string;
+  /** Text at the end of the row, such as a status or a count. */
+  meta?: string;
+  /** Name of a registered icon shown before the label. */
+  icon?: string;
+  /** Shows a chevron at the end of the row: choosing it opens more commands. */
+  submenu?: boolean;
   disabled?: boolean;
 }
 
@@ -43,6 +52,12 @@ export interface PaletteHints {
   navigate: string;
   run: string;
   close: string;
+}
+
+/** One footer hint: its key caps and what they do. */
+export interface PaletteHint {
+  keys: string[];
+  label: string;
 }
 
 const PAGE_JUMP = 6;
@@ -117,6 +132,12 @@ export function matchesCombo(event: KeyboardEvent, combo: string): boolean {
  *
  * @slot - `<option>` and `<optgroup>` elements that declare the commands.
  * @slot footer - Replaces the keyboard hints at the bottom.
+ * @slot search-end - Content at the end of the search row, such as a shortcut hint.
+ *
+ * With `inline` the palette renders in the page flow instead of a dialog,
+ * always open (a launcher panel, or a docs preview). `<option>` children may
+ * carry `data-icon`, `data-description`, `data-meta` and `data-submenu`; with
+ * `value` set (picker mode) the matching command shows a check mark.
  *
  * @csspart dialog - The native `<dialog>` element.
  * @csspart search - The search row.
@@ -127,8 +148,12 @@ export function matchesCombo(event: KeyboardEvent, combo: string): boolean {
  * @csspart shortcut - A command's shortcut hint.
  * @csspart empty - The "no results" message.
  * @csspart hints - The default footer hints.
+ * @csspart footer - The footer row around the hints or the `footer` slot.
+ * @csspart description - A command's secondary text.
+ * @csspart meta - A command's end text.
  *
  * @cssprop [--und-command-palette-width] - Preferred inline size.
+ * @cssprop [--und-command-palette-height] - Fixed block size (default: fits the content).
  * @cssprop [--und-command-palette-search-padding-block] - Block padding of the search row.
  * @cssprop [--und-command-palette-search-padding-inline] - Inline padding of the search row.
  * @cssprop [--und-command-palette-item-radius] - Corner radius of an option.
@@ -148,13 +173,30 @@ export class UndCommandPalette extends UndDialog {
     commands: { attribute: false },
     filter: { attribute: false },
     hints: { attribute: false },
+    hintItems: { attribute: false },
     resultCountLabel: { attribute: false },
     placeholder: {},
     searchLabel: { attribute: 'search-label' },
     emptyLabel: { attribute: 'empty-label' },
     hotkey: { type: Boolean },
     hotkeyCombo: { attribute: 'hotkey-combo' },
+    inline: { type: Boolean, reflect: true },
+    value: {},
   };
+
+  /**
+   * Renders the palette in the page flow, always open, instead of as a modal
+   * dialog. Choosing a command fires `und-select` and keeps it open.
+   * @attr inline
+   */
+  declare inline: boolean;
+
+  /**
+   * The current choice in picker mode: the command with this value shows a
+   * check mark and is active when the palette opens.
+   * @attr value
+   */
+  declare value: string | undefined;
 
   /**
    * The commands, instead of `<option>` children.
@@ -169,6 +211,12 @@ export class UndCommandPalette extends UndDialog {
 
   /** Texts of the footer hints. */
   declare hints: PaletteHints;
+
+  /**
+   * Replaces the footer hints with your own key caps and labels, such as
+   * `[{ keys: ['↵'], label: 'Ask' }]`.
+   */
+  declare hintItems: PaletteHint[] | undefined;
 
   /**
    * Builds the spoken result count ("3 results"), announced as the search
@@ -220,7 +268,8 @@ export class UndCommandPalette extends UndDialog {
     this.label = 'Command palette';
     this.commands = undefined;
     this.filter = defaultPaletteFilter;
-    this.hints = { navigate: 'to navigate', run: 'to run', close: 'to close' };
+    this.hints = { navigate: 'Navigate', run: 'Select', close: 'Close' };
+    this.inline = false;
     this.resultCountLabel = (count) => (count === 1 ? '1 result' : `${count} results`);
     this.placeholder = 'Type a command or search…';
     this.searchLabel = 'Search commands';
@@ -242,7 +291,17 @@ export class UndCommandPalette extends UndDialog {
       subtree: true,
       characterData: true,
       attributes: true,
-      attributeFilter: ['value', 'label', 'disabled', 'data-keywords', 'data-shortcut'],
+      attributeFilter: [
+        'value',
+        'label',
+        'disabled',
+        'data-keywords',
+        'data-shortcut',
+        'data-description',
+        'data-meta',
+        'data-icon',
+        'data-submenu',
+      ],
     });
     document.addEventListener('keydown', this.#onHotkey);
   }
@@ -264,6 +323,10 @@ export class UndCommandPalette extends UndDialog {
         ...(group ? { group: group.label } : {}),
         ...(option.dataset['keywords'] ? { keywords: option.dataset['keywords'] } : {}),
         ...(option.dataset['shortcut'] ? { shortcut: option.dataset['shortcut'] } : {}),
+        ...(option.dataset['description'] ? { description: option.dataset['description'] } : {}),
+        ...(option.dataset['meta'] ? { meta: option.dataset['meta'] } : {}),
+        ...(option.dataset['icon'] ? { icon: option.dataset['icon'] } : {}),
+        ...(option.hasAttribute('data-submenu') ? { submenu: true } : {}),
       };
     });
   }
@@ -278,15 +341,23 @@ export class UndCommandPalette extends UndDialog {
   };
 
   protected override willUpdate(changed: PropertyValues<this>): void {
+    if (this.inline) {
+      this.modal = false;
+      this.open = true;
+    }
     super.willUpdate(changed);
     if (changed.has('open') && this.open) {
       this.#query = '';
       this.#active = -1;
     }
     this.#compute();
-    // Keep an active command, or start on the first one that can run.
+    const chosen =
+      this.value === undefined ? -1 : this.#shown.findIndex((c) => c.value === this.value);
+    if ((changed.has('value') || changed.has('open')) && chosen >= 0) this.#active = chosen;
+    // Keep an active command, or start on the first one that can run. Inline,
+    // nothing is active until the keyboard or pointer picks a command.
     if (this.#shown[this.#active]?.disabled !== false) {
-      this.#active = edgeEnabled(this.#shown, 1);
+      this.#active = this.inline && !this.#query.trim() ? -1 : edgeEnabled(this.#shown, 1);
     }
   }
 
@@ -329,7 +400,10 @@ export class UndCommandPalette extends UndDialog {
       { value: command.value, label: command.label },
       { cancelable: true },
     );
-    if (proceed) this.requestOpen(false, 'select');
+    if (!proceed) return;
+    if (this.inline) {
+      if (this.value !== undefined) this.value = command.value;
+    } else this.requestOpen(false, 'select');
   }
 
   #onInput = (event: Event): void => {
@@ -375,6 +449,7 @@ export class UndCommandPalette extends UndDialog {
   #keepFocus = (event: Event): void => event.preventDefault();
 
   #renderOption(command: PaletteCommand, index: number): TemplateResult {
+    const current = this.value !== undefined && command.value === this.value;
     return html`<div
       id=${optionId(index)}
       part="option"
@@ -382,14 +457,31 @@ export class UndCommandPalette extends UndDialog {
       role="option"
       data-index=${index}
       aria-selected=${index === this.#active ? 'true' : 'false'}
+      aria-current=${current ? 'true' : nothing}
       aria-disabled=${command.disabled ? 'true' : nothing}
       ?data-active=${index === this.#active}
     >
-      <span class="label">${command.label}</span>
-      ${
+      ${command.icon ? iconSvg(command.icon) : nothing}<span class="label"
+        >${command.label}${
+          command.description
+            ? html` <span part="description" class="cmd-description">${command.description}</span>`
+            : nothing
+        }</span
+      >${command.meta ? html`<span part="meta" class="cmd-meta">${command.meta}</span>` : nothing}${
         command.shortcut
-          ? html`<span part="shortcut" class="shortcut">${command.shortcut}</span>`
+          ? html`<span part="shortcut" class="shortcut"
+              >${command.shortcut
+                .split(/\s*\+\s*|\s+/)
+                .filter(Boolean)
+                .map((key) => html`<kbd>${key}</kbd>`)}</span
+            >`
           : nothing
+      }${
+        current
+          ? html`<span class="current" aria-hidden="true"></span>`
+          : command.submenu
+            ? html`<span class="submenu" aria-hidden="true"></span>`
+            : nothing
       }
     </div>`;
   }
@@ -415,6 +507,13 @@ export class UndCommandPalette extends UndDialog {
       );
     }
     return out;
+  }
+
+  protected override render(): TemplateResult {
+    if (!this.inline) return super.render();
+    return html`<div part="dialog" class="dialog" open role="group" aria-labelledby="title">
+      ${this.renderContent()}
+    </div>`;
   }
 
   protected override renderContent(): TemplateResult {
@@ -456,6 +555,7 @@ export class UndCommandPalette extends UndDialog {
           @input=${this.#onInput}
           @keydown=${this.#onKeydown}
         />
+        <slot name="search-end"></slot>
       </div>
       <div
         id="list"
@@ -472,13 +572,22 @@ export class UndCommandPalette extends UndDialog {
       </div>
       <p part="empty" class="empty" aria-hidden="true" ?hidden=${!empty}>${this.emptyLabel}</p>
       <div class="visually-hidden" role="status">${status}</div>
-      <slot name="footer"
-        ><div part="hints" class="hints" aria-hidden="true">
-          <span><kbd>↑</kbd> <kbd>↓</kbd> ${this.hints.navigate}</span>
-          <span><kbd>Enter</kbd> ${this.hints.run}</span>
-          <span><kbd>Esc</kbd> ${this.hints.close}</span>
-        </div></slot
-      >`;
+      <div part="footer" class="cmd-footer">
+        <slot name="footer"
+          ><div part="hints" class="hints" aria-hidden="true">
+            ${(
+              this.hintItems ?? [
+                { keys: ['↑', '↓'], label: this.hints.navigate },
+                { keys: ['↵'], label: this.hints.run },
+                { keys: ['Esc'], label: this.hints.close },
+              ]
+            ).map(
+              (hint) =>
+                html`<span>${hint.keys.map((key) => html`<kbd>${key}</kbd>`)} ${hint.label}</span>`,
+            )}
+          </div></slot
+        >
+      </div>`;
   }
 }
 
