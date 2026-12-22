@@ -484,6 +484,10 @@
       "types": "./dist/chat-message.d.ts",
       "default": "./dist/chat-message.js"
     },
+    "./chat-layout-scroll-button.js": {
+      "types": "./dist/chat-layout-scroll-button.d.ts",
+      "default": "./dist/chat-layout-scroll-button.js"
+    },
     "./chat-composer-drawer.js": {
       "types": "./dist/chat-composer-drawer.d.ts",
       "default": "./dist/chat-composer-drawer.js"
@@ -723,6 +727,7 @@
     "./dist/chat-composer.js",
     "./dist/chat-layout.js",
     "./dist/chat-message.js",
+    "./dist/chat-layout-scroll-button.js",
     "./dist/chat-composer-drawer.js",
     "./dist/chat-send-button.js",
     "./dist/chat-tokenized-text.js",

@@ -549,7 +549,8 @@ export class UndChatMessage extends UndElement {
 
   protected override render(): TemplateResult {
     const strings = this.#t();
-    if (this.composed) return this.#renderComposed(strings);
+    // Astryx composition: `sender` (or a bubble child) means the message only lays out its parts.
+    if (this.composed || this.sender) return this.#renderComposed(strings);
     const empty = this.text === '' && !this.streaming && !this.hasSlotted;
     const classes = ['base', this.hasAvatar ? '' : 'no-avatar'].join(' ');
     return html`<div class=${classes} part="base">

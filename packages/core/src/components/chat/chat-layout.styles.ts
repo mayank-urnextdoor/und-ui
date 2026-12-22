@@ -24,6 +24,11 @@ export const chatLayoutStyles = css`
       display: none;
     }
 
+    /* Its own rule: an unsupported :state() must not void another rule. */
+    :host(:state(list-mode)) {
+      background: transparent;
+    }
+
     .header:not(.has-content) {
       display: none;
     }
@@ -85,7 +90,7 @@ export const chatLayoutStyles = css`
       inset-inline: 0;
       box-sizing: border-box;
       display: inline-flex;
-      gap: var(--und-space-1, 0.25rem);
+      gap: var(--und-space-1-5, 0.375rem);
       align-items: center;
       justify-content: center;
       inline-size: fit-content;
@@ -100,6 +105,7 @@ export const chatLayoutStyles = css`
       color: var(--und-fg-default, #1b1d22);
       font: inherit;
       font-size: var(--und-text-body-sm-size, 0.875rem);
+      font-weight: var(--und-font-weight-medium, 500);
       white-space: nowrap;
       cursor: pointer;
     }
@@ -110,8 +116,8 @@ export const chatLayoutStyles = css`
 
     .jump .icon {
       flex: none;
-      inline-size: var(--und-size-icon-sm, 16px);
-      block-size: var(--und-size-icon-sm, 16px);
+      inline-size: var(--und-size-icon-md, 20px);
+      block-size: var(--und-size-icon-md, 20px);
     }
 
     .jump:not(.expanded) .jump-label {
@@ -193,6 +199,53 @@ export const chatLayoutStyles = css`
     :host([density='spacious']) {
       --_blur-size: 7.5rem;
       --_blur-fade: 3rem;
+    }
+
+    /* With an und-chat-message-list inside, the list owns the spacing. */
+    .scroller.list-mode {
+      padding: 0;
+    }
+
+    .scroller.list-mode .content {
+      flex: 1 0 auto;
+      gap: 0;
+      max-inline-size: none;
+      margin-block-start: 0;
+      padding-block-end: var(--und-space-6, 1.5rem);
+    }
+
+    /* As in Astryx, the dock keeps room for the scroll button above the composer. */
+    .composer.list-mode {
+      padding: 0 var(--und-space-3, 0.75rem) var(--und-space-3, 0.75rem);
+      border-block-start: calc(var(--und-size-element-md, 2rem) + var(--und-space-3, 0.75rem)) solid
+        transparent;
+    }
+
+    .scroller.list-mode ~ .jump {
+      z-index: 2;
+      inset-block-end: calc(var(--und-size-element-md, 2rem) * -1);
+    }
+
+    .composer.list-mode::before {
+      background: none;
+    }
+
+    :host([density='compact']) .composer.list-mode {
+      padding-inline: var(--und-space-2, 0.5rem);
+      padding-block-end: var(--und-space-2, 0.5rem);
+    }
+
+    :host([density='spacious']) .composer.list-mode {
+      padding-inline: var(--und-space-4, 1rem);
+    }
+
+    :host([density='spacious']) .list-mode .content,
+    :host([density='spacious']) .composer.list-mode .dock {
+      max-inline-size: 800px;
+    }
+
+    .composer.list-mode .dock {
+      max-inline-size: none;
     }
 
     .dock {
