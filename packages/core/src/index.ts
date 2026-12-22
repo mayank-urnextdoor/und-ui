@@ -60,6 +60,8 @@ export * from './components/number-input/number-input.js';
 export * from './components/radio-list/radio-list.js';
 export * from './components/segmented-control/segmented-control.js';
 export * from './components/selectable-card/selectable-card.js';
+export * from './components/selectable-card-group/selectable-card-group.js';
+export * from './components/list-input/list-input.js';
 export * from './components/stepper/stepper.js';
 export * from './components/toggle-button-group/toggle-button-group.js';
 export * from './components/toolbar/toolbar.js';

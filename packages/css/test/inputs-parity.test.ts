@@ -37,6 +37,8 @@ import radioCss from '../src/components/radio.css?raw';
 import radioListCss from '../src/components/radio-list.css?raw';
 import segmentedCss from '../src/components/segmented-control.css?raw';
 import selectableCardCss from '../src/components/selectable-card.css?raw';
+import selectableCardGroupCss from '../src/components/selectable-card-group.css?raw';
+import listInputCss from '../src/components/list-input.css?raw';
 import stepperCss from '../src/components/stepper.css?raw';
 import textFieldCss from '../src/components/text-field.css?raw';
 import toolbarCss from '../src/components/toolbar.css?raw';
@@ -47,6 +49,8 @@ import numberInputTs from '../../core/src/components/number-input/number-input.s
 import radioListTs from '../../core/src/components/radio-list/radio-list.styles.ts?raw';
 import segmentedTs from '../../core/src/components/segmented-control/segmented-control.styles.ts?raw';
 import selectableCardTs from '../../core/src/components/selectable-card/selectable-card.styles.ts?raw';
+import selectableCardGroupTs from '../../core/src/components/selectable-card-group/selectable-card-group.styles.ts?raw';
+import listInputTs from '../../core/src/components/list-input/list-input.styles.ts?raw';
 import stepperStylesTs from '../../core/src/components/stepper/stepper.styles.ts?raw';
 import buttonGroupTs from '../../core/src/components/button-group/button-group.ts?raw';
 import toolbarTs from '../../core/src/components/toolbar/toolbar.ts?raw';
@@ -63,6 +67,8 @@ const PAIRS = {
   'radio-list': [radioListCss, fromModule(radioListTs)],
   'segmented-control': [segmentedCss, fromModule(segmentedTs)],
   'selectable-card': [selectableCardCss, fromModule(selectableCardTs)],
+  'selectable-card-group': [selectableCardGroupCss, fromModule(selectableCardGroupTs)],
+  'list-input': [listInputCss, fromModule(listInputTs)],
 } as const;
 
 const normalise = (css: string): string =>

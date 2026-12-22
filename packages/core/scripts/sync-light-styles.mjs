@@ -61,6 +61,11 @@ export const LIGHT_STYLES = {
     'src/components/selectable-card/selectable-card.styles.ts',
     'selectableCardStyles',
   ],
+  'selectable-card-group.css': [
+    'src/components/selectable-card-group/selectable-card-group.styles.ts',
+    'selectableCardGroupStyles',
+  ],
+  'list-input.css': ['src/components/list-input/list-input.styles.ts', 'listInputStyles'],
   'form-layout.css': ['src/components/form-layout/form-layout.styles.ts', 'formLayoutStyles'],
   'date-field.css': ['src/components/shared/date-field.styles.ts', 'dateFieldStyles'],
 };

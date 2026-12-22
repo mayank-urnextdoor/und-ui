@@ -46,6 +46,8 @@ export * from './number-input.js';
 export * from './radio-list.js';
 export * from './segmented-control.js';
 export * from './selectable-card.js';
+export * from './selectable-card-group.js';
+export * from './list-input.js';
 export * from './stepper.js';
 export * from './toggle-button-group.js';
 export * from './toolbar.js';
