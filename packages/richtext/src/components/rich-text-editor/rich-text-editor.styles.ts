@@ -11,21 +11,29 @@ export const editorStyles = css`
     :host {
       display: block;
       color: var(--und-fg-default, #23252c);
-      font-size: var(--und-text-body-md-size, 1rem);
-      line-height: var(--und-text-body-md-lh, 1.5);
+      font-size: var(--und-text-body-sm-size, 0.875rem);
+      line-height: 1.4286;
     }
 
     :host([hidden]) {
       display: none;
     }
 
+    .head {
+      margin-block-end: var(--und-space-1, 0.25rem);
+    }
+
+    .head[hidden] {
+      display: none;
+    }
+
     .frame {
-      --_border: var(--und-border-control, #898c96);
+      --_border: var(--und-border-default, #d4d4d4);
 
       display: flex;
       flex-direction: column;
       border: var(--und-border-width, 1px) solid var(--_border);
-      border-radius: var(--und-shape-control, 0.375rem);
+      border-radius: var(--und-radius-element, 0.625rem);
       background: var(--und-bg-surface, #fff);
       transition: border-color var(--und-motion-hover, 130ms) ease;
     }
@@ -60,21 +68,20 @@ export const editorStyles = css`
 
     .sep {
       inline-size: var(--und-border-width, 1px);
-      block-size: 1.25rem;
-      margin-inline: var(--und-space-1, 0.25rem);
+      block-size: 1.75rem;
       background: var(--und-border-subtle, #dcdee5);
     }
 
     .tool {
       display: inline-grid;
       place-items: center;
-      inline-size: 2rem;
-      block-size: 2rem;
+      inline-size: 1.75rem;
+      block-size: 1.75rem;
       padding: 0;
       border: 0;
-      border-radius: var(--und-radius-sm, 0.25rem);
+      border-radius: var(--und-radius-element, 0.625rem);
       background: transparent;
-      color: var(--und-fg-muted, #62646e);
+      color: var(--und-fg-default, #23252c);
       cursor: pointer;
       transition:
         background-color var(--und-motion-hover, 130ms) ease,
@@ -110,6 +117,50 @@ export const editorStyles = css`
 
     .tool:disabled {
       cursor: not-allowed;
+    }
+
+    .tool[aria-disabled='true'] {
+      color: var(--und-fg-disabled, #a5a5a5);
+      cursor: default;
+    }
+
+    /* The block-type picker: a native select drawn like a toolbar button. */
+    .block-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .tool.block {
+      display: inline-flex;
+      inline-size: auto;
+      padding-inline: 2rem 2.25rem;
+      field-sizing: content;
+      font: inherit;
+      font-weight: var(--und-font-weight-medium, 500);
+      appearance: none;
+    }
+
+    .block-wrap svg {
+      position: absolute;
+      inline-size: var(--und-size-icon-sm, 1rem);
+      block-size: var(--und-size-icon-sm, 1rem);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    .block-wrap .pilcrow {
+      inset-inline-start: 0.75rem;
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
+    }
+
+    .block-wrap .caret {
+      inset-inline-end: 0.75rem;
     }
 
     .link-form {
@@ -195,24 +246,36 @@ export const contentStyles = css`
   @layer und.components {
     .und-rte__label {
       display: block;
-      margin-block-end: var(--und-field-gap, 0.375rem);
-      color: var(--und-fg-default, #23252c);
+      color: var(--und-fg-muted, #474747);
       font-size: var(--und-text-label-md-size, 0.875rem);
-      font-weight: var(--und-font-weight-semibold, 600);
-      line-height: var(--und-text-label-md-lh, 1.25rem);
+      font-weight: var(--und-font-weight-medium, 500);
+      line-height: 1.25rem;
     }
 
-    .und-rte__label[hidden] {
+    .und-rte__description {
+      display: block;
+      color: var(--und-fg-muted, #474747);
+      font-size: var(--und-text-caption-size, 0.75rem);
+      line-height: 1.25rem;
+    }
+
+    .und-rte__label:not([hidden]) ~ .und-rte__description,
+    .und-rte__label:not([hidden]) {
+      margin-block-end: 0;
+    }
+
+    .und-rte__label[hidden],
+    .und-rte__description[hidden] {
       display: none;
     }
 
     .und-rte__content {
-      box-sizing: border-box;
+      box-sizing: content-box;
       min-block-size: var(--und-rich-text-min-height, 8rem);
       max-block-size: var(--und-rich-text-max-height, none);
       overflow-y: auto;
-      padding-block: var(--und-space-2, 0.5rem);
-      padding-inline: var(--und-space-3, 0.75rem);
+      padding-block: var(--und-space-1, 0.25rem);
+      padding-inline: var(--und-space-2, 0.5rem);
       outline: none;
       overflow-wrap: anywhere;
       white-space: pre-wrap;

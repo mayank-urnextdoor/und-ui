@@ -23,6 +23,10 @@ export interface RichTextStrings {
   link: string;
   heading2: string;
   heading3: string;
+  paragraph: string;
+  blockType: string;
+  undo: string;
+  redo: string;
   bulletList: string;
   numberedList: string;
   quote: string;
@@ -44,6 +48,10 @@ const strings: RichTextStrings = {
   link: 'Link',
   heading2: 'Heading',
   heading3: 'Subheading',
+  paragraph: 'Paragraph',
+  blockType: 'Text style',
+  undo: 'Undo',
+  redo: 'Redo',
   bulletList: 'Bulleted list',
   numberedList: 'Numbered list',
   quote: 'Quote',
@@ -64,6 +72,8 @@ export function setRichTextStrings(next: Partial<RichTextStrings>): void {
 }
 
 type Tool =
+  | 'undo'
+  | 'redo'
   | 'bold'
   | 'italic'
   | 'underline'
@@ -78,6 +88,8 @@ type Tool =
 
 // Icon paths from Lucide (ISC licence), 24px grid, 2px stroke.
 const ICONS: Record<Tool, string> = {
+  undo: 'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11',
+  redo: 'm15 14 5-5-5-5M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13',
   bold: 'M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8',
   italic: 'M19 4h-9M14 20H5M15 4 9 20',
   underline: 'M6 4v6a6 6 0 0 0 12 0V4M4 20h16',
@@ -92,15 +104,29 @@ const ICONS: Record<Tool, string> = {
     'M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2zM5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z',
 };
 
-/** Toolbar groups, separated visually. */
-const GROUPS: Tool[][] = [
-  ['bold', 'italic', 'underline', 'strike', 'code'],
-  ['link'],
-  ['h2', 'h3', 'quote'],
-  ['ul', 'ol'],
+/** Toolbar groups, separated visually (the block-type picker is its own group). */
+const GROUPS: (Tool | 'block')[][] = [
+  ['undo', 'redo'],
+  ['block'],
+  ['bold', 'italic', 'underline', 'strike', 'code', 'link'],
 ];
 
+/** Block types in the picker: a value is a block tool, or `p` for a paragraph. */
+const BLOCKS: ['p' | Tool, keyof RichTextStrings][] = [
+  ['p', 'paragraph'],
+  ['h2', 'heading2'],
+  ['h3', 'heading3'],
+  ['quote', 'quote'],
+  ['ul', 'bulletList'],
+  ['ol', 'numberedList'],
+];
+
+const PILCROW = 'M13 4v16M17 4v16M19 4H9.5a4.5 4.5 0 0 0 0 9H13';
+const CARET = 'm6 9 6 6 6-6';
+
 const LABEL: Record<Tool, keyof RichTextStrings> = {
+  undo: 'undo',
+  redo: 'redo',
   bold: 'bold',
   italic: 'italic',
   underline: 'underline',
@@ -115,6 +141,8 @@ const LABEL: Record<Tool, keyof RichTextStrings> = {
 };
 
 const SHORTCUT: Partial<Record<Tool, string>> = {
+  undo: 'Control+Z',
+  redo: 'Control+Shift+Z',
   bold: 'Control+B',
   italic: 'Control+I',
   underline: 'Control+U',
@@ -190,6 +218,7 @@ export class UndRichTextEditor extends UndElement {
 
   static override properties = {
     label: {},
+    description: {},
     placeholder: {},
     name: { reflect: true },
     markdownName: { attribute: 'markdown-name' },
@@ -205,6 +234,12 @@ export class UndRichTextEditor extends UndElement {
    * @attr label
    */
   declare label: string | undefined;
+
+  /**
+   * Help text under the label (read as the editing area's description).
+   * @attr description
+   */
+  declare description: string | undefined;
 
   /**
    * Text shown while the editor is empty.
@@ -250,6 +285,9 @@ export class UndRichTextEditor extends UndElement {
 
   #editor: HTMLElement | undefined;
   #labelEl: HTMLElement | undefined;
+  #descEl: HTMLElement | undefined;
+  /** True once the content was edited, so undo and redo have something to do. */
+  #canUndo = false;
   #value = '';
   #default: string | undefined;
   #range: Range | undefined;
@@ -328,6 +366,10 @@ export class UndRichTextEditor extends UndElement {
     label.id = `${this.#id}-label`;
     label.slot = 'label';
     label.addEventListener('click', () => this.focus());
+    const desc = document.createElement('div');
+    desc.className = 'und-rte__description';
+    desc.id = `${this.#id}-description`;
+    desc.slot = 'label';
     const editor = document.createElement('div');
     editor.className = 'und-rte__content';
     editor.id = `${this.#id}-content`;
@@ -343,8 +385,9 @@ export class UndRichTextEditor extends UndElement {
     editor.addEventListener('blur', this.#onBlur);
     // Existing children are author content: keep their safe parts as the initial value.
     const initial = this.hasChildNodes() && !this.#value ? sanitizeNode(this) : undefined;
-    this.replaceChildren(label, editor);
+    this.replaceChildren(label, desc, editor);
     this.#labelEl = label;
+    this.#descEl = desc;
     this.#editor = editor;
     if (initial) {
       editor.append(initial);
@@ -393,6 +436,12 @@ export class UndRichTextEditor extends UndElement {
     this.#labelEl.hidden = !this.label;
     if (!this.label) editor.removeAttribute('aria-labelledby');
     else editor.setAttribute('aria-labelledby', this.#labelEl.id);
+    if (this.#descEl) {
+      this.#descEl.textContent = this.description ?? '';
+      this.#descEl.hidden = !this.description;
+      if (this.description) editor.setAttribute('aria-describedby', this.#descEl.id);
+      else editor.removeAttribute('aria-describedby');
+    }
     if (
       changed.has('required') ||
       changed.has('name') ||
@@ -577,6 +626,10 @@ export class UndRichTextEditor extends UndElement {
     document.execCommand('defaultParagraphSeparator', false, 'p');
     const active = this.#activeTools(range);
     switch (tool) {
+      case 'undo':
+      case 'redo':
+        if (this.#canUndo) this.#exec(tool);
+        break;
       case 'bold':
       case 'italic':
       case 'underline':
@@ -774,6 +827,10 @@ export class UndRichTextEditor extends UndElement {
 
   #onInput = (event: Event): void => {
     const e = event as InputEvent;
+    if (!this.#canUndo) {
+      this.#canUndo = true;
+      this.requestUpdate();
+    }
     if (e.inputType === 'insertText' && e.data) {
       if (e.data === ' ') {
         if (this.#blockShortcut()) return;
@@ -1003,6 +1060,51 @@ export class UndRichTextEditor extends UndElement {
     }
   };
 
+  #onBlockChange = (event: Event): void => {
+    const value = (event.target as HTMLSelectElement).value as 'p' | Tool;
+    const range = this.#restore();
+    if (!range) return;
+    document.execCommand('defaultParagraphSeparator', false, 'p');
+    const active = this.#activeTools(range);
+    // Leave a list or quote first, so the new block type replaces it.
+    if (active.has('ul') && value !== 'ul') this.#exec('insertUnorderedList');
+    else if (active.has('ol') && value !== 'ol') this.#exec('insertOrderedList');
+    if (active.has('quote') && value !== 'quote') this.#exec('outdent');
+    if (value === 'ul' && !active.has('ul')) this.#exec('insertUnorderedList');
+    else if (value === 'ol' && !active.has('ol')) this.#exec('insertOrderedList');
+    else if (value !== 'ul' && value !== 'ol')
+      this.#exec('formatBlock', `<${value === 'quote' ? 'blockquote' : value}>`);
+    this.#afterChange(true);
+    this.#onSelectionChange();
+  };
+
+  #renderBlock(index: number): TemplateResult {
+    const current =
+      BLOCKS.find(([value]) => value !== 'p' && this.#active.has(value as Tool))?.[0] ?? 'p';
+    const off = this.disabled || this.readOnly || this.#fieldsetDisabled;
+    return html`<span class="block-wrap">
+      <svg class="pilcrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        ${svg`<path d=${PILCROW}></path>`}
+      </svg>
+      <select
+        class="tool block"
+        part="block-select"
+        aria-label=${strings.blockType}
+        ?disabled=${off}
+        @focus=${() => (this.#focusIndex = index)}
+        @change=${this.#onBlockChange}
+      >
+        ${BLOCKS.map(
+          ([value, key]) =>
+            html`<option value=${value} ?selected=${value === current}>${strings[key]}</option>`,
+        )}
+      </select>
+      <svg class="caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        ${svg`<path d=${CARET}></path>`}
+      </svg>
+    </span>`;
+  }
+
   #renderTool(tool: Tool, index: number): TemplateResult {
     const name = strings[LABEL[tool]];
     const pressed = tool === 'link' ? this.#linkOpen : this.#active.has(tool);
@@ -1013,7 +1115,8 @@ export class UndRichTextEditor extends UndElement {
       part="button"
       data-tool=${tool}
       aria-label=${name}
-      aria-pressed=${tool === 'link' ? nothing : String(pressed)}
+      aria-pressed=${tool === 'link' || tool === 'undo' || tool === 'redo' ? nothing : String(pressed)}
+      aria-disabled=${(tool === 'undo' || tool === 'redo') && !this.#canUndo ? 'true' : nothing}
       aria-expanded=${tool === 'link' ? String(this.#linkOpen) : nothing}
       aria-keyshortcuts=${SHORTCUT[tool] ?? nothing}
       title=${name}
@@ -1073,7 +1176,9 @@ export class UndRichTextEditor extends UndElement {
 
   protected override render(): TemplateResult {
     let index = 0;
-    return html`<slot name="label"></slot>
+    return html`<div class="head" ?hidden=${!this.label && !this.description}>
+        <slot name="label"></slot>
+      </div>
       <div class="frame">
         ${
           this.noToolbar
@@ -1088,7 +1193,11 @@ export class UndRichTextEditor extends UndElement {
                 ${GROUPS.map(
                   (group, g) =>
                     html`${g > 0 ? html`<span class="sep" aria-hidden="true"></span>` : nothing}
-                    ${group.map((tool) => this.#renderTool(tool, index++))}`,
+                    ${group.map((tool) =>
+                      tool === 'block'
+                        ? this.#renderBlock(index++)
+                        : this.#renderTool(tool, index++),
+                    )}`,
                 )}
               </div>`
         }
