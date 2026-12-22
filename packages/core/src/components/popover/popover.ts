@@ -4,7 +4,7 @@ import { installInvokerCommands } from '../../utils/invoker-commands.js';
 import { UndElement, warnOnce } from '../../base/UndElement.js';
 import { DismissableLayerController } from '../../controllers/dismissable-layer.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
-import { PositionerController } from '../../controllers/positioner.js';
+import { PositionerController, type Placement } from '../../controllers/positioner.js';
 import { containsComposed, deepActiveElement, isServer } from '../../utils/ssr-safe.js';
 import {
   animationsSettled,
@@ -16,8 +16,16 @@ import {
 } from '../../internal/overlay.js';
 import { popoverStyles } from './popover.styles.js';
 
-/** Side, plus an optional `-start`/`-end` alignment (logical in RTL). */
+/**
+ * Side, plus an alignment: a bare side aligns the popover with the trigger's
+ * start edge (Astryx), `-end` with its end edge, `-center` centres it. Start
+ * and end are logical in RTL.
+ */
 export type PopoverPlacement =
+  | 'top-center'
+  | 'bottom-center'
+  | 'left-center'
+  | 'right-center'
   | 'top'
   | 'top-start'
   | 'top-end'
@@ -42,6 +50,12 @@ function syncWidth(host: HTMLElement, property: string, width: string | undefine
 }
 
 type ToggleEventLike = Event & { newState?: string; source?: Element | null };
+
+/** A bare side starts at the trigger's start edge; `-center` is the positioner's centred side. */
+function toPositionerPlacement(placement: PopoverPlacement): Placement {
+  if (placement.endsWith('-center')) return placement.slice(0, -7) as Placement;
+  return (placement.includes('-') ? placement : `${placement}-start`) as Placement;
+}
 
 /**
  * A non-modal floating panel anchored to a trigger, built on the Popover API:
@@ -101,7 +115,9 @@ export class UndPopover extends UndElement {
 
   /**
    * Preferred side and alignment relative to the trigger. It flips when there
-   * is not enough room. `-start`/`-end` follow the text direction.
+   * is not enough room. A bare side (`bottom`) lines the popover up with the
+   * trigger's start edge, `-end` with its end edge and `-center` centres it;
+   * start and end follow the text direction.
    * @attr placement
    */
   declare placement: PopoverPlacement;
@@ -160,7 +176,7 @@ export class UndPopover extends UndElement {
       getFloating: () => host,
       getDirection: () => host.#locale.dir,
       get placement() {
-        return host.placement;
+        return toPositionerPlacement(host.placement);
       },
       get offset() {
         return host.offset;
