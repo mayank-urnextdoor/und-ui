@@ -325,7 +325,10 @@ describe('und-menu', () => {
     expect(edit!.getAttribute('aria-description')).toBe('Modify this item');
     const description = edit!.shadowRoot!.querySelector<HTMLElement>('[part="description"]')!;
     expect(description.textContent).toBe('Modify this item');
-    expect(remove!.getBoundingClientRect().top - edit!.getBoundingClientRect().bottom).toBeCloseTo(2, 0);
+    expect(remove!.getBoundingClientRect().top - edit!.getBoundingClientRect().bottom).toBeCloseTo(
+      2,
+      0,
+    );
     expect(getComputedStyle(remove!).color).not.toBe(getComputedStyle(edit!).color);
   });
 });

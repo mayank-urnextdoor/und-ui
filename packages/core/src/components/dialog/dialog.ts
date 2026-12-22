@@ -503,7 +503,8 @@ export class UndDialog extends UndElement {
 
   /** The close button; `variant="alert"` and `no-close-button` omit it. */
   protected renderCloseButton(): TemplateResult | typeof nothing {
-    if (this.noCloseButton || this.variant === 'alert' || this.purpose === 'required') return nothing;
+    if (this.noCloseButton || this.variant === 'alert' || this.purpose === 'required')
+      return nothing;
     return html`<button
       type="button"
       part="close-button"

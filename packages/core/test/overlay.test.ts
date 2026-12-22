@@ -14,7 +14,13 @@ const body = html`<div style="inline-size:320px;block-size:180px;background:#888
   <div slot="content"><button type="button">Quick view</button></div>`;
 
 const mount = (
-  options: { position?: string; align?: string; showOn?: string; open?: string; scrim?: string } = {},
+  options: {
+    position?: string;
+    align?: string;
+    showOn?: string;
+    open?: string;
+    scrim?: string;
+  } = {},
 ) =>
   fixture<UndOverlay>(
     html`<und-overlay
@@ -71,7 +77,10 @@ describe('und-overlay', () => {
 
   it('keeps an author data-und-mode on the content', async () => {
     const el = await fixture<UndOverlay>(
-      html`<und-overlay><div></div><div slot="content" data-und-mode="light">x</div></und-overlay>`,
+      html`<und-overlay
+        ><div></div>
+        <div slot="content" data-und-mode="light">x</div></und-overlay
+      >`,
     );
     expect(el.querySelector('[slot="content"]')!.getAttribute('data-und-mode')).toBe('light');
   });

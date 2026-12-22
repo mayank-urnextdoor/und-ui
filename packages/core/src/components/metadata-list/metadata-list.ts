@@ -113,10 +113,9 @@ export class UndMetadataList extends UndElement {
       }
 
       :host([layout='inline']) .list {
-        grid-template-columns: minmax(
-            auto,
-            var(--und-metadata-list-label-width, max-content)
-          ) minmax(0, 1fr);
+        grid-template-columns:
+          minmax(auto, var(--und-metadata-list-label-width, max-content))
+          minmax(0, 1fr);
         gap: var(--und-metadata-list-gap, var(--und-space-2, 0.5rem)) var(--und-space-4, 1rem);
       }
 

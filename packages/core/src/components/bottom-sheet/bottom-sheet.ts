@@ -155,7 +155,11 @@ export class UndBottomSheet extends UndDrawer {
       const named = ['hug', 'capped', 'tall'].includes(this.height ?? '');
       const value = named ? '' : String(this.height ?? '').trim();
       if (!value) this.style.removeProperty('--und-drawer-size');
-      else this.style.setProperty('--und-drawer-size', /^\d+(\.\d+)?$/.test(value) ? `${value}px` : value);
+      else
+        this.style.setProperty(
+          '--und-drawer-size',
+          /^\d+(\.\d+)?$/.test(value) ? `${value}px` : value,
+        );
     }
     if (changed.has('open') && this.open) this.#applySnap(false);
     else if (changed.has('snap') || changed.has('snapPoints')) this.#applySnap(this.open);

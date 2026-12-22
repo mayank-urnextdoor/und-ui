@@ -432,7 +432,9 @@ describe('und-drawer', () => {
 
   it('purpose sets dismissal: form keeps the backdrop, required has no close button and ignores Escape', async () => {
     const form = await fixture<UndDialog>(
-      html`<und-dialog label="Edit" purpose="form"><button type="button">Save</button></und-dialog>`,
+      html`<und-dialog label="Edit" purpose="form"
+        ><button type="button">Save</button></und-dialog
+      >`,
     );
     await openDialog(form);
     clickBackdrop(form);
@@ -441,7 +443,9 @@ describe('und-drawer', () => {
     expect(form.open).toBe(false);
 
     const required = await fixture<UndDialog>(
-      html`<und-dialog label="Accept" purpose="required"><button type="button">OK</button></und-dialog>`,
+      html`<und-dialog label="Accept" purpose="required"
+        ><button type="button">OK</button></und-dialog
+      >`,
     );
     await openDialog(required);
     expect(required.shadowRoot!.querySelector('.close')).toBeNull();

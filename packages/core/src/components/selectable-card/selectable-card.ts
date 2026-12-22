@@ -10,16 +10,7 @@ import { selectableCardStyles } from './selectable-card.styles.js';
 export type SelectableCardType = 'checkbox' | 'radio';
 export type SelectableCardElevation = 'none' | 'low' | 'med' | 'high';
 export type SelectableCardColor =
-  | 'blue'
-  | 'cyan'
-  | 'green'
-  | 'orange'
-  | 'pink'
-  | 'purple'
-  | 'red'
-  | 'teal'
-  | 'yellow'
-  | 'gray';
+  'blue' | 'cyan' | 'green' | 'orange' | 'pink' | 'purple' | 'red' | 'teal' | 'yellow' | 'gray';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
