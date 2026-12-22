@@ -10,6 +10,8 @@ export const tableStyles = css`
   @layer und.components {
     :host {
       display: block;
+      /* Fills its container even in a centring flex parent, as Astryx's wrapper does. */
+      min-inline-size: 100%;
       max-inline-size: 100%;
     }
 
@@ -22,16 +24,14 @@ export const tableStyles = css`
       max-block-size: var(--und-table-max-height, none);
       overflow: auto;
       overscroll-behavior-inline: contain;
+    }
+
+    /* framed: the rounded card around the table (the pre-0.5 default). */
+    :host([framed]:not([bare])) .scroll {
       border: var(--und-border-width, 1px) solid
         var(--und-table-border-color, var(--und-border-subtle, #d9dce1));
       border-radius: var(--und-table-radius, var(--und-radius-container, 0.75rem));
       background: var(--und-bg-surface, #fff);
-    }
-
-    :host([bare]) .scroll {
-      border-width: 0;
-      border-radius: 0;
-      background: transparent;
     }
 
     .selection {
@@ -82,6 +82,11 @@ export const tableStyles = css`
  */
 export const tableLightStyles = css`
   @layer und.components {
+    /* In a card the table bleeds to the card edges; its outer columns keep the card's inset. */
+    :where(und-card) > und-table {
+      --und-table-edge-inline: var(--und-card-padding, var(--und-space-3, 0.75rem));
+    }
+
     :where(und-table) > table {
       box-sizing: border-box;
       inline-size: 100%;
@@ -106,16 +111,15 @@ export const tableLightStyles = css`
       padding-inline: var(--und-table-cell-padding-inline, 0.75rem);
       border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dce1);
       text-align: start;
-      vertical-align: top;
+      vertical-align: middle;
     }
 
     :where(und-table) > table > thead > tr > th {
-      border-block-end-color: var(--und-border-default, #b9bec6);
       background: var(--und-table-header-bg, transparent);
       color: var(--und-fg-muted, #4a5059);
       font-size: var(--und-text-label-md-size, 0.875rem);
       font-weight: var(--und-font-weight-semibold, 600);
-      vertical-align: bottom;
+      vertical-align: middle;
     }
 
     :where(und-table[density='compact']) > table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
@@ -137,7 +141,7 @@ export const tableLightStyles = css`
     }
 
     :where(und-table[striped]) > table > tbody > tr:nth-child(even) > :is(th, td) {
-      background: var(--und-table-stripe-bg, var(--und-bg-muted, #f4f5f7));
+      background: var(--und-table-stripe-bg, var(--und-bg-subtle, #f1f1f1));
     }
 
     :where(und-table) > table > tbody > tr[data-selected] > :is(th, td) {
@@ -163,7 +167,7 @@ export const tableLightStyles = css`
 
     @media (hover: hover) {
       :where(und-table[hoverable]) > table > tbody > tr:hover:not([data-selected]) > :is(th, td) {
-        background: var(--und-table-row-hover-bg, var(--und-bg-muted, #f4f5f7));
+        background: var(--und-table-row-hover-bg, var(--und-bg-hover, #0000000d));
       }
     }
 
@@ -182,12 +186,10 @@ export const tableLightStyles = css`
 
     :where(und-table) > table > thead > tr > th[aria-sort] > button {
       box-sizing: border-box;
-      display: flex;
-      gap: 0.5em;
+      display: inline-flex;
+      gap: var(--und-space-1, 0.25rem);
       align-items: center;
-      justify-content: space-between;
-      inline-size: 100%;
-      min-block-size: var(--und-target-min, 24px);
+      max-inline-size: 100%;
       margin: 0;
       padding: 0;
       border: 0;
@@ -196,11 +198,33 @@ export const tableLightStyles = css`
       color: inherit;
       font: inherit;
       text-align: start;
+      vertical-align: top;
       cursor: pointer;
+    }
+
+    :where(und-table) > table > thead > tr > th[aria-sort] > button > [data-und-sort-icon] {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      border-radius: var(--und-radius-control, 0.625rem);
+      color: var(--und-fg-subtle, #7a7a7a);
       transition: background-color var(--und-duration-fast, 120ms) ease;
     }
 
-    :where(und-table) > table > thead > tr > th[aria-sort] > button:hover {
+    :where(und-table)
+      > table
+      > thead
+      > tr
+      > th:is([aria-sort='ascending'], [aria-sort='descending'])
+      > button
+      > [data-und-sort-icon] {
+      color: var(--und-fg-default, #1b1d21);
+    }
+
+    :where(und-table) > table > thead > tr > th[aria-sort] > button:hover > [data-und-sort-icon] {
       background: var(--und-bg-hover, #e3e5e9);
     }
 
@@ -209,27 +233,56 @@ export const tableLightStyles = css`
       outline-offset: var(--und-focus-ring-offset, 2px);
     }
 
-    :where(und-table) > table > thead > tr > th[aria-sort] > button::after {
-      flex: none;
-      inline-size: 0.4em;
-      block-size: 0.4em;
-      margin-block-start: 0.35em;
-      border-block-end: 2px solid currentcolor;
-      border-inline-end: 2px solid currentcolor;
-      opacity: 0.35;
-      transform: rotate(45deg);
-      content: '';
+    /* Alignment per cell (numbers at the end), as the Astryx column align. */
+    :where(und-table) > table > :is(thead, tbody, tfoot) > tr > [data-align='end'] {
+      text-align: end;
     }
 
-    :where(und-table) > table > thead > tr > th[aria-sort='ascending'] > button::after {
-      margin-block: 0.35em 0;
-      opacity: 1;
-      transform: rotate(225deg);
+    :where(und-table)
+      > table
+      > :is(thead, tbody, tfoot)
+      > tr:is([data-valign='top'], :not([data-valign]))
+      > [data-valign='top'],
+    :where(und-table) > table > :is(thead, tbody, tfoot) > tr[data-valign='top'] > * {
+      vertical-align: top;
     }
 
-    :where(und-table) > table > thead > tr > th[aria-sort='descending'] > button::after {
-      margin-block: 0 0.35em;
-      opacity: 1;
+    :where(und-table) > table > :is(thead, tbody, tfoot) > tr > [data-align='center'] {
+      text-align: center;
+    }
+
+    /* The outer columns pad to the container's inset (8px on their own; a card sets its padding). */
+    :where(und-table) > table > :is(thead, tbody, tfoot) > tr > :is(th, td):first-child {
+      padding-inline-start: var(--und-table-edge-inline, var(--und-space-2, 0.5rem));
+    }
+
+    :where(und-table) > table > :is(thead, tbody, tfoot) > tr > :is(th, td):last-child {
+      padding-inline-end: var(--und-table-edge-inline, var(--und-space-2, 0.5rem));
+    }
+
+    /* Rich cell content sits at the top of the line box, so a 20px badge does not grow the row. */
+    :where(und-table)
+      > table
+      > :is(thead, tbody, tfoot)
+      > tr
+      > :is(th, td)
+      > :is(und-badge, und-avatar, und-icon) {
+      vertical-align: top;
+    }
+
+    /* Small icon buttons in a header (filter, column menu) are 20px, like the sort control. */
+    :where(und-table) > table > thead > tr > th und-icon-button[size='sm'] {
+      --und-icon-button-size-sm: 1.25rem;
+    }
+
+    /* A selection column is as narrow as its checkbox. */
+    :where(und-table)
+      > table
+      > :is(thead, tbody, tfoot)
+      > tr
+      > :is(th, td):has(> :is([data-select-row], [data-select-all])) {
+      inline-size: 1.25rem;
+      padding-inline: var(--und-space-2, 0.5rem);
     }
 
     :where(und-table[sticky-first-column])
@@ -252,7 +305,7 @@ export const tableLightStyles = css`
       > tr:is([data-level='2'], [aria-level='2'])
       > [data-tree-cell] {
       padding-inline-start: calc(
-        var(--und-table-cell-padding-inline, 0.75rem) + var(--und-table-indent, 1.25rem)
+        var(--und-table-edge-inline, var(--und-space-2, 0.5rem)) + var(--und-table-indent, 1rem)
       );
     }
 
@@ -262,7 +315,7 @@ export const tableLightStyles = css`
       > tr:is([data-level='3'], [aria-level='3'])
       > [data-tree-cell] {
       padding-inline-start: calc(
-        var(--und-table-cell-padding-inline, 0.75rem) + 2 * var(--und-table-indent, 1.25rem)
+        var(--und-table-edge-inline, var(--und-space-2, 0.5rem)) + 2 * var(--und-table-indent, 1rem)
       );
     }
 
@@ -272,7 +325,7 @@ export const tableLightStyles = css`
       > tr:is([data-level='4'], [aria-level='4'])
       > [data-tree-cell] {
       padding-inline-start: calc(
-        var(--und-table-cell-padding-inline, 0.75rem) + 3 * var(--und-table-indent, 1.25rem)
+        var(--und-table-edge-inline, var(--und-space-2, 0.5rem)) + 3 * var(--und-table-indent, 1rem)
       );
     }
 
@@ -282,7 +335,7 @@ export const tableLightStyles = css`
       > tr:is([data-level='5'], [aria-level='5'])
       > [data-tree-cell] {
       padding-inline-start: calc(
-        var(--und-table-cell-padding-inline, 0.75rem) + 4 * var(--und-table-indent, 1.25rem)
+        var(--und-table-edge-inline, var(--und-space-2, 0.5rem)) + 4 * var(--und-table-indent, 1rem)
       );
     }
 
@@ -292,11 +345,11 @@ export const tableLightStyles = css`
       > tr:is([data-level='6'], [aria-level='6'])
       > [data-tree-cell] {
       padding-inline-start: calc(
-        var(--und-table-cell-padding-inline, 0.75rem) + 5 * var(--und-table-indent, 1.25rem)
+        var(--und-table-edge-inline, var(--und-space-2, 0.5rem)) + 5 * var(--und-table-indent, 1rem)
       );
     }
 
-    :where(und-table) > table button[data-expand] {
+    :where(und-table) > table :is(button[data-expand], button[data-expand-all]) {
       box-sizing: border-box;
       display: inline-flex;
       align-items: center;
@@ -304,41 +357,54 @@ export const tableLightStyles = css`
       inline-size: var(--und-target-min, 24px);
       block-size: var(--und-target-min, 24px);
       margin: 0;
-      margin-inline-end: 0.25rem;
+      margin-inline-end: var(--und-space-1, 0.25rem);
       padding: 0;
       border: 0;
-      border-radius: var(--und-radius-control, 0.375rem);
+      border-radius: var(--und-radius-control-sm, 0.375rem);
       background: transparent;
-      color: inherit;
+      color: var(--und-fg-subtle, #7a7a7a);
       font: inherit;
       vertical-align: middle;
       cursor: pointer;
     }
 
-    :where(und-table) > table button[data-expand]:hover {
+    :where(und-table) > table :is(button[data-expand], button[data-expand-all]):hover {
       background: var(--und-bg-hover, #e3e5e9);
     }
 
-    :where(und-table) > table button[data-expand]:focus-visible {
+    :where(und-table) > table :is(button[data-expand], button[data-expand-all]):focus-visible {
       outline: var(--und-focus-ring-width, 2px) solid var(--und-focus-ring-color, #1f4fd1);
       outline-offset: var(--und-focus-ring-offset, 2px);
     }
 
-    :where(und-table) > table button[data-expand]::before {
-      inline-size: 0.4em;
-      block-size: 0.4em;
-      border-block-start: 2px solid currentcolor;
-      border-inline-end: 2px solid currentcolor;
-      transform: rotate(45deg);
-      content: '';
+    :where(und-table) > table :is(button[data-expand], button[data-expand-all]) > svg {
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
+      transition: transform var(--und-duration-fast, 120ms) ease;
     }
 
-    :where(und-table) > table button[data-expand]:dir(rtl)::before {
-      transform: rotate(-135deg);
+    :where(und-table) > table :is(button[data-expand], button[data-expand-all]):dir(rtl) > svg {
+      transform: scaleX(-1);
     }
 
-    :where(und-table) > table button[data-expand][aria-expanded='true']::before {
-      transform: rotate(135deg);
+    :where(und-table)
+      > table
+      :is(button[data-expand], button[data-expand-all])[aria-expanded='true']
+      > svg {
+      transform: rotate(90deg);
+    }
+
+    :where(und-table) > table > thead > tr > th[aria-sort] > button > [data-und-sort-icon] > svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    /* Holds a leaf row's text in line with its expandable siblings. */
+    :where(und-table) > table [data-tree-spacer] {
+      display: inline-block;
+      inline-size: var(--und-target-min, 24px);
+      margin-inline-end: var(--und-space-1, 0.25rem);
+      vertical-align: middle;
     }
 
     :where(und-table) > table :is(input[data-select-row], input[data-select-all]) {
@@ -347,6 +413,35 @@ export const tableLightStyles = css`
       margin: 0;
       vertical-align: middle;
       accent-color: var(--und-accent-solid, #1f4fd1);
+    }
+
+    /* A selection column's und-checkbox is a 20px box; any selection checkbox's label is only spoken. */
+    :where(und-table)
+      > table
+      > :is(thead, tbody, tfoot)
+      > tr
+      > :is(th, td)
+      > :is(und-checkbox[data-select-row], und-checkbox[data-select-all]):not([hidden]) {
+      --und-checkbox-size: 1.25rem;
+      --und-target-min: 1.25rem;
+
+      display: block;
+    }
+
+    :where(und-table)
+      > table
+      :is(und-checkbox[data-select-row], und-checkbox[data-select-all])
+      .und-checkbox
+      > :not(.und-checkbox__control) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     :where(und-table) > table [data-und-resizer] {
@@ -363,11 +458,21 @@ export const tableLightStyles = css`
       inset-block: 0.25rem;
       inset-inline-start: calc(50% - 1px);
       inline-size: 2px;
-      background: var(--und-table-resizer-color, var(--und-border-default, #b9bec6));
+      background: transparent;
       content: '';
     }
 
-    :where(und-table) > table [data-und-resizer]:is(:hover, [data-dragging])::after {
+    :where(und-table) > table > thead > tr > th:hover > [data-und-resizer]::after,
+    :where(und-table) > table > thead > tr > th > [data-und-resizer]:focus-visible::after {
+      background: var(--und-table-resizer-color, var(--und-border-default, #b9bec6));
+    }
+
+    :where(und-table)
+      > table
+      > thead
+      > tr
+      > th
+      > [data-und-resizer]:is(:hover, [data-dragging])::after {
       background: var(--und-focus-ring-color, #1f4fd1);
     }
 
@@ -377,13 +482,22 @@ export const tableLightStyles = css`
     }
 
     @media (prefers-reduced-motion: reduce) {
-      :where(und-table) > table > thead > tr > th[aria-sort] > button {
+      :where(und-table) > table > thead > tr > th[aria-sort] > button > [data-und-sort-icon] {
+        transition: none;
+      }
+
+      :where(und-table) > table :is(button[data-expand], button[data-expand-all]) > svg {
         transition: none;
       }
     }
 
     @media (forced-colors: active) {
-      :where(und-table) > table [data-und-resizer]::after {
+      :where(und-table)
+        > table
+        > thead
+        > tr
+        > th
+        > [data-und-resizer]:is(*, :hover, [data-dragging])::after {
         background: CanvasText;
       }
 

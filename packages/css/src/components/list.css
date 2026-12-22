@@ -227,7 +227,7 @@
 
   .und-list__item--selected,
   .und-list__item--selected:has(> .und-list__action):hover {
-    background: var(--und-list-item-selected-bg, var(--und-accent-bg, #e6e5fd));
+    background: var(--und-list-item-selected-bg, var(--und-bg-hover, #0000000d));
   }
 
   .und-list__item--disabled,

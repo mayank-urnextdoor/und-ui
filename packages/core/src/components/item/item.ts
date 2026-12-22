@@ -138,17 +138,17 @@ export class UndItem extends UndElement {
 
       @media (hover: hover) {
         .base.interactive:hover:not(.disabled) {
-          background-color: var(--und-bg-subtle, #f1f2f5);
+          background-color: var(--und-bg-hover, #0000000d);
         }
       }
 
       :host([highlighted]) .base {
-        background-color: var(--und-bg-subtle, #f1f2f5);
+        background-color: var(--und-bg-hover, #0000000d);
       }
 
       :host([selected]) .base,
       :host([selected]) .base.interactive:hover:not(.disabled) {
-        background-color: var(--und-accent-bg, #ebebff);
+        background-color: var(--und-bg-hover, #0000000d);
       }
 
       .base.disabled {

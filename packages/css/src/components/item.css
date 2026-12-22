@@ -71,17 +71,17 @@
 
   @media (hover: hover) {
     .und-item--interactive:hover:not(.und-item--disabled) {
-      background-color: var(--und-bg-subtle, #f1f2f5);
+      background-color: var(--und-bg-hover, #0000000d);
     }
   }
 
   .und-item--highlighted {
-    background-color: var(--und-bg-subtle, #f1f2f5);
+    background-color: var(--und-bg-hover, #0000000d);
   }
 
   .und-item--selected,
   .und-item--selected.und-item--interactive:hover:not(.und-item--disabled) {
-    background-color: var(--und-accent-bg, #ebebff);
+    background-color: var(--und-bg-hover, #0000000d);
   }
 
   .und-item--disabled {

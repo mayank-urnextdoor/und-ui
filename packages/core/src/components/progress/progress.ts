@@ -50,7 +50,7 @@ export class UndProgress extends UndElement {
     @layer und.components {
       :host {
         --_color: var(--und-progress-color, var(--und-accent-solid, #0064e0));
-        --_track: var(--und-progress-track, var(--und-bg-muted, #0536590c));
+        --_track: var(--und-progress-track, var(--und-border-default, #d4d4d4));
         --_thickness: var(--und-progress-thickness, 0.5rem);
         --_size: var(--und-progress-size, 2.5rem);
 
@@ -97,7 +97,7 @@ export class UndProgress extends UndElement {
 
       .header {
         display: flex;
-        gap: var(--und-space-2, 0.5rem);
+        gap: 0;
         align-items: baseline;
         justify-content: space-between;
         margin-block-end: var(--und-space-1, 0.25rem);

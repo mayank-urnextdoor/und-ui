@@ -32,9 +32,11 @@ const ROW_SLOT = 'row-';
  * @csspart value - The `dd` element.
  *
  * @csspart toggle - The show more or show less button (with `max-items`).
+ * @csspart heading - The title above the list (with `heading`).
+ * @slot heading - Rich title content; replaces the `heading` text.
  * @cssprop [--und-metadata-list-gap] - Space between rows.
  * @cssprop [--und-metadata-list-column-min] - Narrowest a column gets with `columns="multi"`.
- * @cssprop [--und-metadata-list-label-width] - Widest the label column grows (inline layout).
+ * @cssprop [--und-metadata-list-label-width] - Widest the label column grows (inline layout; unset: its longest label, as Astryx).
  * @cssprop [--und-metadata-list-label-color] - Label color.
  * @cssprop [--und-metadata-list-label-weight] - Label font weight (default 500).
  * @cssprop [--und-metadata-list-divider] - Color of the rules (with `divided`).
@@ -49,6 +51,7 @@ export class UndMetadataList extends UndElement {
     maxItems: { type: Number, attribute: 'max-items' },
     showMoreLabel: { attribute: 'show-more-label' },
     showLessLabel: { attribute: 'show-less-label' },
+    heading: {},
   };
 
   static override styles = css`
@@ -59,6 +62,13 @@ export class UndMetadataList extends UndElement {
 
       :host([hidden]) {
         display: none;
+      }
+
+      .heading {
+        margin-block-end: var(--und-space-3, 0.75rem);
+        color: var(--und-fg-default, #23252c);
+        font-size: var(--und-text-body-sm-size, 0.875rem);
+        line-height: var(--und-text-body-sm-lh, 1.45);
       }
 
       .list {
@@ -76,7 +86,7 @@ export class UndMetadataList extends UndElement {
 
       .row {
         display: grid;
-        gap: var(--und-space-1, 0.25rem);
+        row-gap: calc(var(--und-space-1, 0.25rem) / 2);
         min-inline-size: 0;
       }
 
@@ -103,10 +113,10 @@ export class UndMetadataList extends UndElement {
       }
 
       :host([layout='inline']) .list {
-        grid-template-columns: fit-content(var(--und-metadata-list-label-width, 40%)) minmax(
-            0,
-            1fr
-          );
+        grid-template-columns: minmax(
+            auto,
+            var(--und-metadata-list-label-width, max-content)
+          ) minmax(0, 1fr);
         gap: var(--und-metadata-list-gap, var(--und-space-2, 0.5rem)) var(--und-space-4, 1rem);
       }
 
@@ -210,6 +220,12 @@ export class UndMetadataList extends UndElement {
    */
   declare showLessLabel: string;
 
+  /**
+   * A title above the list (Astryx `title`); it also names the list.
+   * @attr heading
+   */
+  declare heading: string | undefined;
+
   #more = false;
 
   #observer: MutationObserver | undefined;
@@ -260,7 +276,16 @@ export class UndMetadataList extends UndElement {
   protected override render(): TemplateResult {
     const limit = this.maxItems > 0 ? this.maxItems : this.#items.length;
     const overflow = this.#items.length > limit;
-    return html`<dl part="list" class="list">
+    const titled =
+      Boolean(this.heading) || Boolean(this.querySelector(':scope > [slot="heading"]'));
+    return html`${
+        titled
+          ? html`<div part="heading" class="heading" id="heading">
+              <slot name="heading">${this.heading}</slot>
+            </div>`
+          : nothing
+      }
+      <dl part="list" class="list" aria-labelledby=${titled ? 'heading' : nothing}>
         ${this.#items.map(
           (item, index) =>
             html`<div part="row" class="row" ?hidden=${overflow && !this.#more && index >= limit}>
