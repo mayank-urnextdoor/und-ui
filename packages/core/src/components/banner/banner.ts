@@ -1,7 +1,14 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
-import { css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
+import { css, html, nothing, svg, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { CLOSE_GLYPH, TONE_GLYPHS, strokeIcon } from '../shared/status-icons.js';
+
+/** Banner glyphs: the shared tone glyphs, with Astryx's circled cross for danger. */
+const BANNER_GLYPHS = {
+  ...TONE_GLYPHS,
+  danger: svg`<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>`,
+};
+const CHEVRON_GLYPH = svg`<path d="m6 15 6-6 6 6"/>`;
 
 export type BannerTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 export type BannerLive = 'off' | 'polite' | 'assertive';
@@ -35,6 +42,8 @@ export interface BannerDismissDetail {
  * @slot heading - Rich heading content; replaces the `heading` attribute.
  * @slot icon - Replaces the default decorative tone icon.
  * @slot actions - Buttons or links related to the message.
+ * @slot content - Longer content in a panel under the bar (a list of changes).
+ *   With `collapsible`, a chevron button shows and hides it.
  *
  * @csspart base - The bar.
  * @csspart icon - The icon wrapper.
@@ -42,6 +51,8 @@ export interface BannerDismissDetail {
  * @csspart heading - The heading line.
  * @csspart actions - The actions wrapper.
  * @csspart dismiss - The dismiss button.
+ * @csspart toggle - The expand and collapse button (with `collapsible`).
+ * @csspart content - The panel around the `content` slot.
  *
  * @cssprop [--und-banner-padding-block] - Block padding.
  * @cssprop [--und-banner-padding-inline] - Inline padding.
@@ -52,6 +63,7 @@ export interface BannerDismissDetail {
  * @cssprop [--und-banner-overlay-hover] - Dismiss button tint on hover.
  * @cssprop [--und-banner-overlay-pressed] - Dismiss button tint while pressed.
  *
+ * @fires {CustomEvent<{ open: boolean }>} und-open-change - The collapsible content was shown or hidden with the toggle.
  * @fires {CustomEvent<BannerDismissDetail>} und-dismiss - Before the banner hides after the dismiss button is pressed. Cancelable: call `preventDefault()` to keep it visible.
  */
 export class UndBanner extends UndElement {
@@ -67,6 +79,10 @@ export class UndBanner extends UndElement {
     heading: {},
     container: { reflect: true },
     elevation: { reflect: true },
+    description: {},
+    collapsible: { type: Boolean, reflect: true },
+    open: { type: Boolean, reflect: true },
+    expandLabel: { attribute: 'expand-label' },
   };
 
   static override styles = css`
@@ -146,8 +162,59 @@ export class UndBanner extends UndElement {
         --_fg: var(--und-fg-default, #0a1317);
       }
 
-      :host([container='card']) .banner {
+      .root {
+        display: flex;
+        flex-direction: column;
+      }
+
+      :host([container='card']) .banner,
+      :host([container='card']) .root {
         border-radius: var(--und-banner-radius, var(--und-radius-xl, 12px));
+      }
+
+      :host([container='card']) .root.with-content .banner {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+      }
+
+      .root.with-content .banner {
+        box-shadow: none;
+      }
+
+      .root.with-content {
+        box-shadow: var(--_elevation, none);
+      }
+
+      .content {
+        padding-block: var(--und-space-3, 0.75rem);
+        padding-inline: var(--und-space-4, 1rem);
+        border: var(--und-border-width, 1px) solid var(--und-border-default, #d4d4d4);
+        border-block-start: 0;
+        background-color: var(--und-bg-card, #fff);
+        color: var(--und-fg-default, #0a1317);
+        font-size: var(--und-text-body-sm-size, 0.875rem);
+      }
+
+      :host([container='card']) .content {
+        border-end-start-radius: var(--und-banner-radius, var(--und-radius-xl, 12px));
+        border-end-end-radius: var(--und-banner-radius, var(--und-radius-xl, 12px));
+      }
+
+      .content[hidden] {
+        display: none;
+      }
+
+      .toggle svg {
+        transition: transform var(--und-duration-fast, 175ms)
+          var(--und-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
+      }
+
+      .toggle[aria-expanded='false'] svg {
+        transform: rotate(180deg);
+      }
+
+      .description {
+        color: var(--und-banner-description-fg, inherit);
       }
 
       :host([elevation='low']) .banner {
@@ -211,6 +278,16 @@ export class UndBanner extends UndElement {
         display: none;
       }
 
+      .dismiss + .dismiss,
+      .actions:not(.empty) + .dismiss {
+        margin-inline-start: 0;
+      }
+
+      /* Like Astryx's end area, the controls sit flush after the message (no gap). */
+      .actions.empty + .dismiss {
+        margin-inline-start: calc(-1 * var(--und-space-2, 0.5rem));
+      }
+
       .dismiss {
         display: inline-flex;
         flex: none;
@@ -232,7 +309,8 @@ export class UndBanner extends UndElement {
       }
 
       @media (hover: hover) {
-        .dismiss:hover {
+        .dismiss:hover,
+        .toggle:hover {
           background-color: var(
             --und-banner-overlay-hover,
             color-mix(in srgb, var(--und-fg-default, #0a1317) 5%, transparent)
@@ -265,7 +343,8 @@ export class UndBanner extends UndElement {
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .dismiss {
+        .dismiss,
+        .toggle svg {
           transition: none;
         }
       }
@@ -346,6 +425,32 @@ export class UndBanner extends UndElement {
   declare container: BannerContainer;
 
   /**
+   * Secondary text under the heading (the default slot adds to it).
+   * @attr description
+   */
+  declare description: string | undefined;
+
+  /**
+   * Adds a chevron button that shows and hides the `content` slot.
+   * @attr collapsible
+   */
+  declare collapsible: boolean;
+
+  /**
+   * Whether the `content` slot is shown when `collapsible` (it always shows otherwise).
+   * @attr open
+   */
+  declare open: boolean;
+
+  /**
+   * Accessible name of the expand and collapse button (localise it).
+   * @attr expand-label
+   */
+  declare expandLabel: string;
+
+  #hasContent = false;
+
+  /**
    * Shadow depth (`none`, `low`, `med`, `high`), for a floating banner.
    * @attr elevation
    */
@@ -364,6 +469,9 @@ export class UndBanner extends UndElement {
     this.dismissible = false;
     this.sticky = false;
     this.dismissLabel = 'Dismiss';
+    this.collapsible = false;
+    this.open = false;
+    this.expandLabel = 'Show details';
     this.container = 'section';
   }
 
@@ -401,6 +509,16 @@ export class UndBanner extends UndElement {
     if (proceed) this.hidden = true;
   }
 
+  #toggle = (): void => {
+    this.open = !this.open;
+    this.emit<{ open: boolean }>('und-open-change', { open: this.open });
+  };
+
+  #onContent = (event: Event): void => {
+    this.#hasContent = (event.target as HTMLSlotElement).assignedNodes().length > 0;
+    this.requestUpdate();
+  };
+
   #onActions = (event: Event): void => {
     this.#hasActions = (event.target as HTMLSlotElement).assignedNodes().length > 0;
     this.requestUpdate();
@@ -417,32 +535,60 @@ export class UndBanner extends UndElement {
 
   protected override render(): TemplateResult {
     const hasHeading = Boolean(this.heading) || this.#hasHeadingSlot;
-    return html`<div part="base" class="banner ${hasHeading ? 'has-heading' : ''}">
-      <span part="icon" class="icon"
-        ><slot name="icon">${strokeIcon(TONE_GLYPHS[this.tone] ?? TONE_GLYPHS.info)}</slot></span
-      >
-      <div part="message" class="message">
-        <div part="heading" class="heading ${hasHeading ? '' : 'empty'}">
-          <slot name="heading" @slotchange=${this.#onHeading}>${this.heading}</slot>
+    const showContent = this.#hasContent && (!this.collapsible || this.open);
+    return html`<div class="root ${showContent ? 'with-content' : ''}">
+      <div part="base" class="banner ${hasHeading ? 'has-heading' : ''}">
+        <span part="icon" class="icon"
+          ><slot name="icon"
+            >${strokeIcon(BANNER_GLYPHS[this.tone] ?? BANNER_GLYPHS.info)}</slot
+          ></span
+        >
+        <div part="message" class="message">
+          <div part="heading" class="heading ${hasHeading ? '' : 'empty'}">
+            <slot name="heading" @slotchange=${this.#onHeading}>${this.heading}</slot>
+          </div>
+          <div class="text">
+            ${
+              this.description
+                ? html`<span class="description">${this.description}</span>`
+                : nothing
+            }<slot></slot>
+          </div>
         </div>
-        <div class="text"><slot></slot></div>
+        <div part="actions" class="actions ${this.#hasActions ? '' : 'empty'}">
+          <slot name="actions" @slotchange=${this.#onActions}></slot>
+        </div>
+        ${
+          this.collapsible && this.#hasContent
+            ? html`<button
+                part="toggle"
+                class="dismiss toggle"
+                type="button"
+                aria-label=${this.expandLabel}
+                aria-expanded=${this.open ? 'true' : 'false'}
+                aria-controls="content"
+                @click=${this.#toggle}
+              >
+                ${strokeIcon(CHEVRON_GLYPH)}
+              </button>`
+            : nothing
+        }${
+          this.dismissible
+            ? html`<button
+                part="dismiss"
+                class="dismiss"
+                type="button"
+                aria-label=${this.dismissLabel}
+                @click=${() => this.dismiss()}
+              >
+                ${strokeIcon(CLOSE_GLYPH)}
+              </button>`
+            : nothing
+        }
       </div>
-      <div part="actions" class="actions ${this.#hasActions ? '' : 'empty'}">
-        <slot name="actions" @slotchange=${this.#onActions}></slot>
+      <div part="content" class="content" id="content" ?hidden=${!showContent}>
+        <slot name="content" @slotchange=${this.#onContent}></slot>
       </div>
-      ${
-        this.dismissible
-          ? html`<button
-              part="dismiss"
-              class="dismiss"
-              type="button"
-              aria-label=${this.dismissLabel}
-              @click=${() => this.dismiss()}
-            >
-              ${strokeIcon(CLOSE_GLYPH)}
-            </button>`
-          : nothing
-      }
     </div>`;
   }
 }

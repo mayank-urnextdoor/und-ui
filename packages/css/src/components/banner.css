@@ -15,6 +15,7 @@
  *   </div>
  *
  * The heading and description are optional: plain text in __message works.
+ * Put longer content in a .und-banner-content panel right after the bar.
  * Tones: info (default), --success, --warning, --danger, --neutral. --card
  * rounds the corners for a banner in the page flow; --elevation-low, -med,
  * -high add a shadow. Add --sticky to keep it at the top while scrolling. Add
@@ -133,6 +134,7 @@
 
   .und-banner__description {
     margin: 0;
+    color: var(--und-banner-description-fg, inherit);
     font-size: var(--und-text-caption-size, 0.75rem);
     line-height: 1.6667;
   }
@@ -143,6 +145,27 @@
     gap: var(--und-space-2, 0.5rem);
     align-items: center;
     color: var(--und-fg-default, #0a1317);
+  }
+
+  /* Longer content in a panel under the bar (a list of changes). */
+  .und-banner-content {
+    padding-block: var(--und-space-3, 0.75rem);
+    padding-inline: var(--und-space-4, 1rem);
+    border: var(--und-border-width, 1px) solid var(--und-border-default, #d4d4d4);
+    border-block-start: 0;
+    background-color: var(--und-bg-card, #fff);
+    color: var(--und-fg-default, #0a1317);
+    font-size: var(--und-text-body-sm-size, 0.875rem);
+  }
+
+  .und-banner--card:has(+ .und-banner-content) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .und-banner--card + .und-banner-content {
+    border-end-start-radius: var(--und-banner-radius, var(--und-radius-xl, 12px));
+    border-end-end-radius: var(--und-banner-radius, var(--und-radius-xl, 12px));
   }
 
   .und-banner__dismiss {
