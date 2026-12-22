@@ -87,6 +87,8 @@ export const textStyles = css`
       --_lh: 1.6667;
       --_lh-indic: var(--und-text-caption-lh-indic, 1.8);
       --_weight: var(--und-font-weight-regular, 400);
+      /* Astryx: supporting text defaults to the secondary tone; a tone overrides it. */
+      --_color: var(--und-fg-muted, #445564);
     }
 
     .type-code {
@@ -99,21 +101,21 @@ export const textStyles = css`
 
     .type-display-1 {
       --_size: var(--und-type-display-1-size, 2.625rem);
-      --_lh: 1.2381;
+      --_lh: var(--und-type-display-1-leading, 1.2381);
       --_lh-indic: var(--und-text-display-2xl-lh-indic, 1.35);
       --_weight: var(--und-font-weight-regular, 400);
     }
 
     .type-display-2 {
       --_size: var(--und-type-display-2-size, 2.1875rem);
-      --_lh: 1.2571;
+      --_lh: var(--und-type-display-2-leading, 1.2571);
       --_lh-indic: var(--und-text-display-xl-lh-indic, 1.35);
       --_weight: var(--und-font-weight-regular, 400);
     }
 
     .type-display-3 {
       --_size: var(--und-type-display-3-size, 1.8125rem);
-      --_lh: 1.2414;
+      --_lh: var(--und-type-display-3-leading, 1.2414);
       --_lh-indic: var(--und-text-display-lg-lh-indic, 1.35);
       --_weight: var(--und-font-weight-regular, 400);
     }
