@@ -7,6 +7,7 @@
  */
 import { html, nothing, type TemplateResult } from 'lit';
 import { isServer } from '../../utils/ssr-safe.js';
+import { buildIconNodes, getIcon } from '../icon/icon-registry.js';
 
 /** One option as rendered in a listbox. */
 export interface ListboxOption {
@@ -20,6 +21,31 @@ export interface ListboxOption {
   hidden?: boolean;
   /** Group label; consecutive options with the same group render in one `role="group"`. */
   group?: string;
+  /** Secondary text under the label (`data-description` on an `<option>`). */
+  description?: string;
+  /** Name of a registered icon shown before the label (`data-icon`). */
+  icon?: string;
+}
+
+/**
+ * A decorative SVG for a registered icon name, built with DOM calls from the
+ * icon registry (no HTML parsing), or `nothing` when the name is unknown.
+ */
+export function iconSvg(name: string | undefined): SVGSVGElement | typeof nothing {
+  const icon = isServer ? undefined : getIcon(name);
+  if (!icon) return nothing;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', icon.viewBox);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.classList.add('icon');
+  svg.append(...buildIconNodes(document, icon.nodes));
+  return svg;
 }
 
 /** Converts native `<option>` elements (in document order) to listbox options. */
@@ -34,6 +60,8 @@ export function readOptions(options: Iterable<HTMLOptionElement>): ListboxOption
       disabled: option.disabled || option.hasAttribute('hidden') || (group?.disabled ?? false),
       ...(option.hasAttribute('hidden') ? { hidden: true } : {}),
       ...(group ? { group: group.label } : {}),
+      ...(option.dataset['description'] ? { description: option.dataset['description'] } : {}),
+      ...(option.dataset['icon'] ? { icon: option.dataset['icon'] } : {}),
     });
   }
   return result;
@@ -110,7 +138,15 @@ export function renderOptions(
             aria-disabled=${option.disabled ? 'true' : nothing}
             ?data-active=${index === active}
           >
-            <span class="check" aria-hidden="true"></span><span class="label">${option.label}</span>
+            <span class="check" aria-hidden="true"></span
+            >${option.icon ? iconSvg(option.icon) : nothing}${
+              option.description
+                ? html`<span class="text"
+                    ><span class="label">${option.label}</span
+                    ><span class="description">${option.description}</span></span
+                  >`
+                : html`<span class="label">${option.label}</span>`
+            }
           </div>`,
         );
       }

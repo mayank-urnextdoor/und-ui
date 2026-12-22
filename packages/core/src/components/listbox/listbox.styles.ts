@@ -117,6 +117,39 @@ export const listboxStyles = css`
     min-inline-size: 0;
   }
 
+  .icon {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
+  }
+
+  .option:has(.description) {
+    align-items: flex-start;
+  }
+
+  .option:has(.description) .icon {
+    margin-block-start: calc((1.25rem - 1rem) / 2);
+  }
+
+  .option:has(.description) .check {
+    align-self: center;
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .description {
+    color: var(--und-fg-muted, #60646c);
+    font-size: var(--und-text-caption-size, 0.75rem);
+    font-weight: 400;
+    line-height: var(--und-text-caption-lh, 1rem);
+  }
+
   .check {
     flex: none;
     order: 1;

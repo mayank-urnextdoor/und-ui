@@ -1,5 +1,6 @@
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { css } from 'lit';
+import { fieldExtraStyles } from '../listbox/field-extras.js';
 import { chevronGlyph, controlBox, listboxStyles } from '../listbox/listbox.styles.js';
 
 /**
@@ -10,6 +11,7 @@ import { chevronGlyph, controlBox, listboxStyles } from '../listbox/listbox.styl
  */
 export const selectStyles = [
   listboxStyles,
+  fieldExtraStyles,
   css`
     @layer und.components {
       :host {
@@ -70,6 +72,57 @@ export const selectStyles = [
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+
+      .trigger[data-end='2'] {
+        padding-inline-end: calc(var(--_pad) + 3rem);
+      }
+
+      .value:has(.value-text) {
+        display: flex;
+        gap: var(--und-space-2, 0.5rem);
+        align-items: center;
+      }
+
+      .value .icon {
+        flex: none;
+        inline-size: 1rem;
+        block-size: 1rem;
+        color: var(--und-icon-muted, var(--und-fg-muted, #60646c));
+      }
+
+      .value-text {
+        display: flex;
+        gap: var(--und-space-1, 0.25rem);
+        align-items: baseline;
+        min-inline-size: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .value-text[data-stacked] {
+        flex-direction: column;
+        gap: 0;
+        align-items: stretch;
+        padding-block: var(--und-space-1-5, 0.375rem);
+      }
+
+      .value-label,
+      .value-description {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .value-description {
+        color: var(--und-fg-muted, #60646c);
+        font-size: var(--und-text-caption-size, 0.75rem);
+        line-height: var(--und-text-caption-lh, 1rem);
+      }
+
+      .value:has([data-stacked]) .icon {
+        align-self: flex-start;
+        margin-block-start: calc(var(--und-space-1-5, 0.375rem) + 0.125rem);
       }
 
       .value[data-placeholder] {
