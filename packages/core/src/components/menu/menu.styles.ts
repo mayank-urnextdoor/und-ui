@@ -3,9 +3,9 @@ import { css } from 'lit';
 
 /**
  * Shadow styles for `und-menu` and its parts. The menu surface is a manual
- * popover in the top layer. Motion (research 02): enter at
- * `motion.menu-enter` (scale 0.96 -> 1 plus opacity), exit at
- * `motion.menu-exit` (opacity only).
+ * popover in the top layer. Motion (Astryx): enter at `motion.menu-enter`
+ * on the enter curve, rising 4px and scaling 0.95 -> 1 with opacity; it
+ * closes at once.
  */
 export const menuStyles = css`
   @layer und.components {
@@ -41,10 +41,6 @@ export const menuStyles = css`
       line-height: var(--und-line-height-body, 1.5);
       opacity: 0;
       transform-origin: top center;
-      transition:
-        opacity var(--und-motion-menu-exit, 90ms) linear,
-        display var(--und-motion-menu-exit, 90ms) allow-discrete,
-        overlay var(--und-motion-menu-exit, 90ms) allow-discrete;
     }
 
     .menu:popover-open {
@@ -62,7 +58,8 @@ export const menuStyles = css`
     @starting-style {
       .menu:popover-open {
         opacity: 0;
-        transform: scale(calc(1 - 0.04 * var(--_spatial)));
+        transform: translate(0, calc(-4px * var(--_spatial)))
+          scale(calc(1 - 0.05 * var(--_spatial)));
       }
     }
 
@@ -99,6 +96,8 @@ export const menuItemStyles = css`
       cursor: default;
       user-select: none;
       outline: none;
+      transition: background-color var(--und-motion-hover, 95ms)
+        var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
     }
 
     :host([hidden]) {
