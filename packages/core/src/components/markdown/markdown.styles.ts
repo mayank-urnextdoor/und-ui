@@ -43,11 +43,13 @@ export const markdownStyles = css`
       display: none;
     }
 
-    .content > :first-child {
+    .content > :first-child,
+    .content > .und-markdown__heading:first-child {
       margin-block-start: 0;
     }
 
-    .content > :last-child {
+    .content > :last-child,
+    .content > .und-markdown__heading:last-child {
       margin-block-end: 0;
     }
 
