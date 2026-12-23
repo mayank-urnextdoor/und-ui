@@ -240,6 +240,20 @@ describe('und-pagination variants', () => {
     expect(count.shadowRoot!.querySelector('.status')!.textContent).toBe('21–40 of 200');
   });
 
+  it('places its controls with justify-content on the element', async () => {
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div style="inline-size:400px">
+        <und-pagination total="3" style="justify-content:center"></und-pagination>
+      </div>`,
+    );
+    const el = wrapper.querySelector<UndPagination>('und-pagination')!;
+    await el.updateComplete;
+    const list = root(el).querySelector<HTMLElement>('[part="list"]')!.getBoundingClientRect();
+    const host = el.getBoundingClientRect();
+    expect(Math.abs(list.left - host.left - (host.right - list.right))).toBeLessThan(1);
+    expect(getComputedStyle(root(el).querySelector('[part="nav"]')!).justifyContent).toBe('center');
+  });
+
   it('dots has one named control per page and marks the current one', async () => {
     const el = await fixture<UndPagination>(
       html`<und-pagination variant="dots" page="3" total="5"></und-pagination>`,
