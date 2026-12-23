@@ -27,6 +27,11 @@
  * Add .und-app-shell--elevated for the elevated look (panel on the page
  * wash, main area as a raised surface, rounded at its leading corner under
  * a header on wide containers).
+ *
+ * For the component's narrow-layout drawer, put the panel content in a
+ * <dialog class="und-dialog und-app-shell__drawer"> opened by a toggle with
+ * commandfor/command="show-modal" (no script). It is an end-edge, full-height
+ * sheet of --und-app-shell-drawer-size (320px), at most 85% of the viewport.
  */
 @layer und.components {
   .und-app-shell-host {
@@ -162,6 +167,18 @@
     .und-app-shell--elevated.und-app-shell--panel > .und-app-shell__header ~ .und-app-shell__main {
       border-start-start-radius: var(--und-radius-page, 1.75rem);
     }
+  }
+
+  .und-dialog.und-app-shell__drawer {
+    inline-size: min(var(--und-app-shell-drawer-size, 20rem), 85vw);
+    max-inline-size: 85vw;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    margin: 0;
+    margin-inline-start: auto;
+    border: 0;
+    border-inline-start: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
+    border-radius: 0;
   }
 
   @media (forced-colors: active) {

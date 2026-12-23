@@ -59,7 +59,7 @@
   }
 
   .und-tooltip:popover-open {
-    animation: und-tooltip-in var(--und-motion-tooltip-enter, 175ms)
+    animation: und-tooltip-in var(--und-motion-menu-enter, 165ms)
       var(--und-motion-ease-enter, cubic-bezier(0.24, 1, 0.4, 1));
   }
 

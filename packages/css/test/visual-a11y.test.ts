@@ -140,7 +140,7 @@ describe('forced colors', () => {
 });
 
 describe('reduced motion loops', () => {
-  it('spinner, button spinner and progress pulse instead of moving', async () => {
+  it('the spinner turns slowly; the button spinner and progress pulse instead of moving', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div>
         <span class="und-spinner" role="status" aria-label="Loading"></span>
@@ -154,7 +154,12 @@ describe('reduced motion loops', () => {
     await vi.waitFor(() =>
       expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true),
     );
-    const targets = ['.und-spinner', '.und-button__spinner', '.und-progress'].map((selector) =>
+    // As in Astryx (and <und-spinner>): a slow 3 s turn keeps the arc at full contrast.
+    const spinner = wrapper.querySelector('.und-spinner')!;
+    await vi.waitFor(() =>
+      expect(getComputedStyle(spinner, '::before').animationDuration).toBe('3s'),
+    );
+    const targets = ['.und-button__spinner', '.und-progress'].map((selector) =>
       wrapper.querySelector(selector)!,
     );
     for (const target of targets) {
