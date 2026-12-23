@@ -40,7 +40,7 @@
   }
 
   .und-stepper--vertical {
-    flex-direction: column;
+    flex-flow: column nowrap;
   }
 
   .und-step {

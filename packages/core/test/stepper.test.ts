@@ -42,6 +42,25 @@ const checkout = (options: { clickable?: boolean; nonLinear?: boolean } = {}) =>
   );
 
 describe('und-stepper', () => {
+  it('sizes a vertical step to its content, even when the content wraps at narrow widths', async () => {
+    const stepper = await fixture<UndStepper>(html`
+      <und-stepper orientation="vertical" label="Setup" style="inline-size: 680px">
+        <und-step label="Details">
+          <div slot="content" style="display: flex; flex-wrap: wrap; gap: 12px">
+            <div style="flex: 1 1 220px; block-size: 56px"></div>
+            <div style="flex: 1 1 220px; block-size: 56px"></div>
+          </div>
+        </und-step>
+        <und-step label="Review"></und-step>
+      </und-stepper>
+    `);
+    await settle(stepper);
+    const step = steps(stepper)[0]!;
+    const content = step.querySelector<HTMLElement>('[slot=content]')!;
+    const gap = step.getBoundingClientRect().bottom - content.getBoundingClientRect().bottom;
+    expect(Math.abs(gap)).toBeLessThan(1);
+  });
+
   it('is a named list; the current step has aria-current and states are in the names', async () => {
     const stepper = await checkout();
     await settle(stepper);
