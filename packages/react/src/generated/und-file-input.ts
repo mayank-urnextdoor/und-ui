@@ -8,7 +8,7 @@ import type { UndFileInput as UndFileInputElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndFileInputProps
-  extends Omit<HTMLAttributes<UndFileInputElement>, 'accept' | 'multiple' | 'maxSize' | 'maxFiles' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onChange' | 'onUndReject'> {
+  extends Omit<HTMLAttributes<UndFileInputElement>, 'accept' | 'multiple' | 'maxSize' | 'maxFiles' | 'placeholder' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onChange' | 'onUndReject'> {
   /** Accepted file types, as on a native file input: extensions (`.pdf`), MIME types (`image/png`) or wildcards (`image/*`), comma-separated. */
   accept?: UndFileInputElement['accept'];
   /** Allows choosing and dropping several files. */
@@ -17,6 +17,8 @@ export interface UndFileInputProps
   maxSize?: UndFileInputElement['maxSize'];
   /** Largest number of files (with `multiple`). */
   maxFiles?: UndFileInputElement['maxFiles'];
+  /** Prompt text in the drop zone, replacing the built-in "Drag a file here or click to browse". */
+  placeholder?: UndFileInputElement['placeholder'];
   /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
   label?: UndFileInputElement['label'];
   /** Help text under the label, referenced by `aria-describedby`. */

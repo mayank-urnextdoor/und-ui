@@ -66,4 +66,20 @@ export class UndTab {
   get selectedLabel(): UndTabElement['selectedLabel'] {
     return this.#el.selectedLabel;
   }
+
+  @Input()
+  set pattern(value: UndTabElement['pattern']) {
+    this.#el.pattern = value;
+  }
+  get pattern(): UndTabElement['pattern'] {
+    return this.#el.pattern;
+  }
+
+  @Input()
+  set boldText(value: UndTabElement['boldText']) {
+    this.#el.boldText = value;
+  }
+  get boldText(): UndTabElement['boldText'] {
+    return this.#el.boldText;
+  }
 }

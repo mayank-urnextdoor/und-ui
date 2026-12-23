@@ -16,6 +16,11 @@ apg: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 anatomy: [tablist, tab, indicator, panel, focusRing]
 
 props:
+  pattern:
+    type: enum
+    values: [nav, tabs]
+    attribute: pattern
+    description: '`nav`: a navigation landmark of buttons marked with aria-current (Astryx default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has panels, otherwise `nav`.'
   value:
     type: string
     attribute: value

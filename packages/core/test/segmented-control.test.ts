@@ -203,8 +203,16 @@ describe('und-segmented-control', () => {
   it('hides item labels with label-hidden, also at size sm', async () => {
     const control = await fixture<UndSegmentedControl>(
       html`<und-segmented-control aria-label="View" size="sm" value="grid">
-        <und-segmented-control-item value="grid" label="Grid" label-hidden></und-segmented-control-item>
-        <und-segmented-control-item value="list" label="List" label-hidden></und-segmented-control-item>
+        <und-segmented-control-item
+          value="grid"
+          label="Grid"
+          label-hidden
+        ></und-segmented-control-item>
+        <und-segmented-control-item
+          value="list"
+          label="List"
+          label-hidden
+        ></und-segmented-control-item>
       </und-segmented-control>`,
     );
     await settle(control);

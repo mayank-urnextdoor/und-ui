@@ -8,7 +8,7 @@ import type { UndDrawer as UndDrawerElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndDrawerProps
-  extends Omit<HTMLAttributes<UndDrawerElement>, 'placement' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndDrawerElement>, 'placement' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** The edge the drawer is attached to. `start` and `end` follow the text direction. */
   placement?: UndDrawerElement['placement'];
   /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
@@ -23,6 +23,8 @@ export interface UndDrawerProps
   inline?: UndDrawerElement['inline'];
   /** Draws a hairline between the header (title and description) and the body. */
   headerDivider?: UndDrawerElement['headerDivider'];
+  /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+  presentation?: UndDrawerElement['presentation'];
   /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
   width?: UndDrawerElement['width'];
   /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */

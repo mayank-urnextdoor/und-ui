@@ -8,7 +8,7 @@ import type { UndLightbox as UndLightboxElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndLightboxProps
-  extends Omit<HTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'nextLabel' | 'zoomLabel' | 'errorLabel' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'width' | 'maxHeight' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'returnValue' | 'onUndIndexChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndLightboxElement>, 'images' | 'index' | 'zoomable' | 'zoomed' | 'previousLabel' | 'nextLabel' | 'zoomLabel' | 'errorLabel' | 'counterLabel' | 'size' | 'label' | 'noCloseButton' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'returnValue' | 'onUndIndexChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** The images, instead of `<img>` children. */
   images?: UndLightboxElement['images'];
   /** Index of the shown image. */
@@ -45,6 +45,8 @@ export interface UndLightboxProps
   inline?: UndLightboxElement['inline'];
   /** Draws a hairline between the header (title and description) and the body. */
   headerDivider?: UndLightboxElement['headerDivider'];
+  /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+  presentation?: UndLightboxElement['presentation'];
   /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
   width?: UndLightboxElement['width'];
   /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */

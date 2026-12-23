@@ -29,6 +29,10 @@ export const UndFormField = defineComponent({
     statusVariant: { type: String as PropType<UndFormFieldElement['statusVariant']>, default: undefined },
     /** Hides the label and description visually; they stay in the accessibility tree. */
     labelHidden: { type: Boolean as PropType<UndFormFieldElement['labelHidden']>, default: undefined },
+    /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader). */
+    labelTooltip: { type: String as PropType<UndFormFieldElement['labelTooltip']>, default: undefined },
+    /** Shows the label as disabled (and disables a native control inside). */
+    disabled: { type: Boolean as PropType<UndFormFieldElement['disabled']>, default: undefined },
   },
   emits: {
   },

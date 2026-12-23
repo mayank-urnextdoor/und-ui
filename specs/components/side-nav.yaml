@@ -29,6 +29,11 @@ anatomy:
   ]
 
 props:
+  inDrawer:
+    type: boolean
+    default: false
+    attribute: in-drawer
+    description: Set by und-app-shell while the nav is shown in its narrow-layout drawer; the nav fills the panel and its title moves to the drawer header.
   label:
     type: string
     default: Main

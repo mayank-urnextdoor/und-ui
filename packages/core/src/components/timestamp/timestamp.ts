@@ -346,7 +346,8 @@ export class UndTimestamp extends UndElement {
         return format === 'system-date' ? day : format === 'system-time' ? time : `${day} ${time}`;
       }
       const shape = DATE_SHAPES[format];
-      if (shape) return new Intl.DateTimeFormat(lang, { ...shape, timeZone: this.timeZone }).format(date);
+      if (shape)
+        return new Intl.DateTimeFormat(lang, { ...shape, timeZone: this.timeZone }).format(date);
       const hasDate = format !== 'time';
       const hasTime = format !== 'date';
       const options: Intl.DateTimeFormatOptions = { timeZone: this.timeZone };

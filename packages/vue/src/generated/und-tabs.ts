@@ -11,6 +11,8 @@ export const UndTabs = defineComponent({
   name: 'UndTabs',
   props: {
     ...nativeListenerProps,
+    /** `nav`: a navigation landmark of buttons marked with `aria-current` (Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
+    pattern: { type: String as PropType<UndTabsElement['pattern']>, default: undefined },
     /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
     layout: { type: String as PropType<UndTabsElement['layout']>, default: undefined },
     /** Tab size: `md` (default) or `lg`. */
@@ -19,9 +21,9 @@ export const UndTabs = defineComponent({
     value: { type: String as PropType<UndTabsElement['value']>, default: undefined },
     /** Layout and arrow-key axis of the tab list. */
     orientation: { type: String as PropType<UndTabsElement['orientation']>, default: undefined },
-    /** `automatic` selects a tab when it receives focus; `manual` waits for Enter or Space. */
+    /** `manual` (default) waits for Enter, Space or a click; `automatic` selects a tab as soon as it receives focus (the behaviour before 0.5). */
     activation: { type: String as PropType<UndTabsElement['activation']>, default: undefined },
-    /** Accessible name of the tab list. */
+    /** Accessible name of the tab list. The `nav` pattern defaults to "Tabs". */
     label: { type: String as PropType<UndTabsElement['label']>, default: undefined },
     /** Draws a rail under a horizontal tab list (a vertical list always has one). */
     divider: { type: Boolean as PropType<UndTabsElement['divider']>, default: undefined },

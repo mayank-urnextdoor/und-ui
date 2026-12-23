@@ -11,6 +11,14 @@ export const UndOverflowList = defineComponent({
   name: 'UndOverflowList',
   props: {
     ...nativeListenerProps,
+    /** Wrap items across up to this many rows before collapsing the rest (rows of equal height). 1 keeps one line. */
+    maxRows: { type: Number as PropType<UndOverflowListElement['maxRows']>, default: undefined },
+    /** Show at most this many items even when more fit; the rest collapse. */
+    maxVisible: { type: Number as PropType<UndOverflowListElement['maxVisible']>, default: undefined },
+    /** Which end items collapse from: `end` (default) or `start` (the button then comes first). */
+    collapseFrom: { type: String as PropType<UndOverflowListElement['collapseFrom']>, default: undefined },
+    /** How the button reads: `more` ("+N more", default), `count` (a "+N" chip, for tags) or `menu` ("+N" and a chevron, for toolbars). The accessible name always includes `more-label`. */
+    indicator: { type: String as PropType<UndOverflowListElement['indicator']>, default: undefined },
     /** The word after the count on the button ("+3 more"). Localise it; the number is formatted for the page language. */
     moreLabel: { type: String as PropType<UndOverflowListElement['moreLabel']>, default: undefined },
     /** Whether the panel of collapsed items is open. */

@@ -17,7 +17,7 @@ export interface UndMobileNavProps
   toggleLabel?: UndMobileNavElement['toggleLabel'];
   /** Accessible name of the panel's close button. */
   closeLabel?: UndMobileNavElement['closeLabel'];
-  /** The edge the panel slides from; follows the text direction. */
+  /** The edge the panel slides from; follows the text direction. Defaults to `end` (the side of the toggle in a top bar, as Astryx). */
   placement?: UndMobileNavElement['placement'];
   /** The panel opened or closed. The toggle and navigation fire it from this element (cancelable); Escape and the close button fire it from the inner drawer. */
   onUndOpenChange?: (event: UndEvent<CustomEvent<unknown>, UndMobileNavElement>) => void;

@@ -7,7 +7,7 @@ import '@und-ui/core/tab.js';
 import type { UndTab as UndTabElement } from '@und-ui/core';
 
 export interface UndTabProps
-  extends Omit<HTMLAttributes<UndTabElement>, 'menu' | 'label' | 'value' | 'disabled' | 'selected' | 'selectedLabel'> {
+  extends Omit<HTMLAttributes<UndTabElement>, 'menu' | 'label' | 'value' | 'disabled' | 'selected' | 'selectedLabel' | 'pattern' | 'boldText'> {
   /** Makes the tab a menu button: `und-menu-item` children with `slot="menu"` become its options. The tab is selected while the tabs' `value` is one of the item values, and then shows that item's label. */
   menu?: UndTabElement['menu'];
   /** Label of a `menu` tab while none of its items is selected. */
@@ -19,6 +19,8 @@ export interface UndTabProps
   /** Whether the tab is selected. Managed by `und-tabs`; set `value` on the parent instead. */
   selected?: UndTabElement['selected'];
   selectedLabel?: UndTabElement['selectedLabel'];
+  pattern?: UndTabElement['pattern'];
+  boldText?: UndTabElement['boldText'];
   ref?: Ref<UndTabElement>;
 }
 

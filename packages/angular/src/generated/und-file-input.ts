@@ -53,6 +53,15 @@ export class UndFileInput {
     return this.#el.maxFiles;
   }
 
+  /** Prompt text in the drop zone, replacing the built-in "Drag a file here or click to browse". */
+  @Input()
+  set placeholder(value: UndFileInputElement['placeholder']) {
+    this.#el.placeholder = value;
+  }
+  get placeholder(): UndFileInputElement['placeholder'] {
+    return this.#el.placeholder;
+  }
+
   /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
   @Input()
   set label(value: UndFileInputElement['label']) {

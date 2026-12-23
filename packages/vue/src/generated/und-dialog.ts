@@ -23,6 +23,8 @@ export const UndDialog = defineComponent({
     inline: { type: Boolean as PropType<UndDialogElement['inline']>, default: undefined },
     /** Draws a hairline between the header (title and description) and the body. */
     headerDivider: { type: Boolean as PropType<UndDialogElement['headerDivider']>, default: undefined },
+    /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+    presentation: { type: String as PropType<UndDialogElement['presentation']>, default: undefined },
     /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
     width: { type: String as PropType<UndDialogElement['width']>, default: undefined },
     /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */

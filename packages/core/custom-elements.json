@@ -494,7 +494,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The page frame: a banner (`header` slot), a side panel (`panel` slot), the\nmain content (default slot) and a footer (`footer` slot), with a skip link\nas the first tab stop. On narrow containers the panel collapses behind a\ntoggle button and the layout becomes one column (it reflows at 320 px).\n\nThe shell renders the landmarks itself (`banner`, `navigation` or\n`complementary`, `main`, `contentinfo`), so slot plain content and do not\nadd your own `<header>`, `<nav>`, `<main>` or `<footer>` around it: that\nwould duplicate the landmarks. An empty slot renders no landmark.",
+          "description": "The page frame: a banner (`header` slot), a side panel (`panel` slot), the\nmain content (default slot) and a footer (`footer` slot), with a skip link\nas the first tab stop.\n\nBelow 768 px (container width) the layout becomes one column. As in\nAstryx, a top bar shows the header content (or the side nav's `title`\nheading) and a hamburger button at the end, which opens the panel in a\nmodal drawer from the end edge (320 px, at most 85% of the viewport).\nChoosing a link closes the drawer. `mobile-nav=\"inline\"` keeps the\nearlier behaviour: a text toggle that shows the panel inline above the\ncontent.\n\nWhen the panel content is itself a navigation landmark (an\n`und-side-nav` or a `<nav>`), the panel wrapper adds no landmark of its\nown, so landmarks do not nest.\n\nThe shell renders the landmarks itself (`banner`, `navigation` or\n`complementary`, `main`, `contentinfo`), so slot plain content and do not\nadd your own `<header>`, `<nav>`, `<main>` or `<footer>` around it: that\nwould duplicate the landmarks. An empty slot renders no landmark.",
           "name": "UndAppShell",
           "cssProperties": [
             {
@@ -522,6 +522,14 @@
             {
               "description": "The button that opens and closes the panel on narrow layouts.",
               "name": "toggle"
+            },
+            {
+              "description": "The side nav title shown in the narrow top bar.",
+              "name": "bar-title"
+            },
+            {
+              "description": "The `und-drawer` that holds the panel on narrow layouts.",
+              "name": "drawer"
             },
             {
               "description": "The side panel.",
@@ -638,6 +646,18 @@
             },
             {
               "kind": "field",
+              "name": "mobileNav",
+              "privacy": "public",
+              "type": {
+                "text": "'drawer' | 'inline'"
+              },
+              "description": "Narrow-layout presentation of the panel: `drawer` (default, as Astryx)\nopens it in a modal drawer from a hamburger in the top bar; `inline`\nkeeps the earlier text toggle that shows it above the content.",
+              "attribute": "mobile-nav",
+              "default": "'drawer'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "_hasHeader",
               "privacy": "public",
               "type": {
@@ -669,6 +689,92 @@
               "privacy": "private",
               "readonly": true,
               "default": "new IdController(this, 'und-app-shell')"
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#barTitle",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "description": "Copies of the side nav title for the bar and the drawer header."
+            },
+            {
+              "kind": "field",
+              "name": "#drawerTitle",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#titleText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#drawerMode",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#panelTitle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#panelIsNav",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "The panel content brings its own navigation landmark."
+            },
+            {
+              "kind": "method",
+              "name": "#syncDrawerParts",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onDrawerClick",
+              "privacy": "private",
+              "description": "A link chosen in the drawer navigates, so the drawer closes."
+            },
+            {
+              "kind": "field",
+              "name": "#onDrawerChange",
+              "privacy": "private",
+              "description": "The drawer closed by itself (Escape, close button, backdrop): mirror it."
             },
             {
               "kind": "method",
@@ -725,6 +831,76 @@
               "kind": "field",
               "name": "#onKeydown",
               "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderHamburger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panelId",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderPanel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panelId",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "inDrawer",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#renderDrawerMode",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "panelId",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Narrow layout: a top bar with the title and a hamburger; the panel in a drawer."
+            },
+            {
+              "kind": "field",
+              "name": "_narrow",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
             },
             {
               "kind": "field",
@@ -804,6 +980,16 @@
               "fieldName": "toggleLabel",
               "attribute": "toggle-label",
               "default": "'Menu'"
+            },
+            {
+              "name": "mobile-nav",
+              "type": {
+                "text": "'drawer' | 'inline'"
+              },
+              "description": "Narrow-layout presentation of the panel: `drawer` (default, as Astryx)\nopens it in a modal drawer from a hamburger in the top bar; `inline`\nkeeps the earlier text toggle that shows it above the content.",
+              "fieldName": "mobileNav",
+              "attribute": "mobile-nav",
+              "default": "'drawer'"
             }
           ],
           "superclass": {
@@ -2620,6 +2806,14 @@
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
               }
+            },
+            {
+              "description": "Block size as a bottom sheet (default: fits the content, at most 92dvh).",
+              "name": "--und-dialog-sheet-height",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
             }
           ],
           "cssParts": [
@@ -2633,11 +2827,19 @@
             },
             {
               "description": "The drag zone that holds the handle.",
-              "name": "grab"
+              "name": "grab",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
             },
             {
               "description": "The drag handle bar.",
-              "name": "handle"
+              "name": "handle",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
             },
             {
               "description": "Wraps the title and the close button.",
@@ -2774,7 +2976,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Height budget without snap points: `hug` (fits the content, at most 92%\nof the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset\nkeeps the drawer size (`--und-drawer-size`, 50% of the viewport).",
+              "description": "Height budget without snap points: `hug` (fits the content, at most 92%\nof the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset\nis `capped` (`--und-drawer-size` overrides it).",
               "attribute": "height",
               "reflects": true
             },
@@ -3144,6 +3346,34 @@
             },
             {
               "kind": "field",
+              "name": "presentation",
+              "privacy": "public",
+              "type": {
+                "text": "'dialog' | 'adaptive' | 'bottom-sheet'"
+              },
+              "description": "`dialog` (default) is a centred window. `bottom-sheet` rises from the\nbottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first\nscreens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere.\nAs a sheet the close button is left out: Escape and, unless `purpose`\nblocks it, a press on the scrim close it.",
+              "attribute": "presentation",
+              "default": "'dialog'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sheetQuery",
+              "privacy": "private",
+              "type": {
+                "text": "MediaQueryList | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "width",
               "privacy": "public",
               "type": {
@@ -3371,6 +3601,29 @@
                 "text": "boolean"
               },
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "presentsAsSheet",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the dialog shows as a bottom sheet right now.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSheetQuery",
+              "privacy": "private",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -3675,7 +3928,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Height budget without snap points: `hug` (fits the content, at most 92%\nof the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset\nkeeps the drawer size (`--und-drawer-size`, 50% of the viewport).",
+              "description": "Height budget without snap points: `hug` (fits the content, at most 92%\nof the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset\nis `capped` (`--und-drawer-size` overrides it).",
               "fieldName": "height",
               "attribute": "height"
             },
@@ -3782,6 +4035,20 @@
               "fieldName": "headerDivider",
               "attribute": "header-divider",
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "name": "presentation",
+              "type": {
+                "text": "'dialog' | 'adaptive' | 'bottom-sheet'"
+              },
+              "description": "`dialog` (default) is a centred window. `bottom-sheet` rises from the\nbottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first\nscreens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere.\nAs a sheet the close button is left out: Escape and, unless `purpose`\nblocks it, a press on the scrim close it.",
+              "fieldName": "presentation",
+              "attribute": "presentation",
+              "default": "'dialog'",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -3912,6 +4179,14 @@
             {
               "description": "The sheet is open.",
               "name": "open",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The dialog shows as a bottom sheet (`presentation`).",
+              "name": "sheet",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -8510,7 +8785,7 @@
         {
           "kind": "variable",
           "name": "chatComposerEditorStyles",
-          "default": "css` @layer und.components { :where(und-chat-composer) > .und-chat-composer-editor { box-sizing: border-box; display: block; inline-size: 100%; min-block-size: var(--und-chat-composer-min-height, 1.375rem); max-block-size: var(--und-chat-composer-max-height, 11rem); margin: 0; padding: 0 var(--und-space-1, 0.25rem); overflow-y: auto; color: inherit; caret-color: var(--und-accent-solid, #4a45d1); font: inherit; /* Astryx sets the composer line at 22px. */ line-height: 1.375rem; overflow-wrap: anywhere; white-space: pre-wrap; outline: none; unicode-bidi: plaintext; } :where(und-chat-composer) > .und-chat-composer-editor[aria-disabled='true'] { cursor: not-allowed; } @media (pointer: coarse) { @supports (-webkit-touch-callout: none) { /* iOS zooms into focused text under 16px. */ :where(und-chat-composer) > .und-chat-composer-editor { font-size: max(1rem, 1em); } } } :where(und-chat-composer) .und-chat-composer-token { display: inline-flex; align-items: center; block-size: 1lh; vertical-align: top; user-select: all; } :where(und-chat-composer) .und-chat-composer-chip { --_bg: var(--und-badge-neutral-bg, var(--und-tone-gray-bg, #e2e2e2)); --_fg: var(--und-tone-gray-fg, #1b1b1b); box-sizing: border-box; display: inline-flex; align-items: center; max-inline-size: 16rem; min-block-size: var(--und-badge-height, var(--und-space-5, 1.25rem)); padding-inline: var(--und-space-2, 0.5rem); overflow: hidden; border-radius: var(--und-badge-radius, var(--und-radius-full, 9999px)); background-color: var(--und-badge-bg, var(--_bg)); color: var(--und-badge-fg, var(--_fg)); font-size: var(--und-text-caption-size, 0.75rem); font-weight: var(--und-font-weight-medium, 500); line-height: 1.6667; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext; } :where(und-chat-composer) [data-color='blue'] > .und-chat-composer-chip { --_bg: var(--und-tone-blue-bg, #b9d7ff); --_fg: var(--und-tone-blue-fg, #003978); } :where(und-chat-composer) [data-color='cyan'] > .und-chat-composer-chip { --_bg: var(--und-tone-cyan-bg, #9ae2f4); --_fg: var(--und-tone-cyan-fg, #004351); } :where(und-chat-composer) [data-color='gray'] > .und-chat-composer-chip { --_bg: var(--und-tone-gray-bg, #e2e2e2); --_fg: var(--und-tone-gray-fg, #1b1b1b); } :where(und-chat-composer) [data-color='green'] > .und-chat-composer-chip { --_bg: var(--und-tone-green-bg, #bce0bb); --_fg: var(--und-tone-green-fg, #00490b); } :where(und-chat-composer) [data-color='orange'] > .und-chat-composer-chip { --_bg: var(--und-tone-orange-bg, #ffc7a1); --_fg: var(--und-tone-orange-fg, #622700); } :where(und-chat-composer) [data-color='pink'] > .und-chat-composer-chip { --_bg: var(--und-tone-pink-bg, #ffc0d7); --_fg: var(--und-tone-pink-fg, #70003f); } :where(und-chat-composer) [data-color='purple'] > .und-chat-composer-chip { --_bg: var(--und-tone-purple-bg, #f7d5ff); --_fg: var(--und-tone-purple-fg, #5c0e6c); } :where(und-chat-composer) [data-color='red'] > .und-chat-composer-chip { --_bg: var(--und-tone-red-bg, #ffc4be); --_fg: var(--und-tone-red-fg, #76000c); } :where(und-chat-composer) [data-color='teal'] > .und-chat-composer-chip { --_bg: var(--und-tone-teal-bg, #a9e2d6); --_fg: var(--und-tone-teal-fg, #00463d); } :where(und-chat-composer) [data-color='yellow'] > .und-chat-composer-chip { --_bg: var(--und-tone-yellow-bg, #fae19e); --_fg: var(--und-tone-yellow-fg, #4b3900); } :where(und-chat-composer) > .und-chat-composer-menu { position: fixed; inset: auto; z-index: var(--und-z-popover, 1000); box-sizing: border-box; min-inline-size: 180px; max-inline-size: min(24rem, calc(100vw - 1rem)); max-block-size: 240px; margin: 0; padding: var(--und-space-1, 0.25rem); overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: var(--und-radius-container, var(--und-shape-popover, 0.75rem)); background: var(--und-bg-raised, #fff); color: var(--und-fg-default, #1b1d22); box-shadow: var(--und-shadow-2, 0 4px 12px rgb(0 0 0 / 15%)); font-family: inherit; font-size: var(--und-text-body-sm-size, 0.875rem); line-height: var(--und-text-body-sm-lh, 1.45); } :where(und-chat-composer) > .und-chat-composer-menu[hidden], :where(und-chat-composer) > .und-chat-composer-menu[popover]:not(:popover-open) { display: none; } :where(und-chat-composer) .und-chat-composer-option { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; inline-size: 100%; padding: var(--und-space-2, 0.5rem); border-radius: var(--und-radius-element, var(--und-shape-control, 0.625rem)); cursor: pointer; text-align: start; user-select: none; } :where(und-chat-composer) .und-chat-composer-option[aria-selected='true'] { background: var(--und-bg-hover, #0000000d); } :where(und-chat-composer) .und-chat-composer-option[aria-disabled='true'] { cursor: default; opacity: 0.5; } :where(und-chat-composer) .und-chat-composer-option-label, :where(und-chat-composer) .und-chat-composer-option-description { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } :where(und-chat-composer) .und-chat-composer-option-description, :where(und-chat-composer) .und-chat-composer-group, :where(und-chat-composer) .und-chat-composer-menu-message { color: var(--und-fg-muted, #4a5059); font-size: var(--und-text-caption-size, 0.75rem); line-height: var(--und-text-caption-lh, 1.6667); } :where(und-chat-composer) .und-chat-composer-group { padding: var(--und-space-2, 0.5rem) var(--und-space-2, 0.5rem) var(--und-space-1, 0.25rem); user-select: none; } :where(und-chat-composer) .und-chat-composer-menu-message { padding: var(--und-space-3, 0.75rem); text-align: center; } :where(und-chat-composer) .und-chat-composer-menu-message[hidden], :where(und-chat-composer) .und-chat-composer-listbox[hidden] { display: none; } @media (pointer: coarse) { :where(und-chat-composer) .und-chat-composer-option { min-block-size: var(--und-target-min-coarse, 44px); } } @media (forced-colors: active) { :where(und-chat-composer) > .und-chat-composer-menu { border: 1px solid CanvasText; } :where(und-chat-composer) .und-chat-composer-chip { border: 1px solid CanvasText; } :where(und-chat-composer) .und-chat-composer-option[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; } } } `",
+          "default": "css` @layer und.components { :where(und-chat-composer) > .und-chat-composer-editor { box-sizing: border-box; display: block; inline-size: 100%; min-block-size: var(--und-chat-composer-min-height, 1.375rem); max-block-size: var(--und-chat-composer-max-height, 11rem); margin: 0; padding: 0 var(--und-space-1, 0.25rem); overflow-y: auto; color: inherit; caret-color: var(--und-accent-solid, #4a45d1); font: inherit; /* Astryx sets the composer line at 22px. */ line-height: 1.375rem; overflow-wrap: anywhere; white-space: pre-wrap; outline: none; unicode-bidi: plaintext; } :where(und-chat-composer) > .und-chat-composer-editor[aria-disabled='true'] { cursor: not-allowed; } /* 16px text on touch screens, so iOS does not zoom on focus. */ @media (pointer: coarse) { :where(und-chat-composer) > .und-chat-composer-editor { font-size: max(1rem, 16px); } } @media (pointer: coarse) { @supports (-webkit-touch-callout: none) { /* iOS zooms into focused text under 16px. */ :where(und-chat-composer) > .und-chat-composer-editor { font-size: max(1rem, 1em); } } } :where(und-chat-composer) .und-chat-composer-token { display: inline-flex; align-items: center; block-size: 1lh; vertical-align: top; user-select: all; } :where(und-chat-composer) .und-chat-composer-chip { --_bg: var(--und-badge-neutral-bg, var(--und-tone-gray-bg, #e2e2e2)); --_fg: var(--und-tone-gray-fg, #1b1b1b); box-sizing: border-box; display: inline-flex; align-items: center; max-inline-size: 16rem; min-block-size: var(--und-badge-height, var(--und-space-5, 1.25rem)); padding-inline: var(--und-space-2, 0.5rem); overflow: hidden; border-radius: var(--und-badge-radius, var(--und-radius-full, 9999px)); background-color: var(--und-badge-bg, var(--_bg)); color: var(--und-badge-fg, var(--_fg)); font-size: var(--und-text-caption-size, 0.75rem); font-weight: var(--und-font-weight-medium, 500); line-height: 1.6667; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext; } :where(und-chat-composer) [data-color='blue'] > .und-chat-composer-chip { --_bg: var(--und-tone-blue-bg, #b9d7ff); --_fg: var(--und-tone-blue-fg, #003978); } :where(und-chat-composer) [data-color='cyan'] > .und-chat-composer-chip { --_bg: var(--und-tone-cyan-bg, #9ae2f4); --_fg: var(--und-tone-cyan-fg, #004351); } :where(und-chat-composer) [data-color='gray'] > .und-chat-composer-chip { --_bg: var(--und-tone-gray-bg, #e2e2e2); --_fg: var(--und-tone-gray-fg, #1b1b1b); } :where(und-chat-composer) [data-color='green'] > .und-chat-composer-chip { --_bg: var(--und-tone-green-bg, #bce0bb); --_fg: var(--und-tone-green-fg, #00490b); } :where(und-chat-composer) [data-color='orange'] > .und-chat-composer-chip { --_bg: var(--und-tone-orange-bg, #ffc7a1); --_fg: var(--und-tone-orange-fg, #622700); } :where(und-chat-composer) [data-color='pink'] > .und-chat-composer-chip { --_bg: var(--und-tone-pink-bg, #ffc0d7); --_fg: var(--und-tone-pink-fg, #70003f); } :where(und-chat-composer) [data-color='purple'] > .und-chat-composer-chip { --_bg: var(--und-tone-purple-bg, #f7d5ff); --_fg: var(--und-tone-purple-fg, #5c0e6c); } :where(und-chat-composer) [data-color='red'] > .und-chat-composer-chip { --_bg: var(--und-tone-red-bg, #ffc4be); --_fg: var(--und-tone-red-fg, #76000c); } :where(und-chat-composer) [data-color='teal'] > .und-chat-composer-chip { --_bg: var(--und-tone-teal-bg, #a9e2d6); --_fg: var(--und-tone-teal-fg, #00463d); } :where(und-chat-composer) [data-color='yellow'] > .und-chat-composer-chip { --_bg: var(--und-tone-yellow-bg, #fae19e); --_fg: var(--und-tone-yellow-fg, #4b3900); } :where(und-chat-composer) > .und-chat-composer-menu { position: fixed; inset: auto; z-index: var(--und-z-popover, 1000); box-sizing: border-box; min-inline-size: 180px; max-inline-size: min(24rem, calc(100vw - 1rem)); max-block-size: 240px; margin: 0; padding: var(--und-space-1, 0.25rem); overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: var(--und-radius-container, var(--und-shape-popover, 0.75rem)); background: var(--und-bg-raised, #fff); color: var(--und-fg-default, #1b1d22); box-shadow: var(--und-shadow-2, 0 4px 12px rgb(0 0 0 / 15%)); font-family: inherit; font-size: var(--und-text-body-sm-size, 0.875rem); line-height: var(--und-text-body-sm-lh, 1.45); } :where(und-chat-composer) > .und-chat-composer-menu[hidden], :where(und-chat-composer) > .und-chat-composer-menu[popover]:not(:popover-open) { display: none; } :where(und-chat-composer) .und-chat-composer-option { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; inline-size: 100%; padding: var(--und-space-2, 0.5rem); border-radius: var(--und-radius-element, var(--und-shape-control, 0.625rem)); cursor: pointer; text-align: start; user-select: none; } :where(und-chat-composer) .und-chat-composer-option[aria-selected='true'] { background: var(--und-bg-hover, #0000000d); } :where(und-chat-composer) .und-chat-composer-option[aria-disabled='true'] { cursor: default; opacity: 0.5; } :where(und-chat-composer) .und-chat-composer-option-label, :where(und-chat-composer) .und-chat-composer-option-description { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } :where(und-chat-composer) .und-chat-composer-option-description, :where(und-chat-composer) .und-chat-composer-group, :where(und-chat-composer) .und-chat-composer-menu-message { color: var(--und-fg-muted, #4a5059); font-size: var(--und-text-caption-size, 0.75rem); line-height: var(--und-text-caption-lh, 1.6667); } :where(und-chat-composer) .und-chat-composer-group { padding: var(--und-space-2, 0.5rem) var(--und-space-2, 0.5rem) var(--und-space-1, 0.25rem); user-select: none; } :where(und-chat-composer) .und-chat-composer-menu-message { padding: var(--und-space-3, 0.75rem); text-align: center; } :where(und-chat-composer) .und-chat-composer-menu-message[hidden], :where(und-chat-composer) .und-chat-composer-listbox[hidden] { display: none; } @media (pointer: coarse) { :where(und-chat-composer) .und-chat-composer-option { min-block-size: var(--und-target-min-coarse, 44px); } } @media (forced-colors: active) { :where(und-chat-composer) > .und-chat-composer-menu { border: 1px solid CanvasText; } :where(und-chat-composer) .und-chat-composer-chip { border: 1px solid CanvasText; } :where(und-chat-composer) .und-chat-composer-option[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; } } } `",
           "description": "Light-DOM styles of the token editor and its suggestions listbox."
         }
       ],
@@ -9253,6 +9528,17 @@
                   "default": "false"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "#syncDir",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "The field follows its text's direction (`dir=\"auto\"`) once it has text;\nempty, it inherits the page direction, so in a right-to-left UI the\nplaceholder and caret start at the right (`auto` would resolve an empty\nfield to left-to-right)."
             },
             {
               "kind": "method",
@@ -15726,7 +16012,7 @@
               }
             },
             {
-              "description": "Font size of the heading (17px by default).",
+              "description": "Font size of the heading (14px by default).",
               "name": "--und-card-heading-size",
               "inheritedFrom": {
                 "name": "UndCard",
@@ -16657,6 +16943,14 @@
             },
             {
               "kind": "field",
+              "name": "#highlighting",
+              "privacy": "private",
+              "type": {
+                "text": "Promise<unknown> | undefined"
+              }
+            },
+            {
+              "kind": "field",
               "name": "text",
               "type": {
                 "text": "string"
@@ -16688,6 +16982,27 @@
               "kind": "field",
               "name": "#toggleWrap",
               "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#loadHighlighter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "getUpdateComplete",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Promise<boolean>"
+                }
+              },
+              "description": "Resolves after the update and, when it is loading, the highlighted render."
             },
             {
               "kind": "method",
@@ -19240,6 +19555,14 @@
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
               }
+            },
+            {
+              "description": "Block size as a bottom sheet (default: fits the content, at most 92dvh).",
+              "name": "--und-dialog-sheet-height",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
             }
           ],
           "cssParts": [
@@ -19334,6 +19657,22 @@
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
               }
+            },
+            {
+              "description": "The handle zone of the bottom sheet presentation.",
+              "name": "grab",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The handle bar of the bottom sheet presentation.",
+              "name": "handle",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
             }
           ],
           "slots": [
@@ -19395,6 +19734,17 @@
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
               }
+            },
+            {
+              "kind": "field",
+              "name": "highlightFirst",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Inline: starts with the first command active, so Enter runs it straight\naway (a modal palette always does).",
+              "attribute": "highlight-first",
+              "default": "false"
             },
             {
               "kind": "field",
@@ -19846,6 +20196,34 @@
             },
             {
               "kind": "field",
+              "name": "presentation",
+              "privacy": "public",
+              "type": {
+                "text": "'dialog' | 'adaptive' | 'bottom-sheet'"
+              },
+              "description": "`dialog` (default) is a centred window. `bottom-sheet` rises from the\nbottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first\nscreens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere.\nAs a sheet the close button is left out: Escape and, unless `purpose`\nblocks it, a press on the scrim close it.",
+              "attribute": "presentation",
+              "default": "'dialog'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sheetQuery",
+              "privacy": "private",
+              "type": {
+                "text": "MediaQueryList | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "width",
               "privacy": "public",
               "type": {
@@ -20059,6 +20437,29 @@
                 "text": "boolean"
               },
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "presentsAsSheet",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the dialog shows as a bottom sheet right now.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSheetQuery",
+              "privacy": "private",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -20345,6 +20746,16 @@
           ],
           "attributes": [
             {
+              "name": "highlight-first",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Inline: starts with the first command active, so Enter runs it straight\naway (a modal palette always does).",
+              "fieldName": "highlightFirst",
+              "attribute": "highlight-first",
+              "default": "false"
+            },
+            {
               "name": "inline",
               "type": {
                 "text": "boolean"
@@ -20488,6 +20899,20 @@
               }
             },
             {
+              "name": "presentation",
+              "type": {
+                "text": "'dialog' | 'adaptive' | 'bottom-sheet'"
+              },
+              "description": "`dialog` (default) is a centred window. `bottom-sheet` rises from the\nbottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first\nscreens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere.\nAs a sheet the close button is left out: Escape and, unless `purpose`\nblocks it, a press on the scrim close it.",
+              "fieldName": "presentation",
+              "attribute": "presentation",
+              "default": "'dialog'",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
               "name": "width",
               "type": {
                 "text": "string | undefined"
@@ -20612,6 +21037,14 @@
             {
               "description": "The palette is open.",
               "name": "open",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The dialog shows as a bottom sheet (`presentation`).",
+              "name": "sheet",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -20791,6 +21224,17 @@
               "type": {
                 "text": "MutationObserver | undefined"
               }
+            },
+            {
+              "kind": "method",
+              "name": "getUpdateComplete",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Promise<boolean>"
+                }
+              },
+              "description": "Resolves after the update and, for a grouped pin, once the group is defined."
             },
             {
               "kind": "method",
@@ -22720,6 +23164,17 @@
                   "text": "boolean"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "#otherCalendar",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "True when `format=\"locale\"` meets a non-Gregorian calendar (`-u-ca-japanese`):\nthe numeric text is Gregorian, so the committed date reads as a long date in\nthat calendar instead (\"October 30, 8 Reiwa\")."
             },
             {
               "kind": "method",
@@ -25482,7 +25937,7 @@
               "type": {
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
-              "description": "Validation status that does not block submission: `error`, `warning` or `success`.\nBoth parts take the status colour and the message shows in a tab under the row.",
+              "description": "Validation status that does not block submission: `error`, `warning` or `success`.\nBoth parts take the status colour and the message shows in a box under the row.",
               "attribute": "status",
               "reflects": true
             },
@@ -25888,7 +26343,7 @@
               "type": {
                 "text": "'error' | 'warning' | 'success' | undefined"
               },
-              "description": "Validation status that does not block submission: `error`, `warning` or `success`.\nBoth parts take the status colour and the message shows in a tab under the row.",
+              "description": "Validation status that does not block submission: `error`, `warning` or `success`.\nBoth parts take the status colour and the message shows in a box under the row.",
               "fieldName": "status",
               "attribute": "status"
             },
@@ -26082,6 +26537,10 @@
             {
               "description": "Corner radius.",
               "name": "--und-dialog-radius"
+            },
+            {
+              "description": "Block size as a bottom sheet (default: fits the content, at most 92dvh).",
+              "name": "--und-dialog-sheet-height"
             }
           ],
           "cssParts": [
@@ -26112,6 +26571,14 @@
             {
               "description": "The close button.",
               "name": "close-button"
+            },
+            {
+              "description": "The handle zone of the bottom sheet presentation.",
+              "name": "grab"
+            },
+            {
+              "description": "The handle bar of the bottom sheet presentation.",
+              "name": "handle"
             }
           ],
           "slots": [
@@ -26242,6 +26709,26 @@
               "attribute": "header-divider",
               "default": "false",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "presentation",
+              "privacy": "public",
+              "type": {
+                "text": "'dialog' | 'adaptive' | 'bottom-sheet'"
+              },
+              "description": "`dialog` (default) is a centred window. `bottom-sheet` rises from the\nbottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first\nscreens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere.\nAs a sheet the close button is left out: Escape and, unless `purpose`\nblocks it, a press on the scrim close it.",
+              "attribute": "presentation",
+              "default": "'dialog'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#sheetQuery",
+              "privacy": "private",
+              "type": {
+                "text": "MediaQueryList | undefined"
+              }
             },
             {
               "kind": "field",
@@ -26408,6 +26895,21 @@
                 "text": "boolean"
               },
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "presentsAsSheet",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the dialog shows as a bottom sheet right now.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onSheetQuery",
+              "privacy": "private"
             },
             {
               "kind": "field",
@@ -26662,6 +27164,16 @@
               "default": "false"
             },
             {
+              "name": "presentation",
+              "type": {
+                "text": "'dialog' | 'adaptive' | 'bottom-sheet'"
+              },
+              "description": "`dialog` (default) is a centred window. `bottom-sheet` rises from the\nbottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first\nscreens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere.\nAs a sheet the close button is left out: Escape and, unless `purpose`\nblocks it, a press on the scrim close it.",
+              "fieldName": "presentation",
+              "attribute": "presentation",
+              "default": "'dialog'"
+            },
+            {
               "name": "width",
               "type": {
                 "text": "string | undefined"
@@ -26750,6 +27262,10 @@
             {
               "description": "The dialog is open.",
               "name": "open"
+            },
+            {
+              "description": "The dialog shows as a bottom sheet (`presentation`).",
+              "name": "sheet"
             }
           ],
           "superclass": {
@@ -26993,6 +27509,14 @@
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
               }
+            },
+            {
+              "description": "Block size as a bottom sheet (default: fits the content, at most 92dvh).",
+              "name": "--und-dialog-sheet-height",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
             }
           ],
           "cssParts": [
@@ -27047,6 +27571,22 @@
             {
               "description": "The close button.",
               "name": "close-button",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The handle zone of the bottom sheet presentation.",
+              "name": "grab",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The handle bar of the bottom sheet presentation.",
+              "name": "handle",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -27250,6 +27790,34 @@
               "attribute": "header-divider",
               "default": "false",
               "reflects": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "presentation",
+              "privacy": "public",
+              "type": {
+                "text": "'dialog' | 'adaptive' | 'bottom-sheet'"
+              },
+              "description": "`dialog` (default) is a centred window. `bottom-sheet` rises from the\nbottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first\nscreens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere.\nAs a sheet the close button is left out: Escape and, unless `purpose`\nblocks it, a press on the scrim close it.",
+              "attribute": "presentation",
+              "default": "'dialog'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sheetQuery",
+              "privacy": "private",
+              "type": {
+                "text": "MediaQueryList | undefined"
+              },
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -27484,6 +28052,29 @@
                 "text": "boolean"
               },
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "presentsAsSheet",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the dialog shows as a bottom sheet right now.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSheetQuery",
+              "privacy": "private",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -27860,6 +28451,20 @@
               }
             },
             {
+              "name": "presentation",
+              "type": {
+                "text": "'dialog' | 'adaptive' | 'bottom-sheet'"
+              },
+              "description": "`dialog` (default) is a centred window. `bottom-sheet` rises from the\nbottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first\nscreens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere.\nAs a sheet the close button is left out: Escape and, unless `purpose`\nblocks it, a press on the scrim close it.",
+              "fieldName": "presentation",
+              "attribute": "presentation",
+              "default": "'dialog'",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
               "name": "width",
               "type": {
                 "text": "string | undefined"
@@ -27984,6 +28589,14 @@
             {
               "description": "The drawer is open.",
               "name": "open",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The dialog shows as a bottom sheet (`presentation`).",
+              "name": "sheet",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -28358,6 +28971,16 @@
               },
               "description": "Largest number of files (with `multiple`).",
               "attribute": "max-files"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Prompt text in the drop zone, replacing the built-in \"Drag a file here or click to browse\".",
+              "attribute": "placeholder"
             },
             {
               "kind": "field",
@@ -29310,6 +29933,15 @@
               "attribute": "max-files"
             },
             {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Prompt text in the drop zone, replacing the built-in \"Drag a file here or click to browse\".",
+              "fieldName": "placeholder",
+              "attribute": "placeholder"
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string | undefined"
@@ -30229,52 +30861,22 @@
             "name": "UndElement",
             "module": "/src/base/UndElement.js"
           }
-        },
-        {
-          "kind": "function",
-          "name": "syncLabelTooltip",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "label",
-              "type": {
-                "text": "HTMLElement"
-              }
-            },
-            {
-              "name": "text",
-              "type": {
-                "text": "string | undefined"
-              }
-            },
-            {
-              "name": "labelText",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Puts an info button after the label: label and button share a row\n(`.und-field__label-row`), because a button inside a `<label>` would join\nthe control's accessible name and activate it."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "UndFieldElement",
+          "name": "syncLabelTooltip",
           "declaration": {
-            "name": "UndFieldElement",
-            "module": "src/components/form-field/field-base.ts"
+            "name": "syncLabelTooltip",
+            "module": "./field-helpers.js"
           }
         },
         {
           "kind": "js",
-          "name": "syncLabelTooltip",
+          "name": "UndFieldElement",
           "declaration": {
-            "name": "syncLabelTooltip",
+            "name": "UndFieldElement",
             "module": "src/components/form-field/field-base.ts"
           }
         }
@@ -30400,6 +31002,16 @@
         },
         {
           "kind": "function",
+          "name": "createClearGlyph",
+          "return": {
+            "type": {
+              "text": "SVGSVGElement"
+            }
+          },
+          "description": "The X glyph of a clearable input's clear button (Lucide `x`, ISC)."
+        },
+        {
+          "kind": "function",
           "name": "syncStatusGlyph",
           "return": {
             "type": {
@@ -30501,6 +31113,36 @@
             }
           ],
           "description": "Moves the consumer's light-DOM children (label text, links) into `target`\nonce, on first connection. Created parts and `slot`-ed adornments stay.\nFrameworks keep their references to the moved nodes, so text updates keep\nworking; prefer the `label` property when the label changes often."
+        },
+        {
+          "kind": "function",
+          "name": "syncLabelTooltip",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "label",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "name": "labelText",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Puts an info button after the label: label and button share a row\n(`.und-field__label-row`), because a button inside a `<label>` would join\nthe control's accessible name and activate it."
         }
       ],
       "exports": [
@@ -30554,6 +31196,14 @@
         },
         {
           "kind": "js",
+          "name": "createClearGlyph",
+          "declaration": {
+            "name": "createClearGlyph",
+            "module": "src/components/form-field/field-helpers.ts"
+          }
+        },
+        {
+          "kind": "js",
           "name": "syncStatusGlyph",
           "declaration": {
             "name": "syncStatusGlyph",
@@ -30583,6 +31233,14 @@
             "name": "adoptChildren",
             "module": "src/components/form-field/field-helpers.ts"
           }
+        },
+        {
+          "kind": "js",
+          "name": "syncLabelTooltip",
+          "declaration": {
+            "name": "syncLabelTooltip",
+            "module": "src/components/form-field/field-helpers.ts"
+          }
         }
       ]
     },
@@ -30592,7 +31250,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Wraps any form control (a native `<input>`, `<select>`, `<textarea>`, or an\nelement marked `data-und-control`) and gives it a label, a\nrequired/optional marker, a description and an error message, all in the\nlight DOM and wired with `for`, `aria-describedby` and `aria-invalid`.\nNative validation messages appear after a failed submit and clear once the\nvalue is valid. Pair it with `validateForm()` for a GOV.UK-style error\nsummary.",
+          "description": "Wraps any form control (a native `<input>`, `<select>`, `<textarea>`, or an\nelement marked `data-und-control`) and gives it a label, a\nrequired/optional marker, a description and an error message, all in the\nlight DOM and wired with `for`, `aria-describedby` and `aria-invalid`.\nNative validation messages appear after a failed submit and clear once the\nvalue is valid. Pair it with `validateForm()` for a GOV.UK-style error\nsummary.\n\nWithout a control it renders the label, marker and description on their\nown (a standalone field label, for a control labelled some other way).",
           "name": "UndFormField",
           "cssProperties": [
             {
@@ -30604,6 +31262,10 @@
             {
               "description": "The form control (and anything around it).",
               "name": ""
+            },
+            {
+              "description": "An icon shown before the label text.",
+              "name": "label-icon"
             }
           ],
           "members": [
@@ -30720,6 +31382,28 @@
               },
               "description": "Hides the label and description visually; they stay in the accessibility tree.",
               "attribute": "label-hidden",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelTooltip",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader).",
+              "attribute": "label-tooltip"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the label as disabled (and disables a native control inside).",
+              "attribute": "disabled",
               "default": "false",
               "reflects": true
             },
@@ -30903,6 +31587,25 @@
               "description": "Hides the label and description visually; they stay in the accessibility tree.",
               "fieldName": "labelHidden",
               "attribute": "label-hidden",
+              "default": "false"
+            },
+            {
+              "name": "label-tooltip",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Help text for an info button after the label (an `und-info-tip` named\n\"About {label}\"). Register `und-info-tip` yourself (import\n`@und-ui/core/info-tip.js` or use the autoloader).",
+              "fieldName": "labelTooltip",
+              "attribute": "label-tooltip"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the label as disabled (and disables a native control inside).",
+              "fieldName": "disabled",
+              "attribute": "disabled",
               "default": "false"
             }
           ],
@@ -33969,7 +34672,7 @@
               "name": "placement",
               "privacy": "public",
               "type": {
-                "text": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
+                "text": "'top-center' | 'bottom-center' | 'left-center' | 'right-center' | 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
               },
               "description": "Preferred side of the bubble relative to the button (default `top`).",
               "attribute": "placement",
@@ -34136,7 +34839,7 @@
             {
               "name": "placement",
               "type": {
-                "text": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
+                "text": "'top-center' | 'bottom-center' | 'left-center' | 'right-center' | 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
               },
               "description": "Preferred side of the bubble relative to the button (default `top`).",
               "fieldName": "placement",
@@ -36388,32 +37091,6 @@
               "default": "'und-layout'"
             },
             {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "this",
-                  "type": {
-                    "text": "typeof UndElement"
-                  }
-                },
-                {
-                  "name": "tagName",
-                  "optional": true,
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element and `und-resize-handle`, which resizable panels use."
-            },
-            {
               "kind": "field",
               "name": "height",
               "privacy": "public",
@@ -36519,6 +37196,17 @@
               "privacy": "private",
               "readonly": true,
               "default": "new SlotPresenceController(this)"
+            },
+            {
+              "kind": "method",
+              "name": "getUpdateComplete",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Promise<boolean>"
+                }
+              },
+              "description": "Resolves after the update and, with a resizable panel, once the handle is defined."
             }
           ],
           "attributes": [
@@ -36680,6 +37368,14 @@
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
               }
+            },
+            {
+              "description": "Block size as a bottom sheet (default: fits the content, at most 92dvh).",
+              "name": "--und-dialog-sheet-height",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
             }
           ],
           "cssParts": [
@@ -36766,6 +37462,22 @@
             {
               "description": "Wraps the footer slot.",
               "name": "footer",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The handle zone of the bottom sheet presentation.",
+              "name": "grab",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The handle bar of the bottom sheet presentation.",
+              "name": "handle",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -37207,6 +37919,34 @@
             },
             {
               "kind": "field",
+              "name": "presentation",
+              "privacy": "public",
+              "type": {
+                "text": "'dialog' | 'adaptive' | 'bottom-sheet'"
+              },
+              "description": "`dialog` (default) is a centred window. `bottom-sheet` rises from the\nbottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first\nscreens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere.\nAs a sheet the close button is left out: Escape and, unless `purpose`\nblocks it, a press on the scrim close it.",
+              "attribute": "presentation",
+              "default": "'dialog'",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sheetQuery",
+              "privacy": "private",
+              "type": {
+                "text": "MediaQueryList | undefined"
+              },
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "width",
               "privacy": "public",
               "type": {
@@ -37389,6 +38129,29 @@
                 "text": "boolean"
               },
               "default": "false",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "presentsAsSheet",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the dialog shows as a bottom sheet right now.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSheetQuery",
+              "privacy": "private",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -37832,6 +38595,20 @@
               }
             },
             {
+              "name": "presentation",
+              "type": {
+                "text": "'dialog' | 'adaptive' | 'bottom-sheet'"
+              },
+              "description": "`dialog` (default) is a centred window. `bottom-sheet` rises from the\nbottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first\nscreens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere.\nAs a sheet the close button is left out: Escape and, unless `purpose`\nblocks it, a press on the scrim close it.",
+              "fieldName": "presentation",
+              "attribute": "presentation",
+              "default": "'dialog'",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
               "name": "width",
               "type": {
                 "text": "string | undefined"
@@ -37956,6 +38733,14 @@
             {
               "description": "The lightbox is open.",
               "name": "open",
+              "inheritedFrom": {
+                "name": "UndDialog",
+                "module": "src/components/dialog/dialog.ts"
+              }
+            },
+            {
+              "description": "The dialog shows as a bottom sheet (`presentation`).",
+              "name": "sheet",
               "inheritedFrom": {
                 "name": "UndDialog",
                 "module": "src/components/dialog/dialog.ts"
@@ -40082,32 +40867,6 @@
               "default": "'und-markdown'"
             },
             {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "this",
-                  "type": {
-                    "text": "typeof UndElement"
-                  }
-                },
-                {
-                  "name": "tagName",
-                  "optional": true,
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element and `und-code-block`, which fenced code renders as."
-            },
-            {
               "kind": "field",
               "name": "value",
               "privacy": "public",
@@ -40225,6 +40984,15 @@
               "default": "''"
             },
             {
+              "kind": "field",
+              "name": "#upgraded",
+              "privacy": "private",
+              "type": {
+                "text": "Promise<unknown>"
+              },
+              "description": "Settles once the elements the last render used are defined."
+            },
+            {
               "kind": "method",
               "name": "appendText",
               "return": {
@@ -40251,6 +41019,36 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "#upgrade",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "container",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Loads `und-code-block` / `und-citation` when the rendered text uses them."
+            },
+            {
+              "kind": "method",
+              "name": "getUpdateComplete",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "Promise<boolean>"
+                }
+              },
+              "description": "Also waits for the code blocks and source pills to be defined."
             }
           ],
           "attributes": [
@@ -41799,7 +42597,7 @@
               "name": "--und-mobile-nav-toggle-pressed-bg"
             },
             {
-              "description": "Inline size of the panel (default 320px).",
+              "description": "Inline size of the panel (default 320px, at most 85% of the viewport).",
               "name": "--und-drawer-size"
             }
           ],
@@ -41885,9 +42683,9 @@
               "type": {
                 "text": "'start' | 'end'"
               },
-              "description": "The edge the panel slides from; follows the text direction.",
+              "description": "The edge the panel slides from; follows the text direction. Defaults to\n`end` (the side of the toggle in a top bar, as Astryx).",
               "attribute": "placement",
-              "default": "'start'",
+              "default": "'end'",
               "reflects": true
             },
             {
@@ -41994,10 +42792,10 @@
               "type": {
                 "text": "'start' | 'end'"
               },
-              "description": "The edge the panel slides from; follows the text direction.",
+              "description": "The edge the panel slides from; follows the text direction. Defaults to\n`end` (the side of the toggle in a top bar, as Astryx).",
               "fieldName": "placement",
               "attribute": "placement",
-              "default": "'start'"
+              "default": "'end'"
             }
           ],
           "cssStates": [
@@ -45120,6 +45918,18 @@
             },
             {
               "kind": "field",
+              "name": "clearable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a clear button while the field has a value.",
+              "attribute": "clearable",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#locale",
               "privacy": "private",
               "readonly": true,
@@ -45165,6 +45975,14 @@
               "privacy": "private",
               "type": {
                 "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#clear",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLButtonElement | undefined"
               }
             },
             {
@@ -46131,6 +46949,13 @@
               },
               "description": "The numeric value changed by user input.",
               "name": "und-value-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "The clear button emptied the field (`input`, `change` and `und-value-change` fire too).",
+              "name": "und-clear"
             }
           ],
           "attributes": [
@@ -46274,6 +47099,16 @@
               "description": "Placeholder hint. Never a substitute for a label.",
               "fieldName": "placeholder",
               "attribute": "placeholder"
+            },
+            {
+              "name": "clearable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows a clear button while the field has a value.",
+              "fieldName": "clearable",
+              "attribute": "clearable",
+              "default": "false"
             },
             {
               "name": "units",
@@ -46926,8 +47761,26 @@
       "path": "src/components/overflow-list/overflow-list.ts",
       "declarations": [
         {
+          "kind": "function",
+          "name": "computeVisibleCount",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "input",
+              "type": {
+                "text": "ComputeOverflowInput"
+              }
+            }
+          ],
+          "description": "How many items stay visible. Ported from Astryx `computeOverflow`\n(MIT, (c) Meta Platforms, Inc.)."
+        },
+        {
           "kind": "class",
-          "description": "Shows as many of its children as fit on one line and collapses the rest\ninto a \"+N more\" disclosure. Collapsed children are the same elements\n(moved to the panel's slot), so their listeners and state survive. Resizing\nthe container, adding or removing items recomputes the split. Without\nscript, or before upgrade, every item is shown.\n\nThe button is a disclosure (`aria-expanded`), not a menu: the panel holds\nwhatever the items are (links, buttons, tags) and Tab moves through them.",
+          "description": "Shows as many of its children as fit on one line (or in `max-rows` wrapped\nrows, or at most `max-visible`) and collapses the rest into a \"+N more\"\ndisclosure. Collapsed children are the same elements\n(moved to the panel's slot), so their listeners and state survive. Resizing\nthe container, adding or removing items recomputes the split. Without\nscript, or before upgrade, every item is shown.\n\nThe button is a disclosure (`aria-expanded`), not a menu: the panel holds\nwhatever the items are (links, buttons, tags) and Tab moves through them.",
           "name": "UndOverflowList",
           "cssProperties": [
             {
@@ -46977,6 +47830,10 @@
               "name": "trigger"
             },
             {
+              "description": "The chevron of the `indicator=\"menu\"` button.",
+              "name": "chevron"
+            },
+            {
               "description": "The panel of collapsed items.",
               "name": "panel"
             }
@@ -47000,6 +47857,51 @@
               },
               "static": true,
               "default": "'und-overflow-list'"
+            },
+            {
+              "kind": "field",
+              "name": "maxRows",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Wrap items across up to this many rows before collapsing the rest\n(rows of equal height). 1 keeps one line.",
+              "attribute": "max-rows",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "maxVisible",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Show at most this many items even when more fit; the rest collapse.",
+              "attribute": "max-visible"
+            },
+            {
+              "kind": "field",
+              "name": "collapseFrom",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Which end items collapse from: `end` (default) or `start` (the button\nthen comes first).",
+              "attribute": "collapse-from",
+              "default": "'end'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "indicator",
+              "privacy": "public",
+              "type": {
+                "text": "'more' | 'count' | 'menu'"
+              },
+              "description": "How the button reads: `more` (\"+N more\", default), `count` (a \"+N\" chip,\nfor tags) or `menu` (\"+N\" and a chevron, for toolbars). The accessible\nname always includes `more-label`.",
+              "attribute": "indicator",
+              "default": "'more'",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -47202,6 +48104,45 @@
           ],
           "attributes": [
             {
+              "name": "max-rows",
+              "type": {
+                "text": "number"
+              },
+              "description": "Wrap items across up to this many rows before collapsing the rest\n(rows of equal height). 1 keeps one line.",
+              "fieldName": "maxRows",
+              "attribute": "max-rows",
+              "default": "1"
+            },
+            {
+              "name": "max-visible",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Show at most this many items even when more fit; the rest collapse.",
+              "fieldName": "maxVisible",
+              "attribute": "max-visible"
+            },
+            {
+              "name": "collapse-from",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Which end items collapse from: `end` (default) or `start` (the button\nthen comes first).",
+              "fieldName": "collapseFrom",
+              "attribute": "collapse-from",
+              "default": "'end'"
+            },
+            {
+              "name": "indicator",
+              "type": {
+                "text": "'more' | 'count' | 'menu'"
+              },
+              "description": "How the button reads: `more` (\"+N more\", default), `count` (a \"+N\" chip,\nfor tags) or `menu` (\"+N\" and a chevron, for toolbars). The accessible\nname always includes `more-label`.",
+              "fieldName": "indicator",
+              "attribute": "indicator",
+              "default": "'more'"
+            },
+            {
               "name": "more-label",
               "type": {
                 "text": "string"
@@ -47232,6 +48173,14 @@
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "computeVisibleCount",
+          "declaration": {
+            "name": "computeVisibleCount",
+            "module": "src/components/overflow-list/overflow-list.ts"
+          }
+        },
         {
           "kind": "js",
           "name": "UndOverflowList",
@@ -48142,9 +49091,9 @@
               "name": "placement",
               "privacy": "public",
               "type": {
-                "text": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
+                "text": "'top-center' | 'bottom-center' | 'left-center' | 'right-center' | 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
               },
-              "description": "Preferred side and alignment relative to the trigger. It flips when there\nis not enough room. `-start`/`-end` follow the text direction.",
+              "description": "Preferred side and alignment relative to the trigger. It flips when there\nis not enough room. A bare side (`bottom`) lines the popover up with the\ntrigger's start edge, `-end` with its end edge and `-center` centres it;\nstart and end follow the text direction.",
               "attribute": "placement",
               "default": "'bottom'",
               "reflects": true
@@ -48381,9 +49330,9 @@
             {
               "name": "placement",
               "type": {
-                "text": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
+                "text": "'top-center' | 'bottom-center' | 'left-center' | 'right-center' | 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'"
               },
-              "description": "Preferred side and alignment relative to the trigger. It flips when there\nis not enough room. `-start`/`-end` follow the text direction.",
+              "description": "Preferred side and alignment relative to the trigger. It flips when there\nis not enough room. A bare side (`bottom`) lines the popover up with the\ntrigger's start edge, `-end` with its end edge and `-center` centres it;\nstart and end follow the text direction.",
               "fieldName": "placement",
               "attribute": "placement",
               "default": "'bottom'"
@@ -54257,6 +55206,16 @@
             },
             {
               "kind": "field",
+              "name": "#touched",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A value was picked or set, so a `placeholder` no longer stands in for \"no explicit choice\"."
+            },
+            {
+              "kind": "field",
               "name": "#parts",
               "privacy": "private",
               "type": {
@@ -58584,6 +59543,18 @@
             },
             {
               "kind": "field",
+              "name": "inDrawer",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Set by `und-app-shell` while the nav is shown in its narrow-layout\ndrawer: the nav fills the panel and its `title` heading moves to the\ndrawer header.",
+              "attribute": "in-drawer",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -58665,6 +59636,16 @@
             }
           ],
           "attributes": [
+            {
+              "name": "in-drawer",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Set by `und-app-shell` while the nav is shown in its narrow-layout\ndrawer: the nav fills the panel and its `title` heading moves to the\ndrawer header.",
+              "fieldName": "inDrawer",
+              "attribute": "in-drawer",
+              "default": "false"
+            },
             {
               "name": "label",
               "type": {
@@ -58756,6 +59737,10 @@
               "name": "--und-side-nav-hover-bg"
             },
             {
+              "description": "Item background while pressed.",
+              "name": "--und-side-nav-pressed-bg"
+            },
+            {
               "description": "Background of the current item.",
               "name": "--und-side-nav-selected-bg"
             },
@@ -58784,6 +59769,10 @@
               "name": "icon"
             },
             {
+              "description": "Replaces `icon` while the item is `current` (a filled variant, as Astryx).",
+              "name": "selected-icon"
+            },
+            {
               "description": "A badge or counter after the label.",
               "name": "end"
             }
@@ -58797,6 +59786,16 @@
               },
               "static": true,
               "default": "'und-side-nav-item'"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UndElement.shadowRootOptions, delegatesFocus: true, }",
+              "description": "`focus()` on the host reaches the link, so focus can be restored to an item."
             },
             {
               "kind": "field",
@@ -64983,7 +65982,7 @@
                   "text": "void"
                 }
               },
-              "description": "Column widths from `data-width` on `<col>` elements (or on the last\nheader row's cells), as Astryx's column widths: `80px` is fixed, `2fr`\n(or `2`) is a share of the table, `25%` a percentage. Columns without one\ntake `1fr`. Shares become percentages of a fixed table layout, so the\ntable fills its container and the fixed columns keep their size.\nResizing takes over once the user drags a column."
+              "description": "Column widths from `data-width` on `<col>` elements (or on the last\nheader row's cells), as Astryx's column widths: `80px` is fixed, `2fr`\n(or `2`) is a share of the table, `25%` a percentage. Columns without one\ntake `1fr`. Shares become percentages of a fixed table layout, so the\ntable fills its container and the fixed columns keep their size.\nAs Astryx, the table never gets narrower than its column floors (120px\nfor an `fr` column, 60px for a column without a width, pixel columns at\ntheir size): below that the scroll container scrolls sideways instead of\nsqueezing the cells. Resizing takes over once the user drags a column."
             },
             {
               "kind": "field",
@@ -65618,7 +66617,7 @@
               "privacy": "private",
               "return": {
                 "type": {
-                  "text": "(HTMLElement & { value?: string; labelText: string })[]"
+                  "text": "MenuItemLike[]"
                 }
               }
             },
@@ -65660,6 +66659,16 @@
             },
             {
               "kind": "method",
+              "name": "#applyRole",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "#adoptMenuItems",
               "privacy": "private",
               "return": {
@@ -65680,6 +66689,11 @@
             },
             {
               "kind": "field",
+              "name": "#onLabelSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "#onMenuSelect",
               "privacy": "private"
             },
@@ -65692,6 +66706,26 @@
               },
               "default": "''",
               "attribute": "selectedLabel"
+            },
+            {
+              "kind": "field",
+              "name": "pattern",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'nav'",
+              "attribute": "pattern"
+            },
+            {
+              "kind": "field",
+              "name": "boldText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "boldText"
             }
           ],
           "attributes": [
@@ -65752,6 +66786,22 @@
               },
               "default": "''",
               "fieldName": "selectedLabel"
+            },
+            {
+              "name": "pattern",
+              "type": {
+                "text": "string"
+              },
+              "default": "'nav'",
+              "fieldName": "pattern"
+            },
+            {
+              "name": "boldText",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "boldText"
             }
           ],
           "superclass": {
@@ -65817,7 +66867,7 @@
         },
         {
           "kind": "class",
-          "description": "Tabs following the APG tabs pattern. `und-tab` and `und-tab-panel` are\nlight-DOM children, so the tab to panel relationships stay in one tree.\nArrow keys move between tabs (mirrored in right-to-left text), Home and End\njump to the ends, and disabled tabs are skipped. With\n`activation=\"automatic\"` a tab is selected when it receives focus; with\n`manual`, Enter or Space selects it.",
+          "description": "A tab strip. `und-tab` and `und-tab-panel` are light-DOM children, so the\ntab to panel relationships stay in one tree.\n\nSemantics follow `pattern`. A strip without panels is a `<nav>` landmark\nof buttons, the selected one marked `aria-current` (as Astryx's TabList).\nA strip with `und-tab-panel` children, or `pattern=\"tabs\"`, speaks the\nWAI-ARIA tabs pattern (`tablist`, `tab`, `aria-selected`, `tabpanel`).\n\nThe strip is one tab stop (roving tabindex). Arrow keys move focus between\ntabs (mirrored in right-to-left text), Home and End jump to the ends, and\ndisabled tabs are skipped. Activation is manual by default: arrows only\nmove focus; Enter, Space or a click selects. `activation=\"automatic\"`\nkeeps the earlier behaviour of selecting a tab when it receives focus.",
           "name": "UndTabs",
           "cssProperties": [
             {
@@ -65881,6 +66931,17 @@
             },
             {
               "kind": "field",
+              "name": "pattern",
+              "privacy": "public",
+              "type": {
+                "text": "'nav' | 'tabs' | undefined"
+              },
+              "description": "`nav`: a navigation landmark of buttons marked with `aria-current`\n(Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs`\nwhen the element has `und-tab-panel` children, otherwise `nav`.",
+              "attribute": "pattern",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "layout",
               "privacy": "public",
               "type": {
@@ -65934,9 +66995,9 @@
               "type": {
                 "text": "'automatic' | 'manual'"
               },
-              "description": "`automatic` selects a tab when it receives focus; `manual` waits for\nEnter or Space.",
+              "description": "`manual` (default) waits for Enter, Space or a click; `automatic` selects\na tab as soon as it receives focus (the behaviour before 0.5).",
               "attribute": "activation",
-              "default": "'automatic'",
+              "default": "'manual'",
               "reflects": true
             },
             {
@@ -65946,7 +67007,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name of the tab list.",
+              "description": "Accessible name of the tab list. The `nav` pattern defaults to \"Tabs\".",
               "attribute": "label"
             },
             {
@@ -65986,7 +67047,7 @@
                 "text": "RovingTabindexOptions"
               },
               "readonly": true,
-              "default": "{ getItems: () => (this.#foreignKey ? [] : this.#tabs()), getDirection: () => this.#dir.dir, onActiveChange: (item) => { if (this.activation !== 'manual') this.#select(item as UndTab); }, }"
+              "default": "{ getItems: () => (this.#foreignKey ? [] : this.#tabs()), getDirection: () => this.#dir.dir, onActiveChange: (item) => { if (this.activation === 'automatic') this.#select(item as UndTab); }, }"
             },
             {
               "kind": "method",
@@ -65997,6 +67058,16 @@
                   "text": "UndTab[]"
                 }
               }
+            },
+            {
+              "kind": "field",
+              "name": "#effectivePattern",
+              "privacy": "private",
+              "type": {
+                "text": "'nav' | 'tabs'"
+              },
+              "description": "The pattern in effect: the attribute, else `tabs` when there are panels.",
+              "readonly": true
             },
             {
               "kind": "method",
@@ -66091,6 +67162,15 @@
           ],
           "attributes": [
             {
+              "name": "pattern",
+              "type": {
+                "text": "'nav' | 'tabs' | undefined"
+              },
+              "description": "`nav`: a navigation landmark of buttons marked with `aria-current`\n(Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs`\nwhen the element has `und-tab-panel` children, otherwise `nav`.",
+              "fieldName": "pattern",
+              "attribute": "pattern"
+            },
+            {
               "name": "layout",
               "type": {
                 "text": "'hug' | 'fill'"
@@ -66135,17 +67215,17 @@
               "type": {
                 "text": "'automatic' | 'manual'"
               },
-              "description": "`automatic` selects a tab when it receives focus; `manual` waits for\nEnter or Space.",
+              "description": "`manual` (default) waits for Enter, Space or a click; `automatic` selects\na tab as soon as it receives focus (the behaviour before 0.5).",
               "fieldName": "activation",
               "attribute": "activation",
-              "default": "'automatic'"
+              "default": "'manual'"
             },
             {
               "name": "label",
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Accessible name of the tab list.",
+              "description": "Accessible name of the tab list. The `nav` pattern defaults to \"Tabs\".",
               "fieldName": "label",
               "attribute": "label"
             },
@@ -71289,9 +72369,9 @@
               "name": "format",
               "privacy": "public",
               "type": {
-                "text": "'datetime' | 'date' | 'time'"
+                "text": "'datetime' | 'date' | 'time' | 'date-long' | 'date-weekday' | 'system-date' | 'system-datetime' | 'system-time' | 'unix-seconds'"
               },
-              "description": "What an absolute timestamp shows.",
+              "description": "What an absolute timestamp shows: `datetime` (\"Feb 19, 2026, 10:30 PM\"),\n`date` (\"Feb 19, 2026\"), `time` (\"10:30 PM\"), `date-long`\n(\"February 19, 2026\"), `date-weekday` (\"Thu, Feb 19, 2026\"), or the\nlocale-independent `system-date` (\"2026-02-19\"), `system-datetime`\n(\"2026-02-19 22:30:00\"), `system-time` (\"22:30:00\") and `unix-seconds`.\n`date-style` and `time-style` refine `datetime`, `date` and `time`.",
               "attribute": "format",
               "default": "'datetime'"
             },
@@ -71339,6 +72419,17 @@
             },
             {
               "kind": "field",
+              "name": "showTimeZone",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds the short zone name (\"GMT+5:30\") to a user-facing time. System\nformats never carry a zone.",
+              "attribute": "show-time-zone",
+              "default": "false"
+            },
+            {
+              "kind": "field",
               "name": "timeZone",
               "privacy": "public",
               "type": {
@@ -71362,9 +72453,9 @@
               "name": "type",
               "privacy": "public",
               "type": {
-                "text": "'supporting' | 'body' | 'inherit'"
+                "text": "'supporting' | 'body' | 'code' | 'inherit'"
               },
-              "description": "Text style: `supporting` (12px), `body` (14px) or `inherit` (the\nsurrounding text).",
+              "description": "Text style: `supporting` (12px), `body` (14px), `code` (14px monospace,\nfor system formats) or `inherit` (the surrounding text).",
               "attribute": "type",
               "default": "'supporting'",
               "reflects": true
@@ -71486,6 +72577,37 @@
             },
             {
               "kind": "method",
+              "name": "#withZone",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "date",
+                  "type": {
+                    "text": "Date"
+                  }
+                },
+                {
+                  "name": "lang",
+                  "type": {
+                    "text": "string | undefined"
+                  }
+                },
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "Intl.DateTimeFormatOptions"
+                  }
+                }
+              ],
+              "description": "A date style followed by the time with its short zone name."
+            },
+            {
+              "kind": "method",
               "name": "#fullText",
               "privacy": "private",
               "return": {
@@ -71527,9 +72649,9 @@
             {
               "name": "format",
               "type": {
-                "text": "'datetime' | 'date' | 'time'"
+                "text": "'datetime' | 'date' | 'time' | 'date-long' | 'date-weekday' | 'system-date' | 'system-datetime' | 'system-time' | 'unix-seconds'"
               },
-              "description": "What an absolute timestamp shows.",
+              "description": "What an absolute timestamp shows: `datetime` (\"Feb 19, 2026, 10:30 PM\"),\n`date` (\"Feb 19, 2026\"), `time` (\"10:30 PM\"), `date-long`\n(\"February 19, 2026\"), `date-weekday` (\"Thu, Feb 19, 2026\"), or the\nlocale-independent `system-date` (\"2026-02-19\"), `system-datetime`\n(\"2026-02-19 22:30:00\"), `system-time` (\"22:30:00\") and `unix-seconds`.\n`date-style` and `time-style` refine `datetime`, `date` and `time`.",
               "fieldName": "format",
               "attribute": "format",
               "default": "'datetime'"
@@ -71573,6 +72695,16 @@
               "default": "'auto'"
             },
             {
+              "name": "show-time-zone",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds the short zone name (\"GMT+5:30\") to a user-facing time. System\nformats never carry a zone.",
+              "fieldName": "showTimeZone",
+              "attribute": "show-time-zone",
+              "default": "false"
+            },
+            {
               "name": "time-zone",
               "type": {
                 "text": "string | undefined"
@@ -71593,9 +72725,9 @@
             {
               "name": "type",
               "type": {
-                "text": "'supporting' | 'body' | 'inherit'"
+                "text": "'supporting' | 'body' | 'code' | 'inherit'"
               },
-              "description": "Text style: `supporting` (12px), `body` (14px) or `inherit` (the\nsurrounding text).",
+              "description": "Text style: `supporting` (12px), `body` (14px), `code` (14px monospace,\nfor system formats) or `inherit` (the surrounding text).",
               "fieldName": "type",
               "attribute": "type",
               "default": "'supporting'"
@@ -71871,6 +73003,20 @@
               },
               "description": "The text read out when the toast appears: title and message.",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#syncInk",
+              "privacy": "private",
+              "description": "Slotted controls follow the card's surface, not the page: a dark card gets\ndark-scheme tokens (light text, light link, white-tint secondary button), a\nlight card light-scheme ones. The surface depends on tone, variant, theme\nand mode, so it is read from the painted background."
+            },
+            {
+              "kind": "field",
+              "name": "#schemeQuery",
+              "privacy": "private",
+              "type": {
+                "text": "MediaQueryList | undefined"
+              }
             },
             {
               "kind": "field",
@@ -76569,7 +77715,7 @@
               "name": "--und-top-nav-mega-column-min"
             },
             {
-              "description": "Inline size of the featured column.",
+              "description": "Flex basis of the featured column (default 200px).",
               "name": "--und-top-nav-featured-width"
             }
           ],
@@ -76677,7 +77823,7 @@
                   "text": "void"
                 }
               },
-              "description": "A mega panel starts at the bar's start edge and is as wide as the bar at most."
+              "description": "A mega panel opens under its button (as Astryx): at most 960px and the\nviewport less a 16px gutter wide, shifted back toward the start when it\nwould cross the viewport's end edge."
             },
             {
               "kind": "method",
@@ -76719,6 +77865,16 @@
               "kind": "field",
               "name": "#onFocusOut",
               "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#hasMenuItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             },
             {
               "kind": "field",
@@ -78168,6 +79324,10 @@
             {
               "description": "An icon before the label.",
               "name": "icon"
+            },
+            {
+              "description": "Content after the label (a badge, a chevron).",
+              "name": "end"
             },
             {
               "description": "Nested `und-tree-item` elements (assigned automatically).",

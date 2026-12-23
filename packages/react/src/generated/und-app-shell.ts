@@ -8,7 +8,7 @@ import type { UndAppShell as UndAppShellElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndAppShellProps
-  extends Omit<HTMLAttributes<UndAppShellElement>, 'open' | 'variant' | 'panelRole' | 'panelLabel' | 'skipLabel' | 'toggleLabel' | 'onUndPanelToggle'> {
+  extends Omit<HTMLAttributes<UndAppShellElement>, 'open' | 'variant' | 'panelRole' | 'panelLabel' | 'skipLabel' | 'toggleLabel' | 'mobileNav' | 'onUndPanelToggle'> {
   /** Whether the side panel is open on a narrow layout. Wide layouts always show it. */
   open?: UndAppShellElement['open'];
   /** Surface treatment: unset keeps the divided panel; `elevated` puts the panel on the page wash and raises the main area as a surface (rounded at its leading corner under a header bar on wide layouts). */
@@ -21,6 +21,8 @@ export interface UndAppShellProps
   skipLabel?: UndAppShellElement['skipLabel'];
   /** Text of the button that opens the panel on narrow layouts. */
   toggleLabel?: UndAppShellElement['toggleLabel'];
+  /** Narrow-layout presentation of the panel: `drawer` (default, as Astryx) opens it in a modal drawer from a hamburger in the top bar; `inline` keeps the earlier text toggle that shows it above the content. */
+  mobileNav?: UndAppShellElement['mobileNav'];
   /** The panel was opened or closed on a narrow layout. */
   onUndPanelToggle?: (event: UndEvent<CustomEvent<{open: boolean}>, UndAppShellElement>) => void;
   ref?: Ref<UndAppShellElement>;

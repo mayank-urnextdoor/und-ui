@@ -32,7 +32,7 @@ export class UndBottomSheet {
     return this.#el.snap;
   }
 
-  /** Height budget without snap points: `hug` (fits the content, at most 92% of the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset keeps the drawer size (`--und-drawer-size`, 50% of the viewport). */
+  /** Height budget without snap points: `hug` (fits the content, at most 92% of the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset is `capped` (`--und-drawer-size` overrides it). */
   @Input()
   set height(value: UndBottomSheetElement['height']) {
     this.#el.height = value;
@@ -111,6 +111,15 @@ export class UndBottomSheet {
   }
   get headerDivider(): UndBottomSheetElement['headerDivider'] {
     return this.#el.headerDivider;
+  }
+
+  /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+  @Input()
+  set presentation(value: UndBottomSheetElement['presentation']) {
+    this.#el.presentation = value;
+  }
+  get presentation(): UndBottomSheetElement['presentation'] {
+    return this.#el.presentation;
   }
 
   /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */

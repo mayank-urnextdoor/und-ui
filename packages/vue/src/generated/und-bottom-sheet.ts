@@ -15,7 +15,7 @@ export const UndBottomSheet = defineComponent({
     snapPoints: { type: null as unknown as PropType<UndBottomSheetElement['snapPoints']>, default: undefined },
     /** Index into `snap-points` of the current height. */
     snap: { type: Number as PropType<UndBottomSheetElement['snap']>, default: undefined },
-    /** Height budget without snap points: `hug` (fits the content, at most 92% of the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset keeps the drawer size (`--und-drawer-size`, 50% of the viewport). */
+    /** Height budget without snap points: `hug` (fits the content, at most 92% of the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset is `capped` (`--und-drawer-size` overrides it). */
     height: { type: String as PropType<UndBottomSheetElement['height']>, default: undefined },
     /** Accessible name of the resize handle (shown only with several snap points). */
     handleLabel: { type: String as PropType<UndBottomSheetElement['handleLabel']>, default: undefined },
@@ -33,6 +33,8 @@ export const UndBottomSheet = defineComponent({
     inline: { type: Boolean as PropType<UndBottomSheetElement['inline']>, default: undefined },
     /** Draws a hairline between the header (title and description) and the body. */
     headerDivider: { type: Boolean as PropType<UndBottomSheetElement['headerDivider']>, default: undefined },
+    /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+    presentation: { type: String as PropType<UndBottomSheetElement['presentation']>, default: undefined },
     /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
     width: { type: String as PropType<UndBottomSheetElement['width']>, default: undefined },
     /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */

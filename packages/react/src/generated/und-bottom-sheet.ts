@@ -8,12 +8,12 @@ import type { UndBottomSheet as UndBottomSheetElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndBottomSheetProps
-  extends Omit<HTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap' | 'height' | 'handleLabel' | 'placement' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndSnapChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndBottomSheetElement>, 'snapPoints' | 'snap' | 'height' | 'handleLabel' | 'placement' | 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndSnapChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** Heights the sheet snaps to, as fractions of the viewport height (`0.4,0.9`), lowest first. Without snap points the sheet has one height (`--und-drawer-size`) and can only be dismissed by swiping. */
   snapPoints?: UndBottomSheetElement['snapPoints'];
   /** Index into `snap-points` of the current height. */
   snap?: UndBottomSheetElement['snap'];
-  /** Height budget without snap points: `hug` (fits the content, at most 92% of the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset keeps the drawer size (`--und-drawer-size`, 50% of the viewport). */
+  /** Height budget without snap points: `hug` (fits the content, at most 92% of the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset is `capped` (`--und-drawer-size` overrides it). */
   height?: UndBottomSheetElement['height'];
   /** Accessible name of the resize handle (shown only with several snap points). */
   handleLabel?: UndBottomSheetElement['handleLabel'];
@@ -31,6 +31,8 @@ export interface UndBottomSheetProps
   inline?: UndBottomSheetElement['inline'];
   /** Draws a hairline between the header (title and description) and the body. */
   headerDivider?: UndBottomSheetElement['headerDivider'];
+  /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+  presentation?: UndBottomSheetElement['presentation'];
   /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
   width?: UndBottomSheetElement['width'];
   /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */

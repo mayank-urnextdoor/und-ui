@@ -14,6 +14,15 @@ import type { UndTabs as UndTabsElement } from '@und-ui/core';
 export class UndTabs {
   readonly #el: UndTabsElement = inject<ElementRef<UndTabsElement>>(ElementRef).nativeElement;
 
+  /** `nav`: a navigation landmark of buttons marked with `aria-current` (Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
+  @Input()
+  set pattern(value: UndTabsElement['pattern']) {
+    this.#el.pattern = value;
+  }
+  get pattern(): UndTabsElement['pattern'] {
+    return this.#el.pattern;
+  }
+
   /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
   @Input()
   set layout(value: UndTabsElement['layout']) {
@@ -50,7 +59,7 @@ export class UndTabs {
     return this.#el.orientation;
   }
 
-  /** `automatic` selects a tab when it receives focus; `manual` waits for Enter or Space. */
+  /** `manual` (default) waits for Enter, Space or a click; `automatic` selects a tab as soon as it receives focus (the behaviour before 0.5). */
   @Input()
   set activation(value: UndTabsElement['activation']) {
     this.#el.activation = value;
@@ -59,7 +68,7 @@ export class UndTabs {
     return this.#el.activation;
   }
 
-  /** Accessible name of the tab list. */
+  /** Accessible name of the tab list. The `nav` pattern defaults to "Tabs". */
   @Input()
   set label(value: UndTabsElement['label']) {
     this.#el.label = value;

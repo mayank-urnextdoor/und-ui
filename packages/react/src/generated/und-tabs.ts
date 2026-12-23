@@ -8,7 +8,9 @@ import type { UndTabs as UndTabsElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndTabsProps
-  extends Omit<HTMLAttributes<UndTabsElement>, 'layout' | 'size' | 'value' | 'orientation' | 'activation' | 'label' | 'divider' | 'onUndChange'> {
+  extends Omit<HTMLAttributes<UndTabsElement>, 'pattern' | 'layout' | 'size' | 'value' | 'orientation' | 'activation' | 'label' | 'divider' | 'onUndChange'> {
+  /** `nav`: a navigation landmark of buttons marked with `aria-current` (Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
+  pattern?: UndTabsElement['pattern'];
   /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
   layout?: UndTabsElement['layout'];
   /** Tab size: `md` (default) or `lg`. */
@@ -17,9 +19,9 @@ export interface UndTabsProps
   value?: UndTabsElement['value'];
   /** Layout and arrow-key axis of the tab list. */
   orientation?: UndTabsElement['orientation'];
-  /** `automatic` selects a tab when it receives focus; `manual` waits for Enter or Space. */
+  /** `manual` (default) waits for Enter, Space or a click; `automatic` selects a tab as soon as it receives focus (the behaviour before 0.5). */
   activation?: UndTabsElement['activation'];
-  /** Accessible name of the tab list. */
+  /** Accessible name of the tab list. The `nav` pattern defaults to "Tabs". */
   label?: UndTabsElement['label'];
   /** Draws a rail under a horizontal tab list (a vertical list always has one). */
   divider?: UndTabsElement['divider'];

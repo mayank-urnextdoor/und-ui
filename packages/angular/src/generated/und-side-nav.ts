@@ -14,6 +14,15 @@ import type { UndSideNav as UndSideNavElement } from '@und-ui/core';
 export class UndSideNav {
   readonly #el: UndSideNavElement = inject<ElementRef<UndSideNavElement>>(ElementRef).nativeElement;
 
+  /** Set by `und-app-shell` while the nav is shown in its narrow-layout drawer: the nav fills the panel and its `title` heading moves to the drawer header. */
+  @Input({ transform: booleanAttribute })
+  set inDrawer(value: boolean) {
+    this.#el.inDrawer = value;
+  }
+  get inDrawer(): UndSideNavElement['inDrawer'] {
+    return this.#el.inDrawer;
+  }
+
   /** Accessible name of the navigation landmark (localise it). */
   @Input()
   set label(value: UndSideNavElement['label']) {

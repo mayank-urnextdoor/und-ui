@@ -41,6 +41,8 @@ export const UndNumberInput = defineComponent({
     readOnly: { type: Boolean as PropType<UndNumberInputElement['readOnly']>, default: undefined },
     /** Placeholder hint. Never a substitute for a label. */
     placeholder: { type: String as PropType<UndNumberInputElement['placeholder']>, default: undefined },
+    /** Shows a clear button while the field has a value. */
+    clearable: { type: Boolean as PropType<UndNumberInputElement['clearable']>, default: undefined },
     /** Unit text shown after the number ("kg", "%"), outside the value. */
     units: { type: String as PropType<UndNumberInputElement['units']>, default: undefined },
     /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
@@ -74,6 +76,7 @@ export const UndNumberInput = defineComponent({
     'input': (_event: InputEvent) => true,
     'change': (_event: Event) => true,
     'und-value-change': (_event: CustomEvent<unknown>) => true,
+    'und-clear': (_event: CustomEvent<unknown>) => true,
     'update:modelValue': (_value: UndNumberInputElement['value']) => true,
   },
   setup(props, { slots, emit }) {
@@ -89,6 +92,7 @@ export const UndNumberInput = defineComponent({
           ...defined,
         onChange: (event: Event) => emit('change', event),
         onUndValueChange: (event: CustomEvent<unknown>) => emit('und-value-change', event),
+        onUndClear: (event: CustomEvent<unknown>) => emit('und-clear', event),
         onInput: (event: InputEvent) => {
           emit('input', event);
           if ((event as InputEvent).isComposing) return;

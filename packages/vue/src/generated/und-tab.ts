@@ -22,6 +22,8 @@ export const UndTab = defineComponent({
     /** Whether the tab is selected. Managed by `und-tabs`; set `value` on the parent instead. */
     selected: { type: Boolean as PropType<UndTabElement['selected']>, default: undefined },
     selectedLabel: { type: String as PropType<UndTabElement['selectedLabel']>, default: undefined },
+    pattern: { type: String as PropType<UndTabElement['pattern']>, default: undefined },
+    boldText: { type: String as PropType<UndTabElement['boldText']>, default: undefined },
   },
   emits: {
   },

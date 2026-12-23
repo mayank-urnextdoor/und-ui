@@ -176,6 +176,15 @@ export class UndLightbox {
     return this.#el.headerDivider;
   }
 
+  /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+  @Input()
+  set presentation(value: UndLightboxElement['presentation']) {
+    this.#el.presentation = value;
+  }
+  get presentation(): UndLightboxElement['presentation'] {
+    return this.#el.presentation;
+  }
+
   /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
   @Input()
   set width(value: UndLightboxElement['width']) {

@@ -94,4 +94,22 @@ export class UndFormField {
   get labelHidden(): UndFormFieldElement['labelHidden'] {
     return this.#el.labelHidden;
   }
+
+  /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader). */
+  @Input()
+  set labelTooltip(value: UndFormFieldElement['labelTooltip']) {
+    this.#el.labelTooltip = value;
+  }
+  get labelTooltip(): UndFormFieldElement['labelTooltip'] {
+    return this.#el.labelTooltip;
+  }
+
+  /** Shows the label as disabled (and disables a native control inside). */
+  @Input({ transform: booleanAttribute })
+  set disabled(value: boolean) {
+    this.#el.disabled = value;
+  }
+  get disabled(): UndFormFieldElement['disabled'] {
+    return this.#el.disabled;
+  }
 }

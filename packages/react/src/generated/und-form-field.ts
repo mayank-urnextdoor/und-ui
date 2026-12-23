@@ -7,7 +7,7 @@ import '@und-ui/core/form-field.js';
 import type { UndFormField as UndFormFieldElement } from '@und-ui/core';
 
 export interface UndFormFieldProps
-  extends Omit<HTMLAttributes<UndFormFieldElement>, 'label' | 'description' | 'error' | 'required' | 'optional' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden'> {
+  extends Omit<HTMLAttributes<UndFormFieldElement>, 'label' | 'description' | 'error' | 'required' | 'optional' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'disabled'> {
   /** Visible label text. */
   label?: UndFormFieldElement['label'];
   /** Help text under the label, referenced by `aria-describedby`. */
@@ -26,6 +26,10 @@ export interface UndFormFieldProps
   statusVariant?: UndFormFieldElement['statusVariant'];
   /** Hides the label and description visually; they stay in the accessibility tree. */
   labelHidden?: UndFormFieldElement['labelHidden'];
+  /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader). */
+  labelTooltip?: UndFormFieldElement['labelTooltip'];
+  /** Shows the label as disabled (and disables a native control inside). */
+  disabled?: UndFormFieldElement['disabled'];
   ref?: Ref<UndFormFieldElement>;
 }
 

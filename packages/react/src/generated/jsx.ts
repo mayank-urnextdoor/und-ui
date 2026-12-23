@@ -435,10 +435,12 @@ export interface UndIntrinsicElements {
     'onund-close'?: (event: UndEvent<CustomEvent<{ reason: 'select' | 'escape' }>, UndNavMenuElement>) => void;
   };
   'und-nav-menu-item': UndNavMenuItemProps;
-  'und-number-input': Omit<UndNumberInputProps, 'onInput' | 'onChange' | 'onUndValueChange'> &
+  'und-number-input': Omit<UndNumberInputProps, 'onInput' | 'onChange' | 'onUndValueChange' | 'onUndClear'> &
     Pick<HTMLAttributes<UndNumberInputElement>, 'onInput' | 'onChange'> & {
     /** The numeric value changed by user input. */
     'onund-value-change'?: (event: UndEvent<CustomEvent<unknown>, UndNumberInputElement>) => void;
+    /** The clear button emptied the field (`input`, `change` and `und-value-change` fire too). */
+    'onund-clear'?: (event: UndEvent<CustomEvent<unknown>, UndNumberInputElement>) => void;
   };
   'und-outline': Omit<UndOutlineProps, 'onUndCurrentChange'> & {
     /** The current section changed while reading or after choosing an entry. */

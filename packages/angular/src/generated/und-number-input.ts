@@ -152,6 +152,15 @@ export class UndNumberInput {
     return this.#el.placeholder;
   }
 
+  /** Shows a clear button while the field has a value. */
+  @Input({ transform: booleanAttribute })
+  set clearable(value: boolean) {
+    this.#el.clearable = value;
+  }
+  get clearable(): UndNumberInputElement['clearable'] {
+    return this.#el.clearable;
+  }
+
   /** Unit text shown after the number ("kg", "%"), outside the value. */
   @Input()
   set units(value: UndNumberInputElement['units']) {
@@ -271,11 +280,16 @@ export class UndNumberInput {
 
   /** The numeric value changed by user input. */
   @Output() readonly undValueChange = new EventEmitter<CustomEvent<unknown>>();
+  /** The clear button emptied the field (`input`, `change` and `und-value-change` fire too). */
+  @Output() readonly undClear = new EventEmitter<CustomEvent<unknown>>();
 
   constructor() {
     const zone = inject(NgZone);
     this.#el.addEventListener('und-value-change', (event) =>
       zone.run(() => this.undValueChange.emit(event as CustomEvent<unknown>)),
+    );
+    this.#el.addEventListener('und-clear', (event) =>
+      zone.run(() => this.undClear.emit(event as CustomEvent<unknown>)),
     );
   }
 }

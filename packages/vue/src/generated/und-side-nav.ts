@@ -11,6 +11,8 @@ export const UndSideNav = defineComponent({
   name: 'UndSideNav',
   props: {
     ...nativeListenerProps,
+    /** Set by `und-app-shell` while the nav is shown in its narrow-layout drawer: the nav fills the panel and its `title` heading moves to the drawer header. */
+    inDrawer: { type: Boolean as PropType<UndSideNavElement['inDrawer']>, default: undefined },
     /** Accessible name of the navigation landmark (localise it). */
     label: { type: String as PropType<UndSideNavElement['label']>, default: undefined },
     /** Collapsed to an icon rail. */

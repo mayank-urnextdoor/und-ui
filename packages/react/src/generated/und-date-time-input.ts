@@ -13,7 +13,7 @@ export interface UndDateTimeInputProps
   value?: UndDateTimeInputElement['value'];
   /** Value restored on form reset (defaults to the initial `value`). */
   defaultValue?: UndDateTimeInputElement['defaultValue'];
-  /** Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a tab under the row. */
+  /** Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a box under the row. */
   status?: UndDateTimeInputElement['status'];
   /** Message shown for `status`. */
   statusMessage?: UndDateTimeInputElement['statusMessage'];

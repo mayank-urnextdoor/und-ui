@@ -32,7 +32,7 @@ export class UndDateTimeInput {
     return this.#el.defaultValue;
   }
 
-  /** Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a tab under the row. */
+  /** Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a box under the row. */
   @Input()
   set status(value: UndDateTimeInputElement['status']) {
     this.#el.status = value;

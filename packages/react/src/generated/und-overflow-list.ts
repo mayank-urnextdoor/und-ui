@@ -8,7 +8,15 @@ import type { UndOverflowList as UndOverflowListElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndOverflowListProps
-  extends Omit<HTMLAttributes<UndOverflowListElement>, 'moreLabel' | 'open' | 'onUndOverflowChange'> {
+  extends Omit<HTMLAttributes<UndOverflowListElement>, 'maxRows' | 'maxVisible' | 'collapseFrom' | 'indicator' | 'moreLabel' | 'open' | 'onUndOverflowChange'> {
+  /** Wrap items across up to this many rows before collapsing the rest (rows of equal height). 1 keeps one line. */
+  maxRows?: UndOverflowListElement['maxRows'];
+  /** Show at most this many items even when more fit; the rest collapse. */
+  maxVisible?: UndOverflowListElement['maxVisible'];
+  /** Which end items collapse from: `end` (default) or `start` (the button then comes first). */
+  collapseFrom?: UndOverflowListElement['collapseFrom'];
+  /** How the button reads: `more` ("+N more", default), `count` (a "+N" chip, for tags) or `menu` ("+N" and a chevron, for toolbars). The accessible name always includes `more-label`. */
+  indicator?: UndOverflowListElement['indicator'];
   /** The word after the count on the button ("+3 more"). Localise it; the number is formatted for the page language. */
   moreLabel?: UndOverflowListElement['moreLabel'];
   /** Whether the panel of collapsed items is open. */

@@ -401,7 +401,11 @@ describe('und-date-input', () => {
 
   it('shows the value in the locale calendar when it is not Gregorian', async () => {
     const el = await mount(
-      html`<und-date-input label="Start" value="2026-10-30" locale="en-US-u-ca-japanese"></und-date-input>`,
+      html`<und-date-input
+        label="Start"
+        value="2026-10-30"
+        locale="en-US-u-ca-japanese"
+      ></und-date-input>`,
     );
     await el.updateComplete;
     expect(inputOf(el).value).toBe(

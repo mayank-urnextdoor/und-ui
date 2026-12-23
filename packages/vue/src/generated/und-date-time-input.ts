@@ -15,7 +15,7 @@ export const UndDateTimeInput = defineComponent({
     value: { type: String as PropType<UndDateTimeInputElement['value']>, default: undefined },
     /** Value restored on form reset (defaults to the initial `value`). */
     defaultValue: { type: String as PropType<UndDateTimeInputElement['defaultValue']>, default: undefined },
-    /** Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a tab under the row. */
+    /** Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a box under the row. */
     status: { type: String as PropType<UndDateTimeInputElement['status']>, default: undefined },
     /** Message shown for `status`. */
     statusMessage: { type: String as PropType<UndDateTimeInputElement['statusMessage']>, default: undefined },

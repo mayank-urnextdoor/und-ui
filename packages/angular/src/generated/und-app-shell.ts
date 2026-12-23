@@ -68,6 +68,15 @@ export class UndAppShell {
     return this.#el.toggleLabel;
   }
 
+  /** Narrow-layout presentation of the panel: `drawer` (default, as Astryx) opens it in a modal drawer from a hamburger in the top bar; `inline` keeps the earlier text toggle that shows it above the content. */
+  @Input()
+  set mobileNav(value: UndAppShellElement['mobileNav']) {
+    this.#el.mobileNav = value;
+  }
+  get mobileNav(): UndAppShellElement['mobileNav'] {
+    return this.#el.mobileNav;
+  }
+
   /** The panel was opened or closed on a narrow layout. */
   @Output() readonly undPanelToggle = new EventEmitter<CustomEvent<{open: boolean}>>();
 

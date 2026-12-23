@@ -52,7 +52,8 @@
   }
 
   /* Astryx marks an invalid list with its status message only: rows and radios stay neutral. */
-  :is(.und-radio-list, und-radio-list) .und-radio__input[aria-invalid='true']:not(:checked, :disabled, :hover) {
+  :is(.und-radio-list, und-radio-list)
+    .und-radio__input[aria-invalid='true']:not(:checked, :disabled, :hover) {
     border-color: var(--und-border-control, #808080);
   }
 

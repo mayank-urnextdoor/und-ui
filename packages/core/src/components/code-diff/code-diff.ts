@@ -689,7 +689,9 @@ export class UndCodeDiff extends UndElement {
           : '';
     const sr = label ? html`<span class="sr">${label}</span>` : nothing;
     // No whitespace between children: the glyph span is `white-space: pre`.
-    return html`<td class="marker ${cls}"><span class="glyph" aria-hidden="true">${glyph}</span>${sr}</td>`;
+    return html`<td class="marker ${cls}">
+      <span class="glyph" aria-hidden="true">${glyph}</span>${sr}
+    </td>`;
   }
 
   #code(line: DiffLine, cls = ''): TemplateResult {

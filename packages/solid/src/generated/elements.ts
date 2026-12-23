@@ -56,6 +56,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Text of the button that opens the panel on narrow layouts. */
         'toggle-label'?: UndAppShellElement['toggleLabel'];
         'prop:toggleLabel'?: UndAppShellElement['toggleLabel'];
+        /** Narrow-layout presentation of the panel: `drawer` (default, as Astryx) opens it in a modal drawer from a hamburger in the top bar; `inline` keeps the earlier text toggle that shows it above the content. */
+        'mobile-nav'?: UndAppShellElement['mobileNav'];
+        'prop:mobileNav'?: UndAppShellElement['mobileNav'];
         'onUnd-panel-toggle'?: (event: CustomEvent<{open: boolean}>) => void;
       };
       'und-aspect-ratio': SolidJSX.HTMLAttributes<UndAspectRatioElement> & {
@@ -218,7 +221,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Index into `snap-points` of the current height. */
         snap?: UndBottomSheetElement['snap'];
         'prop:snap'?: UndBottomSheetElement['snap'];
-        /** Height budget without snap points: `hug` (fits the content, at most 92% of the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset keeps the drawer size (`--und-drawer-size`, 50% of the viewport). */
+        /** Height budget without snap points: `hug` (fits the content, at most 92% of the viewport), `capped` (62%), `tall` (92%) or any CSS length. Unset is `capped` (`--und-drawer-size` overrides it). */
         height?: UndBottomSheetElement['height'];
         'prop:height'?: UndBottomSheetElement['height'];
         /** Accessible name of the resize handle (shown only with several snap points). */
@@ -245,6 +248,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Draws a hairline between the header (title and description) and the body. */
         'header-divider'?: boolean;
         'prop:headerDivider'?: UndBottomSheetElement['headerDivider'];
+        /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+        presentation?: UndBottomSheetElement['presentation'];
+        'prop:presentation'?: UndBottomSheetElement['presentation'];
         /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
         width?: UndBottomSheetElement['width'];
         'prop:width'?: UndBottomSheetElement['width'];
@@ -1187,6 +1193,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-command-palette': SolidJSX.HTMLAttributes<UndCommandPaletteElement> & {
+        /** Inline: starts with the first command active, so Enter runs it straight away (a modal palette always does). */
+        'highlight-first'?: boolean;
+        'prop:highlightFirst'?: UndCommandPaletteElement['highlightFirst'];
         /** Renders the palette in the page flow, always open, instead of as a modal dialog. Choosing a command fires `und-select` and keeps it open. */
         inline?: boolean;
         'prop:inline'?: UndCommandPaletteElement['inline'];
@@ -1241,6 +1250,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Draws a hairline between the header (title and description) and the body. */
         'header-divider'?: boolean;
         'prop:headerDivider'?: UndCommandPaletteElement['headerDivider'];
+        /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+        presentation?: UndCommandPaletteElement['presentation'];
+        'prop:presentation'?: UndCommandPaletteElement['presentation'];
         /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
         width?: UndCommandPaletteElement['width'];
         'prop:width'?: UndCommandPaletteElement['width'];
@@ -1549,7 +1561,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Value restored on form reset (defaults to the initial `value`). */
         'default-value'?: UndDateTimeInputElement['defaultValue'];
         'prop:defaultValue'?: UndDateTimeInputElement['defaultValue'];
-        /** Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a tab under the row. */
+        /** Validation status that does not block submission: `error`, `warning` or `success`. Both parts take the status colour and the message shows in a box under the row. */
         status?: UndDateTimeInputElement['status'];
         'prop:status'?: UndDateTimeInputElement['status'];
         /** Message shown for `status`. */
@@ -1624,6 +1636,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Draws a hairline between the header (title and description) and the body. */
         'header-divider'?: boolean;
         'prop:headerDivider'?: UndDialogElement['headerDivider'];
+        /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+        presentation?: UndDialogElement['presentation'];
+        'prop:presentation'?: UndDialogElement['presentation'];
         /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
         width?: UndDialogElement['width'];
         'prop:width'?: UndDialogElement['width'];
@@ -1694,6 +1709,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Draws a hairline between the header (title and description) and the body. */
         'header-divider'?: boolean;
         'prop:headerDivider'?: UndDrawerElement['headerDivider'];
+        /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+        presentation?: UndDrawerElement['presentation'];
+        'prop:presentation'?: UndDrawerElement['presentation'];
         /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
         width?: UndDrawerElement['width'];
         'prop:width'?: UndDrawerElement['width'];
@@ -1752,6 +1770,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Largest number of files (with `multiple`). */
         'max-files'?: UndFileInputElement['maxFiles'];
         'prop:maxFiles'?: UndFileInputElement['maxFiles'];
+        /** Prompt text in the drop zone, replacing the built-in "Drag a file here or click to browse". */
+        placeholder?: UndFileInputElement['placeholder'];
+        'prop:placeholder'?: UndFileInputElement['placeholder'];
         /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
         label?: UndFileInputElement['label'];
         'prop:label'?: UndFileInputElement['label'];
@@ -1819,6 +1840,12 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Hides the label and description visually; they stay in the accessibility tree. */
         'label-hidden'?: boolean;
         'prop:labelHidden'?: UndFormFieldElement['labelHidden'];
+        /** Help text for an info button after the label (an `und-info-tip` named "About {label}"). Register `und-info-tip` yourself (import `@und-ui/core/info-tip.js` or use the autoloader). */
+        'label-tooltip'?: UndFormFieldElement['labelTooltip'];
+        'prop:labelTooltip'?: UndFormFieldElement['labelTooltip'];
+        /** Shows the label as disabled (and disables a native control inside). */
+        disabled?: boolean;
+        'prop:disabled'?: UndFormFieldElement['disabled'];
       };
       'und-form-layout': SolidJSX.HTMLAttributes<UndFormLayoutElement> & {
         /** Field arrangement: `vertical` (stacked, labels on top), `horizontal` (one equal column per field) or `horizontal-labels` (a label column, stacking when narrow; same as the default). Overrides `labels`. */
@@ -2270,6 +2297,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Draws a hairline between the header (title and description) and the body. */
         'header-divider'?: boolean;
         'prop:headerDivider'?: UndLightboxElement['headerDivider'];
+        /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+        presentation?: UndLightboxElement['presentation'];
+        'prop:presentation'?: UndLightboxElement['presentation'];
         /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
         width?: UndLightboxElement['width'];
         'prop:width'?: UndLightboxElement['width'];
@@ -2511,7 +2541,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Accessible name of the panel's close button. */
         'close-label'?: UndMobileNavElement['closeLabel'];
         'prop:closeLabel'?: UndMobileNavElement['closeLabel'];
-        /** The edge the panel slides from; follows the text direction. */
+        /** The edge the panel slides from; follows the text direction. Defaults to `end` (the side of the toggle in a top bar, as Astryx). */
         placement?: UndMobileNavElement['placement'];
         'prop:placement'?: UndMobileNavElement['placement'];
         'onUnd-open-change'?: (event: CustomEvent<unknown>) => void;
@@ -2727,6 +2757,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Placeholder hint. Never a substitute for a label. */
         placeholder?: UndNumberInputElement['placeholder'];
         'prop:placeholder'?: UndNumberInputElement['placeholder'];
+        /** Shows a clear button while the field has a value. */
+        clearable?: boolean;
+        'prop:clearable'?: UndNumberInputElement['clearable'];
         /** Unit text shown after the number ("kg", "%"), outside the value. */
         units?: UndNumberInputElement['units'];
         'prop:units'?: UndNumberInputElement['units'];
@@ -2769,6 +2802,7 @@ declare module '@solidjs/web/jsx-runtime' {
         'onInput'?: (event: InputEvent) => void;
         'onChange'?: (event: Event) => void;
         'onUnd-value-change'?: (event: CustomEvent<unknown>) => void;
+        'onUnd-clear'?: (event: CustomEvent<unknown>) => void;
       };
       'und-outline': SolidJSX.HTMLAttributes<UndOutlineElement> & {
         /** Accessible name of the navigation landmark (localise it). */
@@ -2801,6 +2835,18 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-current-change'?: (event: CustomEvent<unknown>) => void;
       };
       'und-overflow-list': SolidJSX.HTMLAttributes<UndOverflowListElement> & {
+        /** Wrap items across up to this many rows before collapsing the rest (rows of equal height). 1 keeps one line. */
+        'max-rows'?: UndOverflowListElement['maxRows'];
+        'prop:maxRows'?: UndOverflowListElement['maxRows'];
+        /** Show at most this many items even when more fit; the rest collapse. */
+        'max-visible'?: UndOverflowListElement['maxVisible'];
+        'prop:maxVisible'?: UndOverflowListElement['maxVisible'];
+        /** Which end items collapse from: `end` (default) or `start` (the button then comes first). */
+        'collapse-from'?: UndOverflowListElement['collapseFrom'];
+        'prop:collapseFrom'?: UndOverflowListElement['collapseFrom'];
+        /** How the button reads: `more` ("+N more", default), `count` (a "+N" chip, for tags) or `menu` ("+N" and a chevron, for toolbars). The accessible name always includes `more-label`. */
+        indicator?: UndOverflowListElement['indicator'];
+        'prop:indicator'?: UndOverflowListElement['indicator'];
         /** The word after the count on the button ("+3 more"). Localise it; the number is formatted for the page language. */
         'more-label'?: UndOverflowListElement['moreLabel'];
         'prop:moreLabel'?: UndOverflowListElement['moreLabel'];
@@ -2884,7 +2930,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Whether the popover is open. Mirrors the native popover state. */
         open?: boolean;
         'prop:open'?: UndPopoverElement['open'];
-        /** Preferred side and alignment relative to the trigger. It flips when there is not enough room. `-start`/`-end` follow the text direction. */
+        /** Preferred side and alignment relative to the trigger. It flips when there is not enough room. A bare side (`bottom`) lines the popover up with the trigger's start edge, `-end` with its end edge and `-center` centres it; start and end follow the text direction. */
         placement?: UndPopoverElement['placement'];
         'prop:placement'?: UndPopoverElement['placement'];
         /** Gap between the trigger and the popover, in pixels. */
@@ -3380,6 +3426,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'onChange'?: (event: Event) => void;
       };
       'und-side-nav': SolidJSX.HTMLAttributes<UndSideNavElement> & {
+        /** Set by `und-app-shell` while the nav is shown in its narrow-layout drawer: the nav fills the panel and its `title` heading moves to the drawer header. */
+        'in-drawer'?: boolean;
+        'prop:inDrawer'?: UndSideNavElement['inDrawer'];
         /** Accessible name of the navigation landmark (localise it). */
         label?: UndSideNavElement['label'];
         'prop:label'?: UndSideNavElement['label'];
@@ -3790,6 +3839,10 @@ declare module '@solidjs/web/jsx-runtime' {
         'prop:selected'?: UndTabElement['selected'];
         selectedLabel?: UndTabElement['selectedLabel'];
         'prop:selectedLabel'?: UndTabElement['selectedLabel'];
+        pattern?: UndTabElement['pattern'];
+        'prop:pattern'?: UndTabElement['pattern'];
+        boldText?: UndTabElement['boldText'];
+        'prop:boldText'?: UndTabElement['boldText'];
       };
       'und-tab-menu': SolidJSX.HTMLAttributes<UndTabMenuElement> & {
         /** Accessible name of the navigation landmark (localise it). */
@@ -3863,6 +3916,9 @@ declare module '@solidjs/web/jsx-runtime' {
         'onUnd-columns-change'?: (event: CustomEvent<{ hidden: number[] }>) => void;
       };
       'und-tabs': SolidJSX.HTMLAttributes<UndTabsElement> & {
+        /** `nav`: a navigation landmark of buttons marked with `aria-current` (Astryx's default). `tabs`: the WAI-ARIA tabs pattern. Unset: `tabs` when the element has `und-tab-panel` children, otherwise `nav`. */
+        pattern?: UndTabsElement['pattern'];
+        'prop:pattern'?: UndTabsElement['pattern'];
         /** `hug` (default) sizes tabs to their content; `fill` shares the width equally. */
         layout?: UndTabsElement['layout'];
         'prop:layout'?: UndTabsElement['layout'];
@@ -3875,10 +3931,10 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Layout and arrow-key axis of the tab list. */
         orientation?: UndTabsElement['orientation'];
         'prop:orientation'?: UndTabsElement['orientation'];
-        /** `automatic` selects a tab when it receives focus; `manual` waits for Enter or Space. */
+        /** `manual` (default) waits for Enter, Space or a click; `automatic` selects a tab as soon as it receives focus (the behaviour before 0.5). */
         activation?: UndTabsElement['activation'];
         'prop:activation'?: UndTabsElement['activation'];
-        /** Accessible name of the tab list. */
+        /** Accessible name of the tab list. The `nav` pattern defaults to "Tabs". */
         label?: UndTabsElement['label'];
         'prop:label'?: UndTabsElement['label'];
         /** Draws a rail under a horizontal tab list (a vertical list always has one). */
@@ -4242,7 +4298,7 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `absolute` writes the date and time, `relative` writes "3 hours ago" and keeps it current while the element is visible. */
         mode?: UndTimestampElement['mode'];
         'prop:mode'?: UndTimestampElement['mode'];
-        /** What an absolute timestamp shows. */
+        /** What an absolute timestamp shows: `datetime` ("Feb 19, 2026, 10:30 PM"), `date` ("Feb 19, 2026"), `time` ("10:30 PM"), `date-long` ("February 19, 2026"), `date-weekday` ("Thu, Feb 19, 2026"), or the locale-independent `system-date` ("2026-02-19"), `system-datetime` ("2026-02-19 22:30:00"), `system-time` ("22:30:00") and `unix-seconds`. `date-style` and `time-style` refine `datetime`, `date` and `time`. */
         format?: UndTimestampElement['format'];
         'prop:format'?: UndTimestampElement['format'];
         /** `Intl.DateTimeFormat` date style (default `medium`). */
@@ -4257,13 +4313,16 @@ declare module '@solidjs/web/jsx-runtime' {
         /** `auto` says "yesterday" and "now"; `always` says "1 day ago" and "0 seconds ago". */
         numeric?: UndTimestampElement['numeric'];
         'prop:numeric'?: UndTimestampElement['numeric'];
+        /** Adds the short zone name ("GMT+5:30") to a user-facing time. System formats never carry a zone. */
+        'show-time-zone'?: boolean;
+        'prop:showTimeZone'?: UndTimestampElement['showTimeZone'];
         /** IANA time zone for absolute text (`Asia/Kolkata`). Default: the viewer's. */
         'time-zone'?: UndTimestampElement['timeZone'];
         'prop:timeZone'?: UndTimestampElement['timeZone'];
         /** BCP 47 language tag. Default: the `lang` of the page or an ancestor. */
         locale?: UndTimestampElement['locale'];
         'prop:locale'?: UndTimestampElement['locale'];
-        /** Text style: `supporting` (12px), `body` (14px) or `inherit` (the surrounding text). */
+        /** Text style: `supporting` (12px), `body` (14px), `code` (14px monospace, for system formats) or `inherit` (the surrounding text). */
         type?: UndTimestampElement['type'];
         'prop:type'?: UndTimestampElement['type'];
         /** Text colour: `secondary`, `primary` or `inherit`. */

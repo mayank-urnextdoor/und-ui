@@ -268,8 +268,7 @@ export class UndFileInput extends UndFieldElement {
     super.updated(changed);
     if (this.#prompt) {
       const text = strings.get();
-      const prompt =
-        this.placeholder || (this.multiple ? text.promptMultiple : text.promptSingle);
+      const prompt = this.placeholder || (this.multiple ? text.promptMultiple : text.promptSingle);
       if (this.#prompt.textContent !== prompt) this.#prompt.textContent = prompt;
     }
     if (changed.has('disabled') || changed.has('multiple')) this.#renderList();

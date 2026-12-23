@@ -11,7 +11,7 @@ export interface UndPopoverProps
   extends Omit<HTMLAttributes<UndPopoverElement>, 'open' | 'placement' | 'offset' | 'htmlFor' | 'mode' | 'label' | 'padding' | 'width' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** Whether the popover is open. Mirrors the native popover state. */
   open?: UndPopoverElement['open'];
-  /** Preferred side and alignment relative to the trigger. It flips when there is not enough room. `-start`/`-end` follow the text direction. */
+  /** Preferred side and alignment relative to the trigger. It flips when there is not enough room. A bare side (`bottom`) lines the popover up with the trigger's start edge, `-end` with its end edge and `-center` centres it; start and end follow the text direction. */
   placement?: UndPopoverElement['placement'];
   /** Gap between the trigger and the popover, in pixels. */
   offset?: UndPopoverElement['offset'];

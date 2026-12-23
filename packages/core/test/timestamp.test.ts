@@ -67,8 +67,15 @@ describe('und-timestamp', () => {
   it('supports the named and system formats and a zone name', async () => {
     const text = async (attrs: string): Promise<string> => {
       const host = await fixture<HTMLDivElement>(html`<div></div>`);
-      host.innerHTML = `<und-timestamp datetime="2026-02-19T17:00:00Z" locale="en-US" time-zone="Asia/Kolkata" ${attrs}></und-timestamp>`;
-      const el = host.firstElementChild as UndTimestamp;
+      const el = document.createElement('und-timestamp') as UndTimestamp;
+      const all: Record<string, string> = {
+        datetime: '2026-02-19T17:00:00Z',
+        locale: 'en-US',
+        'time-zone': 'Asia/Kolkata',
+      };
+      for (const m of attrs.matchAll(/([\w-]+)(?:="([^"]*)")?/g)) all[m[1]!] = m[2] ?? '';
+      for (const [k, v] of Object.entries(all)) el.setAttribute(k, v);
+      host.append(el);
       await el.updateComplete;
       return time(el).textContent!.replace(/\s+/g, ' ').trim();
     };

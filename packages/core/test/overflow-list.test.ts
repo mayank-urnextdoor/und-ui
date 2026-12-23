@@ -61,9 +61,7 @@ describe('und-overflow-list', () => {
     await vi.waitFor(() => expect(collapsed(one).length).toBeGreaterThan(0));
     const el = await mount(200);
     el.maxRows = 2;
-    await vi.waitFor(() =>
-      expect(el.shadowRoot!.querySelector('.list.wrap .more')).not.toBeNull(),
-    );
+    await vi.waitFor(() => expect(el.shadowRoot!.querySelector('.list.wrap .more')).not.toBeNull());
     await vi.waitFor(() => expect(collapsed(el).length).toBeLessThan(collapsed(one).length));
     const visible = [...el.querySelectorAll('a')].filter((a) => !a.slot);
     const tops = new Set(visible.map((a) => Math.round(a.getBoundingClientRect().top)));

@@ -23,6 +23,8 @@ export const UndAppShell = defineComponent({
     skipLabel: { type: String as PropType<UndAppShellElement['skipLabel']>, default: undefined },
     /** Text of the button that opens the panel on narrow layouts. */
     toggleLabel: { type: String as PropType<UndAppShellElement['toggleLabel']>, default: undefined },
+    /** Narrow-layout presentation of the panel: `drawer` (default, as Astryx) opens it in a modal drawer from a hamburger in the top bar; `inline` keeps the earlier text toggle that shows it above the content. */
+    mobileNav: { type: String as PropType<UndAppShellElement['mobileNav']>, default: undefined },
   },
   emits: {
     'und-panel-toggle': (_event: CustomEvent<{open: boolean}>) => true,

@@ -15,6 +15,27 @@ status:
 anatomy: [list, item, trigger, panel, focusRing]
 
 props:
+  maxRows:
+    type: number
+    default: 1
+    attribute: max-rows
+    description: Wrap items across up to this many rows before collapsing the rest. 1 keeps one line.
+  maxVisible:
+    type: number
+    attribute: max-visible
+    description: Show at most this many items even when more fit; the rest collapse.
+  collapseFrom:
+    type: enum
+    values: [start, end]
+    default: end
+    attribute: collapse-from
+    description: Which end items collapse from (with start the button comes first).
+  indicator:
+    type: enum
+    values: [more, count, menu]
+    default: more
+    attribute: indicator
+    description: 'How the button reads: `more` ("+N more"), `count` (a "+N" chip, for tags) or `menu` ("+N" and a chevron, for toolbars). The accessible name always includes the count.'
   moreLabel:
     type: string
     default: more

@@ -19,6 +19,8 @@ export const UndFileInput = defineComponent({
     maxSize: { type: Number as PropType<UndFileInputElement['maxSize']>, default: undefined },
     /** Largest number of files (with `multiple`). */
     maxFiles: { type: Number as PropType<UndFileInputElement['maxFiles']>, default: undefined },
+    /** Prompt text in the drop zone, replacing the built-in "Drag a file here or click to browse". */
+    placeholder: { type: String as PropType<UndFileInputElement['placeholder']>, default: undefined },
     /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
     label: { type: String as PropType<UndFileInputElement['label']>, default: undefined },
     /** Help text under the label, referenced by `aria-describedby`. */

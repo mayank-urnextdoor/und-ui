@@ -8,7 +8,9 @@ import type { UndCommandPalette as UndCommandPaletteElement } from '@und-ui/core
 import { type UndEvent } from './shared.js';
 
 export interface UndCommandPaletteProps
-  extends Omit<HTMLAttributes<UndCommandPaletteElement>, 'inline' | 'value' | 'commands' | 'filter' | 'hints' | 'hintItems' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'emptyLabel' | 'hotkey' | 'hotkeyCombo' | 'label' | 'open' | 'modal' | 'variant' | 'purpose' | 'headerDivider' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndSelect' | 'onUndQueryChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndCommandPaletteElement>, 'highlightFirst' | 'inline' | 'value' | 'commands' | 'filter' | 'hints' | 'hintItems' | 'resultCountLabel' | 'placeholder' | 'searchLabel' | 'emptyLabel' | 'hotkey' | 'hotkeyCombo' | 'label' | 'open' | 'modal' | 'variant' | 'purpose' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndSelect' | 'onUndQueryChange' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  /** Inline: starts with the first command active, so Enter runs it straight away (a modal palette always does). */
+  highlightFirst?: UndCommandPaletteElement['highlightFirst'];
   /** Renders the palette in the page flow, always open, instead of as a modal dialog. Choosing a command fires `und-select` and keeps it open. */
   inline?: UndCommandPaletteElement['inline'];
   /** The current choice in picker mode: the command with this value shows a check mark and is active when the palette opens. */
@@ -45,6 +47,8 @@ export interface UndCommandPaletteProps
   purpose?: UndCommandPaletteElement['purpose'];
   /** Draws a hairline between the header (title and description) and the body. */
   headerDivider?: UndCommandPaletteElement['headerDivider'];
+  /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+  presentation?: UndCommandPaletteElement['presentation'];
   /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
   width?: UndCommandPaletteElement['width'];
   /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */

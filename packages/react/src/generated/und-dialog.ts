@@ -8,7 +8,7 @@ import type { UndDialog as UndDialogElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndDialogProps
-  extends Omit<HTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
+  extends Omit<HTMLAttributes<UndDialogElement>, 'open' | 'modal' | 'variant' | 'purpose' | 'inline' | 'headerDivider' | 'presentation' | 'width' | 'maxHeight' | 'size' | 'closedBy' | 'label' | 'description' | 'initialFocus' | 'closeLabel' | 'noCloseButton' | 'returnValue' | 'onUndOpenChange' | 'onUndAfterOpen' | 'onUndAfterClose'> {
   /** Whether the dialog is open. Setting it opens or closes the dialog without firing `und-open-change`. */
   open?: UndDialogElement['open'];
   /** Modal (default): the page behind is inert and scrolling is locked. Set `modal="false"` for a non-modal dialog that leaves the page usable. */
@@ -21,6 +21,8 @@ export interface UndDialogProps
   inline?: UndDialogElement['inline'];
   /** Draws a hairline between the header (title and description) and the body. */
   headerDivider?: UndDialogElement['headerDivider'];
+  /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+  presentation?: UndDialogElement['presentation'];
   /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
   width?: UndDialogElement['width'];
   /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */

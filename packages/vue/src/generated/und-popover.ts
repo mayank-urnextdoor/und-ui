@@ -13,7 +13,7 @@ export const UndPopover = defineComponent({
     ...nativeListenerProps,
     /** Whether the popover is open. Mirrors the native popover state. */
     open: { type: Boolean as PropType<UndPopoverElement['open']>, default: undefined },
-    /** Preferred side and alignment relative to the trigger. It flips when there is not enough room. `-start`/`-end` follow the text direction. */
+    /** Preferred side and alignment relative to the trigger. It flips when there is not enough room. A bare side (`bottom`) lines the popover up with the trigger's start edge, `-end` with its end edge and `-center` centres it; start and end follow the text direction. */
     placement: { type: String as PropType<UndPopoverElement['placement']>, default: undefined },
     /** Gap between the trigger and the popover, in pixels. */
     offset: { type: Number as PropType<UndPopoverElement['offset']>, default: undefined },

@@ -1,7 +1,7 @@
 // GENERATED FILE. DO NOT EDIT.
 // Source: @und-ui/core custom-elements.json, via tools/codegen/wrappers.mjs.
 // Run `pnpm codegen` (or `pnpm build`) after changing a component.
-import { ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, Input, inject } from '@angular/core';
 import '@und-ui/core/timestamp.js';
 import type { UndTimestamp as UndTimestampElement } from '@und-ui/core';
 
@@ -32,7 +32,7 @@ export class UndTimestamp {
     return this.#el.mode;
   }
 
-  /** What an absolute timestamp shows. */
+  /** What an absolute timestamp shows: `datetime` ("Feb 19, 2026, 10:30 PM"), `date` ("Feb 19, 2026"), `time` ("10:30 PM"), `date-long` ("February 19, 2026"), `date-weekday` ("Thu, Feb 19, 2026"), or the locale-independent `system-date` ("2026-02-19"), `system-datetime` ("2026-02-19 22:30:00"), `system-time` ("22:30:00") and `unix-seconds`. `date-style` and `time-style` refine `datetime`, `date` and `time`. */
   @Input()
   set format(value: UndTimestampElement['format']) {
     this.#el.format = value;
@@ -77,6 +77,15 @@ export class UndTimestamp {
     return this.#el.numeric;
   }
 
+  /** Adds the short zone name ("GMT+5:30") to a user-facing time. System formats never carry a zone. */
+  @Input({ transform: booleanAttribute })
+  set showTimeZone(value: boolean) {
+    this.#el.showTimeZone = value;
+  }
+  get showTimeZone(): UndTimestampElement['showTimeZone'] {
+    return this.#el.showTimeZone;
+  }
+
   /** IANA time zone for absolute text (`Asia/Kolkata`). Default: the viewer's. */
   @Input()
   set timeZone(value: UndTimestampElement['timeZone']) {
@@ -95,7 +104,7 @@ export class UndTimestamp {
     return this.#el.locale;
   }
 
-  /** Text style: `supporting` (12px), `body` (14px) or `inherit` (the surrounding text). */
+  /** Text style: `supporting` (12px), `body` (14px), `code` (14px monospace, for system formats) or `inherit` (the surrounding text). */
   @Input()
   set type(value: UndTimestampElement['type']) {
     this.#el.type = value;

@@ -14,6 +14,42 @@ import type { UndOverflowList as UndOverflowListElement } from '@und-ui/core';
 export class UndOverflowList {
   readonly #el: UndOverflowListElement = inject<ElementRef<UndOverflowListElement>>(ElementRef).nativeElement;
 
+  /** Wrap items across up to this many rows before collapsing the rest (rows of equal height). 1 keeps one line. */
+  @Input()
+  set maxRows(value: UndOverflowListElement['maxRows']) {
+    this.#el.maxRows = value;
+  }
+  get maxRows(): UndOverflowListElement['maxRows'] {
+    return this.#el.maxRows;
+  }
+
+  /** Show at most this many items even when more fit; the rest collapse. */
+  @Input()
+  set maxVisible(value: UndOverflowListElement['maxVisible']) {
+    this.#el.maxVisible = value;
+  }
+  get maxVisible(): UndOverflowListElement['maxVisible'] {
+    return this.#el.maxVisible;
+  }
+
+  /** Which end items collapse from: `end` (default) or `start` (the button then comes first). */
+  @Input()
+  set collapseFrom(value: UndOverflowListElement['collapseFrom']) {
+    this.#el.collapseFrom = value;
+  }
+  get collapseFrom(): UndOverflowListElement['collapseFrom'] {
+    return this.#el.collapseFrom;
+  }
+
+  /** How the button reads: `more` ("+N more", default), `count` (a "+N" chip, for tags) or `menu` ("+N" and a chevron, for toolbars). The accessible name always includes `more-label`. */
+  @Input()
+  set indicator(value: UndOverflowListElement['indicator']) {
+    this.#el.indicator = value;
+  }
+  get indicator(): UndOverflowListElement['indicator'] {
+    return this.#el.indicator;
+  }
+
   /** The word after the count on the button ("+3 more"). Localise it; the number is formatted for the page language. */
   @Input()
   set moreLabel(value: UndOverflowListElement['moreLabel']) {

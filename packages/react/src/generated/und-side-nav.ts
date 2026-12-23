@@ -8,7 +8,9 @@ import type { UndSideNav as UndSideNavElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndSideNavProps
-  extends Omit<HTMLAttributes<UndSideNavElement>, 'label' | 'collapsed' | 'collapsible' | 'collapseLabel' | 'expandLabel' | 'onUndCollapseChange'> {
+  extends Omit<HTMLAttributes<UndSideNavElement>, 'inDrawer' | 'label' | 'collapsed' | 'collapsible' | 'collapseLabel' | 'expandLabel' | 'onUndCollapseChange'> {
+  /** Set by `und-app-shell` while the nav is shown in its narrow-layout drawer: the nav fills the panel and its `title` heading moves to the drawer header. */
+  inDrawer?: UndSideNavElement['inDrawer'];
   /** Accessible name of the navigation landmark (localise it). */
   label?: UndSideNavElement['label'];
   /** Collapsed to an icon rail. */

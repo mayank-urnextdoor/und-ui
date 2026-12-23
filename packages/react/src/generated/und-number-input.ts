@@ -8,7 +8,7 @@ import type { UndNumberInput as UndNumberInputElement } from '@und-ui/core';
 import { useControlledProp, type UndEvent } from './shared.js';
 
 export interface UndNumberInputProps
-  extends Omit<HTMLAttributes<UndNumberInputElement>, 'value' | 'defaultValue' | 'min' | 'max' | 'step' | 'largeStep' | 'locale' | 'currency' | 'minimumFractionDigits' | 'maximumFractionDigits' | 'noGrouping' | 'noSteppers' | 'size' | 'readOnly' | 'placeholder' | 'units' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange' | 'onUndValueChange'> {
+  extends Omit<HTMLAttributes<UndNumberInputElement>, 'value' | 'defaultValue' | 'min' | 'max' | 'step' | 'largeStep' | 'locale' | 'currency' | 'minimumFractionDigits' | 'maximumFractionDigits' | 'noGrouping' | 'noSteppers' | 'size' | 'readOnly' | 'placeholder' | 'clearable' | 'units' | 'label' | 'description' | 'error' | 'required' | 'optional' | 'disabled' | 'name' | 'status' | 'statusMessage' | 'statusVariant' | 'labelHidden' | 'labelTooltip' | 'onInput' | 'onChange' | 'onUndValueChange' | 'onUndClear'> {
   /** The numeric value, or `null` when empty. The `value` attribute also sets the default that a form reset restores. */
   value?: UndNumberInputElement['value'];
   /** Value restored on form reset (defaults to the initial `value`). */
@@ -39,6 +39,8 @@ export interface UndNumberInputProps
   readOnly?: UndNumberInputElement['readOnly'];
   /** Placeholder hint. Never a substitute for a label. */
   placeholder?: UndNumberInputElement['placeholder'];
+  /** Shows a clear button while the field has a value. */
+  clearable?: UndNumberInputElement['clearable'];
   /** Unit text shown after the number ("kg", "%"), outside the value. */
   units?: UndNumberInputElement['units'];
   /** Visible label text. Rich content (links) can be passed as children instead on choice controls. */
@@ -71,12 +73,14 @@ export interface UndNumberInputProps
   onChange?: (event: UndEvent<Event, UndNumberInputElement>) => void;
   /** The numeric value changed by user input. */
   onUndValueChange?: (event: UndEvent<CustomEvent<unknown>, UndNumberInputElement>) => void;
+  /** The clear button emptied the field (`input`, `change` and `und-value-change` fire too). */
+  onUndClear?: (event: UndEvent<CustomEvent<unknown>, UndNumberInputElement>) => void;
   ref?: Ref<UndNumberInputElement>;
 }
 
 /** A labelled number input with steppers and locale-aware formatting. */
 export function UndNumberInput(props: UndNumberInputProps): ReactElement {
-  const { onInput, onChange, onUndValueChange, ref, ...rest } = props;
+  const { onInput, onChange, onUndValueChange, onUndClear, ref, ...rest } = props;
   // Controlled when `value` is set: a change the handler rejects is undone.
   const controlled = useControlledProp<UndNumberInputElement, 'value'>('value', props.value, ref);
   return createElement('und-number-input', {
@@ -88,5 +92,6 @@ export function UndNumberInput(props: UndNumberInputProps): ReactElement {
     },
     'onchange': onChange,
     'onund-value-change': onUndValueChange,
+    'onund-clear': onUndClear,
   });
 }

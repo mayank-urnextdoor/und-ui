@@ -11,6 +11,8 @@ export const UndCommandPalette = defineComponent({
   name: 'UndCommandPalette',
   props: {
     ...nativeListenerProps,
+    /** Inline: starts with the first command active, so Enter runs it straight away (a modal palette always does). */
+    highlightFirst: { type: Boolean as PropType<UndCommandPaletteElement['highlightFirst']>, default: undefined },
     /** Renders the palette in the page flow, always open, instead of as a modal dialog. Choosing a command fires `und-select` and keeps it open. */
     inline: { type: Boolean as PropType<UndCommandPaletteElement['inline']>, default: undefined },
     /** The current choice in picker mode: the command with this value shows a check mark and is active when the palette opens. */
@@ -47,6 +49,8 @@ export const UndCommandPalette = defineComponent({
     purpose: { type: String as PropType<UndCommandPaletteElement['purpose']>, default: undefined },
     /** Draws a hairline between the header (title and description) and the body. */
     headerDivider: { type: Boolean as PropType<UndCommandPaletteElement['headerDivider']>, default: undefined },
+    /** `dialog` (default) is a centred window. `bottom-sheet` rises from the bottom edge with a grab handle; `adaptive` is a bottom sheet on touch-first screens up to 1024px wide (coarse pointer, no hover) and a dialog elsewhere. As a sheet the close button is left out: Escape and, unless `purpose` blocks it, a press on the scrim close it. */
+    presentation: { type: String as PropType<UndCommandPaletteElement['presentation']>, default: undefined },
     /** Preferred width: a CSS length, or a number of pixels (`width="480"`). Overrides `size`; never wider than the viewport less 2rem. */
     width: { type: String as PropType<UndCommandPaletteElement['width']>, default: undefined },
     /** Maximum height before the body scrolls: a CSS length or a number of pixels. Defaults to 75dvh. */
