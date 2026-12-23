@@ -63,7 +63,7 @@ The colour palettes and spring curves come from a generator in `src/`, so anyone
 | `raat`  | Indigo, step-11 glow                                | midnight (L1 0.13)        | 1.25   | 1.0 / expressive  | comfortable / on     | **dark only** |
 | `sutra` | Neutral-12 solid, blue links                        | pure grey                 | 0.5    | 0.85 / crisp      | **compact** / off    | light, dark   |
 
-The default theme is `neutral` (0.4): the look of the Astryx docs, with black and `#474747` text,
+The default theme is `neutral` (0.4), with black and `#474747` text,
 a `#1b1b1b` accent, 6, 10 and 12 px radii, a 14/20 px body and Figtree. Un-themed pages get it.
 `css/base.css` and `css/tokens.css` carry Figtree's `@font-face` rules (`font-display: swap`,
 unicode-range split, a metric-matched fallback); the two WOFF2 files ship in `dist/fonts/` and download
@@ -129,7 +129,7 @@ on its own tint, borders, icons and chart colours 3:1, ramps strictly light to d
 
 Old names keep working: palette themes write their colours into the existing roles (`bg-canvas`,
 `fg-muted`, `accent-solid`, `status-*` ...), so components on the old names follow every theme.
-New roles and the Astryx property each one ports (`--und-` prefix in CSS):
+New roles and the source property each one maps (`--und-` prefix in CSS):
 
 | UND token                                                    | Source property                                  | Notes                                                                                                                             |
 | ------------------------------------------------------------ | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
