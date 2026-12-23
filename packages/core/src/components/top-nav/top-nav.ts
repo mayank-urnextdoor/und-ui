@@ -206,7 +206,7 @@ export class UndTopNavItem extends UndElement {
  * @cssprop [--und-top-nav-mega-padding] - Padding of a mega panel.
  * @cssprop [--und-top-nav-mega-gap] - Gap between mega columns.
  * @cssprop [--und-top-nav-mega-column-min] - Minimum inline size of a mega column.
- * @cssprop [--und-top-nav-featured-width] - Inline size of the featured column.
+ * @cssprop [--und-top-nav-featured-width] - Flex basis of the featured column (default 200px).
  *
  * @cssstate open - The panel is open.
  *
@@ -275,20 +275,24 @@ export class UndTopNavMenu extends UndElement {
     else this.#layer.deactivate();
   }
 
-  /** A mega panel starts at the bar's start edge and is as wide as the bar at most. */
+  /**
+   * A mega panel opens under its button (as Astryx): at most 960px and the
+   * viewport less a 16px gutter wide, shifted back toward the start when it
+   * would cross the viewport's end edge.
+   */
   #alignMega(): void {
-    const bar = this.closest('und-top-nav');
     const panel = this.renderRoot.querySelector<HTMLElement>('.panel');
-    if (!bar || !panel) return;
-    // The panel's containing block is not this element, so measure from where
-    // the panel sits with no offset.
+    if (!panel) return;
+    const gutter = 8;
+    const viewport = document.documentElement.clientWidth;
     this.style.setProperty('--_mega-offset', '0px');
-    const b = bar.getBoundingClientRect();
-    const p = panel.getBoundingClientRect();
+    this.style.setProperty('--_mega-max', `${Math.min(960, viewport - 2 * gutter)}px`);
+    const host = this.getBoundingClientRect();
+    const width = panel.getBoundingClientRect().width;
     const rtl = getComputedStyle(this).direction === 'rtl';
-    this.style.setProperty('--_mega-offset', `${rtl ? p.right - b.right : b.left - p.left}px`);
-    const room = bar.parentElement?.getBoundingClientRect().width ?? b.width;
-    this.style.setProperty('--_mega-max', `${Math.max(b.width, Math.min(848, room))}px`);
+    // Distance the panel's end edge would overflow the viewport less the gutter.
+    const overflow = rtl ? gutter - (host.right - width) : host.left + width - (viewport - gutter);
+    if (overflow > 0) this.style.setProperty('--_mega-offset', `${-overflow}px`);
   }
 
   #request(open: boolean): void {
@@ -312,6 +316,10 @@ export class UndTopNavMenu extends UndElement {
     if (!(next instanceof Node) || containsComposed(this, next)) return;
     this.#request(false);
   };
+
+  #hasMenuItems(): boolean {
+    return !isServer && this.querySelector(':scope > und-top-nav-menu-item') !== null;
+  }
 
   #onFeaturedChange = (event: Event): void => {
     const slot = event.target as HTMLSlotElement;
@@ -337,7 +345,9 @@ export class UndTopNavMenu extends UndElement {
       </button>
       <div part="panel" class="panel" id=${panelId} ?hidden=${!this.open}>
         <div class="layout ${featured ? 'has-featured' : ''}">
-          <div class="body"><slot></slot></div>
+          <div class="body ${this.#hasMenuItems() ? 'items' : ''}">
+            <slot @slotchange=${() => this.requestUpdate()}></slot>
+          </div>
           <div part="featured" class="featured ${featured ? 'has-content' : ''}">
             <slot name="featured" @slotchange=${this.#onFeaturedChange}></slot>
           </div>

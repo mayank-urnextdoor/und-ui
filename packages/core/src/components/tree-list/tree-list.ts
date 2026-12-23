@@ -46,6 +46,7 @@ export type TreeDensity = 'compact' | 'balanced' | 'spacious';
  *
  * @slot - The label.
  * @slot icon - An icon before the label.
+ * @slot end - Content after the label (a badge, a chevron).
  * @slot children - Nested `und-tree-item` elements (assigned automatically).
  *
  * @csspart row - The row (indent, background, focus ring).
@@ -278,6 +279,7 @@ export class UndTreeItem extends UndElement {
         >
         <slot name="icon"></slot>
         <span part="label" class="label"><slot @slotchange=${this.#onLabelChange}></slot></span>
+        <slot name="end"></slot>
       </div>
       <div
         part="group"

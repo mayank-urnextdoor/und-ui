@@ -169,7 +169,9 @@ describe('und-top-nav', () => {
     const layout = mega.shadowRoot!.querySelector('.layout')!;
     expect(layout.classList.contains('has-featured')).toBe(true);
     const featured = mega.shadowRoot!.querySelector('.featured')!;
-    expect(getComputedStyle(featured).display).toBe('block');
+    // As Astryx: items and the featured card share one wrapping flex row.
+    expect(getComputedStyle(layout).display).toBe('flex');
+    expect(getComputedStyle(featured).display).toBe('flex');
     expect(getComputedStyle(mega.shadowRoot!.querySelector('.body')!).display).toBe('flex');
     expect(mega.getAttribute('variant')).toBe('mega');
   });
@@ -196,7 +198,7 @@ describe('und-top-nav', () => {
     expect(Math.round(rect.right)).toBe(Math.round(host.right));
   });
 
-  it('keeps a mega panel inside a 320px viewport column layout', async () => {
+  it('keeps a mega panel under its button and inside the viewport', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div style="inline-size:320px">${basic()}</div>`,
     );
@@ -205,8 +207,13 @@ describe('und-top-nav', () => {
     const mega = menus(el)[1]!;
     await userEvent.click(button(mega));
     await mega.updateComplete;
-    expect(panel(mega).getBoundingClientRect().width).toBeLessThanOrEqual(320 + 1);
-    expect(mega.shadowRoot!.querySelector('.layout')!.scrollWidth).toBeLessThanOrEqual(320);
+    const rect = panel(mega).getBoundingClientRect();
+    const viewport = document.documentElement.clientWidth;
+    expect(rect.width).toBeLessThanOrEqual(Math.min(960, viewport - 16) + 1);
+    expect(rect.left).toBeGreaterThanOrEqual(0);
+    expect(rect.right).toBeLessThanOrEqual(viewport);
+    const layout = mega.shadowRoot!.querySelector<HTMLElement>('.layout')!;
+    expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth + 1);
   });
 
   it('ships forced-colors, reduced-motion and coarse-pointer styles', () => {
