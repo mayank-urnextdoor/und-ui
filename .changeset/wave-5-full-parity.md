@@ -16,3 +16,6 @@
 - `label-hidden` now also hides the label of `und-checkbox`, `und-radio` and `und-switch`.
 - `und-text` and `und-heading` `display-1..3` use the fixed `--und-type-display-{1,2,3}-size` tokens (42/35/29px).
 - Svelte and Solid element types merge a property and an attribute that share a name (such as `value`) into one union-typed prop.
+- `und-tabs` follows Astryx's TabList model: a strip without panels is a `<nav aria-label="Tabs">` of buttons marked `aria-current`, and activation is manual by default (arrows move focus; Enter, Space or a click selects). Strips with `und-tab-panel` children keep the WAI-ARIA tabs pattern; force either with `pattern="nav|tabs"`, and set `activation="automatic"` to keep the previous select-on-focus behaviour.
+- `und-app-shell` below 768px shows Astryx's mobile bar (side nav title + hamburger) and opens the panel in an end-edge drawer; `mobile-nav="inline"` keeps the previous inline toggle. `und-mobile-nav` now opens from the end edge by default (`placement="start"` for the old side).
+- Table header controls: unsorted arrows and small header icon buttons without `data-active` show at 35% until the header is hovered or focused (as Astryx). `und-spinner` keeps turning slowly under reduced motion instead of pulsing.
