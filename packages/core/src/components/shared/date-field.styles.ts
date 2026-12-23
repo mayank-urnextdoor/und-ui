@@ -163,6 +163,11 @@ export const dateFieldStyles = css`
       display: none;
     }
 
+    /* The collapsed summary is as wide as its text, not a 20 character input. */
+    .und-date-field__range[data-compact] .und-text-field__input {
+      field-sizing: content;
+    }
+
     .und-date-field__sr {
       position: absolute;
       inline-size: 1px;

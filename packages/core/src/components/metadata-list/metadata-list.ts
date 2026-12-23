@@ -139,6 +139,11 @@ export class UndMetadataList extends UndElement {
         gap: var(--und-metadata-list-gap, var(--und-space-4, 1rem));
       }
 
+      /* A shrink-wrapped host still gets one full column, not the width of its widest value. */
+      :host([columns='multi']) {
+        min-inline-size: min(var(--und-metadata-list-column-min, 17.5rem), 100vw);
+      }
+
       :host([columns='multi']) .list,
       :host([columns='multi'][layout='inline']) .list {
         grid-template-columns: repeat(

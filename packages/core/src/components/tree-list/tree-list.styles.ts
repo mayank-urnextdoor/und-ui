@@ -93,7 +93,7 @@ export const treeItemStyles = css`
       flex: none;
       align-items: center;
       justify-content: center;
-      inline-size: 1.25rem;
+      inline-size: var(--und-size-icon-sm, 1rem);
       block-size: 1.25rem;
       color: var(--und-fg-muted, #4a5059);
     }
@@ -154,7 +154,7 @@ export const treeItemStyles = css`
       inset-block: 0;
       inset-inline-start: calc(
         var(--und-space-2, 0.5rem) + (var(--_level, 1) - 1) * var(--und-tree-list-indent, 1rem) +
-          0.625rem
+          0.5rem
       );
       border-inline-start: var(--und-border-width, 1px) solid
         var(--und-tree-list-guide-color, var(--und-border-subtle, #d9dce1));
