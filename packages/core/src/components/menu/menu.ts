@@ -249,6 +249,12 @@ export class UndMenu extends UndElement {
       const control = ariaTargetOf(trigger);
       control.setAttribute('aria-haspopup', 'menu');
       control.setAttribute('aria-expanded', String(this.open));
+      // Linked before the trigger upgraded, the state went on the host; once
+      // the inner control owns it, a stale copy on the host would contradict it.
+      if (control !== trigger) {
+        trigger.removeAttribute('aria-haspopup');
+        trigger.removeAttribute('aria-expanded');
+      }
     }
     if (this.label) {
       surface.setAttribute('aria-label', this.label);

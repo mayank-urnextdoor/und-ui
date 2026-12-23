@@ -43,6 +43,11 @@ export const menuStyles = css`
       transform-origin: top center;
     }
 
+    /* A submenu is at least 160px wide (Astryx), never wider than the viewport. */
+    :host([slot='submenu']) .menu {
+      min-inline-size: max(var(--und-menu-min-width, 0px), min(10rem, calc(100vw - 1rem)));
+    }
+
     .menu:popover-open {
       display: flex;
       flex-direction: column;
