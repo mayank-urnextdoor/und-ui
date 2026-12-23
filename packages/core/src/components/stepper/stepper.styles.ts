@@ -289,6 +289,10 @@ export const stepStyles = css`
       min-inline-size: 0;
     }
 
+    :host([on-track]) .text {
+      gap: 2px;
+    }
+
     .head {
       display: flex;
       align-items: baseline;
@@ -314,7 +318,7 @@ export const stepStyles = css`
     .description {
       color: var(--und-fg-muted, #474747);
       font-size: var(--und-text-caption-size, 0.75rem);
-      line-height: 1.3333;
+      line-height: calc(4 / 3);
       overflow-wrap: anywhere;
     }
 
@@ -332,8 +336,8 @@ export const stepStyles = css`
 
     ::slotted([slot='content']) {
       display: block;
+      padding-block-start: var(--und-space-2, 0.5rem);
       padding-inline-start: calc(1rem + var(--und-space-2, 0.5rem));
-      padding-block-end: var(--und-space-2, 0.5rem);
     }
 
     .status {

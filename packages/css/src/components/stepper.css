@@ -191,7 +191,7 @@
   .und-step__description {
     color: var(--und-fg-muted, #474747);
     font-size: var(--und-text-caption-size, 0.75rem);
-    line-height: 1.3333;
+    line-height: calc(4 / 3);
     overflow-wrap: anywhere;
   }
 

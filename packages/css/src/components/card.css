@@ -51,6 +51,7 @@
 
   .und-card--filled,
   .und-card--muted {
+    --_bw: 0px;
     --_border: transparent;
     --_border-hover: transparent;
 
@@ -192,6 +193,7 @@
   }
 
   .und-card--transparent {
+    --_bw: 0px;
     --_border: transparent;
     --_border-hover: transparent;
 
@@ -336,6 +338,13 @@
     .und-card {
       border-color: CanvasText;
       transition: none;
+    }
+
+    /* Borderless variants keep a hairline in forced colours so the card edge stays visible. */
+    .und-card--filled,
+    .und-card--muted,
+    .und-card--transparent {
+      --_bw: var(--und-border-width-thin, 1px);
     }
 
     .und-card:has(.und-card__link:focus-visible) {

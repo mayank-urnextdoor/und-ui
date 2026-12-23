@@ -21,6 +21,11 @@ export const textStyles = css`
       display: none;
     }
 
+    /* a block host must not leave a strut of the surrounding font behind the inner text */
+    :host([block]) .text:not(.clamp) {
+      display: block;
+    }
+
     .text {
       --_size: var(--und-text-body-md-size, 1rem);
       --_lh: var(--und-text-body-md-lh, 1.5);

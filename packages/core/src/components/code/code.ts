@@ -47,7 +47,7 @@ export class UndCode extends UndElement {
 
         padding-block: 0;
         padding-inline: var(--und-code-padding-inline, var(--und-space-1, 0.25rem));
-        border-radius: var(--und-code-radius, var(--und-radius-element, 6px));
+        border-radius: var(--und-code-radius, var(--und-radius-md, 6px));
         background-color: var(--und-code-bg, var(--und-bg-subtle, #f1f1f1));
         color: var(--und-code-fg, var(--_color));
         font-family: var(--und-typeface-code, 'SF Mono', Monaco, Consolas, monospace);
