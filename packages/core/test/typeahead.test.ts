@@ -163,4 +163,31 @@ describe('und-typeahead', () => {
     await el.updateComplete;
     expect(queries).toEqual(['दिल्ली']);
   });
+
+  it('shows popup-header and popup-footer notes around the list, outside the listbox', async () => {
+    const el = await fixture<UndTypeahead>(
+      html`<und-typeahead aria-label="Add a filter" filter="contains" open-on-focus>
+        <span slot="popup-header">Filter by</span>
+        <option value="status">Status</option>
+        <option value="owner">Owner</option>
+        <span slot="popup-footer">Arrow keys move, Enter picks</span>
+      </und-typeahead>`,
+    );
+    input(el).focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await el.updateComplete;
+    expect(el.open).toBe(true);
+    const popup = el.shadowRoot!.querySelector<HTMLElement>('[part="popup"]')!;
+    const header = el.querySelector<HTMLElement>('[slot="popup-header"]')!;
+    const footer = el.querySelector<HTMLElement>('[slot="popup-footer"]')!;
+    const slots = [...popup.querySelectorAll('slot')].map((slot) => slot.name);
+    expect(slots).toEqual(['popup-header', 'popup-footer']);
+    const box = listbox(el).getBoundingClientRect();
+    expect(header.getBoundingClientRect().bottom).toBeLessThanOrEqual(box.top + 0.5);
+    expect(footer.getBoundingClientRect().top).toBeGreaterThanOrEqual(box.bottom - 0.5);
+    expect(header.getBoundingClientRect().height).toBeGreaterThan(0);
+    // The notes are not options.
+    expect(listbox(el).querySelectorAll('[role="option"]')).toHaveLength(2);
+    await expectNoAxeViolations(el);
+  });
 });

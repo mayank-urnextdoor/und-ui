@@ -71,6 +71,8 @@ export interface ComboboxOpenChangeDetail {
  * @slot label - The visible label (created from the `label` property).
  * @slot description - The description (created from the `description` property).
  * @slot error - The error message (created from the `error` property).
+ * @slot popup-header - A note above the list in the popup (a heading such as "Filter by").
+ * @slot popup-footer - A note below the list in the popup (a key hint such as "Arrow keys move, Enter picks").
  *
  * @csspart base - The field box around the input.
  * @csspart input - The text input (`role="combobox"`).
@@ -838,6 +840,7 @@ export class UndCombobox extends UndElement {
         @pointermove=${this.#onPopupPointerMove}
         @click=${this.#onPopupClick}
       >
+        <slot name="popup-header"></slot>
         <div
           id="listbox"
           part="listbox"
@@ -852,6 +855,7 @@ export class UndCombobox extends UndElement {
           })}
         </div>
         ${message ? html`<div part="message" class="message">${message}</div>` : nothing}
+        <slot name="popup-footer"></slot>
       </div>
       <slot name="error"></slot>`;
   }

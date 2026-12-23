@@ -159,6 +159,8 @@ events:
 
 slots:
   default: Option and optgroup elements, or a datalist with them.
+  popup-header: A note above the list in the popup (a heading such as "Filter by").
+  popup-footer: A note below the list in the popup (a key hint such as "Arrow keys move, Enter picks").
 
 states: [enabled, hovered, focused, disabled, invalid, loading, selected, expanded, open]
 

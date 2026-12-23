@@ -25,6 +25,19 @@ export const comboboxStyles = [
         display: none;
       }
 
+      /* Notes around the list: muted supporting text on the list's inset,
+         at the popup's edges (the list's own 4px inset parts them from the
+         options). */
+      ::slotted([slot='popup-header']),
+      ::slotted([slot='popup-footer']) {
+        display: block;
+        padding-block: 0;
+        padding-inline: var(--und-space-3, 0.75rem);
+        color: var(--und-fg-muted, #60646c);
+        font-size: var(--und-text-caption-size, 0.75rem);
+        line-height: var(--und-text-caption-lh, 1.6667);
+      }
+
       .field {
         ${controlBox}
 
