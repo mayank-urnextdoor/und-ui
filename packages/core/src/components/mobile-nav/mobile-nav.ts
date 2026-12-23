@@ -35,7 +35,7 @@ export interface MobileNavOpenChangeDetail {
  * @cssprop [--und-mobile-nav-toggle-radius] - Corner radius of the toggle button.
  * @cssprop [--und-mobile-nav-toggle-hover-bg] - Toggle background on hover.
  * @cssprop [--und-mobile-nav-toggle-pressed-bg] - Toggle background while pressed.
- * @cssprop [--und-drawer-size] - Inline size of the panel (default 320px).
+ * @cssprop [--und-drawer-size] - Inline size of the panel (default 320px, at most 85% of the viewport).
  *
  * @cssstate open - The panel is open.
  *
@@ -78,7 +78,8 @@ export class UndMobileNav extends UndElement {
   declare closeLabel: string;
 
   /**
-   * The edge the panel slides from; follows the text direction.
+   * The edge the panel slides from; follows the text direction. Defaults to
+   * `end` (the side of the toggle in a top bar, as Astryx).
    * @attr placement
    */
   declare placement: MobileNavPlacement;
@@ -91,7 +92,7 @@ export class UndMobileNav extends UndElement {
     this.label = 'Menu';
     this.toggleLabel = 'Open menu';
     this.closeLabel = 'Close menu';
-    this.placement = 'start';
+    this.placement = 'end';
   }
 
   override connectedCallback(): void {

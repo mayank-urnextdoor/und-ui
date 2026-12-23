@@ -51,6 +51,12 @@ export const mobileNavStyles = css`
       border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dbe3);
     }
 
+    /* Never wider than 85% of the viewport: a strip of the page stays
+       visible beside the panel as a target for the closing tap (as Astryx). */
+    und-drawer::part(dialog) {
+      max-inline-size: 85vw;
+    }
+
     und-drawer::part(title) {
       margin-inline-start: var(--und-space-1, 0.25rem);
     }

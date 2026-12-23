@@ -61,7 +61,7 @@ describe('und-mobile-nav', () => {
     await vi.waitFor(() =>
       expect(deepActiveElement()).toBe(drawer(el).shadowRoot!.querySelector('[part="title"]')),
     );
-    expect(drawer(el).getAttribute('placement')).toBe('start');
+    expect(drawer(el).getAttribute('placement')).toBe('end');
   });
 
   it('Escape closes it and returns focus to the toggle', async () => {
@@ -119,14 +119,24 @@ describe('und-mobile-nav', () => {
     expect(drawer(el).getAttribute('close-label')).toBe('बंद करें');
   });
 
-  it('slides from the inline-start edge in RTL', async () => {
+  it('mirrors its edges in RTL (end: left, start: right)', async () => {
     const el = await mount('rtl');
     el.open = true;
     await el.updateComplete;
     const native = drawer(el).shadowRoot!.querySelector('dialog')!;
     await vi.waitFor(() => expect(native.open).toBe(true));
-    const rect = native.getBoundingClientRect();
-    expect(Math.round(rect.right)).toBe(document.documentElement.clientWidth);
+    expect(Math.round(native.getBoundingClientRect().left)).toBe(0);
+    el.open = false;
+    el.placement = 'start';
+    await el.updateComplete;
+    el.open = true;
+    await el.updateComplete;
+    await vi.waitFor(() => expect(native.open).toBe(true));
+    await vi.waitFor(() =>
+      expect(Math.round(native.getBoundingClientRect().right)).toBe(
+        document.documentElement.clientWidth,
+      ),
+    );
   });
 
   it('has no axe violations (closed and open)', async () => {
