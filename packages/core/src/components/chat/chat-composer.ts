@@ -550,8 +550,22 @@ export class UndChatComposer extends UndElement {
     this.hasText = value.trim() !== '';
     this.richEmpty = value === '' && this.tokens.length === 0;
     if (textarea) this.#grow(textarea);
+    this.#syncDir();
     if (this.#hidden) this.#hidden.value = value;
     if (user) this.emit<ChatInputDetail>('und-input', { value, tokens: this.tokens });
+  }
+
+  /**
+   * The field follows its text's direction (`dir="auto"`) once it has text;
+   * empty, it inherits the page direction, so in a right-to-left UI the
+   * placeholder and caret start at the right (`auto` would resolve an empty
+   * field to left-to-right).
+   */
+  #syncDir(): void {
+    const field = this.#editor?.editable ?? this.#textarea;
+    if (!field) return;
+    if (this.hasText) field.setAttribute('dir', 'auto');
+    else field.removeAttribute('dir');
   }
 
   /** Fallback auto-grow for engines without `field-sizing` (CSSOM, CSP-safe). */
@@ -625,7 +639,7 @@ export class UndChatComposer extends UndElement {
       if (prop == null || prop === '') textarea.removeAttribute(attr);
       else textarea.setAttribute(attr, prop);
     }
-    textarea.setAttribute('dir', 'auto');
+    this.#syncDir();
     textarea.setAttribute('autocomplete', 'off');
     textarea.setAttribute('aria-busy', this.loading ? 'true' : 'false');
   }

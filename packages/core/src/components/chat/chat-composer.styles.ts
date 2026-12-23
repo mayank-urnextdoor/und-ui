@@ -420,5 +420,13 @@ export const chatComposerLightStyles = css`
     :where(und-chat-composer) > textarea:disabled {
       cursor: not-allowed;
     }
+
+    /* 16px text on touch screens, so iOS does not zoom on focus (Astryx's
+       field is 16px there; und-text-field does the same). */
+    @media (pointer: coarse) {
+      :where(und-chat-composer) > textarea {
+        font-size: max(1rem, 16px);
+      }
+    }
   }
 `;
