@@ -103,7 +103,7 @@ describe('forced colors', () => {
 });
 
 describe('reduced motion loops', () => {
-  it('spinner, button spinner and progress pulse instead of moving', async () => {
+  it('button spinner and progress pulse; und-spinner turns slowly at full strength', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div>
         <und-spinner></und-spinner>
@@ -117,8 +117,13 @@ describe('reduced motion loops', () => {
       expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true),
     );
     const [bar, ring] = wrapper.querySelectorAll('und-progress');
+    // As Astryx, und-spinner keeps turning (one turn in 3s) instead of fading.
+    const spinner = inner(wrapper.querySelector('und-spinner')!, '[part="base"]');
+    await vi.waitFor(() =>
+      expect(getComputedStyle(spinner, '::before').animationDuration).toBe('3s'),
+    );
+    expect(getComputedStyle(spinner).opacity).toBe('1');
     const targets = [
-      inner(wrapper.querySelector('und-spinner')!, '[part="base"]'),
       inner(wrapper.querySelector('und-button')!, '.spinner svg'),
       inner(bar!, '.bar'),
       inner(ring!, '.ring'),

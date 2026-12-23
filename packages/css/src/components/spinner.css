@@ -98,20 +98,10 @@
     }
   }
 
-  @keyframes und-spinner-pulse {
-    50% {
-      opacity: 0.35;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    /* No turning: the ring stays still and pulses its opacity. */
-    .und-spinner {
-      animation: und-spinner-pulse var(--und-duration-slow-max, 1600ms) ease-in-out infinite;
-    }
-
+    /* The arc keeps full strength and turns slowly (one turn in three seconds). */
     .und-spinner::before {
-      animation: none;
+      animation-duration: 3s;
     }
   }
 

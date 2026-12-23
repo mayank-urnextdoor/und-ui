@@ -112,6 +112,9 @@ export const tableLightStyles = css`
       border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d9dce1);
       text-align: start;
       vertical-align: middle;
+      /* A long token (an email) breaks inside its cell instead of running
+         into the next one (Astryx --_table-cell-word-break). */
+      overflow-wrap: break-word;
     }
 
     :where(und-table) > table > thead > tr > th {
@@ -226,6 +229,28 @@ export const tableLightStyles = css`
 
     :where(und-table) > table > thead > tr > th[aria-sort] > button:hover > [data-und-sort-icon] {
       background: var(--und-bg-hover, #e3e5e9);
+    }
+
+    /* Inactive header controls (an unsorted column's arrows, a filter or
+       menu button without data-active) recede to 35% until the header is
+       hovered or the control has focus, as Astryx. */
+    :where(und-table) > table > thead > tr > th[aria-sort='none'] > button > [data-und-sort-icon],
+    :where(und-table) > table > thead > tr > th und-icon-button[size='sm']:not([data-active]) {
+      opacity: 0.35;
+      transition: opacity var(--und-duration-fast, 120ms) ease;
+    }
+
+    :where(und-table) > table > thead > tr > th:hover > button > [data-und-sort-icon],
+    :where(und-table)
+      > table
+      > thead
+      > tr
+      > th[aria-sort]
+      > button:focus-visible
+      > [data-und-sort-icon],
+    :where(und-table) > table > thead > tr > th:hover und-icon-button[size='sm'],
+    :where(und-table) > table > thead > tr > th und-icon-button[size='sm']:focus-within {
+      opacity: 1;
     }
 
     :where(und-table) > table > thead > tr > th[aria-sort] > button:focus-visible {

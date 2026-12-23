@@ -54,6 +54,9 @@ const SELECT_ROW = 'input[data-select-row], und-checkbox[data-select-row]';
 const SELECT_ALL = 'input[data-select-all], und-checkbox[data-select-all]';
 const SORT_ICON = '[data-und-sort-icon]';
 const SVG_NS = 'http://www.w3.org/2000/svg';
+/** Readability floors of flexible columns (Astryx DEFAULT_MIN_COLUMN_WIDTH and the width-less floor). */
+const FR_COLUMN_FLOOR = 120;
+const PLAIN_COLUMN_FLOOR = 60;
 /** Lucide arrow glyphs (ISC, (c) Lucide Contributors): sorted up, sorted down, sortable. */
 const SORT_GLYPHS: Record<string, string[]> = {
   ascending: ['m5 12 7-7 7 7', 'M12 19V5'],
@@ -538,7 +541,10 @@ export class UndTable extends UndElement {
    * (or `2`) is a share of the table, `25%` a percentage. Columns without one
    * take `1fr`. Shares become percentages of a fixed table layout, so the
    * table fills its container and the fixed columns keep their size.
-   * Resizing takes over once the user drags a column.
+   * As Astryx, the table never gets narrower than its column floors (120px
+   * for an `fr` column, 60px for a column without a width, pixel columns at
+   * their size): below that the scroll container scrolls sideways instead of
+   * squeezing the cells. Resizing takes over once the user drags a column.
    */
   #syncWidths(): void {
     const table = this.table;
@@ -550,9 +556,21 @@ export class UndTable extends UndElement {
     if (!specs.some(Boolean)) return;
     const hidden = this.#hidden;
     let shares = 0;
+    let pixels = 0;
+    let flexFloor = 0;
     specs.forEach((spec, index) => {
-      if (!hidden.has(index) && (!spec || 'fr' in spec)) shares += spec ? spec.fr : 1;
+      if (hidden.has(index)) return;
+      if (spec && 'px' in spec) pixels += spec.px;
+      if (!spec || 'fr' in spec) shares += spec ? spec.fr : 1;
     });
+    specs.forEach((spec, index) => {
+      if (hidden.has(index) || !shares || (spec && !('fr' in spec))) return;
+      const share = spec ? spec.fr : 1;
+      const floor = spec ? FR_COLUMN_FLOOR : PLAIN_COLUMN_FLOOR;
+      if (share > 0) flexFloor = Math.max(flexFloor, (floor * shares) / share);
+    });
+    const minWidth = `${Math.round(pixels + flexFloor)}px`;
+    if (table.style.minInlineSize !== minWidth) table.style.minInlineSize = minWidth;
     specs.forEach((spec, index) => {
       const el = targets[index];
       if (!el) return;

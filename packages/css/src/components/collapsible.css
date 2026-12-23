@@ -73,11 +73,11 @@
   .und-collapsible > details > summary::after {
     box-sizing: border-box;
     flex: none;
-    inline-size: calc(var(--_chev) * 0.36);
-    block-size: calc(var(--_chev) * 0.36);
-    margin-inline: calc(var(--_chev) * 0.32);
-    border-block-end: calc(var(--_chev) / 12) solid var(--und-icon-muted, #6a6a6a);
-    border-inline-end: calc(var(--_chev) / 12) solid var(--und-icon-muted, #6a6a6a);
+    inline-size: calc(var(--_chev) * 0.46);
+    block-size: calc(var(--_chev) * 0.46);
+    margin-inline: calc(var(--_chev) * 0.27);
+    border-block-end: 1.75px solid var(--und-icon-muted, #6a6a6a);
+    border-inline-end: 1.75px solid var(--und-icon-muted, #6a6a6a);
     content: '';
     transform: translateY(-25%) rotate(45deg);
     transition: transform var(--und-duration-fast, 125ms)
