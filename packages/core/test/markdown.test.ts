@@ -3,6 +3,7 @@ import { html } from 'lit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands, server } from 'vitest/browser';
 import '../src/markdown.js';
+import { registerIcons } from '../src/icon.js';
 import { markdownStyles } from '../src/components/markdown/markdown.styles.js';
 import { parseInline, parseMarkdown } from '../src/components/markdown/parser.js';
 import type { UndMarkdown } from '../src/markdown.js';
@@ -41,6 +42,7 @@ const ALLOWED_TAGS = new Set([
   'PRE',
   'UND-CODE-BLOCK',
   'UND-CITATION',
+  'UND-ICON',
   'BLOCKQUOTE',
   'TABLE',
   'THEAD',
@@ -479,5 +481,61 @@ describe('und-markdown rendering', () => {
     expect(pill.getAttribute('href')).toBe('https://en.wikipedia.org/wiki/Tokyo');
     expect(pill.getAttribute('source-title')).toBe('Tokyo - Wikipedia');
     expect(content(el).textContent).toContain('[nope]');
+  });
+
+  it('sizes headings by the rendered tag with heading-scale="tag"; spacing keeps the Markdown level', async () => {
+    const el = await mount('## Two\n\nText\n\n### Three\n\nText', {
+      headingOffset: 2,
+      headingScale: 'tag',
+      density: 'compact',
+    });
+    expect(el.getAttribute('heading-scale')).toBe('tag');
+    const [two, three] = content(el).querySelectorAll<HTMLElement>('.und-markdown__heading');
+    expect(two!.tagName).toBe('H4');
+    expect(two!.dataset['level']).toBe('4');
+    expect(two!.dataset['depth']).toBe('2');
+    expect(getComputedStyle(two!).fontSize).toBe('14px');
+    expect(getComputedStyle(three!).fontSize).toBe('12px');
+    expect(Math.round(parseFloat(getComputedStyle(three!).lineHeight))).toBe(20);
+    // `###` is a section heading: the major spacing (16px above in compact).
+    expect(getComputedStyle(three!).marginBlockStart).toBe('16px');
+  });
+
+  it('draws list bullets as a dot, then a ring, then a square', async () => {
+    const el = await mount('- one\n  - two\n    - three');
+    const items = [...content(el).querySelectorAll('li')];
+    expect(getComputedStyle(items[0]!).listStyleType).toBe('none');
+    const dot = getComputedStyle(items[0]!, '::before');
+    expect(dot.inlineSize).toBe('6px');
+    expect(dot.borderRadius).toBe('50%');
+    expect(getComputedStyle(items[1]!, '::before').backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    expect(getComputedStyle(items[2]!, '::before').borderRadius).toBe('0px');
+  });
+
+  it('gives table columns a readable ch floor', async () => {
+    const el = await mount(
+      '| Feature | Svelte |\n| - | -: |\n| Learning curve with long text | No |',
+    );
+    const [first, second] = content(el).querySelectorAll<HTMLElement>('th');
+    expect(first!.style.minInlineSize).toBe('15ch');
+    expect(second!.style.minInlineSize).toBe('6ch');
+    expect(getComputedStyle(second!).boxSizing).toBe('content-box');
+  });
+
+  it('shows a registered icon in a source pill from iconName', async () => {
+    registerIcons({ book: 'M4 4h12v16H4z' });
+    const el = await mount('Tokyo[abc1]');
+    el.sources = {
+      abc1: {
+        title: 'Tokyo - Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Tokyo',
+        iconName: 'book',
+      },
+    };
+    await el.updateComplete;
+    const icon = content(el).querySelector('und-citation > und-icon')!;
+    expect(icon.getAttribute('slot')).toBe('icon');
+    expect(icon.getAttribute('name')).toBe('book');
+    expectSafeTree(content(el));
   });
 });

@@ -9,6 +9,9 @@ export const paginationStyles = css`
   @layer und.components {
     :host {
       display: block;
+      /* Read by the row below: \`justify-content\` on the element (for
+         example \`center\`) places the controls, as on a flex container. */
+      justify-content: space-between;
     }
 
     :host([hidden]) {
@@ -19,7 +22,7 @@ export const paginationStyles = css`
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: inherit;
       gap: var(--und-space-4, 1rem);
     }
 

@@ -30,6 +30,12 @@ props:
     attribute: heading-offset
     default: 2
     description: Added to heading levels so a single hash renders as h3 and does not compete with the page h1. The result is capped at h6.
+  headingScale:
+    type: enum
+    values: [markdown, tag]
+    attribute: heading-scale
+    default: markdown
+    description: What sets a heading's size. markdown keeps the Markdown level (a single hash is always the largest); tag follows the rendered tag, so with heading-offset 2 a double hash looks like the page's h4.
   maxLength:
     type: number
     attribute: max-length

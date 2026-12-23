@@ -12,6 +12,8 @@ export interface MarkdownSource {
   url: string;
   /** Image URL of a favicon or logo shown in the pill. */
   icon?: string;
+  /** Name of a registered `und-icon` shown in the pill (used when `icon` is not set). */
+  iconName?: string;
 }
 
 export interface RenderOptions {
@@ -21,6 +23,8 @@ export interface RenderOptions {
   linkTarget?: string;
   /** Added to heading levels, so `#` can render as `h3` (default 2, result capped at 6). */
   headingOffset?: number;
+  /** `markdown` (default): the type scale follows the Markdown level; `tag`: the rendered tag. */
+  headingScale?: 'markdown' | 'tag';
   /** Accessible name for scrollable code blocks and tables. */
   codeLabel?: string;
   tableLabel?: string;
@@ -78,10 +82,50 @@ function appendText(value: string, parent: Node, doc: Document, options: RenderO
     pill.setAttribute('source-title', source.title);
     pill.setAttribute('index', String(Object.keys(sources).indexOf(key) + 1));
     if (source.icon) pill.setAttribute('src', source.icon);
+    else if (source.iconName) {
+      const icon = doc.createElement('und-icon');
+      icon.setAttribute('slot', 'icon');
+      icon.setAttribute('name', source.iconName);
+      icon.setAttribute('size', 'xs');
+      pill.appendChild(icon);
+    }
     parent.appendChild(pill);
     last = match.index + match[0].length;
   }
   if (last < value.length) parent.appendChild(doc.createTextNode(value.slice(last)));
+}
+
+/** Characters of text in inline nodes (code and link labels included). */
+function textLength(nodes: readonly InlineNode[]): number {
+  let n = 0;
+  for (const node of nodes) {
+    if (node.type === 'text' || node.type === 'code') n += node.value.length;
+    else if (node.type !== 'br') n += textLength(node.children);
+  }
+  return n;
+}
+
+const COLUMN_MIN_CH = 4;
+const COLUMN_MAX_CH = 24;
+const HEADER_ONE_LINE_MAX_CH = 20;
+
+/**
+ * Readable width floors of table columns, in `ch`: the longest cell wraps to
+ * about two lines and the header label stays on one line (up to 20 ch), so
+ * short prose columns do not wrap a word per line in a narrow container.
+ */
+function columnFloors(head: readonly InlineNode[][], rows: readonly InlineNode[][][]): number[] {
+  return head.map((cell, column) => {
+    const headerLength = textLength(cell);
+    let longest = headerLength;
+    for (const row of rows) longest = Math.max(longest, textLength(row[column] ?? []));
+    const floor = Math.max(
+      COLUMN_MIN_CH,
+      Math.ceil(longest / 2),
+      Math.min(headerLength, HEADER_ONE_LINE_MAX_CH),
+    );
+    return Math.min(COLUMN_MAX_CH, floor);
+  });
 }
 
 function renderInline(
@@ -147,8 +191,13 @@ function renderBlocks(
       case 'heading': {
         const level = Math.min(6, block.level + (options.headingOffset ?? 2));
         const heading = el(doc, `h${String(level)}` as 'h3', 'heading');
-        // The type scale follows the Markdown level, not the rendered tag.
-        heading.setAttribute('data-level', String(block.level));
+        // The type scale follows the Markdown level unless `headingScale` is
+        // `tag`; spacing always follows the Markdown level.
+        heading.setAttribute(
+          'data-level',
+          String(options.headingScale === 'tag' ? level : block.level),
+        );
+        heading.setAttribute('data-depth', String(block.level));
         renderInline(block.children, heading, doc, options);
         parent.appendChild(heading);
         break;
@@ -205,6 +254,7 @@ function renderBlocks(
         parent.appendChild(el(doc, 'hr', 'rule'));
         break;
       case 'table': {
+        const floors = columnFloors(block.head, block.rows);
         const wrap = el(doc, 'div', 'table-wrap');
         wrap.tabIndex = 0;
         wrap.setAttribute('role', 'group');
@@ -217,6 +267,7 @@ function renderBlocks(
           th.setAttribute('scope', 'col');
           const align = block.align[index];
           if (align) th.style.textAlign = align;
+          th.style.minInlineSize = `${String(floors[index] ?? COLUMN_MIN_CH)}ch`;
           renderInline(cell, th, doc, options);
           headRow.appendChild(th);
         });

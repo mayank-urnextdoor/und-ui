@@ -188,6 +188,19 @@ describe('und-table row selection', () => {
     expect(bar.hidden).toBe(true);
   });
 
+  it('keeps the selection bar hidden with selection-bar-hidden, still marking rows and announcing', async () => {
+    const el = await fixture<UndTable>(people());
+    el.selectionBarHidden = true;
+    await el.updateComplete;
+    expect(el.hasAttribute('selection-bar-hidden')).toBe(true);
+    const bar = el.shadowRoot!.querySelector<HTMLElement>('[part="selection"]')!;
+    await userEvent.click(rowBox(el, 0));
+    await el.updateComplete;
+    expect(bar.hidden).toBe(true);
+    expect(rowBox(el, 0).closest('tr')!.hasAttribute('data-selected')).toBe(true);
+    expect(status(el)).toContain('1');
+  });
+
   it('localises the count message', async () => {
     const el = await fixture<UndTable>(people({ selectionMessage: '{count} चुनी गईं' }));
     await userEvent.click(rowBox(el, 0));

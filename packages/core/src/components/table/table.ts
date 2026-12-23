@@ -222,6 +222,7 @@ export class UndTable extends UndElement {
     stickyFirstColumn: { type: Boolean, reflect: true, attribute: 'sticky-first-column' },
     resizable: { type: Boolean, reflect: true },
     hiddenColumns: { attribute: 'hidden-columns', reflect: true },
+    selectionBarHidden: { type: Boolean, reflect: true, attribute: 'selection-bar-hidden' },
     selectionMessage: { attribute: 'selection-message' },
     resizeLabel: { attribute: 'resize-label' },
     sortMessage: { attribute: 'sort-message' },
@@ -300,6 +301,14 @@ export class UndTable extends UndElement {
   declare hiddenColumns: string | undefined;
 
   /**
+   * Hides the built-in selection bar, for a table whose bulk actions live in
+   * your own toolbar. Rows still get `data-selected` and the count is still
+   * announced.
+   * @attr selection-bar-hidden
+   */
+  declare selectionBarHidden: boolean;
+
+  /**
    * Text of the selected-count status; `{count}` is replaced.
    * @attr selection-message
    */
@@ -350,6 +359,7 @@ export class UndTable extends UndElement {
     this.columnDividers = false;
     this.stickyHeader = false;
     this.stickyFirstColumn = false;
+    this.selectionBarHidden = false;
     this.resizable = false;
     this.selectionMessage = '{count} selected';
     this.resizeLabel = 'Resize {column} column';
@@ -944,7 +954,7 @@ export class UndTable extends UndElement {
     }
     const status = this.#count ? this.selectionMessage.replace('{count}', String(this.#count)) : '';
     return html`<div role="status" class="visually-hidden">${status}</div>
-      <div part="selection" class="selection" ?hidden=${!this.#count}>
+      <div part="selection" class="selection" ?hidden=${!this.#count || this.selectionBarHidden}>
         <span class="selection-count" aria-hidden="true">${status}</span>
         <slot name="selection"></slot>
       </div>

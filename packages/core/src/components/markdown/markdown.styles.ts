@@ -72,35 +72,41 @@ export const markdownStyles = css`
       color: var(--und-fg-default, #1b1d22);
       font-family: var(--und-typeface-heading, inherit);
       font-size: var(--und-markdown-h4-size, var(--und-text-body-sm-size, 0.875rem));
-      font-weight: var(--und-font-weight-semibold, 600);
-      line-height: 1.4286;
+      font-weight: var(--und-type-heading-4-weight, var(--und-font-weight-semibold, 600));
+      line-height: var(--und-type-heading-4-leading, 1.4286);
       letter-spacing: normal;
     }
 
-    .und-markdown__heading[data-level='1'],
-    .und-markdown__heading[data-level='2'] {
+    /* \`#\` to \`###\` in the source are section headings: the wider spacing. */
+    .und-markdown__heading[data-depth='1'],
+    .und-markdown__heading[data-depth='2'],
+    .und-markdown__heading[data-depth='3'] {
       margin-block: var(--und-markdown-heading-gap, var(--_md-major-start)) var(--_md-major-end);
     }
 
     .und-markdown__heading[data-level='1'] {
       font-size: var(--und-markdown-h1-size, 1.5rem);
-      line-height: 1.3333;
+      font-weight: var(--und-type-heading-1-weight, var(--und-font-weight-semibold, 600));
+      line-height: var(--und-type-heading-1-leading, 1.3333);
     }
 
     .und-markdown__heading[data-level='2'] {
       font-size: var(--und-markdown-h2-size, 1.25rem);
-      line-height: 1.4;
+      font-weight: var(--und-type-heading-2-weight, var(--und-font-weight-semibold, 600));
+      line-height: var(--und-type-heading-2-leading, 1.4);
     }
 
     .und-markdown__heading[data-level='3'] {
       font-size: var(--und-markdown-h3-size, 1.0625rem);
-      line-height: 1.4118;
+      font-weight: var(--und-type-heading-3-weight, var(--und-font-weight-semibold, 600));
+      line-height: var(--und-type-heading-3-leading, 1.4118);
     }
 
     .und-markdown__heading[data-level='5'],
     .und-markdown__heading[data-level='6'] {
       font-size: var(--und-markdown-h5-size, var(--und-text-caption-size, 0.75rem));
-      line-height: 1.6667;
+      font-weight: var(--und-type-heading-5-weight, var(--und-font-weight-semibold, 600));
+      line-height: var(--und-type-heading-5-leading, 1.6667);
     }
 
     /* ------------------------------------------------------------ inline */
@@ -156,7 +162,8 @@ export const markdownStyles = css`
     .und-markdown__quote {
       margin-inline: 0;
       padding-inline-start: var(--und-space-4, 1rem);
-      border-inline-start: var(--und-border-width, 1px) solid var(--und-border-default, #b9bdc7);
+      border-inline-start: var(--und-border-width-thick, 2px) solid
+        var(--und-border-default, #b9bdc7);
       color: var(--und-fg-muted, #4a5059);
     }
 
@@ -178,7 +185,39 @@ export const markdownStyles = css`
     }
 
     li + li {
-      margin-block-start: var(--und-space-px, 1px);
+      margin-block-start: calc(var(--und-space-1, 0.25rem) / 2);
+    }
+
+    /* Bullets: a 6px dot centred in a 16px column, 8px before the text;
+       nested lists step to a ring, then a square. */
+    ul > li:not(.und-markdown__task) {
+      position: relative;
+      list-style: none;
+    }
+
+    ul > li:not(.und-markdown__task)::before {
+      position: absolute;
+      inset-block-start: calc(var(--und-space-1, 0.25rem) + (1lh - 6px) / 2);
+      inset-inline-start: calc(
+        -1 * var(--und-markdown-list-indent, var(--und-space-6, 1.5rem)) + 5px
+      );
+      box-sizing: border-box;
+      inline-size: 6px;
+      block-size: 6px;
+      border-radius: 50%;
+      background: var(--und-fg-default, #1b1d22);
+      content: '';
+    }
+
+    ul ul > li:not(.und-markdown__task)::before {
+      border: var(--und-border-width, 1px) solid var(--und-fg-default, #1b1d22);
+      background: transparent;
+    }
+
+    ul ul ul > li:not(.und-markdown__task)::before {
+      border: 0;
+      border-radius: 0;
+      background: var(--und-fg-default, #1b1d22);
     }
 
     li.und-markdown__task {
@@ -250,10 +289,17 @@ export const markdownStyles = css`
 
     .und-markdown__table th,
     .und-markdown__table td {
+      /* Content box: a column's \`ch\` floor counts characters, not padding. */
+      box-sizing: content-box;
       padding: var(--und-space-2, 0.5rem);
       border-block-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
       text-align: start;
       vertical-align: top;
+    }
+
+    /* Column rules between cells; the table border closes the outer edge. */
+    .und-markdown__table :is(th, td):not(:last-child) {
+      border-inline-end: var(--und-border-width, 1px) solid var(--und-border-subtle, #d4d6dd);
     }
 
     .und-markdown__table th {

@@ -426,10 +426,6 @@ export class UndCodeDiff extends UndElement {
         white-space: pre;
       }
 
-      tbody:first-of-type tr:first-child .hunk {
-        border-block-start: 0;
-      }
-
       .hunk-text {
         position: sticky;
         inset-inline-start: var(--und-space-3, 0.75rem);

@@ -46,8 +46,8 @@ export class UndChatComposerDrawer extends UndElement {
         border-start-end-radius: var(--_r);
         background-color: var(--und-bg-surface, #fff);
         background-image: linear-gradient(
-          var(--und-bg-muted, rgb(0 0 0 / 6%)),
-          var(--und-bg-muted, rgb(0 0 0 / 6%))
+          var(--und-bg-subtle, rgb(0 0 0 / 6%)),
+          var(--und-bg-subtle, rgb(0 0 0 / 6%))
         );
         color: var(--und-fg-default, #000);
         font-size: var(--und-type-body-size, 0.875rem);

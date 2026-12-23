@@ -177,6 +177,22 @@ describe('und-code-block', () => {
     expect(text).toContain('.titled .toolbar');
   });
 
+  it('divides a titled header from the code only with line numbers', async () => {
+    const plain = await fixture<UndCodeBlock>(
+      html`<und-code-block heading="a.ts" language="ts" code="let a = 1;"></und-code-block>`,
+    );
+    const numbered = await fixture<UndCodeBlock>(
+      html`<und-code-block
+        heading="a.ts"
+        language="ts"
+        line-numbers
+        code="let a = 1;"
+      ></und-code-block>`,
+    );
+    expect(getComputedStyle(part(plain, 'toolbar')).borderBottomWidth).toBe('0px');
+    expect(getComputedStyle(part(numbered, 'toolbar')).borderBottomWidth).toBe('1px');
+  });
+
   it('shows the language after the heading once, and never for plain text', async () => {
     const title = async (attributes: { heading?: string; language?: string }): Promise<string> => {
       const el = await fixture<UndCodeBlock>(

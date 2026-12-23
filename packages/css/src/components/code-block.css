@@ -55,8 +55,6 @@
     align-items: center;
     padding-block: var(--und-space-2, 0.5rem);
     padding-inline: var(--und-space-4, 1rem);
-    border-block-end: var(--und-border-width-thin, 1px) solid
-      var(--und-code-block-border, var(--und-border-subtle, #05365919));
   }
 
   .und-code-block__title {
@@ -104,6 +102,11 @@
 
   .und-code-block--wrap .und-code-block__code {
     min-inline-size: 0;
+  }
+
+  /* No line numbers here, so the header has no divider and the code rises into it. */
+  .und-code-block__header + .und-code-block__pre .und-code-block__code {
+    padding-block-start: max(0px, calc(var(--_pad-block) - var(--und-space-2, 0.5rem)));
   }
 
   .und-code-block__line {

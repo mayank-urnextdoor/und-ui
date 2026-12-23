@@ -138,6 +138,14 @@ describe('und-breadcrumb separator', () => {
     return item.shadowRoot!.querySelector('.separator')!.textContent!.trim();
   };
 
+  it('keeps links and the current item on one 28px row (the target floor includes the padding)', async () => {
+    const el = await fixture<UndBreadcrumb>(trail);
+    await Promise.all(items(el).map((item) => item.updateComplete));
+    const link = items(el)[0]!.shadowRoot!.querySelector<HTMLElement>('.link')!;
+    expect(Math.round(link.getBoundingClientRect().height)).toBe(28);
+    expect(Math.round(el.getBoundingClientRect().height)).toBe(28);
+  });
+
   it('is a slash by default, a chevron on request, or any glyph', async () => {
     expect(await paths()).toBe('/');
     expect(await paths('chevron')).toBe('›');
