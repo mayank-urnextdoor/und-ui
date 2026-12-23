@@ -1,4 +1,4 @@
-import { html, type CSSResultGroup, type PropertyValues, type TemplateResult } from 'lit';
+import { html, nothing, type CSSResultGroup, type PropertyValues, type TemplateResult } from 'lit';
 import { UndElement } from '../../base/UndElement.js';
 import { DismissableLayerController } from '../../controllers/dismissable-layer.js';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
@@ -7,6 +7,7 @@ import { RovingTabindexController } from '../../controllers/roving-tabindex.js';
 import { TypeaheadController } from '../../controllers/typeahead.js';
 import { containsComposed, deepActiveElement, isServer } from '../../utils/ssr-safe.js';
 import { ariaTargetOf } from '../../internal/overlay.js';
+import { ensureSheet, usesSheet } from '../listbox/sheet-support.js';
 import { UndMenuItem } from './menu-item.js';
 import { menuStyles } from './menu.styles.js';
 
@@ -25,6 +26,13 @@ export type MenuPlacement =
   | 'right-start'
   | 'right-end';
 
+/**
+ * Where a menu opens: `popover` (anchored to its trigger), `bottom-sheet`
+ * (a sheet from the bottom edge, titled with the menu's name) or `adaptive`
+ * (a sheet on a narrow screen with a coarse pointer, a popover elsewhere).
+ */
+export type MenuPresentation = 'popover' | 'bottom-sheet' | 'adaptive';
+
 /** How long the pointer may settle on another item while heading for an open submenu. */
 const SUBMENU_INTENT_MS = 250;
 
@@ -41,6 +49,12 @@ type Labelled = HTMLElement & { ariaLabelledByElements?: Element[] | null };
  *
  * Use it for actions and settings, not for site navigation (use links).
  *
+ * With `presentation="bottom-sheet"` (or `adaptive` on small touch screens)
+ * the menu opens in a modal bottom sheet titled with its name, with taller
+ * rows; the keyboard model is the same, Escape or a press on the backdrop
+ * closes it and focus returns to the trigger. Submenus still open beside
+ * their item.
+ *
  * @summary A button that opens a menu of actions.
  * @tag und-menu
  *
@@ -48,6 +62,8 @@ type Labelled = HTMLElement & { ariaLabelledByElements?: Element[] | null };
  * @slot - `und-menu-item`, `und-menu-group` and `und-menu-separator` elements.
  *
  * @csspart menu - The menu surface (`role="menu"`).
+ * @csspart sheet - The bottom sheet that holds the menu (`presentation="bottom-sheet"`).
+ * @csspart sheet-title - The sheet's visible title (the menu's name).
  *
  * @cssprop [--und-menu-min-width] - Minimum inline size of the menu.
  * @cssprop [--und-menu-radius] - Corner radius of the menu.
@@ -65,6 +81,7 @@ export class UndMenu extends UndElement {
     open: { type: Boolean, reflect: true },
     placement: { reflect: true },
     label: {},
+    presentation: { reflect: true },
   };
 
   /**
@@ -86,11 +103,24 @@ export class UndMenu extends UndElement {
    */
   declare label: string | undefined;
 
+  /**
+   * Where the menu opens: `popover` (default), `bottom-sheet` (a modal sheet
+   * from the bottom edge, titled with the menu's name) or `adaptive` (a sheet
+   * on a narrow screen with a coarse pointer). Submenus always open beside
+   * their item.
+   * @attr presentation
+   */
+  declare presentation: MenuPresentation;
+
   #locale = new LocaleDirController(this);
   #pendingFocus: FocusTarget = null;
   #returnFocus = false;
   #trigger: Element | null = null;
   #awaited: Element | null = null;
+  /** The open menu is shown as a bottom sheet (decided when it opens). */
+  #sheet = false;
+  /** The surface is shown (popover open or sheet requested). */
+  #shown = false;
 
   #roving = new RovingTabindexController(this, {
     // Closed, the arrow keys belong to the trigger.
@@ -134,6 +164,7 @@ export class UndMenu extends UndElement {
     super();
     this.open = false;
     this.placement = 'bottom-start';
+    this.presentation = 'popover';
   }
 
   /** The menu's own items, in order (items of submenus are excluded). */
@@ -229,6 +260,12 @@ export class UndMenu extends UndElement {
     this.open = false;
   }
 
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('open') && this.open && !this.#shown) {
+      this.#sheet = !this.#parentItem && usesSheet(this.presentation);
+    }
+  }
+
   protected override updated(changed: PropertyValues<this>): void {
     this.#linkTrigger();
     if (changed.has('open')) this.#sync(changed.get('open') !== undefined);
@@ -270,51 +307,103 @@ export class UndMenu extends UndElement {
   #sync(emit: boolean): void {
     const surface = this.#surface;
     if (!surface || isServer) return;
-    const showing = surface.matches(':popover-open');
-    if (this.open && !showing) {
-      // A root menu is at least as wide as its trigger.
-      const trigger = this.#parentItem ? null : this.#trigger;
-      if (trigger)
-        surface.style.setProperty('--_trigger-width', `${trigger.getBoundingClientRect().width}px`);
-      else surface.style.removeProperty('--_trigger-width');
-      try {
-        surface.showPopover();
-      } catch {
-        this.open = false;
-        return;
-      }
-      void this.#positioner.start();
-      this.#layer.activate();
-      this.#parentItem?.setExpanded(true);
-      const items = this.items;
+    if (this.open && !this.#shown) {
       const focus = this.#pendingFocus;
       this.#pendingFocus = null;
-      const index =
-        focus === 'last'
-          ? items.findLastIndex((item) => !item.disabled)
-          : focus === 'first'
-            ? items.findIndex((item) => !item.disabled)
-            : -1;
-      if (index !== -1) this.#roving.focusItem(index);
-    } else if (!this.open && showing) {
+      if (this.#sheet) {
+        this.#shown = true;
+        this.#openSheet(focus);
+      } else {
+        // A root menu is at least as wide as its trigger.
+        const trigger = this.#parentItem ? null : this.#trigger;
+        if (trigger)
+          surface.style.setProperty(
+            '--_trigger-width',
+            `${trigger.getBoundingClientRect().width}px`,
+          );
+        else surface.style.removeProperty('--_trigger-width');
+        try {
+          surface.showPopover();
+        } catch {
+          this.open = false;
+          return;
+        }
+        this.#shown = true;
+        void this.#positioner.start();
+        this.#layer.activate();
+        this.#parentItem?.setExpanded(true);
+        if (focus) this.#focusEdge(focus);
+      }
+    } else if (!this.open && this.#shown) {
+      this.#shown = false;
       for (const item of this.items) {
         const submenu = item.submenu;
         if (submenu?.open) submenu.open = false;
       }
       const focusInside = containsComposed(this, deepActiveElement());
-      surface.hidePopover();
+      if (surface.matches(':popover-open')) surface.hidePopover();
       this.#positioner.stop();
       this.#layer.deactivate();
       this.#parentItem?.setExpanded(false);
       this.#typeahead.reset();
       const back = this.focusReturnTarget(this.#trigger);
-      if (this.#returnFocus && focusInside && back instanceof HTMLElement) back.focus();
+      if (this.#returnFocus && focusInside && back instanceof HTMLElement) {
+        if (this.#sheet) this.#refocusAfterSheet(back);
+        else back.focus();
+      }
     } else {
       return;
     }
     this.#returnFocus = false;
     this.setCustomState('open', this.open);
     if (emit) this.emit('und-open-change', { open: this.open });
+  }
+
+  get #sheetElement(): (HTMLElement & { updateComplete?: Promise<unknown> }) | null {
+    return this.renderRoot.querySelector('und-bottom-sheet');
+  }
+
+  /** Loads the sheet element if needed, then moves focus into the menu. */
+  #openSheet(focus: FocusTarget): void {
+    void ensureSheet().then(async () => {
+      this.requestUpdate();
+      await this.updateComplete;
+      await this.#sheetElement?.updateComplete;
+      // The sheet focuses its title on open; the menu's item takes over.
+      requestAnimationFrame(() => {
+        if (this.open && this.#sheet) this.#focusEdge(focus ?? 'first');
+      });
+    });
+  }
+
+  /** The modal sheet keeps the page inert until it has closed: focus the trigger after that. */
+  #refocusAfterSheet(back: HTMLElement): void {
+    const done = this.#sheetElement?.updateComplete ?? Promise.resolve();
+    void done.then(() => {
+      if (this.open || !back.isConnected) return;
+      const active = deepActiveElement();
+      if (!active || active === document.body || containsComposed(this, active)) back.focus();
+    });
+  }
+
+  #onSheetOpenChange = (event: CustomEvent<{ open: boolean }>): void => {
+    // The sheet's own request; the menu reports its state itself.
+    event.stopPropagation();
+    if (!event.detail.open) this.#close(true);
+  };
+
+  /** The sheet's title: the menu's name. */
+  get #sheetTitle(): string {
+    if (this.label) return this.label;
+    const trigger = this.#trigger;
+    if (!trigger) return '';
+    const control = ariaTargetOf(trigger);
+    return (
+      control.getAttribute('aria-label') ??
+      trigger.getAttribute('aria-label') ??
+      trigger.textContent?.trim() ??
+      ''
+    );
   }
 
   #close(returnFocus: boolean): void {
@@ -489,9 +578,36 @@ export class UndMenu extends UndElement {
     this.#close(false);
   };
 
+  /** The sheet that holds the menu in the sheet presentation. */
+  #renderSheet(): TemplateResult {
+    // The sheet names itself after the menu; the visible title repeats it.
+    const title = this.#sheetTitle;
+    return html`<und-bottom-sheet
+      part="sheet"
+      class="sheet"
+      height="hug"
+      no-close-button
+      label-hidden
+      label=${title || nothing}
+      .open=${this.open}
+      @und-open-change=${this.#onSheetOpenChange}
+    >
+      ${
+        title
+          ? html`<div part="sheet-title" class="sheet-title" aria-hidden="true">${title}</div>`
+          : nothing
+      }
+      <div part="menu" class="menu" role="menu" data-sheet><slot></slot></div>
+    </und-bottom-sheet>`;
+  }
+
   protected override render(): TemplateResult {
-    return html`${this.renderTrigger()}
-      <div part="menu" class="menu" role="menu" popover="manual"><slot></slot></div>`;
+    // One template: the trigger keeps its element when the surface changes.
+    return html`${this.renderTrigger()}${
+      this.#sheet
+        ? this.#renderSheet()
+        : html`<div part="menu" class="menu" role="menu" popover="manual"><slot></slot></div>`
+    }`;
   }
 }
 

@@ -57,6 +57,12 @@ props:
     type: string
     attribute: label
     description: Accessible name of the menu (default the name of the trigger).
+  presentation:
+    type: enum
+    values: [popover, bottom-sheet, adaptive]
+    default: popover
+    attribute: presentation
+    description: "Where the menu opens: `popover`, `bottom-sheet` (a modal sheet titled with the menu's name, with spacious rows; same keyboard model, Escape closes and focus returns) or `adaptive` (a sheet on a narrow screen with a coarse pointer). Submenus open beside their item."
 
 events:
   - name: und-open-change

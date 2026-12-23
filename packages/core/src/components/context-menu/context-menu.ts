@@ -27,6 +27,8 @@ const KEYBOARD_WINDOW_MS = 500;
  * @slot - `und-menu-item`, `und-menu-group` and `und-menu-separator` elements.
  *
  * @csspart menu - The menu surface (`role="menu"`).
+ * @csspart sheet - The bottom sheet that holds the menu (`presentation="bottom-sheet"`).
+ * @csspart sheet-title - The sheet's visible title (the menu's name).
  *
  * @cssprop [--und-menu-min-width] - Minimum inline size of the menu.
  * @cssprop [--und-menu-radius] - Corner radius of the menu.

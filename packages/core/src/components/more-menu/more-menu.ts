@@ -11,6 +11,9 @@ import { moreMenuStyles } from './more-menu.styles.js';
  * The trigger needs an accessible name: it defaults to "More actions"; set
  * `trigger-label` to say more ("More actions for Asha Rao").
  *
+ * On small touch screens, `presentation="bottom-sheet"` (or `adaptive`) opens
+ * the actions in a bottom sheet titled with the menu's `label`.
+ *
  * @summary An icon button that opens a menu of extra actions.
  * @tag und-more-menu
  *
@@ -18,6 +21,8 @@ import { moreMenuStyles } from './more-menu.styles.js';
  *
  * @csspart trigger - The icon button.
  * @csspart menu - The menu surface (`role="menu"`).
+ * @csspart sheet - The bottom sheet that holds the menu (`presentation="bottom-sheet"`).
+ * @csspart sheet-title - The sheet's visible title (the menu's name).
  *
  * @cssprop [--und-menu-min-width] - Minimum inline size of the menu.
  * @cssprop [--und-menu-radius] - Corner radius of the menu.

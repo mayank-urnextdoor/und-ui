@@ -68,6 +68,50 @@ export const menuStyles = css`
       }
     }
 
+    /* The sheet presentation: the sheet is the surface; its content starts
+       under the grab band, 4px in from the sides. The title lines up with
+       the rows' content edge; the rows are spacious (12px all round, a
+       24px label line). */
+    .sheet::part(body) {
+      padding-block: 0;
+      padding-inline: var(--und-space-1, 0.25rem);
+    }
+
+    .sheet-title {
+      margin-block: 0 var(--und-space-2, 0.5rem);
+      margin-inline-start: var(--und-space-3, 0.75rem);
+      color: var(--und-fg-default, #1b1d26);
+      font-size: var(--und-type-heading-3-size, 1.0625rem);
+      font-weight: var(--und-type-heading-3-weight, 700);
+      line-height: var(--und-type-heading-3-leading, 1.4118);
+    }
+
+    .menu[data-sheet] {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      min-inline-size: 0;
+      max-inline-size: none;
+      max-block-size: none;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      opacity: 1;
+      transition: none;
+    }
+
+    .menu[data-sheet] ::slotted(und-menu-item) {
+      gap: var(--und-space-2, 0.5rem);
+      min-block-size: var(--und-target-min-coarse, 44px);
+      padding-block: var(--und-space-3, 0.75rem);
+      padding-inline: var(--und-space-3, 0.75rem);
+      line-height: 1.5rem;
+      --_description-lh: 1.5;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .menu,
       .menu:popover-open {
@@ -154,7 +198,8 @@ export const menuItemStyles = css`
       display: block;
       color: var(--und-fg-muted, #4b5060);
       font-size: var(--und-text-caption-size, 0.75rem);
-      line-height: 1.4286;
+      /* A sheet row sets a taller line (--_description-lh). */
+      line-height: var(--_description-lh, 1.4286);
     }
 
     :host([variant='destructive']),
