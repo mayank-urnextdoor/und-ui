@@ -61,11 +61,7 @@ export const fieldControlStyles = css`
 
     :is(.und-field, und-form-field) > :is(input, select, textarea):not([class]):focus-visible {
       border-color: var(--und-accent-solid, #4b4dd5);
-      box-shadow: inset 0 0 0 2px
-        var(
-          --und-field-focus-ring,
-          color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
-        );
+      box-shadow: inset 0 0 0 2px var(--und-field-focus-ring, var(--und-accent-bg, #0000000e));
       outline: 2px solid transparent;
     }
 

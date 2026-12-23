@@ -55,8 +55,10 @@ export const radioListStyles = css`
       border-block-end-width: 0;
     }
 
-    :is(.und-radio-list, und-radio-list) .und-radio:has(.und-radio__input[aria-invalid='true']) {
-      box-shadow: inset 0 0 0 var(--und-border-width, 1px) var(--und-status-danger-fg, #b81e27);
+    /* Astryx marks an invalid list with its status message only: rows and radios stay neutral. */
+    :is(.und-radio-list, und-radio-list)
+      .und-radio__input[aria-invalid='true']:not(:checked, :disabled, :hover) {
+      border-color: var(--und-border-control, #808080);
     }
 
     :is(.und-radio-list, und-radio-list) .und-radio__label {
@@ -76,7 +78,8 @@ export const radioListStyles = css`
       z-index: 1;
     }
 
-    /* A disabled row dims its control and label, not its description (which stays readable). */
+    /* A disabled row dims its control and label (Astryx: 0.5). Astryx also fades the description;
+     ours stays readable (AA 1.4.3), a deliberate deviation. */
     :is(.und-radio-list, und-radio-list) .und-radio:has(.und-radio__input:disabled) {
       background: transparent;
       opacity: 1;
@@ -85,7 +88,7 @@ export const radioListStyles = css`
     :is(.und-radio-list, und-radio-list)
       .und-radio:has(.und-radio__input:disabled)
       :is(.und-radio__control, .und-radio__label) {
-      opacity: var(--und-disabled-opacity, 0.55);
+      opacity: var(--und-disabled-opacity, 0.5);
     }
 
     :is(.und-radio-list, und-radio-list).und-radio-group--horizontal .und-radio-group__items {

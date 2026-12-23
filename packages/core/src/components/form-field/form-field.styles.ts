@@ -34,6 +34,16 @@ export const fieldStyles = css`
       cursor: default;
     }
 
+    /* An icon before the label text (und-form-field slot="label-icon"). */
+    .und-field__label > :is(und-icon, svg) {
+      --und-icon-size: 1rem;
+
+      flex: none;
+      align-self: center;
+      inline-size: var(--und-icon-size);
+      block-size: var(--und-icon-size);
+    }
+
     .und-field__label-row {
       display: flex;
       gap: var(--und-space-1, 0.25rem);

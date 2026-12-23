@@ -24,14 +24,15 @@ import { createId } from '../../controllers/id.js';
 import { isServer } from '../../utils/ssr-safe.js';
 import {
   createPart,
-  getFieldStrings,
   idList,
-  PART_ATTRIBUTE,
   renderError,
   renderLabel,
+  syncLabelTooltip,
   type FieldStatusType,
   type FieldStatusVariant,
 } from './field-helpers.js';
+
+export { syncLabelTooltip } from './field-helpers.js';
 import { errorSummaryStyles } from './error-summary.styles.js';
 import { fieldStyles } from './form-field.styles.js';
 import { adoptLightStyles } from '../shared/light-styles.js';
@@ -417,50 +418,6 @@ export abstract class UndFieldElement extends UndElement {
       this.removeAttribute(attribute);
     }
   }
-}
-
-/**
- * Puts an info button after the label: label and button share a row
- * (`.und-field__label-row`), because a button inside a `<label>` would join
- * the control's accessible name and activate it.
- */
-export function syncLabelTooltip(
-  label: HTMLElement,
-  text: string | undefined,
-  labelText: string,
-): void {
-  let row = label.parentElement?.classList.contains('und-field__label-row')
-    ? label.parentElement
-    : null;
-  if (!text) {
-    if (row) {
-      row.before(label);
-      row.remove();
-    }
-    return;
-  }
-  if (!row) {
-    row = createPart('span', 'und-field__label-row', 'label-row');
-    label.before(row);
-    row.append(label);
-  }
-  let tip = row.querySelector<HTMLElement & { label?: string }>(':scope > und-info-tip');
-  if (!tip) {
-    tip = document.createElement('und-info-tip');
-    tip.setAttribute(PART_ATTRIBUTE, 'label-tooltip');
-    tip.setAttribute('size', 'sm');
-    row.append(tip);
-    if (!customElements.get('und-info-tip')) {
-      warnOnce(
-        'label-tooltip',
-        'label-tooltip needs <und-info-tip>: import "@und-ui/core/info-tip.js" or use the autoloader.',
-      );
-    }
-  }
-  const about = getFieldStrings().about;
-  tip.setAttribute('label', labelText ? `${about} ${labelText}` : about);
-  if (tip.textContent !== text) tip.textContent = text;
-  row.hidden = label.hidden;
 }
 
 function isStatus(value: unknown): value is FieldStatusType {

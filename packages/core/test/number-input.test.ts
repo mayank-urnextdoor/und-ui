@@ -193,7 +193,9 @@ describe('und-number-input', () => {
     const form = await mount('value="1" min="1" max="2"');
     const el = form.querySelector<UndNumberInput>('und-number-input')!;
     await el.updateComplete;
-    const [decrease, increase] = [...el.querySelectorAll<HTMLButtonElement>('button')];
+    const [decrease, increase] = [
+      ...el.querySelectorAll<HTMLButtonElement>('button.und-number-input__button'),
+    ];
     expect(decrease!.tabIndex).toBe(-1);
     expect(decrease!.getAttribute('aria-label')).toBe('Decrease Quantity');
     expect(increase!.getAttribute('aria-label')).toBe('Increase Quantity');
@@ -267,5 +269,22 @@ describe('und-number-input', () => {
       const box = el.querySelector('.und-text-field')!;
       expect(getComputedStyle(box).borderTopColor).toBe(systemColor('CanvasText'));
     }
+  });
+
+  it('clearable shows a clear button while there is a value, and clearing empties it', async () => {
+    const form = await mount('value="75" clearable');
+    const el = form.querySelector<UndNumberInput>('und-number-input')!;
+    await el.updateComplete;
+    const clear = el.querySelector<HTMLButtonElement>('.und-text-field__clear')!;
+    expect(clear.hidden).toBe(false);
+    expect(clear.getAttribute('aria-label')).toBe('Clear');
+    let cleared = 0;
+    el.addEventListener('und-clear', () => cleared++);
+    await userEvent.click(clear);
+    await el.updateComplete;
+    expect(el.value).toBeNull();
+    expect(inputOf(el).value).toBe('');
+    expect(cleared).toBe(1);
+    expect(clear.hidden).toBe(true);
   });
 });

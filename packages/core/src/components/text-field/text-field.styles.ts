@@ -9,10 +9,7 @@ export const textFieldStyles = css`
       --_border: var(--und-border-control, #898c96);
       --_ring: color-mix(in srgb, var(--_border) 30%, transparent);
       --_focus-border: var(--und-accent-solid, #4b4dd5);
-      --_focus-ring: var(
-        --und-field-focus-ring,
-        color-mix(in srgb, var(--und-accent-solid, #4b4dd5) 20%, transparent)
-      );
+      --_focus-ring: var(--und-field-focus-ring, var(--und-accent-bg, #0000000e));
       --_height: var(--und-text-field-height, var(--und-size-element-md, 2rem));
 
       position: relative;
@@ -159,7 +156,7 @@ export const textFieldStyles = css`
       margin: 0;
       padding: 0;
       border: 0;
-      border-radius: var(--und-radius-sm, 0.25rem);
+      border-radius: var(--und-radius-element, 0.625rem);
       background: transparent;
       color: var(--und-fg-muted, #62646e);
       cursor: pointer;
@@ -175,9 +172,10 @@ export const textFieldStyles = css`
       outline-offset: 1px;
     }
 
+    /* Astryx input clear: a 16px X in a 20px button. */
     .und-text-field__clear svg {
-      inline-size: 0.875rem;
-      block-size: 0.875rem;
+      inline-size: 1rem;
+      block-size: 1rem;
     }
 
     /* A clear button is a real target: grow its hit area without growing the row. */

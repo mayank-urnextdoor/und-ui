@@ -232,8 +232,26 @@ export class UndDateInput extends UndFieldElement {
 
   #isDisplayFormat(): boolean {
     return (
-      Boolean(this.formatDate) || this.format in DISPLAY_OPTIONS || this.format === 'system_date'
+      Boolean(this.formatDate) ||
+      this.format in DISPLAY_OPTIONS ||
+      this.format === 'system_date' ||
+      this.#otherCalendar()
     );
+  }
+
+  /**
+   * True when `format="locale"` meets a non-Gregorian calendar (`-u-ca-japanese`):
+   * the numeric text is Gregorian, so the committed date reads as a long date in
+   * that calendar instead ("October 30, 8 Reiwa").
+   */
+  #otherCalendar(): boolean {
+    if (this.format !== 'locale') return false;
+    try {
+      const { calendar } = new Intl.DateTimeFormat(this.#lang()).resolvedOptions();
+      return calendar !== 'gregory' && calendar !== 'iso8601';
+    } catch {
+      return false;
+    }
   }
 
   #lang(): string {
@@ -252,7 +270,7 @@ export class UndDateInput extends UndFieldElement {
       try {
         if (this.formatDate) return this.formatDate(iso);
         if (this.format === 'system_date') return iso;
-        const options = DISPLAY_OPTIONS[this.format];
+        const options = DISPLAY_OPTIONS[this.#otherCalendar() ? 'date_long' : this.format];
         if (options) {
           return new Intl.DateTimeFormat(this.#lang(), { ...options, timeZone: 'UTC' }).format(
             new Date(Date.UTC(date.y, date.m - 1, date.d)),

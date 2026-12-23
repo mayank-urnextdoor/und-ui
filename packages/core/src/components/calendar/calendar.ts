@@ -359,7 +359,9 @@ export class UndCalendar extends UndElement {
         (node): node is HTMLElement =>
           node instanceof HTMLElement && node.dataset.date !== undefined,
       );
-    return parseIso(button?.dataset.date);
+    // Adjacent-month copies are inactive (Astryx): they never pick or preview.
+    if (!button || button.dataset.outside !== undefined) return null;
+    return parseIso(button.dataset.date);
   }
 
   #onClick = (event: Event): void => {
@@ -534,6 +536,22 @@ export class UndCalendar extends UndElement {
   }
 
   #renderDay(day: YMD, outside: boolean, context: RenderContext): TemplateResult {
+    // An adjacent-month day is an inactive copy (Astryx): never selected, in range or today.
+    if (outside) {
+      return html`<td role="gridcell" aria-selected="false">
+        <button
+          type="button"
+          class="day outside disabled"
+          data-date=${toIso(day)}
+          data-outside=""
+          tabindex="-1"
+          aria-label=${formatFullDate(context.locale, day)}
+          aria-disabled="true"
+        >
+          ${formatDayNumber(context.locale, day.d)}
+        </button>
+      </td>`;
+    }
     const { from, to, preview } = context;
     const isEdge =
       this.mode === 'range'
@@ -543,7 +561,7 @@ export class UndCalendar extends UndElement {
     const previewEnd = preview && sameDate(day, to) && !sameDate(day, from);
     const disabled = this.#disabled(day);
     const isToday = sameDate(day, context.today);
-    const tabStop = !outside && sameDate(day, this._focus);
+    const tabStop = sameDate(day, this._focus);
     const selected = isEdge || (between && !preview);
     // Continuous range band: painted on the cell so it runs unbroken from edge to edge.
     const hasSpan = Boolean(from && to && compareDates(from, to) < 0);
@@ -559,7 +577,6 @@ export class UndCalendar extends UndElement {
         type="button"
         class=${classMap({
           day: true,
-          outside,
           today: isToday,
           selected: isEdge && !previewEnd,
           'in-range': between || previewEnd,

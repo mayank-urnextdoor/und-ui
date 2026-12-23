@@ -300,8 +300,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 5.07 kB measured (wave 5 size pass).
-    limit: '5.15 kB',
+    // 5.51 kB measured (fix round: standalone label, label-tooltip, label-icon, disabled), +3%.
+    limit: '5.68 kB',
   },
   {
     name: 'und-text-field (excl. runtime)',
@@ -1084,8 +1084,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 9.32 kB measured (wave 5 size pass).
-    limit: '9.51 kB',
+    // 9.55 kB measured (fix round: clearable), +3%.
+    limit: '9.84 kB',
   },
   {
     name: 'und-radio-list + und-radio-group + und-radio (excl. runtime)',

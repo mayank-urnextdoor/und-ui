@@ -7,6 +7,8 @@
  * side effect, so bundlers keep it once its module is imported.
  */
 
+import { warnOnce } from '../../base/UndElement.js';
+
 /** Built-in strings used by every field. Override with `setFieldStrings()`. */
 export interface FieldStrings {
   /** Visually hidden prefix read before every error message. */
@@ -80,12 +82,13 @@ export function renderLabel(
   marker: 'required' | 'optional' | undefined,
 ): void {
   if (text !== null) {
-    let textNode = label.firstChild;
-    if (!(textNode instanceof Text)) {
+    // The first text node (a label icon may come before it).
+    let textNode = [...label.childNodes].find((node): node is Text => node instanceof Text);
+    if (!textNode) {
       textNode = document.createTextNode('');
-      label.prepend(textNode);
+      label.insertBefore(textNode, label.querySelector(':scope > .und-field__indicator'));
     }
-    if ((textNode as Text).data !== text) (textNode as Text).data = text;
+    if (textNode.data !== text) textNode.data = text;
   }
   let indicator = label.querySelector<HTMLElement>(':scope > .und-field__indicator');
   if (!marker) {
@@ -136,6 +139,19 @@ export function createStatusGlyph(type: FieldStatusType): SVGSVGElement {
     path.setAttribute('d', d);
     svg.append(path);
   }
+  return svg;
+}
+
+/** The X glyph of a clearable input's clear button (Lucide `x`, ISC). */
+export function createClearGlyph(): SVGSVGElement {
+  const svg = createStatusGlyph('error');
+  svg.replaceChildren();
+  for (const d of ['M18 6 6 18', 'm6 6 12 12']) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
+  svg.dataset['glyph'] = 'clear';
   return svg;
 }
 
@@ -217,4 +233,48 @@ export function adoptChildren(host: HTMLElement, target: HTMLElement): boolean {
   );
   target.append(...nodes);
   return nodes.length > 0;
+}
+
+/**
+ * Puts an info button after the label: label and button share a row
+ * (`.und-field__label-row`), because a button inside a `<label>` would join
+ * the control's accessible name and activate it.
+ */
+export function syncLabelTooltip(
+  label: HTMLElement,
+  text: string | undefined,
+  labelText: string,
+): void {
+  let row = label.parentElement?.classList.contains('und-field__label-row')
+    ? label.parentElement
+    : null;
+  if (!text) {
+    if (row) {
+      row.before(label);
+      row.remove();
+    }
+    return;
+  }
+  if (!row) {
+    row = createPart('span', 'und-field__label-row', 'label-row');
+    label.before(row);
+    row.append(label);
+  }
+  let tip = row.querySelector<HTMLElement & { label?: string }>(':scope > und-info-tip');
+  if (!tip) {
+    tip = document.createElement('und-info-tip');
+    tip.setAttribute(PART_ATTRIBUTE, 'label-tooltip');
+    tip.setAttribute('size', 'sm');
+    row.append(tip);
+    if (!customElements.get('und-info-tip')) {
+      warnOnce(
+        'label-tooltip',
+        'label-tooltip needs <und-info-tip>: import "@und-ui/core/info-tip.js" or use the autoloader.',
+      );
+    }
+  }
+  const about = strings.about;
+  tip.setAttribute('label', labelText ? `${about} ${labelText}` : about);
+  if (tip.textContent !== text) tip.textContent = text;
+  row.hidden = label.hidden;
 }

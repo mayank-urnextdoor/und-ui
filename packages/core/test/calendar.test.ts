@@ -367,3 +367,29 @@ describe('und-calendar', () => {
     }
   });
 });
+
+describe('und-calendar outside days', () => {
+  it('are inactive copies: aria-disabled, never picked or painted as range', async () => {
+    const el = await fixture<UndCalendar>(
+      html`<und-calendar
+        locale="en-US"
+        mode="range"
+        months="2"
+        start="2026-01-25"
+        end="2026-02-05"
+        focus-date="2026-01-01"
+      ></und-calendar>`,
+    );
+    await el.updateComplete;
+    const grid = el.shadowRoot!.querySelectorAll('table')[0]!;
+    const copy = grid.querySelector<HTMLButtonElement>('.day[data-date="2026-02-05"]')!;
+    expect(copy.getAttribute('aria-disabled')).toBe('true');
+    expect(copy.classList.contains('selected')).toBe(false);
+    expect(copy.closest('td')!.classList.contains('band')).toBe(false);
+    expect(Number(getComputedStyle(copy).opacity)).toBeLessThan(1);
+    copy.click();
+    await el.updateComplete;
+    expect(el.start).toBe('2026-01-25');
+    expect(el.end).toBe('2026-02-05');
+  });
+});

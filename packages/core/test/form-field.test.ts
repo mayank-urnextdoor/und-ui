@@ -124,6 +124,29 @@ describe('und-form-field', () => {
     );
     await expectNoAxeViolations(wrapper);
   });
+
+  it('renders a standalone label (no control) with marker, description, icon and disabled state', async () => {
+    const el = await fixture<UndFormField>(
+      html`<und-form-field label="Phone" optional description="With country code" disabled>
+        <span slot="label-icon" class="icon">*</span>
+      </und-form-field>`,
+    );
+    await el.updateComplete;
+    const label = el.querySelector<HTMLElement>('.und-field__label')!;
+    expect(label.hidden).toBe(false);
+    expect(label.getBoundingClientRect().height).toBeGreaterThan(0);
+    expect(label.textContent).toContain('Phone');
+    expect(label.querySelector('.und-field__indicator')!.textContent).toBe('Optional');
+    expect(label.firstElementChild!.classList.contains('icon')).toBe(true);
+    expect(el.querySelector<HTMLElement>('.und-field__description')!.hidden).toBe(false);
+    expect(getComputedStyle(label).color).not.toBe(
+      getComputedStyle(el.querySelector('.und-field__description')!).color,
+    );
+    el.label = 'Mobile';
+    await el.updateComplete;
+    expect(label.textContent).toContain('Mobile');
+    expect(label.querySelectorAll('.icon')).toHaveLength(1);
+  });
 });
 
 describe('error summary', () => {

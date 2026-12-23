@@ -151,11 +151,6 @@ export const calendarStyles = css`
       outline-offset: calc(var(--und-focus-width, 2px) * -1);
     }
 
-    /* Adjacent-month days stay selectable, so they keep full AA contrast (Astryx fades them). */
-    .outside {
-      color: var(--und-fg-muted, #62646e);
-    }
-
     .today {
       box-shadow: inset 0 0 0 1px var(--und-border-default, #d4d4d4);
     }
@@ -230,12 +225,18 @@ export const calendarStyles = css`
       box-shadow: none;
     }
 
+    /* Astryx: a disabled day keeps its ink at 30%; an adjacent-month copy is muted ink at 30%. */
     .disabled,
     .disabled:hover {
       background: transparent;
-      color: var(--und-fg-muted, #62646e);
+      color: inherit;
       cursor: not-allowed;
       opacity: 0.3;
+    }
+
+    .outside,
+    .outside:hover {
+      color: var(--und-fg-muted, #62646e);
     }
 
     @media (pointer: coarse) {

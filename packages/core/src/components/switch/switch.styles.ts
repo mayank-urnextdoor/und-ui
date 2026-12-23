@@ -87,6 +87,16 @@ export const switchStyles = css`
       }
     }
 
+    /* Pressed: the 10% pressed overlay over the track (Astryx --color-overlay-pressed). */
+    @media (forced-colors: none) {
+      .und-switch__input:active:not(:disabled) {
+        background-image: linear-gradient(
+          var(--und-bg-pressed, #0000001a),
+          var(--und-bg-pressed, #0000001a)
+        );
+      }
+    }
+
     .und-switch__thumb {
       position: absolute;
       inset-block-start: 50%;
@@ -161,8 +171,13 @@ export const switchStyles = css`
       padding-block: 0;
     }
 
-    .und-switch:has(.und-switch__input:disabled) {
+    /* Disabled (Astryx Switch): the track fades and the label greys; the description stays readable. */
+    .und-switch:has(.und-switch__input:disabled) > .und-switch__control {
       opacity: var(--und-disabled-opacity, 0.5);
+    }
+
+    .und-switch:has(.und-switch__input:disabled) > .und-switch__label {
+      color: var(--und-fg-disabled, #919191);
     }
 
     .und-switch:has(.und-switch__input:disabled) .und-switch__input,
@@ -213,7 +228,7 @@ export const switchStyles = css`
         background: HighlightText;
       }
 
-      .und-switch:has(.und-switch__input:disabled) {
+      .und-switch:has(.und-switch__input:disabled) > .und-switch__control {
         opacity: 1;
       }
     }

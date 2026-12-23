@@ -1,7 +1,13 @@
 import type { PropertyValues } from 'lit';
 import { LocaleDirController } from '../../controllers/locale-dir.js';
 import { UndFieldElement, type FieldParts, type NativeControl } from '../form-field/field-base.js';
-import { createPart, PART_ATTRIBUTE, syncStatusGlyph } from '../form-field/field-helpers.js';
+import {
+  createClearGlyph,
+  createPart,
+  getFieldStrings,
+  PART_ATTRIBUTE,
+  syncStatusGlyph,
+} from '../form-field/field-helpers.js';
 
 /* Visual design ported from Astryx (MIT, (c) Meta Platforms, Inc.); see THIRD_PARTY_NOTICES.md */
 import { errorSummaryStyles } from '../form-field/error-summary.styles.js';
@@ -72,6 +78,7 @@ const HOLD_INTERVAL = 60;
  * @fires {InputEvent} input - Native `input` from the inner `<input>` (typing, and each step).
  * @fires {Event} change - Native `change` when a value is committed (typed text, or a step).
  * @fires {CustomEvent<NumberValueChangeDetail>} und-value-change - The numeric value changed by user input.
+ * @fires {CustomEvent} und-clear - The clear button emptied the field (`input`, `change` and `und-value-change` fire too).
  *
  * @cssprop [--und-text-field-height] - Minimum block size (md).
  * @cssprop [--und-text-field-font-size] - Font size of the input.
@@ -104,6 +111,7 @@ export class UndNumberInput extends UndFieldElement {
     size: { reflect: true },
     readOnly: { type: Boolean, attribute: 'readonly', reflect: true },
     placeholder: {},
+    clearable: { type: Boolean, reflect: true },
   };
 
   /**
@@ -198,6 +206,12 @@ export class UndNumberInput extends UndFieldElement {
    */
   declare placeholder: string | undefined;
 
+  /**
+   * Shows a clear button while the field has a value.
+   * @attr clearable
+   */
+  declare clearable: boolean;
+
   readonly #locale = new LocaleDirController(this);
   #box: HTMLElement | undefined;
   /**
@@ -209,6 +223,7 @@ export class UndNumberInput extends UndFieldElement {
   #hidden: HTMLInputElement | undefined;
   #units: HTMLElement | undefined;
   #status: HTMLElement | undefined;
+  #clear: HTMLButtonElement | undefined;
   #decrease: HTMLButtonElement | undefined;
   #increase: HTMLButtonElement | undefined;
   #badInput = false;
@@ -227,6 +242,7 @@ export class UndNumberInput extends UndFieldElement {
     this.noSteppers = false;
     this.size = 'md';
     this.readOnly = false;
+    this.clearable = false;
   }
 
   /** The native text input. */
@@ -302,9 +318,19 @@ export class UndNumberInput extends UndFieldElement {
     const status = createPart('span', 'und-text-field__status-icon', 'status-icon');
     status.hidden = true;
     status.setAttribute('aria-hidden', 'true');
+    const clear = createPart('button', 'und-text-field__clear', 'clear');
+    clear.type = 'button';
+    clear.hidden = true;
+    clear.append(createClearGlyph());
+    clear.addEventListener('click', () => {
+      this.#commit(null);
+      this.emit('und-clear');
+      input.focus();
+    });
     this.#units = units;
     this.#status = status;
-    box.append(input, units, status, steppers);
+    this.#clear = clear;
+    box.append(input, units, clear, status, steppers);
     this.#hidden = createPart('input', 'und-number-input__value', 'value');
     this.#hidden.type = 'hidden';
     field.append(parts.label, parts.description, box, parts.error);
@@ -541,6 +567,12 @@ export class UndNumberInput extends UndFieldElement {
       this.#box?.classList.toggle(`und-text-field--${type}`, status === type);
     }
     if (this.#status) syncStatusGlyph(this.#status, this.boxStatus);
+    const clear = this.#clear;
+    if (clear) {
+      const label = getFieldStrings().clear;
+      if (clear.getAttribute('aria-label') !== label) clear.setAttribute('aria-label', label);
+      clear.hidden = !this.clearable || this.value === null || this.disabled || this.readOnly;
+    }
     const units = this.#units;
     if (units) {
       const text = this.units ?? '';
