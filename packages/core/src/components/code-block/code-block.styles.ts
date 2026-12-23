@@ -71,17 +71,18 @@ export const codeBlockStyles = css`
       display: none;
     }
 
+    /* With line numbers the header is divided from the code (the gutter runs
+       up to the line); without them it has no divider and the code rises into it. */
     .titled .toolbar {
+      border-block-end: 0;
+    }
+
+    .titled.numbered .toolbar {
       border-block-end: var(--und-border-width-thin, 1px) solid
         var(--und-code-block-border, var(--und-border-subtle, #05365919));
     }
 
-    /* Only the language in the header: no divider, and the code rises into it. */
-    .titled.lang-only .toolbar {
-      border-block-end: 0;
-    }
-
-    .lang-only .code {
+    .titled:not(.numbered) .code {
       padding-block-start: max(0px, calc(var(--_pad-block) - var(--und-space-2, 0.5rem)));
     }
 
