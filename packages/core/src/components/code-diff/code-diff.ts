@@ -348,8 +348,12 @@ export class UndCodeDiff extends UndElement {
         box-sizing: border-box;
         padding-inline: var(--und-space-1, 0.25rem) var(--und-space-2, 0.5rem);
         color: var(--und-syntax-punctuation, #525252);
-        white-space: pre;
+        white-space: nowrap;
         user-select: none;
+      }
+
+      .marker > .glyph {
+        white-space: pre;
       }
 
       .added .ln,
@@ -683,11 +687,9 @@ export class UndCodeDiff extends UndElement {
         : line.kind === 'removed'
           ? this.#text('removedLine')
           : '';
-    return html`<td class="marker ${cls}">
-      <span aria-hidden="true">${glyph}</span>${
-        label ? html`<span class="sr">${label}</span>` : nothing
-      }
-    </td>`;
+    const sr = label ? html`<span class="sr">${label}</span>` : nothing;
+    // No whitespace between children: the glyph span is `white-space: pre`.
+    return html`<td class="marker ${cls}"><span class="glyph" aria-hidden="true">${glyph}</span>${sr}</td>`;
   }
 
   #code(line: DiffLine, cls = ''): TemplateResult {

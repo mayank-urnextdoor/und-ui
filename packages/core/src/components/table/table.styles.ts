@@ -31,7 +31,7 @@ export const tableStyles = css`
       border: var(--und-border-width, 1px) solid
         var(--und-table-border-color, var(--und-border-subtle, #d9dce1));
       border-radius: var(--und-table-radius, var(--und-radius-container, 0.75rem));
-      background: var(--und-bg-surface, #fff);
+      background: var(--und-bg-card, #fff);
     }
 
     .selection {
@@ -132,7 +132,7 @@ export const tableLightStyles = css`
       > :is(tbody, tfoot)
       > tr
       > :is(th, td):first-child {
-      background: var(--und-bg-surface, #fff);
+      background: var(--und-bg-card, #fff);
     }
 
     :where(und-table[resizable]) > table > thead > tr > th {
@@ -181,7 +181,7 @@ export const tableLightStyles = css`
       position: sticky;
       inset-block-start: 0;
       z-index: 1;
-      background: var(--und-table-header-bg, var(--und-bg-surface, #fff));
+      background: var(--und-table-header-bg, var(--und-bg-card, #fff));
     }
 
     :where(und-table) > table > thead > tr > th[aria-sort] > button {

@@ -147,6 +147,11 @@
     color: var(--und-fg-default, #0a1317);
   }
 
+  /* Under a heading the 28px controls centre on its 20px first line. */
+  .und-banner:has(.und-banner__heading) .und-banner__actions {
+    margin-block: calc(var(--und-space-2, 0.5rem) - var(--und-space-3, 0.75rem));
+  }
+
   /* Longer content in a panel under the bar (a list of changes). */
   .und-banner-content {
     padding-block: var(--und-space-3, 0.75rem);

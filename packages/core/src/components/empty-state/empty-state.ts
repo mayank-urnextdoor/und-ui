@@ -86,7 +86,7 @@ export class UndEmptyState extends UndElement {
 
       .icon {
         display: flex;
-        color: var(--und-empty-state-icon-color, var(--und-fg-subtle, #4e606f));
+        color: var(--und-empty-state-icon-color, var(--und-icon-default, #000));
         font-size: 1.5rem;
       }
 

@@ -17,6 +17,14 @@
  * Modifier on the card: .und-clickable-card--disabled (with the button disabled).
  */
 @layer und.components {
+  /* Level-4 heading metrics (14/20 bold), as in <und-clickable-card>. */
+  .und-clickable-card .und-card__heading,
+  .und-card__heading:has(> .und-clickable-card__button) {
+    font-size: var(--und-card-heading-size, var(--und-type-heading-4-size, 0.875rem));
+    font-weight: var(--und-type-heading-4-weight, 700);
+    line-height: var(--und-type-heading-4-leading, 1.4286);
+  }
+
   .und-clickable-card__button {
     margin: 0;
     padding: 0;

@@ -124,9 +124,12 @@ export const menuItemStyles = css`
       outline-offset: calc(-1 * var(--und-focus-ring-width, 2px));
     }
 
+    /* Disabled rows: the disabled ink, faded as a whole (label, icon, meta) to half
+       opacity, as in Astryx (#bfbfbf-ish on a light surface). */
     :host([disabled]) {
       color: var(--und-fg-disabled, #8b90a0);
       background: transparent;
+      opacity: 0.5;
     }
 
     .check {

@@ -64,6 +64,26 @@ describe('und-timestamp', () => {
     );
   });
 
+  it('supports the named and system formats and a zone name', async () => {
+    const text = async (attrs: string): Promise<string> => {
+      const host = await fixture<HTMLDivElement>(html`<div></div>`);
+      host.innerHTML = `<und-timestamp datetime="2026-02-19T17:00:00Z" locale="en-US" time-zone="Asia/Kolkata" ${attrs}></und-timestamp>`;
+      const el = host.firstElementChild as UndTimestamp;
+      await el.updateComplete;
+      return time(el).textContent!.replace(/\s+/g, ' ').trim();
+    };
+    expect(await text('format="date"')).toBe('Feb 19, 2026');
+    expect(await text('format="date-long"')).toBe('February 19, 2026');
+    expect(await text('format="date-weekday"')).toBe('Thu, Feb 19, 2026');
+    expect(await text('')).toBe('Feb 19, 2026, 10:30 PM');
+    expect(await text('format="system-date"')).toBe('2026-02-19');
+    expect(await text('format="system-datetime"')).toBe('2026-02-19 22:30:00');
+    expect(await text('format="system-time" show-time-zone')).toBe('22:30:00');
+    expect(await text('format="unix-seconds"')).toBe('1771520400');
+    expect(await text('show-time-zone')).toBe('Feb 19, 2026, 10:30 PM GMT+5:30');
+    expect(await text('format="time" show-time-zone')).toBe('10:30 PM GMT+5:30');
+  });
+
   it('takes its language from the page lang through the locale controller', async () => {
     const wrapper = await fixture<HTMLDivElement>(
       html`<div lang="hi">

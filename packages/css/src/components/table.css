@@ -34,7 +34,7 @@
     border: var(--und-border-width, 1px) solid
       var(--und-table-border-color, var(--und-border-subtle, #d9dce1));
     border-radius: var(--und-table-radius, var(--und-radius-container, 0.75rem));
-    background: var(--und-bg-surface, #fff);
+    background: var(--und-bg-card, #fff);
   }
 
   .und-table-scroll:focus-visible {
@@ -99,7 +99,7 @@
   }
 
   .und-table--sticky-first-column > :is(tbody, tfoot) > tr > :is(th, td):first-child {
-    background: var(--und-bg-surface, #fff);
+    background: var(--und-bg-card, #fff);
   }
 
   .und-table--resizable > thead > tr > th {
@@ -144,7 +144,7 @@
     position: sticky;
     inset-block-start: 0;
     z-index: 1;
-    background: var(--und-table-header-bg, var(--und-bg-surface, #fff));
+    background: var(--und-table-header-bg, var(--und-bg-card, #fff));
   }
 
   .und-table > thead > tr > th[aria-sort] > button {

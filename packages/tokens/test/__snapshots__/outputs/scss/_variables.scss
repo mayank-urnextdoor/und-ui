@@ -599,7 +599,7 @@ $und-motion-ease-enter: cubic-bezier(0.24, 1, 0.4, 1);
 $und-motion-ease-exit: cubic-bezier(0.3, 0, 0.6, 0.6);
 $und-motion-ease-move: cubic-bezier(0.24, 1, 0.4, 1);
 $und-motion-focus: 0s; // Focus rings appear immediately. Never animate focus in.
-$und-motion-hover: 0.095s;
+$und-motion-hover: 0.125s;
 $und-motion-hover-out: 0.125s;
 $und-motion-loop: 1; // 1 = decorative loops may run; 0 = stop shimmer, marquee, auto-advance.
 $und-motion-menu-enter: 0.165s;
@@ -607,7 +607,7 @@ $und-motion-menu-exit: 0.09s;
 $und-motion-page: 0.4s; // Route or shared-element transitions.
 $und-motion-page-exit: 0.385s;
 $und-motion-press: 0.09s;
-$und-motion-press-scale: 0.97; // Buttons.
+$und-motion-press-scale: 0.98; // Buttons.
 $und-motion-press-scale-card: 0.98; // Cards.
 $und-motion-reveal: 0.525s;
 $und-motion-scrim: 0.125s;
@@ -829,7 +829,7 @@ $und-syntax-type: #6b187c;
 $und-syntax-variable: #111111;
 $und-target-min: 24px; // Minimum hit area for the active density.
 $und-tempo-default: 1; // Phones, watch and TV.
-$und-tempo-desktop: 0.9; // Fine pointer with hover: hover UIs feel quicker.
+$und-tempo-desktop: 1; // Fine pointer with hover. 1 keeps the reference durations (hover 125 ms, menu 165 ms, dialog 400 ms); themes may lower it to feel quicker.
 $und-tempo-max: 1.5;
 $und-tempo-min: 0.75;
 $und-tempo-tablet: 1.1; // Larger distances to travel.

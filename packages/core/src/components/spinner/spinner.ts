@@ -147,20 +147,10 @@ export class UndSpinner extends UndElement {
         }
       }
 
-      @keyframes und-spinner-pulse {
-        50% {
-          opacity: 0.35;
-        }
-      }
-
       @media (prefers-reduced-motion: reduce) {
-        /* No turning: the ring stays still and pulses its opacity. */
-        .spinner {
-          animation: und-spinner-pulse var(--und-duration-slow-max, 1600ms) ease-in-out infinite;
-        }
-
+        /* As in Astryx: a slow turn (3 s) instead of a fade, so the arc keeps full contrast. */
         .spinner::before {
-          animation: none;
+          animation-duration: 3s;
         }
       }
 

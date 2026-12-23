@@ -12,7 +12,7 @@
       "$description": "Focus rings appear immediately. Never animate focus in."
     },
     "press": { "$type": "duration", "$value": "{duration.micro}" },
-    "hover": { "$type": "duration", "$value": "{duration.fast-min}" },
+    "hover": { "$type": "duration", "$value": "{duration.fast}" },
     "hover-out": { "$type": "duration", "$value": "{duration.fast}" },
     "tooltip-enter": { "$type": "duration", "$value": "{duration.fast}" },
     "tooltip-exit": { "$type": "duration", "$value": "{duration.instant}" },
@@ -104,7 +104,7 @@
       "$value": 1,
       "$description": "1 = decorative loops may run; 0 = stop shimmer, marquee, auto-advance."
     },
-    "press-scale": { "$type": "number", "$value": 0.97, "$description": "Buttons." },
+    "press-scale": { "$type": "number", "$value": 0.98, "$description": "Buttons." },
     "press-scale-card": { "$type": "number", "$value": 0.98, "$description": "Cards." },
     "drag-scale": { "$type": "number", "$value": 1.02 }
   }

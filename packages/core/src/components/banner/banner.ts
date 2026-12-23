@@ -274,6 +274,11 @@ export class UndBanner extends UndElement {
         color: var(--und-fg-default, #0a1317);
       }
 
+      /* Under a heading the 28px controls centre on its 20px first line. */
+      .has-heading .actions {
+        margin-block: calc(var(--und-space-2, 0.5rem) - var(--und-space-3, 0.75rem));
+      }
+
       .actions.empty {
         display: none;
       }
