@@ -2453,6 +2453,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Added to heading levels so a `#` does not compete with the page's own `h1` (default 2: `#` renders as `h3`; the result is capped at `h6`). */
         'heading-offset'?: UndMarkdownElement['headingOffset'];
         'prop:headingOffset'?: UndMarkdownElement['headingOffset'];
+        /** What sets a heading's size: `markdown` (default) keeps the Markdown level (`#` is always the largest), `tag` follows the rendered tag, so with `heading-offset="2"` a `##` looks like the page's `h4`. */
+        'heading-scale'?: UndMarkdownElement['headingScale'];
+        'prop:headingScale'?: UndMarkdownElement['headingScale'];
         /** Longest input rendered, in UTF-16 code units. The rest is dropped. */
         'max-length'?: UndMarkdownElement['maxLength'];
         'prop:maxLength'?: UndMarkdownElement['maxLength'];
@@ -3918,6 +3921,9 @@ declare module '@solidjs/web/jsx-runtime' {
         /** Zero-based indexes of columns to hide, comma separated (`1,3`). Build your own column picker with `columns` and `setColumnHidden()`; this stays headless. */
         'hidden-columns'?: UndTableElement['hiddenColumns'];
         'prop:hiddenColumns'?: UndTableElement['hiddenColumns'];
+        /** Hides the built-in selection bar, for a table whose bulk actions live in your own toolbar. Rows still get `data-selected` and the count is still announced. */
+        'selection-bar-hidden'?: boolean;
+        'prop:selectionBarHidden'?: UndTableElement['selectionBarHidden'];
         /** Text of the selected-count status; `{count}` is replaced. */
         'selection-message'?: UndTableElement['selectionMessage'];
         'prop:selectionMessage'?: UndTableElement['selectionMessage'];

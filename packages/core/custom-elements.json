@@ -41279,6 +41279,18 @@
             },
             {
               "kind": "field",
+              "name": "headingScale",
+              "privacy": "public",
+              "type": {
+                "text": "'markdown' | 'tag'"
+              },
+              "description": "What sets a heading's size: `markdown` (default) keeps the Markdown level\n(`#` is always the largest), `tag` follows the rendered tag, so with\n`heading-offset=\"2\"` a `##` looks like the page's `h4`.",
+              "attribute": "heading-scale",
+              "default": "'markdown'",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "maxLength",
               "privacy": "public",
               "type": {
@@ -41459,6 +41471,16 @@
               "fieldName": "headingOffset",
               "attribute": "heading-offset",
               "default": "2"
+            },
+            {
+              "name": "heading-scale",
+              "type": {
+                "text": "'markdown' | 'tag'"
+              },
+              "description": "What sets a heading's size: `markdown` (default) keeps the Markdown level\n(`#` is always the largest), `tag` follows the rendered tag, so with\n`heading-offset=\"2\"` a `##` looks like the page's `h4`.",
+              "fieldName": "headingScale",
+              "attribute": "heading-scale",
+              "default": "'markdown'"
             },
             {
               "name": "max-length",
@@ -66416,6 +66438,18 @@
             },
             {
               "kind": "field",
+              "name": "selectionBarHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the built-in selection bar, for a table whose bulk actions live in\nyour own toolbar. Rows still get `data-selected` and the count is still\nannounced.",
+              "attribute": "selection-bar-hidden",
+              "default": "false",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "selectionMessage",
               "privacy": "public",
               "type": {
@@ -67120,6 +67154,16 @@
               "description": "Zero-based indexes of columns to hide, comma separated (`1,3`). Build your own column picker with `columns` and `setColumnHidden()`; this stays headless.",
               "fieldName": "hiddenColumns",
               "attribute": "hidden-columns"
+            },
+            {
+              "name": "selection-bar-hidden",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides the built-in selection bar, for a table whose bulk actions live in\nyour own toolbar. Rows still get `data-selected` and the count is still\nannounced.",
+              "fieldName": "selectionBarHidden",
+              "attribute": "selection-bar-hidden",
+              "default": "false"
             },
             {
               "name": "selection-message",

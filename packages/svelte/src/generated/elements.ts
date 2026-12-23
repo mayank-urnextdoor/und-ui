@@ -1917,13 +1917,15 @@ declare module 'svelte/elements' {
       disabled?: UndListItemElement['disabled'];
       context?: UndListItemElement['context'];
     };
-    'und-markdown': Omit<SvelteHTMLAttributes<UndMarkdownElement>, 'value' | 'linkTarget' | 'link-target' | 'headingOffset' | 'heading-offset' | 'maxLength' | 'max-length' | 'streaming' | 'sources' | 'density' | 'codeLabel' | 'code-label' | 'tableLabel' | 'table-label'> & {
+    'und-markdown': Omit<SvelteHTMLAttributes<UndMarkdownElement>, 'value' | 'linkTarget' | 'link-target' | 'headingOffset' | 'heading-offset' | 'headingScale' | 'heading-scale' | 'maxLength' | 'max-length' | 'streaming' | 'sources' | 'density' | 'codeLabel' | 'code-label' | 'tableLabel' | 'table-label'> & {
       /** The Markdown source. */
       value?: UndMarkdownElement['value'];
       /** `target` for links. `_blank` (default) also adds `noopener noreferrer`. */
       linkTarget?: UndMarkdownElement['linkTarget'];
       /** Added to heading levels so a `#` does not compete with the page's own `h1` (default 2: `#` renders as `h3`; the result is capped at `h6`). */
       headingOffset?: UndMarkdownElement['headingOffset'];
+      /** What sets a heading's size: `markdown` (default) keeps the Markdown level (`#` is always the largest), `tag` follows the rendered tag, so with `heading-offset="2"` a `##` looks like the page's `h4`. */
+      headingScale?: UndMarkdownElement['headingScale'];
       /** Longest input rendered, in UTF-16 code units. The rest is dropped. */
       maxLength?: UndMarkdownElement['maxLength'];
       /** Shows a typing cursor and batches re-renders to one per frame. */
@@ -1938,6 +1940,7 @@ declare module 'svelte/elements' {
       tableLabel?: UndMarkdownElement['tableLabel'];
       'link-target'?: UndMarkdownElement['linkTarget'];
       'heading-offset'?: UndMarkdownElement['headingOffset'];
+      'heading-scale'?: UndMarkdownElement['headingScale'];
       'max-length'?: UndMarkdownElement['maxLength'];
       'code-label'?: UndMarkdownElement['codeLabel'];
       'table-label'?: UndMarkdownElement['tableLabel'];
@@ -3047,7 +3050,7 @@ declare module 'svelte/elements' {
       /** Matches the `value` of the tab that controls this panel. Defaults to the panel's position. */
       value?: UndTabPanelElement['value'];
     };
-    'und-table': Omit<SvelteHTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'column-dividers' | 'stickyHeader' | 'sticky-header' | 'bare' | 'framed' | 'stickyFirstColumn' | 'sticky-first-column' | 'resizable' | 'hiddenColumns' | 'hidden-columns' | 'selectionMessage' | 'selection-message' | 'resizeLabel' | 'resize-label' | 'sortMessage' | 'sort-message' | 'ascendingLabel' | 'ascending-label' | 'descendingLabel' | 'descending-label'> & {
+    'und-table': Omit<SvelteHTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'column-dividers' | 'stickyHeader' | 'sticky-header' | 'bare' | 'framed' | 'stickyFirstColumn' | 'sticky-first-column' | 'resizable' | 'hiddenColumns' | 'hidden-columns' | 'selectionBarHidden' | 'selection-bar-hidden' | 'selectionMessage' | 'selection-message' | 'resizeLabel' | 'resize-label' | 'sortMessage' | 'sort-message' | 'ascendingLabel' | 'ascending-label' | 'descendingLabel' | 'descending-label'> & {
       /** Accessible name of the scroll region. Defaults to the caption text. */
       label?: UndTableElement['label'];
       /** Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the default) and `spacious` (12/16 px). */
@@ -3070,6 +3073,8 @@ declare module 'svelte/elements' {
       resizable?: UndTableElement['resizable'];
       /** Zero-based indexes of columns to hide, comma separated (`1,3`). Build your own column picker with `columns` and `setColumnHidden()`; this stays headless. */
       hiddenColumns?: UndTableElement['hiddenColumns'];
+      /** Hides the built-in selection bar, for a table whose bulk actions live in your own toolbar. Rows still get `data-selected` and the count is still announced. */
+      selectionBarHidden?: UndTableElement['selectionBarHidden'];
       /** Text of the selected-count status; `{count}` is replaced. */
       selectionMessage?: UndTableElement['selectionMessage'];
       /** Accessible name of a resize handle; `{column}` is replaced by the header text. */
@@ -3084,6 +3089,7 @@ declare module 'svelte/elements' {
       'sticky-header'?: boolean;
       'sticky-first-column'?: boolean;
       'hidden-columns'?: UndTableElement['hiddenColumns'];
+      'selection-bar-hidden'?: boolean;
       'selection-message'?: UndTableElement['selectionMessage'];
       'resize-label'?: UndTableElement['resizeLabel'];
       'sort-message'?: UndTableElement['sortMessage'];

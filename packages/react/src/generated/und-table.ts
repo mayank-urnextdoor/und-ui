@@ -8,7 +8,7 @@ import type { UndTable as UndTableElement } from '@und-ui/core';
 import { type UndEvent } from './shared.js';
 
 export interface UndTableProps
-  extends Omit<HTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'stickyHeader' | 'bare' | 'framed' | 'stickyFirstColumn' | 'resizable' | 'hiddenColumns' | 'selectionMessage' | 'resizeLabel' | 'sortMessage' | 'ascendingLabel' | 'descendingLabel' | 'onUndSort' | 'onUndSelectionChange' | 'onUndColumnResize' | 'onUndExpandChange' | 'onUndColumnsChange'> {
+  extends Omit<HTMLAttributes<UndTableElement>, 'label' | 'density' | 'striped' | 'hoverable' | 'columnDividers' | 'stickyHeader' | 'bare' | 'framed' | 'stickyFirstColumn' | 'resizable' | 'hiddenColumns' | 'selectionBarHidden' | 'selectionMessage' | 'resizeLabel' | 'sortMessage' | 'ascendingLabel' | 'descendingLabel' | 'onUndSort' | 'onUndSelectionChange' | 'onUndColumnResize' | 'onUndExpandChange' | 'onUndColumnsChange'> {
   /** Accessible name of the scroll region. Defaults to the caption text. */
   label?: UndTableElement['label'];
   /** Cell spacing: `compact` (4/8 px), `balanced` or `comfortable` (8/12 px, the default) and `spacious` (12/16 px). */
@@ -31,6 +31,8 @@ export interface UndTableProps
   resizable?: UndTableElement['resizable'];
   /** Zero-based indexes of columns to hide, comma separated (`1,3`). Build your own column picker with `columns` and `setColumnHidden()`; this stays headless. */
   hiddenColumns?: UndTableElement['hiddenColumns'];
+  /** Hides the built-in selection bar, for a table whose bulk actions live in your own toolbar. Rows still get `data-selected` and the count is still announced. */
+  selectionBarHidden?: UndTableElement['selectionBarHidden'];
   /** Text of the selected-count status; `{count}` is replaced. */
   selectionMessage?: UndTableElement['selectionMessage'];
   /** Accessible name of a resize handle; `{column}` is replaced by the header text. */

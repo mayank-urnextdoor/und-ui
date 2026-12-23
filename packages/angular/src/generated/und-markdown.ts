@@ -41,6 +41,15 @@ export class UndMarkdown {
     return this.#el.headingOffset;
   }
 
+  /** What sets a heading's size: `markdown` (default) keeps the Markdown level (`#` is always the largest), `tag` follows the rendered tag, so with `heading-offset="2"` a `##` looks like the page's `h4`. */
+  @Input()
+  set headingScale(value: UndMarkdownElement['headingScale']) {
+    this.#el.headingScale = value;
+  }
+  get headingScale(): UndMarkdownElement['headingScale'] {
+    return this.#el.headingScale;
+  }
+
   /** Longest input rendered, in UTF-16 code units. The rest is dropped. */
   @Input()
   set maxLength(value: UndMarkdownElement['maxLength']) {

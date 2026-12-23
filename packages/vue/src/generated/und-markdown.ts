@@ -17,6 +17,8 @@ export const UndMarkdown = defineComponent({
     linkTarget: { type: String as PropType<UndMarkdownElement['linkTarget']>, default: undefined },
     /** Added to heading levels so a `#` does not compete with the page's own `h1` (default 2: `#` renders as `h3`; the result is capped at `h6`). */
     headingOffset: { type: Number as PropType<UndMarkdownElement['headingOffset']>, default: undefined },
+    /** What sets a heading's size: `markdown` (default) keeps the Markdown level (`#` is always the largest), `tag` follows the rendered tag, so with `heading-offset="2"` a `##` looks like the page's `h4`. */
+    headingScale: { type: String as PropType<UndMarkdownElement['headingScale']>, default: undefined },
     /** Longest input rendered, in UTF-16 code units. The rest is dropped. */
     maxLength: { type: Number as PropType<UndMarkdownElement['maxLength']>, default: undefined },
     /** Shows a typing cursor and batches re-renders to one per frame. */

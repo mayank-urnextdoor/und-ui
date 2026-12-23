@@ -113,6 +113,15 @@ export class UndTable {
     return this.#el.hiddenColumns;
   }
 
+  /** Hides the built-in selection bar, for a table whose bulk actions live in your own toolbar. Rows still get `data-selected` and the count is still announced. */
+  @Input({ transform: booleanAttribute })
+  set selectionBarHidden(value: boolean) {
+    this.#el.selectionBarHidden = value;
+  }
+  get selectionBarHidden(): UndTableElement['selectionBarHidden'] {
+    return this.#el.selectionBarHidden;
+  }
+
   /** Text of the selected-count status; `{count}` is replaced. */
   @Input()
   set selectionMessage(value: UndTableElement['selectionMessage']) {
