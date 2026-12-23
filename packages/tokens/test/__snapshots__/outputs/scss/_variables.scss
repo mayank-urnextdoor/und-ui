@@ -829,7 +829,7 @@ $und-syntax-type: #6b187c;
 $und-syntax-variable: #111111;
 $und-target-min: 24px; // Minimum hit area for the active density.
 $und-tempo-default: 1; // Phones, watch and TV.
-$und-tempo-desktop: 0.9; // Fine pointer with hover: hover UIs feel quicker.
+$und-tempo-desktop: 1; // Fine pointer with hover. 1 keeps the reference durations (hover 125 ms, menu 165 ms, dialog 400 ms); themes may lower it to feel quicker.
 $und-tempo-max: 1.5;
 $und-tempo-min: 0.75;
 $und-tempo-tablet: 1.1; // Larger distances to travel.

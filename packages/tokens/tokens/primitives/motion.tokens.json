@@ -34,7 +34,7 @@
     "$description": "Tempo knob bounds and platform factors (report 4.3).",
     "min": { "$value": 0.75 },
     "max": { "$value": 1.5 },
-    "desktop": { "$value": 0.9, "$description": "Fine pointer with hover: hover UIs feel quicker." },
+    "desktop": { "$value": 1, "$description": "Fine pointer with hover. 1 keeps the reference durations (hover 125 ms, menu 165 ms, dialog 400 ms); themes may lower it to feel quicker." },
     "tablet": { "$value": 1.1, "$description": "Larger distances to travel." },
     "default": { "$value": 1, "$description": "Phones, watch and TV." }
   }
