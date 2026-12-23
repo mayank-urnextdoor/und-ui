@@ -280,8 +280,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 5.10 kB measured (wave 5 size pass), plus ~3%.
-    limit: '5.26 kB',
+    // 5.84 kB measured (0.5.1: bottom-sheet presentation glue; the sheet loads lazily), plus ~3%.
+    limit: '6.02 kB',
   },
   {
     name: 'und-toast (incl. und-toaster) (excl. runtime)',
@@ -766,8 +766,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 5.48 kB measured (wave 5 size pass), plus ~3%.
-    limit: '5.65 kB',
+    // 6.20 kB measured (0.5.1: bottom-sheet presentation glue; the sheet loads lazily), plus ~3%.
+    limit: '6.39 kB',
   },
   {
     name: 'und-context-menu (incl. und-menu) (excl. runtime)',
@@ -776,8 +776,8 @@ const entries = [
     ignore: lazy,
     gzip: true,
     modifyRolldownConfig: excludeRuntime,
-    // 5.69 kB measured (wave 5 size pass), plus ~3%.
-    limit: '5.87 kB',
+    // 6.42 kB measured (0.5.1: bottom-sheet presentation glue; the sheet loads lazily), plus ~3%.
+    limit: '6.62 kB',
   },
   {
     name: 'und-hover-card (excl. runtime)',
